@@ -19,7 +19,6 @@ import subprocess
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json"
 raw = subprocess.run(["git", "-C", WT, "show", "2c7fdd57:" + P], capture_output=True, check=True).stdout
@@ -43,3 +42,5 @@ def shape(o, depth=0, maxd=3):
 
 
 shape(d)
+
+

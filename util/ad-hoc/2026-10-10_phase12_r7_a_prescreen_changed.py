@@ -20,7 +20,6 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ"
 OUT = S + "/changed_at_edf"
 PRE = S + "/rebuild/util/ad-hoc/2026-10-05_codeql_python_prescreen.py"
@@ -43,3 +42,5 @@ print(r.stdout.replace(OUT + "/", "")[-3000:])
 print("rc", r.returncode, r.stderr[-500:])
 n6 = [p for p in paths if "_phase12_r6_" in p]
 print("r6 probes among them:", len(n6))
+
+

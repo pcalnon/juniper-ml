@@ -14,7 +14,6 @@
 import os
 import subprocess
 import sys
-import subprocess, sys, os
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 REPO = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
@@ -28,3 +27,5 @@ for arg in sys.argv[1:]:
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(r.stdout)
     print(rev, path, len(r.stdout), "bytes", ("ERR " + r.stderr.decode()[:200]) if r.returncode else "", "->", name)
+
+

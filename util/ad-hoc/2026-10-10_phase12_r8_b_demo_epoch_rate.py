@@ -20,7 +20,6 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 P = "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json"
 d = json.loads(subprocess.run(["git", "-C", W, "show", f"2df398ec:{P}"], check=True, capture_output=True).stdout)
 for i, leg in enumerate(d["legs"]):
@@ -44,3 +43,5 @@ for i, leg in enumerate(d["legs"]):
                 ph[p][1] += rows[k + 1][0] - rows[k][0]
             print("   by phase at interval start:", {p: (n, round(t, 1), round(n / t, 2) if t else None) for p, (n, t) in ph.items()})
 sys.exit(0)
+
+

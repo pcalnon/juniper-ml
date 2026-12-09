@@ -18,7 +18,6 @@ from pathlib import Path
 
 S = Path(__file__).resolve().parent.parent
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 env = dict(os.environ, TMPDIR=str(S))
 rebuilt = sorted((S / "rebuild/util/ad-hoc").glob("2026-10-10_phase12_r5_*.py"))
 ls = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", "3e755469", "util/ad-hoc/"], capture_output=True, text=True, env=env).stdout.split()
@@ -28,3 +27,5 @@ print("names equal:", [p.name for p in rebuilt] == [Path(c).name for c in commit
 for p in rebuilt:
     c = subprocess.run(["git", "-C", WT, "show", f"3e755469:util/ad-hoc/{p.name}"], capture_output=True, env=env).stdout
     print(("IDENTICAL " if c == p.read_bytes() else "DIFFERENT ") + p.name)
+
+

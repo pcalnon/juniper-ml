@@ -20,7 +20,6 @@ import sys
 from pathlib import Path
 
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = Path(__file__).resolve().parent.parent
 allp = (S / "changed_all.txt").read_text().split()
 live = set((S / "changed_2a69_2c7.txt").read_text().split())
@@ -40,3 +39,5 @@ r = subprocess.run([sys.executable, "-B", str(S / "rebuild/util/ad-hoc/2026-10-0
 lines = r.stdout.strip().splitlines()
 print("\n".join(lines[-25:]))
 print("exit", r.returncode, "stderr chars", len(r.stderr))
+
+

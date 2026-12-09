@@ -16,7 +16,6 @@ import subprocess
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(S, "canopy")
 FILES = [
@@ -38,3 +37,5 @@ for rev in ("25c5c887", "4f69524b", "v0.8.1"):
         with open(dst, "wb") as fh:
             fh.write(r.stdout)
         print("ok", rev, f, r.stdout.count(b"\n"))
+
+

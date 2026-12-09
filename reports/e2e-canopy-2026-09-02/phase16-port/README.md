@@ -13,7 +13,6 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 | `probe_archive_runs.md`                 | Each review round's lane-probe archive run: its lanes, blob listings (from round 2), excludes and printed counts, and what the left-out files were (rounds 3 and 4, Lanes 16P-R3A and 16P-R4A).                                                                                                                                                                                                                                                                                                        | written from each run's command and output                                                                                                                                                                 |
 | `turing_messages_2026-10-25.md`         | The 2026-10-25 freeze-check exchange with turing's Phase 17 session, verbatim with its timestamps: the Linux host's message and turing's reply (round 6 of Phase 16's review).                                                                                                                                                                                                                                                                                                                         | copied from the Linux-host session transcript `537acbf9-3e35-4f0c-987e-c0012459ad15`                                                                                                                       |
 | `census_totals_rerun.jsonl`             | The five 2026-10-10 census transcripts' totals, re-read with the archived reader. They reproduce the 2026-10-10 figures. It was first run on 2026-10-23, and re-run for this file at 00:00 CDT on 2026-10-24 with the same output. Its last line, `TOTAL …`, is the reader's summary, not JSON.                                                                                                                                                                                                        | from the repository root, `python3 util/ad-hoc/2026-10-10_pacer_census_totals.py` with the five files named in its rows, each as `reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-….json`      |
-
 ## Reading the relocation
 
 - **Heuristic file attribution.** A bare `:N` reference inherits the last file named in a `file:line` reference in
@@ -65,8 +64,6 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 - **SKIPPED rows** were read at another revision (`4f69524b`, `v0.8.1`), or are the renderer's
   `dash_renderer.dev.js`, which is not canopy's.
 - **A file the diff does not name** is unchanged between the two commits, so its references read UNCHANGED.
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **TOUCHED would mean** that a hunk of the diff overlapped the cited lines; no reference was.
 
 ## What Phase 16 read by hand
@@ -85,3 +82,6 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 - **The merge against `v0.9.0`** (`bd001153`): `src/` differs in two version strings, and `juniper_canopy/__init__.py`
   holds a third; `pyproject.toml` differs in its version, two floors and a ceiling, `conf/requirements_ci.txt` in test
   tooling, and `requirements.lock` in 12 server-side pins, dash staying at 4.4.1.
+./reports/e2e-canopy-2026-09-02/phase16-port/README.md
+
+ HEAD

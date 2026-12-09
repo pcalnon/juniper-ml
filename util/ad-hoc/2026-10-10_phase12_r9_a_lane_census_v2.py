@@ -23,7 +23,6 @@ from pathlib import Path
 
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 SCR = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
 ML_REVS = ["2c7fdd57", "cb8f792c", "2df398ec", "edf8984a", "3e755469", "2a69b817"]
 CANOPY_REVS = ["25c5c887", "4f69524b", "ce78e0de", "a1a0f13c"]
@@ -55,3 +54,5 @@ for lane in ("lane12R8A.KEhEbh", "lane12R8B.h5n4yT"):
     for p in files:
         if p.parent == root or p.parent.name == "bin":
             print("   top/bin", p.relative_to(root), "->", known.get(blob(p.read_bytes()), "UNKNOWN"))
+
+

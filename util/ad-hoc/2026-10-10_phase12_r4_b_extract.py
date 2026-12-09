@@ -17,7 +17,6 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 OUT = "/tmp/tmp.ejIeInSlRr"
 REVS = {"c25": "25c5c887", "c4f": "4f69524b", "v081": "v0.8.1", "v080": "v0.8.0", "v070": "v0.7.0"}
 PATHS = [
@@ -41,3 +40,5 @@ for tag, rev in REVS.items():
             fh.write(r.stdout)
         print(tag, p, len(r.stdout.splitlines()))
 sys.exit(0)
+
+

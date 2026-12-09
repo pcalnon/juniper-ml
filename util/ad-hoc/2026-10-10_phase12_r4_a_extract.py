@@ -19,7 +19,6 @@ import sys
 from pathlib import Path
 
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 dest, commit, *paths = sys.argv[1:]
 for p in paths:

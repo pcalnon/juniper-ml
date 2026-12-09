@@ -19,7 +19,6 @@ from pathlib import Path
 SP = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 ARCH = {
     "lane12R3A.LICwzA": {f"bin/{n}" for n in ["cadence_periods.py", "census_peek.py", "cmp_archive.py", "cmp_replay.py", "extract.py", "handler_gate.py", "inflight.py", "inj_dump.py", "inj_summary.py", "prescreen_all.py", "req_window.py", "shape.py"]},
     "tmp.ARbJPNm0rf": {f"bin/{n}" for n in ["extract_probes.py", "inj.py", "periods.py", "reverse_r2_edits.py"]},
@@ -52,3 +51,5 @@ for lane, archived in ARCH.items():
         s = gitsha(f.read_bytes())
         where = ml.get(s) or cn.get(s) or "NOT A REPO/CANOPY BLOB"
         print(f"{lane}/{rel}: {where}")
+
+

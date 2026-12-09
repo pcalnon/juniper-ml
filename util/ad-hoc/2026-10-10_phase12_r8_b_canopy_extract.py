@@ -15,7 +15,6 @@ import subprocess
 from pathlib import Path
 
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = Path(__file__).resolve().parent.parent / "canopy"
 FILES = [
     "src/frontend/dashboard_manager.py",
@@ -39,3 +38,5 @@ for rev in ("25c5c887", "4f69524b"):
             print(rev, f, len(r.stdout.splitlines()))
         else:
             print(rev, f, "MISSING")
+
+

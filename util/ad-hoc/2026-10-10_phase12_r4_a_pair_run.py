@@ -21,7 +21,6 @@ from pathlib import Path
 
 S = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R4A.B86lgL")
 W = Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 E = W / "reports/e2e-canopy-2026-09-02/pacer-merged-live"
 VERB = S / "verbatim"
 FIX = S / "rebuild/util/ad-hoc"
@@ -51,3 +50,5 @@ for suffix, args in CASES.items():
     print(f"{suffix:28s} exit {outs[0][0]}/{outs[1][0]} stdout {len(outs[0][1])}B stderr {len(outs[0][2])}B identical={same}")
     if outs[0][2].strip():
         print("   stderr tail:", outs[0][2].strip()[-200:])
+
+

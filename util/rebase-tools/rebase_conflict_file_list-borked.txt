@@ -1,0 +1,302 @@
+./util/ad-hoc/2026-10-10_phase12_r5_b_cadence_stats.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_cadence_stats.py
+21:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_cadence_stats.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_cadence_stats.py"
+sed -i "s/21:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_cadence_stats.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_dir_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_dir_census.py
+25:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_dir_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_dir_census.py"
+sed -i "s/25:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_dir_census.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_archive.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_cmp_archive.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_cmp_archive.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_archive.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_archive.py"
+./util/ad-hoc/2026-10-10_phase12_r2_b_cx.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r2_b_cx.py
+17:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r2_b_cx.py//g" "./util/ad-hoc/2026-10-10_phase12_r2_b_cx.py"
+sed -i "s/17:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r2_b_cx.py"
+./util/ad-hoc/2026-10-10_phase12_r5_a_extract_ml.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_extract_ml.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_extract_ml.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_extract_ml.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_extract_ml.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_pair_run.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_pair_run.py
+24:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_pair_run.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_pair_run.py"
+sed -i "s/24:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_pair_run.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_prescreen_all.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_prescreen_all.py
+24:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_prescreen_all.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_prescreen_all.py"
+sed -i "s/24:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_prescreen_all.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_peek_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_peek_census.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_peek_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_peek_census.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_peek_census.py"
+./util/ad-hoc/2026-10-10_phase12_r3_b_extract_probes.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r3_b_extract_probes.py
+18:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r3_b_extract_probes.py//g" "./util/ad-hoc/2026-10-10_phase12_r3_b_extract_probes.py"
+sed -i "s/18:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r3_b_extract_probes.py"
+./util/ad-hoc/2026-10-10_phase12_r8_b_canopy_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_canopy_extract.py
+18:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_canopy_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_canopy_extract.py"
+sed -i "s/18:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_canopy_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_lane_census.py
+26:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_lane_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census.py"
+sed -i "s/26:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_canopy_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_canopy_extract.py
+24:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_canopy_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_canopy_extract.py"
+sed -i "s/24:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_canopy_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_pair_runs.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_pair_runs.py
+27:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_pair_runs.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_pair_runs.py"
+sed -i "s/27:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_pair_runs.py"
+./util/ad-hoc/2026-10-10_phase12_r6_a_cmp_archive.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r6_a_cmp_archive.py
+21:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r6_a_cmp_archive.py//g" "./util/ad-hoc/2026-10-10_phase12_r6_a_cmp_archive.py"
+sed -i "s/21:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r6_a_cmp_archive.py"
+./util/ad-hoc/2026-10-10_phase12_r4_b_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_extract.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_extract.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_cmp_reports.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_cmp_reports.py
+27:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_cmp_reports.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_cmp_reports.py"
+sed -i "s/27:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_cmp_reports.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_canopy_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_canopy_extract.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_canopy_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_canopy_extract.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_canopy_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r7_b_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_extract.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_extract.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_census_req.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_census_req.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_census_req.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_census_req.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_census_req.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_lane_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_lane_census.py
+26:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_lane_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_lane_census.py"
+sed -i "s/26:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_lane_census.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_pair_r7.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_pair_r7.py
+28:<<<<<<< HEAD
+41:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_pair_r7.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_pair_r7.py"
+sed -i "s/28:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_pair_r7.py"
+sed -i "s/41:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_pair_r7.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_extract_canopy.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract_canopy.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract_canopy.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract_canopy.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract_canopy.py"
+./util/ad-hoc/2026-10-10_phase12_r6_a_lane_file_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r6_a_lane_file_census.py
+25:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r6_a_lane_file_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r6_a_lane_file_census.py"
+sed -i "s/25:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r6_a_lane_file_census.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census_v2.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_lane_census_v2.py
+26:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_lane_census_v2.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census_v2.py"
+sed -i "s/26:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_lane_census_v2.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_lane_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_lane_census.py
+34:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_lane_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_lane_census.py"
+sed -i "s/34:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_lane_census.py"
+./util/ad-hoc/2026-10-10_phase12_r4_b_prescreen_lanes.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_prescreen_lanes.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_prescreen_lanes.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_prescreen_lanes.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_prescreen_lanes.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r2.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_rebuild_r2.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_rebuild_r2.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r2.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r2.py"
+./util/ad-hoc/2026-10-10_phase12_r7_b_f055_probe.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_f055_probe.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_f055_probe.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_f055_probe.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_f055_probe.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_extract.py
+25:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_extract.py"
+sed -i "s/25:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r7_b_mc07_probe.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_mc07_probe.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_mc07_probe.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_mc07_probe.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_mc07_probe.py"
+./util/ad-hoc/2026-10-10_phase12_r8_b_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_extract.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_extract.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r7_b_census_probe.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_census_probe.py
+28:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_b_census_probe.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_census_probe.py"
+sed -i "s/28:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_b_census_probe.py"
+./util/ad-hoc/2026-10-10_phase12_r5_a_extract_canopy.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_extract_canopy.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_extract_canopy.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_extract_canopy.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_extract_canopy.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_prescreen_r4.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_prescreen_r4.py
+21:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_prescreen_r4.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_prescreen_r4.py"
+sed -i "s/21:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_prescreen_r4.py"
+./util/ad-hoc/2026-10-10_phase12_r6_b_cgrep.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r6_b_cgrep.py
+29:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r6_b_cgrep.py//g" "./util/ad-hoc/2026-10-10_phase12_r6_b_cgrep.py"
+sed -i "s/29:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r6_b_cgrep.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_peek_cadence.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_peek_cadence.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_peek_cadence.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_peek_cadence.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_peek_cadence.py"
+./util/ad-hoc/2026-10-10_phase12_r4_b_extract_census.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_extract_census.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_b_extract_census.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_extract_census.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_b_extract_census.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_extract_evidence.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_extract_evidence.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_extract_evidence.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_extract_evidence.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_extract_evidence.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_canopy_blobs.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_canopy_blobs.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_canopy_blobs.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_canopy_blobs.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_canopy_blobs.py"
+./util/ad-hoc/2026-10-10_phase12_r9_b_inj.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_inj.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_inj.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_inj.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_inj.py"
+./util/ad-hoc/2026-10-10_phase12_r5_a_prescreen_changed.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_prescreen_changed.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_a_prescreen_changed.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_prescreen_changed.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_a_prescreen_changed.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_prescreen_changed.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_prescreen_changed.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_prescreen_changed.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_prescreen_changed.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_prescreen_changed.py"
+./util/ad-hoc/2026-10-10_phase12_r8_b_demo_epoch_rate.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_demo_epoch_rate.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_b_demo_epoch_rate.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_demo_epoch_rate.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_b_demo_epoch_rate.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_census_props.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_census_props.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_census_props.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_census_props.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_census_props.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_reports_r8.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_cmp_reports_r8.py
+37:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_cmp_reports_r8.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_reports_r8.py"
+sed -i "s/37:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_cmp_reports_r8.py"
+./util/ad-hoc/2026-10-10_phase12_r9_b_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_extract.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_extract.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_replay.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_replay.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_replay.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_replay.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_replay.py"
+./util/ad-hoc/2026-10-10_phase12_r9_a_prescreen_changed.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_prescreen_changed.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_a_prescreen_changed.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_prescreen_changed.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_a_prescreen_changed.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_extract_canopy.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_extract_canopy.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_extract_canopy.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_extract_canopy.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_extract_canopy.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_extract.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_extract.py
+19:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_extract.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_extract.py"
+sed -i "s/19:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_extract.py"
+./util/ad-hoc/2026-10-10_phase12_r9_b_latency_json.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_latency_json.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r9_b_latency_json.py//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_latency_json.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r9_b_latency_json.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_unarchived.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_unarchived.py
+22:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_unarchived.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_unarchived.py"
+sed -i "s/22:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_unarchived.py"
+./util/ad-hoc/2026-10-10_phase12_r8_a_find_tool_runs.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_find_tool_runs.py
+25:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r8_a_find_tool_runs.py//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_find_tool_runs.py"
+sed -i "s/25:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r8_a_find_tool_runs.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_transcripts.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_cmp_transcripts.py
+24:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_cmp_transcripts.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_transcripts.py"
+sed -i "s/24:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_transcripts.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_extract2.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract2.py
+20:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_extract2.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract2.py"
+sed -i "s/20:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_extract2.py"
+./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_archived.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_cmp_archived.py
+23:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r7_a_cmp_archived.py//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_archived.py"
+sed -i "s/23:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r7_a_cmp_archived.py"
+./util/ad-hoc/2026-10-10_phase12_r5_b_triage_run.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_triage_run.py
+21:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r5_b_triage_run.py//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_triage_run.py"
+sed -i "s/21:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r5_b_triage_run.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r3.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_rebuild_r3.py
+26:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_rebuild_r3.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r3.py"
+sed -i "s/26:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r3.py"
+./util/ad-hoc/2026-10-10_phase12_r4_a_r3b_copies.py
+.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_r3b_copies.py
+18:<<<<<<< HEAD
+sed -i "s/.\/util\/ad-hoc\/2026-10-10_phase12_r4_a_r3b_copies.py//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_r3b_copies.py"
+sed -i "s/18:<<<<<<< HEAD//g" "./util/ad-hoc/2026-10-10_phase12_r4_a_r3b_copies.py"

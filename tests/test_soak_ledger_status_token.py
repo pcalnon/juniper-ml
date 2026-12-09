@@ -268,3 +268,5 @@ class TerminalPrefixesMatchTheSpendControl(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+./tests/test_soak_ledger_status_token.py
+182:            bad.write_text("<<<<<<< HEAD\nnot json\n", encoding="utf-8")

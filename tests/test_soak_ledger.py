@@ -950,3 +950,5 @@ class RescoreSourceRecovered(unittest.TestCase):
         before = sl.analyse(self._rows(24, 11, 0))["sessions"]
         after = sl.analyse(self._rows(24, 11, 9))["sessions"]
         self.assertEqual(before, after)
+./tests/test_soak_ledger.py
+372:            p.write_text("<<<<<<< HEAD\nnot json\n", encoding="utf-8")

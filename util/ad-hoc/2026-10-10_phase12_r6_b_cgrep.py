@@ -26,7 +26,6 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 cmd = sys.argv[1]
 if cmd == "grep":
     rev, pat = sys.argv[2], sys.argv[3]
@@ -60,3 +59,5 @@ elif cmd == "show":
 elif cmd == "revparse":
     r = subprocess.run(["git", "-C", C, "rev-parse", "--verify", sys.argv[2] + "^{commit}"], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr.strip())
+
+

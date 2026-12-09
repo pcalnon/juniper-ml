@@ -20,7 +20,6 @@ from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrit
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
 CAN = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 OUT = os.path.join(SCR, "canopy")
 os.makedirs(OUT, exist_ok=True)
 

@@ -21,8 +21,6 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
-
 
 def main():
     dest, rev = sys.argv[1], sys.argv[2]
@@ -40,3 +38,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

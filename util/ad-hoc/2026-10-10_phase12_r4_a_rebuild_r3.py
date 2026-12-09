@@ -24,7 +24,6 @@ from pathlib import Path
 
 S = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R4A.B86lgL")
 W = Path.home() + "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 RB = S / "rebuild"
 AD = RB / "util" / "ad-hoc"
 VERB = S / "verbatim"
@@ -67,3 +66,5 @@ if step in ("compare", "all"):
             diff.append(c.name)
     extra = sorted(set(f.name for f in AD.glob("2026-10-10_phase12_r3_*.py")) - set(c.name for c in committed))
     print(f"committed {len(committed)}; identical {len(same)}; differ {diff}; missing {missing}; extra {extra}")
+
+

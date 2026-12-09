@@ -4634,9 +4634,7 @@ of the picture, and the controls are simply dead.
 Filed with "(new, P1)" before its dash, this header escaped `e2e_finding_triage.py` until Phase 16, so every count before it left the finding out (Phase 16, "Two Phase 1 findings no count had included"); it is F-CANOPY-048's defect, filed first, so counting it is a re-count.
 F-CANOPY-048 met the same controls again on 2026-09-08, and Phase 7 located the mechanism, a two-callback cycle that holds `update_replay_ui` and the controls' callback in `requested`, which is this finding's zero requests; canopy#658 merged the two, and Phase 7's live check found every control reaching the wire and M-METRICS-11, -12, -14, -15, -16 and -18 passing.
 Play advanced only once canopy#670 fixed F-CANOPY-054, M-METRICS-13 passing in Phase 8. F-CANOPY-048 rated the same defect P2; this entry keeps the P1 it was filed with.
-The evidence is on
-the wire, not inferred:
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
+The evidence is on the wire, not inferred:
 
 | probe                                                          | result                                                                                                                                            |
 |----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -9479,7 +9477,6 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   says the path costs at most one response. With nothing unacknowledged, a selection costs about one round trip on a
   page without a live metrics stream, as canopy says; on a page with one, by the source, it drops the view's history whatever the pacer's state (F-CANOPY-072).
 - **Status 2026-10-19: FIXED by canopy#731 (Phase 12).** The guard is gone, and nothing is left for an evicted
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
   request's completion to release: the feeder's only Input is `metrics-store-request`, written by a clientside
   pacer once the ack has caught up or the request is past its stale bound, and the display mode is State of the
   feeder and an Input of the pacer, compared by value. The gate is again the lane's only writer of `disabled`,
@@ -13450,7 +13447,6 @@ New items:
     (`2026-10-10_pacer_census_totals.py` on the five census transcripts), and they reproduce the 2026-10-10 figures.
   - **canopy source:** the canopy lines the 2026-10-10 text cites were mapped to `afed03f0` through the diff from
     `25c5c887` by `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py` (`reports/e2e-canopy-2026-09-02/phase16-port/`).
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     - The relocator emits 136 rows for canopy line references: 43 MOVED, 61 UNCHANGED, 20 SKIPPED (read at another
       revision, or the renderer's) and 12 NOFILE (a bare reference with no `file:line` reference before it in its
       paragraph); 15 more rows are the legs' and the trio's ports. Its first version wrote no row for a NOFILE
@@ -13467,7 +13463,6 @@ New items:
     - Its file attribution is heuristic, so the rows were read by hand. By that reading the 133 are 99 at the merge
       (37 moved, 62 unchanged), 19 read at another commit or tag, and 15 in the renderer (round 1, Lane 16P-A), and
       none lies in a changed hunk.
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     - `dashboard_manager.py`'s cited sites moved by +2 to +16 lines (canopy#760, #761), and the manual's by +4 past
     `:161` → `:196`; `:89` rewritten, adding the checkout's `tmp/juniper-e2e`, the legacy `/tmp/juniper-e2e` and, when
     `TMPDIR` is set, `$TMPDIR/juniper-e2e` to its roots), `util/isolated_stack.bash` (`:60-66` → `:63-69`; `:79-81` →

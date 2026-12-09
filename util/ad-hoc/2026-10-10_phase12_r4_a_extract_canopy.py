@@ -19,7 +19,6 @@ import sys
 from pathlib import Path
 
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 dest, rev, *paths = sys.argv[1:]
 for p in paths:
@@ -31,3 +30,5 @@ for p in paths:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(r.stdout)
     print(f"{rev}:{p} -> {target} ({len(r.stdout)} bytes, {r.stdout.count(b'\n')} lines)")
+
+

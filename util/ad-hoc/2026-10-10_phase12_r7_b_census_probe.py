@@ -25,7 +25,6 @@ from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrit
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 BASE = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 FILES = [
     "f058-census-demo-training-merge-25c5c887.json",
@@ -64,3 +63,5 @@ for fn in FILES:
     raw = r.stdout.decode("utf-8", "replace")
     for needle in ("ws-metrics-buffer", "append_ws", "metrics-panel-metrics-store", "loss-plot", "extendTraces", "metrics_live"):
         print(f"  count {needle!r}:", raw.count(needle))
+
+

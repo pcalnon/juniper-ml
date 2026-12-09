@@ -19,7 +19,6 @@ from collections import Counter
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
->>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 D = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 for name in sys.argv[1:]:
     doc = json.loads(subprocess.run(["git", "-C", WT, "show", f"7942895d:{D}{name}"], capture_output=True, check=True).stdout)
@@ -36,3 +35,5 @@ for name in sys.argv[1:]:
     print("shapes", shapes.most_common(10))
     print("baseline", doc["baseline"])
     print("idle", doc["idle"])
+
+
