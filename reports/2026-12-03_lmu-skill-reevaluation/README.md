@@ -7,20 +7,30 @@ Evidence for the arc planned in
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
-(below), and its lines LD, L0, L1 (part 1) and L3 have landed. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+(below), and its lines LD, L0, L1 (parts 1 to 3), L2 (part A) and L3 have landed, with line L4's reference environments
+(step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.2. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
 ## The Phase-1 pre-registration
 
 | Path | What it is |
 | --- | --- |
-| `preregistration_phase1.md` | v1.0: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds proposed under Q6 for the Overtoad to ratify |
-| `preregistration_phase1.sha256` | Its sha256, the constant every LD, L0 and L1 script checks (its PR-0.3, PR-8.1) |
+| `preregistration_phase1.md` | v1.2 (sha256 prefix `0058f770`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05 and 2026-12-08: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds under Q6 (PR-1.3), ratified by the Overtoad on 2026-12-04 and amended by the rulings since |
+| `preregistration_phase1.sha256` | Its sha256 (v1.2's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's V4, L4's environments and L4's comparisons (its PR-0.3, PR-8.1) |
 | `preregistration_phase1_log.md` | Its ratification and deviation log, kept outside the hashed file |
 | `validation/prereg_round1_record.md` | Review round 1: three lanes (PS statistics, PF fidelity and completeness, PT facts) on v0.1; 86 findings and the editor's merge into v0.2 |
 | `validation/prereg_round2_record.md` | The second look: two lanes (S2, F2) on v0.2; 32 findings and the merge into v1.0 |
+| `validation/prereg_v1_1_record.md` | v1.1's review record: the one-lane fidelity review of the FINAL (0 BLOCKER, 1 MAJOR, 5 MINOR, 11 NIT; 22 fixes) and the pre-push check of the landing pull request |
 | `validation/frozen/prereg_v0_1.md`, `validation/frozen/prereg_v0_2.md` | The exact versions each round reviewed (sha256 prefixes `bf3d7d41`, `53afc9c1`) |
+| `validation/frozen/prereg_v1_0.md` | v1.0 as pushed on 2026-12-03 (sha256 prefix `8f161232`), frozen when v1.1 replaced it |
+| `validation/prereg_v1_2_record.md` | v1.2's review record: the one-lane fidelity review of the DRAFT (0 BLOCKER, 1 MAJOR, 4 MINOR, 7 NIT; 17 fixes) and the pre-push check of the landing pull request |
+| `validation/frozen/prereg_v1_1.md` | v1.1 as pushed on 2026-12-07 (sha256 prefix `705b5d9e`), frozen when v1.2 replaced it |
+| `validation/frozen/prereg_v1_2_draft.md` | The DRAFT of v1.2 that its fidelity review read (sha256 prefix `8173b227`); the review's 7 fixes to it give v1.2 |
+| `validation/frozen/prereg_v1_1_final.md` | The FINAL of v1.1 that its fidelity review read (sha256 prefix `fb054b64`); the review's 16 fixes to it give v1.1 |
 | `validation/prereg-r1/`, `validation/prereg-r2/` | Each lane's findings and text fixes, the orchestrator's decisions (`DECISIONS.txt`), the editor's and the hand merges |
+| `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks (`lane-V11/`); the drafter's change table, the candidate texts the Overtoad was shown and the moved numbers (`drafter/`); and the landing's reviewed plan change list, the scripts that applied it, moved the scripts' constants and appended the log row, and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
+| `validation/prereg-v1_2-review/` | The v1.2 fidelity review's findings and fixes (`lane-V12/`); the drafter's change table, plan change list and log row (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
+| `validation/prereg-v1_2-rulings/` | The candidate texts (`RULINGS_NEEDED.txt`, items R1 to R12, with the counts each moves) the Overtoad ruled on at 2026-12-08T04:30:09Z, after line L1's part 3 (the log's four rows of that time), and a `SHA256SUMS`; v1.2 carries the rulings |
 
 ## `infra/` -- the pinned environment every in-process run uses
 
@@ -45,7 +55,43 @@ L4 compares against (the plan's Part 9; owner ruling Q1: uv virtual environments
 change): K1, keras-lmu 0.9.0 on TensorFlow 2.19.1 at Python 3.12; K2, the HiPPO and S4 matrices code (`state-spaces/s4`
 at `e757cef5`) with torch on CPU; K3, nengolib 0.5.2 at Python 3.8 (it runs, but outside its declared Pythons). K0, the
 paper's own code, was fetched and is read, not run. `util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py --verify --smoke`
-checks them against this record, and `--rebuild` recreates them. No comparison has run yet.
+checks them against this record, and `--rebuild` recreates them. The comparisons that use them are in `l4/comparisons/` and the paper-alone reference K5 in `l4/k5/` (below). The record was re-recorded
+under the pre-registration's v1.1 on 2026-12-07 (`--build record`, no rebuild: only the pre-registration, the script's
+and the plan's sha256, the times and the disk count changed; the freeze files are byte-identical; `--verify` passes;
+`validation/prereg_v1_1_record.md`), and under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`).
+
+## `l4/comparisons/` -- line L4, comparisons C1 to C4 and C6 against known-good implementations
+
+The evidence of
+[`notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md`](../../notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md):
+the decision rules (`decision_rules.md`), written before any comparison ran, with addendum 1 (before C3 ran), addendum 2
+(K5's mapping, before any K5 output was compared) and addendum 3 (post hoc, after the result review: C3 graded per
+memory column on a window set as PR-6.3 grades a trajectory, and PR-6.4 read at the study's operating points only; the
+note gives each version's sha256); one JSON per comparison (`c6_operational.json` with its table
+`c6_operational.md`, `c2_discretization.json`, `c4_capacity.json`, `c1_matrices.json`, `c3_trajectories.json`); the K5
+legs of C1 and C3 (`c1_k5.json`, `c3_k5.json`); and `SHA256SUMS`. Every output records the pre-registration's v1.1
+sha256, the decision rules' sha256 it ran under, `activate()`'s record of the pins and each reference's versions as its
+own interpreter reported them. The outcomes: C1 PASS; C2 FAIL at d 24 and d 32; C3 FAIL (d 24 and d 32, and per memory column d 16 at the study's theta 5 and 21); C4's calibration
+PASS (Figure 3 reproduced to 2e-5); C6 PASS (70 cells, 157 verified locators). C5 is line L5's (Phase 2). The scripts are
+the eight `util/ad-hoc/2026-12-07_lmu_reeval_l4_*.py` (K5's module among them); the arrays exchanged with the reference
+processes stay under `tmp/reeval/l4/compare/xfer/` and, for the editor's re-runs, `tmp/reeval/l4/editor/rerun/xfer/`,
+not committed. C3, the K5 legs and C6 were re-run on 2026-12-08 after the result review: every value the earlier
+outputs held reproduced bit for bit. The result review (three lanes, HIGH rigor) is in `validation/l4c-review/`: each
+lane's findings and text fixes, lane R3's audit of K5's author's transcript (`k5_tool_calls.json`,
+`k5_access_audit.txt`) and a `SHA256SUMS` (each file the lane's own, but for one quotation put in a code span so that the
+doc-link check passes); the note's Validation record gives every finding's disposition.
+
+## `l4/k5/` -- reference K5, the LMU memory written from the paper alone
+
+`k5_statement.md` (equations (2) to (4) of the paper, each tied to its page; the exact zero-order hold, computed in
+mpmath at 60 and 100 digits and rounded to float64, without scipy; the two drive conventions on irregular gaps and their
+DC group delays; the self-tests; and the independence record), `selftest.json` (10 tests and 625 criteria, all passed,
+with the module's sha256) and `SHA256SUMS`. The module is `util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py`,
+written by an agent that opened only its brief, the paper, the scripts' header convention and numerical documentation; the result review's lane R3
+audited its transcript (`validation/l4c-review/lane-R3/`). The statement's independence record was edited after the
+comparisons first used it (three quotations of the memory index put in code spans, so that the doc-link check passes,
+and two sentences corrected: the review's R3-1 to R3-3), which moved its sha256 from `554ab039` to `34e5bf62`; the K5
+legs and C6 were re-run to record the new value.
 
 ## `ld/` -- line LD, the dataset audit
 
@@ -72,7 +118,7 @@ Its result review (one lane) is in `validation/l3-review/`: findings, fixes, and
 computation and V6 ablation. V4's own review (one lane) is in `validation/l3v4-review/`: findings, fixes, and the
 reviewer's exact-eigenvalue, DEFECT-count and d 32 re-derivations.
 
-## `l1/` -- line L1, the literature review (parts 1 and 2)
+## `l1/` -- line L1, the literature review (parts 1 to 3)
 
 The evidence of
 [`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
@@ -81,10 +127,44 @@ raw, its sha256, excerpts of at most 50 words, the screen grades and the mapped 
 identity check and the verify report. Raw source texts stay outside git. Part 2 (2026-12-04) adds the sources part 1's
 review found missing, a second snowballing round, the check of the pre-registration's proposed Q6 values against
 sources (`q6_values_check.md` and `.json`) and the determinability counts (`determinability.json`: whether each
-plausible effect size and each E5 row could be computed, counts only, under both readings of the screen's grading
-unit; the Overtoad ruled per claim on 2026-12-04). Neither part computes a plausible effect size or an E5 verdict; the
-note's Part 9 lists what a part 3 must do first. The result reviews (two lanes each) are in `validation/l1-review/`
-(part 1) and `validation/l1-review-p2/` (part 2).
+plausible effect size and each E5 row could be computed, counts only). Part 3 (2026-12-07), bound by the
+pre-registration's v1.1 and by its own protocol (`protocol_part3.md`, written before any grade changed), regrades the
+catalog under v1.1's rulings (`regrade_part3.json`: every grade, mapping and cell that changed, with the ruling and the
+protocol rule), seeks the records kept and never sought and the reports not retrieved, and continues the snowballing:
+183 review sources, 94 of them part 3's; `determinability.json` gives v1.1's counts first and part 2's readings as
+records. Part 3's result review (2026-12-08) mapped one source's two effects, regraded three sources as like sources are
+graded, kept the sign of every squared correlation and labeled post hoc every change made after counts had been read:
+the outputs carry the edited catalog, and `determinability.json`'s `review3_counts_both_ways` keeps part 3's counts as
+delivered beside it (written after each build by `util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py`, before
+the verify run and `SHA256SUMS`). No part computes a plausible effect size or an E5 verdict; the note's Part 9 lists the
+readings the Overtoad must rule first. The result reviews (two lanes each) are in `validation/l1-review/` (part 1),
+`validation/l1-review-p2/` (part 2) and `validation/l1-review-p3/` (part 3: each lane's findings and text fixes, with a
+`SHA256SUMS`).
+
+## `l2/` -- line L2, best practices and gap analysis (part A)
+
+The evidence of
+[`notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`](../../notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md),
+whose part A rules the metrics and tests L5's pre-registration waits for (its Part D4), each size-checked on synthetic
+data only (no study data was read): the decision rules DR-1 to DR-10, written before any size result existed (DR-10 while runs A and B ran)
+(`d4_decision_rules.md`); every ruling as a record, with its sources, evidence strength and size-check pointer
+(`d4_rulings.json`); the size checks' tables (`size_tables.md`, generated from `sims/size_summary.json` and
+`d4_rulings.json`); and `sims/`, the simulation summaries (the fixed-b critical-value table, the calibration run's
+centers, return runs A and B, the volatility-truth run, the two U3 runs, the two model-confidence-set runs and the two
+U1 probes), with `size_summary.json`, their pooling under the decision rules. The return and U3 runs' summaries
+name their raw per-repetition files with each file's sha256; those files stay under `tmp/reeval/l2/sim/`, not
+committed, and the other summaries name none.
+`sources_catalog.json` holds the line's 16 sources (13 fetched raw; every DOI resolved against Crossref's record, every
+excerpt found in its source's extraction) and the 9 line-L1 claims it cites by key, and `sources_verify_report.txt` is
+the verification's report (no failure). `crosscheck_env.json` and `crosscheck_venv.json` recompute the machinery by
+independent implementations (41 checks in the pinned environment and 45 against statsmodels and arch in an isolated
+one, none failed), and `repro_check.json` runs the scripts against the stored runs (eight recomputations, all
+identical). `SHA256SUMS` and `outputs_manifest.json` give every output's sha256; every output that records the
+pre-registration's sha256 records v1.0's, as computed. The scripts are the nine `util/ad-hoc/2026-12-04_lmu_reeval_l2_*.py`
+(the note's Part D4.10 gives each one's role and sha256; four of them held v1.1's sha256 from the pull request that
+landed it, and hold v1.2's from the pull request that lands v1.2). The result review (lanes S and R, then one lane checking the editor's pass) is in `validation/l2a-review/`:
+each lane's findings, fixes and report, the check's findings and fixes, the editor's record and the line's
+decision-rule freeze lines.
 
 ## `l0/` -- line L0, the implementation audit
 
