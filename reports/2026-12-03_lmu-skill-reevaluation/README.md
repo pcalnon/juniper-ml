@@ -31,6 +31,7 @@ Part 4.4 gives the rules).
 | `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks (`lane-V11/`); the drafter's change table, the candidate texts the Overtoad was shown and the moved numbers (`drafter/`); and the landing's reviewed plan change list, the scripts that applied it, moved the scripts' constants and appended the log row, and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-review/` | The v1.2 fidelity review's findings and fixes (`lane-V12/`); the drafter's change table, plan change list and log row (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-rulings/` | The candidate texts (`RULINGS_NEEDED.txt`, items R1 to R12, with the counts each moves) the Overtoad ruled on at 2026-12-08T04:30:09Z, after line L1's part 3 (the log's four rows of that time), and a `SHA256SUMS`; v1.2 carries the rulings |
+| `validation/prereg-v1_3-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-10T22:53:54Z, after line L1's part 4 (the log's four rows of that time): `RULINGS_NEEDED.txt` (items Q1 to Q6 before any PES value, S1 to S10 for the stopping rule's accounting, with the counts each moves) and `proposed_prereg_note_part4.txt` (part 4's readings p4-a to p4-j, the texts S1 to S10 name), and a `SHA256SUMS`; v1.3 is to carry the rulings |
 
 ## `infra/` -- the pinned environment every in-process run uses
 
