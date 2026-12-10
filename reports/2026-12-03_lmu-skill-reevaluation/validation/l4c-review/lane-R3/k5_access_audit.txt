@@ -1,0 +1,105 @@
+K5 author transcript (agent-a12c7ae0c9b2eb70e.jsonl): every tool call judged against tmp/reeval/briefs/L4_K5.md's allow-list.
+Categories reviewed by hand against each call's input and result; path tokens checked automatically (p14_allowlist_audit.py).
+
+#1   23:00:43 Bash       brief: ls -la of the brief file only; date
+#2   23:00:43 Read       brief: Read in full
+#3   23:09:11 Bash       own scratch: mkdir + ls of tmp/reeval/l4/k5 only
+#4   23:09:16 Bash       REFUSED by the worktree guard (nothing ran)   [path tokens outside allow-list: ['/LOG.md', '/paper_layout.txt']]
+#5   23:09:22 Write      own scratch: wrote s01_extract.bash   [path tokens outside allow-list: ['/../../../', '/LOG.md', '/paper_layout.txt', '/papers/NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf', '/usr/bin/env']]
+#6   23:09:23 Bash       paper: pdftotext -layout of the unannotated PDF, sha256sum, pdftotext -v
+#7   23:09:24 Read       paper: Read own extraction paper_layout.txt in full (47152 chars, not truncated)
+#8   23:09:42 Write      own scratch: wrote log.bash   [path tokens outside allow-list: ['/LOG.md', '/usr/bin/env']]
+#9   23:09:46 Write      own scratch: wrote s02_pages.bash   [path tokens outside allow-list: ['/../../../', '/paper_p', '/papers/NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf', '/usr/bin/env']]
+#10  23:09:48 Bash       paper: pdfinfo + per-page pdftotext + grep of own page extractions   [path tokens outside allow-list: ['/Pade/Legendre']]
+#11  23:09:52 Read       README: Read lines 1-619 of 810 (truncated by the Read tool); content has no LMU/recurrence/discretization text
+#12  23:10:01 Bash       check tool --help
+#13  23:10:02 Bash       check tool --help
+#14  23:10:03 Bash       check tool: '--help' treated as a FILE; traceback shows 3 lines of the tool and pathlib source (stdlib)
+#15  23:10:04 Bash       pre-commit run --help
+#16  23:10:12 Bash       own scratch: log line
+#17  23:10:18 Write      own scratch: wrote s03_env_probe.py (mpmath docstrings, timing)
+#18  23:10:20 Bash       docstrings: mpmath expm/workprec/workdps/matrix/mpf/nstr/eig/lu_solve/inverse __doc__; versions
+#19  23:15:26 Write      own scratch: wrote s04_api_probe.py   [path tokens outside allow-list: ['/exponent']]
+#20  23:15:28 Bash       own compute: mpmath API probe, eq. (2) typed from the paper, numpy eigvals
+#21  23:16:24 Write      own scratch: wrote s05_precision_probe.py
+#22  23:16:27 Bash       own compute: 3 background precision probes (d 16/32/64)
+#23  23:17:42 Bash       own scratch: log line
+#24  23:21:19 Bash       own scratch: cat own probe outputs
+#25  23:21:39 Bash       docstrings: numpy.polynomial.legendre.legval __doc__; mpmath man_exp probe
+#26  23:24:43 Write      own scratch: wrote TEST_PLAN.txt (before any test ran)
+#27  23:24:44 Bash       own scratch: log line + sha256sum of own TEST_PLAN
+#28  23:30:58 Write      own module: Write (allowed output)   [path tokens outside allow-list: ['/100-digit', '/720', '/T03b', '/negative/NaN', '/theta', '/usr/bin/env', 'papers/']]
+#29  23:31:44 Edit       own module: Edit
+#30  23:33:38 Write      own scratch: wrote s06_smoke.py
+#31  23:33:40 Bash       own compute: smoke run of own module
+#32  23:34:29 Edit       own module: Edit
+#33  23:34:32 Edit       own module: Edit
+#34  23:35:00 Bash       own scratch: log line   [path tokens outside allow-list: ['/delta', '/max']]
+#35  23:35:55 Write      own scratch: wrote s07_partial.py
+#36  23:35:58 Bash       own compute: partial run (spawn pool failed; stdlib multiprocessing traceback)
+#37  23:36:36 Edit       own module: Edit
+#38  23:36:38 Bash       own compute: partial run (fork)
+#39  23:38:37 Write      own scratch: wrote s08_inspect.py
+#40  23:38:37 Bash       own compute: inspect own partial output
+#41  23:39:29 Write      own scratch: wrote s09_eig64_probe.py
+#42  23:39:31 Bash       REFUSED by the worktree guard ('digits' contains 'git'; nothing ran)
+#43  23:39:37 Write      own scratch: wrote run_bg.bash   [path tokens outside allow-list: ['/../../../', '/usr/bin/env']]
+#44  23:39:37 Bash       own compute: background s09 probe
+#45  23:39:38 Bash       own scratch: log line
+#46  23:39:44 Write      own scratch: wrote s10_checks.bash   [path tokens outside allow-list: ['/../../../', '/usr/bin/env']]
+#47  23:39:45 Bash       check tools run on own module (the four the brief names); pre-commit printed hook names only
+#48  23:41:27 Bash       own compute: flake8 on own module; cat own probe output
+#49  23:44:28 Bash       BLOCKED by the harness (foreground sleep); nothing ran
+#50  23:44:29 ToolSearch harness: ToolSearch select:Monitor (loads a tool schema; no web, MCP or connector call)
+#51  23:44:38 Bash       own compute: background wait loop on own probe output
+#52  23:46:05 Write      own scratch: wrote s11_statement.py   [path tokens outside allow-list: ['/delta', '/theta', 'reports/.../l4/k5/k5_statement.md']]
+#53  23:46:07 Bash       own scratch: cat own probe output
+#54  23:46:24 Edit       own module: Edit
+#55  23:46:26 Edit       own module: Edit
+#56  23:46:28 Bash       check tools run on own module; flake8   [path tokens outside allow-list: ['/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor']]
+#57  23:46:40 Write      own scratch: wrote s12_selftest.bash   [path tokens outside allow-list: ['/../../../', '/LOG.md', '/usr/bin/env']]
+#58  23:46:42 Bash       own compute: recorded selftest (background)
+#59  23:50:07 Write      own scratch: wrote statement_static.md.txt
+#60  23:50:49 Write      own scratch: wrote statement_tail.md.txt (contains the Independence record)
+#61  23:50:54 Edit       own scratch: Edit statement_tail
+#62  23:50:58 Bash       own scratch: log; tail own selftest output; ps ... | grep -c (a count only)
+#63  23:51:18 Bash       own files: British-spelling grep over module and own statement parts
+#64  23:51:28 Monitor    harness: Monitor on own selftest output
+#65  23:51:43 Write      own scratch: wrote s13_check_reports.py   [path tokens outside allow-list: ['reports/', 'tmp/reeval']]
+#66  23:51:54 Edit       own scratch: Edit s13
+#67  23:53:19 Bash       own scratch: tail LOG.md; ps filtered to its own selftest command lines (only its own 5 processes shown)
+#68  23:53:42 Bash       own compute: syntax check + flake8 of own scripts
+#69  23:53:48 Bash       own compute: wait on own selftest output
+#70  23:56:50 Bash       ps count of own selftest processes
+#71  23:57:04 Write      own scratch: wrote s14_golden.py   [path tokens outside allow-list: ['/theta']]
+#72  23:57:08 Edit       own scratch: Edit s11
+#73  23:57:10 Bash       ps count of own selftest processes; tail own output
+#74  23:57:16 Bash       own compute: bounded wait on own selftest output
+#75  00:00:09 Bash       own compute: bounded wait; ps count
+#76  00:02:19 Bash       own outputs: inspect selftest.json
+#77  00:02:25 Bash       own compute: golden appendix from own module
+#78  00:02:55 Bash       own outputs: generate k5_statement.md   [path tokens outside allow-list: ['reports/.../k5_statement.md']]
+#79  00:02:58 Bash       own outputs: awk over own statement
+#80  00:03:11 Edit       own scratch: Edit s11
+#81  00:03:16 Edit       own scratch: Edit s11
+#82  00:03:19 Bash       own outputs: regenerate + awk over own statement
+#83  00:03:31 Edit       own scratch: Edit s11
+#84  00:03:37 Edit       own scratch: Edit s11
+#85  00:03:37 Bash       own outputs: regenerate + grep own statement   [path tokens outside allow-list: ['/bound']]
+#86  00:04:06 Bash       own outputs: grep/head own statement
+#87  00:04:12 Bash       own scratch: sed -i own statement_static; regenerate
+#88  00:04:22 Edit       own scratch: Edit s11
+#89  00:04:22 Edit       own scratch: Edit s13
+#90  00:04:23 Bash       own outputs: regenerate + s13 checks (writes SHA256SUMS)
+#91  00:04:29 Bash       own outputs: grep own statement; two check tools on own outputs
+#92  00:04:36 Read       own scratch: Read statement_tail lines 30-49
+#93  00:04:40 Edit       own scratch: Edit statement_tail
+#94  00:04:42 Bash       own outputs: regenerate + s13; log
+#95  00:04:49 Bash       own outputs: sha256sum module; read module_sha256 from own selftest.json; sha256sum -c and ls -la of own output dir
+#96  00:04:53 Read       own outputs: Read k5_statement.md lines 100-179
+#97  00:05:01 Bash       own scratch: sed -i own statement_static; regenerate; s13; sha256sum -c   [path tokens outside allow-list: ['/The']]
+#98  00:05:20 Bash       own scratch: log line
+#99  00:05:32 Write      own scratch: wrote AGENT_REPORT.txt
+#100 00:05:36 Bash       own scratch: wc; log; ps ... | grep -c (a count only)
+#101 00:05:48 Write      own scratch: rewrote AGENT_REPORT.txt
+#102 00:05:50 Bash       own scratch: wc; pgrep (matched only its own shell)
