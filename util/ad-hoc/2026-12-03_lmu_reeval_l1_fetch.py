@@ -21,6 +21,7 @@ Subcommands (run with ``python -I -B``: fetched bytes are untrusted data, kept u
   crossref DOI                             Crossref metadata (raw JSON kept)
   search ENGINE QUERY --tag TAG            arxiv | openalex | crossref | s2 ; the hit list is kept and logged
   refs WORK --tag TAG / cites WORK --tag   OpenAlex backward / forward snowballing from a work id (W...)
+  refsmissing TAG --tag NEW                part 4: a logged backward set's references its batches missed, singly
   screen TAG --keep I[=KEY],... [--reason I=CODE ...] [--default CODE]   the screening decision for a logged query
 
 A WebFetch tool or a search engine's answer is never a citation (plan Part 6): only ``fetch`` makes a source citable.
@@ -29,6 +30,17 @@ Extended by part 3 (2026-12-07; tmp/reeval/briefs/L1_PART3.md, reports/2026-12-0
 ``cites --page N`` pages through a forward set (OpenAlex, sorted by citations); the screening code ``D-REVIEW`` records a
 review or survey as discovery only (the Overtoad's ruling (m), pre-registration v1.1's PR-5.1), which the build counts
 apart from the exclusions. Nothing else changed.
+
+Extended by part 4 (2026-12-10; tmp/reeval/briefs/L1_PART4.md, reports/2026-12-03_lmu-skill-reevaluation/l1/
+protocol_part4.md, P4-7): ``refs`` no longer drops references silently. Part 3's batch lookup (``_openalex_works``,
+OpenAlex's ``openalex_id`` filter, 50 ids a call) omitted 9 of 302 references in 7 queries (a merged or withdrawn work is
+not returned by the filter). ``refs`` now calls ``_openalex_works_complete``, which runs the same batches, then fetches
+singly every requested id they did not return (OpenAlex redirects a merged work to its new id) and records each outcome;
+the query's log entry carries ``refs_completeness`` (requested, returned by the batches, missing, each single fetch's
+outcome, the ids still unresolved), and the records returned singly join the hit list ``screen`` decides. New:
+``refsmissing TAG --tag NEW`` re-checks a backward set logged through the old path (its saved ``referenced_works``
+against its hits), fetches its missing ids singly and logs them as a query of their own, to be screened like any other.
+``_openalex_works`` is kept unchanged.
 """
 
 from __future__ import annotations
@@ -275,16 +287,96 @@ def _openalex_works(ids: list[str]) -> list[dict[str, Any]]:
     return out
 
 
+def _single_works(ids: list[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Part 4 (P4-7): each id fetched singly from OpenAlex's ``/works/<id>`` (a merged work redirects to its new id).
+    Returns the records found (each with ``requested_as``) and one outcome record per id."""
+    found: list[dict[str, Any]] = []
+    outcomes: list[dict[str, Any]] = []
+    for wid in ids:
+        try:
+            result = C.http_get(f"https://api.openalex.org/works/{wid}")
+        except C.L1Error as exc:
+            outcomes.append({"id": wid, "outcome": "request failed", "detail": str(exc)[:200], "utc": C.utc_now()})
+            continue
+        if result["status"] != 200:
+            outcomes.append({"id": wid, "outcome": f"HTTP {result['status']}", "utc": result["utc"]})
+            continue
+        try:
+            work = json.loads(result["body"])
+        except ValueError:
+            outcomes.append({"id": wid, "outcome": "not JSON", "utc": result["utc"]})
+            continue
+        hits, _ = _hits_openalex(json.dumps({"results": [work]}).encode("utf-8"))
+        if not hits or not hits[0].get("openalex"):
+            outcomes.append({"id": wid, "outcome": "no work record in the answer", "utc": result["utc"]})
+            continue
+        hit = dict(hits[0], requested_as=wid)
+        found.append(hit)
+        same = hit["openalex"] == wid
+        outcomes.append({"id": wid, "outcome": "returned" if same else f"returned as {hit['openalex']} (merged or redirected)", "final_url": result["final_url"], "utc": result["utc"]})
+    return found, outcomes
+
+
+def _openalex_works_complete(ids: list[str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Part 4 (protocol_part4.md P4-7): ``_openalex_works``'s batches, then every requested id they did not return
+    fetched singly, so that no reference is dropped silently. Returns the hits (batch and single) and the completeness
+    record the query's log entry carries."""
+    unique = list(dict.fromkeys(ids))
+    hits = _openalex_works(unique)
+    returned = {h.get("openalex") for h in hits}
+    missing = [wid for wid in unique if wid not in returned]
+    single, outcomes = _single_works(missing)
+    record = {
+        "rule": "protocol_part4.md P4-7: every requested id returned by a batch, or fetched singly with its outcome logged",
+        "requested": len(ids), "requested_unique": len(unique), "returned_by_batches": sum(1 for wid in unique if wid in returned),
+        "missing_from_batches": missing, "single_fetches": outcomes,
+        "returned_singly": sum(1 for o in outcomes if o["outcome"].startswith("returned")),
+        "unresolved": [o["id"] for o in outcomes if not o["outcome"].startswith("returned")],
+    }
+    return hits + single, record
+
+
 def cmd_refs(args: argparse.Namespace) -> int:
     work = json.loads(C.http_get(f"https://api.openalex.org/works/{args.work}")["body"])
     refs = [r.rsplit("/", 1)[-1] for r in work.get("referenced_works", [])]
-    hits = _openalex_works(refs)
+    # Part 4 (P4-7): the batch lookup no longer drops ids silently.
+    hits, completeness = _openalex_works_complete(refs)
     hits.sort(key=lambda h: (h.get("year") or 0, h.get("title") or ""))
-    body = json.dumps({"work": args.work, "title": work.get("title"), "referenced_works": refs, "hits": hits}).encode("utf-8")
+    body = json.dumps({"work": args.work, "title": work.get("title"), "referenced_works": refs, "hits": hits, "refs_completeness": completeness}).encode("utf-8")
     path, digest = _save_search(f"q_{args.tag}.json", body)
-    slim = [{k: h.get(k) for k in ("doi", "openalex", "title", "year", "first_author", "venue", "cited_by") if h.get(k) not in (None, "")} for h in hits]
-    _log_query({"tag": args.tag, "engine": "openalex-references", "query": f"references of {args.work} ({work.get('title')})", "filter": "", "url": f"https://api.openalex.org/works/{args.work}", "utc": C.utc_now(), "status": 200, "n_returned": len(hits), "total_reported": len(refs), "raw_file": C.rel(path), "raw_sha256": digest, "hits": slim})
-    print(f"{args.tag}: {len(hits)} references of {args.work} ({work.get('title')})")
+    slim = [{k: h.get(k) for k in ("doi", "openalex", "title", "year", "first_author", "venue", "cited_by", "requested_as") if h.get(k) not in (None, "")} for h in hits]
+    _log_query({"tag": args.tag, "engine": "openalex-references", "query": f"references of {args.work} ({work.get('title')})", "filter": "", "url": f"https://api.openalex.org/works/{args.work}", "utc": C.utc_now(), "status": 200, "n_returned": len(hits), "total_reported": len(refs), "raw_file": C.rel(path), "raw_sha256": digest, "hits": slim, "refs_completeness": completeness})
+    print(f"{args.tag}: {len(hits)} references of {args.work} ({work.get('title')}); requested {completeness['requested_unique']}, returned by batches {completeness['returned_by_batches']}, missing {len(completeness['missing_from_batches'])}, returned singly {completeness['returned_singly']}, unresolved {len(completeness['unresolved'])}")
+    for outcome in completeness["single_fetches"]:
+        print(f"    single fetch {outcome['id']}: {outcome['outcome']}")
+    _print_hits(slim)
+    return 0
+
+
+def cmd_refs_missing(args: argparse.Namespace) -> int:
+    """Part 4 (P4-7): re-check a backward set logged through the old path. Its saved ``referenced_works`` are compared
+    with its hits; every id the old batches did not return is fetched singly and logged as a query of its own (engine
+    ``openalex-references-missing``), so that ``screen`` can decide each record it returns."""
+    queries = [json.loads(line) for line in (C.SEARCH / "queries.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    entry = [q for q in queries if q["tag"] == args.source_tag and q.get("engine") == "openalex-references"]
+    if not entry:
+        raise SystemExit(f"no logged backward set {args.source_tag}")
+    raw_path = C.REPO / entry[-1]["raw_file"]
+    saved = json.loads(raw_path.read_text(encoding="utf-8"))
+    refs = list(dict.fromkeys(saved.get("referenced_works", [])))
+    returned = {h.get("openalex") for h in saved.get("hits", [])} | {h.get("requested_as") for h in saved.get("hits", [])}
+    missing = [wid for wid in refs if wid not in returned]
+    single, outcomes = _single_works(missing)
+    completeness = {"rule": "protocol_part4.md P4-7, applied to a backward set logged through the old batch path", "source_tag": args.source_tag, "source_raw_sha256": C.sha256_file(raw_path),
+                    "requested_unique": len(refs), "returned_by_old_batches": len(refs) - len(missing), "missing_from_batches": missing, "single_fetches": outcomes,
+                    "returned_singly": sum(1 for o in outcomes if o["outcome"].startswith("returned")), "unresolved": [o["id"] for o in outcomes if not o["outcome"].startswith("returned")]}
+    body = json.dumps({"work": saved.get("work"), "title": saved.get("title"), "source_tag": args.source_tag, "missing": missing, "hits": single, "refs_completeness": completeness}).encode("utf-8")
+    path, digest = _save_search(f"q_{args.tag}.json", body)
+    slim = [{k: h.get(k) for k in ("doi", "openalex", "title", "year", "first_author", "venue", "cited_by", "requested_as") if h.get(k) not in (None, "")} for h in single]
+    _log_query({"tag": args.tag, "engine": "openalex-references-missing", "query": f"references of {saved.get('work')} ({saved.get('title')}) that {args.source_tag}'s batch lookup did not return, fetched singly", "filter": "", "url": "https://api.openalex.org/works/<id> per missing id", "utc": C.utc_now(), "status": 200, "n_returned": len(single), "total_reported": len(missing), "raw_file": C.rel(path), "raw_sha256": digest, "hits": slim, "refs_completeness": completeness})
+    print(f"{args.tag}: {args.source_tag} requested {len(refs)}, its batches returned {len(refs) - len(missing)}, missing {len(missing)}, returned singly {completeness['returned_singly']}, unresolved {len(completeness['unresolved'])}")
+    for outcome in outcomes:
+        print(f"    single fetch {outcome['id']}: {outcome['outcome']}")
     _print_hits(slim)
     return 0
 
@@ -387,6 +479,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("work")
     p.add_argument("--tag", required=True)
     p.set_defaults(func=cmd_refs)
+    # Part 4 (P4-7): a backward set logged through the old batch path, its missing references fetched singly.
+    p = sub.add_parser("refsmissing")
+    p.add_argument("source_tag")
+    p.add_argument("--tag", required=True)
+    p.set_defaults(func=cmd_refs_missing)
     p = sub.add_parser("cites")
     p.add_argument("work")
     p.add_argument("--tag", required=True)

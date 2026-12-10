@@ -37,6 +37,9 @@ Extended by part 3 (2026-12-07; reports/2026-12-03_lmu-skill-reevaluation/l1/pro
 ``fillpages`` also cover the excerpts of a source's v1.1 screen (``screen_v11``: S3 and S4, and each unit's S1, S2 and
 S5) and of part 2's per-source grades, moved to ``screen_part2_per_source``; ``check --dir part3`` writes its report
 under tmp/reeval/l1/part3/. Nothing else changed.
+
+Extended by part 4 (2026-12-10; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md): ``check --dir part4`` writes
+its report under tmp/reeval/l1/part4/. Nothing else changed.
 """
 
 from __future__ import annotations
@@ -378,8 +381,8 @@ def check_entries(names: list[str], label: str, live: bool, out_dir: str = "part
         sources.append(C.output_fields(src))
     lines, results = verify({"sources": sources}, live)
     n_fail = sum(1 for line in lines if is_fail(line))
-    if out_dir not in ("part2", "part3"):
-        raise SystemExit(f"--dir must be part2 or part3, not {out_dir!r}")
+    if out_dir not in ("part2", "part3", "part4"):
+        raise SystemExit(f"--dir must be part2, part3 or part4, not {out_dir!r}")
     out = C.L1_TMP / out_dir / f"check_{label}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join([f"UTC {C.utc_now()}; entries {', '.join(names)}; checks {len(lines)}; FAIL {n_fail}; UNVERIFIED {len(results['unverified'])}"] + lines) + "\n", encoding="utf-8")
@@ -398,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("names", nargs="+")
     p.add_argument("--label", required=True)
     p.add_argument("--live", action="store_true")
-    p.add_argument("--dir", default="part2", help="part 3: the scratch subdirectory of tmp/reeval/l1/ the check report goes to (part2 or part3)")
+    p.add_argument("--dir", default="part2", help="part 3: the scratch subdirectory of tmp/reeval/l1/ the check report goes to (part2, part3 or, since part 4, part4)")
     p = sub.add_parser("locate")
     p.add_argument("key")
     p.add_argument("text")
