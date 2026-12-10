@@ -8,22 +8,29 @@
     "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
     "python": "3.14.7"
   },
-  "mapping_check": "closed form against bisection, tolerance 1e-12",
+  "mapping_check": "closed form against bisection, tolerance 1e-12; (h) and R3 values by two algebraic forms, tolerance 1e-12; R5 medians over the closed forms and over the bisection checks, tolerance 1e-12",
   "outputs_sha256": {
-    "catalogue.json": "ee9012f319d7884ed8cbe88763ecf8ce2f9741cf2bda8071cea77bbb7b3354f1",
-    "determinability.json": "75dd5c61760a0517f469eb18b57c40a00d71a4a7a66a2409ac358afa69d4b515",
-    "effects_tables.md": "151ce4c059f0e0e2f428d01e29104c71199d93d2a19b885ea1cc91d9d2f4248a",
+    "additions_part4.json": "127547e13592973ea6f64be0278b9c95b2397f861c9c97fefcde1f10f38047c2",
+    "catalogue.json": "818ca4233868c4d2cd18ddc4856bb33d6917216a2912401b5678f03f7c762c38",
+    "determinability.json": "d166ec19515825c237f17d46ac69b26315df0134b8926cf17355f07701f52e11",
+    "effects_tables.md": "66b9f329f12129ff6ab2f1d7e0a8d28703cca5f039e32cc2a721bf3da2765a76",
     "identity_check.json": "f521b9860437220a4233440b4b41cfff2c44ee35a64a7472bd6390a242e4cc30",
-    "prisma.json": "1a3061e3a79164cf6d34f4d20afdc110249eee446dcccab0eb52547eb9687aaa",
+    "papers_disposition.md": "54a50fd37cd91b43b4d13eb1dde4739c0feed1f6fa321fd28df055bbeedef8ec",
+    "prisma.json": "dfde62eb0f357cb3a2a57d05b6c84ca99b2735f85cb2a114099f73c42c42a83b",
+    "protocol.md": "926cffcb3fcab3b13cfb89d544008ebf49af293a8d63eed9fab8dbdeb2541cdb",
+    "protocol_part3.md": "0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9",
+    "protocol_part4.md": "7c1b39ae4669ccf9e9ffc00a38ce0d91b62967e6211fc3b2f12d4afd9d4a279f",
     "q6_values_check.json": "3c93807fedc83c4d2ee2b03757d68980ca242186ca93996098c08933eaf08dc9",
     "q6_values_check.md": "a1ec58b12b3340267dbceed9b4b349dd4d3868a2edd28c860668b581d703c443",
-    "search_log.jsonl": "05de97c8b970e7fb97d813135e1373a3921866ea4554b8349b80b72bfbb2900e"
+    "regrade_part3.json": "7a3b7ad6d88ba8be94a156a5a79bc36ace36234a0d92f0753646cba839fc4479",
+    "search_log.jsonl": "092b6f80410d2ec990c95be4f0614f0e2fd35b38dfecbc4879f8002e25a49cf6"
   },
+  "post_build_step": "util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_scenarios.py --write-outputs added review4_counts_both_ways to determinability.json after the build; the sha256 above is the file's after that step",
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
-    "version": "v1.0"
+    "sha256": "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7",
+    "version": "v1.2"
   },
-  "seeds": "identity_check.json's Monte Carlo: numpy default_rng(20261203), n 4,000,000 per row; nothing else is random",
-  "utc": "2026-12-05T07:41:36Z"
+  "seeds": "nothing in part 3's or part 4's build is random; identity_check.json (not rewritten) records its own Monte Carlo seed",
+  "utc": "2026-12-10T19:13:39Z"
 }
