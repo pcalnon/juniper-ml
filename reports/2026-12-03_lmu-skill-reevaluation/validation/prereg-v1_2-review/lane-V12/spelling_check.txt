@@ -1,0 +1,28 @@
+Lane V12 spelling check: python3 -B util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py with codespell 2.4.1's
+en-GB to en-US dictionary (tmp/reeval/venvs/codespell/...), run 2026-12-09T21:41:17Z.
+
+# 1. Every new line as drafted (analysis/new_lines.txt, by analysis/collect_new_lines.py: the DRAFT's added lines
+#    against v1.1, plan_v0_8.md's five new texts, log_row.txt's row, tmp/reeval/s6/edit_scripts.py's new strings):
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+
+# 2. Every new line after fixes.json (analysis/new_lines_patched.txt: the patched copies' added lines, new texts and
+#    row, CHANGES.md's added collateral section, the script strings):
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+
+# 3. Positive control (analysis/spelling_control.txt, five British forms): the check is not vacuous.
+L1 catalogue [prose] convert: prose
+L1 labelled [prose] convert: prose
+L1 behaviour [prose] convert: prose
+L1 analyse [prose] convert: prose
+L1 modelling [prose] convert: prose
+hits: 5 {'convert': 5, 'keep': 0, 'undecided': 0}
+
+# 4. This lane's own text (findings.txt, AGENT_REPORT.txt, my_hunks.txt):
+## findings.txt
+L51 catalogue [identifier] keep: excluded: identifier
+hits: 1 {'convert': 0, 'keep': 1, 'undecided': 0}
+## AGENT_REPORT.txt
+L8 catalogue [identifier] keep: excluded: identifier
+hits: 1 {'convert': 0, 'keep': 1, 'undecided': 0}
+## my_hunks.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}

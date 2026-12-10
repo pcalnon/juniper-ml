@@ -9,7 +9,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L0, numeric half L0-N: check N8)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5, N8; Part 9, K4);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.1: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and v1.1 changes none of these rules);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and neither v1.1 nor v1.2 changes these rules);
          util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py (N1 to N7, the cell grades this script reads); juniper-recurrence#248
 
 What it does
@@ -49,8 +49,8 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 CHECKS = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_l0_checks.py"
 PREREG_REL = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
-PREREG_VERSION = "v1.1"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 OUT = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l0"
 SCRATCH = REPO / "tmp" / "reeval" / "l0n"
 ROWS_DIR = SCRATCH / "n8_rows"
@@ -84,7 +84,7 @@ def env() -> dict[str, Any]:
     if C is None:
         digest = sha256_file(REPO / PREREG_REL)
         if digest != PREREG_SHA256:
-            raise SystemExit(f"{PREREG_REL} has sha256 {digest}, not the {PREREG_SHA256} this script was written against: refusing")
+            raise SystemExit(f"{PREREG_REL} has sha256 {digest}, not the {PREREG_SHA256} this script checks: refusing")
         spec = importlib.util.spec_from_file_location("lmu_reeval_l0_checks", CHECKS)
         if spec is None or spec.loader is None:
             raise SystemExit(f"cannot load {CHECKS}")
