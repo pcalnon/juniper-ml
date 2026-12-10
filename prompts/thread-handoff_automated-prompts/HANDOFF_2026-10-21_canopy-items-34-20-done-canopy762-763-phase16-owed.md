@@ -1,5 +1,21 @@
 # HANDOFF 2026-10-21 — P2 canopy Lane A: items 34 and 20 are DONE in canopy (canopy#762: the 1-D Patch Weights parse takes spaces, as the manual says; canopy#763: F-CANOPY-065, the WS leg's partition reaches the apply toast, verified live). Phase 16, recording both, is owed. Next: Phase 16, then items 18, 19 and 21, item 27, the Linux host's 25, 28 and 29, the owner's 33 and 26
 
+> **RENUMBERED 2026-10-23.** The ledger's Phase 16 is the port of the Linux host's 2026-10-10 checks of canopy#731's
+> merge (the owner's ruling, 2026-10-23; `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`). Read "Phase 16" in this file's title and below, and `phase16` in step 2's pass name, as **Phase 17**, except in the
+> triage figures. Below, "80 / 63 / 1 / 2 / 14 until Phase 16" and "80 / 64 / 1 / 2 / 13 with 3 open P1" are
+> pre-Phase-16; these replace them: after Phase 16 the triage prints 86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14), and
+> item 20 recorded FIXED makes it 86 / 65 / 1 / 2 / 18 (open P1 4, the fourth being F-CANOPY-019). The owner batch
+> gains O18. Phase 16 adds items 35 to 37, so a new item here is numbered from 38, and a new finding id from F-CANOPY-074. Phase 13 states no rule that files
+> a finding only if it ships unfixed (Phase 16, F-CANOPY-071, "Phase 13's reading"); record item 34 on Phase 15's own
+> condition, "If it ships unfixed, file it". canopy#761's sentence never shipped. Item 5's trio venue for item 28 is
+> no longer owed: Phase 16's item 28 found its other venue met. Item 9: remove `sequential-coalescing-boot` with
+> `git worktree remove` alone, after copying any work-arc file in its ignored `tmp/` or `logs/` to a non-temporary directory
+> (the owner's ruling of 2026-10-26; Phase 16's round 10), and keep its branch, which, with turing's local `provenance/canopy-e2e-phase15-freezes`
+> (added 2026-10-25, by turing's reply; the parent's § Context A6), holds Phase 15's freezes (`6f933d07`, `f65541a5`,
+> `71417d33`), which Phase 15's Consensus record cites; their removal waits on O2 (the parent's § Context A6 lists
+> them since 2026-10-25). Land Phase 17 only after Phase 16 has merged, and build the ledger, the parent and the INDEX
+> from `origin/main` after that merge: both PRs change all three.
+
 **Written**: 2026-10-21 by the session in juniper-ml worktree `.claude/worktrees/serene-splashing-wozniak` on host
 turing (macOS; no trio; throwaway legs from copies of the E2 tree), at a phase boundary, as its PR was opened.
 **Consensus**: none. This handoff and its records were NOT validated by consensus; they are the input to Phase 16's
@@ -101,11 +117,17 @@ F-CANOPY-065), with their own consensus rounds. Then items 18, 19 and 21 (canopy
    (item 34) and #763 (F-CANOPY-065). Item 34 no longer holds it. PyPI's canopy 0.9.0 (2026-10-17) has none of them.
    Check with `gh release list --repo pcalnon/juniper-canopy --limit 2`.
 9. **Cleanup on turing**, after Phase 16 has cited them: the trees `~/.local/state/juniper/turing-e2/trees/juniper-canopy-item34`
-   and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`. Keep `-main-e30010c9` until item 27
+   and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`, each after its `logs/` (a canopy leg's
+   logs; canopy's tracked `src/logs` links to `../logs`) is copied to a non-temporary directory (where and how: the
+   parent's A9), unless Phase 17's evidence already holds what it needs (Phase 16's ledger, its `:2638-2639`; rounds
+   11 and 12). Keep `-main-e30010c9` until item 27
    has run on it. The predecessor's worktree
-   `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove it
-   through `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`. canopy deleted the fix branches on
-   merge.
+   `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove the
+   worktree with `git worktree remove` alone, after copying any work-arc file in its ignored `tmp/` or `logs/` to a
+   non-temporary directory (where and how: the parent's A9; the owner's ruling of 2026-10-26; Phase 16's rounds 10
+   and 12), never through
+   `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`, whose Step 10 deletes the branch, and keep
+   the branch until O2 (the RENUMBERED note above). canopy deleted the fix branches on merge.
 10. Then the parent's items 5 and 7, and the owner batch O1–O17.
 
 **Traps learned (this session):**

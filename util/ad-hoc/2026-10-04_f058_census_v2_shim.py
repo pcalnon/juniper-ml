@@ -38,8 +38,14 @@ action types that carried it: the ``running=`` guard (``ON_PROP_CHANGE``), the g
 
 Watchdog fires, at the write: an ``AddExecuted`` of the callback whose output is ``LANE.disabled@…`` (the
 duplicate output) whose ``executionResult.data[LANE].disabled === false``, with the lane's value before that
-dispatch and ``window.__metricsStoreDisabledSince`` as it stood before the watchdog reset it. v1 read the lane
-AFTER the fire's own write, and counted 0 of 2 real fires.
+dispatch and ``window.__metricsStoreDisabledSince`` at that dispatch's entry. v1 read the lane AFTER the fire's own
+write, and counted 0 of 2 real fires. The third field is always ``null``: the watchdog clears
+``__metricsStoreDisabledSince`` inside its own clientside function (``dashboard_manager.py:2550`` at canopy
+``4f69524b``), before the renderer dispatches the ``AddExecuted`` this wraps, so the clock's start is never
+recorded, and a fire's clock can only be deduced from the 30 s threshold. Until round 1 of Phase 12's review this
+docstring said the field held the clock "as it stood before the watchdog reset it", and two of that round's lanes
+(12-A2 and 12-B1) read the failure injector as discarding a recorded start; every fire in every transcript has
+``null`` there.
 
 Gate writes: an ``AddExecuted`` of the callback whose outputs include ``LANE.disabled`` without ``@``, with the
 value it wrote for this lane.

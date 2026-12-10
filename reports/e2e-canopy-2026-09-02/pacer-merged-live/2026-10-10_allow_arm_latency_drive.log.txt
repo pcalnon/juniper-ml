@@ -1,0 +1,8 @@
+load before 2026-10-10T11:35:57Z   06:35:57 up 32 days,  7:23,  4 users,  load average: 4.67, 4.10, 4.16
+[06:35:57] pacer http://127.0.0.1:8058 serves {'git_sha': '25c5c88719517c8238534bffa03eb40d55e57f7b', 'build_date': '2026-10-10T11:07:02Z'}; server {'is_running': True, 'flag': True, 'phase': 'output', 'epoch': 771}
+[06:38:47]   pacer: {"ALLOW": "LANDS", "allow_first_enabled_t_s": 35.0, "DENY": "RETURNS", "deny_first_disabled_t_s": 10.5, "BAR": "APPLIES", "bar_texts_seen": ["Running", "Stopped"], "step_texts_last": ["985", "985", "985"], "REGIME": "HELD"} round trips {"n": 7, "median": 12867.1, "min": 4516.9, "max": 29504.0}
+[06:38:47] parent http://127.0.0.1:8059 serves {'git_sha': '4f69524b538b3414fc7834d9e6a1e97d7a2b10b8', 'build_date': '2026-10-10T11:07:10Z'}; server {'is_running': True, 'flag': True, 'phase': 'output', 'epoch': 784}
+[06:41:36]   parent: {"ALLOW": "NEVER", "allow_first_enabled_t_s": null, "DENY": "N/A", "deny_first_disabled_t_s": 0.0, "BAR": "FROZEN", "bar_texts_seen": ["Stopped"], "step_texts_last": ["0", "0", "0"], "REGIME": "HELD"} round trips {"n": 65, "median": 29629.9, "min": 4582.3, "max": 54648.5}
+-> reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json
+exit=0
+load after  2026-10-10T11:41:37Z   06:41:37 up 32 days,  7:29,  4 users,  load average: 4.79, 4.79, 4.47

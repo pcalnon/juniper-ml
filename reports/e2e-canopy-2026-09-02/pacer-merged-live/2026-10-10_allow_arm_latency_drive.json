@@ -1,0 +1,3336 @@
+{
+  "probe": "2026-10-10_pacer_allow_arm_latency_drive.py",
+  "args": {
+    "leg": [
+      "pacer=http://127.0.0.1:8058",
+      "parent=http://127.0.0.1:8059"
+    ],
+    "latency_ms": 2500,
+    "allow_seconds": 90.0,
+    "deny_seconds": 60.0,
+    "out": "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json"
+  },
+  "started_utc": "2026-10-10T11:35:57Z",
+  "legs": [
+    {
+      "label": "pacer",
+      "base": "http://127.0.0.1:8058",
+      "served": {
+        "git_sha": "25c5c88719517c8238534bffa03eb40d55e57f7b",
+        "build_date": "2026-10-10T11:07:02Z"
+      },
+      "flag_on": [
+        200,
+        {
+          "status": "success",
+          "data": {
+            "enabled": true
+          }
+        }
+      ],
+      "start": [
+        200,
+        {
+          "status": "started",
+          "is_running": true,
+          "is_paused": false,
+          "current_epoch": 771,
+          "current_loss": 0.20287509262561798,
+          "current_accuracy": 0.6700000166893005,
+          "hidden_units": 24,
+          "metrics_count": 771
+        }
+      ],
+      "server_before_page": {
+        "is_running": true,
+        "flag": true,
+        "phase": "output",
+        "epoch": 771
+      },
+      "page_open_utc": "2026-10-10T11:36:15Z",
+      "stop": [
+        200,
+        {
+          "status": "stopped"
+        }
+      ],
+      "flag_off": [
+        200,
+        {
+          "status": "success",
+          "data": {
+            "enabled": false
+          }
+        }
+      ],
+      "allow_samples": [
+        {
+          "t_s": 0.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 826
+        },
+        {
+          "t_s": 1.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 827
+        },
+        {
+          "t_s": 2.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 828
+        },
+        {
+          "t_s": 3.3,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 828
+        },
+        {
+          "t_s": 4.3,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 829
+        },
+        {
+          "t_s": 5.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 830
+        },
+        {
+          "t_s": 6.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 831
+        },
+        {
+          "t_s": 7.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 832
+        },
+        {
+          "t_s": 8.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 833
+        },
+        {
+          "t_s": 9.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 843
+        },
+        {
+          "t_s": 11.5,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 855
+        },
+        {
+          "t_s": 12.5,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 855
+        },
+        {
+          "t_s": 13.6,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 856
+        },
+        {
+          "t_s": 14.6,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 857
+        },
+        {
+          "t_s": 15.7,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 858
+        },
+        {
+          "t_s": 16.7,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 859
+        },
+        {
+          "t_s": 17.8,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 860
+        },
+        {
+          "t_s": 20.0,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 861
+        },
+        {
+          "t_s": 21.1,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 862
+        },
+        {
+          "t_s": 22.1,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 863
+        },
+        {
+          "t_s": 23.1,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 864
+        },
+        {
+          "t_s": 24.1,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 872
+        },
+        {
+          "t_s": 25.2,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 885
+        },
+        {
+          "t_s": 26.2,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 886
+        },
+        {
+          "t_s": 27.2,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 887
+        },
+        {
+          "t_s": 28.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 888
+        },
+        {
+          "t_s": 29.4,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 888
+        },
+        {
+          "t_s": 30.5,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 889
+        },
+        {
+          "t_s": 31.5,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 890
+        },
+        {
+          "t_s": 32.5,
+          "button_disabled": true,
+          "status_text": "Running",
+          "step_text": "826",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 891
+        },
+        {
+          "t_s": 35.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 893
+        },
+        {
+          "t_s": 36.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 894
+        },
+        {
+          "t_s": 37.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 903
+        },
+        {
+          "t_s": 38.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 916
+        },
+        {
+          "t_s": 39.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 916
+        },
+        {
+          "t_s": 40.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 917
+        },
+        {
+          "t_s": 41.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 918
+        },
+        {
+          "t_s": 42.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 919
+        },
+        {
+          "t_s": 43.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "889",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 920
+        },
+        {
+          "t_s": 44.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 921
+        },
+        {
+          "t_s": 45.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 922
+        },
+        {
+          "t_s": 46.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 923
+        },
+        {
+          "t_s": 47.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 924
+        },
+        {
+          "t_s": 48.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 925
+        },
+        {
+          "t_s": 49.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 930
+        },
+        {
+          "t_s": 50.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 939
+        },
+        {
+          "t_s": 51.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 945
+        },
+        {
+          "t_s": 52.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 948
+        },
+        {
+          "t_s": 54.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 949
+        },
+        {
+          "t_s": 55.2,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 950
+        },
+        {
+          "t_s": 56.3,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 951
+        },
+        {
+          "t_s": 57.3,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "917",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 952
+        },
+        {
+          "t_s": 58.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 953
+        },
+        {
+          "t_s": 59.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 954
+        },
+        {
+          "t_s": 60.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 955
+        },
+        {
+          "t_s": 61.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 956
+        },
+        {
+          "t_s": 62.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 957
+        },
+        {
+          "t_s": 63.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 958
+        },
+        {
+          "t_s": 64.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 969
+        },
+        {
+          "t_s": 65.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 979
+        },
+        {
+          "t_s": 66.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 980
+        },
+        {
+          "t_s": 67.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 980
+        },
+        {
+          "t_s": 68.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 981
+        },
+        {
+          "t_s": 69.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 982
+        },
+        {
+          "t_s": 70.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 983
+        },
+        {
+          "t_s": 71.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 984
+        },
+        {
+          "t_s": 72.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 985
+        },
+        {
+          "t_s": 73.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 986
+        },
+        {
+          "t_s": 74.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "950",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 987
+        },
+        {
+          "t_s": 75.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 988
+        },
+        {
+          "t_s": 76.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 989
+        },
+        {
+          "t_s": 77.6,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 993
+        },
+        {
+          "t_s": 78.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 1004
+        },
+        {
+          "t_s": 79.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1010
+        },
+        {
+          "t_s": 80.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1011
+        },
+        {
+          "t_s": 81.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1012
+        },
+        {
+          "t_s": 82.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1013
+        },
+        {
+          "t_s": 83.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1013
+        },
+        {
+          "t_s": 84.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1014
+        },
+        {
+          "t_s": 85.7,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1015
+        },
+        {
+          "t_s": 86.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1016
+        },
+        {
+          "t_s": 87.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1017
+        },
+        {
+          "t_s": 88.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1018
+        },
+        {
+          "t_s": 89.8,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1018
+        }
+      ],
+      "deny_samples": [
+        {
+          "t_s": 0.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 1.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 2.0,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 3.2,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 4.3,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 5.3,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 6.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 7.4,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 8.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 9.5,
+          "button_disabled": false,
+          "status_text": "Running",
+          "step_text": "985",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 10.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 11.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 12.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 13.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 14.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 15.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 16.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 17.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 18.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 19.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 20.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 21.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 22.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 23.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 24.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 25.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 26.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 27.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 28.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 29.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 30.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 31.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 32.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 33.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 34.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 35.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 36.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 37.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 38.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 39.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 41.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 42.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 43.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 44.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 45.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 46.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 47.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 48.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 49.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 50.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 51.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 52.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 53.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 54.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 55.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 56.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 57.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 58.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        },
+        {
+          "t_s": 60.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "1026",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1026
+        }
+      ],
+      "status_bar_round_trips": [
+        {
+          "t": 1791632178.364,
+          "response_end_ms": 4516.925
+        },
+        {
+          "t": 1791632209.331,
+          "response_end_ms": 4917.009
+        },
+        {
+          "t": 1791632219.338,
+          "response_end_ms": 5266.273
+        },
+        {
+          "t": 1791632233.59,
+          "response_end_ms": 12867.109
+        },
+        {
+          "t": 1791632251.162,
+          "response_end_ms": 17174.054
+        },
+        {
+          "t": 1791632276.291,
+          "response_end_ms": 24424.943
+        },
+        {
+          "t": 1791632306.361,
+          "response_end_ms": 29503.992
+        }
+      ],
+      "round_trip_ms": {
+        "n": 7,
+        "median": 12867.1,
+        "min": 4516.9,
+        "max": 29504.0
+      },
+      "verdicts": {
+        "ALLOW": "LANDS",
+        "allow_first_enabled_t_s": 35.0,
+        "DENY": "RETURNS",
+        "deny_first_disabled_t_s": 10.5,
+        "BAR": "APPLIES",
+        "bar_texts_seen": [
+          "Running",
+          "Stopped"
+        ],
+        "step_texts_last": [
+          "985",
+          "985",
+          "985"
+        ],
+        "REGIME": "HELD"
+      }
+    },
+    {
+      "label": "parent",
+      "base": "http://127.0.0.1:8059",
+      "served": {
+        "git_sha": "4f69524b538b3414fc7834d9e6a1e97d7a2b10b8",
+        "build_date": "2026-10-10T11:07:10Z"
+      },
+      "flag_on": [
+        200,
+        {
+          "status": "success",
+          "data": {
+            "enabled": true
+          }
+        }
+      ],
+      "start": [
+        200,
+        {
+          "status": "started",
+          "is_running": true,
+          "is_paused": false,
+          "current_epoch": 784,
+          "current_loss": 0.20178855955600739,
+          "current_accuracy": 0.6399999856948853,
+          "hidden_units": 25,
+          "metrics_count": 784
+        }
+      ],
+      "server_before_page": {
+        "is_running": true,
+        "flag": true,
+        "phase": "output",
+        "epoch": 784
+      },
+      "page_open_utc": "2026-10-10T11:39:05Z",
+      "stop": [
+        200,
+        {
+          "status": "stopped"
+        }
+      ],
+      "flag_off": [
+        200,
+        {
+          "status": "success",
+          "data": {
+            "enabled": false
+          }
+        }
+      ],
+      "allow_samples": [
+        {
+          "t_s": 0.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 839
+        },
+        {
+          "t_s": 1.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 840
+        },
+        {
+          "t_s": 2.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 841
+        },
+        {
+          "t_s": 3.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 842
+        },
+        {
+          "t_s": 4.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 843
+        },
+        {
+          "t_s": 5.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 844
+        },
+        {
+          "t_s": 6.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 853
+        },
+        {
+          "t_s": 7.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 865
+        },
+        {
+          "t_s": 8.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 866
+        },
+        {
+          "t_s": 9.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 867
+        },
+        {
+          "t_s": 11.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 868
+        },
+        {
+          "t_s": 12.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 869
+        },
+        {
+          "t_s": 13.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 870
+        },
+        {
+          "t_s": 14.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 871
+        },
+        {
+          "t_s": 15.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 871
+        },
+        {
+          "t_s": 16.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 872
+        },
+        {
+          "t_s": 17.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 885
+        },
+        {
+          "t_s": 20.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 895
+        },
+        {
+          "t_s": 21.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 895
+        },
+        {
+          "t_s": 22.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 896
+        },
+        {
+          "t_s": 23.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 897
+        },
+        {
+          "t_s": 24.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 898
+        },
+        {
+          "t_s": 25.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 899
+        },
+        {
+          "t_s": 26.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 900
+        },
+        {
+          "t_s": 27.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 901
+        },
+        {
+          "t_s": 28.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 902
+        },
+        {
+          "t_s": 29.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 903
+        },
+        {
+          "t_s": 30.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 904
+        },
+        {
+          "t_s": 31.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 915
+        },
+        {
+          "t_s": 32.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 925
+        },
+        {
+          "t_s": 34.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 927
+        },
+        {
+          "t_s": 35.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 928
+        },
+        {
+          "t_s": 36.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 929
+        },
+        {
+          "t_s": 37.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 930
+        },
+        {
+          "t_s": 38.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 930
+        },
+        {
+          "t_s": 39.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 931
+        },
+        {
+          "t_s": 40.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 932
+        },
+        {
+          "t_s": 41.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 933
+        },
+        {
+          "t_s": 43.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 934
+        },
+        {
+          "t_s": 44.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 942
+        },
+        {
+          "t_s": 45.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 954
+        },
+        {
+          "t_s": 46.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 955
+        },
+        {
+          "t_s": 47.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 956
+        },
+        {
+          "t_s": 48.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 957
+        },
+        {
+          "t_s": 49.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 958
+        },
+        {
+          "t_s": 50.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 959
+        },
+        {
+          "t_s": 51.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 960
+        },
+        {
+          "t_s": 52.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 961
+        },
+        {
+          "t_s": 53.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 962
+        },
+        {
+          "t_s": 54.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 963
+        },
+        {
+          "t_s": 55.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 964
+        },
+        {
+          "t_s": 56.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 965
+        },
+        {
+          "t_s": 57.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 969
+        },
+        {
+          "t_s": 58.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 980
+        },
+        {
+          "t_s": 59.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 986
+        },
+        {
+          "t_s": 60.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 987
+        },
+        {
+          "t_s": 61.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 988
+        },
+        {
+          "t_s": 62.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 989
+        },
+        {
+          "t_s": 63.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 989
+        },
+        {
+          "t_s": 64.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 990
+        },
+        {
+          "t_s": 65.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 991
+        },
+        {
+          "t_s": 66.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 992
+        },
+        {
+          "t_s": 67.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 993
+        },
+        {
+          "t_s": 68.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 994
+        },
+        {
+          "t_s": 69.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 995
+        },
+        {
+          "t_s": 70.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 997
+        },
+        {
+          "t_s": 71.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 1008
+        },
+        {
+          "t_s": 72.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1017
+        },
+        {
+          "t_s": 73.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1018
+        },
+        {
+          "t_s": 74.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1019
+        },
+        {
+          "t_s": 75.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1019
+        },
+        {
+          "t_s": 76.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1020
+        },
+        {
+          "t_s": 77.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1021
+        },
+        {
+          "t_s": 78.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1022
+        },
+        {
+          "t_s": 79.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1023
+        },
+        {
+          "t_s": 80.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1024
+        },
+        {
+          "t_s": 81.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1025
+        },
+        {
+          "t_s": 82.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1026
+        },
+        {
+          "t_s": 83.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1027
+        },
+        {
+          "t_s": 84.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 1035
+        },
+        {
+          "t_s": 85.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "output",
+          "epoch": 1045
+        },
+        {
+          "t_s": 86.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1048
+        },
+        {
+          "t_s": 87.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1049
+        },
+        {
+          "t_s": 88.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1050
+        },
+        {
+          "t_s": 89.8,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": true,
+          "flag": true,
+          "phase": "candidate",
+          "epoch": 1051
+        }
+      ],
+      "deny_samples": [
+        {
+          "t_s": 0.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 1.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 2.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 3.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 4.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 5.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 6.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 7.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 8.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 9.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 10.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 11.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 12.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 13.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 14.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 15.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 16.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 17.2,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 18.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 19.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 20.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 21.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 22.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 23.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 24.3,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 25.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 26.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 27.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 28.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 29.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 30.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 31.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 32.4,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 33.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 34.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 35.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 36.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 37.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 38.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 39.5,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 40.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 41.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 42.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 43.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 44.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 45.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 46.6,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 47.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 48.7,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 49.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 50.9,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 52.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 53.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 54.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 55.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 56.0,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 57.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 58.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        },
+        {
+          "t_s": 59.1,
+          "button_disabled": true,
+          "status_text": "Stopped",
+          "step_text": "0",
+          "is_running": false,
+          "flag": true,
+          "phase": "idle",
+          "epoch": 1052
+        }
+      ],
+      "status_bar_round_trips": [
+        {
+          "t": 1791632348.138,
+          "response_end_ms": 4582.332
+        },
+        {
+          "t": 1791632378.359,
+          "response_end_ms": 4934.31
+        },
+        {
+          "t": 1791632380.881,
+          "response_end_ms": 6957.175
+        },
+        {
+          "t": 1791632385.894,
+          "response_end_ms": 7438.281
+        },
+        {
+          "t": 1791632390.907,
+          "response_end_ms": 7450.975
+        },
+        {
+          "t": 1791632393.83,
+          "response_end_ms": 8282.687
+        },
+        {
+          "t": 1791632393.831,
+          "response_end_ms": 9297.905
+        },
+        {
+          "t": 1791632395.776,
+          "response_end_ms": 9357.83
+        },
+        {
+          "t": 1791632395.816,
+          "response_end_ms": 8400.616
+        },
+        {
+          "t": 1791632398.285,
+          "response_end_ms": 9513.386
+        },
+        {
+          "t": 1791632398.836,
+          "response_end_ms": 9317.999
+        },
+        {
+          "t": 1791632400.83,
+          "response_end_ms": 10409.115
+        },
+        {
+          "t": 1791632403.341,
+          "response_end_ms": 11919.036
+        },
+        {
+          "t": 1791632405.803,
+          "response_end_ms": 13385.503
+        },
+        {
+          "t": 1791632406.242,
+          "response_end_ms": 12775.41
+        },
+        {
+          "t": 1791632408.825,
+          "response_end_ms": 14344.399
+        },
+        {
+          "t": 1791632410.959,
+          "response_end_ms": 15540.897
+        },
+        {
+          "t": 1791632413.365,
+          "response_end_ms": 16945.152
+        },
+        {
+          "t": 1791632413.726,
+          "response_end_ms": 16067.619
+        },
+        {
+          "t": 1791632415.868,
+          "response_end_ms": 17383.335
+        },
+        {
+          "t": 1791632418.466,
+          "response_end_ms": 18975.214
+        },
+        {
+          "t": 1791632420.842,
+          "response_end_ms": 20418.764
+        },
+        {
+          "t": 1791632421.289,
+          "response_end_ms": 19876.621
+        },
+        {
+          "t": 1791632423.465,
+          "response_end_ms": 20974.584
+        },
+        {
+          "t": 1791632425.902,
+          "response_end_ms": 22429.694
+        },
+        {
+          "t": 1791632428.774,
+          "response_end_ms": 23988.701
+        },
+        {
+          "t": 1791632430.871,
+          "response_end_ms": 25452.211
+        },
+        {
+          "t": 1791632431.324,
+          "response_end_ms": 24906.611
+        },
+        {
+          "t": 1791632433.788,
+          "response_end_ms": 26022.384
+        },
+        {
+          "t": 1791632435.933,
+          "response_end_ms": 27459.247
+        },
+        {
+          "t": 1791632438.694,
+          "response_end_ms": 29024.021
+        },
+        {
+          "t": 1791632438.841,
+          "response_end_ms": 28427.134
+        },
+        {
+          "t": 1791632441.056,
+          "response_end_ms": 29629.927
+        },
+        {
+          "t": 1791632443.682,
+          "response_end_ms": 31048.07
+        },
+        {
+          "t": 1791632445.92,
+          "response_end_ms": 32454.372
+        },
+        {
+          "t": 1791632446.362,
+          "response_end_ms": 31940.795
+        },
+        {
+          "t": 1791632448.729,
+          "response_end_ms": 33070.33
+        },
+        {
+          "t": 1791632450.932,
+          "response_end_ms": 34514.136
+        },
+        {
+          "t": 1791632451.407,
+          "response_end_ms": 33959.139
+        },
+        {
+          "t": 1791632453.775,
+          "response_end_ms": 35096.598
+        },
+        {
+          "t": 1791632456.102,
+          "response_end_ms": 36681.861
+        },
+        {
+          "t": 1791632458.799,
+          "response_end_ms": 38082.754
+        },
+        {
+          "t": 1791632460.958,
+          "response_end_ms": 39540.506
+        },
+        {
+          "t": 1791632461.627,
+          "response_end_ms": 38989.647
+        },
+        {
+          "t": 1791632463.782,
+          "response_end_ms": 40128.856
+        },
+        {
+          "t": 1791632466.024,
+          "response_end_ms": 41600.715
+        },
+        {
+          "t": 1791632466.58,
+          "response_end_ms": 41001.066
+        },
+        {
+          "t": 1791632468.757,
+          "response_end_ms": 42219.163
+        },
+        {
+          "t": 1791632471.038,
+          "response_end_ms": 43639.283
+        },
+        {
+          "t": 1791632473.743,
+          "response_end_ms": 45018.133
+        },
+        {
+          "t": 1791632475.993,
+          "response_end_ms": 46573.108
+        },
+        {
+          "t": 1791632476.589,
+          "response_end_ms": 46030.842
+        },
+        {
+          "t": 1791632478.784,
+          "response_end_ms": 47253.022
+        },
+        {
+          "t": 1791632481.07,
+          "response_end_ms": 48649.599
+        },
+        {
+          "t": 1791632483.76,
+          "response_end_ms": 50013.551
+        },
+        {
+          "t": 1791632486.022,
+          "response_end_ms": 51600.546
+        },
+        {
+          "t": 1791632486.617,
+          "response_end_ms": 51073.278
+        },
+        {
+          "t": 1791632488.75,
+          "response_end_ms": 52179.419
+        },
+        {
+          "t": 1791632491.038,
+          "response_end_ms": 53620.837
+        },
+        {
+          "t": 1791632491.589,
+          "response_end_ms": 53000.508
+        },
+        {
+          "t": 1791632493.783,
+          "response_end_ms": 54190.835
+        },
+        {
+          "t": 1791632494.009,
+          "response_end_ms": 53607.679
+        },
+        {
+          "t": 1791632496.053,
+          "response_end_ms": 54648.516
+        },
+        {
+          "t": 1791632496.115,
+          "response_end_ms": 53699.88
+        },
+        {
+          "t": 1791632496.609,
+          "response_end_ms": 53037.426
+        }
+      ],
+      "round_trip_ms": {
+        "n": 65,
+        "median": 29629.9,
+        "min": 4582.3,
+        "max": 54648.5
+      },
+      "verdicts": {
+        "ALLOW": "NEVER",
+        "allow_first_enabled_t_s": null,
+        "DENY": "N/A",
+        "deny_first_disabled_t_s": 0.0,
+        "BAR": "FROZEN",
+        "bar_texts_seen": [
+          "Stopped"
+        ],
+        "step_texts_last": [
+          "0",
+          "0",
+          "0"
+        ],
+        "REGIME": "HELD"
+      }
+    }
+  ],
+  "finished_utc": "2026-10-10T11:41:36Z"
+}
