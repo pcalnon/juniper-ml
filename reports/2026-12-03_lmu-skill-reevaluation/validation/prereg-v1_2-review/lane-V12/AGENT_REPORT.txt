@@ -1,0 +1,31 @@
+Lane V12, fidelity review of tmp/reeval/v1_2/preregistration_phase1_v1_2_DRAFT.md (8173b227..., unchanged by the
+review) against v1.1 (705b5d9e...). Files, all in tmp/reeval-v1_2-review/: findings.txt, fixes.json (17 fixes),
+build_fixes.py, my_hunks.txt, spelling_check.txt, LOG.md and SHA256SUMS.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 4, NIT 7. Verdict: push-with-fixes.
+
+MAJOR V12-1: PR-5.6's "Bearing on E5 or PES" sub-bullet says its definition "is the catalog's bears_on_e5 flag" that
+part 3 counted. That is false for round 3: the flag in catalogue.json marks only the 5 of 17 additions with a mapped
+statistic, while the second field and P3-S2's own count mark all 17. So the 3/50/5 shown with the ruling mixes
+readings, and nothing discloses it. Fix: restate the sentence, flag every addition under the definition, disclose it
+in the log row, and tell the Overtoad (the rule stays NOT MET).
+
+MINOR: V12-2 add "consecutive" (protocol_part3.md P3-8, prisma.json's rule, the session-5 handoff and L1_PART4.md
+already read it so). V12-3 R3's "labeled computed" (candidate A and preregistration_phase1_log.md's row). V12-4 join
+R9's median to R1 and R5. V12-7 landing collateral the prefix finders miss: the evidence README lines 11, 19 and 160,
+and one line each in the L1, L3 and L4 notes.
+
+The drafter's flags: "unit", "same standing" and "admitted route" are carried as ruled (no finding). "Plan of record
+(v0.5)" is correct, because PR-0.7 quotes the plan before alignment.
+
+p3-d and p3-h: settled. A review has no out-of-sample evaluation of its own (P3-7; PR-5.1 (m)), and a D-REVIEW record is
+never cataloged or kept, so neither ever counts. Neither answer changes a round's completeness or seeds (P3-8). The
+DRAFT's sub-bullet states a consequence of the rules, not a new rule. Their own answers stay open only for the counts
+reported beside the rule.
+
+Checks: R1 to R12 each appear once, attributed and new. All 11 hunks are mapped, and no v1.1 word, number or spelling
+moved. Only (21) departs from plan v0.7. Each plan_v0_8.md span occurs once. The edit_scripts.py texts are true
+(simulated in memory). Spelling: 0 hits, control 5.
+
+Patched copy: patched_preregistration_phase1_v1_2.md, sha256
+0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7.

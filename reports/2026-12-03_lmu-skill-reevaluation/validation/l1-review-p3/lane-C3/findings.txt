@@ -1,0 +1,324 @@
+Lane C3 -- result review of line L1, part 3 (the regrade's fidelity to v1.1, the counts, coverage and the stopping rule)
+Reviewer: lane C3, 2026-12-08 01:09Z to 01:43Z (UTC from `date -u`). Bound by tmp/reeval/briefs/L1P3_REVIEW_COMMON.md.
+Pre-registration checked: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256 705b5d9e...cf2d (v1.1).
+Every script and output named below is under tmp/reeval-l1-review-p3/lane-C3/ (scripts/, out/, net/).
+
+What I re-derived, and whether it matched
+- (1) Protocol timing. protocol_part3.md sha256 0f2ed806...e06eee9 equals LOG.md's line at 2026-12-07T23:05:15Z; its
+  mtime is 23:05:10Z; the first part3_edits UTC in the catalog is 23:20:32Z (regrade_first_utc.txt, backup_cat files),
+  no part3_edits entry precedes 23:05:15Z (out/structure_checks.txt (1)), and the first part-3 search is 23:12:02Z.
+  MATCHED. Decision rules against v1.1 and SLOTS.md: P3-2 (g-A), P3-3 (h-A), P3-4 (O1-A), P3-5 (i-A), P3-7 (m-A) apply
+  the adopted candidates and reproduce their stated consequences (Becker widened over k 6, Dehkordi not; Mandal's and
+  Welch and Goyal's computed values are values; Goel fails S2). P3-1's median rule departs from k2-A2's stated
+  consequence (C3-7); P3-6 widens l-A's "where the sources give one" to registry ORCIDs (C3-14, no group moves).
+- (4) Determinability and PR-5.4 recomputed by scripts/recompute.py, written from v1.1's PR-2.2, PR-2.3, PR-5.1 to
+  PR-5.4 and protocol.md's class rule, not from the build: classes recomputed from universe_type, horizon and period
+  (0 mismatches over every return effect and grid h), unit results recomputed from the unit grades (0 mismatches), one
+  effect per source per (h, kind) chosen before the screen, groups by identity. All 24 (h, kind) cells MATCH
+  determinability.json (state, effects, groups, sources); the build's mapped-first tie order and PR-2.2's
+  headline-first order give the same cells. PR-5.4 per h MATCHES (values, groups, bounds, lower bounds above 0
+  unwidened and widened), the h 3-10 bound of Wolff and Echterling resting on a p-value marker (C3-13).
+  Screened sources 108, units 133, passing 40, sources passing every unit 31, some 6 (scripts/unit_counts.py): MATCH.
+- (5) Author identity: Crossref and OpenAlex records fetched for all 12 sources that enter a pool (net/index.json; per
+  file sha256 there): every full name agrees; every recorded ORCID equals the registry's; Becker and Leschinski's two
+  ORCIDs are missing (C3-14). Every same-family-name pair across effect-bearing sources gets the same verdict under
+  P3-6 and under v1.1 read literally (out/identity_pairs.txt): no group count moves.
+- (8) No PES value, no median across sources, no comparison with a SESOI or m_u and no verdict word applied to E5 or to
+  a (u, h) in the note's added lines or in effects_tables.md, determinability.json, prisma.json, regrade_part3.json
+  (greps in this lane's transcript); the medians that appear are sources' own medians over their specifications
+  (PR-2.2's counted effect).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-1
+SEVERITY: MAJOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json, becker2018 screen_v11 units u1, u2, S2 ("as part
+  2 graded it ... Caveat: the intraday cut-off of the non-stock daily inputs (VIX, oil, yield-curve components)
+  relative to the 3:55pm close is not stated; no stated input is unavailable at the forecast date"); determinability.json
+  2|own-ticker, 3|own-ticker, 1|market-wide to 3|market-wide; pr54_by_h 1, 2; the note's status line, Part 5 and Part 6.
+DEFECT: Becker and Leschinski's S2 stays PASS although P3-1 grades "UNCLEAR: an input whose availability date is not
+  stated", and part 3 applied exactly that elsewhere: Kharitonov's S2 is UNCLEAR because "availability at the forecast
+  time is not shown" for news without an intraday timestamp; Gu, Kelly and Xiu, Yae and Luo, Laguerre, and Nyberg and
+  Ponka were moved to UNCLEAR for unstated lags. Becker and Leschinski state no estimation window for two derived
+  inputs (the first three principal components of the yield curve, and the variance premium's conditional variance
+  from a HAR model), so neither input's availability at the forecast date is shown, besides the intraday cut-off the
+  entry itself flags. Like cases are not graded alike, and this source is pivotal: it is one of exactly three effects
+  that make the own-ticker cells at h 2 and 3 determinable, and it holds PR-5.4's only bound at h 1 and 2.
+EVIDENCE: Re-fetched http://diskussionspapiere.wiwi.uni-hannover.de/pdf_bib/dp-624.pdf at 01:37:34Z, sha256
+  f59d70ec6f0fa4cfa2b4dec81358dda0141fcd6cbaacb61cf69680a4ecaca711 (equal to the line's), pdftotext: p. 6 "the first
+  three principal components (PC) of the yield curve (along with their changes)"; p. 6 footnote 3 "We estimate the
+  conditional expectation of the variance using the HAR model of Corsi (2009)."; no window, recursion or real-time
+  statement attaches to either (grep: 0 hits; the windows stated are the classifiers'). Kharitonov's S2 reason in the
+  catalog. scripts/sensitivity2.py -> out/sensitivity2_stdout.txt: with Becker and Leschinski's units failing,
+  2|own-ticker and 3|own-ticker become UNDETERMINED (2 effects, 2 groups), 1|own-ticker and 1-3|market-wide fall to
+  (1, 1), and PR-5.4 at h 1 and 2 sees one value (Mandal's) without a bound.
+FIX: Regrade becker2018 u1 and u2 S2 to UNCLEAR under P3-1 (dated part3_edits note, labeled post hoc: found by the
+  result review after the counts were read), rebuild, and rewrite the note's status line, Part 5's own-ticker rows and
+  Part 6's h 1-2 row from the rebuilt outputs. If the line instead holds that unstated derived-input windows and an
+  unstated intraday cut-off are PASS, write that reading as a rule candidate (proposed_prereg_note.txt, part 3), grade
+  Kharitonov by it too, and report the own-ticker and PR-5.4 counts both ways until the Overtoad rules. Meanwhile
+  fixes.json C3-1-2 discloses the dependency in Part 5 (rewrite that bullet from the rebuilt tables if regraded).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-2
+SEVERITY: MAJOR
+LOCATION: catalogue.json mandal2026 screen_v11.S3 (UNCLEAR, "as part 2 graded it ... nothing shows selection on later
+  survival or performance, nothing excludes it"); park2026joint and markovic2026aapl S3 (FAIL); determinability.json
+  1-3|own-ticker; pr54_by_h 1, 2.
+DEFECT: Mandal evaluates two stocks named in a 2026 paper (NVIDIA, JPMorgan Chase) over 2019-2020 with no selection
+  rule and passes only because S3 is its single UNCLEAR. Part 3 graded the same pattern FAIL twice: Park et al.'s ten
+  hand-named current large caps ("ten of today's largest US companies (including NVDA, TSLA and META) chosen and carried
+  back over 2010-2024: survivors"; the source lists tickers only, as Mandal does) and Markovic's AAPL ("a single stock
+  chosen in 2026 ... a survivor chosen on its later prominence"). Like sources are not graded alike, and Mandal is one
+  of the three effects behind the own-ticker cells at h 2 and 3 and one of PR-5.4's two values at h 1 and 2.
+EVIDENCE: catalog S3 reasons and excerpts (mandal2026: "Using 4,843 headlines and daily prices for NVIDIA (NVDA) and
+  JPMorgan Chase (JPM)"; park2026joint: "AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META, JPM, V, and UNH."). The own-ticker
+  pools at h 2 and 3 hold exactly becker2018, mandal2026 and we2023 (out/recompute.json, "pes"), so without Mandal each
+  is UNDETERMINED (2 effects, 2 groups) and PR-5.4 at h 1 and 2 sees Becker and Leschinski's value alone.
+FIX: Fix one rule for a hand-named list of current large caps without a stated selection rule (FAIL, as Park and
+  Markovic, or UNCLEAR with the distinction written down) and apply it to all three entries; label the change post hoc;
+  rebuild; or put the reading to the Overtoad with the counts both ways. fixes.json C3-1-2 discloses it meanwhile.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-3
+SEVERITY: MAJOR
+LOCATION: catalogue.json jlmz2019 screen_v11 u1 S2 (PASS: "inputs are the textual tone of 10-K and 10-Q filings ...");
+  mandal2026 u1 S2 (the VADER precedent); determinability.json 10|market-wide, 21|market-wide, 42|market-wide.
+DEFECT: Jiang, Lee, Martin and Zhou's counted manager-sentiment index measures tone with the Loughran and McDonald
+  (2011) dictionaries. Part 3 grades a sentiment lexicon under P3-5 (Mandal: "the sentiment model is VADER, a rule-based
+  lexicon published in 2014, before the 2019-2020 evaluation (a model released before the evaluation period: PASS under
+  ruling (i))"). Graded alike, a lexicon released in 2011, after JLMZ's 2007:01 evaluation start (and built from 10-K
+  filings that run into it), is at best UNCLEAR under P3-5 ("a model released after the evaluation period began whose
+  cut-off no fetched source states"), so the unit fails. The S2 reason does not consider the lexicon at all.
+EVIDENCE: Re-fetched https://down.aefweb.net/WorkingPapers/w677.pdf at 01:30:43Z, sha256
+  c0da613e8f8af5e8207d653d63eba18823ee9e238380ac364f4f46c5a6f178a0 (equal to the line's), pdftotext: p. 2 "Using the
+  standard dictionary method and the Loughran and McDonald (2011) ﬁnancial and accounting dictionaries, we measure
+  textual tone"; p. 14 "the data from 2007:01 to 2014:12 as the forecast evaluation period"; references "Loughran, T.,
+  McDonald, B., 2011. When is a liability not a liability? ... J. Financ. 66, 35–65." out/sensitivity_stdout.txt:
+  without JLMZ the market-wide cells at h 10, 21 and 42 hold 6 effects from 5 groups (7, 5 now); no state changes, but
+  the pool PES's median will be taken over loses its largest value.
+FIX: Regrade jlmz2019 u1 S2 to UNCLEAR under P3-5 (dated, post hoc), or write "is a sentiment lexicon a pretrained
+  model under ruling (i)?" as a reading for the Overtoad and grade Mandal and JLMZ by the same answer; rebuild;
+  fixes.json C3-3-4 discloses it in Part 5.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-4
+SEVERITY: MAJOR
+LOCATION: catalogue.json chen2026lookahead u1, u2 S1 ("zero-shot deployment ... nothing is tuned on the evaluation
+  period") and S2 (per forecast); the note's Part 5 determinability table (rows 10, 21 and 42, 63 market-wide) and its
+  market-wide bullet; tmp/reeval/l1/proposed_prereg_note.txt p3-f; kelly2026pit and yan2026datedgpt S2.
+DEFECT: (a) Chen et al. enter four market-wide cells only under p3-f's per-forecast S2 reading, confirmed after trial
+  builds had been read (post hoc); Part 5's table counts them unflagged, the whole-period counts appearing only in Part
+  9. (b) S1's PASS does not address the source's own statement that the PIT label covers training-data timing only:
+  the architecture and the released annual states (Rahimikia et al. 2025) were chosen after the 2001-2024 evaluation
+  and the source does not say how. P3-1's S1 PASS needs "hyperparameters, variables, architecture and seeds ... chosen
+  without the evaluation period (a validation split, a stated grid on earlier data, or fixed in advance)"; not stated
+  is UNCLEAR, and S1 must be PASS. (c) kelly2026pit and yan2026datedgpt are graded S2 PASS by the same per-vintage
+  reading, but p3-f names Chen et al. only.
+EVIDENCE: Re-fetched https://arxiv.org/pdf/2609.20554 at 01:30:51Z, sha256
+  214def1aedd5c9a16761bfd44a5b71dbe92bd46348f6669c6311561a9d5d31e1 (equal to the line's), pdftotext: p. 4 "The PIT
+  designation refers only to the timing of the model’s training data. The model architecture and released parameters
+  were not available at the historical forecast date."; p. 14 "The annual parameter states come from five finance-native
+  TSFM variants released by Rahimikia et al. (2025)". out/sensitivity_stdout.txt: without Chen et al. the market-wide
+  cells hold (6, 4) at h 10 to 42 and (3, 2) at h 63; without Chen et al. and JLMZ, (5, 4) and (3, 2); no state changes.
+FIX: Grade Chen et al.'s S1 under P3-1 explicitly (UNCLEAR unless a fetched source shows the architecture and training
+  recipe fixed before 2001), mark Chen et al.'s counts in Part 5 as resting on p3-f (fixes.json C3-3-4), and widen p3-f's
+  text to the three entries it governs (chen2026lookahead, kelly2026pit, yan2026datedgpt).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-5
+SEVERITY: MAJOR
+LOCATION: the note, Part 5 (O1) bullet ("no other grade was changed after a trial build was read") and Part 9 item 1
+  ("One grade was corrected after a trial build had been read"); reports/.../l1/regrade_part3.json; catalogue.json
+  part3_edits of gkx2020, yae2023r2hack, laguerre2026, np2016, fang2026csihf, qin2026csi300, wang2026sector,
+  manahov2026tcn, upadhyay2026; protocol_part3.md Status line.
+DEFECT: The two statements are false: Part 9's own later paragraph and LOG.md (00:23:49Z, 00:30:43Z, 01:00:10Z,
+  01:00:12Z) record three more S2 changes (Yae and Luo's moved a count) and seven effects' kinds (Fang and Slepaczuk's
+  moved a cell's state) after the trial build of 23:46:34Z. The protocol's Status line promises that post hoc choices
+  are "labeled post hoc in regrade_part3.json", but regrade_part3.json contains no "post hoc" label and does not record
+  the Yae, Laguerre, Nyberg-Ponka or kinds changes at all (0 occurrences of those keys in catalog_edits), and none of the
+  nine part3_edits notes says "post hoc". Each change is what protocol.md and P3-1 require and none was chosen for the
+  count it moved (the S2 sweep covered every Goyal-Welch-type source; the kinds fix covered every index or portfolio
+  effect and matches protocol.md section 1, fixed before part 1's first query), so the defect is the record, not the
+  grades.
+EVIDENCE: out/structure_checks.txt (5); grep "post hoc" regrade_part3.json: 0; LOG.md lines 118, 128, 155, 156.
+FIX: fixes.json C3-5a, C3-5b; rebuild regrade_part3.json with a post_hoc list (each change made after
+  2026-12-07T23:46:34Z: entry, field, old and new, UTC, the trial build read, what it moved) and add "post hoc" to those
+  part3_edits notes.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-6
+SEVERITY: MAJOR
+LOCATION: the note, Part 1.3 (the per-round table and the paragraph after it) and Part 9, items 2 and 3;
+  prisma.json stopping_rule.summary ("its keyword-filtered forward sets complete at most within their filters");
+  tmp/reeval/l1/AGENT_REPORT_P3.txt ("round 2 completed within its filters", "4,902 citers outside filters").
+DEFECT: The stopping-rule accounting counts kept records never sought and budget codes, but not candidates never
+  screened at title level, which P3-8 also makes a round incomplete. Inside their own keyword filters, 476 matching
+  citers of round 1's forward sets (Fischer and Krauss 268, Gu, Kelly and Xiu 118, the LMU paper 90), 900 of round 2's
+  other than Welch and Goyal's and Campbell and Thompson's (Krauss, Do and Huck 311, Ghosh, Neufeld and Sahoo 178, HiPPO
+  83, S4 144 and 184) and 249 of round 3's (Lopez-Lira and Tang) were never screened: 1,625 in all. So "round 2 completed
+  within its filters" is false (true of the Welch and Goyal and Campbell and Thompson sets only), and "4,902 citers
+  outside filters" counts those two seeds only (from the citer totals Part 1.3's part-1 and part-2 paragraphs record,
+  about 3,780 more lie outside Fischer and Krauss's filter, 3,710 outside Gu, Kelly and Xiu's, 731 outside Krauss, Do
+  and Huck's, 940 outside HiPPO's and about 4,800 outside S4's two). The Fischer and Krauss, Gu, Kelly and Xiu and Krauss, Do and Huck sets are the
+  individual-stock daily literature that classes 0 and 1 need. By contrast the Welch and Goyal filter leaves few relevant
+  citers out: of the 559 citers matching "machine learning stock returns", 478 also match the filter's words, and of
+  1,208 matching "cross-section expected stock returns", 1,130 do.
+EVIDENCE: scripts/fwd_sets.py -> out/fwd_sets.txt (prisma.json matching less screened, per round); OpenAlex counts
+  scripts/filter_counts.py -> net/filters/filter_counts.json (sha256 dbb5595d...; Welch and Goyal citers 4,208, filter
+  1,622; Campbell and Thompson 3,195 and 1,211; one query refused with HTTP 429 and left out).
+FIX: fixes.json C3-6a (Part 1.3) and C3-6b (Part 9 item 2); state the in-filter unscreened count per round in
+  prisma.json's stopping_rule.summary; correct the AGENT_REPORT's two statements in the record.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-7
+SEVERITY: MINOR
+LOCATION: protocol_part3.md P3-1 (S2 of a median: the worst grade among its specifications); the note, Part 5
+  (Campbell and Thompson and Welch and Goyal leave every pool); proposed_prereg_note.txt p3-a.
+DEFECT: The log's ruling (k2) of 2026-12-05T10:01:10Z reads S2 per specification "as in the counts the Overtoad was
+  shown", and the adopted candidate k2-A2 states its consequence as "The counts stand"; those counts held Campbell and
+  Thompson's and Welch and Goyal's medians in the market-wide pools. P3-1's rule, written before any grade changed and
+  supported by v1.1's text ("S2 the inputs of the counted specification"), removes both, the two comprehensive null
+  studies of the index literature. It is disclosed and proposed as p3-a, but neither p3-a nor the note says that it
+  reverses part of what the Overtoad was shown when ruling.
+EVIDENCE: preregistration_phase1_log.md row 2026-12-05T10:01:10Z; validation/prereg-v1_1-review/drafter/SLOTS.md
+  k2-A2; out/sensitivity_stdout.txt: with both medians passing, the market-wide cells at h 10, 21 and 42 hold 9 effects
+  from 7 groups (7, 5 now); no state changes.
+FIX: Add to p3-a (proposed_prereg_note.txt) and to Part 5's bullet that ruling (k2) was adopted "as in the counts the
+  Overtoad was shown", which held both sources, and have p3-a ruled before any PES value (C3-8).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-8
+SEVERITY: MINOR
+LOCATION: the note, Part 9 ("Outside L1"); proposed_prereg_note.txt p3-a to p3-h.
+DEFECT: Which proposed readings must be ruled before PES values or E5 verdicts is not said, and readings that decide
+  counts are missing from the list. My reading of p3-a to p3-h: before PES values, p3-a (Campbell and Thompson and Welch
+  and Goyal in or out of the market-wide pools), p3-f (Chen et al. in or out) and p3-g (Wang 2026's 22-day value in:
+  market-wide h 10 to 42 would hold 8 effects from 6 groups), because each changes which effects the median is taken
+  over; before E5 verdicts, p3-b (which class-0 or class-1 headlines are widened) and p3-c (which R2 against zero become
+  (O1) lower bounds), because PR-5.4's REFUTED condition and SUPPORTED's last clause read them, though neither moves a
+  current count; p3-d, p3-e and p3-h bear only on the stopping rule's accounting and PRISMA and are not needed for
+  either. Not in the list though they move counts or values: the tie-break by catalog order among a source's effects in
+  one class (Martin's two-month R2 counts at h 63 and his one-month at h 42; Chen et al., Rapach, Ringgenberg and Zhou
+  and Martin and Wagner also take their one-month value at h 42); whether a sentiment lexicon is a pretrained model
+  (C3-3); how S2 grades unstated derived-input windows and intraday timing, and S3 hand-named current large caps (C3-1,
+  C3-2: each decides the own-ticker cells at h 2 and 3); and whether a registered hypothesis the abstract does not name
+  is a headline (C3-9: decides the market-wide cells at h 1 to 3).
+EVIDENCE: out/sensitivity_stdout.txt, out/sensitivity2_stdout.txt; the build's counted_effect order (P3-1: "then the
+  nearest class, then catalog order"); the note's own observation in Part 9 on Martin's tie.
+FIX: fixes.json C3-8; append p3-i to p3-m with candidate text to proposed_prereg_note.txt (a tmp file: not a span edit).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-9
+SEVERITY: MINOR
+LOCATION: catalogue.json upadhyay2026 upa-median2-ic-d headline_reason ("Alternative reading for the line agent: H9 as
+  the headline"); the note, Part 5 market-wide h 1 to 3 bullet.
+DEFECT: The catalog counts the median of Upadhyay's two registered daily hypotheses (its unit fails S2 on TiRex's
+  undisclosed cut-off). P3-S2 flagged the alternative, H9 as headline, at 23:52Z; its unit would pass (S1 as u1's, S2 on
+  Kronos-small's June 2024 cut-off before Blind), and it maps (rank IC 0.116: rho 2 sin(pi 0.116 / 6) = 0.1214, R2
+  0.0147, class 2 at h 1 and 2, class 3 at h 3). With it, the market-wide cells become determinable: class 2 at h 1 and 2
+  (Becker and Leschinski 0, Fang and Slepaczuk 2, Upadhyay 2: 3 effects, 3 groups) and class 3 at h 3. The note never
+  mentions it. The median reading is defensible (the abstract names neither hypothesis), but the consequence is a
+  cell's state.
+EVIDENCE: the entry's value_text and headline_reason; tmp/reeval/l1/raw/upadhyay2026/text.txt abstract (no H9 or H11);
+  my arithmetic above.
+FIX: fixes.json C3-9 (Part 5) and C3-8 (listed for ruling).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-10
+SEVERITY: MINOR
+LOCATION: the note, Part 9 item 4 ("Asked by P3-A after its own item was done, P3-U then read 11 kept and unclaimed
+  round-2 records"); Part 5's cross-sectional bullet.
+DEFECT: P3-A asked for the follow-up at about 00:03Z, after the trial build of 23:46:34Z had shown which cells lacked
+  class-0 or class-1 effects; P3-U picked 11 of several hundred kept records by title. Its one class-1 addition, Wong et
+  al., makes the cross-sectional cell at h 10 determinable (3 effects, each necessary). Targeting the reading order at
+  the cells a trial build showed short is a search decision taken after counts were read; it does not bias the effects'
+  values but it does decide which cells become determinable, and the note does not say when or how the 11 were chosen.
+EVIDENCE: tmp/reeval/l1/part3/P3-U/SUMMARY.txt FOLLOW-UP ("P3-A's request, received about 00:03Z"; candidates "from
+  kept_unclaimed.py listings"); LOG.md 23:46:34Z (trial build) and 00:13:36Z; out/recompute.json 10|cross-sectional.
+FIX: fixes.json C3-9-10.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-11
+SEVERITY: MINOR
+LOCATION: the note, Part 1.2 ("Part 3's accounting"); tmp/reeval/l1/part3/rescreen.jsonl.
+DEFECT: The brief asked that part 2's E-PRIORITY records be re-screened and "the kept ones assessed in full text". Of
+  the 93 the re-screen kept, 6 were cataloged, 2 excluded in full text, 27 logged not retrieved and 58 never sought; the
+  note reports the re-screen's codes but not that 58 kept records were left unread.
+EVIDENCE: scripts/epriority_fate.py -> out/epriority_fate.txt.
+FIX: fixes.json C3-11.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-12
+SEVERITY: MINOR
+LOCATION: the note, Part 1.2 (kept, never sought: 1,142) against Part 1.3 and Part 9 item 3 (799 in round 2, 370 in
+  round 3); prisma.json screening.kept_at_screening_never_sought and stopping_rule.rounds.
+DEFECT: The rounds' never-sought counts sum to 1,169, more than the 1,142 deduplicated over every query (rounds and
+  database searches together), so the per-round counts either count some records in two rounds or count records the
+  global figure treats as sought (the build's key aliases); the note does not reconcile them.
+EVIDENCE: prisma.json values (count 1,142; rounds 799 and 370).
+FIX: fixes.json C3-12; deduplicate across rounds in stopping_rule or say how a record kept in two rounds is counted.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-13
+SEVERITY: MINOR
+LOCATION: determinability.json pr54_by_h 3, 5, 10 (we-acc-median-w: t_same_statistic 3.09, "a one-sided p below
+  0.001: t at least this"); the note, Part 6 (h 3 to 10 sentence).
+DEFECT: PR-5.4's only bound at h 3 to 10 is the source's *** marker of an unnamed test against 50% accuracy, with no
+  standard error, t or count reported (the entry's own words), on stock-week forecasts that are dependent by construction
+  (half the stocks beat the weekly median); reading it as t of at least 3.09 is a duality reading the note does not state.
+EVIDENCE: catalogue.json we2023 effect uncertainty ("its value cannot be derived: no standard error, t statistic or
+  count of forecasts is reported and the test is not named").
+FIX: fixes.json C3-13.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-14
+SEVERITY: NIT
+LOCATION: catalogue.json becker2018 authors ("none found (no DOI or arXiv id; no ORCID printed)"); protocol_part3.md P3-6.
+DEFECT: OpenAlex W2900321929, which the entry's own identifier note cites, lists Janis Becker 0000-0001-5104-6330 and
+  Christian Leschinski 0000-0002-1456-6211; P3-6's basis order (paper, Crossref, OpenAlex) required them. Separately,
+  every recorded ORCID of the counted sources but Wolff's comes from OpenAlex, which widens v1.1's "where the sources give
+  one"; no group count moves either way (out/identity_pairs.txt).
+EVIDENCE: net/openalex_becker2018.json (sha256 d0c1c0812a63...; net/index.json); out/compare_authors.txt.
+FIX: Record the two ORCIDs (basis openalex) in becker2018.authors; note under P3-6 that registry ORCIDs widen v1.1's text
+  without moving a group.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-15
+SEVERITY: NIT
+LOCATION: tmp/reeval/l1/LOG.md; AGENT_REPORT_P3.txt ("Three forks hit turn limits and were resumed").
+DEFECT: No LOG line records which forks stopped at a turn limit, when, or where they resumed, so an interrupted step's
+  completeness cannot be checked from the record. I found no orphaned work beyond the known not-reached records: the 371
+  fork-claimed keys without a disposition are kept records never sought (scripts/orphan_claims.py ->
+  out/orphan_claims.txt), and P3-U's unlogged killed attempt (cw2005_kcfed3) is self-reported.
+FIX: Append each fork's stop and resume UTC to LOG.md, and a line to Part 9's defects.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-16
+SEVERITY: NIT
+LOCATION: catalogue.json oaw3015751288 wong-oes-ic-all-m and we2023 we-acc-median-w kinds (own-ticker beside
+  cross-sectional).
+DEFECT: PR-2.3 maps a mean cross-sectional IC to "the R2 of the cross-sectionally demeaned target (kind k
+  cross-sectional), multiplied by the target's idiosyncratic share ... before it meets a raw-return SESOI"; these two
+  effects (Wong et al.'s new in part 3) enter the own-ticker pools with that R2. No cell's state moves through Wong et
+  al.; L5 should fix which value an own-ticker median takes for them.
+EVIDENCE: v1.1 PR-2.3; out/recompute.json own-ticker cells.
+FIX: Note it for L5 beside p3-a to p3-m.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C3-17
+SEVERITY: MINOR
+LOCATION: the note, Part 5 (market-wide cells at h 10 to 63) and Part 3, RQ4; determinability.json market-wide cells.
+DEFECT: Counter-evidence and selection. Every source in the market-wide pools uses predictors that need no publication
+  lag (option prices: Martin; Martin and Wagner; short interest: Rapach, Ringgenberg and Zhou; daily returns: Kelly and
+  Jiang; filing text: Jiang, Lee, Martin and Zhou; the index's own history: Chen et al., Lee), and nearly all propose
+  that predictor. Every comprehensive comparison of the equity-premium literature the catalog holds (Welch and Goyal;
+  Campbell and Thompson; Goyal, Welch and Zafirov; Hjalmarsson) fails S2 on the Goyal-Welch accounting predictors'
+  unstated lags, and the out-of-sample studies Welch and Goyal cite, kept at title level in P3-S1's backward set, were
+  never sought (Bossaerts and Hillion 1999, oaw2007682563; Goyal and Welch 2003, oaw3121542091; Rapach and Wohar 2006,
+  oaw3123023837; Inoue and Kilian, oaw3124211260; Polk et al., oaw2157969799) or not retrieved (Lettau and Van
+  Nieuwerburgh 2008). The rule is applied evenly (positive studies on those predictors fail too: Neely et al., Kelly and Pruitt), but
+  the result is a pool of predictor proposers; the note does not say so where it reports the cells.
+EVIDENCE: catalogue.json S2 grades of wg2008, ct2008, gwz2024, hjalmarsson2010, nrtz2014, kp2013 and of the seven pool
+  sources (out/s2_scan.txt); tmp/reeval/l1/search/q_p3s1_wg2008_bwd.json hits 31, 43, 52, 60, 61 (titles) and the query's
+  kept keys (search_log.jsonl, tag p3s1_wg2008_bwd).
+FIX: fixes.json C3-3-4 (the sentence closing that bullet); keep it beside every report of these cells' counts.
