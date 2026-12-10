@@ -1,0 +1,32 @@
+[
+ {
+  "id": "F4-1",
+  "file": "tmp/reeval/l1/cat/p4x_oaw7224317465.json",
+  "old": "\"p0\": 0.4917,\n      \"p0_basis\": \"the always-up forecast's hit rate on the same 242 test days: the test set's printed up-day share, 119 of 242 (49.17%), claim zw-c3\",",
+  "new": "\"p0\": 0.5082644628099173,\n      \"p0_basis\": \"the train-mean (always-down) constant forecast's hit rate on the same 242 test days: the test set's printed down-day share, 123 of 242 (50.83%), claim zw-c3; down days are also the majority in training (431 of 831) and the training period's cumulative return is -26.92% (Abstract), so the always-up share (0.4917) would credit the counted model's down bias as skill (result review of part 4, lane F4, F4-1; post hoc: PR-0.5)\","
+ },
+ {
+  "id": "F4-2",
+  "file": "tmp/reeval/l1/cat/p4k_oaw4403341513.json",
+  "old": "\"grade\": \"PASS\",\n          \"reason\": \"R7: the monthly EPU index of month p+1 forecasts the return of month p+2\",",
+  "new": "\"grade\": \"UNCLEAR\",\n          \"reason\": \"R7: a stated one-period lag alone (EPU of month p+1 for the return of month p+2) shows neither condition, and no release timing is stated for the three-component index (EPU1), whose forecaster-disagreement and tax-expiration components are not observed within the month: not shown, UNCLEAR (result review of part 4, lane F4, F4-2; post hoc: PR-0.5)\","
+ },
+ {
+  "id": "F4-4",
+  "file": "tmp/reeval/l1/cat/p4k_oaw4283784718.json",
+  "old": "\"headline\": false,\n      \"headline_reason\": \"a second horizon of the same model\",",
+  "new": "\"headline\": true,\n      \"headline_reason\": \"the joint model, the source's headline specification, at one quarter: the introduction reports its one-quarter, one-year and two-year out-of-sample R2 values together (as every horizon of a headline model is flagged elsewhere in the catalog; result review of part 4, lane F4, F4-4; post hoc: PR-0.5)\","
+ },
+ {
+  "id": "F4-5",
+  "file": "tmp/reeval/l1/cat/p4k_oaw4289521096.json",
+  "old": "\"grade\": \"PASS\",\n          \"reason\": \"R7: every predictor enters lagged one year\",",
+  "new": "\"grade\": \"UNCLEAR\",\n          \"reason\": \"R7: a stated one-year lag alone shows neither condition; for the counted {l, sp} model, (ii) is not met: the short rate inside the term spread is instrumented for 1872-1957 by a regression on the commercial-paper rate that can only be fitted from 1958 on, inside the 1963-2022 evaluation period (page 8): not shown, UNCLEAR at least (result review of part 4, lane F4, F4-5; post hoc: PR-0.5)\","
+ },
+ {
+  "id": "F4-8",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "    if base.get(\"r2_raw_return_equivalent\") is not None:\n        out[\"r2_raw_return_equivalent\"] = r5[\"r2\"] * IDIO_SHARE\n    return out",
+  "new": "    if base.get(\"r2_raw_return_equivalent\") is not None:\n        out[\"r2_raw_return_equivalent\"] = r5[\"r2\"] * IDIO_SHARE\n    if \"rho\" in out:\n        # Result review of part 4 (lane F4, F4-8): under R5 no single rho lies behind r2; base's rho is the median-then-map reading's.\n        out[\"rho_note\"] = \"rho is the median-then-map reading's (mapping_part3_reading); R5's r2 is the median of the per-specification signed squares\"\n    return out"
+ }
+]
