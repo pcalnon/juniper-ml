@@ -39,8 +39,8 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 PREREG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
-PREREG_VERSION = "v1.1"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 L1_TMP = REPO / "tmp" / "reeval" / "l1"
 RAW = L1_TMP / "raw"
 SEARCH = L1_TMP / "search"
@@ -87,7 +87,7 @@ def rel(path: Path) -> str:
 
 
 def check_prereg() -> dict[str, str]:
-    """Refuse to run unless the pre-registration's bytes are the version this line was written against."""
+    """Refuse to run unless the pre-registration's bytes are the version this script checks (``PREREG_SHA256``)."""
     digest = sha256_file(PREREG_PATH)
     if digest != PREREG_SHA256:
         raise L1Error(f"pre-registration {rel(PREREG_PATH)} has sha256 {digest}, not {PREREG_SHA256} ({PREREG_VERSION}): refusing")
