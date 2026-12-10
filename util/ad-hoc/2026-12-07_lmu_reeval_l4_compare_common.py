@@ -11,7 +11,7 @@ Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L4: comp
         implementations, plan Part 9)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 9);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.1: PR-6.3, PR-6.4, PR-8.1, PR-8.2);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and v1.2 changes none of these rules);
          reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md (the rules every script applies);
          reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json (the reference environments);
          notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md (the note)
@@ -44,8 +44,8 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 PREREG = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
-PREREG_VERSION = "v1.1"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 L4_REPORTS = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l4"
 OUT = L4_REPORTS / "comparisons"
 DECISION_RULES = OUT / "decision_rules.md"
@@ -108,10 +108,10 @@ def script_identity(path: str | Path) -> dict[str, str]:
 
 
 def check_prereg() -> dict[str, str]:
-    """Refuse to run unless the pre-registration is the version every script of this line was written against."""
+    """Refuse to run unless the pre-registration is the version this script checks (``PREREG_SHA256``)."""
     digest = sha256_file(PREREG)
     if digest != PREREG_SHA256:
-        raise CompareError(f"{rel(PREREG)} has sha256 {digest}, not v1.1's {PREREG_SHA256}: refusing to run")
+        raise CompareError(f"{rel(PREREG)} has sha256 {digest}, not {PREREG_VERSION}'s {PREREG_SHA256}: refusing to run")
     return {"path": rel(PREREG), "sha256": digest, "version": PREREG_VERSION}
 
 
