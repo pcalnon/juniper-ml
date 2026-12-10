@@ -1,0 +1,33 @@
+Lane D: pre-registration v1.2 DRAFT, tmp/reeval/v1_2/. Frozen inputs equal the live files: v1.1 705b5d9e, log
+bc4e77f4, RULINGS_NEEDED.txt 7c92da9b, plan v0.7 d0f17770.
+
+Changes (19; CHANGES.md): header 3 (version line; plan v0.8 and v1.1's sha256 beside v1.0's; owner rulings plus
+RULINGS_NEEDED.txt); PR-0.7 1; PR-2.2 4 (R9, R5, R4, R11); PR-2.3 2 (R3, R12); PR-5.2 6 (R2 split S1/S2, R7, R1, R6,
+R8); PR-5.6 2 (R10; scoped stopping rule with definitions); Part 9 1 (C3-16, L4's T1.1 centered read: carry items).
+
+Adaptations: locator prefixes dropped; sentence capitals; R3 and R12 elisions joined (R12's second clause
+parenthesized); R2 split by grade; bullet semicolons moved; "complete" added, the p3-e answer's premise.
+Reconciliations: R11 with (g) ("read as a headline chosen after the results were seen"); R2 with (i) (each
+forecast's target window replaces the evaluation period).
+
+p3-d, p3-h: settled by the scoped rule, READING FOR THE ORCHESTRATOR TO CONFIRM; no SLOTS.md. A review has no
+out-of-sample evaluation of its own (P3-7; PR-5.1 (m): bears "only through" primary sources), so it never counts;
+neither code makes a record "kept", so completeness is unmoved. Catalog: all 3 discovery-only sources are
+bears_on_e5 false; round 2's review is not among its 50 bearing.
+
+Departures: one, (21) (plan Part 6); R1 to R12 checked, none departs.
+
+Ambiguities: round 3's flags (P3-S2) read bears_on_e5 narrowly (5 of 17; a second field gives 17), so the landed
+3/50/5 mixes readings and part 4 must re-derive flags; "consecutive" not added; "unit", "same standing", "admitted
+route" undefined in v1.1; R3's "labeled computed" absent from its Text; R9's median set; header "Plan of record
+(v0.5)" kept.
+
+Plan (plan_v0_8.md, 5 changes): v0.8; v1.2 recorded (new Part 14.7); N01 replaced by the lines with results on main
+(pull request numbers); Part 6 aligned to (21).
+
+Scripts (script_constants.txt): 14 hold v1.1's sha256: 25 constants, 12 header lines, 3 refusals naming v1.1, P-5's
+two texts ("checks"), one optional docstring.
+
+Checks: inversion byte-exact; R1 to R12 words, parsed from RULINGS_NEEDED.txt, all present (15 fragments); no number
+moved; spelling 0 hits (control 4); CodeQL prescreen, flake8, loop variables 0; pre-commit pass; secret scan clean
+(control 26); no tracked file changed.

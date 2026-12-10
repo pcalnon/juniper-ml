@@ -1,0 +1,218 @@
+{
+ "2026-12-03_lmu_reeval_l0_checks.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "    raise PinError(f\"pre-registration {rel(path)} has sha256 {digest}, not the {prereg_sha256} this run was written against: refusing\")",
+    "lmu_reeval_pinned_env.PinError: pre-registration reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not the 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d this run was written against: refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_l0_n8_recompute.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not the 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d this script was written against: refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_l0p_annotations.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "    raise PinError(f\"pre-registration {rel(path)} has sha256 {digest}, not the {prereg_sha256} this run was written against: refusing\")",
+    "lmu_reeval_pinned_env.PinError: pre-registration reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not the 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d this run was written against: refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_l0p_ledger.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "    raise PinError(f\"pre-registration {rel(path)} has sha256 {digest}, not the {prereg_sha256} this run was written against: refusing\")",
+    "lmu_reeval_pinned_env.PinError: pre-registration reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not the 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d this run was written against: refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_l1_common.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "    raise L1Error(f\"pre-registration {rel(PREREG_PATH)} has sha256 {digest}, not {PREREG_SHA256} ({PREREG_VERSION}): refusing\")",
+    "s4probe_l1_common.L1Error: pre-registration reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (v1.1): refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_l3_topology_viz.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not the 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (v1.1) V4 was written against: refusing"
+   ]
+  }
+ },
+ "2026-12-03_lmu_reeval_ld_common.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "refusing to run: reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba != the constant 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (pre-registration PR-8.1)"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l2_common.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "    raise L2Error(f\"pre-registration {rel(PREREG_PATH)} has sha256 {digest}, not {PREREG_SHA256} ({PREREG_VERSION}): refusing\")",
+    "s4probe_l2_common.L2Error: pre-registration reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (v1.1): refusing"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l2_ocr.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "past the check: rapidocr_onnxruntime",
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "the pre-registration's sha256 differs from v1.1's: refusing"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l2_repro_check.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "refusing: prereg_v1_0.md sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba is not the pinned 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l3_v4_output_checks.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "AssertionError: matches=false"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l4_envs.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md has sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba, not 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (v1.1): refusing"
+   ]
+  }
+ },
+ "2026-12-04_lmu_reeval_l2_claims.py": {
+  "accept": {
+   "rc": 0,
+   "accepted": true,
+   "tail": [
+    "76 claims over 13 sources; 9 L1 claims cited by key",
+    "ACCEPTED"
+   ]
+  },
+  "control": {
+   "rc": 1,
+   "accepted": false,
+   "tail": [
+    "the pre-registration's sha256 differs from v1.1's: refusing"
+   ]
+  }
+ }
+}
