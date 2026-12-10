@@ -1,0 +1,343 @@
+LANE V12 -- ONE-LANE FIDELITY REVIEW (HIGH RIGOR) OF THE PHASE-1 PRE-REGISTRATION v1.2 DRAFT
+=============================================================================================
+
+Session 6 of the LMU skill-study reevaluation arc, 2026-12-09 (UTC). Brief: tmp/reeval/briefs/PREREG_V1_2_FIDELITY.md,
+under tmp/reeval/briefs/COMMON_RULES.md and COMMON_RULES_S2.md to COMMON_RULES_S6.md. Read-only on everything outside
+tmp/reeval-v1_2-review/; no git write; no file under /tmp. No PES value, median across sources, SESOI comparison or E5
+verdict was computed, and no source was graded.
+
+REVIEWED (sha256 before the review; every one unchanged after it, the DRAFT's included: LOG.md's final line)
+- DRAFT: tmp/reeval/v1_2/preregistration_phase1_v1_2_DRAFT.md
+  8173b22706a495245e9f36ce9dd689f4a7b9c122354d306b8a471cde28265040 (1008 lines)
+- against v1.1: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (929 lines)
+- tmp/reeval/v1_2/CHANGES.md c1ee2899376bb461186869642a9cf46797995392fd098bde665dacc3b87c571e
+- tmp/reeval/v1_2/plan_v0_8.md b7dc9cb549a65ade49be37248e63492d3559f2245aaef1dbc89693e751a2683d (against the plan,
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.7,
+  d0f177702bff6f0f91e8943bc229b2ed778936a3577445b7cf3b1e1dec52258b)
+- tmp/reeval/v1_2/log_row.txt 7e3c3be53c9b19e04113fca9eac92dac8b85165ef0e171fbb0a372262c3cecb5
+- tmp/reeval/v1_2/script_constants.txt e04f82d0875df32e1a4107850ecbbcdb9859a6fa2e589244e2ba0e115f4d925e
+- tmp/reeval/v1_2/AGENT_REPORT.txt b1bda79beadc090492abd33f9937536b30a462e8b6fce9c513f621b7d4983ef9 (no SLOTS.md exists)
+- tmp/reeval/s6/edit_scripts.py 21f0a09d02e6b08ca3de2613b9f65cec53215dd6f1938e8dded5044c913dcd84
+- the rulings: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md
+  bc4e77f4141cfc358595f5dd2cae18c8f8a1b33c2a04eaf82a76a7b520b208c9 (its four rows of 2026-12-08T04:30:09Z);
+  reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt
+  7c92da9b0a423412f64891a3c846e2bfcd722b26c978c1634ce3104597574319 (candidate A of R1 to R12)
+- the task definition: item 1 of "Remaining, in order" in
+  prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-08_lmu-reeval-s5-l4-l1p3-landed-rulings-logged-prereg-v1-2-next.md
+  e67caafd6ff7ce3c35355921a481a8b3ffacd3223552921ceea311058ebc60ac
+
+COUNTS: BLOCKER 0, MAJOR 1 (V12-1), MINOR 4 (V12-2, V12-3, V12-4, V12-7), NIT 7 (V12-5, V12-6, V12-8, V12-9,
+V12-10, V12-11, V12-12). fixes.json: 17 fixes (prereg 7, plan 5, log_row 4, changes 1, edit_scripts 0); build_fixes.py
+applies them to copies here. Patched pre-registration: patched_preregistration_phase1_v1_2.md,
+sha256 0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID: V12-1
+SEVERITY: MAJOR
+LOCATION: DRAFT lines 794-803 (PR-5.6, sub-bullet "Bearing on E5 or PES", its last sentence); log_row.txt, column
+  "Results read before it".
+DEFECT: The sub-bullet defines bearing as an equity-return out-of-sample evaluation "whether or not PR-2.3 maps its
+  statistic", then states "This is the catalog's `bears_on_e5` flag that line L1's part 3 counted toward the rule".
+  For round 3 that identity is false: part 3 set that flag only for additions with a statistic PR-2.3 maps (5 of 17),
+  while the catalog's second field and part 3's own round-3 count mark all 17. v1.2 would bind a definition and, in
+  the same sentence, point the next count (line L1's part 4, which "snowballs under it") at a flag that contradicts
+  it. The counts the Overtoad was shown with the ruling (3, 50 and 5 bearing) therefore mix two readings, and neither
+  the DRAFT nor its log row says so. (The drafter flagged the mix, CHANGES.md ambiguity 1, but kept the sentence.)
+EVIDENCE:
+  - reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json, round 3's 17 additions (prisma.json,
+    stopping_rule.rounds, round 3): bears_on_e5 true for 5 (barunik2024dist, chang2026rnn, hjalmarsson2010,
+    lai2025attention, upadhyay2026) and false for 12, whose reasons say "a cataloged, unmapped source" (for example
+    kkx2019text: "it bears on E5 only as a cataloged, unmapped source of the broad US universe"); the second field
+    bears_on_e5_or_pes exists only on these 17 and is true for all of them (analysis/flag_census.py ->
+    analysis/flag_census.out).
+  - util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py line 1146 counts bears_on_e5 under the name
+    additions_bearing_on_e5_or_pes. tmp/reeval/l1/part3/P3-S2/SUMMARY.txt line 82: "Bearing on E5 or PES: 17".
+  - notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md (v0.8) Part 1.3,
+    lines 309 and 325-326: "'bearing on E5 or PES' is the catalog's `bears_on_e5` flag" and "P3-S2's own count for
+    round 3 ... reads 'bearing on E5 or PES' as any equity-return study."
+  - The log's PR-5.6 row of 2026-12-08T04:30:09Z: "rounds 1 to 3 added 5, 79 and 17 eligible sources, 3, 50 and 5 of
+    them bearing on E5 or PES".
+  - Rounds 1 and 2 are not uniform either (analysis/flag_census_rounds12_false.out): barendse2026sharpe is false with
+    the reason "none of PR-2.3's forms", while abhyankar2012 and liu2026candle are true with statistics PR-2.3 does not
+    map. reports/2026-12-03_lmu-skill-reevaluation/l1/protocol.md section 1 (line 17) has no return-target or horizon
+    limit; the DRAFT's limits come from PR-2.2 and PR-5.4, as rounds 1 and 2 applied them (volatility-only and
+    sub-session sources false).
+  - No rule's state moves: every round is incomplete, so the rule is NOT MET under any reading.
+FIX: fixes.json V12-1a (prereg): the sentence becomes "It is line L1's protocol's rule from PR-5.1, "only equity
+  sources (stocks, portfolios, indexes) with an out-of-sample evaluation" (protocol.md, section 1), with the return
+  targets and horizons that PR-2.2 and PR-5.4 give E5 and PES. The catalog's `bears_on_e5` flag, which line L1's part 3
+  counted toward the rule (the L1 note, Part 1.3; prisma.json, `stopping_rule`), does not follow this definition in
+  round 3, where it marks 5 of the round's 17 additions and leaves out return studies whose statistics PR-2.3 does not
+  map, so every addition is flagged under this definition before its round is counted;". V12-1b+V12-12 (log_row):
+  the "Read before it" cell discloses that the counts shown with the ruling took round 3's from the narrower flag (5
+  of 17, where the second field and P3-S2's count mark all 17), that v1.2's definition follows neither, and that no
+  rule's state moves. Recommended beside the fixes: the orchestrator tells the Overtoad that the 5 shown for round 3
+  was the narrow flag (the ruling's outcome stands), and line L1's part-4 brief (tmp/reeval/briefs/L1_PART4.md, step
+  2, "the eligible additions and those bearing on E5 or PES") says bearing is re-derived under v1.2 for every round.
+
+ID: V12-2
+SEVERITY: MINOR
+LOCATION: DRAFT line 123 (PR-0.7 (21)) and line 791 (PR-5.6); plan_v0_8.md P04; log_row.txt.
+DEFECT: The DRAFT adds "complete" to the stopping rule because the ruling presupposes part 3's protocol (P3-8), but not
+  "consecutive", which stands in the same P3-8 sentence and in the rule part 3 reported to the Overtoad. The scope
+  makes the gap bite: a round can now add cataloged sources that do not bear on E5 or PES and still seed later rounds,
+  so "two rounds" read loosely could be met by rounds 4 and 6 around a round 5 that adds bearing sources. Line L1's
+  part-4 brief already attributes the consecutive reading to v1.2.
+EVIDENCE: reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md P3-8: "Met only when two consecutive complete
+  rounds add no eligible source."; prisma.json stopping_rule.rule: "PR-5.6: two consecutive complete rounds adding no
+  eligible source (protocol_part3.md P3-8; ...)"; the L1 note, line 289: "PR-5.6's rule (two consecutive rounds adding
+  no eligible source)"; tmp/reeval/briefs/L1_PART4.md item 8: "until two consecutive complete rounds add no source
+  bearing on E5 or PES (v1.2's PR-5.6)"; the handoff's item 2 (written by the session that asked the Overtoad): "until
+  two consecutive complete rounds add no source bearing on E5 or PES"; CHANGES.md ambiguity 2 (the drafter's flag).
+FIX: V12-2a and V12-2b (prereg), V12-2c (plan, P04's new text), V12-2d (log_row): "two consecutive rounds". If the
+  orchestrator prefers v1.1's bare "two rounds", correct L1_PART4.md item 8 instead and log the reading.
+
+ID: V12-3
+SEVERITY: MINOR
+LOCATION: DRAFT lines 466-468 (PR-2.3, R3); log_row.txt (R3's clause).
+DEFECT: R3's adopted candidate is "Yes, labeled computed", and the log's verbatim row ends R3 with "labeled computed";
+  the DRAFT carries only the candidate's Text, so the labeling requirement the Overtoad adopted is lost.
+EVIDENCE: RULINGS_NEEDED.txt line 78 ("A (recommended) Yes, labeled computed."); the log's first row of
+  2026-12-08T04:30:09Z, "(R3, p3-g) ... on the same rows, labeled computed"; the catalog marks values computed under
+  ruling (h) with a field computed_from_reported (for example wang2026sector), so the label is a real one;
+  L1_PART4.md step 2 and the handoff's item 2 read R3 as "labeled computed"; CHANGES.md C09 and ambiguity 5 (the
+  drafter's flag).
+FIX: V12-3a (prereg): "..., from which the ratio of mean squared errors follows exactly, labeled computed (ruling R3
+  of 2026-12-08T04:30:09Z, post hoc: PR-0.5);"; V12-3b (log_row).
+
+ID: V12-4
+SEVERITY: MINOR
+LOCATION: DRAFT lines 428-430 (PR-2.2, R9), with lines 431-432 (R5) and 737-739 (PR-5.2 S2, R1).
+DEFECT: R9 counts "the median over them" (a source's registered hypotheses), while R5 (map, then median) and R1 (S2's
+  worst grade over the median's specifications) are worded for "a source's median over its reported specifications".
+  For a source that registers several hypotheses and also reports other specifications, the literal text leaves R5 and
+  R1 unapplied to R9's median, yet the Overtoad was shown both applied to R9's own case. R9 itself is sound: the
+  later, more specific rule governs which median such a source counts, and v1.1's general median stands for every
+  other source (no conflict).
+EVIDENCE: RULINGS_NEEDED.txt R5, "What it moves": "Upadhyay's median of H9 and H11, 0.00193 (median, then map) against
+  0.00681 (map, then median)"; R9, "What it moves": "The median (as edited) counts; its unit fails S2 (one model's
+  training cut-off undisclosed)", that is R1's worst grade taken over the hypotheses; CHANGES.md C05 and ambiguity 6.
+FIX: V12-4 (prereg): after R9's attribution, "..., its registered hypotheses being the specifications that median is
+  taken over (rulings R1 and R5)."
+
+ID: V12-5
+SEVERITY: NIT
+LOCATION: log_row.txt, "Read before it": "the scenarios behind each candidate (counts only)".
+DEFECT: The candidate texts, read before the ruling and before v1.2, gave single-source values as well as counts:
+  R5's three medians in both orders, and whether one effect's lower bound lies above 0 (RULINGS_NEEDED.txt's reference
+  paragraph, R7 and R11). None is a PES value, a median across sources, a SESOI comparison or an E5 verdict, so
+  "counts only" holds in the arc's sense (protocol_part3.md P3-9) but not literally; the rows of 2026-12-08T04:30:09Z
+  say the same.
+EVIDENCE: RULINGS_NEEDED.txt lines 13-14, 108-110, 148-150 and 233-235.
+FIX: V12-5 (log_row): name those values.
+
+ID: V12-6
+SEVERITY: NIT
+LOCATION: plan_v0_8.md P03 (the replacement for the status line's "Nothing in Parts 5 to 11 has been executed.").
+DEFECT: Every line it names is true on main and its Part numbers match the plan's headings (5 L0, 5A LD, 6 L1, 7 L2,
+  8 L3, 9 L4, 10 L5, 11 S), but it omits the paper-alone reference K5, which juniper-ml#2923 landed and the evidence
+  README names; K5 appears in neither its "results on main" nor its "Not yet run" list.
+EVIDENCE: git log: 161cde1a "line L4's comparisons C1 to C4 and C6 and the paper-alone reference K5 (#2923)";
+  reports/2026-12-03_lmu-skill-reevaluation/README.md line 11 and its section l4/k5/. Checked and true: L0 #2778, LD
+  #2775, L1 parts 1 to 3 #2776, #2909, #2924, L2 part A #2912, L3 #2774 and V4 #2785, L4's environment records #2787
+  (git log on l4/environments.json: 2b1748eb), C1 to C4 and C6 #2923; not yet run: LD's PR-4.6 re-selection (the log's
+  second row), L1 part 4, L2 part B, L3's V7 (README line 112), L4's C5 (the L4 note, Part 12), L5, S.
+FIX: V12-6 (plan): "and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5
+  (Part 9; #2787, #2923)."
+
+ID: V12-7
+SEVERITY: MINOR
+LOCATION: landing collateral on main: reports/2026-12-03_lmu-skill-reevaluation/README.md lines 11, 19 and 160;
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md line 66;
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md line 9;
+  notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 117.
+DEFECT: Each says in the present tense that a script holds or checks v1.1's sha256 (or that the pre-registration is at
+  v1.1); v1.2's landing makes each false. None carries a sha256 prefix, so the orchestrator's finders
+  (tmp/reeval/s6/script_pins.py and file_pins.py, which search 8-hex prefixes) cannot find them. v1.1's pre-push
+  finding P-6 was of this kind. README line 19 also omits L4's comparisons from the scripts that check the constant
+  (since #2923).
+EVIDENCE: the lines quoted in fixes.json V12-7; tmp/reeval/s6/script_pins.py (prefix search only);
+  reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_1-review/prepush/findings.txt, P-6. README line 18
+  and the L3 note's line 8 carry prefixes and are found; the handoff's item 1 already plans "the first two table rows
+  of the evidence README" (lines 18 and 19), but not README lines 11 and 160 or the three notes.
+FIX: V12-7 (changes): CHANGES.md gains a "Landing collateral" list naming each line and its replacement, for the
+  landing's edits.
+
+ID: V12-8
+SEVERITY: NIT
+LOCATION: plan_v0_8.md P05 (Part 14.7); the plan's Part 4.2.
+DEFECT: The Overtoad chose "Scope rule, part 4 first": "line L1's part 4 snowballs under it, and L5's pre-registration
+  waits for it". v1.2 and plan v0.8 carry the scope but not the sequencing; the plan's Part 4.2, the design of record
+  for phases and gates, orders L5's pre-registration only after L2's test rulings. The log row (verbatim) and the
+  handoff's item 3 ("L5's pre-registration after item 2") carry it, so nothing is lost before L5's pre-registration;
+  the plan of record just does not say it.
+EVIDENCE: the log's PR-5.6 row of 2026-12-08T04:30:09Z; plan v0.7 Part 4.2's diagram ("L2 practices + gaps -> L5
+  pre-registration (after L2's test rulings)"); P05's last clause on the stopping rule; the handoff's item 3.
+FIX: V12-8 (plan): Part 14.7's clause gains "with line L1's part 4 snowballing under it before L5's pre-registration is
+  written". (Part 4.2 could say so too; not needed for v1.2's push.)
+
+ID: V12-9
+SEVERITY: NIT
+LOCATION: DRAFT lines 814-817 (PR-5.6, sub-bullet "Reviews and surveys").
+DEFECT: "the primary sources it finds, which count when they are cataloged" reads as if every cataloged primary source a
+  review finds counts toward the rule; the first sub-bullet counts only those that bear on E5 or PES.
+EVIDENCE: the DRAFT's first sub-bullet; the log's PR-5.6 row ("counts only additions that bear on E5 or PES").
+FIX: V12-9 (prereg): "which count when they are cataloged and bear on E5 or PES themselves" (rewrapped).
+
+ID: V12-10
+SEVERITY: NIT
+LOCATION: DRAFT lines 740-746 (PR-5.2, S2: R6, then R2's sentence with its reconciliation).
+DEFECT: The reconciliation makes ruling (i) read each forecast's target window for a pretrained model re-trained or
+  re-issued inside the evaluation period, but R6 (a lexicon is a pretrained model) states its own whole-period
+  criterion, "PASS only if it was published, or its corpus ends, before the evaluation period begins". For a lexicon
+  re-issued in vintages inside the evaluation period, R2 reads per forecast and R6's words read whole-period, and the
+  reconciliation reaches only (i). No current source is such a case.
+EVIDENCE: RULINGS_NEEDED.txt R6, candidate A's "Why": "one rule then covers lexicons, embeddings and language models
+  alike"; the DRAFT's two sentences.
+FIX: V12-10 (prereg): "so that for such a model (a lexicon re-issued inside the evaluation period included) ruling (i)
+  and ruling R6 read each forecast's target window in place of the evaluation period;".
+
+ID: V12-11
+SEVERITY: NIT
+LOCATION: plan_v0_8.md P05 (Part 14.7), the summaries of R2 and R8.
+DEFECT: "a pretrained model re-trained inside the evaluation period" drops R2's "or re-issued"; "hand-named current
+  large caps as survivors" is R8's question title and narrower than its rule (individual stocks named without a stated
+  ex-ante selection rule, listed at the source's writing, of any size).
+EVIDENCE: RULINGS_NEEDED.txt R2 and R8, candidate A's Text.
+FIX: V12-11a and V12-11b (plan).
+
+ID: V12-12
+SEVERITY: NIT
+LOCATION: log_row.txt, "Read before it".
+DEFECT: The row inherits v1.1's row ("everything the v1.1 row lists", which says "the only study cells computed were
+  LD's and L0's recomputations, L3's instrumented fits and the infrastructure's parity re-runs") but says nothing of
+  what ran on study data after v1.1's push. Line L4's C3 ran the model's memory alone on equities windows of a
+  development dataset, fitting and scoring no readout, so no study cell was computed; since v1.1's pre-push check
+  found that row's study-cell claim false (P-1), the v1.2 row should state the status, not leave it implied.
+EVIDENCE: the L4 note, Part 8 (line 238: "one real equities window per feature ... the first training window of
+  `sector5_2015-2022_lb64`") and addendum 3 (line 104: "every training window of C3's equities dataset, 6,730
+  windows"); C6's "70 cells" are table cells (the L4 note, Part 4); prepush/findings.txt P-1.
+FIX: in V12-1b+V12-12 (log_row): "(juniper-ml#2923), whose C3 ran the model's memory alone on windows of a development
+  dataset, fitting and scoring no readout" and "... and no study cell beyond those the v1.1 row lists."
+
+=====================================================================================================================
+THE DRAFTER'S FLAGS, JUDGED (its AGENT_REPORT.txt and CHANGES.md, "Ambiguities")
+=====================================================================================================================
+
+1. Round 3's flags read bears_on_e5 narrowly; the landed 3/50/5 mixes readings: CONFIRMED independently, and worse
+   than an ambiguity, because the DRAFT's text asserts the flag is the definition: V12-1 (MAJOR).
+2. "Consecutive" not added: add it (V12-2, MINOR). The DRAFT's own reason for adding "complete" (the ruling presupposes
+   P3-8) carries "consecutive" with it, and L1_PART4.md already reads v1.2 that way.
+3. "Unit", "same standing", "admitted route" undefined in v1.1: NO FINDING. Each is carried verbatim and used as in the
+   question the Overtoad answered: R1's "unit" is P3-1's unit (one counted specification and the claim its effect
+   rests on); R4's "same standing" is P3-1's order before class (a value PR-2.3 maps before an (O1) bound, a headline
+   before another specification); R10's "admitted route" is a location a raw fetch (PR-5.6's first clause; the plan's
+   Part 6, "its bytes through curl or an API") may be made from. Defining them in v1.2 would add words to rulings; line
+   L1's part-4 protocol (protocol_part4.md, L1_PART4.md step 0) should write each down. R4's "(h, kind)" beside
+   v1.1's "(h, k)" is unambiguous: k is v1.1's "signal kind" (PR-2.2's opening).
+4. R3's Text lacks "labeled computed": add it (V12-3, MINOR).
+5. R9's median over the registered hypotheses: R9 governs as the more specific, later rule; add a joining clause so
+   that R1 and R5 reach its median (V12-4, MINOR).
+6. The header's "Plan of record (v0.5)" unchanged: CORRECT, NO FINDING. PR-0.7's departures quote the plan's text
+   before alignment: plan v0.7's Part 6 already reads per (18) ("each return or volatility effect a source reports
+   passes before it bears on E5 (graded per claim: ...)"), while (18) quotes "a source reporting return or volatility
+   skill", and (21) quotes v0.7's "when two rounds add no eligible source", which P04 replaces. Naming v0.8 would make
+   (18) and (21) misquote the plan of record; v1.1's fidelity review left the line so.
+7. The p3-d/p3-h reading "for the orchestrator to confirm": CONFIRMED settled (next section).
+
+=====================================================================================================================
+p3-d AND p3-h -- independent re-derivation (brief item 2)
+=====================================================================================================================
+
+Question: can a review or survey coded discovery only (p3-d, a cataloged review), or a record one screen codes D-REVIEW
+while another codes E-TYPE or E-DUP (p3-h), ever bear on E5 or PES under v1.2's definition, or move the stopping rule
+another way?
+- Count. v1.2's definition needs an addition's OWN out-of-sample evaluation of equity-return forecasts. P3-7 recognizes
+  a review by its having none ("a synthesis or tally of other studies' results with no out-of-sample evaluation of its
+  own on data"; "A study that evaluates models on its own data is not a review, whatever its title"), and PR-5.1
+  (ruling (m)) has a review bear on E5 or PES "only through" the primary sources it finds (the log's (m) row: "they find
+  primary sources and never count themselves"). So a cataloged review (p3-d) cannot meet the definition. A title-level
+  D-REVIEW record (p3-h) is neither cataloged nor kept for full text (P3-7), so it is no addition at all; coded E-TYPE or
+  E-DUP instead, it is excluded. Under either answer to either item, it never counts.
+- Completeness. A cataloged review was assessed in full text; P3-8 exempts a title-level D-REVIEW record from full-text
+  assessment ("need no full-text assessment for their round's completeness"), and E-TYPE and E-DUP are title-level
+  exclusions. Neither answer changes any round's completeness.
+- Seeds. P3-8 seeds round n+1 from the sources cataloged from round n's records; neither answer changes what is
+  cataloged, so neither changes a later round's seeds.
+- P3-8's "conservative bound" (the state also stated counting D-REVIEW records) equals the main count under the scope.
+- The catalog agrees (counts only): its three discovery-only sources (rc2009, kong2026bias, buczynski2021) all carry
+  bears_on_e5 false; buczynski2021, round 2's one review addition, is among its 79 eligible additions and not its 50
+  bearing.
+CONCLUSION: the scoped rule, read with PR-5.1's ruling (m), settles both items' effect on the stopping rule; the DRAFT's
+"Reviews and surveys" sub-bullet states a consequence, not a new rule, and it is right to state it (one wording fix:
+V12-9). What stays open, and the DRAFT rightly leaves open: p3-d's and p3-h's own answers for the counts reported
+beside the rule (eligible additions with and without reviews; the conservative bound). One side note for line L1's
+part 4, not a v1.2 defect: P3-7's "a review bearing on E5 or PES may seed backward snowballing" uses "bearing"
+topically; under v1.2's definition no review bears, so protocol_part4.md should say which reviews it seeds from
+(seeding is not ruled).
+
+=====================================================================================================================
+OTHER CHECKS (passed; no finding)
+=====================================================================================================================
+
+- R1 to R12 (brief item 1): each candidate-A Text is in the DRAFT once, with only locator prefixes dropped, first
+  letters capitalized and R3's and R12's elisions joined, each attributed "(ruling Rn of 2026-12-08T04:30:09Z, post hoc:
+  PR-0.5)", none already in v1.1 (analysis/fidelity_words.py -> analysis/fidelity_words.out; R12's second clause set in
+  a parenthesis, checked by eye). Each sits in the rule its locator names; R2's S1 sentence sits in S1, the grade it
+  names. Reconciliations: R11 with (g) holds both (R11's question presupposed (g); P3-2's own reading); R2 with (i) holds
+  both (R2's answer is that (i)'s cut-off is read per forecast). Neither adds a rule (but see V12-10).
+- Every hunk (brief item 3): eleven hunks, each mapped (my_hunks.txt); no stray byte; no v1.1 word lost beyond
+  punctuation, versions, R12's "same rows" and the rule's "source."; no British form converted; no number moved but
+  the version bookkeeping (analysis/hunk_words.out).
+- PR-0.7 (brief item 4), every ruling against plan v0.7's text: only the scoped stopping rule departs (Part 6:
+  "Snowballing stops when two rounds add no eligible source."), and (21) carries it in (18) to (20)'s style. R10 does
+  not depart: Part 6's "its bytes through curl or an API (arXiv, Crossref, the publisher)" names a fetch method, and a
+  reposted copy fetched by curl is raw bytes. R1, R2, R6, R7 and R8 refine Part 6's screen items (look-ahead,
+  survivorship, tuning on the test period); R3, R4, R5, R9, R11 and R12 concern PES and the mappings, the
+  pre-registration's own (PR-0.7 (3), (5)).
+- Header (brief item 5): v1.1 pushed 2026-12-07 (the log's "2026-12-07 (push)" row; juniper-ml#2919, c874e9c8); v1.0's
+  sha256 equals frozen/prereg_v1_0.md's and v1.1's equals the live file's and the sidecar's; v1.2's own sha256 is
+  recorded outside its bytes (sidecar, log row, plan v0.8 Part 14.7, running log). Part 9's carry items: C3-16 matches
+  RULINGS_NEEDED.txt's last paragraph and the L1 note's Part 5 (lines 1262-1271); the T1.1 item matches
+  tmp/reeval/l4/editor/PROPOSED_ISSUE_COMMENTS_corrections.txt item 2 and the L4 note's Part 6 (C4) and Part 11 item 4,
+  including both read offsets; both labeled "carry items and not rulings".
+- Plan (brief item 6): each of P01 to P05's old texts occurs once in v0.7; plan_v0_8_APPLIED.md equals v0.7 with them
+  applied; the patched change list applies too (analysis/plan_spans.out, analysis/plan_spans_patched.out). Part 14.7
+  follows 14.6's style ("(1) to (17) stay aligned by reference only ...; (18) to (21) are aligned in the body").
+- Script texts (brief item 8): tmp/reeval/s6/edit_scripts.py applied in memory only (analysis/simulate_edit_scripts.py
+  -> .out): every pair occurs once; every header it writes is true of its script and of v1.2 (v1.2 changes none of the
+  rules each names: Part 4, Part 6, PR-3.9, PR-4.4, PR-6.1 to PR-6.5, PR-8.1, PR-8.2; PR-0.7 gains (21), which the
+  l0_checks and l0p_ledger lines say); l4_compare_common's "written against v1.1" is true (created 2026-12-07 holding
+  v1.1's sha256; the L4 note's Binding rules name v1.1); the refusal texts ("differs from v1.2's"; "not
+  {PREREG_VERSION}'s") are true; the "checks" texts settle v1.1's pre-push P-5. l1_common names L1's rules (PR-2.2,
+  PR-2.3, PR-5.1 to PR-5.6) without a version, and v1.2 does change them: nothing it says becomes false, but its build
+  applies R4 and R5 only from line L1's part 4 (L1_PART4.md step 2), so no L1 output should be recorded under v1.2
+  before that step. The l0p scripts' output field "sha256_written_against" is a schema name, left as v1.1 left it.
+- Spelling (brief item 9): 0 hits on every new line as drafted and after the fixes, 5 on the control
+  (spelling_check.txt).
+- Frozen copies: v1.1's pre-review FINAL is already validation/frozen/prereg_v1_1_final.md (fb054b64), so freezing
+  v1.1's landed bytes as validation/frozen/prereg_v1_1.md is new and correct. The DRAFT reviewed here (8173b227) differs
+  from v1.2's final bytes by the fixes applied; freeze it as v1.1's FINAL was (for example
+  validation/frozen/prereg_v1_2_draft.md) so this record's line numbers stay checkable.
+
+=====================================================================================================================
+CONTEXT DISCLOSURE (COMMON_RULES_S6.md)
+=====================================================================================================================
+
+The harness preloaded the memory index. Its lines on this arc say only that session 5 landed L4 (juniper-ml#2923) and L1
+part 3 (#2924), that the rulings were logged (#2925), that v1.2 is next and then L1 part 4, and where the arc's scratch
+lives; nothing on p3-d, p3-h, the bearing flags or any ruling's content. The p3-d/p3-h conclusion above rests on
+protocol_part3.md P3-7 and P3-8, PR-5.1 and the catalog. It is not blind: the brief named the drafter's reading, and
+this lane read CHANGES.md's p3-d/p3-h section before re-deriving it.
+
+=====================================================================================================================
+VERDICT: push-with-fixes
+=====================================================================================================================
+
+Apply V12-1a and V12-1b+V12-12 before the push (V12-1 is the only MAJOR); apply the MINOR fixes V12-2 (or its stated
+alternative), V12-3, V12-4 and V12-7 (at landing); the NITs are optional. No BLOCKER: every ruling is carried in its
+words, in its rule, labeled post hoc; every hunk is accounted for; no number or v1.1 spelling moved.

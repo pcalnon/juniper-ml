@@ -63,8 +63,8 @@ nothing here is read against them. The pre-registration's v1.1 (sha256
 `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`), cited as "v1.1", carries the rulings of 2026-12-04 and
 2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as
 `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is
-bound by v1.1. Every output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` holds
-it); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
+bound by v1.1. Every output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` held
+it, and holds v1.2's since the pull request that lands v1.2); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
 **Part 3's protocol**: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md` (sha256
 `0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9`, recorded in `tmp/reeval/l1/LOG.md` at
 2026-12-07T23:05:15Z, before any part-3 grade, mapping, author group or screening code changed and before any part-3

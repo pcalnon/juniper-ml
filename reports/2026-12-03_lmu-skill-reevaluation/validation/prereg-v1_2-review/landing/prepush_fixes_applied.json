@@ -1,0 +1,128 @@
+[
+ {
+  "id": "P6-1a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "and under its v1.2 on 2026-12-09 in the same way",
+  "new": "and under its v1.2 on 2026-12-10 in the same way"
+ },
+ {
+  "id": "P6-1b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "  re-recording (`landing/readme_edits.py`). The LD and L0 notes are untouched.",
+  "new": "  re-recording (`landing/readme_edits.py`; the `l4/` line's date, which that script wrote as 2026-12-09, corrected\n  by hand to 2026-12-10, the day of the re-recording, after the pre-push check: P6-1). The LD and L0 notes are\n  untouched."
+ },
+ {
+  "id": "P6-2",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "No PES value or E5 verdict had been computed, and no study cell beyond those the v1.1 row lists. |",
+  "new": "No PES value or E5 verdict had been computed, and no study cell beyond those the v1.1 row lists. Line L1's part 4 started at 2026-12-10T14:49:58Z under v1.2 as installed in the worktree (installed there at 2026-12-09T21:43:52Z), before this push; its agents read the records they screened as they worked, and the orchestrator had read none of its results when v1.2 was pushed. |"
+ },
+ {
+  "id": "P6-3",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "what bearing on E5 or PES and completeness within the filters mean stated (so a review or survey never counts toward it).",
+  "new": "what bearing on E5 or PES and completeness within the filters mean stated (so a review or survey never counts toward it); of that rule, the scope and the keyword filters are the ruling's own words (its row above; no candidate text in `RULINGS_NEEDED.txt` covers it), while \"consecutive\" and each round's completeness are carried from part 3's protocol (`l1/protocol_part3.md`, P3-8), which the ruling presupposes, and the definitions are v1.2's readings of PR-5.1, PR-2.2, PR-5.4 and P3-8, reviewed, not ruled."
+ },
+ {
+  "id": "P6-4",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "both the drafter and the lane, independently, find that the",
+  "new": "the drafter finds, and the lane confirms, re-deriving it from the sources after it had read the drafter's\nreading (not blind, as its findings' context disclosure says), that the"
+ },
+ {
+  "id": "P6-5",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "- **Disclosed to the Overtoad with this landing** (V12-1):",
+  "new": "- **To be disclosed to the Overtoad with this landing** (V12-1; in the pull request's body and the session's report):"
+ },
+ {
+  "id": "P6-6",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "verifies every archived file of the lane, and `prereg-v1_2-review/drafter/SHA256SUMS` the drafter's.",
+  "new": "verifies every archived file of the lane, and `prereg-v1_2-review/drafter/SHA256SUMS` the drafter's. Each list also\nnames 26 files that are not archived, which `--ignore-missing` skips: the lane's `analysis/` scripts and outputs,\nwhich `lane-V12/findings.txt` cites as the evidence of V12-1 (`analysis/flag_census.out`,\n`analysis/flag_census_rounds12_false.out`) and of its passed checks, its `make_fixes.py` and its scan and spelling\nruns, and the drafter's `analysis/`, `frozen/` and working copies; they stay in the arc's scratch\n(`tmp/reeval-v1_2-review/`, `tmp/reeval/v1_2/`). V12-1's counts re-derive from `l1/catalogue.json` and\n`l1/prisma.json`: `bears_on_e5` marks 3 of round 1's 5 additions, 50 of round 2's 79 and 5 of round 3's 17, and\n`bears_on_e5_or_pes` exists on round 3's 17 only, true on all of them."
+ },
+ {
+  "id": "P6-8",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "gates), PR-6.4 (E1's presence, which reads C1 to C3), PR-8.1 and PR-8.2. No PR-0.7 departure concerns C1 to C6.",
+  "new": "gates), PR-6.4 (E1's presence, which reads C1 to C3), PR-8.1 and PR-8.2. No PR-0.7 departure concerns C1 to C6.\nv1.2, which changes none of these rules, replaces v1.1 at that path in the pull request that lands v1.2 (v1.1 is\nfrozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`)."
+ },
+ {
+  "id": "P6-9",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "four of them hold v1.1's sha256 from the pull request that\nlands it, and v1.2's from the pull request that lands v1.2)",
+  "new": "four of them held v1.1's sha256 from the pull request that\nlanded it, and hold v1.2's from the pull request that lands v1.2)"
+ },
+ {
+  "id": "P6-10a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the pre-registration's Part 9, as v1.1 amends it):",
+  "new": "the pre-registration's Part 9, as v1.1 and v1.2 amend it):"
+ },
+ {
+  "id": "P6-10b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "- The header says where v1.2 replaces v1.1 and where v1.1 is frozen.",
+  "new": "- The header says where v1.2 replaces v1.1 and where v1.1 is frozen.\n- D4.8 points to the pre-registration's Part 9 as v1.1 and v1.2 amend it (v1.2 adds two carry items for L5's pre-registration)."
+ },
+ {
+  "id": "P6-11",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "  line L1's part 4 flags every addition under it. No rule's state moves:",
+  "new": "  line L1's part 4 flags every addition under it. Rounds 1 and 2's counts (3 and 50) come from the same flag, which\n  the lane found applied unevenly there too (V12-1's evidence: some additions flagged with statistics PR-2.3 does\n  not map, one left out for that reason). No rule's state moves:"
+ },
+ {
+  "id": "P6-12a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "| Id | Severity | Location (the DRAFT) | Defect (first sentence) | Fixes | Verdict |",
+  "new": "| Id | Severity | Location | Defect (first sentence) | Fixes | Verdict |"
+ },
+ {
+  "id": "P6-12b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "R8's used words of its own.",
+  "new": "R8's used its question's title, narrower than its rule."
+ },
+ {
+  "id": "P6-13",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "| `validation/frozen/prereg_v1_2_draft.md` | The DRAFT of v1.2 that its fidelity review read; the review's fixes to it give v1.2 |",
+  "new": "| `validation/frozen/prereg_v1_2_draft.md` | The DRAFT of v1.2 that its fidelity review read (sha256 prefix `8173b227`); the review's 7 fixes to it give v1.2 |"
+ },
+ {
+  "id": "P6-14",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "(line L1's part 4 states in its protocol how its build reads \"the same standing\")",
+  "new": "(line L1's part 4 is to state in its protocol how its build reads \"the same standing\")"
+ },
+ {
+  "id": "P6-17",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "## 4. The landing (2026-12-10)",
+  "new": "## 4. The landing (2026-12-09 and 2026-12-10)"
+ },
+ {
+  "id": "P6-19a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "two refusal texts (v1.1's pre-push finding P-5)",
+  "new": "two refusal texts (v1.1's pre-push finding P-5, `validation/prereg-v1_1-review/prepush/findings.txt`)"
+ },
+ {
+  "id": "P6-19b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_2_record.md",
+  "old": "(line L1's C3-16)",
+  "new": "(line L1's C3-16, `validation/l1-review-p3/lane-C3/findings.txt`)"
+ },
+ {
+  "id": "P6-19c",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "two of their refusal texts (v1.1's pre-push finding P-5)",
+  "new": "two of their refusal texts (v1.1's pre-push finding P-5, `validation/prereg-v1_1-review/prepush/findings.txt`)"
+ },
+ {
+  "id": "P6-19d",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "(C3-16; T1.1's read at each delay's sample center)",
+  "new": "(C3-16 of line L1's part-3 result review, `validation/l1-review-p3/lane-C3/findings.txt`; T1.1's read at each delay's sample center, line L4's)"
+ }
+]
