@@ -7,7 +7,7 @@ Evidence for the arc planned in
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
-(below), and its lines LD, L0, L1 (parts 1 to 3), L2 (part A) and L3 have landed, with line L4's reference environments
+(below), and its lines LD, L0, L1 (parts 1 to 4), L2 (part A) and L3 have landed, with line L4's reference environments
 (step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.2. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
@@ -118,7 +118,7 @@ Its result review (one lane) is in `validation/l3-review/`: findings, fixes, and
 computation and V6 ablation. V4's own review (one lane) is in `validation/l3v4-review/`: findings, fixes, and the
 reviewer's exact-eigenvalue, DEFECT-count and d 32 re-derivations.
 
-## `l1/` -- line L1, the literature review (parts 1 to 3)
+## `l1/` -- line L1, the literature review (parts 1 to 4)
 
 The evidence of
 [`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
@@ -130,16 +130,31 @@ sources (`q6_values_check.md` and `.json`) and the determinability counts (`dete
 plausible effect size and each E5 row could be computed, counts only). Part 3 (2026-12-07), bound by the
 pre-registration's v1.1 and by its own protocol (`protocol_part3.md`, written before any grade changed), regrades the
 catalog under v1.1's rulings (`regrade_part3.json`: every grade, mapping and cell that changed, with the ruling and the
-protocol rule), seeks the records kept and never sought and the reports not retrieved, and continues the snowballing:
-183 review sources, 94 of them part 3's; `determinability.json` gives v1.1's counts first and part 2's readings as
-records. Part 3's result review (2026-12-08) mapped one source's two effects, regraded three sources as like sources are
-graded, kept the sign of every squared correlation and labeled post hoc every change made after counts had been read:
-the outputs carry the edited catalog, and `determinability.json`'s `review3_counts_both_ways` keeps part 3's counts as
-delivered beside it (written after each build by `util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py`, before
-the verify run and `SHA256SUMS`). No part computes a plausible effect size or an E5 verdict; the note's Part 9 lists the
-readings the Overtoad must rule first. The result reviews (two lanes each) are in `validation/l1-review/` (part 1),
-`validation/l1-review-p2/` (part 2) and `validation/l1-review-p3/` (part 3: each lane's findings and text fixes, with a
-`SHA256SUMS`).
+protocol rule), seeks the records kept and never sought and the reports not retrieved, and continues the snowballing;
+its result review (2026-12-08) edited four sources' grades or mappings and labeled post hoc every change made after
+counts had been read. Part 4 (2026-12-10), bound by the pre-registration's v1.2 (the Overtoad's rulings of
+2026-12-08T04:30:09Z: R1 to R12 as candidate A, and PR-5.6's stopping rule scoped to additions that bear on E5 or PES)
+and by its own protocol (`protocol_part4.md`, written before any grade, build or screening change), applies R4 (the
+nearest own horizon breaks a tie) and R5 (a median over specifications taken over their mapped, signed R2 values) in
+the build, makes the backward snowballing report and fetch singly every reference a batch lookup drops, and continues
+the coverage work: 423 review sources, 240 of them part 4's (`additions_part4.json`: every source part 4 added or
+edited, with the rule that decided it, every value R4 or R5 moved, and the result review's changes in
+`result_review_p4_changes`). Part 4's result review (2026-12-10) failed four units part 4 had passed, put two own-past
+models in the own-ticker kind as well, moved one source out of setting class 1, flagged one quarterly effect a headline,
+remapped one hit rate and corrected the stopping rule's never-sought count (4,545, not 4,551), every change post hoc
+(`util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py`; each edited entry's `review4_edits`): the outputs carry the
+edited catalog, and `determinability.json`'s `review4_counts_both_ways` keeps part 4's counts as delivered beside it,
+with what each review change and each reading put to the Overtoad moves (written after each build by
+`util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_scenarios.py`, before the verify run and `SHA256SUMS`).
+`determinability.json` gives v1.2's counts first, with the values a median would take listed per cell (never their
+median), the comparison with part 3's as-edited tables cell by cell (`r4_r5_against_part3_as_edited`: no cell's state
+moves), what part 4's additions move (`part4_moves`), and part 3's counts (as edited and as delivered) and part 2's
+readings carried verbatim as records (`records_part3_as_edited`); `prisma.json` carries the stopping rule as v1.2 scopes
+it, part 3's accounting beside. `regrade_part3.json` is part 3's record and is no longer rewritten. No part computes a
+plausible effect size or an E5 verdict; the note's Part 9 lists the readings the Overtoad must rule first. The result
+reviews (two lanes each) are in `validation/l1-review/` (part 1), `validation/l1-review-p2/` (part 2),
+`validation/l1-review-p3/` (part 3: each lane's findings and text fixes, with a `SHA256SUMS`) and
+`validation/l1-review-p4/` (part 4: each lane's findings, text fixes and report, with a `SHA256SUMS`).
 
 ## `l2/` -- line L2, best practices and gap analysis (part A)
 
