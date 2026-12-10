@@ -12,6 +12,8 @@ cited as "the plan".
 **Binding rules**: `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.1, sha256
 `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`, cited as "the pre-registration": PR-6.3 (N3's
 gates), PR-6.4 (E1's presence, which reads C1 to C3), PR-8.1 and PR-8.2. No PR-0.7 departure concerns C1 to C6.
+v1.2, which changes none of these rules, replaces v1.1 at that path in the pull request that lands v1.2 (v1.1 is
+frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`).
 **Decision rules**: `reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md`, written before any
 comparison ran (sha256 `5ca3cbee5c2415acdcc17f00cb9cf9dcc445eced0d8b3161d6015e8315eab3a5` at 2026-12-07T23:21:41Z;
 C2, C4 and C1 ran under it, as C6 first did), its addendum 1, appended before C3 ran (sha256 after it
@@ -114,7 +116,8 @@ cited, never copied. K3's `PadeDelay` refuses order 1 ("p (0) must be integer >=
   rational coefficients and mpmath transfer-function values (C1, K3 leg); Figure 3's marker centers and polyline
   vertices (C4); summed impulse responses and the closed form (C3's group delays); K4 and K4mp, with K5 in its own
   leg, on the window set (C3 per memory column, addendum 3).
-- **Scripts** (each holds v1.1's sha256 and refuses on a mismatch, checks the pins through `activate()`, and records
+- **Scripts** (each takes the pre-registration's sha256 from the shared module, v1.1's when the comparisons ran and
+  v1.2's since the pull request that lands v1.2, refuses on a mismatch, checks the pins through `activate()`, and records
   in its output the pre-registration's path, version and sha256, the decision rules' sha256, `activate()`'s record and
   each reference's versions): `util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py` (shared),
   `util/ad-hoc/2026-12-07_lmu_reeval_l4_c6_operational.py`, `util/ad-hoc/2026-12-07_lmu_reeval_l4_c2_discretization.py`,
