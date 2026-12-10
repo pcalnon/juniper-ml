@@ -11,7 +11,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc: line L0-P, the annotations' disposition)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5: the specification);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0; PR-8.1, PR-8.2);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2; PR-8.1, PR-8.2; written against v1.0, and neither v1.1 nor v1.2 changes these rules);
          notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md (the L0 note);
          util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (activate(): the pre-registration and pin check)
 
@@ -19,7 +19,7 @@ What it does
 ------------
 ``run`` (the only subcommand):
 
-1. calls ``activate()`` with the Phase-1 pre-registration's path and the sha256 this script was written against, so it
+1. calls ``activate()`` with the Phase-1 pre-registration's path and the sha256 this script checks, so it
    refuses to run when the pre-registration changed (PR-8.1) or a pin does not verify (PR-8.2);
 2. reads the annotated PDF with pypdf: for every ``/Ink`` annotation, its page, its index in the page's ``/Annots``,
    the bounding box of its ``/InkList`` points (PDF points, origin bottom-left), its ``/Rect``, colour, opacity,
@@ -64,10 +64,10 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 HELPER = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_pinned_env.py"
 
-#: The Phase-1 pre-registration this script was written against (v1.0; PR-0.3, PR-8.1).
+#: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
 PREREG_PATH = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 
 PAPER = REPO / "papers" / "NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf"
 ANNOTATED = REPO / "papers" / "NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper_annotated.pdf"
