@@ -1,0 +1,104 @@
+[
+  {
+    "id": "V12-2a",
+    "target": "prereg",
+    "old": "  - (21) snowballing stops after two rounds that add no eligible source bearing on E5 or PES, each round complete or\n    complete within its stated keyword filters (PR-5.6), where the plan's Part 6 has snowballing stop \"when two rounds\n    add no eligible source\"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z).",
+    "new": "  - (21) snowballing stops after two consecutive rounds that add no eligible source bearing on E5 or PES, each round\n    complete or complete within its stated keyword filters (PR-5.6), where the plan's Part 6 has snowballing stop\n    \"when two rounds add no eligible source\"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z)."
+  },
+  {
+    "id": "V12-4",
+    "target": "prereg",
+    "old": "    hypothesis it later reports as replicated is not thereby its headline\n    (ruling R9 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).",
+    "new": "    hypothesis it later reports as replicated is not thereby its headline\n    (ruling R9 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), its registered hypotheses being the specifications that\n    median is taken over (rulings R1 and R5)."
+  },
+  {
+    "id": "V12-3a",
+    "target": "prereg",
+    "old": "    historical mean on the same rows, from which the ratio of mean squared errors follows exactly\n    (ruling R3 of 2026-12-08T04:30:09Z, post hoc: PR-0.5);",
+    "new": "    historical mean on the same rows, from which the ratio of mean squared errors follows exactly, labeled computed\n    (ruling R3 of 2026-12-08T04:30:09Z, post hoc: PR-0.5);"
+  },
+  {
+    "id": "V12-10",
+    "target": "prereg",
+    "old": "    (ruling R2 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), so that for such a model ruling (i) reads each forecast's\n    target window in place of the evaluation period;",
+    "new": "    (ruling R2 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), so that for such a model (a lexicon re-issued inside the\n    evaluation period included) ruling (i) and ruling R6 read each forecast's target window in place of the\n    evaluation period;"
+  },
+  {
+    "id": "V12-2b",
+    "target": "prereg",
+    "old": "  The search log carries PRISMA 2020 counts; snowballing stops after two rounds that\n  add no eligible source bearing on E5 or PES,",
+    "new": "  The search log carries PRISMA 2020 counts; snowballing stops after two consecutive rounds that\n  add no eligible source bearing on E5 or PES,"
+  },
+  {
+    "id": "V12-1a",
+    "target": "prereg",
+    "old": "    and PES concern return targets: PR-2.2, PR-5.4) or on another asset class does not. This is the catalog's\n    `bears_on_e5` flag that line L1's part 3 counted toward the rule\n    (`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`, Part 1.3;\n    `reports/2026-12-03_lmu-skill-reevaluation/l1/prisma.json`, `stopping_rule`), as line L1's protocol defines it\n    from PR-5.1: \"only equity sources (stocks, portfolios, indexes) with an out-of-sample evaluation\"\n    (`reports/2026-12-03_lmu-skill-reevaluation/l1/protocol.md`, section 1);",
+    "new": "    and PES concern return targets: PR-2.2, PR-5.4) or on another asset class does not. It is line L1's protocol's\n    rule from PR-5.1, \"only equity sources (stocks, portfolios, indexes) with an out-of-sample evaluation\"\n    (`reports/2026-12-03_lmu-skill-reevaluation/l1/protocol.md`, section 1), with the return targets and horizons\n    that PR-2.2 and PR-5.4 give E5 and PES. The catalog's `bears_on_e5` flag, which line L1's part 3 counted toward\n    the rule (`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`,\n    Part 1.3; `reports/2026-12-03_lmu-skill-reevaluation/l1/prisma.json`, `stopping_rule`), does not follow this\n    definition in round 3, where it marks 5 of the round's 17 additions and leaves out return studies whose\n    statistics PR-2.3 does not map, so every addition is flagged under this definition before its round is counted;"
+  },
+  {
+    "id": "V12-9",
+    "target": "prereg",
+    "old": "    it bears on E5 or PES only through the primary sources it finds, which count when they are cataloged, and a record\n    coded discovery only at title level is not kept for full text, so it leaves its round's completeness unchanged.",
+    "new": "    it bears on E5 or PES only through the primary sources it finds, which count when they are cataloged and bear on\n    E5 or PES themselves, and a record coded discovery only at title level is not kept for full text, so it leaves\n    its round's completeness unchanged."
+  },
+  {
+    "id": "V12-6",
+    "target": "plan",
+    "old": "and L4's reference environments and its comparisons C1 to C4 and C6 (Part 9; #2787, #2923).",
+    "new": "and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5 (Part 9; #2787, #2923)."
+  },
+  {
+    "id": "V12-2c",
+    "target": "plan",
+    "old": "Snowballing stops when two\nrounds add no eligible source bearing on E5 or PES, each round complete or complete within its stated keyword\nfilters (the pre-registration's PR-5.6 and PR-0.7 (21)).",
+    "new": "Snowballing stops when two\nconsecutive rounds add no eligible source bearing on E5 or PES, each round complete or complete within its stated\nkeyword filters (the pre-registration's PR-5.6 and PR-0.7 (21))."
+  },
+  {
+    "id": "V12-11a",
+    "target": "plan",
+    "old": "S2 graded over every specification a source's median is taken over (R1), a pretrained model re-trained inside the\nevaluation period read per forecast,",
+    "new": "S2 graded over every specification a source's median is taken over (R1), a pretrained model re-trained or re-issued\ninside the evaluation period read per forecast,"
+  },
+  {
+    "id": "V12-11b",
+    "target": "plan",
+    "old": "hand-named current large caps as survivors, R8;",
+    "new": "individual stocks named without a stated ex-ante selection rule as survivors, R8;"
+  },
+  {
+    "id": "V12-8",
+    "target": "plan",
+    "old": "E5 or PES, a round complete within its stated keyword filters counting toward it. Each is labeled post hoc where its",
+    "new": "E5 or PES, a round complete within its stated keyword filters counting toward it, with line L1's part 4 snowballing\nunder it before L5's pre-registration is written. Each is labeled post hoc where its"
+  },
+  {
+    "id": "V12-3b",
+    "target": "log_row",
+    "old": "PR-2.3's ruling (h) also maps an R2 computed from the R2 values against a common benchmark (R3);",
+    "new": "PR-2.3's ruling (h) also maps an R2 computed from the R2 values against a common benchmark, labeled computed (R3);"
+  },
+  {
+    "id": "V12-2d",
+    "target": "log_row",
+    "old": "and PR-5.6's stopping rule counts only additions that bear on E5 or PES, each round complete or complete within its stated keyword filters,",
+    "new": "and PR-5.6's stopping rule counts only additions that bear on E5 or PES, over two consecutive rounds each complete or complete within its stated keyword filters,"
+  },
+  {
+    "id": "V12-5",
+    "target": "log_row",
+    "old": "the scenarios behind each candidate (counts only);",
+    "new": "the scenarios behind each candidate (counts, and single-source values: R5's three medians in both orders and, in the paragraph that opens the candidate texts and under R7 and R11, whether one effect's lower bound lies above 0; no median across sources and no SESOI comparison);"
+  },
+  {
+    "id": "V12-1b+V12-12",
+    "target": "log_row",
+    "old": "(juniper-ml#2923). No PES value or E5 verdict had been computed. |",
+    "new": "(juniper-ml#2923), whose C3 ran the model's memory alone on windows of a development dataset, fitting and scoring no readout. The counts shown with PR-5.6's ruling (3, 50 and 5 additions bearing on E5 or PES) took round 3's from the catalog's `bears_on_e5` flag, true for 5 of its 17 additions, while its second field `bears_on_e5_or_pes` and part 3's own round-3 count (P3-S2) mark all 17; v1.2's definition follows neither, and line L1's part 4 flags every addition under it; no rule's state moves, every round being incomplete. No PES value or E5 verdict had been computed, and no study cell beyond those the v1.1 row lists. |"
+  },
+  {
+    "id": "V12-7",
+    "target": "changes",
+    "old": "Numbers lost per change: {\"C02\": {\"0.7\": 1}}.\n",
+    "new": "Numbers lost per change: {\"C02\": {\"0.7\": 1}}.\n\n## Landing collateral (added by the fidelity review, lane V12, finding V12-7)\n\nPresent-tense statements on main that v1.2's landing makes false, none of which a sha256-prefix search\n(`tmp/reeval/s6/script_pins.py`, `tmp/reeval/s6/file_pins.py`) finds, since they carry no hash (v1.1's pre-push\nfinding P-6 was of this kind). Each needs the landing's edit, with `{DATE}` the landing date:\n\n- `reports/2026-12-03_lmu-skill-reevaluation/README.md` line 11: \"the pre-registration is at v1.1\" (v1.2).\n- The same file, line 19: \"Its sha256 (v1.1's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's\n  V4 and L4's environments\" (v1.2's; and L4's comparisons, whose `2026-12-07_lmu_reeval_l4_compare_common.py` holds\n  the constant too, are missing from the list since juniper-ml#2923).\n- The same file, line 160: \"four of them hold v1.1's sha256 from the pull request that lands it\" (v1.2's from\n  v1.2's pull request).\n- `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md` line 66: \"Every\n  output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` holds it)\": part 3's\n  outputs keep v1.1, but the script holds v1.2's from the landing.\n- `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md` line 9: \"(v1.0's until\n  2026-12-07, v1.1's since)\" becomes \"(v1.0's until 2026-12-07, v1.1's until {DATE}, v1.2's since)\"; its line 8 (the\n  script's sha256 \"since ... moved to v1.1 on 2026-12-07\") carries a prefix and is found.\n- `notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md` line 117: \"each holds\n  v1.1's sha256\" (the shared module holds v1.2's from the landing; the comparisons' outputs keep v1.1's).\n- README line 18 (\"v1.1 (sha256 prefix `705b5d9e`)\") carries v1.1's prefix and is found by `file_pins.py` on the\n  pre-registration.\n"
+  }
+]

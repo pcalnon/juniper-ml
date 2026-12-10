@@ -1,0 +1,38 @@
+AGENT_REPORT -- lane P6, pre-push check of the pull request that lands pre-registration v1.2 (2026-12-10)
+
+COUNTS: BLOCKER 0, MAJOR 0, MINOR 7, NIT 12. VERDICT: push-with-fixes.
+
+Judged the 55 paths of tmp/reeval/s6/prepush_in/files.txt; every live file equals its frozen copy (14:56Z and 15:24Z). Files, all in tmp/reeval/s6/prepush/: findings.txt; fixes.json (21 fixes in 5 files, proven on copies:
+c22_prove_fixes.txt); LOG.md; this report; check scripts c01 to c23 with outputs. No repository file changed; no git
+write; nothing under /tmp.
+
+VERIFIED:
+- v1.2 is the frozen DRAFT plus the review's 7 fixes, byte for byte (0058f770); the frozen v1.1 and the sidecar are
+  right; the log row is the lane's patched row with its fill-ins.
+- The 14 scripts change only version lines; every rule claim holds; no symbol is lost. The archived probes, re-run on
+  the final bytes, pass 14 of 14.
+- Every recorded sha256 checks out. l4/environments.json differs from main's only in allowed fields. The plan's v0.8
+  is main's v0.7 plus P01 to P05 and the fill-ins.
+- Spelling, doc links, structure, the secret scan (with control), G-TMP, G-PATH, the prescreen and the loop-variable
+  check pass.
+
+MINOR:
+- P6-1: README.md dates the v1.2 re-recording of L4's record 2026-12-09; it ran on 2026-12-10 at 14:53Z.
+- P6-2: the log's v1.2 row does not say that L1 part 4 started under the unpushed v1.2 (14:49:58Z), nor whether any
+  part-4 result was read.
+- P6-3: that row says the scoped stopping rule is carried in a candidate text's words. None covers it, and
+  "consecutive", completeness and the definitions are readings.
+- P6-4: prereg_v1_2_record.md calls the p3-d/p3-h derivations independent; lane V12 says it was not blind.
+- P6-5: the record's "Disclosed to the Overtoad" holds only once the drafted PR body is published and the Overtoad told.
+- P6-6: the archive lacks V12-1's evidence (the lane's analysis/); each SHA256SUMS lists 26 unarchived files, which
+  --ignore-missing hides.
+- P6-7: the section-5 placeholder and prepush/ are not yet in the pull request (planned).
+
+COULD NOT CHECK:
+- l4_envs --verify (it writes tmp/reeval/l4/logs); its logs from 14:53Z exist.
+- pre-commit (it rewrites files); its equivalents ran read-only.
+- CodeQL and CI Sequence Safety (an AST check instead). The concatenation query matches lists only, so P6-16's tuples
+  should raise nothing.
+- Whether the Overtoad was told (P6-5), or any part-4 result read (P6-2).
+
+The preloaded memory index named only the arc's next steps. CPU: under two minutes.
