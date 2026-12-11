@@ -1,0 +1,1990 @@
+{
+  "failures": 0,
+  "l1_catalogue": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json",
+    "sha256": "ee9012f319d7884ed8cbe88763ecf8ce2f9741cf2bda8071cea77bbb7b3354f1"
+  },
+  "l1_cited": [
+    {
+      "claim_id": "patton-c1",
+      "excerpt": "A loss function, L, is “robust” if the ranking of any two (possibly imperfect) volatility forecasts, h1t and h2t , by expected loss is the same whether the ranking is done using the true conditional variance",
+      "l1_key": "patton2011",
+      "l1_raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "locator": "Section 2, Definition 1",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "patton-c2",
+      "excerpt": "amongst nine loss functions commonly used to compare",
+      "l1_key": "patton2011",
+      "l1_raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "locator": "Section 3",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "patton-c3",
+      "excerpt": "only the MSE and the QLIKE loss functions lead to",
+      "l1_key": "patton2011",
+      "l1_raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "locator": "Section 3",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "patton-c5",
+      "excerpt": "It has long been known that squared returns are a quite noisy proxy for the true conditional",
+      "l1_key": "patton2011",
+      "l1_raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "locator": "Section 2.2",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "kmz-c2",
+      "excerpt": "out-of-sample market timing Sharpe ratio improvements (relative to market buy-and-hold) reach roughly 0.47 per annum with t-statistics near 3.0. This is despite the fact that the out-of-sample predictive R2 is substantially negative for the vast majority of models",
+      "l1_key": "kmz2024",
+      "l1_raw_sha256": "6b4d5ae7fb77e2900ee50a2e264873316e825d427ba8eb4454d1b3565be41e71",
+      "locator": "Section 1 (introduction)",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "kmz-c3",
+      "excerpt": "A market timer can generate significant economic profits even when the predictive R2 is negative. The reason is that the R2 is heavily influenced by the variance of forecasts.",
+      "l1_key": "kmz2024",
+      "l1_raw_sha256": "6b4d5ae7fb77e2900ee50a2e264873316e825d427ba8eb4454d1b3565be41e71",
+      "locator": "Section 1",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "nagel-c1",
+      "excerpt": "However, when P >> T , the RFF-based forecast becomes a weighted average of the T training sample returns, with weights determined by the similarity between the predictor vectors in the training data and the current predictor vector.",
+      "l1_key": "nagel2025",
+      "l1_raw_sha256": "0254d3ca96b0083f1dede3723f614af28685c9b9ee08c307f4fc3c9d102bd4b2",
+      "locator": "Abstract",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "nagel-c2",
+      "excerpt": "The strong performance of the RFF-based strategy thus stems not from its ability to extract predictive signals from the training data, but from the fact that a volatility-timed momentum strategy happened to",
+      "l1_key": "nagel2025",
+      "l1_raw_sha256": "0254d3ca96b0083f1dede3723f614af28685c9b9ee08c307f4fc3c9d102bd4b2",
+      "locator": "Abstract",
+      "present_in_l1_catalogue": true
+    },
+    {
+      "claim_id": "nagel-c3",
+      "excerpt": "artificial data in which returns exhibit reversals rather than momentum: the RFF approach still constructs the same volatility-timed momentum strategy, which then performs poorly.",
+      "l1_key": "nagel2025",
+      "l1_raw_sha256": "0254d3ca96b0083f1dede3723f614af28685c9b9ee08c307f4fc3c9d102bd4b2",
+      "locator": "Abstract",
+      "present_in_l1_catalogue": true
+    }
+  ],
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "sources": [
+    {
+      "citation": "Diebold, F. X. and Mariano, R. S. (1995). Comparing Predictive Accuracy. Journal of Business and Economic Statistics 13(3):253-263.",
+      "claims": [
+        {
+          "excerpt": "recall the familiar result that optimal k-step-ahead forecast errors are at most (k-1)-dependent.",
+          "found": "exact",
+          "id": "dm-c1",
+          "locator": "Section 2.1 (OCR of the NBER scan)",
+          "result": "PASS",
+          "text": "Optimal k-step forecast errors are MA(k - 1): the overlap an h-session target induces.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 13
+        },
+        {
+          "excerpt": "This is legitimate (that is, the estimator is consistent) under (k-1)-dependence so long as a uniform window is used,",
+          "found": "exact",
+          "id": "dm-c2",
+          "locator": "Section 2.1 (OCR)",
+          "result": "PASS",
+          "text": "DM's rectangular window truncated at k - 1.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 19
+        },
+        {
+          "excerpt": "In applications, in the rare event that a negative estimate arises, we treat it as zero and automatically reject the null hypothesis of equal forecast accuracy.",
+          "found": "exact",
+          "id": "dm-c3",
+          "locator": "Section 2.1 (OCR)",
+          "result": "PASS",
+          "text": "DM's own rule for a negative estimate: treat it as zero and reject.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 26
+        },
+        {
+          "excerpt": "If it is viewed as particularly important to impose nonnegativity of the estimated spectral density, it may be enforced by using a Bartlett lag window, with corresponding non-negative Fejer spectral window, as in Newey and West (1987), at the cost of having to increase the truncation lag",
+          "found": "exact",
+          "id": "dm-c4",
+          "locator": "Section 2.1 (OCR)",
+          "result": "PASS",
+          "text": "Nonnegativity can be enforced with Bartlett weights, at a longer truncation lag.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 47
+        }
+      ],
+      "evidence_grade": "peer-reviewed and replicated (the standard test of equal predictive accuracy; textbook consensus)",
+      "fetched_version": "NBER Technical Working Paper 169 (1994); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1994
+          },
+          "crossref": {
+            "container": "",
+            "first_author": "Diebold",
+            "status": 200,
+            "title": "Comparing Predictive Accuracy",
+            "type": "report",
+            "years": {
+              "created": 2016,
+              "issued": 1994,
+              "published": 1994,
+              "published-online": 1994
+            }
+          },
+          "expected": {
+            "first_author": "Diebold",
+            "title": "Comparing Predictive Accuracy",
+            "year": 1994
+          },
+          "result": "PASS",
+          "role": "fetched version",
+          "type": "doi",
+          "value": "10.3386/t0169"
+        },
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1995
+          },
+          "crossref": {
+            "container": "Journal of Business &amp; Economic Statistics",
+            "first_author": "Diebold",
+            "status": 200,
+            "title": "Comparing Predictive Accuracy",
+            "type": "journal-article",
+            "years": {
+              "created": 2012,
+              "issued": 1995,
+              "published": 1995,
+              "published-print": 1995
+            }
+          },
+          "expected": {
+            "first_author": "Diebold",
+            "title": "Comparing Predictive Accuracy",
+            "year": 1995
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1080/07350015.1995.10524599"
+        }
+      ],
+      "key": "dm1995",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:11Z",
+      "raw_sha256": "a071dcc079fb98ed2799f9b619c75cbcacc8bc93a65cd79ffe62fe72d1212190",
+      "raw_url": "https://www.nber.org/system/files/working_papers/t0169/t0169.pdf",
+      "text_method": "OCR: pdftoppm -r 300 -gray, rapidocr-onnxruntime (isolated venv tmp/reeval/venvs/l2_ocr)",
+      "text_sha256": "ddbbd54749c3de6d468fddb6ea42c0687419e017aad948ce536d08f79830e7c3",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Comparing Predictive Accuracy"
+      }
+    },
+    {
+      "citation": "Diebold, F. X. (2015). Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests. Journal of Business and Economic Statistics 33(1):1-9.",
+      "claims": [
+        {
+          "excerpt": "DM is a test for comparing forecasts, not models.",
+          "found": "exact",
+          "id": "db-c1",
+          "locator": "Section 2, 'Forecast Comparisons', its opening sentence",
+          "result": "PASS",
+          "text": "The Diebold-Mariano test compares forecasts, not models.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 9
+        },
+        {
+          "excerpt": "The essence of the DM approach is to take forecast errors as primitives, intentionally.",
+          "found": "exact",
+          "id": "db-c2",
+          "locator": "Section 2, 'The DM Perspective, Assumption DM, and the DM Statistic'",
+          "result": "PASS",
+          "text": "DM takes the forecast errors (the forecasts as made) as primitives.",
+          "used_by": [
+            "D4-R1",
+            "D4-R2"
+          ],
+          "words": 14
+        },
+        {
+          "excerpt": "DM requires only that the loss differential be covariance stationary.",
+          "found": "exact",
+          "id": "db-c3",
+          "locator": "Section 2, before equation (1)",
+          "result": "PASS",
+          "text": "Assumption DM: the loss differential is covariance stationary.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 10
+        },
+        {
+          "excerpt": "It is simply an asymptotic z-test of the hypothesis that the mean of an observed series (the loss differential) is zero.",
+          "found": "exact",
+          "id": "db-c4",
+          "locator": "Section 2, after equation (2)",
+          "result": "PASS",
+          "text": "DM is a z-test of a zero mean of the loss-differential series.",
+          "used_by": [
+            "D4-R1",
+            "D4-R2"
+          ],
+          "words": 21
+        },
+        {
+          "excerpt": "Hence the standard error in the denominator of the DM statistic (2) should be calculated robustly.",
+          "found": "exact",
+          "id": "db-c5",
+          "locator": "Section 2, after equation (2)",
+          "result": "PASS",
+          "text": "The standard error must be robust to serial correlation (HAC).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 16
+        },
+        {
+          "excerpt": "Many researchers, however, have used DM and DM -type tests not for comparing forecasts, but rather for comparing models, via forecasts, in (pseudo-) \"out-of-sample\" situations.",
+          "found": "exact",
+          "id": "db-c6",
+          "locator": "Section 3.1",
+          "result": "PASS",
+          "text": "Model comparison via pseudo-out-of-sample forecasts (West 1996; Clark and McCracken 2001) is a different use of DM-type tests.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 25
+        }
+      ],
+      "evidence_grade": "peer-reviewed (JBES invited article); one author's perspective on his own test",
+      "fetched_version": "NBER Working Paper 18391 (2012); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2012
+          },
+          "crossref": {
+            "container": "",
+            "first_author": "Diebold",
+            "status": 200,
+            "title": "Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests",
+            "type": "report",
+            "years": {
+              "created": 2012,
+              "issued": 2012,
+              "published": 2012,
+              "published-online": 2012
+            }
+          },
+          "expected": {
+            "first_author": "Diebold",
+            "title": "Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests",
+            "year": 2012
+          },
+          "result": "PASS",
+          "role": "fetched version",
+          "type": "doi",
+          "value": "10.3386/w18391"
+        },
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2015
+          },
+          "crossref": {
+            "container": "Journal of Business &amp; Economic Statistics",
+            "first_author": "Diebold",
+            "status": 200,
+            "title": "Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold–Mariano Tests",
+            "type": "journal-article",
+            "years": {
+              "created": 2015,
+              "issued": 2015,
+              "published": 2015,
+              "published-online": 2015,
+              "published-print": 2015
+            }
+          },
+          "expected": {
+            "first_author": "Diebold",
+            "title": "Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests",
+            "year": 2015
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1080/07350015.2014.983236"
+        }
+      ],
+      "key": "diebold2015",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:18Z",
+      "raw_sha256": "e586732ea4c3a195440dd5e4502e73f86f0d42240b9dd92c2b63c29669d947cc",
+      "raw_url": "https://www.nber.org/system/files/working_papers/w18391/w18391.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "429c8b81566d9327cc0d79add13d76ca9027c3e01b5e555d65233d2099c9e47d",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests"
+      }
+    },
+    {
+      "citation": "Harvey, D. I., Leybourne, S. J. and Whitehouse, E. J. (2017). Forecast evaluation tests and negative long-run variance estimates in small samples. International Journal of Forecasting 33(4):833-847.",
+      "claims": [
+        {
+          "excerpt": "the long-run variance estimator is not guaranteed to be positive whenever h > 1. DM note this possibility, but suggest that such an outcome would be rare;",
+          "found": "exact",
+          "id": "hlw-c1",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "DM's rectangular-kernel long-run variance can be negative for h > 1.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 27
+        },
+        {
+          "excerpt": "which is to treat any occurrence of a negative long-run variance as a zero, viewing the negative estimate as indicative of a very small long-run variance.",
+          "found": "exact",
+          "id": "hlw-c2",
+          "locator": "Section 4, 'Adjusted Diebold-Mariano-type tests'",
+          "result": "PASS",
+          "text": "DM's suggestion: treat a negative estimate as zero (an automatic rejection in a two-sided test).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 26
+        },
+        {
+          "excerpt": "A simple conservative approach which would avoid such properties is to treat the occurrence of a negative long-run variance estimate as a failure to correctly estimate the true long-run variance, and default to non-rejection of the null in such instances.",
+          "found": "exact",
+          "id": "hlw-c3",
+          "locator": "Section 4",
+          "result": "PASS",
+          "text": "The conservative alternative: a negative estimate is a failure, and the null is not rejected.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 40
+        },
+        {
+          "excerpt": "As the HLNa bias correction does not apply to",
+          "found": "exact",
+          "id": "hlw-c4",
+          "locator": "Section 4 (the Bartlett hybrid, MDM_B; the omitted object is the Bartlett estimator)",
+          "result": "PASS",
+          "text": "Harvey, Leybourne and Newbold's bias correction does not apply to the Bartlett-kernel estimator.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 9
+        },
+        {
+          "excerpt": "critical values in place of those from the standard normal, again to better control small sample size.",
+          "found": "exact",
+          "id": "hlw-c5",
+          "locator": "Section 2, after equation (2) (the omitted symbol is t with T - 1 degrees of freedom)",
+          "result": "PASS",
+          "text": "HLN also use t(T - 1) critical values.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 17
+        },
+        {
+          "excerpt": "designed to improve the small sample size behaviour of the test. Their statistic is based on an approximate bias correction to the long-run variance estimator",
+          "found": "exact",
+          "id": "hlw-c6",
+          "locator": "Section 2, before equation (2)",
+          "result": "PASS",
+          "text": "HLN's modified DM statistic is an approximate bias correction of DM's rectangular long-run variance.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 25
+        },
+        {
+          "excerpt": "Examples are where the forecast models are non-nested, linear and estimated by ordinary least squares (OLS), along with the loss function being mean squared forecast error, or when the number of forecast observations is small relative to the number of observations used for model estimation.",
+          "found": "exact",
+          "id": "hlw-c7",
+          "locator": "Section 7, 'Impact of model parameter estimation uncertainty'",
+          "result": "PASS",
+          "text": "West's (1996) conditions under which the unmodified DM test is asymptotically valid with estimated models.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 45
+        },
+        {
+          "excerpt": "Having examined a number of possible approaches to dealing with this problem, we have found that the recently proposed testing approach of Coroneo and Iacone (2016), which uses a weighted periodogram long-run variance estimator combined with",
+          "found": "exact",
+          "id": "hlw-c8",
+          "locator": "Section 8, 'Conclusion'",
+          "result": "PASS",
+          "text": "In their small samples, Coroneo and Iacone's weighted-periodogram, fixed-bandwidth test performs best.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 36
+        },
+        {
+          "excerpt": "Finally, when the forecast evaluation is being done with one-step-ahead predictions, no negative long-run variance estimates can arise with the standard tests, and the M DM tests provide good size control and superior power to the Coroneo and Iacone (2016) test.",
+          "found": "exact",
+          "id": "hlw-c9",
+          "locator": "Section 8, 'Conclusion'",
+          "result": "PASS",
+          "text": "At h 1 no negative estimate can arise.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 41
+        }
+      ],
+      "evidence_grade": "peer-reviewed (IJF); one author group (with Harvey, Leybourne and Newbold 1997, which shares two authors)",
+      "fetched_version": "Granger Centre Discussion Paper 17/03 (University of Nottingham); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2017
+          },
+          "crossref": {
+            "container": "International Journal of Forecasting",
+            "first_author": "Harvey",
+            "status": 200,
+            "title": "Forecast evaluation tests and negative long-run variance estimates in small samples",
+            "type": "journal-article",
+            "years": {
+              "created": 2017,
+              "issued": 2017,
+              "published": 2017,
+              "published-print": 2017
+            }
+          },
+          "expected": {
+            "first_author": "Harvey",
+            "title": "Forecast evaluation tests and negative long-run variance estimates in small samples",
+            "year": 2017
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1016/j.ijforecast.2017.05.001"
+        }
+      ],
+      "key": "hlw2017",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:19Z",
+      "raw_sha256": "6e2280eb9ee0908b5e4b59d3ca00d9f9ae6763168e83be791585a763dd25e3ce",
+      "raw_url": "https://www.nottingham.ac.uk/research/groups/grangercentre/documents/17-03.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "0d9b065640fbf25de87ea0cfb756b78846ce5e23839db4db11e507b5b60dbc2a",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Forecast evaluation tests and negative long-run variance estimates in small samples"
+      }
+    },
+    {
+      "citation": "Harvey, D., Leybourne, S. and Newbold, P. (1997). Testing the equality of prediction mean squared errors. International Journal of Forecasting 13(2):281-291.",
+      "claims": [],
+      "evidence_grade": "peer-reviewed and replicated (the standard small-sample correction of the DM test)",
+      "fetched_version": "not fetched: no open copy was found (nor by the result review: OpenAlex closed, IDEAS links only the publisher); its correction is stated by hlw2017 (hlw-c5, hlw-c6) and named by ci2020 (ci-c7)",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1997
+          },
+          "crossref": {
+            "container": "International Journal of Forecasting",
+            "first_author": "Harvey",
+            "status": 200,
+            "title": "Testing the equality of prediction mean squared errors",
+            "type": "journal-article",
+            "years": {
+              "created": 2003,
+              "issued": 1997,
+              "published": 1997,
+              "published-print": 1997
+            }
+          },
+          "expected": {
+            "first_author": "Harvey",
+            "title": "Testing the equality of prediction mean squared errors",
+            "year": 1997
+          },
+          "result": "PASS",
+          "role": "published version (metadata only; content through hlw2017 and ci2020)",
+          "type": "doi",
+          "value": "10.1016/S0169-2070(96)00719-4"
+        }
+      ],
+      "key": "hln1997",
+      "raw_check": "NOT FETCHED",
+      "raw_fetched_utc": null,
+      "raw_sha256": null,
+      "raw_url": null,
+      "text_method": null,
+      "text_sha256": null
+    },
+    {
+      "citation": "Coroneo, L. and Iacone, F. (2020). Comparing predictive accuracy in small samples using fixed-smoothing asymptotics. Journal of Applied Econometrics 35(4):391-409.",
+      "claims": [
+        {
+          "excerpt": "For the Bartlett kernel with b ≤ 1, these can be obtained using the formula q(b) = α0 + α1 b + α2 b2 + α3 b3 , where α0 = 1.6449, α1 = 2.1859, α2 = 0.3142, α3 = -0.3427 for 0.950 quantile,",
+          "found": "exact",
+          "id": "ci-c1",
+          "locator": "Section 4.1, 'Fixed-b asymptotics' (the cubic's coefficients for the Bartlett kernel, attributed to Kiefer and Vogelsang 2005)",
+          "result": "PASS",
+          "text": "The fixed-b 0.95 quantile of the Bartlett t: 1.6449 + 2.1859 b + 0.3142 b^2 - 0.3427 b^3.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 44
+        },
+        {
+          "excerpt": "while the empirical size improves (it gets closer to the theoretical size) as b is closer to 1, the power of the test worsens, implying that there is a size-power tradeoff.",
+          "found": "exact",
+          "id": "ci-c2",
+          "locator": "Section 4.1",
+          "result": "PASS",
+          "text": "Larger b, better size, lower power.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 31
+        },
+        {
+          "excerpt": "as we found in a preliminary Monte Carlo study that they give the best size-power combination when combined with fixed-smoothing asymptotics;",
+          "found": "exact",
+          "id": "ci-c3",
+          "locator": "Section 5 (Monte Carlo), bandwidths",
+          "result": "PASS",
+          "text": "Their choice: Bartlett with M = floor(T^(1/2)) and fixed-b, or the Daniell weighted periodogram with m = floor(T^(1/3)).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 21
+        },
+        {
+          "excerpt": "On the other hand, the tests that use bootstrap-critical values and fixed-smoothing asymptotics are correctly sized for all the rolling windows and out-of-sample sizes, and also for any degree of autocorrelation of the error.",
+          "found": "exact",
+          "id": "ci-c4",
+          "locator": "Section 5 (Monte Carlo), Figure 1 discussion",
+          "result": "PASS",
+          "text": "Bootstrap and fixed-smoothing DM tests were correctly sized in their designs.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 34
+        },
+        {
+          "excerpt": "However, as also noted by DM, the test can be subject to large size distortions in small samples,",
+          "found": "exact",
+          "id": "ci-c5",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "DM with standard asymptotics can be badly oversized in small samples.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 18
+        },
+        {
+          "excerpt": "if the objective is to compare forecasting methods as opposed to forecasting models, then Giacomini and White (2006) showed that in an environment with asymptotically nonvanishing estimation uncertainty the DM test can still be applied.",
+          "found": "exact",
+          "id": "ci-c6",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "An independent group restates Giacomini and White's result: for forecasting methods, with estimation uncertainty that does not vanish, the DM test still applies.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 35
+        },
+        {
+          "excerpt": "the fixed-m approach outperforms the modified statistic and critical value proposed by Harvey et al. (1997) to improve the small-sample size behavior of the test.",
+          "found": "exact",
+          "id": "ci-c7",
+          "locator": "Section 1 (introduction; the sentence reports Harvey, Leybourne and Whitehouse 2017)",
+          "result": "PASS",
+          "text": "Harvey, Leybourne and Newbold's (1997) correction is a modified statistic with modified critical values for the small-sample size of the DM test, outperformed by fixed-smoothing inference.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 25
+        }
+      ],
+      "evidence_grade": "peer-reviewed (JAE)",
+      "fetched_version": "the published article (open access), from the White Rose repository",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2020
+          },
+          "crossref": {
+            "container": "Journal of Applied Econometrics",
+            "first_author": "Coroneo",
+            "status": 200,
+            "title": "Comparing predictive accuracy in small samples using fixed‐smoothing asymptotics",
+            "type": "journal-article",
+            "years": {
+              "created": 2020,
+              "issued": 2020,
+              "published": 2020,
+              "published-online": 2020,
+              "published-print": 2020
+            }
+          },
+          "expected": {
+            "first_author": "Coroneo",
+            "title": "Comparing predictive accuracy in small samples using fixed-smoothing asymptotics",
+            "year": 2020
+          },
+          "result": "PASS",
+          "role": "fetched version",
+          "type": "doi",
+          "value": "10.1002/jae.2756"
+        }
+      ],
+      "key": "ci2020",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:22Z",
+      "raw_sha256": "a4807fdb48b5a57f6db8c66a5a2a9bad905d81258cca7e930fa010299ccfc57f",
+      "raw_url": "https://eprints.whiterose.ac.uk/155897/15/jae.2756.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "af5af0192cb3bd5fabb7df7f7b6d683b14a35d8df366d094bfee17147ec3b75e",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Comparing predictive accuracy in small samples using fixed-smoothing asymptotics"
+      }
+    },
+    {
+      "citation": "Lazarus, E., Lewis, D. J., Stock, J. H. and Watson, M. W. (2018). HAR Inference: Recommendations for Practice. Journal of Business and Economic Statistics 36(4):541-559.",
+      "claims": [
+        {
+          "excerpt": "If Newey-West tests are used, we recommend the truncation parameter rule S = 1.3T1/2 and (nonstandard) fixed-b critical values.",
+          "found": "exact",
+          "id": "llsw-c1",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "Newey-West with S = 1.3 T^(1/2) and fixed-b critical values.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 19
+        },
+        {
+          "excerpt": "This literature finds that using a larger-than-usual truncation parameter to estimate the long-run variance, combined with Kiefer-Vogelsang (2002, 2005) fixed-b critical values, can substantially reduce size distortions, at only a modest cost in (size-adjusted) power.",
+          "found": "exact",
+          "id": "llsw-c2",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "Larger truncation with fixed-b critical values cuts size distortion at a modest power cost.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 35
+        },
+        {
+          "excerpt": "we shall refer to it, used in conjunction with standard normal or chi-squared critical values, as \"textbook NW\".",
+          "found": "exact",
+          "id": "llsw-c3",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "S = 0.75 T^(1/3) with normal critical values is 'textbook NW'.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 18
+        },
+        {
+          "excerpt": "A typical rule for choosing S is S = 0.75T1/3.",
+          "found": "exact",
+          "id": "llsw-c4",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "The textbook truncation rule.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 10
+        },
+        {
+          "excerpt": "where b is the truncation parameter as a fraction of the sample size, that is, b = S/T.",
+          "found": "exact",
+          "id": "llsw-c5",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "b = S/T.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 18
+        },
+        {
+          "excerpt": "For tests of a single restriction, we find advantages to using the equal-weighted cosine (EWC) test, where the long run variance is estimated by projections onto Type II cosines, using ν = 0.4T2/3 cosine terms;",
+          "found": "exact",
+          "id": "llsw-c6",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "EWC with nu = 0.4 T^(2/3) and t critical values is their preferred single-restriction test (not a route PR-1.2e admits).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 35
+        },
+        {
+          "excerpt": "we focus on the case of positive persistence, which (as shown in Section 3) corresponds to over-rejections under the null;",
+          "found": "exact",
+          "id": "llsw-c7",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "Positive persistence produces over-rejection.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 20
+        }
+      ],
+      "evidence_grade": "peer-reviewed (JBES, with discussion)",
+      "fetched_version": "the accepted manuscript (har_JBES_v8) from UCL Discovery (the author-hosted published PDF answered HTTP 403); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2018
+          },
+          "crossref": {
+            "container": "Journal of Business &amp; Economic Statistics",
+            "first_author": "Lazarus",
+            "status": 200,
+            "title": "HAR Inference: Recommendations for Practice",
+            "type": "journal-article",
+            "years": {
+              "created": 2018,
+              "issued": 2018,
+              "published": 2018,
+              "published-online": 2018,
+              "published-print": 2018
+            }
+          },
+          "expected": {
+            "first_author": "Lazarus",
+            "title": "HAR Inference: Recommendations for Practice",
+            "year": 2018
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1080/07350015.2018.1506926"
+        }
+      ],
+      "key": "llsw2018",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T02:04:54Z",
+      "raw_sha256": "8175998586eb78737eaafd6e1053d708a213d5bed31cd749a630a41c71131b6f",
+      "raw_url": "https://discovery.ucl.ac.uk/10160486/1/har_JBES_v8.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "a512a6d255a85af2efa917c6d84fbabe843317100bb96ecaad7380495a6478b4",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "HAR Inference: Recommendations for Practice"
+      }
+    },
+    {
+      "citation": "Giacomini, R. and White, H. (2006). Tests of Conditional Predictive Ability. Econometrica 74(6):1545-1578.",
+      "claims": [
+        {
+          "excerpt": "Also notice that the requirement of finite estimation window rules out the use of a recursive forecasting scheme, which utilizes an expanding estimation window.",
+          "found": "exact",
+          "id": "gw-c1",
+          "locator": "Section 3.2, comment 2 on Theorem 1",
+          "result": "PASS",
+          "text": "Giacomini and White's asymptotics need a finite (rolling) estimation window; an expanding window is outside them.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 24
+        },
+        {
+          "excerpt": "testing corresponds to testing the hypothesis H0,h with ht = 1 and with the parameter estimate",
+          "found": "exact",
+          "id": "gw-c2",
+          "locator": "Section 3.2.1, 'Null hypothesis' (the sentence begins before the page break, 'The standard unconditional approach to predictive ability', and ends 'replaced with its probability limit')",
+          "result": "PASS",
+          "text": "The standard unconditional approach (the population-level test of Diebold and Mariano and of West) is the test with test function h_t = 1 and the parameter estimates replaced by their probability limits: the reading D4 does not use.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 16
+        },
+        {
+          "excerpt": "If the smaller model is correctly specified, the forecast errors from the two models calculated at the probability limits of the parameters are identical, and the null hypothesis (1) is automatically satisfied",
+          "found": "exact",
+          "id": "gw-c3",
+          "locator": "Section 2.2, 'Estimation uncertainty'",
+          "result": "PASS",
+          "text": "For nested models the population (probability-limit) null holds automatically when the small model is correct.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 32
+        },
+        {
+          "excerpt": "Our framework permits a unified treatment of nested and non-nested models.",
+          "found": "exact",
+          "id": "gw-c4",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "The forecasts-as-made framework treats nested and non-nested comparisons alike.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 11
+        },
+        {
+          "excerpt": "As a result, the unconditional tests are not able to detect superior forecasting performance which is due to reduced estimation uncertainty.",
+          "found": "exact",
+          "id": "gw-c5",
+          "locator": "Section 2.2, 'Estimation uncertainty'",
+          "result": "PASS",
+          "text": "Population-level tests cannot credit a forecast for lower estimation noise.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 21
+        },
+        {
+          "excerpt": "consider the estimation window to be a component of the forecasting method under evaluation.",
+          "found": "exact",
+          "id": "gw-c6",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "The estimation window is part of the forecasting method being evaluated.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 14
+        },
+        {
+          "excerpt": "the null hypothesis imposes a particular time dependence structure (in this case that of a martingale difference sequence), which implies that the asymptotic variance can be consistently estimated by the sample variance.",
+          "found": "exact",
+          "id": "gw-c7",
+          "locator": "Section 3.2, comment 4 on Theorem 1",
+          "result": "PASS",
+          "text": "Their null is conditional on the information at the forecast origin (estimates included): at one step the differential is then a martingale difference sequence, whose variance the sample variance estimates.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 32
+        },
+        {
+          "excerpt": "it is based on the forecasts and forecast errors actually observed, rather than viewing them as estimates of some population quantities.",
+          "found": "exact",
+          "id": "gw-c8",
+          "locator": "Section 2.3",
+          "result": "PASS",
+          "text": "The conditional framework tests the forecasts and forecast errors actually observed: the forecasts as made.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 21
+        },
+        {
+          "excerpt": "the conditional approach allows evaluation of the forecasting method, which includes the model, the estimation procedure and the possible choice of estimation window.",
+          "found": "exact",
+          "id": "gw-c9",
+          "locator": "Section 2, 'Unconditional and conditional approaches to predictive ability testing' (before Section 2.1)",
+          "result": "PASS",
+          "text": "The object evaluated is the forecasting method: model, estimation procedure and estimation window.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 23
+        }
+      ],
+      "evidence_grade": "peer-reviewed (Econometrica); one author group's framework, restated by an independent group (ci2020: ci-c6)",
+      "fetched_version": "EconWPA working paper 0308001 (its title page: 'This version: April 2003'; archived by EconWPA in August 2003; the eScholarship copy answered HTTP 403); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2006
+          },
+          "crossref": {
+            "container": "Econometrica",
+            "first_author": "Giacomini",
+            "status": 200,
+            "title": "Tests of Conditional Predictive Ability",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 2006,
+              "published": 2006,
+              "published-print": 2006
+            }
+          },
+          "expected": {
+            "first_author": "Giacomini",
+            "title": "Tests of Conditional Predictive Ability",
+            "year": 2006
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1111/j.1468-0262.2006.00718.x"
+        }
+      ],
+      "key": "gw2006",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T02:04:55Z",
+      "raw_sha256": "712ea4b631759231a36a7c6680131a4ce65d1500da5ebb7135e56989d85be2df",
+      "raw_url": "https://econwpa.ub.uni-muenchen.de/econ-wp/em/papers/0308/0308001.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "772861ef898802a2a881f4291c128ded1c061810be18211af5fb1aa1c6e2974c",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Tests of Conditional Predictive Ability"
+      }
+    },
+    {
+      "citation": "Hansen, P. R., Lunde, A. and Nason, J. M. (2011). The Model Confidence Set. Econometrica 79(2):453-497.",
+      "claims": [
+        {
+          "excerpt": "A MCS is a set of models that is constructed such that it will contain the best model with a given level of confidence.",
+          "found": "exact",
+          "id": "mcs-c1",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "The MCS contains the best model with a stated confidence.",
+          "used_by": [
+            "D4-R4"
+          ],
+          "words": 24
+        },
+        {
+          "excerpt": "The MCS acknowledges the limitations of the data, such that uninformative data yield a MCS with many models, whereas informative data yield a MCS with only a few models.",
+          "found": "exact",
+          "id": "mcs-c2",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "Uninformative data give a large set.",
+          "used_by": [
+            "D4-R4"
+          ],
+          "words": 29
+        },
+        {
+          "excerpt": "Assumption 1(a) requires the asymptotic level not exceed α and Assumption 1(b) requires the asymptotic power be 1,",
+          "found": "exact",
+          "id": "mcs-c3",
+          "locator": "Section 2, comment on Assumption 1",
+          "result": "PASS",
+          "text": "The equivalence test's level is at most alpha; Theorem 1 then gives coverage of at least 1 - alpha.",
+          "used_by": [
+            "D4-R4"
+          ],
+          "words": 18
+        },
+        {
+          "excerpt": "We propose a bootstrap implementation of the MCS procedure that is convenient when the number of models is large.",
+          "found": "exact",
+          "id": "mcs-c4",
+          "locator": "Section 1.2",
+          "result": "PASS",
+          "text": "A bootstrap implementation.",
+          "used_by": [
+            "D4-R4"
+          ],
+          "words": 19
+        }
+      ],
+      "evidence_grade": "peer-reviewed (Econometrica)",
+      "fetched_version": "the published article, author-hosted",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "openalex (Crossref's record lists no author)",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2011
+          },
+          "crossref": {
+            "container": "Econometrica",
+            "first_author": "",
+            "status": 200,
+            "title": "The Model Confidence Set",
+            "type": "journal-article",
+            "years": {
+              "created": 2011,
+              "issued": 2011,
+              "published": 2011,
+              "published-online": 2011
+            }
+          },
+          "expected": {
+            "first_author": "Hansen",
+            "title": "The Model Confidence Set",
+            "year": 2011
+          },
+          "openalex_first_author": "Hansen",
+          "result": "PASS",
+          "role": "fetched version",
+          "type": "doi",
+          "value": "10.3982/ECTA5771"
+        }
+      ],
+      "key": "hln2011",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:23Z",
+      "raw_sha256": "b5dd0093353aff69d4877804410da68d59869703749403b02ab636b93491be98",
+      "raw_url": "https://reinhardhansen.github.io/papers/2011HansenLundeNason-MCS-Econometrica.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "3bebc7034dfa191203c33b6b671f486e2de4803e6608da1610bdb448c0798327",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "The Model Confidence Set"
+      }
+    },
+    {
+      "citation": "Kiefer, N. M. and Vogelsang, T. J. (2005). A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests. Econometric Theory 21(6):1130-1164.",
+      "claims": [
+        {
+          "excerpt": "Smaller bandwidths lead to tests with higher power but greater size distortions and large bandwidths lead to tests with lower power but less size distortions.",
+          "found": "exact",
+          "id": "kv-c1",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "The bandwidth trades size against power.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 25
+        },
+        {
+          "excerpt": "Size distortions across bandwidths increase as the serial correlation in the data becomes stronger.",
+          "found": "exact",
+          "id": "kv-c2",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "Stronger serial correlation, larger distortions at a given bandwidth.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 14
+        },
+        {
+          "excerpt": "Critical values can be interpolated for values of b that fall between the values on the grid.",
+          "found": "exact",
+          "id": "kv-c3",
+          "locator": "Section 3.3, 'Asymptotic Critical Values'",
+          "result": "PASS",
+          "text": "Interpolate the tabulated critical values in b.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 17
+        },
+        {
+          "excerpt": "Table I: Asymptotic Critical Values for tb Using Bartlett Kernel b= 90% 95% 97.5% 99% 0.02 1.323 1.690 2.018 2.377 0.04 1.343 1.731 2.072 2.459 0.06 1.368 1.772 2.125 2.537 0.08 1.390 1.813 2.179 2.627 0.1 1.414 1.861 2.235 2.709",
+          "found": "exact",
+          "id": "kv-c4",
+          "locator": "Table I (Bartlett kernel), rows b 0.02 to 0.1",
+          "result": "PASS",
+          "text": "Right-tail fixed-b critical values for the Bartlett t, 95% column 1.690 (b 0.02) to 1.861 (b 0.1).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 40
+        },
+        {
+          "excerpt": "0.12 1.442 1.902 2.296 2.792 0.14 1.469 1.944 2.355 2.882 0.16 1.498 1.988 2.417 2.961 0.18 1.529 2.030 2.481 3.051 0.2 1.563 2.081 2.553 3.140",
+          "found": "exact",
+          "id": "kv-c5",
+          "locator": "Table I (Bartlett kernel), rows b 0.12 to 0.2",
+          "result": "PASS",
+          "text": "95% column 1.902 (b 0.12) to 2.081 (b 0.2).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 25
+        },
+        {
+          "excerpt": "0.22 1.587 2.124 2.617 3.229 0.24 1.615 2.179 2.678 3.315",
+          "found": "exact",
+          "id": "kv-c6",
+          "locator": "Table I (Bartlett kernel), rows b 0.22 and 0.24",
+          "result": "PASS",
+          "text": "95% column 2.124 (b 0.22) and 2.179 (b 0.24).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 10
+        },
+        {
+          "excerpt": "In practice, given the kernel and bandwidth, M , we recommend that the critical value corresponding to",
+          "found": "exact",
+          "id": "kv-c7",
+          "locator": "Section 3.3, 'Asymptotic Critical Values' (the omitted symbols are 'b = M/T be used')",
+          "result": "PASS",
+          "text": "Use the critical value at b = M/T.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 17
+        },
+        {
+          "excerpt": "0.48 1.994 2.739 3.447 4.399 0.50 2.022 2.781 3.514 4.480 0.52 2.053 2.828 3.567 4.567",
+          "found": "exact",
+          "id": "kv-c8",
+          "locator": "Table I (Bartlett kernel), rows b 0.48 to 0.52",
+          "result": "PASS",
+          "text": "95% column 2.739 (b 0.48), 2.781 (b 0.5) and 2.828 (b 0.52): the critical values of the large-b route at b near 0.5.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 15
+        },
+        {
+          "excerpt": "0.98 2.733 3.764 4.764 6.058 1.0 2.740 3.764 4.771 6.090 Notes: The critical values for b = 1 are analytical",
+          "found": "exact",
+          "id": "kv-c9",
+          "locator": "Table I (Bartlett kernel), rows b 0.98 and 1.0, and the table's note",
+          "result": "PASS",
+          "text": "95% column 3.764 at b 0.98 and at b 1 (b = 1 analytical): the critical value of the large-b route at b = 1.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 20
+        }
+      ],
+      "evidence_grade": "peer-reviewed and replicated (Econometric Theory; fixed-b theory is the basis of later practice: llsw2018, ci2020)",
+      "fetched_version": "Cornell CAE Working Paper 05-08 (January 2005); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2005
+          },
+          "crossref": {
+            "container": "Econometric Theory",
+            "first_author": "Kiefer",
+            "status": 200,
+            "title": "A NEW ASYMPTOTIC THEORY FOR HETEROSKEDASTICITY-AUTOCORRELATION ROBUST TESTS",
+            "type": "journal-article",
+            "years": {
+              "created": 2005,
+              "issued": 2005,
+              "published": 2005,
+              "published-online": 2005,
+              "published-print": 2005
+            }
+          },
+          "expected": {
+            "first_author": "Kiefer",
+            "title": "A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests",
+            "year": 2005
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1017/S0266466605050565"
+        }
+      ],
+      "key": "kv2005",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:24Z",
+      "raw_sha256": "3c73702215d03a4cd9a14d4b8d7743021a9928e369bf9af41293dbfb5b5a4356",
+      "raw_url": "https://cae.economics.cornell.edu/05-08.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "71b3aaa38e51ca8e32fcaa495003f61083b7d6a1ab176d977eff1a6942cc3d60",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests"
+      }
+    },
+    {
+      "citation": "West, K. D. (1996). Asymptotic Inference about Predictive Ability. Econometrica 64(5):1067-1084.",
+      "claims": [],
+      "evidence_grade": "peer-reviewed and replicated (Econometrica)",
+      "fetched_version": "not fetched: the EconWPA copy listed for it (9410002) served a different paper (West and Wilcox, on instrumental-variables estimators), set aside under raw/_discarded/; no other open copy was found; its content enters only as later sources state it",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1996
+          },
+          "crossref": {
+            "container": "Econometrica",
+            "first_author": "West",
+            "status": 200,
+            "title": "Asymptotic Inference about Predictive Ability",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 1996,
+              "published": 1996,
+              "published-print": 1996
+            }
+          },
+          "expected": {
+            "first_author": "West",
+            "title": "Asymptotic Inference about Predictive Ability",
+            "year": 1996
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.2307/2171956"
+        }
+      ],
+      "key": "west1996",
+      "raw_check": "NOT FETCHED",
+      "raw_fetched_utc": null,
+      "raw_sha256": null,
+      "raw_url": null,
+      "text_method": null,
+      "text_sha256": null
+    },
+    {
+      "citation": "Newey, W. K. and West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. Econometrica 55(3):703-708.",
+      "claims": [
+        {
+          "excerpt": "covariance matrix that is positive semi-definite by construction.",
+          "found": "exact",
+          "id": "nw87-c1",
+          "locator": "Abstract (OCR of the NBER scan)",
+          "result": "PASS",
+          "text": "The Bartlett-weighted (Newey-West) estimator is positive semi-definite by construction: its long-run variance is never negative.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 8
+        }
+      ],
+      "evidence_grade": "peer-reviewed and replicated (textbook consensus)",
+      "fetched_version": "NBER Technical Working Paper 55 (1986); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "whitespace-insensitive (the registry's title differs only by spacing)",
+            "year": true,
+            "year_basis": 1986
+          },
+          "crossref": {
+            "container": "",
+            "first_author": "Newey",
+            "status": 200,
+            "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and AutocorrelationConsistent Covariance Matrix",
+            "type": "report",
+            "years": {
+              "created": 2016,
+              "issued": 1986,
+              "published": 1986,
+              "published-online": 1986
+            }
+          },
+          "expected": {
+            "first_author": "Newey",
+            "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+            "year": 1986
+          },
+          "result": "PASS",
+          "role": "fetched version",
+          "type": "doi",
+          "value": "10.3386/t0055"
+        },
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1987
+          },
+          "crossref": {
+            "container": "Econometrica",
+            "first_author": "Newey",
+            "status": 200,
+            "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 1987,
+              "published": 1987,
+              "published-print": 1987
+            }
+          },
+          "expected": {
+            "first_author": "Newey",
+            "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+            "year": 1987
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.2307/1913610"
+        }
+      ],
+      "key": "nw1987",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:30Z",
+      "raw_sha256": "c93e71c778d5a84065aedd40c94ead23e4a2e68ee0b05938bb361fc7e97a8017",
+      "raw_url": "https://www.nber.org/system/files/working_papers/t0055/t0055.pdf",
+      "text_method": "OCR: pdftoppm -r 300 -gray, rapidocr-onnxruntime (isolated venv tmp/reeval/venvs/l2_ocr)",
+      "text_sha256": "ff4a44fad76032027bb08b5de635c1a2dc378b14f0c215156261eadfce9a3360",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix"
+      }
+    },
+    {
+      "citation": "Newey, W. K. and West, K. D. (1994). Automatic Lag Selection in Covariance Matrix Estimation. Review of Economic Studies 61(4):631-653.",
+      "claims": [
+        {
+          "excerpt": "n = [4(T/100)2/9],",
+          "found": "exact",
+          "id": "nw94-c1",
+          "locator": "Section II, the recommended procedure, equation (2-2) (OCR; read n = [4(T/100)^(2/9)])",
+          "result": "PASS",
+          "text": "For the Bartlett kernel the procedure starts from n = [4 (T/100)^(2/9)] autocovariances.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 3
+        },
+        {
+          "excerpt": "This procedure still involves choice of a parameter, the lag selection parameter n.",
+          "found": "exact",
+          "id": "nw94-c2",
+          "locator": "Section II (OCR)",
+          "result": "PASS",
+          "text": "n is the lag-selection parameter that estimates the bandwidth, not the bandwidth.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 13
+        },
+        {
+          "excerpt": "restrict ourselves to choices of m of the form:m = [parameter x T1/3],",
+          "found": "nospace (OCR)",
+          "id": "nw94-c3",
+          "locator": "Section II (OCR; read m = [parameter x T^(1/3)])",
+          "result": "PASS",
+          "text": "The Bartlett truncation lag m is a data-dependent multiple of T^(1/3).",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 13
+        },
+        {
+          "excerpt": "and then exercising some judgment about sensitivity of results to exact choice of n and m--say, by increasing and decreasing n.",
+          "found": "exact",
+          "id": "nw94-c4",
+          "locator": "Section II (OCR)",
+          "result": "PASS",
+          "text": "Sensitivity to n and m is to be checked.",
+          "used_by": [
+            "D4-R2"
+          ],
+          "words": 21
+        }
+      ],
+      "evidence_grade": "peer-reviewed and replicated (textbook consensus)",
+      "fetched_version": "NBER Technical Working Paper 144; the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1995
+          },
+          "crossref": {
+            "container": "",
+            "first_author": "West",
+            "status": 200,
+            "title": "Automatic Lag Selection in Covariance Matrix Estimation",
+            "type": "report",
+            "years": {
+              "created": 2016,
+              "issued": 1995,
+              "published": 1995,
+              "published-online": 1995
+            }
+          },
+          "expected": {
+            "first_author": "West",
+            "title": "Automatic Lag Selection in Covariance Matrix Estimation",
+            "year": 1995
+          },
+          "result": "PASS",
+          "role": "fetched version (its title page lists Kenneth D. West first and is dated September 1993; Crossref's record for NBER's DOI gives 1995, the year basis checked here)",
+          "type": "doi",
+          "value": "10.3386/t0144"
+        },
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1994
+          },
+          "crossref": {
+            "container": "The Review of Economic Studies",
+            "first_author": "Newey",
+            "status": 200,
+            "title": "Automatic Lag Selection in Covariance Matrix Estimation",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 1994,
+              "published": 1994,
+              "published-print": 1994
+            }
+          },
+          "expected": {
+            "first_author": "Newey",
+            "title": "Automatic Lag Selection in Covariance Matrix Estimation",
+            "year": 1994
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.2307/2297912"
+        }
+      ],
+      "key": "nw1994",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T01:54:34Z",
+      "raw_sha256": "79487ed04cb2dc0ee7008aeaa4d966d31cef16eb9b85cb3957c2ea6bf0cb692e",
+      "raw_url": "https://www.nber.org/system/files/working_papers/t0144/t0144.pdf",
+      "text_method": "OCR: pdftoppm -r 300 -gray, rapidocr-onnxruntime (isolated venv tmp/reeval/venvs/l2_ocr)",
+      "text_sha256": "a8db5ed4108d161619fb96917ca34f3cfabad5dbfd5cde8a4eb69d3674ff8324",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Automatic Lag Selection in Covariance Matrix Estimation"
+      }
+    },
+    {
+      "citation": "Andrews, D. W. K. (1991). Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation. Econometrica 59(3):817-858.",
+      "claims": [],
+      "evidence_grade": "peer-reviewed and replicated (textbook consensus)",
+      "fetched_version": "not fetched: the Cowles Foundation's copy of Discussion Paper 877R now redirects to a site search, and Yale EliScholar's PDF answered HTTP 403 (2026-12-04); cited for no claim",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 1991
+          },
+          "crossref": {
+            "container": "Econometrica",
+            "first_author": "Andrews",
+            "status": 200,
+            "title": "Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 1991,
+              "published": 1991,
+              "published-print": 1991
+            }
+          },
+          "expected": {
+            "first_author": "Andrews",
+            "title": "Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation",
+            "year": 1991
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.2307/2938229"
+        }
+      ],
+      "key": "andrews1991",
+      "raw_check": "NOT FETCHED",
+      "raw_fetched_utc": null,
+      "raw_sha256": null,
+      "raw_url": null,
+      "text_method": null,
+      "text_sha256": null
+    },
+    {
+      "citation": "Clark, T. E. and McCracken, M. W. (2001). Tests of equal forecast accuracy and encompassing for nested models. Journal of Econometrics 105(1):85-110.",
+      "claims": [
+        {
+          "excerpt": "Second, comparing the post-sample forecast statistics against the inappropriate standard normal critical values makes the tests undersized.",
+          "found": "exact",
+          "id": "cm-c1",
+          "locator": "Section 1 (introduction), the second of its four Monte Carlo results",
+          "result": "PASS",
+          "text": "For nested models, the tests of equal forecast accuracy referred to standard normal critical values are undersized.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 17
+        },
+        {
+          "excerpt": "Here we essentially require that the disturbances form a conditionally homoskedastic martingale difference sequence.",
+          "found": "exact",
+          "id": "cm-c2",
+          "locator": "Section 2, 'General Environment', after Assumption 4",
+          "result": "PASS",
+          "text": "Their limiting distributions, and so their tabulated critical values, assume conditionally homoskedastic martingale-difference disturbances.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 14
+        },
+        {
+          "excerpt": "We do not provide results for multi-step forecasts because the asymptotic distributions of the equal accuracy and encompassing tests appear to depend on the parameters of the data-generating process.",
+          "found": "exact",
+          "id": "cm-c3",
+          "locator": "Section 3, 'Tests' (before Section 3.1)",
+          "result": "PASS",
+          "text": "Their results are for one-step forecasts; for multistep forecasts the limits depend on the data-generating process.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 29
+        },
+        {
+          "excerpt": "The MSE-T, MSE-REG, ENC-T, and ENC-REG tests are undersized when compared against standard normal critical values because the true asymptotic distributions of the statistics (and the empirical distributions) are shifted to the left relative to the standard normal.",
+          "found": "exact",
+          "id": "cm-c4",
+          "locator": "Section 4.2, 'Size Results'",
+          "result": "PASS",
+          "text": "Why: under nesting the statistics' distributions lie to the left of the standard normal.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 38
+        }
+      ],
+      "evidence_grade": "peer-reviewed (J. Econometrics); one author group with cw2007 (they share Todd Clark: PR-5.3)",
+      "fetched_version": "Federal Reserve Bank of Kansas City Research Working Paper 99-11 (October 1999), the copy in Boston College's RePEc archive, which the result review found (the Kansas City Fed's own copy timed out three times on 2026-12-04); fetched over plain HTTP, the host offering no TLS, its bytes pinned to the sha256 of the review's own fetch; the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2001
+          },
+          "crossref": {
+            "container": "Journal of Econometrics",
+            "first_author": "Clark",
+            "status": 200,
+            "title": "Tests of equal forecast accuracy and encompassing for nested models",
+            "type": "journal-article",
+            "years": {
+              "created": 2002,
+              "issued": 2001,
+              "published": 2001,
+              "published-print": 2001
+            }
+          },
+          "expected": {
+            "first_author": "Clark",
+            "title": "Tests of equal forecast accuracy and encompassing for nested models",
+            "year": 2001
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1016/S0304-4076(01)00071-9"
+        }
+      ],
+      "key": "cm2001",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-05T08:57:02Z",
+      "raw_sha256": "d5e737530ea2f4cd4b2fecae4b2d0a73642eeb6d1ed0c72a4a60f85e346ae58b",
+      "raw_url": "http://fmwww.bc.edu/RePEc/es2000/0319.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "34a5b5168acf7580aff8cbc17607464b246fac91053341a4f5b116ac60c8b8d2",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Tests of equal forecast accuracy and encompassing for nested models"
+      }
+    },
+    {
+      "citation": "Clark, T. E. and West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. Journal of Econometrics 138(1):291-311.",
+      "claims": [
+        {
+          "excerpt": "Under the null that the parsimonious model generates the data, the larger model introduces noise into its forecasts by estimating parameters whose population values are zero.",
+          "found": "exact",
+          "id": "cw-c1",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "Under the nested null the larger model's estimation noise makes its MSPE larger in expectation.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 26
+        },
+        {
+          "excerpt": "We refer to nonstandard limiting distributions derived in Clark and McCracken (2001, 2005a) to argue that use of standard normal critical values will yield actual sizes close to, but a little less than, nominal size.",
+          "found": "exact",
+          "id": "cw-c2",
+          "locator": "Abstract",
+          "result": "PASS",
+          "text": "MSPE-adjusted with standard normal critical values is slightly undersized.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 35
+        },
+        {
+          "excerpt": "By contrast, standard normal inference for the raw (unadjusted) difference in MSPEs-called \"MSPE-normal\" in our tables-performed abysmally.",
+          "found": "exact",
+          "id": "cw-c3",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "The unadjusted DM t on nested models under the population null is far undersized.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 17
+        },
+        {
+          "excerpt": "Forecasts generated using rolling regressions generally yielded more accurately sized tests than those using recursive regressions.",
+          "found": "exact",
+          "id": "cw-c4",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "Recursive (expanding) estimation sizes the test less accurately than rolling.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 16
+        },
+        {
+          "excerpt": "Comparable results apply when we use the .05 normal critical value of 1.645: the median size is about .04.",
+          "found": "exact",
+          "id": "cw-c5",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "At nominal 0.05 the median size was about 0.04 (one-step forecasts, their 48 designs).",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 19
+        },
+        {
+          "excerpt": "limiting distribution depends on data-specific parameters. So Clark and McCracken (2005a) propose constructing critical values via simulations of the asymptotic distribution,",
+          "found": "exact",
+          "id": "cw-c6",
+          "locator": "Section 4, after equation (4.4)",
+          "result": "PASS",
+          "text": "Of Clark and McCracken (2005a), not 2001: for the recursive scheme with multistep or heteroskedastic forecasts the limit depends on the data, so critical values are calibrated by simulation.",
+          "used_by": [
+            "D4-R1",
+            "D4-R2"
+          ],
+          "words": 21
+        },
+        {
+          "excerpt": "In contrast to the simple Clark and West (2005) environment, under our preferred set of technical conditions the MSPE-adjusted statistic is not asymptotically normal.",
+          "found": "exact",
+          "id": "cw-c7",
+          "locator": "Section 1 (introduction)",
+          "result": "PASS",
+          "text": "MSPE-adjusted is not asymptotically normal in general; its normal critical values are an approximation.",
+          "used_by": [
+            "D4-R1"
+          ],
+          "words": 24
+        }
+      ],
+      "evidence_grade": "peer-reviewed (J. Econometrics); one author group with cm2001 (they share Todd Clark: PR-5.3)",
+      "fetched_version": "NBER Technical Working Paper 326 (August 2006); the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2006
+          },
+          "crossref": {
+            "container": "",
+            "first_author": "West",
+            "status": 200,
+            "title": "Approximately Normal Tests for Equal Predictive Accuracy in Nested Models",
+            "type": "report",
+            "years": {
+              "created": 2016,
+              "issued": 2006,
+              "published": 2006,
+              "published-online": 2006
+            }
+          },
+          "expected": {
+            "first_author": "West",
+            "title": "Approximately Normal Tests for Equal Predictive Accuracy in Nested Models",
+            "year": 2006
+          },
+          "result": "PASS",
+          "role": "fetched version (its title page lists Todd E. Clark first; Crossref's and NBER's records list Kenneth D. West first, the basis checked here)",
+          "type": "doi",
+          "value": "10.3386/t0326"
+        },
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2007
+          },
+          "crossref": {
+            "container": "Journal of Econometrics",
+            "first_author": "Clark",
+            "status": 200,
+            "title": "Approximately normal tests for equal predictive accuracy in nested models",
+            "type": "journal-article",
+            "years": {
+              "created": 2006,
+              "issued": 2007,
+              "published": 2007,
+              "published-print": 2007
+            }
+          },
+          "expected": {
+            "first_author": "Clark",
+            "title": "Approximately normal tests for equal predictive accuracy in nested models",
+            "year": 2007
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1016/j.jeconom.2006.05.023"
+        }
+      ],
+      "key": "cw2007",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T02:12:51Z",
+      "raw_sha256": "69d6c6c90399b12ebc33bf683b564506745f95943a57cefac9ebddf4ffa90362",
+      "raw_url": "https://www.nber.org/system/files/working_papers/t0326/t0326.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "4c2ddcc5eb121217c1dc5294658fad1458649126eeffa5dfb15847fe96ea3535",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Approximately Normal Tests for Equal Predictive Accuracy in Nested Models"
+      }
+    },
+    {
+      "citation": "Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. Journal of Econometrics 160(1):246-256.",
+      "claims": [
+        {
+          "excerpt": "It is worth noting that although the ranking obtained from a robust loss function will be invariant to noise in the proxy, the actual level of expected loss obtained using a proxy will be larger than that which would be obtained when using the true conditional variance.",
+          "found": "exact",
+          "id": "pat-c9",
+          "locator": "Section 2, its opening (before Section 2.1)",
+          "result": "PASS",
+          "text": "A noisy proxy keeps a robust loss's ranking but raises its level: the noise floor.",
+          "used_by": [
+            "D4-R3"
+          ],
+          "words": 47
+        },
+        {
+          "excerpt": "Notice that for any robust loss function the true conditional variance is the optimal forecast",
+          "found": "exact",
+          "id": "pat-c10",
+          "locator": "Section 2, its opening (before Section 2.1)",
+          "result": "PASS",
+          "text": "Under a robust loss the true conditional variance minimizes expected loss.",
+          "used_by": [
+            "D4-R3"
+          ],
+          "words": 15
+        },
+        {
+          "excerpt": "The MSE loss function is obtained when b = 0 and the QLIKE loss function is obtained when b = -2, up to additive and multiplicative constants.",
+          "found": "exact",
+          "id": "pat-c11",
+          "locator": "Section 3, after Proposition 4",
+          "result": "PASS",
+          "text": "MSE (b = 0) and QLIKE (b = -2) belong to the robust homogeneous family.",
+          "used_by": [
+            "D4-R3"
+          ],
+          "words": 27
+        },
+        {
+          "excerpt": "The degree of homogeneity is equal to b + 2.",
+          "found": "exact",
+          "id": "pat-c12",
+          "locator": "Proposition 4 (ii)",
+          "result": "PASS",
+          "text": "QLIKE (b = -2) is homogeneous of degree 0: scale-free.",
+          "used_by": [
+            "D4-R3"
+          ],
+          "words": 10
+        },
+        {
+          "excerpt": "Andersen, et al. (2005a) provide a method to estimate the distortion in the level of expected loss and thereby obtain an estimator of the level of expected loss that would be obtained using the true latent variable of interest.",
+          "found": "exact",
+          "id": "pat-c13",
+          "locator": "Section 2, its opening (before Section 2.1)",
+          "result": "PASS",
+          "text": "The level distortion can be estimated (with high-frequency data in that method).",
+          "used_by": [
+            "D4-R3"
+          ],
+          "words": 39
+        }
+      ],
+      "evidence_grade": "peer-reviewed (J. Econometrics)",
+      "fetched_version": "working paper of 13 April 2006 (QFRC Research Paper 175), the version L1's patton2011 fetched; the published article may differ",
+      "identifiers": [
+        {
+          "checks": {
+            "first_author": true,
+            "first_author_source": "crossref",
+            "title": true,
+            "title_mode": "exact (normalized)",
+            "year": true,
+            "year_basis": 2011
+          },
+          "crossref": {
+            "container": "Journal of Econometrics",
+            "first_author": "Patton",
+            "status": 200,
+            "title": "Volatility forecast comparison using imperfect volatility proxies",
+            "type": "journal-article",
+            "years": {
+              "created": 2010,
+              "issued": 2011,
+              "published": 2011,
+              "published-print": 2011
+            }
+          },
+          "expected": {
+            "first_author": "Patton",
+            "title": "Volatility forecast comparison using imperfect volatility proxies",
+            "year": 2011
+          },
+          "result": "PASS",
+          "role": "published version (metadata only)",
+          "type": "doi",
+          "value": "10.1016/j.jeconom.2010.03.034"
+        }
+      ],
+      "key": "patton2011_l2",
+      "l1_key": "patton2011",
+      "l1_raw_match": true,
+      "l1_raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "raw_check": "PASS",
+      "raw_fetched_utc": "2026-12-04T02:12:53Z",
+      "raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "raw_url": "https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf",
+      "text_method": "pdftotext (the PDF's text layer)",
+      "text_sha256": "54e3416f927a1670d2c44c7ea87f6294c97c159a594ded91972ab17bfa1afbaa",
+      "title_page_check": {
+        "result": "PASS",
+        "title": "Volatility forecast comparison using imperfect volatility proxies"
+      }
+    }
+  ],
+  "user_agent": "lit-review/1.0",
+  "utc": "2026-12-05T08:57:12Z"
+}

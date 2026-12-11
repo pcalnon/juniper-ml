@@ -24,8 +24,8 @@ What this module pins, against one loopback stub that plays both juniper-data an
   manifest's ``operation`` block records all of it, including that a timed-out fit is not cancelled.
 * **save_model persists the scored model** (juniper-ml#2211). The same id goes on ``POST
   /v1/model/snapshots``; the snapshot is copied to ``model.npz`` and size-checked; a 409, any other
-  HTTP failure, a dropped connection, an unusable id, a size that disagrees or is absent, or a copy
-  that fails, fails the phase with no re-fit standing in; a failed copy removes the partial file; a
+  HTTP failure, a dropped connection, a socket timeout, an unusable id, a size that disagrees or is
+  absent, or a copy that fails, fails the phase with no re-fit standing in; a failed copy removes the partial file; a
   snapshot the run cannot see is recorded, not faked; only a train response without an id re-fits.
 
 **Time is scaled 1:100** so a real 40 s sleep is not needed: the 40 s data server sleeps 0.4 s, the
@@ -684,6 +684,46 @@ class SaveModelSnapshotTest(_Case):
         self.assertIn("connection reset by peer", error)
         self.assertNotIn("note", manifest["save_model"])
         self.assertIsNone(manifest["save_model"]["model_path"])
+        self.assertIn(f"save_model snapshot failed: {error}", manifest["acceptance"]["reasons"])
+        self.assertFalse((self.results / "model.npz").exists())
+        self.refit.assert_not_called()
+
+    def test_a_snapshot_save_socket_timeout_stays_a_failed_phase(self) -> None:
+        """A socket timeout on the snapshot POST is a failed phase, not a timed-out run.
+
+        ``RequestTimeout`` subclasses ``ServiceUnreachable``, and the train handler treats one as
+        ``timed_out``. The save must swallow it the same way it swallows a dropped connection: the
+        phase fails, the outcome stays ``degraded`` (exit 1), and nothing is re-fit. Re-raising
+        ``RequestTimeout`` (or catching only the base and letting the subclass out) turns this into
+        ``torn_down_early`` (exit 3) once dataset creation has been timed, or into ``timed_out`` if a
+        run-level arm copies the train handler. The dropped-connection test raises
+        ``ServiceUnreachable`` itself, so that arm stays green. The POST's socket timeout is the
+        run's wall budget, not ``DEFAULT_HTTP_TIMEOUT``.
+        """
+        real = rx._http_json
+        seen: dict[str, float] = {}
+
+        def time_out_snapshot(method: str, url: str, *args: Any, **kwargs: Any) -> Any:
+            if str(url).endswith(rx.SNAPSHOT_ROUTE):
+                seen["timeout"] = float(kwargs["timeout"])
+                raise rx.RequestTimeout(f"{method} {url}: timed out: The read operation timed out")
+            return real(method, url, *args, **kwargs)
+
+        with mock.patch.object(rx, "_http_json", side_effect=time_out_snapshot):
+            code, manifest = self._run(self._save_only())
+        self.assertEqual(seen["timeout"], 30.0)
+        self.assertEqual(code, rx.EXIT_ACCEPTANCE)
+        self.assertNotEqual(code, rx.EXIT_UNREACHABLE)
+        self.assertEqual(manifest["outcome"], "degraded")
+        self.assertNotIn(manifest["outcome"], ("torn_down_early", "timed_out"))
+        self.assertEqual(manifest["phases"]["train"], {"status": "ok"})
+        error = manifest["phases"]["save_model"]["error"]
+        self.assertTrue(error.startswith("POST "), error)
+        self.assertIn(rx.SNAPSHOT_ROUTE, error)
+        self.assertIn("timed out", error)
+        self.assertNotIn("note", manifest["save_model"])
+        self.assertIsNone(manifest["save_model"]["model_path"])
+        self.assertIsNone(manifest["save_model_rerun"])
         self.assertIn(f"save_model snapshot failed: {error}", manifest["acceptance"]["reasons"])
         self.assertFalse((self.results / "model.npz").exists())
         self.refit.assert_not_called()

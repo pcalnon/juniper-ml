@@ -1,0 +1,24 @@
+Lane C4 (L1 part 4 result review), 2026-12-10 18:04Z to 18:33Z. Delivered files: 18 of 18 match
+l1p4_delivered.sha256. Findings: 0 BLOCKER, 3 MAJOR, 5 MINOR, 5 NIT (findings.txt; fixes.json: 3 span edits to the note).
+
+Re-derived by my own code, never the build (all MATCH): all 24 (h, kind) cells and 8 PR-5.4 rows; 5 cells on part 3's
+catalog alone ("5 to 17" holds as delivered); R4's moves, R5's values, R3's arithmetic; the bearing flag (433 of 433)
+and each round's bearing count; all 43 keyword-filtered forward sets from raw files (0 in-filter unscreened); PRISMA's
+RQ9 row; no duplicate in any pool. No PES value, cross-source median, SESOI comparison or verdict anywhere. NOT MET is
+honestly stated.
+
+Most important:
+- C4-1 MAJOR: Stockformer (oaw4390897246) passes S1, but its Section 5.4 screens input factors by IC on a test
+  sub-dataset (re-fetched arXiv 2401.06139v2, sha256 f92cd7d0...). Failing it leaves h 1 cross-sectional and h 2, 3
+  own-ticker UNDETERMINED: 14 of 24.
+- C4-2 MAJOR: Fons (oaw3096607841) and lin2025chart predict from own past prices but are cross-sectional only, unlike
+  fk2018 (which Fons cites), kdh2017, Stockformer and STRATA. Fixed, h 1 and 10 own-ticker are determinable; with
+  C4-1, 17 of 24, a different 17.
+- C4-3 MAJOR: Feng (oaw7223374977) rates 80 US stocks plus 21 ETFs but is coded class 1. At class 2, h 21
+  cross-sectional is class 2; PR-5.4 sees one value at h 3, 5 and 10, two at h 21.
+- C4-4 MINOR: Liu (EPU) and Scholz pass S2 on a stated lag alone (R7).
+- C4-5 MINOR: never-sought is 4,545, not 4,551.
+- C4-6 MINOR: ten filtered sets lack all-citer counts.
+
+Verdict: yes-with-fixes. Regrade or recode C4-1 to C4-4, rebuild, and rewrite the status line and Parts 5, 6 and 9
+before the counts are cited.
