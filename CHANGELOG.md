@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.6] - 2026-12-11
+
 ### Added
 
 - **The experiment runner takes a recurrence `train.alignment` key, and stops a run whose service ignored it**
