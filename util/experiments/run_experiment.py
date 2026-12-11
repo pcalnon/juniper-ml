@@ -208,8 +208,10 @@ RECURRENCE_SPLITS = frozenset({"train", "val", "test", "full"})
 TRAINING_KEYS = frozenset({"start_fresh", "epochs", "params"})
 # SS5.5 train block: the LMU hyperparameters, forwarded verbatim to TrainRequest (rule 5 --
 # ranges + the readout-conditional constraints are validated by the live pydantic model; a 422
-# surfaces as exit 2 with the server's detail).
-TRAIN_KEYS_RECURRENCE = frozenset({"d", "theta", "ridge", "readout", "rff_features", "rff_gamma", "mlp_hidden", "mlp_weight_decay", "mlp_lr", "mlp_max_epochs", "mlp_patience"})
+# surfaces as exit 2 with the server's detail). ``alignment`` (juniper-recurrence#247) is the
+# memory's input alignment, ``previous`` or ``current``; the service takes it from app 0.9.0, and
+# an older one ignores it, which :func:`_train_alignment_mismatch` turns into exit 2.
+TRAIN_KEYS_RECURRENCE = frozenset({"d", "theta", "ridge", "readout", "rff_features", "rff_gamma", "mlp_hidden", "mlp_weight_decay", "mlp_lr", "mlp_max_epochs", "mlp_patience", "alignment"})
 CROSSVAL_KEYS = frozenset({"enabled", "n_folds", "scheme", "embargo", "min_train"})
 PREDICT_KEYS = frozenset({"enabled", "from_dataset_split"})
 # SS8.1 / SS8.2 plot names. The cascor set renders in Wave 2.4 (plots_cascor.py); the
@@ -2123,7 +2125,27 @@ _SAVE_MODEL_FLAG_MAP = {
     "mlp_lr": "--mlp-lr",
     "mlp_max_epochs": "--mlp-max-epochs",
     "mlp_patience": "--mlp-patience",
+    "alignment": "--alignment",
 }
+
+
+def _train_alignment_mismatch(hyper: Mapping[str, Any], train_summary: Mapping[str, Any]) -> Optional[str]:
+    """Why the served app did not fit the ``train.alignment`` the config asks for, or ``None`` when it did.
+
+    juniper-recurrence's ``TrainRequest`` ignores a key it does not model (pydantic's default), so a
+    service older than app 0.9.0 drops ``alignment`` and answers 200 for a fit that held the previous
+    observation, the only drive it had. From 0.9.0 the response's ``diagnostics`` block reports the
+    alignment the fit used (juniper-recurrence#247); a block without it is an older service's, so it
+    reads as ``previous``. A run whose fit is not the one its config names stops with exit 2, as a 422
+    does, instead of being recorded as that config's result.
+    """
+    requested = hyper.get("alignment")
+    if requested is None:
+        return None
+    served = _mapping(train_summary.get("diagnostics")).get("alignment", "previous")
+    if served == requested:
+        return None
+    return f"POST /v1/train fitted alignment {served!r}, not the train.alignment {requested!r} this config asks for: the served juniper-recurrence predates the field (app 0.9.0, juniper-recurrence#247) and ignored it"
 
 
 def console_script_python(script: str, fallback: str) -> str:
@@ -2547,6 +2569,10 @@ def _run_recurrence(args: argparse.Namespace, config: Dict[str, Any], config_pat
             path = results_dir / "train_response.json"
             _write_json(path, payload)
             artifacts.append(path)
+            mismatch = _train_alignment_mismatch(hyper, train_summary)
+            if mismatch is not None:
+                _record_phase("train", "failed", mismatch)
+                raise ConfigError(mismatch)
             train_ok = True
             _record_phase("train", "ok")
             log.info("train complete: n_epochs=%s stopped_reason=%s", train_summary.get("n_epochs"), train_summary.get("stopped_reason"))

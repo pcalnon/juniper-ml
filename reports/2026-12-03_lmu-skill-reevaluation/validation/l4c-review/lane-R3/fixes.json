@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R3-1a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+  "old": "\"[LMU REEVALUATION arc 12-03](project_lmu_skill_reevaluation_arc_2026-12-03.md) — ml#2758; S4 12-07: prereg v1.1 LANDED ml#2919, handoff ml#2920: L1 part 3 NEXT; the arc's scratch is snug-conjuring-meteor's tmp/: EnterWorktree(path) into it, KEEP it at exit; ZOH wrong from d17 (#248), split-unadjusted shares (#562), paper MG = RECALL\"",
+  "new": "\"`[LMU REEVALUATION arc 12-03](project_lmu_skill_reevaluation_arc_2026-12-03.md) — ml#2758; S4 12-07: prereg v1.1 LANDED ml#2919, handoff ml#2920: L1 part 3 NEXT; the arc's scratch is snug-conjuring-meteor's tmp/: EnterWorktree(path) into it, KEEP it at exit; ZOH wrong from d17 (#248), split-unadjusted shares (#562), paper MG = RECALL`\""
+ },
+ {
+  "id": "R3-1b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+  "old": "\"[LMU follow-ups R1-R5 arc](project_lmu_followups_r1_r5_arc_2026-12-02.md) — R1/R2/R4/R3a/#252/R3b LANDED (R3b = rec#266 + ml#2917, 12-07); model 0.8.0 + data 0.18.0 ON PyPI 12-07; NEXT: app = ONE 0.9.0 (R19 floors in the proposal; ask the Overtoad re the juniper-ml [recurrence] ceiling PR); security header via the util/ad-hoc filler; client gap rec#267; #248 UNOWNED\"",
+  "new": "\"`[LMU follow-ups R1-R5 arc](project_lmu_followups_r1_r5_arc_2026-12-02.md) — R1/R2/R4/R3a/#252/R3b LANDED (R3b = rec#266 + ml#2917, 12-07); model 0.8.0 + data 0.18.0 ON PyPI 12-07; NEXT: app = ONE 0.9.0 (R19 floors in the proposal; ask the Overtoad re the juniper-ml [recurrence] ceiling PR); security header via the util/ad-hoc filler; client gap rec#267; #248 UNOWNED`\""
+ },
+ {
+  "id": "R3-1c",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+  "old": "\"[recurrence × equities: service-default linear/ridge-0 EXPLODES out of support](reference_min_norm_lstsq_on_rank_deficient_lmu_design_explodes_oos.md) — a param-less request measures the DEFAULTS; ridge 0 amplifies, drift is the cause; digits reproduce within an env\"",
+  "new": "\"`[recurrence × equities: service-default linear/ridge-0 EXPLODES out of support](reference_min_norm_lstsq_on_rank_deficient_lmu_design_explodes_oos.md) — a param-less request measures the DEFAULTS; ridge 0 amplifies, drift is the cause; digits reproduce within an env`\""
+ },
+ {
+  "id": "R3-2",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+  "old": "They list \"juniper-recurrence | LMU recurrence service + model + client\".",
+  "new": "Their repository tables describe juniper-recurrence as \"LMU recurrence service + model + client\"; they also name some of its package's data-split and cross-validation functions and its release versions, and say nothing about the memory or its discretization."
+ },
+ {
+  "id": "R3-3",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+  "old": "None contains an equation, a matrix, code or a numeric result of another implementation.",
+  "new": "None contains an equation, a matrix or code of another implementation; one memory-index fragment states a result about one, discussed below the list."
+ },
+ {
+  "id": "R3-4",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "three references independent of line L0's and of each other.",
+  "new": "three references independent of line L0's and of each other in code (K5 does call the same `mpmath.expm` on the same augmented matrix as line L0's N3 reference and K4mp; its self-test T03 checks those values against Taylor stepping and an eigendecomposition, neither of which uses `mpmath.expm`)."
+ }
+]

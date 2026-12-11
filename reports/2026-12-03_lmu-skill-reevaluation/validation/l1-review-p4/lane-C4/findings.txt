@@ -1,0 +1,254 @@
+Lane C4 -- result review of line L1, part 4 (fidelity to v1.2, coverage and selection, the stopping-rule accounting, R4
+and R5 in the build, and the counts)
+Reviewer: lane C4, 2026-12-10 18:04Z to about 18:40Z (UTC from `date -u`). Bound by tmp/reeval/briefs/L1P4_REVIEW_COMMON.md
+and COMMON_RULES.md with COMMON_RULES_S2.md to COMMON_RULES_S6.md.
+Pre-registration checked: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256 0058f770...0fb7 (v1.2).
+Delivered files: all 18 in tmp/reeval/s6/l1p4_delivered.sha256 match (sha256sum -c, 18:04Z). protocol_part4.md's sha256
+(7c1b39ae...) equals LOG.md's step-0 line of 14:58:07Z. Every script and output below is in this lane directory
+(tmp/reeval-l1-review-p4/lane-C4/); none imports or calls the line's build.
+Preloaded context (COMMON_RULES_S6.md): the memory index names the arc and "then L1 part 4" and says nothing about part 4's
+counts, grades or sources.
+
+What I re-derived, and whether it matched
+- (1) The counts. c4_rederive.py, written from v1.2's PR-2.2, PR-2.3, PR-5.2 to PR-5.4 and protocol.md's class table,
+  recomputes every effect's class (from universe_type, horizon_sessions and period), mapping (closed forms, R5 per
+  specification) and unit result (from the raw S1 to S5 grades), the counted effect per source per (h, kind) (standing,
+  class, nearest H (R4), catalog order; chosen before the screen), and author groups (connected components of P3-6's
+  identity). All 24 (h, kind) cells MATCH determinability.json (state, effects, groups, listed values) and all 8 PR-5.4
+  rows MATCH (c4_rederive_full.json). On the catalog without part 4's 240 entries it gives 5 determinable cells, equal to
+  part 3's as-edited reference (c4_rederive_no_part4.json; RULINGS_NEEDED.txt's "As edited"): "5 -> 17" re-derives. The
+  only field differences are classes of six volatility effects (the catalog nulls them; never counted) and rounding of
+  computed ruling-(h) values. R5's three values (pal-med4-hitp0-1d, upa-median2-ic-d, bl-median6-hr-d) and part 4's
+  even-count medians (an-median18-rankic-21d) re-derive exactly; R3's one value (amofa-median5-r2hm-1d) re-derives in both
+  forms (-0.007896051974). R4's moves (c4_r4_moves.out) equal the note's Part 5 table (8 on part 3's catalog), plus
+  part 4's own (C4-10). No duplicate pair (identifiers, titles, raw or text sha256, near titles) sits in any pool; none of
+  the 12 aliased key pairs has both members cataloged (c4_catdiff_dups.out, c4_alias_check.out); part 4 changed only
+  bears_on_e5_or_pes_v12 (193), three R5 mappings and two regrades (tsiakas2004, patton2011) in entries main held.
+  The 17 cells whose state or counts part 4 moved (12 newly determinable) were read effect by effect (c4_newcells.out,
+  c4_s2_eligible_p4.out): C4-1 to C4-4.
+- (2) Fidelity. protocol_part4.md P4-1 to P4-8 against v1.2's text: R1, R2, R3 (arithmetic correct), R4, R5, R6 to R12,
+  R10 and the scoped PR-5.6 (bearing, complete, complete within filters, reviews, budget codes, "two consecutive") are
+  carried faithfully. Readings p4-a to p4-g were fixed in the protocol before any count; p4-h was fixed in
+  oos_equity_return.json at 15:10:36Z, before any count, though not in the protocol's text (C4-12); p4-i and p4-j are
+  labeled post hoc and need the Overtoad (neither moves a PES cell or a PR-5.4 row: checked); the four build corrections
+  are labeled post hoc in the build header, proposed_prereg_note.txt and the note's Part 1.3, and each moves stopping-rule
+  counts only (63 and 33 "unscreened" citers to 0; zero-hit queries; 10 additions' rounds; round 2 1,401 -> 1,392).
+  R7 is misapplied to two new sources (C4-4).
+- (3) Stopping rule. c4_bearing.py re-derives the bearing flag for all 433 entries (0 differences) and every round's
+  bearing additions (57, 144, 102, 4; rounds 1 to 3 as landed 3, 55, 16 beside part 3's 3, 50, 5). c4_forward_sets.py
+  re-derives all 221 forward sets from the raw q_ and screen_ files: in every one of the 43 keyword-filtered sets,
+  OpenAlex's count = distinct citers returned = distinct citers decided (in-filter unscreened 0 is true). Rounds' never-
+  sought lists are disjoint and sum to 4,551, but six are resolved (C4-5). NOT MET is honestly stated: no round is called
+  complete, every round added bearing sources, and round 5 is not started. Outside-filter counts are partial (C4-6).
+- (4) Coverage. The note's Part 9 states what was not reached (4,551 kept never sought, 176 seeds, round 5, 391 not
+  retrieved) and per item. Priority was followed: 229 of 240 additions are RQ4, 233 bear on E5 or PES, 67 carry a class-0
+  or class-1 return effect at h 1 to 10 (8 mapped, 2 eligible: fons, feng). PRISMA's RQ9 row (347 sources, 386 units, 74
+  passing, 64 and 7) re-derives (c4_unit_counts.out). No PES value, median across sources, SESOI or m_u comparison or
+  verdict word applied to E5 or a (u, h) appears in the note's added lines, determinability.json, prisma.json,
+  additions_part4.json or effects_tables.md (scan in this lane's transcript).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-1
+SEVERITY: MAJOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json, oaw4390897246 (Ma, Xue, Lu and Chen 2023,
+  Stockformer), screen_v11 unit u1 S1 PASS ("each sub-dataset is split in time ... the reported metrics are on the test
+  periods") and S2 PASS; determinability.json 1|cross-sectional, 2|own-ticker, 3|own-ticker; the note's status line,
+  Part 5 (part 4's block and the own-ticker rows) and Part 9; tmp/reeval/l1/AGENT_REPORT_P4.txt.
+DEFECT: S1 PASS omits the source's Section 5.4, which screens its 360 input factors by their mean rank IC over a
+  sub-dataset period that its Section 6.7 calls a test dataset, and drops every factor below 0.02 "from further
+  analysis": the inputs are chosen on the evaluation period, P3-1's S1 FAIL ("any of these chosen on the reported
+  evaluation period"), at the least not shown chosen without it (UNCLEAR). Independently, S2 does not address the graph
+  adjacency, a Spearman correlation matrix of the stocks' returns whose estimation window is not stated: v1.2's R7 (ii)
+  ("any estimate it depends on ... uses data before the forecast date ... not shown is UNCLEAR"). Either grade fails the
+  unit (PR-5.2: S1 and S2 PASS). The unit is one of exactly three effects in three cells part 4 made determinable.
+EVIDENCE: Re-fetched https://arxiv.org/pdf/2401.06139v2 at 2026-12-10T18:24:23Z (User-Agent lit-review/1.0), sha256
+  f92cd7d0e9873d2242aa35e73dcf63aa92521459d6ad383cc2109a350a5a01d4 (equal to the catalog's raw_sha256); pdftotext ->
+  net/maxue/text.txt (sha256 455cefdf...). p. 20: "For instance, consider the subdataset from the period of May 9, 2023,
+  to August 2, 2023, for IC value analysis. For each trading day within this period, IC values can be calculated for the"
+  (p. 21 continues "360 price-volume factors."); p. 21: "For other price-volume factors in this subdataset, and factors in other subdatasets,
+  IC values are analyzed in the same manner. If a factor’s mean IC is below 0.02, it is considered ineffective and
+  excluded from further analysis." p. 41: "in the test dataset (out-of-sample prediction) form May 9, 2023, to August 2,
+  2023". p. 13: "By computing the Spearman correlation coefficients between the returns data of N stocks, we construct
+  an N × N correlation matrix to serve as the adjacency matrix" (no window anywhere). c4_scenarios.py -> c4_scenarios.out:
+  with u1 failing, 1|cross-sectional class 2 (3, 3) -> UNDETERMINED (2, 2), 2|own-ticker and 3|own-ticker class 2 (3, 3)
+  -> UNDETERMINED (2, 2), 2|cs and 3|cs (5, 5) -> (4, 4): PES determinable in 14 of 24 cells, not 17 (read with C4-2:
+  17, a different 17).
+FIX: Regrade u1 S1 FAIL (Section 5.4's factor screen on a test sub-dataset; the excerpts above) and S2 UNCLEAR (R7 (ii)),
+  with a dated part4_edits entry labeled post hoc (found by the result review after the counts were read); rebuild;
+  rewrite the status line, Part 5, Part 9 and AGENT_REPORT_P4.txt from the rebuilt outputs together with C4-2 and C4-3.
+  fixes.json C4-1-1 meanwhile discloses the dependency in Part 5 (rewrite it from the rebuilt tables if regraded).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-2
+SEVERITY: MAJOR
+LOCATION: catalogue.json, oaw3096607841 effect fons-lstm-hit-1d, kinds ["cross-sectional"] (kind_reason "whether each
+  stock's next-day return is above the day's median across the constituents (cross-sectional, as fk2018), from its own
+  past returns"); lin2025chart effect lcc-all-rankic, kinds ["cross-sectional"] ("each stock's own chart ranks it against
+  the cross-section"); determinability.json own-ticker cells.
+DEFECT: PR-2.2: own-ticker is "a ticker's own past predicting its return" and "a specification enters every kind its
+  predictors belong to". Both specifications predict from each stock's own past prices only, yet are cataloged
+  cross-sectional only, while the catalog puts the same design in both kinds: fk2018, the very source fons's reason cites
+  (["own-ticker", "cross-sectional"]: "inputs are each stock's own past 240 standardised daily returns; the target ranks
+  stocks against the day's cross-sectional median"), kdh2017, part 4's own oaw4390897246 and oaw7204746876, and part 3's
+  li2026dee. Like cases are not coded alike, and the own-ticker kind loses two eligible effects.
+EVIDENCE: the kinds and kind_reason of every own-past stock effect (this lane's transcript; c4_eligible_list.out).
+  c4_scenarios.out: with own-ticker added to both, 1|own-ticker UNDETERMINED (2, 2) -> class 2 (3, 3) and 10|own-ticker
+  UNDETERMINED (2, 2) -> class 2 (3, 3) (19 of 24); with C4-1 too, 17 of 24: 1|cs UNDETERMINED, 10|own-ticker
+  determinable, 2|own-ticker and 3|own-ticker still determinable through fons-lstm-hit-1d.
+FIX: Add "own-ticker" to both effects' kinds (reason: PR-2.2, as fk2018), post hoc; rebuild; rewrite Part 5's own-ticker
+  rows. If the line holds the opposite reading (a cross-sectional target keeps an own-past model in one kind), recode
+  fk2018, kdh2017, oaw4390897246, oaw7204746876, li2026dee and we2023 alike and list the reading for the Overtoad with
+  both sets of counts; the cells move either way.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-3
+SEVERITY: MAJOR
+LOCATION: catalogue.json, oaw7223374977 (Feng et al. 2026) effects feng-ta-rankic-5d, -10d, -20d, universe_type
+  "us_all_stocks" (universe "the system's fixed universe of 80 US stocks and 21 ETFs; the stocks' size class is not
+  stated"); determinability.json 21|cross-sectional (class 1) and pr54_by_h 3, 5, 10, 21; the note's status line, Part 5
+  and Part 6; effects_tables.md's PR-5.4 table.
+DEFECT: protocol.md section 1: class 1 is "individual stocks of a broader universe (all US stocks, or developed-market
+  large capitalisation stocks)". The rated set is a chosen universe of 80 US stocks and 21 ETFs, and the rank IC runs
+  across all scored symbols, ETFs included: neither all US stocks nor individual stocks only. At best class 2
+  ("individual stocks (any universe)"), arguably class 3. The same loose use of us_all_stocks recurs in part 4's entries
+  for chosen subsets (167 stocks "with complete returns 1965 to 2020", 322 survivors, 200 Forcerank stocks, FinRL
+  universes with sector ETFs), none counted today.
+EVIDENCE: the line's extraction tmp/reeval/l1/raw/oaw7223374977/text.txt (sha256 9d9766d6..., the catalog's
+  text_sha256), searched by c4_grep.py: "daily price, sector and valuation data for a universe of 80 US stocks and 21
+  exchange-traded funds (ETFs)"; "The Technical Analyst rates each symbol on a five-level scale"; "half of the cost is the
+  Technical Analyst scoring the whole universe each morning"; "The rank IC is the daily Spearman correlation between a
+  signal and the market-adjusted forward return, on days with at least eight scored symbols." c4_scenarios.out at class
+  2: 21|cs class 1 (3, 3) -> class 2 (4, 4); PR-5.4 at h 3, 5 and 10: 2 values from 2 groups -> 1 from 1
+  (we-acc-median-w); at h 21: 3 from 3 -> 2 from 2. At class 3, also 5|cs class 2 -> class 3 (3, 3).
+FIX: Recode the three effects' universe_type to a class-2 type (other_stocks, with the reason) or a mixed type that
+  reaches class 3, post hoc; rebuild; rewrite the status line's PR-5.4 sentence, Part 5 and Part 6. Record a convention in
+  proposed_prereg_note.txt's part-4 section: us_all_stocks only for the broad universe itself (all listed or CRSP-wide
+  stocks), never a chosen subset.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-4
+SEVERITY: MINOR
+LOCATION: catalogue.json, oaw4403341513 (Liu 2024) u1 S2 PASS ("R7: the monthly EPU index of month p+1 forecasts the
+  return of month p+2") and oaw4289521096 (Scholz 2022) u1 S2 PASS ("R7: every predictor enters lagged one year");
+  determinability.json 10|, 21|, 42| and 63|market-wide.
+DEFECT: v1.2's R7 (PR-5.2, S2): "a stated one-period lag alone shows neither; not shown is UNCLEAR" (protocol_part4.md
+  P4-4 repeats it). Both PASS grades rest on a stated lag alone: Liu states no release or availability timing for the EPU
+  index; Scholz's predictors include E_{t-1}/P_{t-1} and inflation from CPI_{t-1}, annual values published after the
+  year ends. S2 UNCLEAR fails each unit.
+EVIDENCE: c4_grep.py on the line's extractions (text_sha256 95433aa3... and 7c20727b..., as cataloged), formulas
+  transcribed in ASCII: Liu gives only the forecast r_{p+2} = a_{p+1} + b_{p+1} EPU_{p+1} ("release", "available",
+  "lag": 0 hits; "publish" only in the masthead and license); Scholz lists "the earnings-by-price ratio" e_{t-1} =
+  E_{t-1}/P_{t-1} and "the inflation rate" pi_{t-1} = (CPI_{t-1} - CPI_{t-2})/CPI_{t-2} among its "time-lagged" predictors.
+  c4_scenarios.out: 10|mw class 3 (10, 9) -> (9, 8); 21|mw class 2 (10, 9) -> (9, 8); 42|mw (11, 10) -> (10, 9); no state
+  moves (Scholz is class 3 at h 63, outside 63|mw's class-2 pool). Liu's 0.129795 (the median of 16 industries' monthly
+  R2) is the largest value listed in 21|mw and 42|mw.
+FIX: Regrade both S2 UNCLEAR (R7), post hoc; rebuild; Part 5's market-wide rows.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-5
+SEVERITY: MINOR
+LOCATION: prisma.json stopping_rule.rounds[*].kept_never_sought_keys and never_sought_reconciliation; the note's Part 1.2
+  table, Part 1.3 and Part 9 (4,551; 1,392; 1,036; 1,992).
+DEFECT: Six keys counted kept and never sought carry P4-K full-text decisions that P4-5 (c) counts as assessed: FT-DUP
+  (higstm2025, jamil2026, magnet2025, nmv2016costs, oaw7223144633) and FT-SUPERSEDED (borovykh2017), each "the same report
+  as the cataloged ...", raw_key empty. Round 2's count is 4 too high (borovykh2017, jamil2026, magnet2025,
+  oaw7223144633), round 3's and round 4's 1 each (nmv2016costs; higstm2025): 4,545, not 4,551.
+EVIDENCE: c4_never_sought.py -> c4_never_sought.out (lists disjoint; sum = union = 4,551; six with a full-text record);
+  the six lines in tmp/reeval/l1/part4/fulltext_decisions.jsonl.
+FIX: Have the build count an FT-DUP or FT-SUPERSEDED decision without a raw key as resolving its kept key (or alias the key
+  to the cataloged source); rebuild; update 1,388, 1,035, 1,991 and 4,545. NOT MET either way.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-6
+SEVERITY: MINOR
+LOCATION: the note's Part 1.3 ("are known for rounds 2 to 4 (23,791 in round 2, 13,305 in round 3, 728 in round 4)") and
+  Part 9, item 3; prisma.json stopping_rule.rounds[*].keyword_filtered_forward_sets (all_citers null).
+DEFECT: Ten keyword-filtered sets carry no logged count of all citers: round 1's four (W2624385633, W2970783931 twice,
+  W4205539948), five of round 2's (W2342352817, W3017500765, W3064840847, W3209374680 twice) and one of round 4's
+  (W2296438605). Their outside-filter citers are not counted, as P4-5 (c) ("left unscreened and counted") and P3-8 ("all
+  citers") ask; the note calls the counts known, and rounds 2 and 4's figures are lower bounds, round 1's absent.
+EVIDENCE: prisma.json read in this lane; c4_forward_sets.out (the in-filter side re-derives exactly).
+FIX: fixes.json C4-6-1 and C4-6-2 (wording); or log one unfiltered OpenAlex count per set and rebuild.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-7
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l1/part4/oos_equity_return.json, yan2025hstmamba ({"value": true, "horizons_sessions": [1], basis
+  "... (the target's horizon unstated; daily data)"}); the six FT-HORIZON exclusions of p4-j in
+  tmp/reeval/l1/part4/fulltext_decisions.jsonl; prisma.json round 2's bearing additions; proposed_prereg_note.txt (p4-j).
+DEFECT: One situation (daily data, forecast horizon never stated) is read two ways: P4-A reads it as h 1 and bearing, P4-X
+  excluded six reports as FT-HORIZON, and p4-j's candidate would catalog them with horizons [] (not bearing). p4-j does not
+  name yan2025hstmamba. Under p4-j's candidate, round 2's bearing additions are 143, not 144; NOT MET either way.
+EVIDENCE: c4_bearing.py -> c4_bearing.out and c4_bearing_records.txt; the records quoted.
+FIX: Name yan2025hstmamba in p4-j and apply one reading to all seven.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-8
+SEVERITY: MINOR
+LOCATION: catalogue.json `round` of the ten part-4 additions in prisma.json stopping_rule.additions_round_check (for
+  example oaw2394439017: catalog 2, P4-5 (g) 1; mambastock2024 and spears2023: null, P4-5 (g) 3).
+DEFECT: After the post hoc correction the catalog still carries each stem's round, so part 4's additions per round read
+  from catalogue.json (1: 50, 2: 98, 3: 85, 4: 5, null 2) differ from prisma.json's (55, 93, 87, 5): two records of one
+  quantity.
+EVIDENCE: the catalog's round counter (this lane's transcript) against prisma.json rounds[*].added_by_part4.
+FIX: Write P4-5 (g)'s round into each part-4 entry's `round` (the stem's kept as `stem_round`), or state in the catalog's
+  `reading` that prisma.json's placement governs.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-9
+SEVERITY: NIT
+LOCATION: prisma.json round 1 (seeds_needed 0); the note's Part 1.3 table ("0 (of 0)").
+DEFECT: The build counts the plan's roots as round 2's seeds, so round 1's own seeds are never checked: round 1 ran no
+  backward set from the LMU paper or from Gu, Kelly and Xiu (sb2_lmu2019_bwd and sb2_gkx2020_bwd ran in round 2), while
+  P3-8 places a root in the round in which it is first run. No state moves.
+EVIDENCE: search_log.jsonl's round-1 tags (sb1_lmu_fwd, sb1_lmu_fwd2, sb1_lmu_fwd_all, sb1_fk_fwd, sb1_gkx_fwd,
+  sb1_fk_bwd and part 4's pages); the build's rounds_accounting_v12 ("if n == 2: for k in roots_retrieved").
+FIX: Say in Part 1.3 that round 1's seed check is folded into round 2's.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-10
+SEVERITY: NIT
+LOCATION: the note's Part 5 (part 4's block, R4 table "against part 3's as-edited tables") and Part 6, h 10.
+DEFECT: R4 also chooses feng-ta-rankic-10d over feng-ta-rankic-5d at 10|cross-sectional and PR-5.4's h 10 (both class 1,
+  both headlines; catalog order takes 5d, R2 -0.0000175 against 0.000396); the table covers part 3's catalog only, and
+  Part 6 lists the value without saying R4 chose it.
+EVIDENCE: c4_r4_moves.py -> c4_r4_moves.out.
+FIX: One sentence after the table naming part 4's R4 choices (feng at h 10; mariani at h 42 and 63, unmapped). Moot if C4-3
+  recodes feng.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-11
+SEVERITY: NIT
+LOCATION: catalogue.json, oaw7224317465 effect zw-csi300-hitp0-1d, p0 0.4917 ("the always-up forecast's hit rate ...: the
+  test set's printed up-day share").
+DEFECT: PR-2.3 maps p - p0 + 1/2 with p0 "its constant forecast's hit rate"; the source reports no constant forecast and
+  the catalog does not show the sign of the training-window mean that fixes it. The always-up reading follows the catalog's
+  convention, but it is a reading, and it sets the largest value listed at 1|mw and 2|mw.
+EVIDENCE: always-down on the same rows (123 of 242 down days): p0 0.50826, R2 0.0282 instead of 0.0480 (this lane's
+  transcript). Value only; no count moves.
+FIX: Record which constant p0 is and why, or list both values.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-12
+SEVERITY: NIT
+LOCATION: tmp/reeval/l1/proposed_prereg_note.txt, part-4 section header ("the readings protocol_part4.md fixed"), and the
+  note's Part 9, "What remains", item 2.
+DEFECT: p4-h (assets not named: not shown to bear) is not in protocol_part4.md's text; it was fixed in
+  oos_equity_return.json at 15:10:36Z, before any count, so it is not post hoc, but "fixed by the protocol" overstates it.
+EVIDENCE: grep of protocol_part4.md (no such rule); LOG.md line of 15:10:36Z.
+FIX: Say "fixed in the protocol or, for p4-h, in P4-A's oos_equity_return record before any count".
+
+----------------------------------------------------------------------------------------------------------------------
+ID: C4-13
+SEVERITY: NIT
+LOCATION: catalogue.json, oaw7223374977 effect feng-ta-rankic-20d, uncertainty {"note": "t = 1.2", "type": "t-statistic on
+  daily means"}; determinability.json pr54_by_h 21 (t_reason "no standard error, t or interval of the same statistic
+  reported"; with_bound_of_same_statistic 0); the note's status line and Part 6, h 21.
+DEFECT: The source reports t = 1.2 for the 20-day mean daily rank IC, the counted statistic itself, but the entry holds it
+  only in a note, not in the schema's numeric "t" (CONVENTIONS_P4.txt), so the build's same_statistic_t reads none. The
+  h 21 row should read 1 with a bound of the same statistic, its one-sided lower bound not above 0 (0.031 (1 - 1.645 /
+  1.2) < 0), not 0 with a bound. No other eligible effect has this pattern (scan in this lane's transcript: 7 effects
+  carry a t only in a note; the rest are unmapped or fail). Moot if C4-3 recodes feng's class.
+EVIDENCE: the source's "(t = 1.2 at 20 days)" in the excerpt the entry quotes; the build's same_statistic_t reads only
+  u["t"], or p_upper with sidedness.
+FIX: Set "t": 1.2 on feng-ta-rankic-20d (keep the note), rebuild; Part 6's h 21 row.
