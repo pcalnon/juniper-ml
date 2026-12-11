@@ -1102,7 +1102,13 @@
 
 ## Known Issues
 
-None known at time of release.
+Each of these is open on the release date, and an entry above names it.
+
+- **juniper-recurrence-client 0.3.1, the newest client, cannot send `alignment`**, the input juniper-recurrence 0.9.0 takes on `POST /v1/train` and `POST /v1/crossval`, so a fit requested through the client uses the default, `"previous"` (juniper-recurrence#267).
+- **The six `juniper-service-core` changes above (one under Changed, five under Fixed) reach no install of this release.** Each ships first in juniper-service-core 0.8.0, which is unreleased, and `[tools]` (and so `[all]`) caps `juniper-service-core` at `<0.8.0`, as juniper-recurrence 0.9.0 does: an install gets 0.7.2, which has none of them.
+- **`util/experiment_stack.bash`: a run that loses its port to a launcher outside the lock protocol** (another lock root, or a launcher from before this release's fix) can keep a server with no socket, which teardown cannot find and lists under `services_stopped` (juniper-ml#2763).
+- **The pull-request secret scan cannot see a commit that a force-push removed before any run scanned it** (juniper-data#536; two entries above list it as still open, and `docs/REFERENCE.md` states the same gap for this repository's `Security Scan` job).
+- **The agent guard, `util/claude_agent_guard.py` 1.4.0, still passes the spellings its entry under Fixed lists as "Still open".**
 
 ---
 
