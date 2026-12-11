@@ -1,0 +1,229 @@
+Scripts that hold the Phase-1 pre-registration v1.1's sha256, and the text each must carry for v1.2 (PR-0.3:
+"every script's constant moves to it in the same pull request")
+====================================================================================================================
+
+Written by the v1.2 drafter, lane D (brief tmp/reeval/briefs/PREREG_V1_2_DRAFT.md), by
+tmp/reeval/v1_2/script_constants.py at 2026-12-09T20:55:11Z. Read-only survey of the worktree at main fff52c24; no
+script was edited. Each old text below occurs exactly once in its script (the surveyor stops otherwise), so the
+landing's edit script (session 4's tmp/reeval/s4/edit_scripts.py, adapted) can apply the pairs as they stand;
+script_edits.json holds the same pairs as data.
+
+Search: every util/ad-hoc/*lmu_reeval*.py (49 files) for v1.1's full sha256: 14 hold it, the 13 of v1.1's landing
+and util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py. A repository-wide search with tmp/ and the git
+directory excluded finds no other script holding it; outside util/ only reports/ outputs, notes, handoffs, the log
+and the sidecar name it, and they record what they were computed against and do not move.
+
+v1.1 sha256: 705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d
+v1.2 sha256: {V1_2_SHA256} (not known until v1.2's bytes are final: fill in at landing)
+
+Kinds: MUST = a value the refusal check or an output depends on (the constant, the version); P-5 = finding P-5 of
+v1.1's pre-push check (reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_1-review/prepush/findings.txt),
+fixed in this edit as it asked ("checks" in place of "was written against"); refusal = a message that names v1.1
+literally; header = a docstring or comment line that names v1.1 or v1.0 (editorial: it changes no behavior);
+optional = the same phrase as a P-5 text in a docstring, which P-5 does not name (apply or leave together).
+Counts: MUST 25, header 12, P-5 2, refusal 3, optional 1.
+
+The header lines keep v1.1's landing pattern ("written against v1.0, and v1.1 changes none of these rules"),
+widened to v1.2: v1.2 changes PR-2.2, PR-2.3, PR-5.2 and PR-5.6, adds PR-0.7 (21) and two Part 9 carry items,
+and rewrites the header; it changes no rule of Parts 3, 4, 6, 7 or 8, so the L0, LD, L2 and L4 header claims
+("change none of these rules") hold for the rules each names. l1_common's header names L1's rules without a
+version, and v1.2 does change them: its constant moves and nothing else.
+
+ 1. util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py
+    sha256 now: b8c9a2b3f01ed4e7b343f837145911c7df817f201f4838763b0d17ff89be4b68
+    header   line 12    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0, and v1.1 changes none of these rules but adds PR-0.7 (18) to (20));
+             new: preregistration_phase1.md (v1.2: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0, and v1.1 and v1.2 change none of these rules but add PR-0.7 (18) to (21));
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     script 2 (l0_n8_recompute) refuses when this module's PREREG_SHA256 differs from its own: move both in the same edit.
+
+ 2. util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py
+    sha256 now: 2b0627e44ce547bad6e150871b562d7107a39640d4d2eb37ba8626620830b053
+    header   line 12    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and v1.1 changes none of these rules);
+             new: preregistration_phase1.md (v1.2: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and v1.1 and v1.2 change none of these rules);
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 53    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    P-5      line 87    env()'s refusal text (pre-push finding P-5)
+             old: raise SystemExit(f"{PREREG_REL} has sha256 {digest}, not the {PREREG_SHA256} this script was written against: refusing")
+             new: raise SystemExit(f"{PREREG_REL} has sha256 {digest}, not the {PREREG_SHA256} this script checks: refusing")
+    note     left: line 95's 'the checks module was written against another pre-registration' compares two modules' constants and names no version.
+
+ 3. util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py
+    sha256 now: bf669a69af562ed9cbde6131f21af54e334dfb316a19ef3774b408c48e4d1fbb
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1; PR-8.1, PR-8.2; written against v1.0, and v1.1 changes none of these rules);
+             new: preregistration_phase1.md (v1.2; PR-8.1, PR-8.2; written against v1.0, and v1.1 and v1.2 change none of these rules);
+    header   line 67    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.1; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     left: the docstring's 'the sha256 this script was written against' (item 1 of its steps) and the output field 'sha256_written_against' (an output schema name; renaming it changes the outputs).
+
+ 4. util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py
+    sha256 now: 7986e1cdf113de467c140b3d345704d30d399536a0bc6c5bb4ccf45dd5ee4d0c
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0, and v1.1 changes none of these rules but adds PR-0.7 (18) to (20));
+             new: preregistration_phase1.md (v1.2: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0, and v1.1 and v1.2 change none of these rules but add PR-0.7 (18) to (21));
+    header   line 66    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.1; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 68    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 69    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     left: the docstring's 'the sha256 this script was written against' and the output field 'sha256_written_against' (as in l0p_annotations).
+
+ 5. util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py
+    sha256 now: 5eb0f3912d20f0fba3980e1bbfa01ef307dd9fbb84f06767dd3e8305b033101b
+    MUST     line 42    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 43    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     its refusal message prints PREREG_VERSION; no other line names a version. Every L1 part-3 script (l1_build, l1_part3_regrade, l1_part3_tools, l1_review3_edits, l1_review3_scenarios, l1_fetch, l1_verify_citations) takes the constant from here, so they check v1.2 from the same edit.
+    note     v1.2 changes PR-2.2, PR-2.3, PR-5.2 and PR-5.6, the rules line L1 applies: L1's landed outputs keep v1.1's sha256, as computed (PR-8.1); line L1's part 4 runs under v1.2.
+
+ 6. util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py
+    sha256 now: 08c9c04a8c80ad6682abdef8817a087e37f83be8eb679989db8660683be27080
+    header   line 66    module docstring (V4's check)
+             old: also checks the Phase-1 pre-registration's sha256 (v1.1; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+             new: also checks the Phase-1 pre-registration's sha256 (v1.2; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+    header   line 1515  comment above the constants
+             old: #: The Phase-1 pre-registration (v1.1; V4 was drawn against v1.0). V4 checks and records it
+             new: #: The Phase-1 pre-registration (v1.2; V4 was drawn against v1.0). V4 checks and records it
+    MUST     line 1517  the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    MUST     line 1518  the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    P-5      line 1554  check_prereg()'s refusal text (pre-push finding P-5)
+             old: not the {PREREG_SHA256} ({PREREG_VERSION}) V4 was written against: refusing")
+             new: not the {PREREG_SHA256} ({PREREG_VERSION}) V4 checks: refusing")
+    optional line 1551  check_prereg()'s docstring (the same phrase; P-5 names only the refusal text)
+             old: """The Phase-1 pre-registration against the sha256 V4 was written against: refuses on a mismatch (COMMON_RULES)."""
+             new: """The Phase-1 pre-registration against the sha256 V4 checks: refuses on a mismatch (COMMON_RULES)."""
+    note     only V4 checks the constant; V1 to V6's PREREG dict holds no sha256. The L3 note (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md) records this script's sha256: its line 8 must follow, as at v1.1's landing.
+
+ 7. util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
+    sha256 now: c6ac4b1d4eccccb3f5557e8fbe9919e3a0f5fb438e9aa69118228ac6732a4e8b
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1, Part 4, PR-8.1; written against v1.0, and v1.1 changes none of these rules);
+             new: preregistration_phase1.md (v1.2, Part 4, PR-8.1; written against v1.0, and v1.1 and v1.2 change none of these rules);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     left: its refusal message (line 104) prints the constant and names no version.
+
+ 8. util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py
+    sha256 now: 09d2f68434df20156deadd75e53627e411b764a60b8d25057792f05acdb66e55
+    MUST     line 137   the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    refusal  line 147   the __main__ check's refusal message
+             old: sys.exit("the pre-registration's sha256 differs from v1.1's: refusing")
+             new: sys.exit("the pre-registration's sha256 differs from v1.2's: refusing")
+    note     the L2 note's D4.10 table (notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md) records the four L2 scripts' sha256: it must follow, as at v1.1's landing.
+
+ 9. util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py
+    sha256 now: a8862406ef918bdbd8e0bc679115a1d293dd7c1cc743ac53fbb5c4a3ff474e0b
+    header   line 13    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1; written against v1.0);
+             new: preregistration_phase1.md (v1.2; written against v1.0);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     see l2_claims on the L2 note's D4.10 table.
+
+10. util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py
+    sha256 now: 12b2cd2ce6a1183d27f592d5a264b050c59316714d95045b7ecf3530241c7373
+    MUST     line 36    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    refusal  line 90    main()'s refusal message
+             old: raise SystemExit("the pre-registration's sha256 differs from v1.1's: refusing")
+             new: raise SystemExit("the pre-registration's sha256 differs from v1.2's: refusing")
+    note     main() stops at the OCR engine's import before any analysis in the arc's interpreter (session 4's prove_checks); see l2_claims on D4.10.
+
+11. util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py
+    sha256 now: d8d5e7a867f5768a117ca1840283dc726dc6115249d81e29677cc6838bc219df
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    note     it REWRITES the committed reports/2026-12-03_lmu-skill-reevaluation/l2/repro_check.json whenever it runs (handoff trap): prove its check without a full run. See l2_claims on D4.10.
+
+12. util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py
+    sha256 now: be7ee457b68a72b0c4ea55195f367c735ff853a0d0601b4886b2646cecb88171
+    header   line 52    comment above the constants
+             old: #: The Phase-1 pre-registration this script records (v1.1; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+             new: #: The Phase-1 pre-registration this script records (v1.2; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+    MUST     line 55    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    MUST     line 56    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    note     it records the pre-registration without enforcing it: with the constant moved, V4's next redraw compares prereg as a known difference (v1.0 recorded in V4's outputs).
+
+13. util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py
+    sha256 now: d10cd5ac66a37c55435221788f130bbd2075724f30fb14098a2c8ffca645e0b4
+    MUST     line 80    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 81    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    note     after the constant moves, --verify reports 'the record names another pre-registration' until l4/environments.json is re-recorded (--build record, then --verify), last, after the plan's final edit (handoff item 1; session 4 did the same for v1.1).
+
+14. util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py
+    sha256 now: 91939d77a568f90ac4e5815b6097b9c346ea515594e86de83946254ce024ab29
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.1: PR-6.3, PR-6.4, PR-8.1, PR-8.2);
+             new: preregistration_phase1.md (v1.2: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and v1.2 changes none of these rules);
+    MUST     line 47    the sha256 constant
+             old: PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+             new: PREREG_SHA256 = "{V1_2_SHA256}"
+    MUST     line 48    the version constant
+             old: PREREG_VERSION = "v1.1"
+             new: PREREG_VERSION = "v1.2"
+    refusal  line 114   check_prereg()'s refusal message
+             old: raise CompareError(f"{rel(PREREG)} has sha256 {digest}, not v1.1's {PREREG_SHA256}: refusing to run")
+             new: raise CompareError(f"{rel(PREREG)} has sha256 {digest}, not v1.2's {PREREG_SHA256}: refusing to run")
+    note     written against v1.1 (Created 2026-12-07), so its header says so; every L4 comparison script takes the constant from here. Left: the check_prereg() docstring's 'the version every script of this line was written against' (names no version).
+
+Scripts that name v1.1 without holding its sha256 (they take the constant from l1_common or l4_compare_common):
+l1_build, l1_fetch, l1_verify_citations, l1_part3_regrade, l1_part3_tools and l1_review3_edits name v1.1 in
+comments, docstrings and output labels as the version whose rules their code implements (the "v1.1" reading of
+the screen, "screen v1.1" grades, RULE_* labels). They hold no constant, refuse nothing and are not in PR-0.3's
+move; line L1's part 4 edits the build anyway (R4, R5, the scoped stopping rule), and its own protocol decides
+whether those labels read v1.2. ld_checks names "pre-registration v1.0, PR-4.1 and PR-4.2" in its docstring (the
+version whose tolerances it applied; v1.2 changes neither). None is listed above.
+
+At landing (handoff item 1): re-grep for v1.1's sha256 first; apply each pair exactly once; prove each script's own
+check accepts v1.2 and refuses v1.1 (session 4's prove_checks.py, adapted: l3_v4_output_checks records the
+mismatch instead of refusing; l2_repro_check must not run in full); then re-record line L4's environment record
+last, after the plan's final edit.

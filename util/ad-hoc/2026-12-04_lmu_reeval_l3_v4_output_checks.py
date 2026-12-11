@@ -49,11 +49,11 @@ REPO = Path(__file__).resolve().parents[2]
 L3_SCRIPT = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_l3_topology_viz.py"
 #: Files the ``figures`` subcommand does not write (``index`` and ``compare --out`` do): absent from a figures-only run.
 NOT_WRITTEN_BY_FIGURES = frozenset({"survey_index.json", "determinism_check.json"})
-#: The Phase-1 pre-registration this script was written against (COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+#: The Phase-1 pre-registration this script records (v1.2; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
 #: enforced: the checks read no study data, only the L3 outputs and main's copies of them.
 PREREG = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_VERSION = "v1.0"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+PREREG_VERSION = "v1.2"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
 BYTE_COMPARED = (".png", ".dot", ".mmd")
 
 

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R2-1a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "- **The discretization and the memory are right up to d 16 and wrong at the study's d 24 and d 32** (C2 and C3, FAIL):",
+  "new": "- **The discretization and the memory are right up to d 16 normwise (per channel) and wrong at the study's d 24 and d 32** (C2 and C3, FAIL):"
+ },
+ {
+  "id": "R2-1b",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "16, and DEFECT at d 24 (2.4e-4 step matrices; 2.1e-4 trajectories) and d 32 (0.11; 0.13), at constant and at real\n  calendar gaps, under both drive conventions. This is J2 (juniper-recurrence#248), now confirmed by two references\n  independent of line L0's.",
+  "new": "16, and DEFECT at d 24 (2.4e-4 step matrices; 2.0e-4 trajectories at the study's theta 91, 2.1e-4 over C3's whole\n  grid) and d 32 (0.11; 0.13), at constant and at real calendar gaps, under both drive conventions. This is J2\n  (juniper-recurrence#248), now confirmed by three references written independently of line L0's (K1 on TensorFlow's\n  exponential; K4 and K5 on the scipy and mpmath exponentials L0's N3 also used). C3 graded normwise only: per memory\n  column (PR-6.3's N4, signal-relative across windows), line L0's G1 grades d 16 DEFECT at theta 5 and 21 on C3's own\n  dataset (the result review's lane R2 re-derived 1.0e-6 to 3.4e-6 there)."
+ },
+ {
+  "id": "R2-1c",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "DEFECT at the same points; this line confirms them with three references independent of line L0's and of each other. Up\nto d 16 every comparison is within N3's gates.",
+  "new": "DEFECT at the same points; this line confirms them with three references written independently of line L0's (K1 on\nTensorFlow's exponential; K4 and K5 on the scipy and mpmath exponentials L0's N3 also used). Up to d 16 every\ncomparison is within N3's gates normwise; C3 did not grade per memory column (PR-6.3's N4), and per column line L0's G1\ngrades 89 study cells at d 16 DEFECT, this dataset's among them (theta 5, 10, 21, 42, 63 and the data-driven\nmulti-theta cells)."
+ },
+ {
+  "id": "R2-1d",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "| C3 | **yes** | d 24 and d 32, at constant and real gaps, both conventions, theta 5, 21 and 91, against K1, K4 and K5 alike |",
+  "new": "| C3 | **yes** | d 24 and d 32 at theta 91, the only C3 theta the study ran at those d (theta 5 and 21 there are off-study grid points, DEFECT too), at constant and real gaps, both conventions, against K1, K4 and K5 alike; graded normwise per channel only (per memory column, line L0's G1 adds d 16) |"
+ },
+ {
+  "id": "R2-2a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "d 1 to 32 (the study's ten) and theta 5, 21 and 91.",
+  "new": "d 1 to 32 (the study's ten) and theta 5, 21 and 91. Of these 30 (d, theta) pairs, 14 are not operating points the\nstudy ran (N3's study points: d 2, 3, 4, 6, 12, 24 and 32 ran only at theta 44 and 91), contrary to the decision\nrules' \"every C3 point lies at the study's operating points\"; they are reported, and PR-6.4 reads the other 16 (at\nd 24, theta 91: 1.8e-4 to 2.0e-4; the grid's 2.1e-4 is theta 21)."
+ },
+ {
+  "id": "R2-3a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "With theta = T + 0.5, aligned for equation (4)'s drive, the error at delay T falls 357-fold at T 100 and\n  196-fold at T 1000 (P2 holds), and it falls with delay (2.6e-3, 1.2e-3, 3.0e-4, 5.1e-5 at T 100). Figure 3's rising\n  error is the one-step misalignment the plan's Part 3.3 named.",
+  "new": "With theta = T + 0.5, which aligns equation (4)'s decoder at delay T only, the error at delay T falls 357-fold at T 100\n  and 196-fold at T 1000 (P2 holds); at delays s below T the read stays 0.5 (1 - s/T) steps off the center of the\n  target sample's hold interval, so its falling profile (2.6e-3, 1.2e-3, 3.0e-4, 5.1e-5 at T 100) is that residual\n  offset, not the memory's own. Figure 3's rising error is the misalignment the plan's Part 3.3 named, growing with\n  delay: at the notebook's theta the read lies 0.5 + 0.5 s/T steps from that center (one step at delay T), and the MSE\n  follows that offset squared. Read at the center at every delay (rho = (s + 0.5)/theta), the memory's own error is\n  8e-6 to 9e-6 at T/4 to 3T/4 and 5.1e-5 at T (T 100), 8e-10 to 9e-10 and 1.0e-6 (T 1000): flat, and higher at delay T,\n  where theta = T + 0.5 puts the read at the window's far end (4x to 6x the interior once a start-of-sequence transient\n  in the first T/2 outputs is excluded), two to five orders of magnitude below Figure 3 (result review, lane R2)."
+ },
+ {
+  "id": "R2-3b",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "PASS): with theta aligned to equation (4)'s drive the error at delay T falls 196- to 357-fold.",
+  "new": "PASS): with theta = T + 0.5, which aligns equation (4)'s decoder at delay T only, the error at delay T falls 196- to\n  357-fold; Figure 3's MSE follows the read's offset squared (0.5 + 0.5 s/T steps from the target sample's center)."
+ },
+ {
+  "id": "R2-3c",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "4. **Figure 3's rising error is the paper's code's misalignment**, not the LMU's (C4); recorded for the arc and for",
+  "new": "4. **Figure 3's rising error is the paper's code's misalignment** (its MSE follows the read's offset squared, 0.5 +\n   0.5 s/T steps; theta = T + 0.5 aligns delay T only; the memory's own error, two to five orders of magnitude smaller,\n   is flat at T/4 to 3T/4 and higher at the window's far end) (C4); recorded for the arc and for"
+ },
+ {
+  "id": "R2-4a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "the model's A and B equal K5's paper-alone matrices exactly and",
+  "new": "the model's A and B equal K5's paper-alone transcription of equation (2) exactly (N1 again) and"
+ },
+ {
+  "id": "R2-4b",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "- **K5**: its `lmu_matrices(d)` and `lmu_matrices_int(d)` equal the model's A and B exactly at every d from 1 to 64.",
+  "new": "- **K5**: its `lmu_matrices(d)` and `lmu_matrices_int(d)` equal the model's A and B exactly at every d from 1 to 64.\n  K5 writes equation (2) literally (addendum 2), so this leg is an independent transcription, N1 again, like the\n  transcription checks below; C1's independent legs are K2 and K3."
+ },
+ {
+  "id": "R2-4c",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "| C1 | no (K2, K3 and K5 legs) | every d from 1 to 64 within its gate |",
+  "new": "| C1 | no (K2 and K3 legs; K5's leg is a transcription of equation (2), N1 again) | every d from 1 to 64 within its gate |"
+ },
+ {
+  "id": "R2-4d",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "exactly (equal to K5's paper-alone matrices), HiPPO-LegT's under the stated",
+  "new": "exactly (equal to K5's paper-alone transcription of equation (2), N1 again), HiPPO-LegT's under the stated"
+ },
+ {
+  "id": "R2-5",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "timing and the readout (C6, PASS: 60 cells, 141 verified locators).",
+  "new": "timing and the readout (C6, PASS: 70 cells, 157 verified locators)."
+ },
+ {
+  "id": "R2-7",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "- **The plan's identity at constant gaps**: the model's trajectory at step k equals K1's equation-(4) trajectory\n  (u_0 included) at step k - 1, within the same grades (the table's third column).",
+  "new": "- **The plan's identity at constant gaps**: the model's trajectory at step k equals K1's equation-(4) trajectory\n  (u_0 included) at step k - 1, within the same grades (the table's third column). K1's prev feed is that input delayed\n  one step behind a leading 0, so K1-prev at step k equals K1's equation-(4) trajectory at step k - 1 bit for bit (30\n  of 30 configurations): the third column repeats the first by construction and is not a second check."
+ },
+ {
+  "id": "R2-8",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "These are E2's and E3's\n   material (C5, line L5), not E1's.",
+  "new": "PR-6.4 routes such\n   differences to E2 and E3 (O3's drive as PR-7.5 says); measuring their cost is C5's and line L5's."
+ },
+ {
+  "id": "R2-9",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "Every reference ran in its own\ninterpreter (`-I -B`, one thread for every library, no GPU, `TF_ENABLE_ONEDNN_OPTS=0`), and each run checked its\ninterpreter's package versions against that record.",
+  "new": "Every installed\nreference (K1, K2, K3) ran in its own interpreter (`-I -B`, one thread for every library, no GPU,\n`TF_ENABLE_ONEDNN_OPTS=0`), and each run checked its interpreter's package versions against that record; K4 ran in\nthe model's own process (JuniperCascor1's scipy 1.17.1, recorded by `activate()`, not checked against a pin), and K5\nin a JuniperCascor1 process of its own."
+ }
+]
