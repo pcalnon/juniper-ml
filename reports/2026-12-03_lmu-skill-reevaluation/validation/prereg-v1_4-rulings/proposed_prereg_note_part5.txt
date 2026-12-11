@@ -1,0 +1,66 @@
+part 5, 2026-12-11 (P5-A; fixed in reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part5.md at 2026-12-11T12:22:11Z,
+before any part-5 grade, build or screening change, except where an item says otherwise)
+==================================================================================================================
+Pre-registration v1.3 binds (sha256 05304d7e...). Part 5 changes no rule. Where v1.3's text left a choice, the part-5
+protocol fixed it before applying it; each is listed here as a candidate clarification for a later version, with what
+it moves (counts only). None is needed before a PES value or an E5 verdict.
+ (p5-a) PR-5.6, ruling S10, "the count of all its citers logged at the time of its query": the ten keyword-filtered sets
+     that logged none got one OpenAlex metadata query each in part 5 (2026-12-11T12:26:34Z to 12:26:43Z), later than the
+     sets' own queries (2026-12-03 to 2026-12-10). Part 5 reads RULINGS_NEEDED.txt's candidate A ("logged before the
+     round is called complete"): the set counts toward completeness within its filters with that count, and the
+     outside-filter count is labeled as computed from counts taken at two times. It moves outside-filter counts only
+     (round 1 0 to 7,657, round 2 23,791 to 35,261, round 4 728 to 903); no round is complete for other reasons.
+     Candidate text: "... logged at the time of its query, or by a metadata query before its round is called complete,
+     with both times recorded".
+ (p5-b) PR-2.2, ruling Q6, "the broad universe itself": part 5 keeps us_all_stocks for CRSP's universe with its
+     share-code, exchange and point-in-time CRSP or Compustat data-availability filters, all listed stocks of the
+     exchanges, and a broad index's point-in-time membership; a size, price, liquidity, history, survival, news or
+     analyst-coverage screen, a vendor's or a fixed list, and a set whose rule the source does not state are chosen
+     subsets (other_stocks). Fixed when util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py was written (about
+     12:32Z), before step 1's rebuild was read. Of the 40 effects coded us_all_stocks (36 sources), 19 stay, 20 become
+     other_stocks and 1 portfolio (Q1); no PES cell and no PR-5.4 row moves (step 1's rebuild).
+     Candidate text: "PR-2.2: ... CRSP's universe (its share-code, exchange and data-availability filters) ...; a size,
+     price, liquidity or coverage screen, a vendor's list, or an unstated rule makes a chosen subset".
+ (p5-c) PR-2.2, ruling Q1, a cross-section whose members the source does not state: not shown to be individual stocks,
+     so coded by what the source does state (P5-1); a stated mix of stocks and funds is coded portfolio. Moves FinRL's
+     pooled universes (p4f_oaw7133227832) to portfolio; no count moves.
+ (p5-d) PR-5.2's S2, ruling Q5, a sample-wide filter: FAIL where the source shows the filter or scaling estimated on rows
+     that include the evaluation period (scaling the whole series before the split), UNCLEAR where it does not show the
+     rows, the affine exception only for a regression with an intercept (P5-1). Applied to part 5's new entries only.
+ (p5-e) PR-5.6, ruling S1 with a withheld parameter: the momentum-trend grid (oaw7164999578), which the ruling's
+     candidate text names for re-coding, is cataloged as out of sample for the bearing, while its S1 grade is UNCLEAR
+     because its thresholds, entry rule and regime classifier are withheld (not shown fixed before the evaluation data).
+     Read the other way (not out of sample), round 2's bearing additions fall by one; no cell moves (its unit does not
+     pass and its statistics are not mapped).
+ (p5-f) PR-5.6 with ruling S2, a horizon stated only as "the next period" of data whose frequency the source does not
+     give: not a stated horizon (P5-2). Decides oaw7223175298 (round 1).
+ (p5-g) The order of step 1 and the forks (the brief: step 1 "before the forks screen"): the forks fetched candidate sets
+     and full texts from 12:24Z but recorded no screening or full-text decision and created no catalog entry before
+     tmp/reeval/l1/part5/STEP1_DONE.txt (12:36:50Z); step 1's rebuild ran on a snapshot of the build's inputs taken at
+     12:18:44Z, before part 5 wrote anything, plus step 1's own files, so it shows step 1's moves alone.
+ (p5-h, POST HOC: raised by P5-K during the work) PR-5.6 with ruling S4, an overnight (close-to-open) return: it spans no
+     regular-session time, read as H = 0 sessions and coded FT-HORIZON (oaw3034478396). Read as one session, the record
+     would be cataloged and bear; no cell moves either way (it was not assessed further).
+ (p5-i, POST HOC: raised by P5-R) PR-2.3, a score that is an exact affine rescaling of a mean rank correlation (TEMPO,
+     p5r_oaw7161806729: mean rho = 2 x score - 1): left other_unmapped, v1.3 naming no such conversion; mapped, its values
+     (-0.048, -0.006) would be class-2 or farther effects in a unit that fails, so no count moves.
+ (p5-j, POST HOC: raised by P5-R) PR-5.6 with ruling S2, a horizon given in "time steps" whose unit the source does not
+     state (p5r_oaw4387672029, ETF DeepAR, 15 steps): read as never stated (claims only, not bearing); read as days it
+     is h 15 and bears (round 5's bearing additions rise by one); no cell moves.
+ (p5-k, POST HOC: raised by the forks' entries, found at integration) PR-2.3 with ruling Q2, where the source does not print
+     the training data's mean sign or majority class but prints its own always-up baseline's accuracy on the evaluation
+     rows: the forks took that constant as p0 in 9 effects of 6 entries (p5j_oaw3175739105, p5k_oaw3194570300,
+     p5k_oaw4287589027, p5k_oaw7204606549, p5k_oaw7241577656, p5s_oaw3145838940), where protocol_part5.md P5-1 asks for
+     the training constant; read strictly they are unmapped. Every one of their units fails, so no cell or PR-5.4 row
+     moves either way.
+ (p5-l, POST HOC: the forks' own readings) P5-J's readings (11) to (19) (tmp/reeval/l1/part5/P5-J/SUMMARY.txt: adjusted
+     prices under Q5, an R2 whose formula is not shown, cells below -500% ranked in a median, a fixed rule on a later half
+     under S1, medians over every reported cell, and others) and P5-K's S2 FAIL for a target that starts at the previous
+     close, before the forecast origin (tmp/reeval/l1/part5/P5-K/SUMMARY.txt).
+ (post hoc, PR-0.5, at P5-A's integration) Two corrections after builds had been read, neither a rule change: 43 effects
+     in 22 entries carried kind labels outside PR-2.2's kinds and are mapped to them (own-index to own-ticker and
+     market-wide; other labels on index or portfolio targets to market-wide; firm ratios on stocks to cross-sectional;
+     util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py --integration): no cell's state moves, and the market-wide cells
+     at h 21, 42 and 63 gain sources; and the build's triage reader read two forks' files by the wrong column (the
+     coverage limit's triage counts only). A seventh record S2 reaches (oaw4366732161) was found after step 1's rebuild
+     had been read and cataloged the same way (it moves round 2's additions by one and round 3's seeds not run by one).
