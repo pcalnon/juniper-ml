@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.101
+**Version:** 0.6.102
 **Status:** Active
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-07
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -3781,6 +3781,7 @@ python3 -m unittest -v tests/test_compare_baseline.py
 python3 -m unittest -v tests/test_make_baseline.py
 python3 -m unittest -v tests/test_experiment_config_schemas.py
 python3 -m unittest -v tests/test_run_suite.py
+python3 -m unittest -v tests/test_stack_log_file_mode.py
 python3 -m unittest -v tests/test_per_run_timeout_boundary.py
 python3 -m unittest -v tests/test_list_runs.py
 python3 -m unittest -v tests/test_snapshot_index.py
@@ -3812,6 +3813,7 @@ python3 -m unittest -v tests/test_soak_ledger_status_token.py
 python3 -m unittest -v tests/test_soak_analyse_date_pool.py
 python3 -m unittest -v tests/test_run_suite_gate_metrics.py
 python3 -m unittest -v tests/test_list_runs_classify_guards.py
+python3 -m unittest -v tests/test_list_runs_null_not_stopped.py
 python3 -m unittest -v tests/test_register_close_protocol.py
 python3 -m unittest -v tests/test_stats_summary_render.py
 python3 -m unittest -v tests/test_stats_summary_git_and_confirmed.py
@@ -4132,6 +4134,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   extracted statically via AST (cascor `Settings`; recurrence `Settings` + the in-repo service-core `SettingsBase`), so no torch-heavy app import is needed. Cross-repo walk gated like `test_doc_tools_drift.py` (`GITHUB_ACTIONS=true` or `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1`; sibling-absent skips loudly); the AST-extractor self-check always runs.
 - `tests/test_experiment_suite_yamls.py` -- Drift gate (R-6) over the shipped suites in `util/experiments/suites/**`: `load_suite` plus oversize-stall / wall-pin / timeout-ordering, the last against each cell's worst-case driver budget since juniper-ml#2210 ([§ Suite timeout budget](#suite-timeout-budget)). Operator surface: [P4 Campaign Suites](#p4-campaign-suites).
 - `tests/test_run_suite.py` -- Behavioral suite-driver coverage, including P2 item 1.4 (`GateInputsInAggregateTest` / `ComparisonReportingTest`): `aggregate.csv` must carry both gate inputs beside `wall_seconds`; `REPORT.md` must say `wall_seconds` is DE-RATIFIED and print work-invariant / single-workload; `--compare-baseline` is reporting-only (missing tag and FAIL verdict still exit 0). `PerRunTimeoutBudgetTest` (juniper-ml#2210): a `per_run_timeout_seconds` at or below a cell's worst-case driver budget exits 2 before any `--up`, naming the largest cell and its terms; `ExecuteCellTimeoutTest` drives the subprocess kill itself (a `timed_out` row with no `run_dir`, phases or metrics, and the stack still torn down). Operator surface: [Suite Report Gate Inputs](#suite-report-gate-inputs).
+- `tests/test_stack_log_file_mode.py` -- juniper-ml#2764 creates the launcher transcript at mode `0600`. `tests/test_run_suite.py` pins where that file lands and that a symlink is not followed; this suite reads the mode under umask `0`, for both the run-dir file and the cell-dir fallback, so `0644` or a bare create cannot hide behind the process mask.
 - `tests/test_per_run_timeout_boundary.py` -- juniper-ml#2210's ceiling in `util/experiments/run_suite.py` is strict: `check_per_run_timeout` admits a suite only when `execution.per_run_timeout_seconds` is greater than every cell's worst-case driver budget, because at equality the subprocess kill still lands before the driver writes `manifest.json`. A timeout equal to the largest budget is refused and the message names that cell; one second above is admitted. A zero timeout does not clear a zero budget, cells tied for the largest sum are all counted and the first is named, an undeclared timeout at equality names the default, and an empty budget map is not a refusal. `tests/test_run_suite.py` already refuses a timeout equal to the budget through `main()` (390 against 390); this suite pins `check_per_run_timeout` directly at that boundary and adds the zero, tie, undeclared-default-at-equality and empty-map cases. Carried from juniper-ml#2448.
   W0.3 / W0.4 (`DegradedSuiteTest` / `OutcomeLineTest` / `HeadlineMetricsTest`): a `degraded` cell is counted on its own in the summary line, listed under `## Degraded cells`, printed `degraded (crossval failed: …)`, re-run by `--resume` and keeps the exit at `1`; `_headline_metrics` surfaces `train_r2` / `cv_r2` / `cv_r2_std` / `n_windows` on the plan's four fixtures (audited `crossval: null`, successful, `0.0`, `-18081.0`).
   APD-ML-002 (`CascorHeadlineMetricsTest` / `RowMetricsTest` / `ReaggregateTest`, fixtures from the real `build_stats(kind="cascor")`): exactly `train_accuracy` / `val_accuracy` from `cascor.final` (`0.0` kept; `bool` / `None` / strings and the top-level dead names yield nothing; `eval_scalars` unmapped); a cascor `aggregate.csv` / REPORT gains both columns; `aggregate` re-reads a JSON-object `stats.json` (an object with no headline, including `{}`, wins over recorded `metrics`) and falls back to the recorded `metrics` when the file is missing, unreadable, invalid, or not an object ([An empty stats.json is not a missing file](#an-empty-statsjson-is-not-a-missing-file)); `--reaggregate` adds the columns to a pre-fix cascor suite with every launch / materialize / append seam patched to raise, leaves `registry.jsonl` / `suite_manifest.json` / `index.jsonl` byte-identical, refuses the execution flags and a bad manifest (exit 2), and `--suite` is still required otherwise.
@@ -4173,6 +4176,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   APD-ML-002 (`CascorBandMetricsTest` / `NonFiniteBandValueTest` / `CascorSuiteLoopAcceptanceTest`): `ACCEPTANCE_METRICS` is stated literally and as the union of the column tables plus the pending names (none since juniper-ml#2064, which gave `test_accuracy` its column); `final_accuracy` is refused with its reason (exit 2 through `main`); a `test_accuracy` band no longer warns, and a pending name still warns once before any launch; a cascor `val_accuracy` band gives `pass` / `fail`, never `absent`, end to end through a stub driver writing stats with the real writer; NaN and ±inf fail `min`, `max` and two-sided bands, and a huge int does not overflow.
   juniper-ml#2064, end to end: a `test_accuracy` gate band passes a cell whose final evaluation scored `test` and reads `absent` (so fails) on one whose final block scored `validation`, although that block's accuracy would pass; on cells with no final evaluation it reads `absent`.
 - `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
+- `tests/test_list_runs_null_not_stopped.py` -- A JSON `null` `not_stopped` is an empty teardown record: the run is `down` and `--prune --yes` deletes it even when a recorded pid is live. `.get("not_stopped", [])` leaves `null` as `None`, so that pid classifies the run `up?` and prune skips it, while the missing-key and empty-list arms stay green.
 - `tests/test_register_close_protocol.py` -- The defect-register operator pair that #1648/#1717 cannot see: the close protocol itself, distinct from the open-set reader and the status crosscheck.
 - `tests/test_stats_summary_render.py` -- `summary.md` scrape-honesty line collection: which lines the renderer must emit, the conditional class-distribution line, the reason sub-bullet, and `present`/`written` key precedence.
 - `tests/test_stats_summary_git_and_confirmed.py` -- The `summary.md` scrape tri-state and git provenance the producer suite cannot see -- `confirmed` None-is-not-False, the N/A fallback, unavailable git, clean-head, and a decreasing count that must not mint a poll sample. Independent sibling of `test_stats_summary_render.py`; see its header for why both were kept.
@@ -5775,7 +5779,7 @@ The local copy is `artifacts/results/model.npz`. The service's `<snapshots_dir>/
 
 The phase does not re-fit after any of these. Fitting another model is a separate train.
 
-Gate: `tests/test_recurrence_operation_identity_and_dataset_budget.py` (`SaveModelSnapshotTest`). The 409, the disagreeing `size_bytes`, and the unusable id are pinned there; the CLI re-fit is patched to fail the test if it runs while an `operation_id` was returned. The HTTP 500, dropped-connection, missing-`size_bytes` and copy-`OSError` cases are pinned by `test_a_snapshot_store_error_fails_the_phase_and_does_not_refit`, `test_a_dropped_snapshot_save_stays_a_failed_phase`, `test_a_snapshot_without_size_bytes_is_not_vouched_for` and `test_a_failed_copy_removes_the_partial_model_and_does_not_refit` in the same file; a socket timeout, which the `POST ` row also covers, is the only case no test pins.
+Gate: `tests/test_recurrence_operation_identity_and_dataset_budget.py` (`SaveModelSnapshotTest`). The 409, the disagreeing `size_bytes`, and the unusable id are pinned there; the CLI re-fit is patched to fail the test if it runs while an `operation_id` was returned. The HTTP 500, dropped-connection, socket-timeout, missing-`size_bytes` and copy-`OSError` cases are pinned by `test_a_snapshot_store_error_fails_the_phase_and_does_not_refit`, `test_a_dropped_snapshot_save_stays_a_failed_phase`, `test_a_snapshot_save_socket_timeout_stays_a_failed_phase`, `test_a_snapshot_without_size_bytes_is_not_vouched_for` and `test_a_failed_copy_removes_the_partial_model_and_does_not_refit` in the same file. The socket timeout is a `RequestTimeout` (a `ServiceUnreachable`) on `POST /v1/model/snapshots`, with that call's timeout equal to the run's wall budget; the phase fails and the run stays `degraded`.
 
 #### F-6 listener pid rule (binding)
 
@@ -7282,10 +7286,11 @@ The service has the same `scheme` default. An omitted `embargo` is omitted from 
 | `ridge` on the RFF rung | **`gcv`**. `default_ridge` is not consulted. |
 | `rff_features` / `rff_gamma` when `readout` is `rff` | **256** / **`median`** |
 | `ridge` when `readout` is `mlp` | Rejected (schema **422**). The MLP regularizes with `mlp_weight_decay`. RFF knobs on a linear or omitted readout are also a schema **422**. |
+| `alignment` (app 0.9.0, juniper-recurrence#247) | **`previous`**, the only drive before 0.9.0: the memory holds each interval's starting observation, so a window's last row is never read. `current` reads it, on every rung; with the linear readout and a GCV-selected ridge the service logs a warning. |
 
 `service.default_ridge` in an experiment YAML is that Setting; it applies when the request omits `ridge` and the rung is linear. An explicit `ridge: 0.0` on an RFF body is an unregularized solve; omitting `ridge` on an RFF body selects GCV.
 
-The train and crossval start logs print `d`, the configured θ (`None` when θ will be data-driven) and `readout` (`req.readout or "linear"`). They do not print ridge, and `CrossValResponse` does not echo the resolved ridge, gamma or per-fold θ. The router sets `theta = req.theta if req.theta is not None else settings.default_theta` before the model sees it, so a JSON null never overrides a configured `default_theta`.
+The train and crossval start logs print `d`, the configured θ (`None` when θ will be data-driven) and `readout` (`req.readout or "linear"`). They do not print ridge or the alignment. Each fit's `diagnostics` block (W5.10, app 0.7.0; once on the train response, once per crossval fold) reports the resolved θ, ridge and gamma, and from app 0.9.0 the alignment; the routes log that block after each fit (`training diagnostics`, `cross-validation diagnostics`). The router sets `theta = req.theta if req.theta is not None else settings.default_theta` before the model sees it, so a JSON null never overrides a configured `default_theta`.
 
 `util/experiments/stats_summary.py` labels the readout from the YAML `train:` block (`readout or "linear"`), not from anything the service reports.
 
@@ -7333,6 +7338,7 @@ Canopy and the CLI resolve the same way. A canopy recurrence fit is always linea
 | Train r² quoted as the held-out result | `final_metrics` are in-sample. Held-out numbers are the crossval eval fields. |
 | `POST /v1/crossval` returns 409 | One crossval at a time per service. Wait and retry; `GET /v1/crossval/status` shows only the last completed run. |
 | `rff_features` set while `readout` is omitted | Schema 422. RFF knobs require `readout: rff`. |
+| `train.alignment: current` against a juniper-recurrence older than 0.9.0 | The service drops the key (its request model does not define it, and pydantic ignores an undefined key) and fits `previous` with HTTP 200. The driver compares the train response's `diagnostics.alignment` (absent before 0.9.0, so read as `previous`) with `train.alignment` and stops with exit 2 before predict or crossval run; `train_response.json` is kept. |
 | A canopy recurrence fit ignores an RFF choice | Canopy forwards `d` / `theta` / `ridge` only. The service resolves linear. |
 
 ---
@@ -10101,6 +10107,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
 | 0.6.101 | 2026-12-04 | [Heading anchors](#heading-anchors): the doc-link checker lowercases, NFKD-folds, drops non-word characters, turns each whitespace character into a hyphen, and strips hyphens at either end. `Café` is `cafe`. `- Warning -` is `warning`. `Left -- right` is `left----right`. An underscore stays. A repeated heading has no `-1` suffix. |
+| 0.6.102 | 2026-12-07 | The recurrence input `alignment` (juniper-recurrence#247, R3b; app 0.9.0): [What an omitted model field becomes](#what-an-omitted-model-field-becomes) gains its row (`previous`), the paragraph after it says that each fit's `diagnostics` block reports the resolved θ, ridge and gamma (since app 0.7.0, W5.10; it said the crossval response echoed none of them) and, from app 0.9.0, the alignment, which the start logs do not print and the routes log after each fit, and the Operator pitfalls table of [Recurrence Crossval Hyperparameters](#recurrence-crossval-hyperparameters) gains the row for an older service that ignores `train.alignment`, which the driver now stops with exit 2. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10683,6 +10690,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-04
-**Version:** 0.6.101
+**Last Updated:** 2026-12-07
+**Version:** 0.6.102
 **Maintainer:** Paul Calnon
