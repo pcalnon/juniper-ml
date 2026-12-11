@@ -32,6 +32,14 @@ Run with ``python -I -B`` (the extractions are untrusted data). Checks, each PAS
 
 ``locate KEY TEXT`` prints the page(s) of TEXT in a raw key's extraction (used while writing the catalogue).
 A failing claim is UNVERIFIED: verify_results.json lists it, and the build script keeps it out of every synthesis table.
+
+Extended by part 3 (2026-12-07; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md): the E checks and
+``fillpages`` also cover the excerpts of a source's v1.1 screen (``screen_v11``: S3 and S4, and each unit's S1, S2 and
+S5) and of part 2's per-source grades, moved to ``screen_part2_per_source``; ``check --dir part3`` writes its report
+under tmp/reeval/l1/part3/. Nothing else changed.
+
+Extended by part 4 (2026-12-10; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md): ``check --dir part4`` writes
+its report under tmp/reeval/l1/part4/. Nothing else changed.
 """
 
 from __future__ import annotations
@@ -240,6 +248,23 @@ def iter_excerpts(source: dict[str, Any]):
     for grade, item in sorted(((source.get("screen_per_claim") or {}).get("grades") or {}).items()):
         if isinstance(item, dict) and item.get("excerpt"):
             yield f"screen per claim {grade}", item["excerpt"], item["page"]
+    # Part 3 (2026-12-07): part 2's per-source grades, moved to a superseded field, and v1.1's grades (PR-5.2 per unit:
+    # S1, S2 and S5 per unit, S3 and S4 once per source; protocol_part3.md, P3-1).
+    for grade, item in sorted((source.get("screen_part2_per_source") or {}).items()):
+        if isinstance(item, dict) and item.get("excerpt"):
+            yield f"screen part 2 per source {grade}", item["excerpt"], item["page"]
+    for label, item in screen_v11_items(source):
+        if item.get("excerpt"):
+            yield label, item["excerpt"], item["page"]
+
+
+def screen_v11_items(source: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    """Part 3: every grade record of a source's v1.1 screen (``screen_v11``): S3 and S4, then each unit's S1, S2, S5."""
+    screen = source.get("screen_v11") or {}
+    items = [(f"screen v1.1 {grade}", screen[grade]) for grade in ("S3", "S4") if isinstance(screen.get(grade), dict)]
+    for unit in screen.get("units") or []:
+        items += [(f"screen v1.1 {unit.get('id', '?')} {grade}", unit[grade]) for grade in ("S1", "S2", "S5") if isinstance(unit.get(grade), dict)]
+    return items
 
 
 def is_fail(line: str) -> bool:
@@ -323,6 +348,8 @@ def fill_pages(keys: list[str]) -> int:
         source = json.loads(draft.read_text(encoding="utf-8"))
         pages = pages_of(source["raw_key"])
         items = list(source.get("claims", [])) + list(source.get("effects", [])) + [v for v in (source.get("screen") or {}).values() if isinstance(v, dict)]
+        # Part 3: v1.1's screen and part 2's superseded per-source grades carry excerpts too.
+        items += [item for _, item in screen_v11_items(source)] + [v for v in (source.get("screen_part2_per_source") or {}).values() if isinstance(v, dict)]
         for item in items:
             for field, page_field in (("excerpt", "page"), ("table_cells", "table_page")):
                 if not item.get(field) or item.get(page_field):
@@ -341,7 +368,7 @@ def fill_pages(keys: list[str]) -> int:
     return 1 if missing else 0
 
 
-def check_entries(names: list[str], label: str, live: bool) -> int:
+def check_entries(names: list[str], label: str, live: bool, out_dir: str = "part2") -> int:
     """Part 2 (2026-12-04): verify chosen entries of tmp/reeval/l1/cat/ (file stems) before the build, writing nothing
     under reports/: the same R, I and E checks as ``run``, reported to stdout and to tmp/reeval/l1/part2/check_LABEL.txt.
     Lets several part-2 processes check their own entries without racing on the committed outputs."""
@@ -354,7 +381,9 @@ def check_entries(names: list[str], label: str, live: bool) -> int:
         sources.append(C.output_fields(src))
     lines, results = verify({"sources": sources}, live)
     n_fail = sum(1 for line in lines if is_fail(line))
-    out = C.L1_TMP / "part2" / f"check_{label}.txt"
+    if out_dir not in ("part2", "part3", "part4"):
+        raise SystemExit(f"--dir must be part2, part3 or part4, not {out_dir!r}")
+    out = C.L1_TMP / out_dir / f"check_{label}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join([f"UTC {C.utc_now()}; entries {', '.join(names)}; checks {len(lines)}; FAIL {n_fail}; UNVERIFIED {len(results['unverified'])}"] + lines) + "\n", encoding="utf-8")
     print(f"checks {len(lines)}; FAIL {n_fail}; UNVERIFIED {len(results['unverified'])} -> {C.rel(out)}")
@@ -372,6 +401,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("names", nargs="+")
     p.add_argument("--label", required=True)
     p.add_argument("--live", action="store_true")
+    p.add_argument("--dir", default="part2", help="part 3: the scratch subdirectory of tmp/reeval/l1/ the check report goes to (part2, part3 or, since part 4, part4)")
     p = sub.add_parser("locate")
     p.add_argument("key")
     p.add_argument("text")
@@ -382,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--live", action="store_true", help="re-query every identifier instead of using cached API responses")
     args = parser.parse_args(argv)
     if args.cmd == "check":
-        return check_entries(args.names, args.label, args.live)
+        return check_entries(args.names, args.label, args.live, args.dir)
     if args.cmd == "locate":
         hits, mode = find_pages(pages_of(args.key), args.text)
         print(f"{args.key}: pages {hits} ({mode}); {C.word_count(args.text)} words")

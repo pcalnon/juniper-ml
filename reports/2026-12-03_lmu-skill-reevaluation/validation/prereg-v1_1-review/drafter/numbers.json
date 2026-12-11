@@ -1,0 +1,1666 @@
+{
+ "generated_utc": "2026-12-05T07:50:16Z",
+ "script": {
+  "path": "tmp/reeval/v1_1/numbers.py",
+  "sha256": "9192a2ca77073dc333df5473a035d3c9bedf9187e0681b19e9adec0f9a731a08"
+ },
+ "environment": {
+  "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+  "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "blas_threads_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "dont_write_bytecode": true
+ },
+ "pin_check": "not applicable: no model, harness, archive or study data is imported or read (COMMON_RULES gate activate() on those)",
+ "prereg_v1_0": {
+  "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+  "sha256_expected": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+  "sha256_actual": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+  "matches": true
+ },
+ "seeds": "none: both paths are deterministic (closed forms; Gauss-Legendre with 400 nodes per axis on [-12, 12] halves; Gauss-Hermite with 40 nodes; Brent's method)",
+ "inputs": {
+  "sessions_a_year": 252,
+  "grid": [
+   1,
+   2,
+   3,
+   5,
+   10,
+   21,
+   42,
+   63
+  ],
+  "table_h": [
+   1,
+   5,
+   21,
+   63
+  ],
+  "sigma_daily": 0.018,
+  "p_h_illustration": 0.5,
+  "v1_0": {
+   "label": "v1.0 (as printed; ratified 2026-12-04T01:35:00Z)",
+   "c": 0.001,
+   "sharpe_from": 0.5,
+   "sharpe_to": 0.6
+  },
+  "v1_1": {
+   "label": "v1.1 (the Overtoad's values of 2026-12-04T07:21:04Z)",
+   "c": 0.0005,
+   "sharpe_from": 0.4,
+   "sharpe_to": 0.45
+  },
+  "study_no_skill_hit_rate": 0.5261,
+  "p_h_persistent_example": 0.144,
+  "five_ticker_oracle_floor_low_cited": 0.0013,
+  "hold_sessions": 63,
+  "fees_bp_a_year": {
+   "v1_0_reviewer_estimate_low": 25.0,
+   "v1_0_reviewer_estimate_high": 50.0,
+   "realized_dd2014_decile_1": 3.0,
+   "realized_dd2014_decile_2": 9.0,
+   "realized_dd2014_decile_3": 11.0,
+   "realized_dd2014_decile_4": 12.0,
+   "realized_dd2014_decile_5": 13.0,
+   "realized_dd2014_decile_6": 15.0,
+   "realized_dd2014_decile_7": 19.0,
+   "realized_dd2014_decile_8": 31.0,
+   "realized_davolio2002_vw_mean": 17.0,
+   "indicative_dkr2025_bucket_25": 25.0,
+   "indicative_dkr2025_bucket_37_5": 37.5,
+   "indicative_dkr2025_mode_2016": 50.0
+  }
+ },
+ "paths": {
+  "A": "closed forms as v1.0 states them (PR-2.1, PR-2.3, PR-1.3's illustration); the crossing by the quadratic formula",
+  "B": "numerical: the sign rule's gross return E[sign(x) y] and the hit rate's concordance by tensor Gauss-Legendre quadrature of the bivariate normal density, E|z| likewise, the informed investor's E[(mu + x)^2] by Gauss-Hermite, each inverted by Brent's method; the crossing by Brent's method on path B's functions; the borrow fee by compound accrual"
+ },
+ "tolerances": {
+  "quadrature_relative": 1e-09,
+  "crossing_relative": 1e-08,
+  "accrual_relative": 0.01,
+  "observation_2_limit_relative": 1e-05
+ },
+ "v1_0_reproduction": {
+  "printed_strings_on_their_lines": [
+   {
+    "string_id": "table_u1_h1",
+    "line": 282,
+    "text": "0.0012",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u1_h5",
+    "line": 282,
+    "text": "0.00024",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u1_h21",
+    "line": 282,
+    "text": "0.000058",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u1_h63",
+    "line": 282,
+    "text": "0.000019",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u2_h1",
+    "line": 283,
+    "text": "0.00044",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u2_h5",
+    "line": 283,
+    "text": "0.0022",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u2_h21",
+    "line": 283,
+    "text": "0.0089",
+    "found_on_line": true
+   },
+   {
+    "string_id": "table_u2_h63",
+    "line": 283,
+    "text": "0.025",
+    "found_on_line": true
+   },
+   {
+    "string_id": "crossing",
+    "line": 286,
+    "text": "near h 1.7",
+    "found_on_line": true
+   },
+   {
+    "string_id": "u1_h1_text",
+    "line": 287,
+    "text": "(0.0012)",
+    "found_on_line": true
+   },
+   {
+    "string_id": "narrowly",
+    "line": 288,
+    "text": "narrowly, below a five-ticker pool's (0.0013 to 0.006",
+    "found_on_line": true
+   },
+   {
+    "string_id": "u1_h63_floor_text",
+    "line": 218,
+    "text": "about 0.00002 at h 63",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr23_hit_rate_r2",
+    "line": 382,
+    "text": "which would map to R2 0.0067, fifteen",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr23_times",
+    "line": 383,
+    "text": "times SESOI_U2,1;",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr34_u2_h1",
+    "line": 473,
+    "text": "(SESOI_U2,1 is 0.00044)",
+    "found_on_line": true
+   },
+   {
+    "string_id": "borrow",
+    "line": 213,
+    "text": "a short held 63 sessions pays 6 to 13 bp, about c",
+    "found_on_line": true
+   },
+   {
+    "string_id": "delta_s2",
+    "line": 215,
+    "text": "so Delta(S_a^2) = 0.11 a year",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr21_u2_formula",
+    "line": 326,
+    "text": "with S_h = 0.50 sqrt(h/252) and DeltaS2_h = 0.11 h/252",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr21_persistent",
+    "line": 323,
+    "text": "(2 p_h)^2 = 0.083",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr21_sheppard_064",
+    "line": 319,
+    "text": "0.64 of it",
+    "found_on_line": true
+   },
+   {
+    "string_id": "pr21_pi2_over_4",
+    "line": 319,
+    "text": "pi^2/4 = 2.47",
+    "found_on_line": true
+   },
+   {
+    "string_id": "u5_switch",
+    "line": 286,
+    "text": "SESOI_U5,h is U2's at h 1 and U1's from h 2",
+    "found_on_line": true
+   }
+  ],
+  "table_u1": {
+   "h1": {
+    "computed": "0.0012",
+    "printed": "0.0012",
+    "match": true
+   },
+   "h5": {
+    "computed": "0.00024",
+    "printed": "0.00024",
+    "match": true
+   },
+   "h21": {
+    "computed": "0.000058",
+    "printed": "0.000058",
+    "match": true
+   },
+   "h63": {
+    "computed": "0.000019",
+    "printed": "0.000019",
+    "match": true
+   }
+  },
+  "table_u2": {
+   "h1": {
+    "computed": "0.00044",
+    "printed": "0.00044",
+    "match": true
+   },
+   "h5": {
+    "computed": "0.0022",
+    "printed": "0.0022",
+    "match": true
+   },
+   "h21": {
+    "computed": "0.0089",
+    "printed": "0.0089",
+    "match": true
+   },
+   "h63": {
+    "computed": "0.025",
+    "printed": "0.025",
+    "match": true
+   }
+  },
+  "crossing": {
+   "computed": "1.7",
+   "printed": "1.7",
+   "match": true
+  },
+  "u1_h63_one_figure": {
+   "computed": "0.00002",
+   "printed": "0.00002",
+   "match": true
+  },
+  "hit_rate_r2": {
+   "computed": "0.0067",
+   "printed": "0.0067",
+   "match": true
+  },
+  "times": {
+   "computed": "fifteen",
+   "printed": "fifteen",
+   "match": true
+  },
+  "pr34": {
+   "computed": "0.00044",
+   "printed": "0.00044",
+   "match": true
+  },
+  "delta_s2": {
+   "computed": "0.11",
+   "printed": "0.11",
+   "match": true
+  },
+  "borrow_6_to_13": {
+   "computed": "6 to 13",
+   "printed": "6 to 13",
+   "match": true
+  },
+  "u5_switch": {
+   "computed": [
+    "U2",
+    "U1",
+    "U1",
+    "U1",
+    "U1",
+    "U1",
+    "U1",
+    "U1"
+   ],
+   "printed": "U2 at h 1, U1 from h 2",
+   "match": true
+  }
+ },
+ "v1_0_values": {
+  "label": "v1.0 (as printed; ratified 2026-12-04T01:35:00Z)",
+  "inputs": {
+   "label": "v1.0 (as printed; ratified 2026-12-04T01:35:00Z)",
+   "c": 0.001,
+   "sharpe_from": 0.5,
+   "sharpe_to": 0.6
+  },
+  "delta_s2_a_year": {
+   "name": "Delta S^2 a year",
+   "path_a": 0.10999999999999999,
+   "path_b": 0.10999999999999999,
+   "abs_diff": 0.0,
+   "rel_diff": 0.0,
+   "tol_rel": 1e-09,
+   "pass": true
+  },
+  "c_per_side_bp": 5.0,
+  "m_h": [
+   {
+    "name": "m_h at h 1",
+    "path_a": 0.014361922094451576,
+    "path_b": 0.014361922094451902,
+    "abs_diff": 3.2612801348363973e-16,
+    "rel_diff": 2.2707824992980917e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1
+   },
+   {
+    "name": "m_h at h 2",
+    "path_a": 0.020310825007719226,
+    "path_b": 0.020310825007719687,
+    "abs_diff": 4.614364446098307e-16,
+    "rel_diff": 2.271874453324516e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2
+   },
+   {
+    "name": "m_h at h 3",
+    "path_a": 0.024875578761936155,
+    "path_b": 0.024875578761936717,
+    "abs_diff": 5.620504062164855e-16,
+    "rel_diff": 2.2594465503512424e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3
+   },
+   {
+    "name": "m_h at h 5",
+    "path_a": 0.03211423409074988,
+    "path_b": 0.03211423409075061,
+    "abs_diff": 7.28583859910259e-16,
+    "rel_diff": 2.2687256306701157e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5
+   },
+   {
+    "name": "m_h at h 10",
+    "path_a": 0.045416385396362884,
+    "path_b": 0.04541638539636392,
+    "abs_diff": 1.033895191682177e-15,
+    "rel_diff": 2.2764805755874878e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10
+   },
+   {
+    "name": "m_h at h 21",
+    "path_a": 0.06581459512288307,
+    "path_b": 0.06581459512288455,
+    "abs_diff": 1.4849232954361469e-15,
+    "rel_diff": 2.2562218800611e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21
+   },
+   {
+    "name": "m_h at h 42",
+    "path_a": 0.09307589302487539,
+    "path_b": 0.0930758930248775,
+    "abs_diff": 2.1094237467877974e-15,
+    "rel_diff": 2.266348114676683e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42
+   },
+   {
+    "name": "m_h at h 63",
+    "path_a": 0.1139942226324083,
+    "path_b": 0.1139942226324109,
+    "abs_diff": 2.5951463200613034e-15,
+    "rel_diff": 2.2765595133971728e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63
+   }
+  ],
+  "sesoi_u1": [
+   {
+    "name": "SESOI_U1,1",
+    "path_a": 0.0012120342027738399,
+    "path_b": 0.0012120342027737195,
+    "abs_diff": 1.20346441145891e-16,
+    "rel_diff": 9.929294146193917e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1,
+    "rounded": "0.0012"
+   },
+   {
+    "name": "SESOI_U1,2",
+    "path_a": 0.00060601710138692,
+    "path_b": 0.0006060171013868598,
+    "abs_diff": 6.028164079019405e-17,
+    "rel_diff": 9.947184766277148e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2,
+    "rounded": "0.00061"
+   },
+   {
+    "name": "SESOI_U1,3",
+    "path_a": 0.0004040114009246133,
+    "path_b": 0.00040401140092457313,
+    "abs_diff": 4.016969049058794e-17,
+    "rel_diff": 9.942712111256341e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3,
+    "rounded": "0.00040"
+   },
+   {
+    "name": "SESOI_U1,5",
+    "path_a": 0.00024240684055476806,
+    "path_b": 0.00024240684055474386,
+    "abs_diff": 2.4204813500738886e-17,
+    "rel_diff": 9.985202333954014e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5,
+    "rounded": "0.00024"
+   },
+   {
+    "name": "SESOI_U1,10",
+    "path_a": 0.00012120342027738398,
+    "path_b": 0.00012120342027737184,
+    "abs_diff": 1.214306433183765e-17,
+    "rel_diff": 1.0018747246610079e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10,
+    "rounded": "0.00012"
+   },
+   {
+    "name": "SESOI_U1,21",
+    "path_a": 5.77159144178019e-05,
+    "path_b": 5.771591441779614e-05,
+    "abs_diff": 5.759824041329242e-18,
+    "rel_diff": 9.979611515178007e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21,
+    "rounded": "0.000058"
+   },
+   {
+    "name": "SESOI_U1,42",
+    "path_a": 2.885795720890095e-05,
+    "path_b": 2.885795720889807e-05,
+    "abs_diff": 2.879912020664621e-18,
+    "rel_diff": 9.979611515178007e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42,
+    "rounded": "0.000029"
+   },
+   {
+    "name": "SESOI_U1,63",
+    "path_a": 1.92386381392673e-05,
+    "path_b": 1.923863813926537e-05,
+    "abs_diff": 1.9312351197398048e-18,
+    "rel_diff": 1.0038315112326114e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63,
+    "rounded": "0.000019"
+   }
+  ],
+  "sesoi_u2": [
+   {
+    "name": "SESOI_U2,1",
+    "path_a": 0.00043588524330321764,
+    "path_b": 0.00043588524330321764,
+    "abs_diff": 0.0,
+    "rel_diff": 0.0,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1,
+    "rounded": "0.00044"
+   },
+   {
+    "name": "SESOI_U2,2",
+    "path_a": 0.000870528648306426,
+    "path_b": 0.0008705286483064248,
+    "abs_diff": 1.1926223897340549e-18,
+    "rel_diff": 1.3699978651526836e-15,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2,
+    "rounded": "0.00087"
+   },
+   {
+    "name": "SESOI_U2,3",
+    "path_a": 0.0013039355144618303,
+    "path_b": 0.0013039355144618303,
+    "abs_diff": 0.0,
+    "rel_diff": 0.0,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3,
+    "rounded": "0.0013"
+   },
+   {
+    "name": "SESOI_U2,5",
+    "path_a": 0.0021670606776989752,
+    "path_b": 0.0021670606776989765,
+    "abs_diff": 1.3010426069826053e-18,
+    "rel_diff": 6.003720248221547e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5,
+    "rounded": "0.0022"
+   },
+   {
+    "name": "SESOI_U2,10",
+    "path_a": 0.004303599374021909,
+    "path_b": 0.004303599374021907,
+    "abs_diff": 1.734723475976807e-18,
+    "rel_diff": 4.030866549633381e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10,
+    "rounded": "0.0043"
+   },
+   {
+    "name": "SESOI_U2,21",
+    "path_a": 0.008899676375404529,
+    "path_b": 0.008899676375404526,
+    "abs_diff": 3.469446951953614e-18,
+    "rel_diff": 3.8983967569224255e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21,
+    "rounded": "0.0089"
+   },
+   {
+    "name": "SESOI_U2,42",
+    "path_a": 0.017295597484276726,
+    "path_b": 0.017295597484276726,
+    "abs_diff": 0.0,
+    "rel_diff": 0.0,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42,
+    "rounded": "0.017"
+   },
+   {
+    "name": "SESOI_U2,63",
+    "path_a": 0.025229357798165132,
+    "path_b": 0.02522935779816514,
+    "abs_diff": 6.938893903907228e-18,
+    "rel_diff": 2.7503252200941376e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63,
+    "rounded": "0.025"
+   }
+  ],
+  "sesoi_u5_takes": [
+   {
+    "h": 1,
+    "u1": 0.0012120342027738399,
+    "u2": 0.00043588524330321764,
+    "min_is": "U2"
+   },
+   {
+    "h": 2,
+    "u1": 0.00060601710138692,
+    "u2": 0.000870528648306426,
+    "min_is": "U1"
+   },
+   {
+    "h": 3,
+    "u1": 0.0004040114009246133,
+    "u2": 0.0013039355144618303,
+    "min_is": "U1"
+   },
+   {
+    "h": 5,
+    "u1": 0.00024240684055476806,
+    "u2": 0.0021670606776989752,
+    "min_is": "U1"
+   },
+   {
+    "h": 10,
+    "u1": 0.00012120342027738398,
+    "u2": 0.004303599374021909,
+    "min_is": "U1"
+   },
+   {
+    "h": 21,
+    "u1": 5.77159144178019e-05,
+    "u2": 0.008899676375404529,
+    "min_is": "U1"
+   },
+   {
+    "h": 42,
+    "u1": 2.885795720890095e-05,
+    "u2": 0.017295597484276726,
+    "min_is": "U1"
+   },
+   {
+    "h": 63,
+    "u1": 1.92386381392673e-05,
+    "u2": 0.025229357798165132,
+    "min_is": "U1"
+   }
+  ],
+  "u1_h63_one_figure": "0.00002",
+  "crossing_h": {
+   "name": "crossing of SESOI_U1,h and SESOI_U2,h",
+   "path_a": 1.6683158607010071,
+   "path_b": 1.6683158607009236,
+   "abs_diff": 8.348877145181177e-14,
+   "rel_diff": 5.0043743764883196e-14,
+   "tol_rel": 1e-08,
+   "pass": true,
+   "rounded": "1.7"
+  },
+  "hit_rate_r2": {
+   "name": "PR-2.3's mapped R2 of the 0.5261 hit rate",
+   "path_a": 0.006708219247037984,
+   "path_b": 0.0067082192470894675,
+   "abs_diff": 5.148312332003968e-14,
+   "rel_diff": 7.674633374926878e-12,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "rounded": "0.0067"
+  },
+  "hit_rate_times_sesoi_u2_1": {
+   "name": "mapped R2 over SESOI_U2,1",
+   "path_a": 15.389874628931869,
+   "path_b": 15.38987462904998,
+   "abs_diff": 1.1811174260856205e-10,
+   "rel_diff": 7.674639687162487e-12,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "nearest_integer": 15,
+   "word": "fifteen"
+  },
+  "five_ticker_floor_over_u1_h1": 1.0725769924849011
+ },
+ "v1_1_values": {
+  "label": "v1.1 (the Overtoad's values of 2026-12-04T07:21:04Z)",
+  "inputs": {
+   "label": "v1.1 (the Overtoad's values of 2026-12-04T07:21:04Z)",
+   "c": 0.0005,
+   "sharpe_from": 0.4,
+   "sharpe_to": 0.45
+  },
+  "delta_s2_a_year": {
+   "name": "Delta S^2 a year",
+   "path_a": 0.04249999999999998,
+   "path_b": 0.042499999999999996,
+   "abs_diff": 1.3877787807814457e-17,
+   "rel_diff": 3.2653618371328136e-16,
+   "tol_rel": 1e-09,
+   "pass": true
+  },
+  "c_per_side_bp": 2.5,
+  "m_h": [
+   {
+    "name": "m_h at h 1",
+    "path_a": 0.014361922094451576,
+    "path_b": 0.014361922094451902,
+    "abs_diff": 3.2612801348363973e-16,
+    "rel_diff": 2.2707824992980917e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1
+   },
+   {
+    "name": "m_h at h 2",
+    "path_a": 0.020310825007719226,
+    "path_b": 0.020310825007719687,
+    "abs_diff": 4.614364446098307e-16,
+    "rel_diff": 2.271874453324516e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2
+   },
+   {
+    "name": "m_h at h 3",
+    "path_a": 0.024875578761936155,
+    "path_b": 0.024875578761936717,
+    "abs_diff": 5.620504062164855e-16,
+    "rel_diff": 2.2594465503512424e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3
+   },
+   {
+    "name": "m_h at h 5",
+    "path_a": 0.03211423409074988,
+    "path_b": 0.03211423409075061,
+    "abs_diff": 7.28583859910259e-16,
+    "rel_diff": 2.2687256306701157e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5
+   },
+   {
+    "name": "m_h at h 10",
+    "path_a": 0.045416385396362884,
+    "path_b": 0.04541638539636392,
+    "abs_diff": 1.033895191682177e-15,
+    "rel_diff": 2.2764805755874878e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10
+   },
+   {
+    "name": "m_h at h 21",
+    "path_a": 0.06581459512288307,
+    "path_b": 0.06581459512288455,
+    "abs_diff": 1.4849232954361469e-15,
+    "rel_diff": 2.2562218800611e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21
+   },
+   {
+    "name": "m_h at h 42",
+    "path_a": 0.09307589302487539,
+    "path_b": 0.0930758930248775,
+    "abs_diff": 2.1094237467877974e-15,
+    "rel_diff": 2.266348114676683e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42
+   },
+   {
+    "name": "m_h at h 63",
+    "path_a": 0.1139942226324083,
+    "path_b": 0.1139942226324109,
+    "abs_diff": 2.5951463200613034e-15,
+    "rel_diff": 2.2765595133971728e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63
+   }
+  ],
+  "sesoi_u1": [
+   {
+    "name": "SESOI_U1,1",
+    "path_a": 0.00030300855069345997,
+    "path_b": 0.0003030085506934299,
+    "abs_diff": 3.008661028647275e-17,
+    "rel_diff": 9.929294146193917e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1,
+    "rounded": "0.00030"
+   },
+   {
+    "name": "SESOI_U1,2",
+    "path_a": 0.00015150427534673,
+    "path_b": 0.00015150427534671486,
+    "abs_diff": 1.5151725360484924e-17,
+    "rel_diff": 1.0000856626526844e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2,
+    "rounded": "0.00015"
+   },
+   {
+    "name": "SESOI_U1,3",
+    "path_a": 0.00010100285023115332,
+    "path_b": 0.00010100285023114325,
+    "abs_diff": 1.0069527676959122e-17,
+    "rel_diff": 9.96954804138119e-14,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3,
+    "rounded": "0.00010"
+   },
+   {
+    "name": "SESOI_U1,5",
+    "path_a": 6.0601710138692016e-05,
+    "path_b": 6.060171013868594e-05,
+    "abs_diff": 6.078308429496859e-18,
+    "rel_diff": 1.0029928884162095e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5,
+    "rounded": "0.000061"
+   },
+   {
+    "name": "SESOI_U1,10",
+    "path_a": 3.0300855069345995e-05,
+    "path_b": 3.030085506934296e-05,
+    "abs_diff": 3.0357660829594124e-18,
+    "rel_diff": 1.0018747246610079e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10,
+    "rounded": "0.000030"
+   },
+   {
+    "name": "SESOI_U1,21",
+    "path_a": 1.4428978604450475e-05,
+    "path_b": 1.4428978604449025e-05,
+    "abs_diff": 1.4501204056993622e-18,
+    "rel_diff": 1.0050055831755735e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21,
+    "rounded": "0.000014"
+   },
+   {
+    "name": "SESOI_U1,42",
+    "path_a": 7.2144893022252376e-06,
+    "path_b": 7.214489302224511e-06,
+    "abs_diff": 7.267542687441897e-19,
+    "rel_diff": 1.0073537270614977e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42,
+    "rounded": "0.0000072"
+   },
+   {
+    "name": "SESOI_U1,63",
+    "path_a": 4.809659534816825e-06,
+    "path_b": 4.809659534816339e-06,
+    "abs_diff": 4.861969117239684e-19,
+    "rel_diff": 1.010875942890384e-13,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63,
+    "rounded": "0.0000048"
+   }
+  ],
+  "sesoi_u2": [
+   {
+    "name": "SESOI_U2,1",
+    "path_a": 0.00016851537950654728,
+    "path_b": 0.00016851537950654711,
+    "abs_diff": 1.6263032587282567e-19,
+    "rel_diff": 9.650770531986194e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 1,
+    "rounded": "0.00017"
+   },
+   {
+    "name": "SESOI_U2,2",
+    "path_a": 0.000336760365285949,
+    "path_b": 0.0003367603652859494,
+    "abs_diff": 3.7947076036992655e-19,
+    "rel_diff": 1.1268272620137794e-15,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 2,
+    "rounded": "0.00034"
+   },
+   {
+    "name": "SESOI_U2,3",
+    "path_a": 0.0005047356076126004,
+    "path_b": 0.0005047356076126004,
+    "abs_diff": 0.0,
+    "rel_diff": 0.0,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 3,
+    "rounded": "0.00050"
+   },
+   {
+    "name": "SESOI_U2,5",
+    "path_a": 0.0008398794525962153,
+    "path_b": 0.0008398794525962154,
+    "abs_diff": 1.0842021724855044e-19,
+    "rel_diff": 1.2909021278399471e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 5,
+    "rounded": "0.00084"
+   },
+   {
+    "name": "SESOI_U2,10",
+    "path_a": 0.001673063674835153,
+    "path_b": 0.0016730636748351528,
+    "abs_diff": 2.168404344971009e-19,
+    "rel_diff": 1.2960680323088491e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 10,
+    "rounded": "0.0017"
+   },
+   {
+    "name": "SESOI_U2,21",
+    "path_a": 0.0034828928498258534,
+    "path_b": 0.003482892849825853,
+    "abs_diff": 4.336808689942018e-19,
+    "rel_diff": 1.2451743068004119e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 21,
+    "rounded": "0.0035"
+   },
+   {
+    "name": "SESOI_U2,42",
+    "path_a": 0.006852075775896813,
+    "path_b": 0.006852075775896807,
+    "abs_diff": 6.071532165918825e-18,
+    "rel_diff": 8.860865472732123e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 42,
+    "rounded": "0.0069"
+   },
+   {
+    "name": "SESOI_U2,63",
+    "path_a": 0.010113027959547882,
+    "path_b": 0.010113027959547877,
+    "abs_diff": 5.204170427930421e-18,
+    "rel_diff": 5.146006170206496e-16,
+    "tol_rel": 1e-09,
+    "pass": true,
+    "h": 63,
+    "rounded": "0.010"
+   }
+  ],
+  "sesoi_u5_takes": [
+   {
+    "h": 1,
+    "u1": 0.00030300855069345997,
+    "u2": 0.00016851537950654728,
+    "min_is": "U2"
+   },
+   {
+    "h": 2,
+    "u1": 0.00015150427534673,
+    "u2": 0.000336760365285949,
+    "min_is": "U1"
+   },
+   {
+    "h": 3,
+    "u1": 0.00010100285023115332,
+    "u2": 0.0005047356076126004,
+    "min_is": "U1"
+   },
+   {
+    "h": 5,
+    "u1": 6.0601710138692016e-05,
+    "u2": 0.0008398794525962153,
+    "min_is": "U1"
+   },
+   {
+    "h": 10,
+    "u1": 3.0300855069345995e-05,
+    "u2": 0.001673063674835153,
+    "min_is": "U1"
+   },
+   {
+    "h": 21,
+    "u1": 1.4428978604450475e-05,
+    "u2": 0.0034828928498258534,
+    "min_is": "U1"
+   },
+   {
+    "h": 42,
+    "u1": 7.2144893022252376e-06,
+    "u2": 0.006852075775896813,
+    "min_is": "U1"
+   },
+   {
+    "h": 63,
+    "u1": 4.809659534816825e-06,
+    "u2": 0.010113027959547882,
+    "min_is": "U1"
+   }
+  ],
+  "u1_h63_one_figure": "0.000005",
+  "crossing_h": {
+   "name": "crossing of SESOI_U1,h and SESOI_U2,h",
+   "path_a": 1.341118451340016,
+   "path_b": 1.3411184513399481,
+   "abs_diff": 6.794564910705958e-14,
+   "rel_diff": 5.066342129524039e-14,
+   "tol_rel": 1e-08,
+   "pass": true,
+   "rounded": "1.3"
+  },
+  "hit_rate_r2": {
+   "name": "PR-2.3's mapped R2 of the 0.5261 hit rate",
+   "path_a": 0.006708219247037984,
+   "path_b": 0.0067082192470894675,
+   "abs_diff": 5.148312332003968e-14,
+   "rel_diff": 7.674633374926878e-12,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "rounded": "0.0067"
+  },
+  "hit_rate_times_sesoi_u2_1": {
+   "name": "mapped R2 over SESOI_U2,1",
+   "path_a": 39.80775681531995,
+   "path_b": 39.807756815625496,
+   "abs_diff": 3.055475872315583e-10,
+   "rel_diff": 7.675579125112208e-12,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "nearest_integer": 40,
+   "word": "forty"
+  },
+  "five_ticker_floor_over_u1_h1": 4.2903079699396045
+ },
+ "v1_1_text_values": {
+  "table_u1_row": "0.00030 | 0.000061 | 0.000014 | 0.0000048",
+  "table_u2_row": "0.00017 | 0.00084 | 0.0035 | 0.010",
+  "crossing": "1.3",
+  "u1_h1": "0.00030",
+  "u1_h63_one_figure": "0.000005",
+  "u2_h1": "0.00017",
+  "times_word": "forty",
+  "times_value": 39.80775681531995,
+  "five_ticker_floor_over_u1_h1": 4.2903079699396045,
+  "u5_takes": [
+   "U2",
+   "U1",
+   "U1",
+   "U1",
+   "U1",
+   "U1",
+   "U1",
+   "U1"
+  ],
+  "c_per_side_bp": 2.5,
+  "delta_s2": 0.04249999999999998,
+  "borrow_realized_bp_range": [
+   0.75,
+   4.75
+  ],
+  "borrow_indicative_bp_range": [
+   6.25,
+   9.375
+  ]
+ },
+ "borrow_fee_v1_0_c": [
+  {
+   "name": "v1_0_reviewer_estimate_low: 25.0 bp a year over 63 sessions",
+   "path_a": 6.25,
+   "path_b": 6.24414915526339,
+   "abs_diff": 0.005850844736610128,
+   "rel_diff": 0.0009361351578576205,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 25.0,
+   "bp_over_63_sessions": 6.25,
+   "rounded_bp": 6,
+   "times_c": 0.625
+  },
+  {
+   "name": "v1_0_reviewer_estimate_high: 50.0 bp a year over 63 sessions",
+   "path_a": 12.5,
+   "path_b": 12.476630625266605,
+   "abs_diff": 0.023369374733395176,
+   "rel_diff": 0.001869549978671614,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 50.0,
+   "bp_over_63_sessions": 12.5,
+   "rounded_bp": 13,
+   "times_c": 1.25
+  },
+  {
+   "name": "realized_dd2014_decile_1: 3.0 bp a year over 63 sessions",
+   "path_a": 0.75,
+   "path_b": 0.749915639761678,
+   "abs_diff": 8.436023832203432e-05,
+   "rel_diff": 0.00011248031776271243,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 3.0,
+   "bp_over_63_sessions": 0.75,
+   "rounded_bp": 1,
+   "times_c": 0.075
+  },
+  {
+   "name": "realized_dd2014_decile_2: 9.0 bp a year over 63 sessions",
+   "path_a": 2.25,
+   "path_b": 2.2492410234242755,
+   "abs_diff": 0.0007589765757245459,
+   "rel_diff": 0.00033732292254424264,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 9.0,
+   "bp_over_63_sessions": 2.25,
+   "rounded_bp": 2,
+   "times_c": 0.225
+  },
+  {
+   "name": "realized_dd2014_decile_3: 11.0 bp a year over 63 sessions",
+   "path_a": 2.75,
+   "path_b": 2.7488663523400625,
+   "abs_diff": 0.001133647659937509,
+   "rel_diff": 0.0004122355127045487,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 11.0,
+   "bp_over_63_sessions": 2.75,
+   "rounded_bp": 3,
+   "times_c": 0.275
+  },
+  {
+   "name": "realized_dd2014_decile_4: 12.0 bp a year over 63 sessions",
+   "path_a": 3.0,
+   "path_b": 2.9986509442214704,
+   "abs_diff": 0.0013490557785296176,
+   "rel_diff": 0.00044968525950987254,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 12.0,
+   "bp_over_63_sessions": 3.0,
+   "rounded_bp": 3,
+   "times_c": 0.3
+  },
+  {
+   "name": "realized_dd2014_decile_5: 13.0 bp a year over 63 sessions",
+   "path_a": 3.25,
+   "path_b": 3.2484168254121037,
+   "abs_diff": 0.0015831745878962522,
+   "rel_diff": 0.0004871306424296161,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 13.0,
+   "bp_over_63_sessions": 3.25,
+   "rounded_bp": 3,
+   "times_c": 0.325
+  },
+  {
+   "name": "realized_dd2014_decile_6: 15.0 bp a year over 63 sessions",
+   "path_a": 3.75,
+   "path_b": 3.7478924688016946,
+   "abs_diff": 0.0021075311983054235,
+   "rel_diff": 0.0005620083195481129,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 15.0,
+   "bp_over_63_sessions": 3.75,
+   "rounded_bp": 4,
+   "times_c": 0.375
+  },
+  {
+   "name": "realized_dd2014_decile_7: 19.0 bp a year over 63 sessions",
+   "path_a": 4.75,
+   "path_b": 4.746619371123195,
+   "abs_diff": 0.003380628876804792,
+   "rel_diff": 0.0007117113424852194,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 19.0,
+   "bp_over_63_sessions": 4.75,
+   "rounded_bp": 5,
+   "times_c": 0.475
+  },
+  {
+   "name": "realized_dd2014_decile_8: 31.0 bp a year over 63 sessions",
+   "path_a": 7.75,
+   "path_b": 7.741006882311385,
+   "abs_diff": 0.00899311768861466,
+   "rel_diff": 0.0011604022824018916,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 31.0,
+   "bp_over_63_sessions": 7.75,
+   "rounded_bp": 8,
+   "times_c": 0.775
+  },
+  {
+   "name": "realized_davolio2002_vw_mean: 17.0 bp a year over 63 sessions",
+   "path_a": 4.25,
+   "path_b": 4.2472933086612485,
+   "abs_diff": 0.0027066913387514546,
+   "rel_diff": 0.0006368685502944599,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 17.0,
+   "bp_over_63_sessions": 4.25,
+   "rounded_bp": 4,
+   "times_c": 0.425
+  },
+  {
+   "name": "indicative_dkr2025_bucket_25: 25.0 bp a year over 63 sessions",
+   "path_a": 6.25,
+   "path_b": 6.24414915526339,
+   "abs_diff": 0.005850844736610128,
+   "rel_diff": 0.0009361351578576205,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 25.0,
+   "bp_over_63_sessions": 6.25,
+   "rounded_bp": 6,
+   "times_c": 0.625
+  },
+  {
+   "name": "indicative_dkr2025_bucket_37_5: 37.5 bp a year over 63 sessions",
+   "path_a": 9.375,
+   "path_b": 9.36184517121852,
+   "abs_diff": 0.013154828781480887,
+   "rel_diff": 0.0014031817366912946,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 37.5,
+   "bp_over_63_sessions": 9.375,
+   "rounded_bp": 9,
+   "times_c": 0.9375
+  },
+  {
+   "name": "indicative_dkr2025_mode_2016: 50.0 bp a year over 63 sessions",
+   "path_a": 12.5,
+   "path_b": 12.476630625266605,
+   "abs_diff": 0.023369374733395176,
+   "rel_diff": 0.001869549978671614,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 50.0,
+   "bp_over_63_sessions": 12.5,
+   "rounded_bp": 13,
+   "times_c": 1.25
+  }
+ ],
+ "borrow_fee_v1_1_c": [
+  {
+   "name": "v1_0_reviewer_estimate_low: 25.0 bp a year over 63 sessions",
+   "path_a": 6.25,
+   "path_b": 6.24414915526339,
+   "abs_diff": 0.005850844736610128,
+   "rel_diff": 0.0009361351578576205,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 25.0,
+   "bp_over_63_sessions": 6.25,
+   "rounded_bp": 6,
+   "times_c": 1.25
+  },
+  {
+   "name": "v1_0_reviewer_estimate_high: 50.0 bp a year over 63 sessions",
+   "path_a": 12.5,
+   "path_b": 12.476630625266605,
+   "abs_diff": 0.023369374733395176,
+   "rel_diff": 0.001869549978671614,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 50.0,
+   "bp_over_63_sessions": 12.5,
+   "rounded_bp": 13,
+   "times_c": 2.5
+  },
+  {
+   "name": "realized_dd2014_decile_1: 3.0 bp a year over 63 sessions",
+   "path_a": 0.75,
+   "path_b": 0.749915639761678,
+   "abs_diff": 8.436023832203432e-05,
+   "rel_diff": 0.00011248031776271243,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 3.0,
+   "bp_over_63_sessions": 0.75,
+   "rounded_bp": 1,
+   "times_c": 0.15
+  },
+  {
+   "name": "realized_dd2014_decile_2: 9.0 bp a year over 63 sessions",
+   "path_a": 2.25,
+   "path_b": 2.2492410234242755,
+   "abs_diff": 0.0007589765757245459,
+   "rel_diff": 0.00033732292254424264,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 9.0,
+   "bp_over_63_sessions": 2.25,
+   "rounded_bp": 2,
+   "times_c": 0.45
+  },
+  {
+   "name": "realized_dd2014_decile_3: 11.0 bp a year over 63 sessions",
+   "path_a": 2.75,
+   "path_b": 2.7488663523400625,
+   "abs_diff": 0.001133647659937509,
+   "rel_diff": 0.0004122355127045487,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 11.0,
+   "bp_over_63_sessions": 2.75,
+   "rounded_bp": 3,
+   "times_c": 0.55
+  },
+  {
+   "name": "realized_dd2014_decile_4: 12.0 bp a year over 63 sessions",
+   "path_a": 3.0,
+   "path_b": 2.9986509442214704,
+   "abs_diff": 0.0013490557785296176,
+   "rel_diff": 0.00044968525950987254,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 12.0,
+   "bp_over_63_sessions": 3.0,
+   "rounded_bp": 3,
+   "times_c": 0.6
+  },
+  {
+   "name": "realized_dd2014_decile_5: 13.0 bp a year over 63 sessions",
+   "path_a": 3.25,
+   "path_b": 3.2484168254121037,
+   "abs_diff": 0.0015831745878962522,
+   "rel_diff": 0.0004871306424296161,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 13.0,
+   "bp_over_63_sessions": 3.25,
+   "rounded_bp": 3,
+   "times_c": 0.65
+  },
+  {
+   "name": "realized_dd2014_decile_6: 15.0 bp a year over 63 sessions",
+   "path_a": 3.75,
+   "path_b": 3.7478924688016946,
+   "abs_diff": 0.0021075311983054235,
+   "rel_diff": 0.0005620083195481129,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 15.0,
+   "bp_over_63_sessions": 3.75,
+   "rounded_bp": 4,
+   "times_c": 0.75
+  },
+  {
+   "name": "realized_dd2014_decile_7: 19.0 bp a year over 63 sessions",
+   "path_a": 4.75,
+   "path_b": 4.746619371123195,
+   "abs_diff": 0.003380628876804792,
+   "rel_diff": 0.0007117113424852194,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 19.0,
+   "bp_over_63_sessions": 4.75,
+   "rounded_bp": 5,
+   "times_c": 0.95
+  },
+  {
+   "name": "realized_dd2014_decile_8: 31.0 bp a year over 63 sessions",
+   "path_a": 7.75,
+   "path_b": 7.741006882311385,
+   "abs_diff": 0.00899311768861466,
+   "rel_diff": 0.0011604022824018916,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 31.0,
+   "bp_over_63_sessions": 7.75,
+   "rounded_bp": 8,
+   "times_c": 1.55
+  },
+  {
+   "name": "realized_davolio2002_vw_mean: 17.0 bp a year over 63 sessions",
+   "path_a": 4.25,
+   "path_b": 4.2472933086612485,
+   "abs_diff": 0.0027066913387514546,
+   "rel_diff": 0.0006368685502944599,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 17.0,
+   "bp_over_63_sessions": 4.25,
+   "rounded_bp": 4,
+   "times_c": 0.85
+  },
+  {
+   "name": "indicative_dkr2025_bucket_25: 25.0 bp a year over 63 sessions",
+   "path_a": 6.25,
+   "path_b": 6.24414915526339,
+   "abs_diff": 0.005850844736610128,
+   "rel_diff": 0.0009361351578576205,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 25.0,
+   "bp_over_63_sessions": 6.25,
+   "rounded_bp": 6,
+   "times_c": 1.25
+  },
+  {
+   "name": "indicative_dkr2025_bucket_37_5: 37.5 bp a year over 63 sessions",
+   "path_a": 9.375,
+   "path_b": 9.36184517121852,
+   "abs_diff": 0.013154828781480887,
+   "rel_diff": 0.0014031817366912946,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 37.5,
+   "bp_over_63_sessions": 9.375,
+   "rounded_bp": 9,
+   "times_c": 1.875
+  },
+  {
+   "name": "indicative_dkr2025_mode_2016: 50.0 bp a year over 63 sessions",
+   "path_a": 12.5,
+   "path_b": 12.476630625266605,
+   "abs_diff": 0.023369374733395176,
+   "rel_diff": 0.001869549978671614,
+   "tol_rel": 0.01,
+   "pass": true,
+   "fee_bp_a_year": 50.0,
+   "bp_over_63_sessions": 12.5,
+   "rounded_bp": 13,
+   "times_c": 2.5
+  }
+ ],
+ "unchanged_number_checks": [
+  {
+   "name": "PR-2.1's 0.64 (Sheppard against exact, small rho)",
+   "path_a": 0.6366197723675814,
+   "path_b": 0.6366197734286396,
+   "abs_diff": 1.0610582412695635e-09,
+   "rel_diff": 1.6667063851237732e-09,
+   "tol_rel": 1e-06,
+   "pass": true,
+   "rounded": "0.64"
+  },
+  {
+   "name": "PR-2.1's pi^2/4",
+   "path_a": 2.4674011002723395,
+   "path_b": 2.467401092047473,
+   "abs_diff": 8.224866565598177e-09,
+   "rel_diff": 3.3334128629067874e-09,
+   "tol_rel": 1e-06,
+   "pass": true,
+   "rounded": "2.47"
+  },
+  {
+   "name": "PR-2.1's (2 p_h)^2 at p_h 0.144 (independent of c)",
+   "path_a": 0.08294399999999999,
+   "path_b": 0.08294399999999992,
+   "abs_diff": 6.938893903907228e-17,
+   "rel_diff": 8.365757503746177e-16,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "rounded": "0.083"
+  }
+ ],
+ "observation_2_slot": {
+  "note": "Slot O2 only: computed so that the slot's candidate texts carry checked numbers; v1.1's body uses none of them.",
+  "l1_reproduction_h63": {
+   "name": "L1's realised_increment_closed_form at h 63 (v1.0)",
+   "path_a": 0.01999158249158249,
+   "path_b": 0.01999158249158249,
+   "abs_diff": 0.0,
+   "rel_diff": 0.0,
+   "tol_rel": 1e-12,
+   "pass": true
+  },
+  "ratio_limit": [
+   {
+    "name": "v1.0 ratio limit as R2 -> 0 at h 1",
+    "path_a": 0.9960356788899901,
+    "path_b": 0.9960354802538703,
+    "abs_diff": 1.9863611977477547e-07,
+    "rel_diff": 1.994267112962671e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 1,
+    "version": "v1.0",
+    "rounded": "0.996"
+   },
+   {
+    "name": "v1.0 ratio limit as R2 -> 0 at h 5",
+    "path_a": 0.9802566633761106,
+    "path_b": 0.9802564702667503,
+    "abs_diff": 1.931093602802747e-07,
+    "rel_diff": 1.9699877337756118e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 5,
+    "version": "v1.0",
+    "rounded": "0.980"
+   },
+   {
+    "name": "v1.0 ratio limit as R2 -> 0 at h 21",
+    "path_a": 0.9183673469387755,
+    "path_b": 0.9183671755322635,
+    "abs_diff": 1.714065119839958e-07,
+    "rel_diff": 1.866426463825732e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 21,
+    "version": "v1.0",
+    "rounded": "0.918"
+   },
+   {
+    "name": "v1.0 ratio limit as R2 -> 0 at h 63",
+    "path_a": 0.7647058823529411,
+    "path_b": 0.7647057645322124,
+    "abs_diff": 1.1782072872890126e-07,
+    "rel_diff": 1.5407326064548627e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 63,
+    "version": "v1.0",
+    "rounded": "0.765"
+   },
+   {
+    "name": "v1.1 ratio limit as R2 -> 0 at h 1",
+    "path_a": 0.9974619289340103,
+    "path_b": 0.9974617298203056,
+    "abs_diff": 1.9911370474634538e-07,
+    "rel_diff": 1.9962035539455488e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 1,
+    "version": "v1.1",
+    "rounded": "0.997"
+   },
+   {
+    "name": "v1.1 ratio limit as R2 -> 0 at h 5",
+    "path_a": 0.9873417721518988,
+    "path_b": 0.9873415765840361,
+    "abs_diff": 1.955678626819335e-07,
+    "rel_diff": 1.980751429727275e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 5,
+    "version": "v1.1",
+    "rounded": "0.987"
+   },
+   {
+    "name": "v1.1 ratio limit as R2 -> 0 at h 21",
+    "path_a": 0.9473684210526314,
+    "path_b": 0.9473682395545966,
+    "abs_diff": 1.8149803482359061e-07,
+    "rel_diff": 1.915812589804568e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 21,
+    "version": "v1.1",
+    "rounded": "0.947"
+   },
+   {
+    "name": "v1.1 ratio limit as R2 -> 0 at h 63",
+    "path_a": 0.8461538461538461,
+    "path_b": 0.8461536999107271,
+    "abs_diff": 1.4624311905908627e-07,
+    "rel_diff": 1.7283277706982922e-07,
+    "tol_rel": 1e-05,
+    "pass": true,
+    "h": 63,
+    "version": "v1.1",
+    "rounded": "0.846"
+   }
+  ],
+  "realized_reading_sesoi_u2_v1_1": [
+   {
+    "name": "v1.1 SESOI_U2,1 read on the realized squared Sharpe ratio",
+    "path_a": 0.00016900110918089813,
+    "path_b": 0.00016900110918089786,
+    "abs_diff": 2.710505431213761e-19,
+    "rel_diff": 1.6038388412660928e-15,
+    "tol_rel": 1e-08,
+    "pass": true,
+    "h": 1,
+    "rounded": "0.00017",
+    "identity_reading": 0.00016851537950654728
+   },
+   {
+    "name": "v1.1 SESOI_U2,5 read on the realized squared Sharpe ratio",
+    "path_a": 0.00085207563822905,
+    "path_b": 0.0008520756382290468,
+    "abs_diff": 3.2526065174565133e-18,
+    "rel_diff": 3.817274396222283e-15,
+    "tol_rel": 1e-08,
+    "pass": true,
+    "h": 5,
+    "rounded": "0.00085",
+    "identity_reading": 0.0008398794525962153
+   },
+   {
+    "name": "v1.1 SESOI_U2,21 read on the realized squared Sharpe ratio",
+    "path_a": 0.0037019260041430014,
+    "path_b": 0.0037019260041429927,
+    "abs_diff": 8.673617379884035e-18,
+    "rel_diff": 2.3430012837039364e-15,
+    "tol_rel": 1e-08,
+    "pass": true,
+    "h": 21,
+    "rounded": "0.0037",
+    "identity_reading": 0.0034828928498258534
+   },
+   {
+    "name": "v1.1 SESOI_U2,63 read on the realized squared Sharpe ratio",
+    "path_a": 0.012187837760202658,
+    "path_b": 0.01218783776020272,
+    "abs_diff": 6.245004513516506e-17,
+    "rel_diff": 5.123964263709261e-15,
+    "tol_rel": 1e-08,
+    "pass": true,
+    "h": 63,
+    "rounded": "0.012",
+    "identity_reading": 0.010113027959547882
+   }
+  ],
+  "realized_reading_crossing_v1_1": {
+   "name": "v1.1 crossing, SESOI_U2 read on the realized squared Sharpe ratio",
+   "path_a": 1.3385357311509722,
+   "path_b": 1.338535731150911,
+   "abs_diff": 6.128431095930864e-14,
+   "rel_diff": 4.578459097734496e-14,
+   "tol_rel": 1e-08,
+   "pass": true,
+   "rounded": "1.3"
+  },
+  "realized_reading_times_v1_1": {
+   "name": "v1.1 mapped R2 of 0.5261 over the realized-reading SESOI_U2,1",
+   "path_a": 39.69334449667743,
+   "path_b": 39.69334449698213,
+   "abs_diff": 3.0469493594864616e-10,
+   "rel_diff": 7.676222293936758e-12,
+   "tol_rel": 1e-09,
+   "pass": true,
+   "nearest_integer": 40,
+   "word": "forty"
+  }
+ },
+ "summary": {
+  "comparisons": 102,
+  "failed": 0,
+  "v1_0_reproduced": true,
+  "cpu_seconds": 0.99
+ }
+}

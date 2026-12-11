@@ -1,0 +1,2305 @@
+{
+ "cited_files": {
+  "app_settings": {
+   "path": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_recurrence/settings.py",
+   "sha256": "620265b27ed46fd7c0085268528335185822cadfa1167332ff39b2ae224c353d"
+  },
+  "harness": {
+   "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+   "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+  },
+  "k0_cap": {
+   "path": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+   "sha256": "8277d6e810fb86cea5dfe8e2d937139558a1a3a49b1bef0bb1d43fe89c501866"
+  },
+  "k0_lmu": {
+   "path": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+   "sha256": "144c49c9ee02bd3aaf2c38b08a3bea5732f7994759eb1a22324f8f631246865b"
+  },
+  "k0_mg": {
+   "path": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+   "sha256": "c74ffe8c598670e343181ed8b6cafed9d369e5017cc8ff593a2a24e6f8fe9b52"
+  },
+  "k0_ps": {
+   "path": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+   "sha256": "15b251693e4d7a65b2c838845c5abc8e4b51a34441f5aa69a0dbe3422c4ee802"
+  },
+  "k1_layers": {
+   "path": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+   "sha256": "a54c2f6f3d5c4701b4688c3d25885b941835e0bd4c8f1184891b4d8f253cf347"
+  },
+  "k1_rnn": {
+   "path": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras/src/layers/rnn/rnn.py",
+   "sha256": "8415978362adfff3f7951298b3f72f46149820c2fa2a5e3ac6cf6bb60fd8759a"
+  },
+  "k2_hippo": {
+   "path": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+   "sha256": "d947076e3bc29d4c72c159c235eeacb76eb7daad03cd6571b632d9ab502500ed"
+  },
+  "k2_transition": {
+   "path": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+   "sha256": "fb020deaaaf01f297c65e6710f9f5f611394cd8e56ca9e2b1bc0621c6f332e57"
+  },
+  "k3_analog": {
+   "path": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+   "sha256": "17b2b6b2275ff8bf691c0c7729213ad1bc7ca7fefd3bec27efa963693225b5d3"
+  },
+  "k3_system": {
+   "path": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+   "sha256": "821b15af76070b1b08960935e66b7ff5d7ca233c5df345984db8fe60ae8b3b4c"
+  },
+  "k4_c2d": {
+   "path": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+   "sha256": "c354a51594aff54f93e44335f81e80e850df459984c1ec32ad61d29ab8cf647b"
+  },
+  "k5_module": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+   "sha256": "f8c5c4a36a8833848e101e87579d50074436d93d1e0195c8e7052ab957120314"
+  },
+  "k5_statement": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+   "sha256": "34e5bf6221d82ffa72ae7f1da641562279eb39dd60cc38bd8940a11f12028bec"
+  },
+  "m_lmu": {
+   "path": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+   "sha256": "fe834236d4168e1b059f7f60c817025803fca002d6142518b29cc7f526bc92ce"
+  },
+  "m_mlp": {
+   "path": "tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py",
+   "sha256": "4bb99f82f841d3c3cb6716c9ef5d641cfe30691ad4e66271b9e6adbdfad5ab72"
+  },
+  "m_model": {
+   "path": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+   "sha256": "148e4125ae3a35f7e47042658acdbb6a26b56d4b3e360cab0eb8a974ac5c5ce5"
+  },
+  "m_readouts": {
+   "path": "tmp/reeval/pins/model/juniper_recurrence_model/readouts.py",
+   "sha256": "25628d4724bb9bf9eee9a8ce13c2983b00109ca58a2eef2d2519ac52c6dcd595"
+  }
+ },
+ "comparison": "C6",
+ "counts": {
+  "cells": 70,
+  "citations": 157,
+  "unverified": 0
+ },
+ "cpu_seconds": {
+  "children": 0.007174,
+  "self": 0.463899,
+  "total": 0.471073
+ },
+ "implementations": {
+  "K0": "K0: the paper's code, abr/keras-lmu branch paper at 16ff3d40 (and 9e28b7f6, the Mackey-Glass fix); read, not run",
+  "K1": "K1: keras-lmu 0.9.0 (installed, tmp/reeval/venvs/l4-k1)",
+  "K2": "K2: state-spaces/s4 at e757cef5, src/models/hippo/hippo.py and transition.py",
+  "K3": "K3: nengolib 0.5.2 (installed, tmp/reeval/venvs/l4-k3)",
+  "K4": "K4: scipy.signal.cont2discrete (ZOH) and scipy.linalg.expm (JuniperCascor1)",
+  "K5": "K5: the paper-alone reference (another agent)",
+  "model": "the model: juniper-recurrence-model 0.6.0 (pinned) with the juniper-recurrence 0.8.1 app files"
+ },
+ "k5_status": {
+  "checked_utc": "2026-12-08T02:07:16Z",
+  "entries": [
+   {
+    "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+    "ok": true,
+    "sha256": "34e5bf6221d82ffa72ae7f1da641562279eb39dd60cc38bd8940a11f12028bec"
+   },
+   {
+    "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/selftest.json",
+    "ok": true,
+    "sha256": "9b50c33e2e7c3c4476eb7347c91d96d0b88bc15b1aa814ec847cda0b9452c1d1"
+   }
+  ],
+  "present": true,
+  "reason": "every sum checks",
+  "script": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+  "script_present": true,
+  "sums_file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/SHA256SUMS",
+  "sums_sha256": "73c32fc9f92dd57849e24fd36e71f479bedc6bb8073e65ad8d07c4f3ca22314d",
+  "usable": true
+ },
+ "outcome": "PASS",
+ "outputs": {
+  "c6_operational.md": "17e736eab3f7afc038a27a5dc27dd83433a9b929ac1c3170b2f30a5a665f81d0"
+ },
+ "pass_rule": "every cell cites its source and every locator verifies (decision_rules.md, C6)",
+ "pr_6_4": "not read for E1 (C6 is descriptive; PR-6.4 reads C1 to C3)",
+ "problems": [],
+ "provenance": {
+  "common_module": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py",
+   "sha256": "91939d77a568f90ac4e5815b6097b9c346ea515594e86de83946254ce024ab29"
+  },
+  "created_utc": "2026-12-08T02:07:16Z",
+  "decision_rules": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md",
+   "sha256": "75d44c6032e4c4b230708f8b3c2aa6008a7ba004ddcec6d49afb2948f6b7d2a5"
+  },
+  "interpreter": {
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "isolated": 1
+   },
+   "version": "3.14.7"
+  },
+  "pinned_environment": {
+   "activated_utc": "2026-12-08T02:07:16Z",
+   "blas": {
+    "numpy_build": {
+     "blas": {
+      "detection method": "pkgconfig",
+      "found": true,
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "name": "blas",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+      "version": "3.9.0"
+     },
+     "lapack": {
+      "detection method": "pkgconfig",
+      "found": true,
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "name": "lapack",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+      "version": "3.9.0"
+     }
+    },
+    "numpy_imported_before_activate": false,
+    "requested_threads": "1",
+    "runtime": [
+     {
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "num_threads": 1,
+      "parallel": 1,
+      "symbol_prefix": "openblas_"
+     }
+    ]
+   },
+   "host": {
+    "logical_cpus": 16,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+   },
+   "interpreter": {
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "flags": {
+     "dont_write_bytecode": 1,
+     "ignore_environment": 1,
+     "isolated": 1,
+     "no_user_site": 1
+    },
+    "gil_enabled": true,
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "python": "3.14.7",
+    "sys_dont_write_bytecode": true
+   },
+   "modules_loaded": {
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ]
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "pyyaml": "6.0.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false
+   },
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_built_utc": "2026-12-03T13:14:52Z",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+   },
+   "pinned_env_module": "lmu_reeval_pinned_env",
+   "pins_verified": {
+    "app": {
+     "distribution": "juniper-recurrence",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "version": "0.8.1",
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "files_verified": 5,
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "validate_npz_contract": "juniper_data_client/contract.py",
+     "version": "0.6.0"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    },
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+     "module_version": "0.6.0",
+     "pin_root": "tmp/reeval/pins/model",
+     "version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "files_verified": 18,
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "version": "0.3.2"
+    }
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+   },
+   "thread_env": {
+    "GOTO_NUM_THREADS": null,
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   }
+  },
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d",
+   "version": "v1.1"
+  },
+  "pythondontwritebytecode": "1",
+  "references": [],
+  "script": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_c6_operational.py",
+   "sha256": "6d35b00da2620d97a2c9c00e78572be2f4879df4e7e116d6bbc849b319d6ce08"
+  }
+ },
+ "rows": [
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 59,
+       "line_text": "trainable_input_encoders=True,",
+       "quote": "trainable_input_encoders=True,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 65,
+       "line_text": "trainable_A=False,",
+       "quote": "trainable_A=False,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 66,
+       "line_text": "trainable_B=False,",
+       "quote": "trainable_B=False,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 36,
+       "line_text": "By default the window lengths are trained via backpropagation,",
+       "quote": "By default the window lengths are trained via backpropagation,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 108,
+       "line_text": "factory(theta=theta, order=self.order))",
+       "quote": "factory(theta=theta, order=self.order))",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 73,
+       "line_text": "trainable_memory_kernel=True,",
+       "quote": "trainable_memory_kernel=True,",
+       "verified": true
+      },
+      {
+       "cell": 4,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 4,
+       "line_text": "L0.append(main.run(factory=main.make_lmu, T=T, epochs=0))",
+       "quote": "epochs=0",
+       "verified": true
+      }
+     ],
+     "text": "By default the encoders and kernels (trainable_* = True); A and B fixed (trainable_A, trainable_B False); theta enters only at construction, though the docstring says window lengths are trained. Capacity task (LMU-0): only the memory kernel is trainable, and it is not trained (epochs 0)."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 71,
+       "line_text": "If True, theta is learnt over the course of training. Otherwise, it is kept",
+       "quote": "If True, theta is learnt over the course of training.",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 90,
+       "line_text": "no weights will be used, and the input size must match the memory/hidden size.",
+       "quote": "no weights will be used, and the input size must match the memory/hidden size.",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 239,
+       "line_text": "self._base_A = tf.constant(A.T, dtype=self.dtype)",
+       "quote": "self._base_A = tf.constant(A.T, dtype=self.dtype)",
+       "verified": true
+      }
+     ],
+     "text": "The input kernel (none when kernel_initializer=None), the optional memory-to-memory kernel and the hidden cell; theta only with trainable_theta=True. A and B are fixed (computed in _gen_AB)."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "line": 21,
+       "line_text": "def transition(measure, N, **measure_args):",
+       "quote": "def transition(measure, N, **measure_args):",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "line": 30,
+       "line_text": "def __init__(self, N, params, trainable=False, lr=1.0, batch=()):",
+       "quote": "def __init__(self, N, params, trainable=False, lr=1.0, batch=()):",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "line": 43,
+       "line_text": "self.register_parameter(name, nn.Parameter(p))",
+       "quote": "self.register_parameter(name, nn.Parameter(p))",
+       "verified": true
+      }
+     ],
+     "text": "transition() returns fixed numpy A and B; the transition classes can register them as trainable parameters."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 295,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 541,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      }
+     ],
+     "text": "Nothing: PadeDelay and LegendreDelay return fixed linear systems."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "verified": true
+      }
+     ],
+     "text": "Nothing: a discretization routine."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 1,
+       "line_text": "# K5: an independent reference for the Legendre Memory Unit memory, written from the 2019 paper alone",
+       "quote": "an independent reference for the Legendre Memory Unit memory",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 31,
+       "line_text": "- `lmu_matrices_int(d)` writes eq. (2) literally in integers. `lmu_matrices(d)` returns the same matrices in float64, which is exact: every entry is an integer of magnitude below 2d.",
+       "quote": "writes eq. (2) literally in integers",
+       "verified": true
+      }
+     ],
+     "text": "Nothing: a reference for the memory alone (equation (2) in integers, the exact ZOH, the trajectory)."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 14,
+       "line_text": "per-window memory state is the concatenation ``M \u2208 \u211d^{F\u00b7d}``. Only the readout is trained.",
+       "quote": "Only the readout is trained.",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 65,
+       "line_text": "on ``d`` \u2014 they are not learned and not data-dependent.",
+       "quote": "they are not learned and not data-dependent",
+       "verified": true
+      }
+     ],
+     "text": "Only the readout (linear or random-Fourier-feature in closed form; the optional MLP by Adam). A, B and theta are fixed and the read-in is an identity per feature."
+    }
+   },
+   "label": "What trains",
+   "row": "what_trains"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 29,
+       "line_text": "x[...] /= np.max(np.abs(x))",
+       "quote": "x[...] /= np.max(np.abs(x))",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 197,
+       "line_text": "m = m + K.dot(m, self.AT) + K.dot(u, self.BT)",
+       "quote": "m = m + K.dot(m, self.AT) + K.dot(u, self.BT)",
+       "verified": true
+      }
+     ],
+     "text": "Capacity task: each sequence divided by its own max |x|. No state normalization in the cell."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 378,
+       "line_text": "else inputs",
+       "quote": "else inputs",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 383,
+       "line_text": "u = tf.matmul(u, self.kernel, name=\"kernel_matmul\")",
+       "quote": "u = tf.matmul(u, self.kernel",
+       "verified": true
+      }
+     ],
+     "text": "None in the layer: the input enters through the kernel, or directly with no kernel."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "line": 55,
+       "line_text": "R = (2*Q + 1) ** .5",
+       "quote": "R = (2*Q + 1) ** .5",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "line": 64,
+       "line_text": "# LMU: equivalent to LegT up to normalization",
+       "quote": "# LMU: equivalent to LegT up to normalization",
+       "verified": true
+      }
+     ],
+     "text": "The 'legt' basis is scaled by sqrt(2i + 1) (orthonormal Legendre); the 'lmu' measure is not (the same operator up to that scaling)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 295,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable: an LTI system; no input or state scaling."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 175,
+       "line_text": "- **Update**: in float64, m \u2190 \u0100 m + B\u0304 \u00b7 drive.",
+       "quote": "in float64, m \u2190 \u0100 m + B\u0304 \u00b7 drive.",
+       "verified": true
+      }
+     ],
+     "text": "None: the input drives the memory as given."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 150,
+       "line_text": "trajectory = self._memory.rollout_batch(X, dt)  # (n, T, F, d)",
+       "quote": "trajectory = self._memory.rollout_batch(X, dt)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 83,
+       "line_text": "non-zero ``ridge`` standardises the memory block with the train-fold statistics before the",
+       "quote": "standardises the memory block with the train-fold statistics",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py",
+       "file_key": "m_mlp",
+       "line": 35,
+       "line_text": "\"\"\"A fixed 2-hidden-layer GELU trunk over standardized ``M`` + a linear head over ``[trunk | extra]``.",
+       "quote": "GELU trunk over standardized ``M``",
+       "verified": true
+      }
+     ],
+     "text": "Raw input levels drive the memory (no input scaling). The readout standardizes the memory block on the training fold for any non-zero ridge; the MLP standardizes it too."
+    }
+   },
+   "label": "Input and state normalization",
+   "row": "normalization"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 55,
+       "line_text": "theta,  # relative to dt=1",
+       "quote": "theta,  # relative to dt=1",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 60,
+       "line_text": "theta=sequence_length / self.data_length_factor - 0.5,  # nengolib/issues/169",
+       "quote": "theta=sequence_length / self.data_length_factor - 0.5",
+       "verified": true
+      }
+     ],
+     "text": "Steps (relative to dt = 1). Capacity task: theta = T - 0.5 steps, with dt = 1/T s."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 60,
+       "line_text": "The number of timesteps in the sliding window that is represented using the",
+       "quote": "The number of timesteps in the sliding window",
+       "verified": true
+      }
+     ],
+     "text": "Time steps."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "line": 61,
+       "line_text": "# Halve again for timescale correctness",
+       "quote": "# Halve again for timescale correctness",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "line": 67,
+       "line_text": "R = (2*Q + 1)[:, None] # / theta",
+       "quote": "# / theta",
+       "verified": true
+      }
+     ],
+     "text": "Steps of the transition's dt; 'legt' carries a factor 1/2, so it is the LMU at theta = 2 in those units."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 401,
+       "line_text": "Length of time-delay in seconds.",
+       "quote": "Length of time-delay in seconds.",
+       "verified": true
+      }
+     ],
+     "text": "Seconds (nengo's time)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 509,
+       "line_text": "ms = linalg.expm(dt * em)",
+       "quote": "ms = linalg.expm(dt * em)",
+       "verified": true
+      }
+     ],
+     "text": "The continuous system's own time units, discretized at a step dt."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 9,
+       "line_text": "- \u03c4 = \u0394/\u03b8 is the step as a fraction of the window length;",
+       "quote": "\u03c4 = \u0394/\u03b8 is the step as a fraction of the window length;",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+       "file_key": "k5_module",
+       "line": 274,
+       "line_text": "\"\"\"Float64 ZOH pair (Abar (d, d), Bbar (d,)) for the step delta (same units as theta), each entry correctly rounded.\"\"\"",
+       "quote": "for the step delta (same units as theta)",
+       "verified": true
+      }
+     ],
+     "text": "The gaps' own units (the step enters as a fraction of the window)."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 67,
+       "line_text": "Memory window length, in the same real-time units as ``dt`` (e.g. calendar days).",
+       "quote": "in the same real-time units as ``dt`` (e.g. calendar days)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 93,
+       "line_text": "def __init__(self, d: int = 16, theta: float | None = None, *, readout: ReadoutSpec | None = None, ridge: RidgeParam = 0.0, time_unit: str = \"steps\", random_seed: int | None = 0) -> None:",
+       "quote": "time_unit: str = \"steps\"",
+       "verified": true
+      }
+     ],
+     "text": "The same real-time units as dt (calendar days for equities); the declared time_unit defaults to 'steps'."
+    }
+   },
+   "label": "Theta's units",
+   "row": "theta_units"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 67,
+       "line_text": "input_encoders_initializer='lecun_uniform',",
+       "quote": "input_encoders_initializer='lecun_uniform',",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 70,
+       "line_text": "input_kernel_initializer='glorot_normal',",
+       "quote": "input_kernel_initializer='glorot_normal',",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 62,
+       "line_text": "input_encoders_initializer=Constant(1),",
+       "quote": "input_encoders_initializer=Constant(1),",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 70,
+       "line_text": "memory_kernel_initializer=Legendre(),",
+       "quote": "memory_kernel_initializer=Legendre(),",
+       "verified": true
+      }
+     ],
+     "text": "Defaults: encoders lecun_uniform, kernels glorot_normal, memory encoders 0. Capacity task: input encoder 1, memory kernel the Legendre decoder. The state's start is the Keras RNN default (Keras 2 not read)."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 133,
+       "line_text": "kernel_initializer=\"glorot_uniform\",",
+       "quote": "kernel_initializer=\"glorot_uniform\",",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 134,
+       "line_text": "recurrent_initializer=\"orthogonal\",",
+       "quote": "recurrent_initializer=\"orthogonal\",",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 138,
+       "line_text": "bias_initializer=\"zeros\",",
+       "quote": "bias_initializer=\"zeros\",",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras/src/layers/rnn/rnn.py",
+       "file_key": "k1_rnn",
+       "line": 311,
+       "line_text": "ops.zeros((batch_size, d), dtype=self.cell.compute_dtype)",
+       "quote": "ops.zeros((batch_size, d), dtype=self.cell.compute_dtype)",
+       "verified": true
+      }
+     ],
+     "text": "Kernel glorot_uniform, recurrent kernel orthogonal, bias zeros; the RNN starts from a zero state."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 172,
+       "line_text": "self._x = np.zeros((len(self._a),) + output.shape, dtype=dtype)",
+       "quote": "self._x = np.zeros((len(self._a),) + output.shape, dtype=dtype)",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable; nengolib's stepper starts from a zero state."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+       "file_key": "k5_module",
+       "line": 285,
+       "line_text": "The state at t_0 is m0 (zeros by default); u(t) is piecewise constant between samples.",
+       "quote": "The state at t_0 is m0 (zeros by default)",
+       "verified": true
+      }
+     ],
+     "text": "A zero initial state by default."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 155,
+       "line_text": "m = np.zeros((self.d, 1))",
+       "quote": "m = np.zeros((self.d, 1))",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 223,
+       "line_text": "p = np.zeros((n, self.d, n_channels), dtype=np.complex128)",
+       "quote": "p = np.zeros((n, self.d, n_channels), dtype=np.complex128)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 93,
+       "line_text": "def __init__(self, d: int = 16, theta: float | None = None, *, readout: ReadoutSpec | None = None, ridge: RidgeParam = 0.0, time_unit: str = \"steps\", random_seed: int | None = 0) -> None:",
+       "quote": "random_seed: int | None = 0",
+       "verified": true
+      }
+     ],
+     "text": "Zero initial memory state; no trained weight needs initializing in the closed-form readouts; the RFF projection is seeded by random_seed."
+    }
+   },
+   "label": "Initialization",
+   "row": "initialization"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 94,
+       "line_text": "model.compile(loss=\"mse\", optimizer=\"adam\")",
+       "quote": "model.compile(loss=\"mse\", optimizer=\"adam\")",
+       "verified": true
+      },
+      {
+       "cell": 4,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 4,
+       "line_text": "L0.append(main.run(factory=main.make_lmu, T=T, epochs=0))",
+       "quote": "epochs=0",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 11,
+       "line_text": "epochs = 500",
+       "quote": "epochs = 500",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 13,
+       "line_text": "train_X, train_Y, batch_size=32,",
+       "quote": "batch_size=32",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 14,
+       "line_text": "epochs=epochs, callbacks=callbacks, validation_split=0.5)",
+       "quote": "validation_split=0.5",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 25,
+       "line_text": "model.compile(loss=\"categorical_crossentropy\", optimizer='adam', metrics=['accuracy'])",
+       "quote": "optimizer='adam'",
+       "verified": true
+      },
+      {
+       "cell": 7,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 2,
+       "line_text": "epochs = 10",
+       "quote": "epochs = 10",
+       "verified": true
+      }
+     ],
+     "text": "Adam throughout. Capacity LMU-0: 0 epochs (untrained). Mackey-Glass: 500 epochs, batch 32, validation split 0.5. psMNIST: 10 epochs."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 49,
+       "line_text": "``LMU()`` is equivalent to doing ``RNN(LMUCell())``.",
+       "quote": "``LMU()`` is equivalent to doing ``RNN(LMUCell())``.",
+       "verified": true
+      }
+     ],
+     "text": "Not part of the layer: a Keras layer trained by its caller's compile and fit."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 295,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable (nothing trains)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 1,
+       "line_text": "# K5: an independent reference for the Legendre Memory Unit memory, written from the 2019 paper alone",
+       "quote": "an independent reference for the Legendre Memory Unit memory",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable (nothing trains)."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/readouts.py",
+       "file_key": "m_readouts",
+       "line": 62,
+       "line_text": "_GCV_GRID: np.ndarray = np.logspace(-6.0, 3.0, 60)",
+       "quote": "_GCV_GRID: np.ndarray = np.logspace(-6.0, 3.0, 60)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py",
+       "file_key": "m_mlp",
+       "line": 71,
+       "line_text": "def __init__(self, hidden: int = 128, *, weight_decay: float = 1e-4, lr: float = 1e-3, max_epochs: int = 200, patience: int = 20) -> None:",
+       "quote": "weight_decay: float = 1e-4, lr: float = 1e-3, max_epochs: int = 200, patience: int = 20",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py",
+       "file_key": "m_mlp",
+       "line": 139,
+       "line_text": "opt = torch.optim.Adam(net.parameters(), lr=self.lr, weight_decay=self.weight_decay)",
+       "quote": "opt = torch.optim.Adam(",
+       "verified": true
+      }
+     ],
+     "text": "Closed form for the linear and RFF readouts (least squares, ridge, GCV over a fixed grid); the optional MLP: Adam, lr 1e-3, weight decay 1e-4, up to 200 epochs, patience 20."
+    }
+   },
+   "label": "Optimizer and epochs",
+   "row": "optimizer"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 138,
+       "line_text": "# TODO: add regularizers",
+       "quote": "# TODO: add regularizers",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 8,
+       "line_text": "ModelCheckpoint(filepath=fname, verbose=1, save_best_only=True)]",
+       "quote": "save_best_only=True",
+       "verified": true
+      },
+      {
+       "cell": 7,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 8,
+       "line_text": "ModelCheckpoint(filepath=fname, monitor='val_loss', verbose=1, save_best_only=True),",
+       "quote": "save_best_only=True",
+       "verified": true
+      }
+     ],
+     "text": "None in the cell ('TODO: add regularizers'); the best-validation checkpoint (Mackey-Glass, psMNIST; early stopping commented out)."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 135,
+       "line_text": "kernel_regularizer=None,",
+       "quote": "kernel_regularizer=None,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 140,
+       "line_text": "dropout=0,",
+       "quote": "dropout=0,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 141,
+       "line_text": "recurrent_dropout=0,",
+       "quote": "recurrent_dropout=0,",
+       "verified": true
+      }
+     ],
+     "text": "Kernel, recurrent and bias regularizers and dropout, all off by default."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 295,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 1,
+       "line_text": "# K5: an independent reference for the Legendre Memory Unit memory, written from the 2019 paper alone",
+       "quote": "an independent reference for the Legendre Memory Unit memory",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 77,
+       "line_text": "Convenience for the default linear readout's L2 penalty (the bias column is never",
+       "quote": "the bias column is never",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/readouts.py",
+       "file_key": "m_readouts",
+       "line": 62,
+       "line_text": "_GCV_GRID: np.ndarray = np.logspace(-6.0, 3.0, 60)",
+       "quote": "np.logspace(-6.0, 3.0, 60)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py",
+       "file_key": "m_mlp",
+       "line": 71,
+       "line_text": "def __init__(self, hidden: int = 128, *, weight_decay: float = 1e-4, lr: float = 1e-3, max_epochs: int = 200, patience: int = 20) -> None:",
+       "quote": "patience: int = 20",
+       "verified": true
+      }
+     ],
+     "text": "A ridge (L2) penalty with the bias never penalized; GCV selects it over logspace(-6, 3, 60); the MLP uses weight decay and early stopping."
+    }
+   },
+   "label": "Regularization",
+   "row": "regularization"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 80,
+       "line_text": "def run(self, factory, T, epochs, units=100):",
+       "quote": "units=100",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 5,
+       "line_text": "order=256,",
+       "quote": "order=256,",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 6,
+       "line_text": "theta=n_pixels,",
+       "quote": "theta=n_pixels,",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 4,
+       "line_text": "return RNN(LMUCell(units=212,",
+       "quote": "units=212",
+       "verified": true
+      },
+      {
+       "cell": 5,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 15,
+       "line_text": "order=4,",
+       "quote": "order=4,",
+       "verified": true
+      },
+      {
+       "cell": 5,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 16,
+       "line_text": "theta=4,",
+       "quote": "theta=4,",
+       "verified": true
+      },
+      {
+       "cell": 5,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 50,
+       "line_text": "lmu_model = make_lmu(units=49, layers=layers)",
+       "quote": "make_lmu(units=49, layers=layers)",
+       "verified": true
+      }
+     ],
+     "text": "Capacity: d 100, theta T - 0.5 steps. psMNIST: d 256, theta 784 (the pixels), 212 hidden units. Mackey-Glass: d 4, theta 4, 49 units per layer."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (the layer's code and docstrings)."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 401,
+       "line_text": "Length of time-delay in seconds.",
+       "quote": "Length of time-delay in seconds.",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable: any theta and order (the docstring's example delays 0.1 s at orders 4 to 8)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 206,
+       "line_text": "### T04 float64 rounding, d = 1..64",
+       "quote": "### T04 float64 rounding, d = 1..64",
+       "verified": true
+      }
+     ],
+     "text": "None stated; its self-tests span d 1 to 64."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 93,
+       "line_text": "def __init__(self, d: int = 16, theta: float | None = None, *, readout: ReadoutSpec | None = None, ridge: RidgeParam = 0.0, time_unit: str = \"steps\", random_seed: int | None = 0) -> None:",
+       "quote": "d: int = 16",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 65,
+       "line_text": "LMU memory order (Legendre coefficients per feature). Practical range ~4..64.",
+       "quote": "Practical range ~4..64.",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 180,
+       "line_text": "theta = float(np.median(np.sum(np.asarray(window_dt, dtype=float), axis=1))) if window_dt is not None else float(n_steps)",
+       "quote": "theta = float(np.median(np.sum(",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_recurrence/settings.py",
+       "file_key": "app_settings",
+       "line": 203,
+       "line_text": "default_d: int = 16",
+       "quote": "default_d: int = 16",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_recurrence/settings.py",
+       "file_key": "app_settings",
+       "line": 213,
+       "line_text": "default_ridge: float | Literal[\"gcv\"] = \"gcv\"",
+       "quote": "default_ridge: float | Literal[\"gcv\"] = \"gcv\"",
+       "verified": true
+      }
+     ],
+     "text": "d 16 by default (documented practical range ~4..64); theta data-driven, the median per-window elapsed time; the app's defaults d 16, theta None (data-driven), ridge 'gcv'."
+    }
+   },
+   "label": "Typical d and theta",
+   "row": "typical_d_theta"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 193,
+       "line_text": "u = (K.dot(inputs, self.input_encoders) +",
+       "quote": "u = (K.dot(inputs, self.input_encoders) +",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 197,
+       "line_text": "m = m + K.dot(m, self.AT) + K.dot(u, self.BT)",
+       "quote": "m = m + K.dot(m, self.AT) + K.dot(u, self.BT)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+       "file_key": "k0_lmu",
+       "line": 202,
+       "line_text": "K.dot(m, self.memory_kernel))",
+       "quote": "K.dot(m, self.memory_kernel))",
+       "verified": true
+      }
+     ],
+     "text": "Equation (4): the input at step t enters m_t before the hidden state reads m_t."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 378,
+       "line_text": "else inputs",
+       "quote": "else inputs",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 412,
+       "line_text": "_m = tf.matmul(m, A) + tf.matmul(u, B)",
+       "quote": "_m = tf.matmul(m, A) + tf.matmul(u, B)",
+       "verified": true
+      }
+     ],
+     "text": "Equation (4): the cell's input at step t enters m_t."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "line": 129,
+       "line_text": "def bilinear(self, dt, u, v, alpha=.5):",
+       "quote": "def bilinear(self, dt, u, v, alpha=.5):",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "line": 146,
+       "line_text": "def zoh(self, dt, u, v):",
+       "quote": "def zoh(self, dt, u, v):",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "line": 147,
+       "line_text": "raise NotImplementedError",
+       "quote": "raise NotImplementedError",
+       "verified": true
+      }
+     ],
+     "text": "The transition classes discretize by the bilinear rule; their ZOH raises NotImplementedError. The drive's timing is not stated in the two files."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 176,
+       "line_text": "self.output[...] = np.dot(self._c, self._x) + self._d*u",
+       "quote": "self.output[...] = np.dot(self._c, self._x) + self._d*u",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 208,
+       "line_text": "if not sys.has_passthrough:",
+       "quote": "if not sys.has_passthrough:",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 209,
+       "line_text": "# This makes our system behave like it does in Nengo",
+       "quote": "# This makes our system behave like it does in Nengo",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 210,
+       "line_text": "sys *= z  # discrete shift of the system to remove delay",
+       "quote": "sys *= z  # discrete shift of the system to remove delay",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 60,
+       "line_text": "theta=sequence_length / self.data_length_factor - 0.5,  # nengolib/issues/169",
+       "quote": "# nengolib/issues/169",
+       "verified": true
+      }
+     ],
+     "text": "Within one call of nengolib's step function, equation (4)'s: the stepper writes y = C x + D u before it updates x, and for a system without passthrough (PadeDelay, LegendreDelay) make_step first multiplies by z, so a call's output includes that call's input. The comment says this makes the system behave as it does in Nengo; when Nengo's simulator delivers an input to the step function was not read. K0's capacity notebook cites nengolib issue 169 for its theta - 0.5 (the issue itself was not read)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 404,
+       "line_text": "The Zero-Order Hold (zoh) method is based on [1]_, the generalized bilinear",
+       "quote": "The Zero-Order Hold (zoh) method is based on",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable: the zero-order hold holds the input over each step; the pairing of an input with a step is the caller's."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 118,
+       "line_text": "- **(a) \"end\"**: u(t) = u_k on (t_{k\u22121}, t_k], so **m_k = \u0100(\u0394_k) m_{k\u22121} + B\u0304(\u0394_k) u_k**. The state at t_k has already seen u_k.",
+       "quote": "**(a) \"end\"**",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 119,
+       "line_text": "- **(b) \"start\"** (a hold of the last observed value): u(t) = u_{k\u22121} on (t_{k\u22121}, t_k], where u\u2080 is the value held before the first sample (0 by default). So **m_k = \u0100(\u0394_k) m_{k\u22121} + B\u0304(\u0394_k) u_{k\u22121}*",
+       "quote": "**(b) \"start\"** (a hold of the last observed value)",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 125,
+       "line_text": "**Convention (a).**",
+       "quote": "**Convention (a).**",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+       "file_key": "k5_module",
+       "line": 286,
+       "line_text": "convention \"a\" (\"end\"):   u = u_k     on (t_{k-1}, t_k]  ->  m_k = Abar(gap_k) m_{k-1} + Bbar(gap_k) u_k",
+       "quote": "convention \"a\" (\"end\")",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+       "file_key": "k5_module",
+       "line": 287,
+       "line_text": "convention \"b\" (\"start\"): u = u_{k-1} on (t_{k-1}, t_k]  ->  m_k = Abar(gap_k) m_{k-1} + Bbar(gap_k) u_{k-1},",
+       "quote": "convention \"b\" (\"start\")",
+       "verified": true
+      }
+     ],
+     "text": "Both, by choice: 'a' (end: u_k over the gap ending at t_k, which it identifies as equation (4)'s) and 'b' (start: u_(k-1) held over that gap, the model's)."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 132,
+       "line_text": "Zero-order-hold convention: ``u[k-1]`` is held constant across the interval",
+       "quote": "Zero-order-hold convention: ``u[k-1]`` is held constant",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 161,
+       "line_text": "m = Abar @ m + Bbar * u[k - 1]",
+       "quote": "m = Abar @ m + Bbar * u[k - 1]",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py",
+       "file_key": "m_lmu",
+       "line": 232,
+       "line_text": "p = ez[:, :, None] * p + gain[:, :, None] * u[:, k - 1, :][:, None, :]",
+       "quote": "u[:, k - 1, :]",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+       "file_key": "harness",
+       "line": 27,
+       "line_text": "* ``alignment: current`` -- the memory read at the window's last step includes the last observation. The service",
+       "quote": "``alignment: current`` -- the memory read at the window's last step includes the last observation",
+       "verified": true
+      }
+     ],
+     "text": "u[k-1] is held over (t[k-1], t[k]] and drives the step into t[k], so the state read at step k excludes u[k] (the study harness's alignment 'current' shifts the window to drive with u[k])."
+    }
+   },
+   "label": "Drive timing",
+   "row": "drive_timing"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 61,
+       "line_text": "hidden_activation='linear',",
+       "quote": "hidden_activation='linear',",
+       "verified": true
+      },
+      {
+       "cell": 5,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 48,
+       "line_text": "layers = 4",
+       "quote": "layers = 4",
+       "verified": true
+      },
+      {
+       "cell": 5,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+       "file_key": "k0_mg",
+       "line": 28,
+       "line_text": "model.add(Dense(train_X.shape[-1], activation='linear'))",
+       "quote": "activation='linear'",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 4,
+       "line_text": "return RNN(LMUCell(units=212,",
+       "quote": "return RNN(LMUCell(units=212,",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 21,
+       "line_text": "model.add(Dense(10, activation='softmax'))",
+       "quote": "model.add(Dense(10, activation='softmax'))",
+       "verified": true
+      }
+     ],
+     "text": "Capacity: one LMU-0 cell (a linear hidden layer of 5 units). Mackey-Glass: 4 stacked LMU layers of 49 units and a linear Dense output. psMNIST: one LMU layer of 212 units and a softmax Dense output."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 49,
+       "line_text": "``LMU()`` is equivalent to doing ``RNN(LMUCell())``.",
+       "quote": "``LMU()`` is equivalent to doing ``RNN(LMUCell())``.",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 183,
+       "line_text": "if self.hidden_cell is None:",
+       "quote": "if self.hidden_cell is None:",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 863,
+       "line_text": "conv_mode=\"fft\",",
+       "quote": "conv_mode=\"fft\",",
+       "verified": true
+      }
+     ],
+     "text": "A cell (LMUCell) in an RNN (the LMU layer), with an optional hidden cell; LMUFeedforward, the convolutional variant without memory recurrence."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/synapses/analog.py",
+       "file_key": "k3_analog",
+       "line": 295,
+       "line_text": "return LinearSystem((A, B, C, D), analog=True)",
+       "quote": "return LinearSystem((A, B, C, D), analog=True)",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable: a synapse (an LTI system)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+       "file_key": "k5_statement",
+       "line": 1,
+       "line_text": "# K5: an independent reference for the Legendre Memory Unit memory, written from the 2019 paper alone",
+       "quote": "an independent reference for the Legendre Memory Unit memory",
+       "verified": true
+      }
+     ],
+     "text": "The memory only."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 12,
+       "line_text": "* **D-WS4-1 \u2014 per-feature identity read-in.** Each of the ``F`` input features drives its",
+       "quote": "Each of the ``F`` input features drives",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 18,
+       "line_text": "* **D-WS4-3 \u2014 standalone.** No cascor cascade head; this regressor has its own readout.",
+       "quote": "D-WS4-3 \u2014 standalone.",
+       "verified": true
+      }
+     ],
+     "text": "One fixed memory per feature and a single readout; no hidden layer, no stacking; standalone (no cascade head)."
+    }
+   },
+   "label": "Layers",
+   "row": "layers"
+  },
+  {
+   "cells": {
+    "K0": {
+     "citations": [
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 76,
+       "line_text": "return_sequences=True,",
+       "quote": "return_sequences=True,",
+       "verified": true
+      },
+      {
+       "cell": 2,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+       "file_key": "k0_cap",
+       "line": 112,
+       "line_text": "r['mses'] = np.mean((test_Y[:, T:, :] - hat_Y[:, T:, :])**2, axis=(0, 1))",
+       "quote": "test_Y[:, T:, :] - hat_Y[:, T:, :]",
+       "verified": true
+      },
+      {
+       "cell": 6,
+       "exists": true,
+       "file": "tmp/reeval/l0p/ext/k0/experiments_psMNIST-standard.ipynb",
+       "file_key": "k0_ps",
+       "line": 14,
+       "line_text": "return_sequences=False,",
+       "quote": "return_sequences=False,",
+       "verified": true
+      }
+     ],
+     "text": "Capacity: every step (return_sequences=True), scored from step T on. psMNIST: the last step (return_sequences=False)."
+    },
+    "K1": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 620,
+       "line_text": "return_sequences=False,",
+       "quote": "return_sequences=False,",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/keras_lmu/layers.py",
+       "file_key": "k1_layers",
+       "line": 587,
+       "line_text": "If True, return the full output sequence. Otherwise, return just the last",
+       "quote": "If True, return the full output sequence. Otherwise, return just the last",
+       "verified": true
+      }
+     ],
+     "text": "The caller's choice: return_sequences=False (the default) returns the last step's output, True the whole sequence."
+    },
+    "K2": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+       "file_key": "k2_hippo",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+       "file_key": "k2_transition",
+       "kind": "file read in full; it does not state the item",
+       "line": null,
+       "quote": null,
+       "verified": true
+      }
+     ],
+     "text": "not stated in the sources read (two files fetched)."
+    },
+    "K3": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/venvs/l4-k3/lib/python3.8/site-packages/nengolib/signal/system.py",
+       "file_key": "k3_system",
+       "line": 176,
+       "line_text": "self.output[...] = np.dot(self._c, self._x) + self._d*u",
+       "quote": "self.output[...] = np.dot(self._c, self._x) + self._d*u",
+       "verified": true
+      }
+     ],
+     "text": "Every step (a filter's output)."
+    },
+    "K4": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+       "file_key": "k4_c2d",
+       "line": 356,
+       "line_text": "def cont2discrete(system, dt, method=\"zoh\", alpha=None):",
+       "quote": "def cont2discrete",
+       "verified": true
+      }
+     ],
+     "text": "Not applicable."
+    },
+    "K5": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+       "file_key": "k5_module",
+       "line": 283,
+       "line_text": "\"\"\"Every state m_1 .. m_K for samples (t_k, u_k), k = 1..K, with gaps[k-1] = t_k - t_{k-1} > 0 and inputs[k-1] = u_k.",
+       "quote": "Every state m_1 .. m_K for samples",
+       "verified": true
+      }
+     ],
+     "text": "Every sample: the whole trajectory m_1 to m_K."
+    },
+    "model": {
+     "citations": [
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 128,
+       "line_text": "\"\"\"Per-sample index of the readout step (the last valid step, many-to-one).\"\"\"",
+       "quote": "the last valid step, many-to-one",
+       "verified": true
+      },
+      {
+       "cell": null,
+       "exists": true,
+       "file": "tmp/reeval/pins/model/juniper_recurrence_model/model.py",
+       "file_key": "m_model",
+       "line": 168,
+       "line_text": "raise NotImplementedError(\"dense many-to-many readout is a deferred WS-4 increment; supply one target per window (y of shape (n,) or (n, output_dim))\")",
+       "quote": "dense many-to-many readout is a deferred WS-4 increment",
+       "verified": true
+      }
+     ],
+     "text": "Many-to-one: the memory at each window's last valid step; a dense many-to-many readout is not implemented."
+    }
+   },
+   "label": "Readout timing",
+   "row": "readout_timing"
+  }
+ ],
+ "what": "the operational table: every cell cites its implementation's code or documentation (plan Part 9, C6)"
+}
