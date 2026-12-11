@@ -40,6 +40,15 @@ under tmp/reeval/l1/part3/. Nothing else changed.
 
 Extended by part 4 (2026-12-10; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md): ``check --dir part4`` writes
 its report under tmp/reeval/l1/part4/. Nothing else changed.
+Extended by part 5 (2026-12-11; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part5.md): ``check --dir part5`` writes
+its report under tmp/reeval/l1/part5/. Nothing else changed.
+
+Revised by part 5's result review (2026-12-11; the tool defect P5-R reported, and lane F5's F5-13): an arXiv id the API
+answers with a rate limit (HTTP 429 or 503, or a body that is not XML) is asked again after each wait in
+ARXIV_RETRY_WAITS before its check is reported (``resolve_arxiv_retrying``; a check that still could not run stays a
+FAIL, with the reason "rate limited", never a PASS); and a DOI whose Crossref record carries no author says so in its
+PASS line, naming the printed first author the catalog records (``first_author_printed``) instead of reporting a match.
+``resolve_arxiv`` is kept unchanged.
 """
 
 from __future__ import annotations
@@ -50,6 +59,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET  # nosec B405 -- arXiv API Atom responses fetched over HTTPS
 from pathlib import Path
@@ -133,6 +143,26 @@ def resolve_arxiv(ident: str, live: bool) -> dict[str, Any]:
     return {"ok": True, "title": " ".join((e.findtext(f"{ATOM}title") or "").split()), "first_author": authors[0] if authors else "", "year": int((e.findtext(f"{ATOM}published") or "0")[:4]), "cached": got["cached"]}
 
 
+# Result review of part 5: the waits (seconds) before asking the arXiv API again after a rate-limited answer.
+ARXIV_RETRY_WAITS = (30.0, 60.0, 120.0)
+
+
+def resolve_arxiv_retrying(ident: str, live: bool) -> dict[str, Any]:
+    """``resolve_arxiv``, asked again after each wait in ARXIV_RETRY_WAITS while the API answers a rate limit (HTTP 429
+    or 503, or a body that is not XML); the last answer is returned, its reason marked when the limit never lifted."""
+    got = resolve_arxiv(ident, live)
+    for wait in ARXIV_RETRY_WAITS:
+        why = str(got.get("why", ""))
+        if got["ok"] or not ("HTTP 429" in why or "HTTP 503" in why or "not XML" in why):
+            return got
+        print(f"verify: arXiv API rate limit for {ident} ({why}); asking again in {wait:.0f} s", file=sys.stderr)
+        time.sleep(wait)
+        got = resolve_arxiv(ident, live)
+    if not got["ok"]:
+        got = dict(got, why=str(got.get("why", "")) + f" (rate limited after {len(ARXIV_RETRY_WAITS) + 1} attempts: re-run the check)")
+    return got
+
+
 def resolve_doi(doi: str, basis: str, live: bool) -> dict[str, Any]:
     """Title (with subtitle), first author's family name and the year on the declared basis, from Crossref."""
     got = _cached_get("crossref_" + doi.replace("/", "_").replace(":", "_") + ".json", "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/:()"), live)
@@ -153,7 +183,7 @@ def check_identifier(ident: dict[str, Any], live: bool) -> tuple[str, str]:
     """PASS, FAIL or SKIP (a URL: no registry to resolve, so nothing is checked) with the reason."""
     kind, value = ident["type"], ident["value"]
     if kind == "arxiv":
-        got = resolve_arxiv(value, live)
+        got = resolve_arxiv_retrying(value, live)
     elif kind == "doi":
         got = resolve_doi(value, ident.get("year_basis", "issued"), live)
     else:
@@ -176,6 +206,10 @@ def check_identifier(ident: dict[str, Any], live: bool) -> tuple[str, str]:
     where = " (cached response)" if got.get("cached") else ""
     if problems:
         return "FAIL", f"{kind} {value}: " + "; ".join(problems) + where
+    # Result review of part 5 (F5-13): an empty registry author makes the first-author comparison check nothing.
+    if not got["first_author"]:
+        printed = f"; the printed first author the catalog records is {ident['first_author_printed']!r} ({ident.get('first_author_printed_check', 'not checked')[:60]}...)" if ident.get("first_author_printed") else ""
+        return "PASS", f"{kind} {value}: title and year match; the registry records no first author, so the first-author comparison checks none{printed}{where}"
     return "PASS", f"{kind} {value}: title, first author and year match{where}"
 
 
@@ -381,8 +415,9 @@ def check_entries(names: list[str], label: str, live: bool, out_dir: str = "part
         sources.append(C.output_fields(src))
     lines, results = verify({"sources": sources}, live)
     n_fail = sum(1 for line in lines if is_fail(line))
-    if out_dir not in ("part2", "part3", "part4"):
-        raise SystemExit(f"--dir must be part2, part3 or part4, not {out_dir!r}")
+    # Part 5 (2026-12-11; protocol_part5.md P5-8): part 5's forks write their check reports under tmp/reeval/l1/part5/.
+    if out_dir not in ("part2", "part3", "part4", "part5"):
+        raise SystemExit(f"--dir must be part2, part3, part4 or part5, not {out_dir!r}")
     out = C.L1_TMP / out_dir / f"check_{label}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join([f"UTC {C.utc_now()}; entries {', '.join(names)}; checks {len(lines)}; FAIL {n_fail}; UNVERIFIED {len(results['unverified'])}"] + lines) + "\n", encoding="utf-8")
@@ -401,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("names", nargs="+")
     p.add_argument("--label", required=True)
     p.add_argument("--live", action="store_true")
-    p.add_argument("--dir", default="part2", help="part 3: the scratch subdirectory of tmp/reeval/l1/ the check report goes to (part2, part3 or, since part 4, part4)")
+    p.add_argument("--dir", default="part2", help="part 3: the scratch subdirectory of tmp/reeval/l1/ the check report goes to (part2, part3 or, since part 4, part4; since part 5, part5)")
     p = sub.add_parser("locate")
     p.add_argument("key")
     p.add_argument("text")

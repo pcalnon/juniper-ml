@@ -41,6 +41,12 @@ outcome, the ids still unresolved), and the records returned singly join the hit
 ``refsmissing TAG --tag NEW`` re-checks a backward set logged through the old path (its saved ``referenced_works``
 against its hits), fetches its missing ids singly and logs them as a query of their own, to be screened like any other.
 ``_openalex_works`` is kept unchanged.
+
+Revised by part 5's result review (2026-12-11; the line's tool defect, reported by P5-R and P5-S): ``arxiv`` and ``search
+arxiv`` no longer raise an XML ParseError when the arXiv API answers a rate limit ("Rate exceeded.", or HTTP 429 or 503):
+``_arxiv_get`` waits and asks again a bounded number of times (the shared rate limiter still spaces every request), and a
+body that is still not XML is reported and logged as a failed query (exit status 2) instead of crashing.
+``_arxiv_entries`` is kept unchanged.
 """
 
 from __future__ import annotations
@@ -49,6 +55,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET  # nosec B405 -- parses arXiv API responses fetched over HTTPS, no entity expansion used
 from pathlib import Path
@@ -167,10 +174,41 @@ def _arxiv_entries(body: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# Result review of part 5: the waits (seconds) before asking the arXiv API again after a rate-limited answer.
+ARXIV_RETRY_WAITS = (30.0, 60.0, 120.0)
+
+
+def _arxiv_get(url: str) -> tuple[dict[str, Any], str]:
+    """GET an arXiv API URL; a rate-limited answer (HTTP 429 or 503, or a body that is not XML, such as 'Rate
+    exceeded.') is asked again after each wait in ARXIV_RETRY_WAITS. Returns the last result and "" when its body is an
+    XML answer, else the reason it is not (part 5's result review: the tool defect P5-R and P5-S reported)."""
+    why = ""
+    for wait in (0.0,) + ARXIV_RETRY_WAITS:
+        if wait:
+            print(f"arXiv API: {why}; asking again in {wait:.0f} s", file=sys.stderr)
+            time.sleep(wait)
+        result = C.http_get(url)
+        if result["status"] != 200:
+            why = f"HTTP {result['status']}"
+            if result["status"] in (429, 503):
+                continue
+            return result, why
+        try:
+            ET.fromstring(result["body"])  # nosec B314 -- only checks that the arXiv answer is XML
+        except ET.ParseError:
+            why = f"a body that is not XML ({result['body'][:40]!r})"
+            continue
+        return result, ""
+    return result, why
+
+
 def cmd_arxiv(args: argparse.Namespace) -> int:
     ids = ",".join(args.ids)
-    result = C.http_get("https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": ids, "max_results": len(args.ids)}))
+    result, why = _arxiv_get("https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": ids, "max_results": len(args.ids)}))
     path, digest = _save_search(f"arxiv_meta_{args.ids[0].replace('/', '_')}{'_etc' if len(args.ids) > 1 else ''}.xml", result["body"])
+    if why:
+        print(f"arXiv API answered {why} for {ids}; nothing parsed (raw: {C.rel(path)}); run it again later")
+        return 2
     for e in _arxiv_entries(result["body"]):
         print(f"{e['id']} | {e['published'][:10]} | {e['authors'][0] if e['authors'] else '?'} (+{len(e['authors']) - 1}) | {e['title']} | jref={e['journal_ref'][:60]} doi={e['doi']}")
     print(f"raw: {C.rel(path)} sha256={digest[:16]}")
@@ -253,9 +291,15 @@ def cmd_search(args: argparse.Namespace) -> int:
         url = "https://api.semanticscholar.org/graph/v1/paper/search?" + urllib.parse.urlencode({"query": query, "limit": limit, "fields": "title,year,externalIds,venue,authors,citationCount"})
     else:
         raise SystemExit(f"unknown engine {engine}")
-    result = C.http_get(url)
+    # Result review of part 5: an arXiv search is asked again after a rate-limited answer, and a body that is still not
+    # XML is logged as a failed query, never parsed.
+    result, why = _arxiv_get(url) if engine == "arxiv" else (C.http_get(url), "")
     ext = ".xml" if engine == "arxiv" else ".json"
     path, digest = _save_search(f"q_{args.tag}{ext}", result["body"])
+    if why and result["status"] == 200:
+        print(f"{args.tag}: arXiv answered {why}")
+        _log_query({"tag": args.tag, "engine": engine, "query": query, "filter": args.filter or "", "url": url, "utc": result["utc"], "status": result["status"], "n_returned": 0, "total_reported": None, "raw_file": C.rel(path), "raw_sha256": digest, "hits": [], "note": "not an XML answer: " + why})
+        return 2
     if result["status"] != 200:
         print(f"{args.tag}: HTTP {result['status']}")
         _log_query({"tag": args.tag, "engine": engine, "query": query, "filter": args.filter or "", "url": url, "utc": result["utc"], "status": result["status"], "n_returned": 0, "total_reported": None, "raw_file": C.rel(path), "raw_sha256": digest, "hits": []})

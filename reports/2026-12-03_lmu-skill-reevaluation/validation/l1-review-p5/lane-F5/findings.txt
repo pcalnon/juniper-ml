@@ -1,0 +1,375 @@
+Lane F5 (L1 part 5 result review): raw re-fetch from identifiers alone. Findings.
+Reviewer lens: pre-registration v1.3 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b, checked): PR-2.2, PR-2.3, PR-5.1, PR-5.2 (R1, R7, R8, Q5),
+PR-5.3 and PR-5.6. Briefs: tmp/reeval/briefs/L1P5_REVIEW_COMMON.md, L1P5_LANES.md (Lane F5), COMMON_RULES.md to COMMON_RULES_S7.md.
+
+Delivered files: checked against tmp/reeval/s7/l1p5_delivered.sha256 before the review (17 of 17 OK: sha_check_start.txt)
+and after it (17 of 17 OK: sha_check_end.txt). None moved.
+Preloaded memory index: it said only that pre-registration v1.3 came next, then one bounded L1 part 5, then L5. It said
+nothing about part 5's sources, grades, values or counts, and nothing in it contradicts the briefs.
+
+Evidence files (this lane, tmp/reeval-l1-review-p5/lane-F5/):
+- sets.json (how each set was formed; set 3's draw), out/members.json, out/routes.json (identifier-derived routes),
+  out/counted.json.
+- raw/<source>/ (re-fetched bytes, fetch.json with route, sha256 and the line's sha256, pdftotext extractions, plain and
+  layout), raw/_meta/ (OpenAlex, arXiv API and Crossref responses), out/attempts_meta.jsonl, out/content_run_1.txt,
+  out/content_run_2.txt, refetch_summary.json.
+- out/checks.json and out/checks_summary.txt (identity, excerpts, pages, table numbers: check_entries.py).
+- out/recompute.json (every mapped effect of the members, two paths: recompute.py), out/medians.json (the counted medians,
+  path A from the listed values and path B against the re-fetched text: medians.py), out/hss23_table3.json.
+- out/url_arxiv_resolved.json (the arXiv ids part 5 recorded only as URLs: arxiv_url_ids.py).
+- out/scenarios.json (scenarios.py: the line's build executed from a byte-verified copy in buildcopy/, read-only, writes
+  refused; its baseline reproduces the delivered determinability.json's pes_by_h_kind and pr54_by_h exactly).
+- fixes.json (built by make_fixes.py; each "old" occurs exactly once in its target, no two overlap; applied to a shadow
+  copy it parses and reproduces the modeled scenario exactly: scenario apply_fixes_json).
+
+What was re-derived (168 sources):
+- Set 1, the 21 sources counted in determinability.json (20 added by part 5, and oaw3015751288, which part 5 regraded).
+- Set 1c, 24 part-5 sources with an effect in class 0 or 1 at a grid horizon that is not eligible (a wrong FAIL or
+  "not mapped" there hides evidence from PR-5.4). Set 1b (an eligible part-5 effect not counted) is empty.
+- Set 2, the 10 sources step 1 changed (oaw3123613927, oaw7164999578, oaw3027969370, the six S2 records, yan2025hstmamba).
+- Set 2b, the other 20 sources part 5 regraded (Q6 universe recodes).
+- Set 3, 93 drawn by random.Random(20261211).sample(sorted(pool), ceil(279/3)) from the 279 other part-5 additions (listed
+  at the end).
+Results:
+- Re-fetched: 167 of 168 by routes derived from their identifiers (an arXiv id, OpenAlex locations for the W id or DOI,
+  the entry's URL identifier, or the DOI landing's citation_pdf_url). Four needed one retry with a plain Accept header
+  (two OJS servers answered 415, ieeexplore 418). Not re-fetched: oaw3129107627, whose only route (doi.org to the
+  publisher) failed TLS (SSL UNEXPECTED_EOF), with no other location listed by OpenAlex; not bypassed.
+- Bytes: 164 of 167 are byte-identical to the line's (sha256 equal). The 3 that differ: oaw3046587362 (PubMed Central
+  HTML), oaw4385458056 (the same DOI URL, served with different bytes) and oaw4411921479 (another OpenAlex-listed
+  repository copy). All their excerpts occur.
+- Identity: 166 identifiers resolved. 164 titles equal, 163 first authors and 165 years. The exceptions are in F5-10 and
+  F5-13 (one first-author mismatch is only a dotless-i spelling, Calik for Çalık).
+- Excerpts: all 1,183 strings stored under "excerpt" in the members' entries occur in this lane's own extraction:
+  1,174 with whitespace normalized only, 9 after NFKC and dash or quote unification. None exceeds 50 words, and 1,174
+  of 1,177 are on the stated page (the 3 misses are oaw4411921479's other copy).
+- Numbers: all 284 numbers in the members' table_cells and r5_specifications occur in the re-fetched text. Every
+  counted median was recomputed from the specification values the entry lists: all 23 medians of the 12 sources with
+  one, and hss23's 105-value median from its Table 3. All equal the entry's value, and every listed value occurs in
+  the re-fetched text. kel06's R2 was recomputed from Table 3's RMSEs.
+- Mappings: all 66 mapped effects of the members were recomputed two ways (closed form; bisection on the inverse). All
+  agree with the catalog within 1e-12 and 1e-9.
+- Step 1: the S1 entries' bases check out. Ichimoku: the top ten stocks "as at 31st July 2019", named, used back to 2012
+  (S3 FAIL). The momentum grid's classifier is "withheld" (S1 UNCLEAR). oaw3027969370's grades hold, and none of the
+  three carries an effect. The S2 records: 5 of the 6 and yan2025hstmamba state no horizon; oaw4413866808 does (F5-11).
+- PES values and verdicts: none appear in the files this lane read, and none in the note's 1,454 added lines by a
+  pattern scan. Lane C5 checks this in full.
+
+==================================================================================================================
+ID: F5-1
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw3175739105 (Ito et al. 2021, Trader-Company method, arXiv 2012.10215), screen_v11.S3
+  (FAIL); cat file tmp/reeval/l1/cat/p5j_oaw3175739105.json lines 121-125. Effect ito21-tc-hit-1d (hit_rate_with_p0,
+  p 0.5568, p0 0.5509, R2 0.000344, own-ticker, class 0 at h 1 and 2) fails PR-5.2 through S3 alone.
+DEFECT: S3 is FAIL on "the stocks are those listed in the S&P 500 at the end of the sample, applied back to 2000:
+  survivors (R8)". The source says neither "the end of the sample" nor names a stock. v1.3 PR-5.2 S3 (R8): FAIL is for
+  "Individual stocks a source names without a stated ex-ante selection rule, listed at its writing and evaluated over an
+  earlier period"; "A set drawn from a stated source without a stated rule, its members not named, is UNCLEAR". The line
+  grades the like case kc-median8-rankic-1d (110 unnamed S&P 500 stocks, ranking date not stated) UNCLEAR. With S3
+  UNCLEAR the unit passes PR-5.2 (S1 PASS, S2 PASS, S4 PASS, S5 not applicable, one UNCLEAR). A scan of every mapped
+  part-5 effect finds this the only one that fails on S3 alone.
+EVIDENCE: re-fetched https://arxiv.org/pdf/2012.10215v1 (the arXiv id of the entry's URL identifier; arXiv API: same
+  title, first author Katsuya Ito, 2020), sha256 equal to the catalog's. Page 5: "For the S&P 500 data, we used daily data
+  for all the 500 stocks listed S&P 500 Stock Index in the period from May 19, 2000 to May 19, 2020"; "we used data that
+  were distributed online free from Dukascopy's Online data feed". No ticker is named. Table 3 (page 6): Market ACC
+  55.09, TC (Proposed) 55.68 ± 1.16. ACC is per stock, ACC_i = P[sign(r_i[t]) = b̂_i[t]] (page 5), so Market is the
+  always-up forecast on the same rows and Q2's p0 holds. Mapping recomputed both paths: 0.0003435215863001607
+  (recompute.json). scenarios.json, ito21_s3_unclear:
+  - 1|own-ticker: class 2 (4, 4) -> class 0 (3, 3).
+  - 2|own-ticker: class 2 (5, 5) -> class 0 (3, 3).
+  - 3|own-ticker: (6, 6) -> (7, 7).
+  - PR-5.4 at h 1 and 2: 2 eligible values from 2 groups -> 3 from 3 (fons-lstm-hit-1d, kc-median8-rankic-1d,
+    ito21-tc-hit-1d).
+  It interacts with F5-2. Under protocol_part5.md P5-1's large-cap sentence, both kc and this effect are other_stocks,
+  and PR-5.4 at h 1 and 2 holds one value (scenario p51_reading_kc_ito21_other).
+FIX: S3 UNCLEAR with the reason in fixes.json F5-1; label it post hoc in additions_part5.json; decide F5-2 first, since it
+  decides whether this effect is class 0; rebuild.
+
+==================================================================================================================
+ID: F5-2
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw4416078683 (Kwiatkowski and Chudziak 2025), effect kc-median8-rankic-1d,
+  universe_type us_large_cap_stocks (class 0 at h 1 and 2) and its field universe_alternative_p51; cat file
+  tmp/reeval/l1/cat/p5k_oaw4416078683.json lines 112-114; protocol_part5.md P5-1 (the Q6 bullet); determinability.json
+  pr54_by_h "1" and "2"; additions_part5.json integration_corrections_post_hoc.
+DEFECT: protocol_part5.md P5-1 was written before any grade. It codes us_large_cap_stocks "only for a
+  large-capitalization index's full membership over time ... or the large-capitalization segment of the broad universe".
+  It also says "A chosen subset (... a vendor's ranked list, a fixed sample of named stocks) is other_stocks". The
+  source's universe is a chosen subset: "N = 110 S&P 500 stocks, selected as the top 10 by market capitalization from
+  each of the 11 GICS sectors" (page 4), the selection date not stated. The fork coded class 0 against the protocol and
+  recorded the conflict in the entry ("P5-A decides"). The delivered catalog keeps class 0, but no decision, rule or post
+  hoc label is recorded: additions_part5.json's integration_corrections_post_hoc lists only the kinds, the triage reader
+  and a seventh S2 record, and P5-8 asks for a later choice to be labeled post hoc. v1.3's class-0 words ("individual US
+  large-capitalisation stocks") do not settle it, and the protocol made the choice. The effect is one of the two values in
+  PR-5.4 at h 1 and 2.
+EVIDENCE: re-fetched https://arxiv.org/pdf/2510.14156v1, sha256 1f4a5e9d4be38927... (equal to the catalog's). Page 4 as
+  quoted; no ticker anywhere in the text. Table 2 (page 5) equals the entry's r5_specifications. The R5 median was
+  recomputed two ways: 0.006355754031237021 and ...022 (recompute.json). scenarios.json, kc_other_stocks:
+  - PR-5.4 at h 1 and 2: 2 eligible values from 2 groups -> 1 from 1 (fons-lstm-hit-1d alone).
+  - Cells 1 and 2|own-ticker and 1 and 2|cross-sectional keep their states (kc moves from class 0 to class 2 inside the
+    class-2 pool).
+FIX: P5-A records one decision, labeled post hoc (PR-0.5, P5-8), with both counts. Either apply P5-1 (kc -> other_stocks;
+  ito21-tc-hit-1d too if F5-1 is adopted), or keep v1.3's literal class 0 and put P5-1's large-cap sentence to the
+  Overtoad in tmp/reeval/l1/proposed_prereg_note.txt ("part 5, 2026-12-11"). Apply the same reading to every like entry
+  (the fork cites 94 cataloged effects of chosen large-cap subsets) and report PR-5.4 at h 1 and 2 both ways.
+
+==================================================================================================================
+ID: F5-3
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw7144361936 (Lee and Chun 2026, KOSPI), unit u1 S2 PASS; cat file
+  tmp/reeval/l1/cat/p5j_oaw7144361936.json lines 129-131. Effect lc26-med32-r2hm-21d (the median over 32 specifications)
+  is counted in 10, 21, 42 and 63|market-wide.
+DEFECT: S2 is PASS on "CPI and industrial production enter with two-month publication lags; valuation ratios use lagged
+  dividends and earnings; technical indicators use past prices (R7 (i))". v1.3 PR-5.2 says three things:
+  - Q5: "A revised (current-vintage) value of an input is not shown available at forecast time unless the source shows
+    the vintage used".
+  - R7: "a stated one-period lag alone shows neither; not shown is UNCLEAR".
+  - R1: the worst grade over the specifications the median is taken over is the unit's.
+  The source's inputs fail them:
+  - IPGR comes from the industrial production index, a revised series, accessed 11 February 2025, with no vintage shown.
+  - EP is "the ratio of lagged earnings to contemporaneous KOSPI prices" and BM "the aggregate book value relative to
+    market value", neither with a release time.
+  The two-month lag addresses publication, not revision. The line grades the same inputs UNCLEAR elsewhere: bm16-econ and
+  ua22-macro, and in the set-3 draw bf16-med14 ("inflation, net equity issuance and earnings-based ratios whose
+  publication ...") and mpvv19 ("CPI inflation ... whose vintages ...").
+EVIDENCE: re-fetched https://www.mdpi.com/2227-7072/14/4/78/pdf?version=1774921638 (OpenAlex-listed publisher PDF for DOI
+  10.3390/ijfs14040078), sha256 equal to the catalog's.
+  - Page 23 (Table A1 and its note): "Monthly growth rate computed from the industrial production index"; "INFL and IPGR
+    are computed using two-month lags"; "Log of the ratio of lagged earnings to contemporaneous KOSPI prices".
+  - Page 22: "The data presented in this research are available at https://kosis.kr; and https://ecos.bok.or.kr (access
+    date: 11 February 2025)".
+  - The 32 listed values all occur in the text, and their median, -0.885%, reproduces (medians.json).
+  - scenarios.json, lc26_s2_unclear: 21|market-wide class 2 (20, 18) -> (19, 17); 42|market-wide (21, 19) -> (20, 18);
+    the class-3 listings at 10 and 63 lose it. No state changes.
+FIX: fixes.json F5-3 (S2 UNCLEAR, with the reason); label it post hoc; rebuild.
+
+==================================================================================================================
+ID: F5-4
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw2943261979 (Avino, Stancu and Wese Simen), unit u1 S2 PASS; cat file
+  tmp/reeval/l1/cat/p5j_oaw2943261979.json lines 148-150. Effect avino-dpcorr-r2hm-21d (headline) is counted in 10, 21,
+  42 and 63|market-wide.
+DEFECT: The S2 reason says "the correction's parameters are estimated recursively (Q5: estimates use data before each
+  forecast)". The source computes the linearization constant on the whole sample, and that constant weights implied
+  growth and the dividend risk premium against dp in dp_corr (equation 15), so it is not the affine rescaling Q5
+  exempts. Footnote 7 ("When we conduct our analysis out-of-sample, we recursively estimate all parameters") is attached
+  to the sentence that estimates delta1 and phi0 to phi2; a recursive linearization constant is not shown. v1.3 R7: an
+  estimate the input depends on must use data before the forecast date, and not shown is UNCLEAR.
+EVIDENCE: re-fetched https://centaur.reading.ac.uk/83250/1/Resubmission.pdf (OpenAlex-listed accepted manuscript for DOI
+  10.1017/s0022109020000733), sha256 equal to the catalog's.
+  - Page 12: "rho is the linearization constant computed as follows: (11) rho = 1/(1 + e^(d-p))".
+  - Page 19: "we compute the linearization constant rho-bar using the whole sample period (see equation (11)). Similar to
+    Golez (2014), we find rho-bar = 0.98"; footnote 7 is on the same page.
+  - scenarios.json, avino_s2_unclear: 21|market-wide (20, 18) -> (19, 18); 42|market-wide (21, 19) -> (20, 19); the
+    class-3 listings at 10 and 63 lose it. No state changes.
+FIX: fixes.json F5-4; label it post hoc; rebuild.
+
+==================================================================================================================
+ID: F5-5
+SEVERITY: MAJOR
+LOCATION:
+  - catalogue.json, source oaw7153289834 (Babiak, Baruník and Kurka), unit u1 S2 PASS; cat file
+    tmp/reeval/l1/cat/p5j_oaw7153289834.json lines 214-216. Its effects babiak-sdmed10-* are counted in 10, 21, 42 and
+    63|market-wide.
+  - Source oaw4297910699 (Almeida, Freire, Garcia and Hizmeri), units u1 and u2 S2 PASS; cat file
+    tmp/reeval/l1/cat/p5s_oaw4297910699.json lines 378-381 and 407-410. Its effects alm26-lq-* are counted in all eight
+    market-wide cells.
+DEFECT: Each predictor is an estimate over a cross-section of stocks on date t (Babiak: the dispersion of realized
+  skewness; Almeida: the Hill tail index of pooled intraday returns), so the cross-section's membership is part of the
+  estimate. v1.3 R7 says an input is shown available only if "any estimate it depends on ... uses data before the
+  forecast date", and not shown is UNCLEAR. Q5 says "a filter, screen or normalization estimated over the sample is an
+  estimate the input depends on". Neither cross-section is shown point in time:
+  - Babiak: "6770 stocks listed on the NYSE, AMEX and NASDAQ, which are also available in the CRSP dataset", intraday
+    prices from a vendor (Kibot), with no statement on delisted stocks. The line's own reason records "a stricter reading
+    would grade UNCLEAR". It passes the input as bearing "on the predictor's cross-section, not on its time stamps", which
+    answers only R7's first clause.
+  - Almeida: "an unbalanced panel of 875 stocks between January 1996 and December 2022" (Refinitiv Tick History), whose
+    selection rule is never stated.
+EVIDENCE:
+  - Babiak: re-fetched https://arxiv.org/pdf/2604.07870v1, sha256 equal to the catalog's. Page 6 has the sentence above.
+    No delisting or survivorship statement appears anywhere.
+  - Almeida: re-fetched https://livrepository.liverpool.ac.uk/3197192/1/TailRiskAndAssetPricesInTheShort_Accepted.pdf
+    (OpenAlex-listed accepted version, DOI 10.1093/rof/rfag014), sha256 equal to the catalog's. Page 13 has the sentence
+    above. The text holds no selection rule (only a robustness filter on small illiquid stocks); its hyperparameters are
+    fixed (gamma = -3). Table 3 Panel A (0.025, 0.205, 0.729 and 1.565; lambda-P 0.022, 0.004, 0.436 and 1.196) equals
+    the entries.
+  - scenarios.json, babiak_s2_unclear: 21|market-wide (20, 18) -> (19, 17); 42 (21, 19) -> (20, 18); 63 (11, 10) ->
+    (10, 9). No state changes.
+  - scenarios.json, alm26_s2_unclear:
+    - 5|market-wide: class 2 (3, 3) -> UNDETERMINED (2, 2).
+    - 3|market-wide: class 2 (3, 3) -> class 3 (6, 6).
+    - 1 and 2|market-wide: (5, 5) -> (4, 4).
+    - 10: (4, 4) -> (3, 3); 21, 42 and 63 each one fewer.
+  - With F5-3, F5-4 and F5-6 as well: scenario s2_four_major_plus_alm26, 23 of 24 cells determinable.
+FIX: grade both UNCLEAR under R7 (ii) and Q5, or record one reading for both, labeled post hoc, with both counts.
+  - Babiak: fixes.json F5-5a.
+  - Almeida: its two units carry identical text, so no unique span exists. Set S2 to UNCLEAR in both units of
+    p5s_oaw4297910699.json by hand, with the reason "R7 (ii) and Q5: the Hill estimator pools an 875-stock panel whose
+    selection rule is not stated, so the cross-section the input depends on is not shown to use data before each
+    forecast date (the result review of part 5, lane F5, F5-5; post hoc, PR-0.5)".
+  Almeida's change moves two cells' states.
+
+==================================================================================================================
+ID: F5-6
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw3046587362 (Iyke and Ho 2021), unit u1 S2 PASS; cat file
+  tmp/reeval/l1/cat/p5j_oaw3046587362.json lines 131-133. Effect iyke21-med29-r2hm-252d is counted in 63|market-wide
+  (class 3).
+DEFECT: The S2 reason, "lagged commodity returns from commodity prices, market observations before the forecast (R7
+  (i))", addresses only the lag. The model is Eq. (1), ER_t = alpha + beta CR_t-1 + delta dCR_t + e_t, whose first
+  difference dCR_t holds the same-period commodity return. The out-of-sample R2 is stated as the accuracy "of Eq. (1)
+  relative to Eq. (3)", and the source never shows dCR_t left out of the forecasts. R7: not shown is UNCLEAR.
+EVIDENCE: re-fetched https://pmc.ncbi.nlm.nih.gov/articles/PMC7395295/ (OpenAlex-listed PubMed Central copy, DOI
+  10.1016/j.frl.2020.101711). The bytes differ from the line's (HTML), and all 6 excerpts occur. Section 2.1 gives Eq. (1)
+  and "deals with persistency by including the first difference of CR"; section 3.3 says "we compare the predictive
+  accuracy of our model to the following historical average model ... OOS = 1 - MSE1/MSE0". The 29 listed values occur,
+  and their median, -0.0212, reproduces. scenarios.json, iyke21_s2_unclear: 63|market-wide keeps class 2 (11, 10) and
+  loses one class-3 listing.
+FIX: fixes.json F5-6 (UNCLEAR), post hoc; or record why the forecasts are read as excluding dCR_t.
+
+==================================================================================================================
+ID: F5-7
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw7242007994 (Liu, Rao and Dong 2026, CoSTER), effect cos-csi300-ric-4d, kinds
+  ["own-ticker"]; cat file tmp/reeval/l1/cat/p5k_oaw7242007994.json lines 107-110.
+DEFECT: The statistic is a daily cross-sectional RankIC of a cross-stock model on each stock's own Alpha158 features. The
+  catalog codes that design in both kinds: kc-median8-rankic-1d in part 5, and fk2018 and the part-4 entries the result
+  review's C4-2 aligned ("a specification enters every kind its predictors belong to", PR-2.2). Here it is own-ticker
+  only.
+EVIDENCE: re-fetched https://www.mdpi.com/2079-3197/14/12/309/pdf, sha256 equal to the catalog's. The kind_reason itself
+  says "rank its forward return across stocks". scenarios.json, cos_cross_sectional_too: 1, 2, 3, 5 and 10|cross-sectional
+  each gain this value (for example 1|cross-sectional (3, 3) -> (4, 4)). No state changes.
+FIX: fixes.json F5-7, post hoc; rebuild.
+
+==================================================================================================================
+ID: F5-8
+SEVERITY: MINOR
+LOCATION: same entry, cos-csi300-ric-4d: value 0.07502 (cat file line 119), value_text "seed-0 protocol (Table 3)".
+DEFECT: The counted value is CoSTER's seed-0 test RankIC from Table 3's "broad comparison". The source's registered
+  hypothesis H1 and its abstract compare "across ten paired training seeds", and seed 0 is also the seed used to choose
+  the sparsity level. Table 4 gives the ten-seed mean for CSI 300 as 0.06908 ± 0.00349. Of the two printed estimates for
+  the same specification, the entry counts the higher single draw without recording why.
+EVIDENCE: Table 4 (layout extraction, page 15): "CSI 300 CoSTER 0.05892 ± 0.00384 0.06908 ± 0.00349". Page 13: "Seed 0
+  on CSI 300 is also used to choose the sparsity level". scenarios.json, cos_ten_seed_mean: the listed R2 moves from
+  0.006169 to 0.005231 in 1, 2, 3, 5 and 10|own-ticker. No state changes.
+FIX: count the ten-seed mean (0.06908; excerpt "CSI 300 CoSTER 0.05892 ± 0.00384 0.06908 ± 0.00349" or Table 4's caption;
+  table_cells "0.06908 ± 0.00349"), or record why seed 0 is the headline; post hoc.
+
+==================================================================================================================
+ID: F5-9
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw7113755027 (Hidaka, Saito and Sakamoto, Osaka DP 21-08-Rev.), effect
+  hss23-base-med105-r2hm-21d, value -0.006, headline_reason "the paper's headline is the UK row; the entry records the
+  median over all 105 predictor-market pairs (R5, R11)"; cat file p5j_oaw7113755027.json lines 88 and 95.
+DEFECT: PR-2.2 counts "the source's headline out-of-sample specification, or the median over its reported specifications
+  if it names no headline". R11 does not replace a headline chosen after the results. It reads such a headline as
+  chosen after the results were seen, so PR-5.4's REFUTED condition widens its bounds. The entry names the UK row as the
+  headline (the title, "The Role of the UK", and the abstract) yet counts the median over all 105 pairs. Read the way
+  the catalog reads one predictor across many markets (sil17: the US return over ten markets, median), the UK row's
+  median over its 15 markets is -0.003.
+EVIDENCE: re-fetched https://www2.econ.osaka-u.ac.jp/econ_society/dp/2108R.pdf (the entry's URL identifier), sha256 equal
+  to the catalog's. Table 3 parsed (hss23_table3.json): 105 values, median -0.006 (the entry's value reproduces). UK row:
+  -0.003, 0.003, -0.010, -0.016, -0.045, -0.013, -0.067, 0.042, 0.053, -0.004, 0.030, 0.060, 0.045, -0.012, 0.089;
+  median -0.003. scenarios.json, hss23_uk_row_median: the listed value moves from -0.006 to -0.003 at 21 and 42|market-wide.
+  No state changes.
+FIX: count the UK row (median -0.003, or the source's own Mean column, 0.010, if the line reads a predictor's headline
+  as its mean over targets; state which), with R11's widening recorded for PR-5.4; post hoc.
+
+==================================================================================================================
+ID: F5-10
+SEVERITY: MINOR
+LOCATION: eight part-5 entries record their arXiv id only as a URL identifier (type "url"): oaw3175739105,
+  oaw4414809832, oaw4416232539, oaw4417115566, oaw7103882313, oaw7162025944, oaw7167892079 (counted in eight
+  market-wide cells) and oaw3034493169. verify_report.txt says, for example, "[oaw7167892079] I SKIP url
+  https://arxiv.org/abs/2607.08500: not an arXiv id or DOI ... nothing checked".
+DEFECT: PR-5.6: "a script resolves every arXiv id and DOI exactly and fails on a mismatch of title, first author or year".
+  These eight ids were never resolved; the line's note says the arXiv API failed during part 5. The first-page check
+  passes a truncated title as a prefix. Four recorded titles are incomplete:
+  - oaw7167892079 "Estimating the Stochastic Discount Factor from Option Prices and" (arXiv: "... and Predicting the
+    Equity Premium").
+  - oaw7103882313 "Quantile Predictions for Equity Premium using" (arXiv: "... Penalized Quantile Regression with
+    Consistent Variable Selection across Multiple Quantiles").
+  - oaw7162025944 "Continuous Timing Signals for" (arXiv: "... Growth-Defensive Style Allocation: Factor Attribution,
+    Risk Matching, and Out-of-Sample Evidence").
+  - oaw4417115566 lacks ": A Case Study on BIST100".
+  oaw4416232539 records 2025 (v4) where arXiv dates the id 2024 (v1). oaw3034493169's URL identifier has no title, first
+  author or year.
+EVIDENCE: out/url_arxiv_resolved.json (one arXiv API batch, export.arxiv.org). All eight ids resolve to the cataloged works
+  (same first author; titles equal where complete), so no identity is wrong. The re-fetched PDFs match the line's bytes.
+FIX: record each as {"type": "arxiv", "value": "<id>"} with the full title, first author and year, keep the URL beside,
+  and re-run verify over the whole catalog.
+
+==================================================================================================================
+ID: F5-11
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw4413866808 (step 1, S2: "the forecast horizon (the number of steps ahead) is never
+  stated"); its step-1 file tmp/reeval/l1/cat/p5a_oaw4413866808.json; additions_part5.json step1_moves (round 2's
+  added_in_step1; round 3's seeds_not_run_added "oaw4413866808 (backward, forward)").
+DEFECT: The source states its scheme: on daily data the models "are trained using a single-step prediction mechanism,
+  they are applied recursively for multistep forecasting over an extended horizon of approximately 5 years". So the
+  horizon is stated: single-step on daily data, evaluated recursively over about 1,260 sessions. protocol_part5.md P5-2's
+  S2 counts "the forecast's step in time" on data of a stated frequency as stated. Part 4's FT-HORIZON (a stated horizon
+  outside the tolerance) fits; S2's "never stated" does not. The source does not bear either way. The accounting moves:
+  round 2 gains an eligible (non-bearing) addition, and round 3 gains a seed not run.
+EVIDENCE: re-fetched https://ojs.bonviewpress.com/index.php/JCCE/article/download/5731/1552, sha256 equal to the
+  catalog's. Page 9: "The models employ daily data from December 12, 1980"; "Although the models are trained using a
+  single-step prediction mechanism, they are applied recursively for multistep forecasting over an extended horizon of
+  approximately 5 years." The other five S2 records and yan2025hstmamba state no horizon (searched; oaw7223175298's
+  "next-period" is on data whose frequency it never states).
+FIX: keep part 4's FT-HORIZON for oaw4413866808 (or catalog it with its stated horizon, not bearing), drop it from round 2's
+  step-1 additions and from round 3's seeds not run, and correct step1_moves and the note's Part 1.3; post hoc.
+
+==================================================================================================================
+ID: F5-12
+SEVERITY: NIT
+LOCATION: catalogue.json, source oaw3124029809 (Kellard, Nankervis and Papadimitriou 2006), effect kel06-med2-r2hm-21d,
+  value 0.0853, mapping "(h): computed exactly from the MSEs (or RMSEs)".
+DEFECT: The R2 is computed from RMSEs printed to two decimals (6.65 and 6.36), so it is exact only for the printed
+  figures. Their rounding interval puts R2 between 0.0825 and 0.0881. The entry records neither the interval nor that
+  the inputs are rounded.
+EVIDENCE: re-fetched http://repec.org/mmf2006/up.16857.1145727333.pdf (the entry's URL identifier), sha256 equal to the
+  catalog's. Table 3, full sample 1990:01-2004:10, Root Mean Square Error: prevailing mean 6.65, dividend-price ratio
+  model 6.36, dividend yield model 6.36. 1 - (6.36/6.65)^2 = 0.085316 (recompute.json); the interval is 1 - (6.365/6.645)^2
+  to 1 - (6.355/6.655)^2. Design and inputs hold: recursive estimation from 1975:02, "only then-available data".
+FIX: add to the mapping note "from RMSEs printed to two decimals; interval 0.0825 to 0.0881".
+
+==================================================================================================================
+ID: F5-13
+SEVERITY: NIT
+LOCATION: verify_report.txt lines 5586 ([oaw4312946116]) and 7094 ([oaw4365140906]): "doi ...: title, first author and year
+  match".
+DEFECT: Both Crossref records carry no author, and both identifiers record an empty first_author, so the first-author
+  comparison passes vacuously (empty equals empty). The first pages name He (Keren He) and Sami (Hasan M Sami).
+EVIDENCE: raw/_meta/crossref_10.25236_ajcis.2022.051215.json and crossref_10.34104_ajeit.023.063071.json (no "author"); the
+  re-fetched PDFs' page 1 (sha256 equal to the catalog's).
+FIX: record first_author from page 1 in both identifiers; have verify report "first author not in the registry: checked
+  against page 1" in place of a match.
+
+==================================================================================================================
+ID: F5-14
+SEVERITY: NIT
+LOCATION: catalogue.json, effects bm16-tech-med14-r2hm-21d (oaw2193665509) and ua22-tech-med14-r2hm-21d (oaw4308305283):
+  kinds ["own-ticker"]; liu-arma-r2hm-* (oaw7241987575): ["own-ticker", "market-wide"].
+DEFECT: All three forecast an index's return from that index's own past, yet only the SOX effects are also coded
+  market-wide (PR-2.2: market-wide is "predictors of the market's or an index's return").
+EVIDENCE: scenarios.json, index_tech_market_wide_too: no cell moves, because each source's macroeconomic unit is chosen
+  first at market-wide and fails S2.
+FIX: code like cases alike (both kinds), post hoc; no count moves.
+
+==================================================================================================================
+Set 3 (93 drawn by random.Random(20261211).sample(sorted(pool), 93) from 279; 92 re-fetched, and every excerpt of the 92
+occurs):
+kurisinkel2024 oaw2342047277 oaw2609521642 oaw2610570919 oaw2907261132 oaw2948842003 oaw2950843237 oaw2966123114
+oaw2977140623 oaw2990838508 oaw2997497843 oaw3015568951 oaw3026955511 oaw3052356208 oaw3107551118 oaw3115276530
+oaw3121577202 oaw3122943125 oaw3124194156 oaw3125210124 oaw3125324090 oaw3125343699 oaw3126479554 oaw3129107627
+oaw3149036107 oaw3172892456 oaw3175475299 oaw3183959511 oaw3202207894 oaw4226038403 oaw4291007905 oaw4311431117
+oaw4312946116 oaw4316039381 oaw4316496616 oaw4320917115 oaw4365140906 oaw4365935582 oaw4376646587 oaw4382491923
+oaw4384518871 oaw4385458056 oaw4385506464 oaw4386162289 oaw4388969047 oaw4399850177 oaw4400702902 oaw4400902176
+oaw4401063612 oaw4402136487 oaw4402340734 oaw4402670431 oaw4403303078 oaw4403928990 oaw4404369585 oaw4404754916
+oaw4405010097 oaw4405399017 oaw4406628021 oaw4407223634 oaw4407287578 oaw4409612982 oaw4409779945 oaw4410636586
+oaw4411921479 oaw4414535161 oaw4415240560 oaw4416346062 oaw4416688330 oaw4417009334 oaw4417024874 oaw4417115566
+oaw4417183366 oaw7117466052 oaw7124443300 oaw7126091356 oaw7128921727 oaw7140080376 oaw7147017119 oaw7162328295
+oaw7163998496 oaw7165120537 oaw7172199641 oaw7204606549 oaw7209521927 oaw7221467319 oaw7225174542 oaw7225337358
+oaw7239565207 oaw7241577656 oaw7242287369 oaw7248823791 oaw7250137013
+(oaw3129107627 is the one not re-fetched: TLS failure at its only route.)

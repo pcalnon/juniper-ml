@@ -2,8 +2,54 @@
 
 **Project**: juniper-ml (the reevaluation arc of juniper-recurrence's LMU equities skill study, line L1)
 **Author**: Paul Calnon
-**Created**: 2026-12-03 (UTC); part 2 2026-12-04 (UTC); part 3 2026-12-07 (UTC); part 4 2026-12-10 (UTC)
-**Status**: v0.10 -- PARTS 1 TO 4 of line L1's review, after part 4's result review (two lanes, F4 and C4, 2026-12-10;
+**Created**: 2026-12-03 (UTC); part 2 2026-12-04 (UTC); part 3 2026-12-07 (UTC); part 4 2026-12-10 (UTC); part 5 2026-12-11
+(UTC)
+**Status**: v0.12 -- PARTS 1 TO 5 of line L1's review, after part 5's result review (two lanes, F5 and C5, 2026-12-11;
+Validation record, "Result review, part 5"); v0.11's status, below, gives part 5's work as delivered. Lane F5 re-fetched
+167 of 168 sources from their identifiers alone and lane C5 re-derived every count from v1.3's text. The editor
+(`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`; every change post hoc, PR-0.5) coded an index's own past as
+the market-wide kind only, as `protocol.md` section 1 defines the kinds (C5-1: 56 part-5 effects); failed four units
+under R7 and Q5 (Lee and Chun, Babiak et al., Almeida et al., Iyke and Ho: S2 UNCLEAR); left nine hit rates unmapped
+whose always-up p0 the sources do not show to be the training data's constant (Q2: C5-6); graded Ito et al.'s S3 UNCLEAR
+(R8); put CoSTER in both kinds with its ten-seed mean; counted Hidaka et al.'s UK row; restored part 4's FT-HORIZON for
+one record whose horizon is stated; re-coded 2,962 of P5-S's title-level decisions, made by keyword rules without the
+title being read, as not screened (C5-2); and corrected the stopping rule's accounting (C5-3 to C5-5, C5-8). It kept
+Avino et al.'s S2 PASS (Table 5's note estimates the linearization constant recursively: F5-4 not adopted) and
+Kwiatkowski and Chudziak's class 0 (v1.3's words; the part-5 protocol's narrower large-cap sentence is listed for the
+Overtoad: F5-2). The catalog holds 754 review sources (331 added by part 5, 248 of them bearing on E5 or PES) and 10 Q6
+parameter sources; the verify script reports 8,175 checks, 0 FAIL, 0 UNVERIFIED and 86 SKIP. Under v1.3, PES_h,k is
+determinable in 20 of 24 cells (24 as part 5 delivered them): the cross-sectional kind at class 2 at every grid horizon;
+the market-wide kind at class 2 at h 1, 2, 10, 21, 42 and 63 and class 3 at h 3, UNDETERMINED at h 5; the own-ticker
+kind at class 2 at h 1, 2, 3, 5 and 10, UNDETERMINED at h 21, 42 and 63. PR-5.4 per grid horizon is unchanged: h 1 and
+2, 2 eligible values from 2 groups, none with a bound of the same statistic; h 3 to 10, 1 value, its one-sided lower
+bound above 0; h 21 and 42, 2 values from 2 groups, no bound; h 63, 1, no bound; no (O1) bound is eligible. PR-5.6's
+stopping rule is NOT MET (Part 1.3): a budget stop, the coverage stated as a limit, after which L5's pre-registration
+proceeds (v1.3 PR-0.7 (22)). The readings that move counts are listed for the Overtoad
+(`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`). No PES value and no E5 verdict is computed; the counts are
+determinability only.
+**v0.11's status** (2026-12-11, as part 5 delivered it, kept as a record): v0.11 -- PARTS 1 TO 5 of line L1's review. Part 5 (2026-12-11, from 12:14:50Z; brief
+`tmp/reeval/briefs/L1_PART5.md`) is the one bounded part the Overtoad ruled before L5's pre-registration ("Bounded part
+5, then L5", 2026-12-10T22:53:54Z); it is bound by the pre-registration's v1.3, which carries that ruling and the
+rulings on Q1 to Q6 (Q1 and Q2 adopted as their candidate A, Q3 to Q6 confirmed) and S1 to S10 (adopted as recommended),
+and by its own protocol, `protocol_part5.md`, written before any grade, build or screening change. The catalog as part
+4's result review edited it binds; part 4's counts as delivered stay a record. Step 1 applied v1.3's catalog changes
+before any part-5 record was screened (S1: two fixed rules and a portfolio sort cataloged; S2: seven claims-only entries
+whose horizon is never stated, the seventh found after step 1's rebuild, and `yan2025hstmamba` no longer bearing; Q6: 40
+effects coded "all US stocks" listed, 21 re-coded; S10: the ten missing all-citer counts logged): it moves no PES cell
+and no PR-5.4 row (Part 5). Four forks then took round 5, the kept records that can bear on E5 or PES, the seeds not
+run, NBER's retries and `lin2025chart` (Part 9). The catalog holds 755 review sources (332 added by part 5, 249 of them
+bearing on E5 or PES) and 10 Q6 parameter sources; the verify script reports 8,179 checks, 0 FAIL, 0 UNVERIFIED and 87
+SKIP. Under v1.3, PES_h,k is determinable in 24 of 24 cells (17 as part 4's result review left them): the own-ticker
+kind at class 2 at h 1, 2, 3, 5, 10, 21, 42 and 63; the cross-sectional kind at class 2 at h 1, 2, 3, 5, 10, 21, 42 and
+63; the market-wide kind at class 2 at h 1, 2, 3, 5, 10, 21, 42 and 63, so in every cell, each at class 2. PR-5.4 per
+grid horizon: h 1 and 2, 2 eligible values from 2 groups, 0 with a bound of the same statistic, 0 with a one-sided lower
+bound above 0 (0 as widened); h 3 to 10, 1 eligible value from 1 group, 1 with a bound of the same statistic, 1 with a
+one-sided lower bound above 0 (1 as widened); h 21 and 42, 2 eligible values from 2 groups, 0 with a bound of the same
+statistic, 0 with a one-sided lower bound above 0 (0 as widened); h 63, 1 eligible value from 1 group, 0 with a bound of
+the same statistic, 0 with a one-sided lower bound above 0 (0 as widened); no (O1) bound is eligible. PR-5.6's stopping
+rule is NOT MET (Part 1.3): a budget stop, with the coverage stated as a limit, after which L5's pre-registration
+proceeds (v1.3 PR-0.7 (22)). No PES value and no E5 verdict is computed; the counts are determinability only.
+**v0.10's status** (2026-12-10, after part 4's result review, kept as a record): v0.10 -- PARTS 1 TO 4 of line L1's review, after part 4's result review (two lanes, F4 and C4, 2026-12-10;
 Validation record, "Result review, part 4"). Part 4 (2026-12-10, from 14:49:58Z; brief `tmp/reeval/briefs/L1_PART4.md`)
 is bound by the pre-registration's v1.2 and by its own protocol, `protocol_part4.md`, written before any grade, build or
 screening change; v0.9's status, below, gives its work. The result review re-fetched 53 sources from their identifiers
@@ -138,6 +184,10 @@ search or fetch), cited as "the part-3 protocol", its rules as P3-1 to P3-9.
 `7c1b39ae4669ccf9e9ffc00a38ce0d91b62967e6211fc3b2f12d4afd9d4a279f`, recorded in `tmp/reeval/l1/LOG.md` at
 2026-12-10T14:58:07Z, before any part-4 grade, build rule, fetch tool or screening decision changed and before any
 part-4 search or fetch), cited as "the part-4 protocol", its rules as P4-1 to P4-8.
+**Part 5's protocol**: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part5.md` (sha256
+`b99631053ea4144beadbc53ff33a31a2380e048f4be4beb8f49701e25445233f`, recorded in `tmp/reeval/l1/LOG.md` at
+2026-12-11T12:22:11Z, before any part-5 grade, build rule, fetch tool or screening change and before any part-5
+search or fetch), cited as "the part-5 protocol", its rules as P5-1 to P5-8.
 **Study under reevaluation**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, cited as "the
 study".
 
@@ -211,6 +261,25 @@ script's backups, checks it against part 4's delivered `determinability.json`, a
 `SHA256SUMS`). The build gains the review's accounting fixes (C4-5, C4-6, C4-8 and F4-8: its header), and
 `additions_part4.json` gains `result_review_p4_changes`. The editor's working records are under
 `tmp/reeval/l1/editor_p4/` (`LOG.md`, `scenarios.txt`, `RULINGS_NEEDED.txt`).
+
+**Part 5's evidence** (2026-12-11): `protocol_part5.md` and `additions_part5.json` (every source part 5 added or edited,
+with the rule that decided it, step 1's moves, what part 5's additions move, and the Q6 record of the effects coded "all
+US stocks") join the outputs, and every output is rebuilt under v1.3's reading (v1.2's functions, which v1.3's rulings
+leave unchanged: Q1 to Q6 act through the catalog's coding and S1 to S10 through the bearing records, the full-text
+codes and the accounting; every label naming the version an output is computed under now says v1.3):
+`determinability.json` adds `part5_moves`, `step1_moves_part5` and `records_part4_as_edited` (part 4's counts as its
+result review edited them, with `review4_counts_both_ways`, carried verbatim); `prisma.json` counts part 5's queries
+apart, carries round 5 and the stopping rule with `coverage_limit_part5`, and keeps part 4's accounting beside
+(`stopping_rule_part4_as_edited`); `additions_part4.json` is part 4's record and is no longer rewritten. Scripts: part
+5's `util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_tools.py` (part 4's commands pointed at part 5's working files, the work
+lists, the offline triage view and S10's metadata query), `util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py` (step
+1's edits of existing entries: S2 and Q6) and `util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_snapshot_build.py` (step 1's
+trial builds on a snapshot of the build's inputs), and part 5's extensions of
+`util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py` and `util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py` (Part
+1.1). Part 5's working records are under `tmp/reeval/l1/part5/` (`CONVENTIONS_P5.txt`, `worklists.json`,
+`claims_registry.jsonl`, `fulltext_decisions.jsonl`, `not_retrieved.jsonl`, `STEP1_DONE.txt`, the snapshot and step 1's
+trial builds, and each process's directory with its `SUMMARY.txt`, `additions.jsonl`, `triage.tsv` and, for the
+snowballing processes, `rounds.json`).
 
 Every claim below names its catalog entry (`catalogue.json`, key in brackets, claim or effect id after the colon); the
 entry holds the verbatim excerpt, its PDF page and its section, table or equation. Only claims whose excerpt the
@@ -361,6 +430,17 @@ backed up once to `tmp/reeval/l1/editor_p4/backup/`) and `util/ad-hoc/2026-12-10
 (the counts both ways). The editor's tools sent no request: the edits and the verify run read the line's own extractions
 and cached identifier responses.
 
+**Part 5 (2026-12-11, from 12:14:50Z; brief `tmp/reeval/briefs/L1_PART5.md`).** Part 5 kept `protocol.md`,
+`protocol_part3.md` and `protocol_part4.md` unchanged and wrote `protocol_part5.md` (P5-1 to P5-8) before any change.
+The build reads part 5's working files beside part 4's, counts part 5's queries apart from 12:14:50Z, places each part-5
+addition as v1.3's S9 words it, takes the count of all citers that S10's metadata queries logged for the ten
+keyword-filtered sets that had none, states the coverage as a limit (`coverage_limit_part5`, P5-7), and writes
+`additions_part5.json`; its part-4 and part-3 comparisons leave part 5's entries out, so they keep reproducing their
+records; its labels name v1.3 through the version constant. `verify check` accepts `--dir part5`. Before part 5 wrote
+anything, a snapshot of the build's inputs was taken (2026-12-11T12:18:44Z); the extended build reproduces part 4's
+committed counts on it in every cell, PR-5.4 row and round field compared, and step 1's moves are that snapshot plus
+step 1's files alone (Part 5).
+
 ### 1.2 PRISMA 2020 flow counts (`prisma.json`)
 
 Part 2 counts the retrieval stage by report, not by fetch attempt: a second route to the same report, or a fetched file
@@ -369,18 +449,18 @@ the full-text stage the result review asked for (L1C-8). The Q6 parameter check'
 logged two, the OpenAlex queries by which its lane C2 found Kourtis et al. and the FEDS paper) and 10 sources are
 outside these counts (`prisma.json`, `q6_stream`).
 
-| Stage | Part 1 (2026-12-03) | Parts 1 and 2 | Parts 1 to 3 | Parts 1 to 4 |
-| --- | --- | --- | --- | --- |
-| Records identified by database searches and citation tracking | 318 (25 queries) | 1,988 (65 queries; part 2's 40 queries returned 1,670) | 7,163 (132 queries; part 3's 71 returned 5,175); 3 forward queries logged with no citer to screen | 31,024 (574 queries; part 4's 442 returned 23,861) |
-| Other methods | the 14 PDFs in `papers/` (`papers_disposition.md`); 16 of the plan's 22 named roots retrieved raw | the same 14 PDFs; 17 of the 22 roots retrieved raw (part 2 added Lehmann; Goyal, Welch and Zafirov, Rapach, Strauss and Zhou, and Jegadeesh were sought and not retrieved, as Clark and West and French and Roll were in part 1); the sources the result review named and part 1's kept keys never sought, sought by identifier | the same 14 PDFs; 19 of the 22 roots retrieved raw (part 3 added Goyal, Welch and Zafirov and Clark and West; Rapach, Strauss and Zhou (2010), Jegadeesh and French and Roll still not retrieved); item 2's 41 kept records and item 4's 29 reports sought again by identifier, and 11 kept round-2 records at P3-A's request | the same 14 PDFs; the plan's roots as part 3 left them; part 4's work lists sought by identifier (items 1 and 3 to 7) |
-| Duplicates removed before screening | 30 | 341 | 2,058 | 13,050 |
-| Records screened at title level | 288 | 1,647 (1,360 first screened in part 2) | 5,105 (3,466 first screened in part 3) | 17,973 (12,869 first screened in part 4) |
-| Excluded at screening (distinct records) | 243 | 1,515: off topic 683; no out-of-sample evaluation 369; not assessed by priority (E-PRIORITY) 169 (97 first decided in part 2); superseded 121; publication type 93; other asset class 58; duplicate 16; horizon 6 | 3,512: off topic 1,523; no out-of-sample evaluation 907; publication type 439; other asset class 377; superseded 197; horizon 46; duplicate 23. Apart, not exclusions: 133 reviews and surveys coded D-REVIEW (discovery only), and 58 records still holding E-PRIORITY (part 1: 58), not reached; part 2's 99 E-PRIORITY decisions were re-screened | 12,134: other asset class 1,172; duplicate 26; horizon 142; no out-of-sample evaluation 2,420; superseded 1,112; off topic 6,279; publication type 983. Apart, not exclusions: 440 reviews and surveys coded D-REVIEW, and 0 records still holding a budget code, not reached |
-| Kept for full-text assessment | 45 | 132 (85 first kept in part 2). 41 were never sought, not excluded on merit: 34 of round 2's and 6 of the priority-2 searches' kept records the budget did not reach, and Andersen and Bollerslev (1998), left to the Q6 check and closed at its publisher (`kept_at_screening_never_sought`; one of the 34, Andersen, Bollerslev and Meddahi 2005, was sought by part A and not retrieved: Part 8) | 1,402 (1,167 first kept in part 3); 1,142 never sought, not excluded on merit (`kept_at_screening_never_sought`): the rounds' unread kept records (Part 1.3) | 5,399 (3,942 first kept in part 4); 4,545 never sought, not excluded on merit (`kept_at_screening_never_sought`; Part 1.3 by round), and 6 resolved in full text as the same report as a cataloged source (FT-DUP 5, FT-SUPERSEDED 1; as part 4 delivered it, 4,551 never sought: the result review's C4-5) |
-| Reports sought / retrieved raw / not retrieved | 62 / 56 / 6 (by fetch key) | 124 / 94 / 30 (by report). For 25 the routes tried are recorded (`not_retrieved.jsonl`): none served the report without SSRN, a login or a challenge page, except Dangl and Halling's open copy, which failed TLS verification and was not bypassed. Four failed on their one attempt (HTTP 403 twice, a read timeout, a DNS failure). One, a PhD thesis, was seen only through its repository landing page | 296 / 206 / 90 (by report); the routes tried for each in part 2's and part 3's `not_retrieved.jsonl`: SSRN only, closed publishers, logins, challenge pages, refusals (HTTP 401, 403, 404, 500), a TLS failure not bypassed, a timeout, a DNS failure | 902 / 511 / 391 (by report); the routes tried for each in parts 2 to 4's `not_retrieved.jsonl` |
-| Reports assessed in full text | 39 cataloged; 17 retrieved and not assessed | 94: 89 cataloged; 5 excluded with reasons (FT-TOPIC 5: four reviews and a copy of a seed-corpus PDF dispositioned OUT); none retrieved and left unassessed. Part 2 had excluded the thesis as FT-TYPE from its landing page (`tobek2019_landing`) and counted that page as a retrieved report; the result review counts it as it counts the four other landing pages and the slide summary, as retrieving nothing (C2-9) | 183 cataloged; 16 excluded with reasons (FT-ASSET 2, FT-NOOOS 11, FT-TOPIC 2, FT-TYPE 1); 5 reviews coded discovery only (FT-REVIEW); 2 retrieved and not assessed (2 unreadable scans) | 423 cataloged; 64 excluded with reasons (FT-ASSET 9, FT-HORIZON 9, FT-NOOOS 37, FT-REVIEW 1, FT-TOPIC 6, FT-TYPE 2); 7 reviews coded discovery only (FT-REVIEW); 17 retrieved and not assessed |
-| Sources screened by RQ9 (PR-5.2) / passing | 10 / 3 | 41 / 12 graded per source, the reading now applied to every source (23 graded per claim; 16 under part 2's mixed grades: Parts 5 and 7) | 108 in 133 units under v1.1's per-unit reading, 36 units passing: 28 sources pass in every unit, 6 in some (as part 3 delivered it, 40 units, 31 and 6: the result review's C3-1 to C3-3 fail four units; part 2's two readings kept as records) | 347 in 386 units under v1.2's per-unit reading, 70 units passing: 60 sources pass in every unit, 7 in some (as part 4 delivered it, 74 units, 64 and 7: the result review's C4-1, F4-2, C4-4 and F4-6 fail four units) |
-| Effects cataloged / mapped by PR-2.3 | 11 / 1 | 38 / 19 | 97 / 63 values (4 computed from reported losses, ruling (h): Mandal's, Welch and Goyal's, and Wang's two, which the result review's F3-1 mapped; as part 3 delivered it, 61 values, 2 computed), and 1 (O1) lower bound counted apart | 308 / 118 values (6 computed from reported losses), and 1 (O1) lower bound(s) counted apart |
+| Stage | Part 1 (2026-12-03) | Parts 1 and 2 | Parts 1 to 3 | Parts 1 to 4 | Parts 1 to 5 |
+| --- | --- | --- | --- | --- | --- |
+| Records identified by database searches and citation tracking | 318 (25 queries) | 1,988 (65 queries; part 2's 40 queries returned 1,670) | 7,163 (132 queries; part 3's 71 returned 5,175); 3 forward queries logged with no citer to screen | 31,024 (574 queries; part 4's 442 returned 23,861) | 55,055 (994 queries; part 5's 420 returned 24,031) |
+| Other methods | the 14 PDFs in `papers/` (`papers_disposition.md`); 16 of the plan's 22 named roots retrieved raw | the same 14 PDFs; 17 of the 22 roots retrieved raw (part 2 added Lehmann; Goyal, Welch and Zafirov, Rapach, Strauss and Zhou, and Jegadeesh were sought and not retrieved, as Clark and West and French and Roll were in part 1); the sources the result review named and part 1's kept keys never sought, sought by identifier | the same 14 PDFs; 19 of the 22 roots retrieved raw (part 3 added Goyal, Welch and Zafirov and Clark and West; Rapach, Strauss and Zhou (2010), Jegadeesh and French and Roll still not retrieved); item 2's 41 kept records and item 4's 29 reports sought again by identifier, and 11 kept round-2 records at P3-A's request | the same 14 PDFs; the plan's roots as part 3 left them; part 4's work lists sought by identifier (items 1 and 3 to 7) | the same 14 PDFs; the plan's roots as part 4 left them; part 5's work lists sought by identifier (kept records never sought, NBER's retries, `lin2025chart`) |
+| Duplicates removed before screening | 30 | 341 | 2,058 | 13,050 | 25,679 |
+| Records screened at title level | 288 | 1,647 (1,360 first screened in part 2) | 5,105 (3,466 first screened in part 3) | 17,973 (12,869 first screened in part 4) | 26,776 (11,403 first screened in part 5; 2,599 more records were coded at title level without being read, so not screened: the result review's C5-2, Part 1.3) |
+| Excluded at screening (distinct records) | 243 | 1,515: off topic 683; no out-of-sample evaluation 369; not assessed by priority (E-PRIORITY) 169 (97 first decided in part 2); superseded 121; publication type 93; other asset class 58; duplicate 16; horizon 6 | 3,512: off topic 1,523; no out-of-sample evaluation 907; publication type 439; other asset class 377; superseded 197; horizon 46; duplicate 23. Apart, not exclusions: 133 reviews and surveys coded D-REVIEW (discovery only), and 58 records still holding E-PRIORITY (part 1: 58), not reached; part 2's 99 E-PRIORITY decisions were re-screened | 12,134: other asset class 1,172; duplicate 26; horizon 142; no out-of-sample evaluation 2,420; superseded 1,112; off topic 6,279; publication type 983. Apart, not exclusions: 440 reviews and surveys coded D-REVIEW, and 0 records still holding a budget code, not reached | 17,479: E-ASSET 2,139; E-DUP 26; E-HORIZON 182; E-NOOOS 3,975; E-SUPERSEDED 1,118; E-TOPIC 8,913; E-TYPE 1,126 (as part 5 delivered it, 20,078 with E-TOPIC 11,512: the result review's C5-2 re-coded P5-S's unread rule codes not screened). Apart, not exclusions: 673 reviews and surveys coded D-REVIEW, and 0 records still holding a budget code |
+| Kept for full-text assessment | 45 | 132 (85 first kept in part 2). 41 were never sought, not excluded on merit: 34 of round 2's and 6 of the priority-2 searches' kept records the budget did not reach, and Andersen and Bollerslev (1998), left to the Q6 check and closed at its publisher (`kept_at_screening_never_sought`; one of the 34, Andersen, Bollerslev and Meddahi 2005, was sought by part A and not retrieved: Part 8) | 1,402 (1,167 first kept in part 3); 1,142 never sought, not excluded on merit (`kept_at_screening_never_sought`): the rounds' unread kept records (Part 1.3) | 5,399 (3,942 first kept in part 4); 4,545 never sought, not excluded on merit (`kept_at_screening_never_sought`; Part 1.3 by round), and 6 resolved in full text as the same report as a cataloged source (FT-DUP 5, FT-SUPERSEDED 1; as part 4 delivered it, 4,551 never sought: the result review's C4-5) | 8,624 (3,225 first kept in part 5); 6,890 never sought, not excluded on merit (`kept_at_screening_never_sought`; Part 1.3 by round), and 8 resolved in full text as the same report as a cataloged source |
+| Reports sought / retrieved raw / not retrieved | 62 / 56 / 6 (by fetch key) | 124 / 94 / 30 (by report). For 25 the routes tried are recorded (`not_retrieved.jsonl`): none served the report without SSRN, a login or a challenge page, except Dangl and Halling's open copy, which failed TLS verification and was not bypassed. Four failed on their one attempt (HTTP 403 twice, a read timeout, a DNS failure). One, a PhD thesis, was seen only through its repository landing page | 296 / 206 / 90 (by report); the routes tried for each in part 2's and part 3's `not_retrieved.jsonl`: SSRN only, closed publishers, logins, challenge pages, refusals (HTTP 401, 403, 404, 500), a TLS failure not bypassed, a timeout, a DNS failure | 902 / 511 / 391 (by report); the routes tried for each in parts 2 to 4's `not_retrieved.jsonl` | 1,800 / 953 / 847 (by report); the routes tried for each in parts 2 to 5's `not_retrieved.jsonl` |
+| Reports assessed in full text | 39 cataloged; 17 retrieved and not assessed | 94: 89 cataloged; 5 excluded with reasons (FT-TOPIC 5: four reviews and a copy of a seed-corpus PDF dispositioned OUT); none retrieved and left unassessed. Part 2 had excluded the thesis as FT-TYPE from its landing page (`tobek2019_landing`) and counted that page as a retrieved report; the result review counts it as it counts the four other landing pages and the slide summary, as retrieving nothing (C2-9) | 183 cataloged; 16 excluded with reasons (FT-ASSET 2, FT-NOOOS 11, FT-TOPIC 2, FT-TYPE 1); 5 reviews coded discovery only (FT-REVIEW); 2 retrieved and not assessed (2 unreadable scans) | 423 cataloged; 64 excluded with reasons (FT-ASSET 9, FT-HORIZON 9, FT-NOOOS 37, FT-REVIEW 1, FT-TOPIC 6, FT-TYPE 2); 7 reviews coded discovery only (FT-REVIEW); 17 retrieved and not assessed | 754 cataloged (755 as part 5 delivered it: the result review's F5-11 restored one FT-HORIZON); 139 excluded with reasons (FT-ASSET 16, FT-HORIZON 10, FT-NOOOS 78, FT-REVIEW 2, FT-SUPERSEDED 1, FT-TOPIC 21, FT-TYPE 11); 12 reviews coded discovery only (FT-REVIEW); 48 retrieved and not assessed |
+| Sources screened by RQ9 (PR-5.2) / passing | 10 / 3 | 41 / 12 graded per source, the reading now applied to every source (23 graded per claim; 16 under part 2's mixed grades: Parts 5 and 7) | 108 in 133 units under v1.1's per-unit reading, 36 units passing: 28 sources pass in every unit, 6 in some (as part 3 delivered it, 40 units, 31 and 6: the result review's C3-1 to C3-3 fail four units; part 2's two readings kept as records) | 347 in 386 units under v1.2's per-unit reading, 70 units passing: 60 sources pass in every unit, 7 in some (as part 4 delivered it, 74 units, 64 and 7: the result review's C4-1, F4-2, C4-4 and F4-6 fail four units) | 578 in 648 units under v1.3's per-unit reading, 113 units passing: 99 sources pass in every unit, 11 in some (as part 5 delivered it, 117 units, 102 and 11: the result review's F5-3, F5-5 and F5-6 fail five units and its F5-1 passes one) |
+| Effects cataloged / mapped by PR-2.3 | 11 / 1 | 38 / 19 | 97 / 63 values (4 computed from reported losses, ruling (h): Mandal's, Welch and Goyal's, and Wang's two, which the result review's F3-1 mapped; as part 3 delivered it, 61 values, 2 computed), and 1 (O1) lower bound counted apart | 308 / 118 values (6 computed from reported losses), and 1 (O1) lower bound(s) counted apart | 672 / 249 values (15 computed from reported losses; 258 as part 5 delivered it: the result review's C5-6 leaves nine hit rates unmapped), and 1 (O1) lower bound(s) counted apart |
 
 Part 1's column gives the counts part 1 reported on 2026-12-03. With the title normalization fixed at landing
 (Validation record, "Landing edits"), one of its pairs (TFDNet) is a duplicate too, so 287 of the 1,647 records were
@@ -409,6 +489,13 @@ text and logged 39 not retrieved; none is still kept and never sought. Part 1's 
 re-screened under the proper codes by P4-S (74 records: D-REVIEW 9, E-NOOOS 7, E-TOPIC 2, kept 56). Reviews and surveys
 coded D-REVIEW at title level are counted apart (440 records), as are the records still holding a budget code (0), not
 reached.
+
+**Part 5's accounting** (`prisma.json`; the part-5 protocol's P5-4 and P5-5). Part 5 assigned no budget code: a record
+it could not reach stays kept and never sought, and its round incomplete. Step 1 re-coded part 4's full-text exclusions
+that v1.3 reads otherwise: two FT-NOOOS records cataloged under S1 (and a third, left not assessed by part 4,
+cataloged), and six FT-HORIZON records cataloged with their claims only under S2 (FT-HORIZON now means a stated horizon
+outside every tolerance). The kept records never sought were triaged by title and saved abstract (T1a, T1, T2, T3: an
+order of work, never an exclusion; Part 1.3 counts them by class).
 
 ### 1.3 Snowballing and the stopping rule
 
@@ -538,6 +625,59 @@ follow P4-5 (c): six records kept at title level and resolved in full text as th
 `screening.kept_records_resolved_as_duplicates_at_full_text`): round 2's count falls to 1,388, round 3's to 1,035 and
 round 4's to 1,991. Round 1's seed check is folded into round 2's: the build counts the plan's retrieved roots as round
 2's seeds, so round 1 shows 0 of 0 (C4-9). PR-5.6's state is NOT MET either way.
+
+**Part 5 (P5-A's step 1, P5-R, P5-J, P5-K and P5-S; the round queries in `tmp/reeval/l1/part5/*/rounds.json`, copied
+into `prisma.json` as `snowballing_rounds.part5`), accounted as v1.3's PR-5.6 words it.** The Overtoad's rulings of
+2026-12-10T22:53:54Z on S1 to S10 (each adopted as recommended, post hoc: PR-0.5) are v1.3's text: a rule fixed before
+the evaluation data is an out-of-sample evaluation (S1, PR-5.1), a horizon never stated does not bear (S2), an equity
+return target includes a price at a future date or a high or low over a window (S3) and must be shown by the source
+(S8), an intraday horizon converts at the regular session (S4), a record and an addition belong to the round of the
+earliest round query that returned them (S5, S9), round n + 1 snowballs from every source cataloged from round n's
+records, a review backward only (S6), screened citers are distinct ids (S7), the build's post hoc corrections and the
+review's C4-5 stand (S9), and a keyword-filtered set counts toward completeness within its filters only with its count
+of all citers logged (S10). They confirm part 4's accounting (the part-5 protocol's P5-2 cites the P4-n each confirms).
+Step 1 logged the ten missing all-citer counts (S10; one OpenAlex metadata query per set, at 12:26:34Z to 12:26:43Z,
+later than the sets' own queries, so each outside-filter count is computed from counts taken at two times): round 1 0 to
+7,657, round 2 23,791 to 35,261, round 4 728 to 903 as summed per set (a seed work with two filtered sets counted
+once: round 1 7,379 and round 2 30,132, the result review's C5-4), each computed from counts taken at two times, so
+an approximation, not an exact count. Step 1's other changes moved eligible additions
+(round 1 60 to 61, round 2 172 to 177, round 3 104 to 107, round 4 5 to 5), bearing additions (round 1 57 to 57, round 2
+144 to 144, round 3 102 to 104, round 4 4 to 4: the momentum-trend grid in, `yan2025hstmamba` out, in round 2) and seeds
+not run (round 1 0 to 0, round 2 50 to 51, round 3 109 to 114, round 4 17 to 20). Round 5 ran from round 4's additions as counted after step 1 (the same five). The result review (2026-12-11; every
+change post hoc, PR-0.5) then took the momentum-trend grid out of the bearing count (its parameters are withheld, so
+P5-2's S1 does not read it out of sample: C5-7) and restored part 4's FT-HORIZON for `oaw4413866808`, whose horizon is
+stated (F5-11): round 2's additions fall from 280 to 279 and its bearing ones from 243 to 242. Per round, after part 5
+and its result review (`prisma.json`, `stopping_rule.rounds`; an addition's bearing by the ONE function; "complete"
+gives every reason a round is not; the citers outside the filters count each seed work once, C5-4, and are labeled where
+part 5's late all-citer counts enter them, C5-3):
+
+| Round | queries | kept records | kept, never sought | budget-coded | in-filter citers never screened | citers outside the filters | seeds not run (of needed) | additions (bearing) | of them part 5's (bearing) | complete |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 11 | 212 | 103 | 0 | 0 | 7,379 (in part counts taken at two times; 4 filtered sets of 3 seed works) | 0 (of 0) | 68 (63) | 8 (6) | no (103 kept records never sought; 3 kept records retrieved and not assessed in full text) |
+| 2 | 205 | 2,637 | 1,987 | 0 | 0 | 31,969 (in part counts taken at two times; 19 filtered sets of 18 seed works) | 7 (of 87) | 279 (242) | 107 (99) | no (1987 kept records never sought; 22 kept records retrieved and not assessed in full text; 543 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 7 seeds not run in every direction) |
+| 3 | 473 | 3,330 | 2,803 | 0 | 0 | 29,263 (exact; 32 filtered sets) | 103 (of 279) | 167 (138) | 63 (36) | no (2803 kept records never sought; 15 kept records retrieved and not assessed in full text; 1935 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 103 seeds not run in every direction) |
+| 4 | 225 | 2,185 | 1,890 | 0 | 0 | 903 (in part counts taken at two times; 7 filtered sets) | 60 (of 167) | 90 (66) | 85 (62) | no (1890 kept records never sought; 7 kept records retrieved and not assessed in full text; 121 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 60 seeds not run in every direction) |
+| 5 | 35 | 235 | 99 | 0 | 0 | 0 (exact; 0 filtered sets) | 73 (of 90) | 68 (45) | 68 (45) | no (99 kept records never sought; 73 seeds not run in every direction) |
+
+**PR-5.6's rule is NOT MET**: no two consecutive rounds are complete, or complete within their stated keyword filters,
+while adding no source bearing on E5 or PES. **The coverage, stated as a limit** (the part-5 protocol's P5-7;
+`prisma.json`, `stopping_rule.coverage_limit_part5`): per round, the records kept and never sought (with how part 5
+triaged them: an order of work, never an exclusion; "not triaged" counts the kept records no part-5 triage file
+classed), the records coded at title level without being read (the result review's C5-2), the kept records retrieved and not
+assessed (C5-5; those a fork stopped for budget in brackets), the reports sought and not retrieved (C5-5), the seeds not
+run in every direction, and the citers outside the keyword filters as counted (each seed work once):
+
+| Round | kept, never sought (by triage class) | coded at title level without being read (not screened) | retrieved, not assessed (of them for budget) | sought, not retrieved | seeds not run | citers outside the filters | complete |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 103 (T1 16, T2 69, T3 18) | 0 | 3 (3) | 18 | 0 | 7,379 (in part counts taken at two times; 4 filtered sets of 3 seed works) | no (103 kept records never sought; 3 kept records retrieved and not assessed in full text) |
+| 2 | 1,987 (T1 300, T2 955, T3 715, not triaged 17) | 543 | 22 (6) | 278 | 7 | 31,969 (in part counts taken at two times; 19 filtered sets of 18 seed works) | no (1987 kept records never sought; 22 kept records retrieved and not assessed in full text; 543 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 7 seeds not run in every direction) |
+| 3 | 2,803 (T1 147, T2 1,293, T3 1,317, not triaged 46) | 1,935 | 15 (2) | 287 | 103 | 29,263 (exact; 32 filtered sets) | no (2803 kept records never sought; 15 kept records retrieved and not assessed in full text; 1935 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 103 seeds not run in every direction) |
+| 4 | 1,890 (T1 9, T2 1,341, T3 533, not triaged 7) | 121 | 7 (5) | 177 | 60 | 903 (in part counts taken at two times; 7 filtered sets) | no (1890 kept records never sought; 7 kept records retrieved and not assessed in full text; 121 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 60 seeds not run in every direction) |
+| 5 | 99 (T1 82, T2 10, T3 7) | 0 | 0 (0) | 42 | 73 | 0 (exact; 0 filtered sets) | no (99 kept records never sought; 73 seeds not run in every direction) |
+
+Plus 8 records kept only by database searches (T2 4, T3 4), and 847 reports sought and not retrieved (Part 8) (802 of them placed in rounds 1 to 5 as the table gives them, 45 in no round). Coded E-TOPIC at title level without being read, so not screened at title level as PR-5.6 asks: P5-S's keyword rules A and B, which no protocol fixed before they ran and which changed after titles were read, coded 2,735 decisions unread; the result review re-coded 2,962 decisions on 2,673 OpenAlex records not screened (`tmp/reeval/l1/editor_p5/rescreen_review5.jsonl`; every P5-S decision on a record that carries an unread rule decision, is kept by no screen and is decided by no other process), and the build, counting a record once after its duplicate detection, finds 2,599 (round 2 543, round 3 1,935, round 4 121; C5-2; P5-S's random audit of 120 rule-B decisions re-kept 6, 5.0%, 95% interval 2.3% to 10.5%, `tmp/reeval/l1/part5/P5-S/audit_b2.txt`). Retrieved and not assessed: 48 kept records over parts 1 to 5 (21 of them part 5's, 16 of the 48 stopped for budget; one, a landing page, in no round), each leaving its round incomplete as a record never sought does (C5-5). Not started: round 6 and every later round. E-BUDGET (or E-PRIORITY) would leave its round incomplete; part 5 assigned neither code: a record it did not reach stays kept and never sought, and a retrieved report a fork did not finish is retrieved and not assessed, each leaving its round incomplete the same way. This
+is a budget stop, never the rule met: L5's pre-registration proceeds with this coverage as its limit (v1.3 PR-0.7 (22);
+the ruling of 2026-12-10T22:53:54Z).
 
 ---
 
@@ -1413,6 +1553,954 @@ in `catalogue.json`.
 
 ---
 
+### Part 5's additions (331 sources; `additions_part5.json`)
+
+Each entry: its RQs, catalog name and citation, the process that cataloged it (P5-A for step 1's re-codings under v1.3's
+S1 and S2), the round the build counts it in (v1.3's S9; where the stem recorded another, that one beside it: Part 1.3),
+whether it bears on E5 or PES under v1.3's definition (P4-5 (a) as S2, S3, S4 and S8 word it), and its screen result
+under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts are in `catalogue.json`.
+
+- *RQ4.* `borisovna2025` Gribanova, E., Gerasimov, R. and Viktorenko, E. (2025). Application of Inverse Optimization
+    Algorithms in Neural Network Models for Short-Term Stock Price Forecasting. Big Data and Cognitive Computing 9(9),
+    235.; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `chuang2025news` Chuang, H.-M., He, H.-C. and Hu, M.-C. (2025). Chinese Financial News Analysis for Sentiment
+    and Stock Prediction: A Comparative Framework with Language Models. Big Data and Cognitive Computing 9(10), 263.;
+    P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `kurisinkel2024` Kurisinkel, L. J., Mishra, P. and Zhang, Y. (2024). Text2TimeSeries: Enhancing Financial
+    Forecasting through Time Series Prediction Updates with Event-Driven Insights from Large Language Models.
+    arXiv:2407.03689.; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw1505940993` Schrimpf, A. (2010). International stock return predictability under model uncertainty.
+    Journal of International Money and Finance 29(7), 1256-1282.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw1562996097` Chronopoulos, D. K., Papadimitriou, F. I., & Vlastakis, N. (2018). Information demand and
+    stock return predictability. Journal of International Money and Finance 80, 59-74.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4, RQ5.* `oaw1685160399` Lin, C.-C. (2015). Asia-Pacific stock return predictability and market information flows.
+    Emerging Markets Finance and Trade 51(3), 658-671.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw1918540025` Skuza, M. and Romanowski, A. (2015). Sentiment Analysis of Twitter Data within Big Data
+    Distributed Environment for Stock Prediction. Proceedings of the Federated Conference on Computer Science and
+    Information Systems (FedCSIS 2015), Annals of Computer Science and Information Systems 5, 1349-1354.; P5-R, round 5,
+    does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw1930654410` Bai, J. (2010). Equity premium predictions with adaptive macro indexes. Federal Reserve
+    Bank of New York Staff Report No. 475.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw1990857600` Gupta, R., Hammoudeh, S., Modise, M. P., & Nguyen, D. K. (2014). Can economic uncertainty,
+    financial stress and consumer sentiments predict U.S. equity premium? Journal of International Financial Markets,
+    Institutions and Money 33, 367-378.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw2011287014` Aiolfi, M. and Favero, C. A. (2005). Model uncertainty, thick modelling and the
+    predictability of stock returns. Journal of Forecasting 24(4), 233-254 (read as IGIER Working Paper 221, Universita
+    Bocconi, July 2002).; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2033466599` Gupta, R. and Modise, M. P. (2013). Macroeconomic Variables and South African Stock Return
+    Predictability. Economic Modelling 30, 612-622.; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2140433784` Hillebrand, E., Lee, T.-H., & Medeiros, M. C. (2014). Bagging constrained equity premium
+    predictors. In N. Haldrup, M. Meitz, & P. Saikkonen (Eds.), Essays in Nonlinear Time Series Econometrics (pp.
+    330-356). Oxford University Press.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2143409751` Lee, T.-H., Tu, Y., & Ullah, A. (2015). Forecasting equity premium: Global historical
+    average versus local historical average and constraints. Journal of Business & Economic Statistics 33(3), 393-402.;
+    P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2148875370` Guo, H., & Savickas, R. (2006). Understanding stock return predictability. Federal Reserve
+    Bank of St. Louis Working Paper 2006-019B.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2163952404` Söderlind, P. (2010). Predicting stock price movements: regressions versus economists. Applied
+    Economics Letters 17(9), 869-874 (read as University of St. Gallen Discussion Paper 2007-23).; P5-J, round 2, bears on
+    E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2193665509` Baetje, F., & Menkhoff, L. (2016). Equity premium prediction: Are economic and technical
+    indicators unstable? International Journal of Forecasting 32(4), 1193-1207.; P5-J, round 2, bears on E5 or PES; screen
+    MIXED: u1 FAIL (S1 or S2 not PASS); u2 PASS; u3 FAIL (S1 or S2 not PASS).
+- *RQ4, RQ5.* `oaw2202287205` Bätje, F., & Menkhoff, L. (2013). Macro determinants of U.S. stock market risk premia in
+    bull and bear markets. Diskussionsbeitrag No. 520, School of Economics and Management, Leibniz Universität Hannover.;
+    P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2250964698` Lee, H., Surdeanu, M., MacCartney, B. and Jurafsky, D. (2014). On the Importance of Text
+    Analysis for Stock Price Prediction. Proceedings of the Ninth International Conference on Language Resources and
+    Evaluation (LREC 2014), 1170-1175.; P5-R, round 5, bears on E5 or PES; screen PASS.
+- *RQ4, RQ9.* `oaw2310081078` Gupta, R., Modise, M. P., & Uwilingiye, J. (2016). Out-of-Sample Equity Premium
+    Predictability in South Africa: Evidence from a Large Number of Predictors. Emerging Markets Finance and Trade 52(8),
+    1935-1955.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2342047277` Gupta, R., Majumdar, A., & Wohar, M. E. (2017). The role of current account balance in
+    forecasting the US equity premium: Evidence from a quantile predictive regression approach. Open Economies Review
+    28(1), 47-59.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2399785704` Thomadakis, A. (2016). Do Combination Forecasts Outperform the Historical Average? Economic and
+    Statistical Evidence. MPRA Paper No. 71589, University of Warwick working paper.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw2566921287` Chin, C.-L., Jais, M., Balia, S. S., Ahmad, A. C. and Abidin, A. Z. (2016). Candlestick
+    Charting and Trading Volume: Evidence from Bursa Malaysia. International Review of Management and Marketing 6(S8),
+    153-165.; P5-K, round 3, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw2590819004` Bätje, F., & Menkhoff, L. (2016). Predicting the equity premium via its components.
+    Beiträge zur Jahrestagung des Vereins für Socialpolitik 2016, Session Empirical Finance II, No. E12-V2.; P5-J, round
+    2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2609521642` Bharathi, S. and Geetha, A. (2017). Sentiment Analysis for Effective Stock Market Prediction.
+    International Journal of Intelligent Engineering and Systems 10(3), 146-154.; P5-R, round 5, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw2610570919` Hsu, A., Palomino, F., & Qian, C. (2017). The Decline in Asset Return Predictability and
+    Macroeconomic Volatility. Finance and Economics Discussion Series 2017-050. Washington: Board of Governors of the
+    Federal Reserve System.; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw2734777338` Bao, W., Yue, J. and Rao, Y. (2017). A deep learning framework for financial time series using
+    stacked autoencoders and long-short term memory. PLoS ONE 12(7), e0180944.; P5-K, round 3, bears on E5 or PES; screen
+    FAIL.
+- *RQ4, RQ5.* `oaw2767764109` Zhu, M., Chen, R., Du, K., & Wang, Y.-G. (2018). Dividend growth and equity premium
+    predictability. International Review of Economics & Finance 56, 125-137.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4, RQ5.* `oaw2768095610` Hollstein, F., Prokopczuk, M., Tharann, B., & Wese Simen, C. (2019). Predicting the equity
+    market with option-implied variables. The European Journal of Finance 25(10), 937-965.; P5-J, round 2, bears on E5 or
+    PES; screen PASS.
+- *RQ4, RQ5.* `oaw2774823108` Gruener, A., & Finke, C. (2018). Lead-lag relationships in international stock markets
+    revisited: Are they exploitable? International Journal of Financial Research 9(1), 8-30.; P5-J, round 2, bears on E5
+    or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2791387620` Ferreira, F. F., Silva, A. C., & Yen, J.-Y. (2018). Detailed study of a moving average
+    trading rule. Quantitative Finance 18(9), 1599-1617.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw2794265711` Vincent, K., Hsu, Y.-C., & Lin, H.-W. W. (2018). Analyzing the Performance of Multifactor
+    Investment Strategies under a Multiple Testing Framework. The Journal of Portfolio Management 44(4), 113 (read as IEAS
+    Working Paper 17-A001, Academia Sinica).; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2794757410` Matsubara, T., Akita, R. and Uehara, K. (2018). Stock Price Prediction by Deep Neural
+    Generative Model of News Articles. IEICE Transactions on Information and Systems E101.D(4), 901-908.; P5-K, round 4,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2804654044` Tealab, A., Hefny, H. and Badr, A. (2018). Short-Term Stock Market Fuzzy Trading System with
+    Fuzzy Capital Management. International Journal of Intelligent Engineering and Systems 11(3), 49-59.; P5-K, round 4,
+    does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw2890524355` Nayak, S. C. and Misra, B. B. (2018). Estimating stock closing indices using a GA-weighted
+    condensed polynomial neural network. Financial Innovation 4, 21.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2892861093` Chang, C.-L., Ilomäki, J., Laurila, H., & McAleer, M. (2018). Long run returns
+    predictability and volatility with moving averages. Risks 6(4), 105.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw2901138302` Liu, H. (2018). Leveraging Financial News for Stock Trend Prediction with Attention-Based
+    Recurrent Neural Network. arXiv 1811.06173.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2907029474` Rundo, F., Trenta, F., Di Stallo, A. L. and Battiato, S. (2019). Advanced Markov-Based Machine
+    Learning Framework for Making Adaptive Trading System. Computation 7(1), 4.; P5-K, round 4, bears on E5 or PES; screen
+    FAIL.
+- *RQ4, RQ5.* `oaw2907261132` McMillan, D. G. (2019). Stock return predictability: Using the cyclical component of the
+    price ratio. Research in International Business and Finance 48, 228-242.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw2911218645` Skehin, T., Crane, M., & Bezbradica, M. (2018). Day Ahead Forecasting of FAANG Stocks Using
+    ARIMA, LSTM Networks and Wavelets. Paper submitted to the 26th AIAI Irish Conference on Artificial Intelligence and
+    Cognitive Science (AICS 2018); DCU institutional repository (DORAS) copy.; P5-S, round 3, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4.* `oaw2943261979` Avino, D. E., Stancu, A., & Wese Simen, C. (2021). The Predictive Power of the Dividend Risk
+    Premium. Journal of Financial and Quantitative Analysis 56(8), 2843-2869.; P5-J, round 2, bears on E5 or PES; screen
+    PASS.
+- *RQ4, RQ9.* `oaw2948842003` Bousoño-Calzón, C., Bustarviejo-Muñoz, J., Aceituno-Aceituno, P., & Escudero-Garzás, J. J.
+    (2019). On the Economic Significance of Stock Market Prediction and the No Free Lunch Theorem. IEEE Access 7.; P5-J,
+    round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2950843237` Zhong, X. and Enke, D. (2019). Predicting the daily return direction of the stock market using
+    hybrid machine learning algorithms. Financial Innovation 5, 24.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw2952727064` Kroujiline, D., Gusev, M., Ushanov, D., Sharov, S. V., & Govorkov, B. (2016). Forecasting
+    stock market returns over multiple time horizons. Quantitative Finance 16(11), 1695-1712.; P5-J, round 2, bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw2966123114` Jurdi, D., & Kim, J. H. (2019). Predicting the U.S. Stock Market Return: Evidence from the
+    Improved Augmented Regression Method. MPRA Paper No. 94028.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ8.* `oaw2975166957` Matsunaga, D., Suzumura, T. and Takahashi, T. (2019). Exploring Graph Neural Networks for
+    Stock Market Predictions with Rolling Window Analysis. NeurIPS 2019 Workshop on Robust AI in Financial Services; arXiv
+    1909.10660.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2977140623` Liu, J., Chao, F., Lin, Y.-C. and Lin, C.-M. (2019). Stock Prices Prediction using Deep
+    Learning Models. arXiv 1909.12227.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2987147499` Nguyen, T.-T. and Yoon, S. (2019). A Novel Approach to Short-Term Stock Price Movement
+    Prediction using Transfer Learning. Applied Sciences 9(22), 4745.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2990838508` Mallikarjuna, M. and Rao, R. P. (2019). Evaluation of forecasting methods from selected stock
+    market returns. Financial Innovation 5, 40.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw2995348872` Kaivanto, K., & Zhang, P. (2019). Popular music, sentiment, and noise trading. Lancaster
+    University Management School, Economics Working Paper Series 2019/020.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw2995421442` Li, X., Li, Y., Yang, H., Yang, L. and Liu, X.-Y. (2019). DP-LSTM: Differential
+    Privacy-inspired LSTM for Stock Prediction Using Financial News. NeurIPS 2019 workshop; arXiv 1912.10806.; P5-K, round
+    4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw2997193501` Shah, D., Isah, H. and Zulkernine, F. (2018). Predicting the Effects of News Sentiments on the
+    Stock Market. 2018 IEEE International Conference on Big Data (arXiv 1812.04199).; P5-R, round 5, does not bear on E5
+    or PES; screen NOT SCREENED.
+- *RQ4.* `oaw2997497843` Li, Y., Ni, P., & Chang, V. (2020). Application of deep reinforcement learning in stock trading
+    strategies and stock forecasting. Computing 102, 1305-1322.; P5-S, round 3, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4, RQ9.* `oaw2998062930` Lee, H. (2019). Data-Mining Bootstrap Procedure with Potential Predictors in Forecasting
+    Models: Evidence from Eight Countries in the Asia-Pacific Stock Markets. East Asian Economic Review 23(4), 333-351.;
+    P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw2998217116` Nabi, R. M., Saeed, S. A. M., Harron, H. B. and Fujita, H. (2019). Ultimate Prediction of Stock
+    Market Price Movement. Journal of Computer Science 15(12), 1795-1808.; P5-K, round 4, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4.* `oaw2999889947` Lanbouri, Z. and Achchab, S. (2020). A new approach for trading based on Long Short Term Memory
+    technique. International Journal of Computer Science Issues; arXiv 2001.03333.; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4, RQ5.* `oaw3005978845` Keppo, J., Shumway, T., & Weagley, D. (2021). Are monthly market returns predictable? The
+    Review of Asset Pricing Studies, 11(4), 806-836.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw3015568951` Bukhari, A. H., Raja, M. A. Z., Sulaiman, M., Islam, S., Shoaib, M., & Kumam, P. (2020).
+    Fractional Neuro-Sequential ARFIMA-LSTM for Financial Market Forecasting. IEEE Access 8.; P5-S, round 3, does not bear
+    on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3026955511` Ma, Y., Zong, L. and Wang, P. (2020). A Novel Distributed Representation of News (DRNews) for
+    Stock Market Predictions. arXiv 2005.11706.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3027969370` Yu, B., Mizrach, B. and Swanson, N. R. (2020). New Evidence of the Marginal Predictive Content
+    of Small and Large Jumps in the Cross-Section. Econometrics 8(2), 19.; P5-A, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3034493169` Doshi, A., Issa, A., Sachdeva, P., Rafati, S., & Rakshit, S. (2020). Deep Stock Predictions.
+    arXiv:2006.04992.; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw3040970586` Harvey, D. I., Leybourne, S. J., Sollis, R., & Taylor, A. M. R. (2021). Real-time
+    detection of regimes of predictability in the US equity premium. Journal of Applied Econometrics 36(1), 45-70.; P5-J,
+    round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3046587362` Iyke, B. N., & Ho, S.-Y. (2021). Stock return predictability over four centuries: The role
+    of commodity returns. Finance Research Letters 40, 101711.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3052356208` Gao, P., Zhang, R. and Yang, X. (2020). The Application of Stock Index Price Prediction with
+    Neural Network. Mathematical and Computational Applications 25(3), 53.; P5-K, round 4, bears on E5 or PES; screen
+    FAIL.
+- *RQ4, RQ5.* `oaw3090269120` Alqahtani, A., Bouri, E., & Vo, X. V. (2020). Predictability of GCC stock returns: The
+    role of geopolitical risk and crude oil returns. Economic Analysis and Policy 68, 239-249.; P5-J, round 2, bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw3096278480` Ecer, F., Ardabili, S., Band, S. S. and Mosavi, A. (2020). Training Multilayer Perceptron with
+    Genetic Algorithms and Particle Swarm Optimization for Modeling Stock Price Index Prediction. Entropy 22(11), 1239.;
+    P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw3101049831` de Oliveira Souza, T. (2020). Two out-of-sample forecasting models of the equity premium.
+    Discussion Papers on Business and Economics No. 11/2020, University of Southern Denmark.; P5-J, round 2, bears on E5
+    or PES; screen MIXED: u1 FAIL (S1 or S2 not PASS); u2 PASS.
+- *RQ4.* `oaw3107551118` Chang, V., Man, X., Xu, Q. A. and Hsu, C.-H. (2021). Pairs trading on different portfolios
+    based on machine learning. Expert Systems 38(3), e12649.; P5-K, round 3, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw3115276530` Chen, S. and Zhou, C. (2021). Stock Prediction Based on Genetic Algorithm Feature Selection and
+    Long Short-Term Memory Neural Network. IEEE Access 9, 9066-9072.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3119920894` Villada-Duque, F., López-Lezama, J. M. and Barrientos-Marín, J. (2020). Forecasting Prices in
+    Financial Markets Using Artificial Neural Networks. International Journal of Engineering Research and Technology
+    13(11), 3247-3250.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3121251767` Fan, Z., Xiao, X., & Zhou, H. (2022). Moment risk premia and stock return predictability.
+    Journal of Financial and Quantitative Analysis, 57(1), 67-93.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3121577202` Oikonomikou, L. E. (2016). Comparing the market risk premia forecasts in JSE and NYSE
+    equity markets. Courant Research Centre 'Poverty, Equity and Growth' Discussion Paper No. 203, University of
+    Göttingen.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw3121774162` Siliverstovs, B. (2017). International stock return predictability: On the role of the
+    United States in bad and good times. Applied Economics Letters 24(11), 771-773.; P5-J, round 2, bears on E5 or PES;
+    screen PASS.
+- *RQ4, RQ5.* `oaw3122613348` Haase, F., & Neuenkirch, M. (2023). Predictability of bull and bear markets: A new look at
+    forecasting stock market regimes (and returns) in the US. International Journal of Forecasting 39(2), 587-605.; P5-J,
+    round 2, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw3122679999` Papapostolou, N. C., Pouliasis, P. K., Nomikos, N. K., & Kyriakou, I. (2016). Shipping
+    investor sentiment and international stock return predictability. Transportation Research Part E 96, 81-94.; P5-J,
+    round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw3122943125` Caporale, G. M., Gil-Alana, L., & Plastun, A. (2018). Short-Term Price Overreactions:
+    Identification, Testing, Exploitation. Computational Economics 51(4), 913-940.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4, RQ9.* `oaw3123314333` Faria, G., & Verona, F. (2017). Forecasting the equity risk premium with
+    frequency-decomposed predictors. Bank of Finland Research Discussion Papers, No. 1/2017.; P5-J, round 2, bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw3123613927` Gurrib, I. (2020). Can the leading US energy stock prices be predicted using the Ichimoku
+    Cloud? International Journal of Energy Economics and Policy 11(1), 41-51.; P5-A, round 3, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw3124029809` Kellard, N., Nankervis, J., & Papadimitriou, F. (2006). Predicting the UK Equity Premium with
+    Dividend Ratios: An Out-Of-Sample Recursive Residuals Graphical Approach. University of Essex working paper (April
+    2006), posted in RePEc's mmf2006 collection.; P5-S, round 3, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw3124059488` Buncic, D., & Tischhauser, M. (2017). Macroeconomic factors and equity premium
+    predictability. International Review of Economics & Finance 51, 621-644.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw3124194156` Kamalov, F., Smail, L., & Gurrib, I. (2020). Stock price forecast with deep learning. 2020
+    International Conference on Decision Aid Sciences and Application (DASA), 1098-1102.; P5-S, round 3, bears on E5 or
+    PES; screen FAIL.
+- *RQ4, RQ7.* `oaw3124617862` Sun, G., Lin, J., Yang, C., Yin, X., Li, Z., Guo, P., Sun, J., Fan, X., & Pan, B. (2021).
+    Stock Price Forecasting: An Echo State Network Approach. Computer Systems Science & Engineering 36(3).; P5-S, round 3,
+    does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw3124660817` Faria, G., & Verona, F. (2016). Forecasting stock market returns by summing the
+    frequency-decomposed parts. Bank of Finland Research Discussion Papers 29/2016.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw3125210124` Oliver Muncharaz, J. (2020). Comparing classic time series models and the LSTM recurrent neural
+    network: An application to S&P 500 stocks. Finance, Markets and Valuation 6(2), 137-148.; P5-K, round 4, does not bear
+    on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3125324090` Meligkotsidou, L., Panopoulou, E., Vrontos, I. D., & Vrontos, S. D. (2019). Out-of-sample
+    equity premium prediction: A complete subset quantile regression approach. The European Journal of Finance.; P5-J,
+    round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3125343699` Andriosopoulos, D., Chronopoulos, D. K., & Papadimitriou, F. I. (2014). Can the
+    information content of share repurchases improve the accuracy of equity premium predictions? Journal of Empirical
+    Finance 26, 96-111.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3126338114` Kaczmarek, T., & Perez, K. (2022). Building portfolios based on machine learning predictions.
+    Economic Research-Ekonomska Istraživanja 35(1), 19-37.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3126479554` Ji, Y., Liew, A. W.-C., & Yang, L. (2021). A Novel Improved Particle Swarm Optimization With
+    Long-Short Term Memory Hybrid Model for Stock Indices Forecast. IEEE Access 9, 23660-23671.; P5-S, round 4, does not
+    bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ9.* `oaw3129107627` Turner, Z., Labille, K. and Gauch, S. (2021). Lexicon-based sentiment analysis for stock
+    movement prediction. Journal of Construction Materials 2(3), 3-5.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3145838940` Zhang, X., Liu, S., & Zheng, X. (2021). Stock Price Movement Prediction Based on a Deep
+    Factorization Machine and the Attention Mechanism. Mathematics 9(8), 800.; P5-S, round 3, bears on E5 or PES; screen
+    FAIL.
+- *RQ4, RQ5.* `oaw3149036107` Byrne, J. P., & Fu, R. (2016). Stock return prediction with fully flexible models and
+    coefficients. MPRA Paper No. 75366, Heriot-Watt University.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3150379512` Chen, X., Li, B., & Worthington, A. C. (2021). Higher moments and US industry returns: realized
+    skewness and kurtosis. Review of Accounting and Finance.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3154062084` Yin, A. (2021). Forecasting the market equity premium: Does nonlinearity matter?
+    International Journal of Economics and Finance 13(5), 9-22.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw3154339981` Sawhney, R., Wadhwa, A., Agarwal, S. and Shah, R. R. (2021). FAST: Financial News and Tweet
+    Based Time Aware Network for Stock Trading. Proceedings of EACL 2021, 2164-2175.; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4, RQ8.* `oaw3160222876` Hsu, Y.-L., Tsai, Y.-C. and Li, C.-T. (2021). FinGAT: Financial Graph Attention Networks
+    for Recommending Top-K Profitable Stocks. IEEE Transactions on Knowledge and Data Engineering; arXiv 2106.10159.;
+    P5-K, round 4, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3164235215` Zhang, Y., Li, J., Wang, H. and Choi, S.-C. T. (2021). Sentiment-Guided Adversarial Learning
+    for Stock Price Prediction. Frontiers in Applied Mathematics and Statistics 7, 601105.; P5-K, round 4, does not bear
+    on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3165031664` Chang, S.-H., Hsu, C.-W., Li, H.-Y., Zeng, W.-S. and Ho, J.-M. (2021). Short-Term Stock
+    Price-Trend Prediction Using Meta-Learning. 2021 IEEE International Conference on Systems, Man, and Cybernetics (SMC);
+    arXiv 2105.13599.; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3172892456` Sawhney, R., Wadhwa, A., Agarwal, S. and Shah, R. R. (2021). Quantitative Day Trading from
+    Natural Language using Reinforcement Learning. Proceedings of NAACL-HLT 2021, 4018-4030.; P5-K, round 4, bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw3175475299` Mokhtari, S., Yen, K. K. and Liu, J. (2021). Effectiveness of Artificial Intelligence in Stock
+    Market Prediction based on Machine Learning. International Journal of Computer Applications 183(7), 1-8 (arXiv
+    2107.01031).; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw3175739105` Ito, K., Minami, K., Imajo, K., & Nakagawa, K. (2021). Trader-Company method: A
+    metaheuristic for interpretable stock price prediction. Proceedings of the 20th International Conference on Autonomous
+    Agents and Multiagent Systems (AAMAS 2021).; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw3178576742` Tuarob, S., Wettayakorn, P., Phetchai, P., Traivijitkhun, S., Lim, S., Noraset, T. and
+    Thaipisutikul, T. (2021). DAViS: a unified solution for data collection, analyzation, and visualization in real-time
+    stock market prediction. Financial Innovation 7, 56.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3183041490` Charles, A., Darné, O., & Kim, J. H. (2021). Stock return predictability: Evaluation based
+    on interval forecasts. Oxford Bulletin of Economics and Statistics 83(6), 1385-1409.; P5-J, round 2, bears on E5 or
+    PES; screen FAIL.
+- *RQ4, RQ5.* `oaw3183681204` Moench, E., & Stein, T. (2025). Equity premium predictability over the business cycle.
+    Journal of Financial and Quantitative Analysis.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw3183959511` Chen, Q. (2021). Stock Movement Prediction with Financial News using Contextualized Embedding
+    from BERT. arXiv 2107.08721.; P5-K, round 4, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw3194570300` Zhong, S. and Hitchcock, D. B. (2021). S&P 500 Stock Price Prediction Using Technical,
+    Fundamental and Text Data. Statistics, Optimization & Information Computing 9(4), 769-788.; P5-K, round 4, bears on E5
+    or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw3202207894` Sameer El Khatib, A. (2021). Sorte ou Técnica? Um Estudo sobre o Desempenho do Mercado de
+    Ações à Luz de Diferentes Técnicas de Previsão [Luck or Technique? A Study on the Performance of the Stock Market in
+    the Light of Different Forecasting Techniques]. Teoria e Prática em Administração 11(2), 13-27.; P5-R, round 5, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4205875928` Bae, S. and Jeong, M. (2021). Forecasting KOSPI Return Using a Modified Stochastic AdaBoosting.
+    East Asian Economic Review 25(4), 403-424.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4224303069` Díaz, R., Solares, E., de-León-Gómez, V. and Salas, F. G. (2022). Stock Portfolio Management in
+    the Presence of Downtrends Using Computational Intelligence. Applied Sciences 12(8), 4067.; P5-R, round 5, bears on E5
+    or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw4226038403` Solares, E., Salas, F. G., De-Leon-Gomez, V. and Díaz, R. (2022). A Comprehensive Soft
+    Computing-Based Approach to Portfolio Management by Discarding Undesirable Stocks. IEEE Access 10, 40467-40481.; P5-R,
+    round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4283691037` Saud, A. S. and Shakya, S. (2022). Directional movement index based machine learning strategy
+    for predicting stock trading signals. International Journal of Electrical and Computer Engineering 12(4), 4185-4194.;
+    P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4285376825` Aminimehr, A., Bajalan, S. and Hekmat, H. (2021). A study on the characteristics of TSE index
+    return data and introducing a regime switching prediction method based on neural networks [in Persian, English
+    abstract]. Journal of Financial Management Perspective 11(34), 145-171.; P5-R, round 5, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw4287589027` Djoumbissie, D. R. (2020). Predicting direction of any stock index in a unified Transfer
+    Learning Framework with an a Priori Causal Graph as main Input. arXiv:2011.13113 (v3, 28 April 2022).; P5-K, round 4,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4291007905` Wang, J., Li, X., Jia, H. and Peng, T. (2022). A graph-based approach to multi-source
+    heterogeneous information fusion in stock market. PLOS ONE 17(8), e0272083.; P5-R, round 5, does not bear on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4294534113` Bai, Y. (2022). 150 years of return predictability around the world: A holistic view
+    across assets. arXiv 2209.00121 (preliminary draft).; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4294691400` Kabbani, T. and Duman, E. (2022). Deep Reinforcement Learning Approach for Trading Automation
+    in the Stock Market. IEEE Access 10, 93564-93574.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4294865749` Zhang, R. (2022). LSTM-based Stock Prediction Modeling and Analysis. In Proceedings of the 2022
+    7th International Conference on Financial Innovation and Economic Development (ICFIED 2022), Advances in Economics,
+    Business and Management Research 211 (Atlantis Press).; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4297105294` Tonkin, I., Gepp, A., Harris, G., & Vanstone, B. (2023). Adapting deep learning models between
+    regional markets. Neural Computing and Applications 35(2), 1483-1492.; P5-J, round 1, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4297910699` Almeida, C., Freire, G., Garcia, R., & Hizmeri, R. (2026). Tail risk and asset prices in the
+    short-term. Review of Finance 30(6), 1895-1935.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4307320955` Malladi, R. K. (2024). Application of Supervised Machine Learning Techniques to Forecast the
+    COVID-19 U.S. Recession and Stock Market Crash. Computational Economics 63, 1021-1045.; P5-R, round 5, bears on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4308305283` Un, K. S., & Ausloos, M. (2022). Equity premium prediction: Taking into account the role
+    of long, even asymmetric, swings in stock market behavior. Physica A 606, 128285.; P5-J, round 2, bears on E5 or PES;
+    screen MIXED: u1 FAIL (S1 or S2 not PASS); u2 PASS; u3 FAIL (S1 or S2 not PASS).
+- *RQ4.* `oaw4308440268` Hassan, M. A., Youssif, A. A., Imam, O. and Ghoneim, A. S. (2022). On the Impact of News for
+    Reliable Stock Market Predictions: An LSTM-based Ensemble using FinBERT Word-Embeddings. WSEAS Transactions on
+    Computers 21, 294-303.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4311431117` Jafari, A. and Haratizadeh, S. (2022). NETpred: Network-based modeling and prediction of
+    multiple connected market indices. arXiv 2212.05916.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4312629921` Diqi, M. (2022). StockTM: Accurate Stock Price Prediction Model Using LSTM. International
+    Journal of Informatics and Computation (IJICOM) 4(1).; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4312946116` He, K. and Jiang, Q. (2022). Research on stock prediction algorithm based on CNN and LSTM.
+    Academic Journal of Computing & Information Science 5(12), 98-106.; P5-K, round 4, bears on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4, RQ5.* `oaw4313479078` Alexandridis, A. K., Apergis, I., Panopoulou, E., & Voukelatos, N. (2023). Equity premium
+    prediction: The role of information from the options market. Journal of Financial Markets 64, 100801.; P5-J, round 2,
+    bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4316039381` Ferrer Fernández, M., Henry, Ó. T., Pybis, S., & Stamatogiannis, M. P. (2023). Can we forecast
+    better in periods of low uncertainty? The role of technical indicators. Journal of Empirical Finance.; P5-J, round 2,
+    bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4316496616` Moskalenko, V., Santalova, A. and Fonta, N. (2022). Study of Neural Networks for Forecasting
+    the Value of Company Shares in an Unstable Economy. Bulletin of National Technical University KhPI, Series: System
+    Analysis, Control and Information Technologies 2(8), 16-23.; P5-R, round 5, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw4317930845` Liapis, C. M., Karanikola, A. and Kotsiantis, S. (2023). Investigating Deep Stock Market
+    Forecasting with Sentiment Analysis. Entropy 25(2), 219.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4318473863` Mohd Nor, S., Zawawi, N. H. M., Wickremasinghe, G., & Halim, Z. A. (2023). Is technical
+    analysis profitable on renewable energy stocks? Evidence from trend-reinforcing, mean-reverting and hybrid fractal
+    trading systems. Axioms 12(2), 127.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4320085943` Sun, S., Wang, R. and An, B. (2022). Quantitative Stock Investment by Routing Uncertainty-Aware
+    Trading Experts: A Multi-Task Learning Approach. arXiv:2207.07578.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4320917115` Velu, S. R., Ravi, V. and Tabianan, K. (2023). Multi-Lexicon Classification and Valence-Based
+    Sentiment Analysis as Features for Deep Neural Stock Price Prediction. Sci 5(1), 8.; P5-R, round 5, does not bear on
+    E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4323907194` Wang, C., Ren, J. and Liang, H. (2023). MSGraph: Modeling multi-scale K-line sequences with
+    graph attention network for profitable indices recommendation. Electronic Research Archive 31(5), 2626-2650.; P5-K,
+    round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4324361235` Hao, Z., Zhang, H., & Zhang, Y. (2023). Stock Portfolio Management by Using Fuzzy Ensemble Deep
+    Reinforcement Learning Algorithm. Journal of Risk and Financial Management 16(3), 201.; P5-S, round 3, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw4365140906` Sami, H. M., Ahshan, K. A., & Rozario, P. N. (2023). Determining the Best Activation Functions
+    for Predicting Stock Prices in Different (Stock Exchanges) Through Multivariable Time Series Forecasting of LSTM.
+    Australian Journal of Engineering and Innovative Technology 5(2), 63-71.; P5-S, round 3, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4, RQ9.* `oaw4365935582` Tahernezhad, F., Najafi, A. A. and Mohseni, H. (2022). Market Timing by Considering the
+    Investor Sentiment Index in Tehran Stock Exchange [in Persian, English abstract]. Journal of Financial Management
+    Perspective 12(37), 175-204.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4366732161` Shah, A., Doshi, M., Parekh, M., Deliwala, N. and Chawan, P. M. (2023). Identifying Trades
+    Using Technical Analysis and ML/DL Models. arXiv 2304.09936.; P5-A, round 2, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw4366778062` Zhang, Y. (2023). Stock Price Prediction using LSTM Model. Highlights in Science, Engineering
+    and Technology 44 (SDPIT 2023).; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4376104808` Iworiso, J. (2023). Forecasting stock market out-of-sample with regularised regression
+    training techniques. International Journal of Econometrics and Financial Management 11(1), 1-12.; P5-J, round 2, bears
+    on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4376646587` Saravanan, V., Paudel, L., Acharya, P., Paramasivam, P. and Pillai, A. S. (2023). An Efficient
+    LSTM-Based Deep Learning Model for Stock Prediction Analytics and Real-time Visualization. Research Square preprint,
+    doi:10.21203/rs.3.rs-2920654/v1.; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4379404804` Saranya, K., Vijayashaarathi, S., Sasirekha, N., Koushikrajaa, M. and Lohith Raksha, S. (2023).
+    Stock Market Price Prediction Using Machine Learning. Journal of Population Therapeutics and Clinical Pharmacology
+    30(12), e130-e136.; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4379986297` Alexander, N. and Scherer, W. T. (2023). Using Machine Learning to Forecast Market Direction
+    with Efficient Frontier Coefficients. The Journal of Financial Data Science, doi:10.3905/jfds.2023.1.128.; P5-K, round
+    3, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4382491923` Qiao, Y., Xia, Y., Li, X., Li, Z. and Ge, Y. (2023). Higher-order Graph Attention Network for
+    Stock Selection with Joint Analysis. arXiv:2306.15526.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4382582948` Oukhouya, H., & El Himdi, K. (2023). Comparing Machine Learning Methods—SVR, XGBoost, LSTM, and
+    MLP— For Forecasting the Moroccan Stock Market. Computer Sciences & Mathematics Forum 7(1), 39.; P5-S, round 3, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4382654762` Nirob, F. A. and Hasan, M. M. (2023). Predicting Stock Price from Historical Data using LSTM
+    Technique. Journal of Artificial Intelligence and Data Science 3(1), 36-49.; P5-K, round 4, does not bear on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4.* `oaw4384518871` Wang, S. (2023). A Stock Price Prediction Method Based on BiLSTM and Improved Transformer. IEEE
+    Access 11, 104211-104223.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4385458056` Kakad, R., & Shinde, S. (2023). LSTM-based stock price prediction by utilizing an adaptive
+    labelling strategy to optimize the feature selection duration. International Journal for Research in Applied Science
+    and Engineering Technology 11(7).; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4385506464` Low, P. R. and Sakk, E. (2023). Comparison between autoregressive integrated moving average and
+    long short term memory models for stock price prediction. IAES International Journal of Artificial Intelligence 12(4),
+    1828-1835.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4386162289` Lin, Z. (2023). Comparative Study of LSTM and Transformer for A-Share Stock Price Prediction.
+    Atlantis Highlights in Intelligent Systems (Atlantis Press), doi:10.2991/978-94-6463-222-4_7.; P5-K, round 4, bears on
+    E5 or PES; screen FAIL.
+- *RQ4.* `oaw4386165526` Mroua, M. and Lamine, A. (2023). Financial time series prediction under Covid-19 pandemic
+    crisis with Long Short-Term Memory (LSTM) network. Humanities and Social Sciences Communications 10, 530.; P5-K, round
+    4, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw4387142759` Du, Q., Wang, Y., Wei, C., & Wei, K. C. J. (2023). Machine learning, anomalies, and the
+    expected market return: Evidence from China. Pacific-Basin Finance Journal 82, 102168.; P5-J, round 2, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw4387672029` Soliman, W. M., Chen, Z., Johnson, C. and Wong, S. (2023). ETF Markets' Prediction & Assets
+    Management Platform Using Probabilistic Autoregressive Recurrent Networks. The Eurasia Proceedings of Science,
+    Technology, Engineering & Mathematics 23, 485-494 (ICRETS 2023).; P5-R, round 5, does not bear on E5 or PES; screen
+    NOT SCREENED.
+- *RQ4.* `oaw4387936145` Huang, X. (2023). Stock Price Prediction Based On Neural Networks Incorporating Attention
+    Mechanisms. In Y. Jiao et al. (eds.), Proceedings of the 3rd International Conference on Internet Finance and Digital
+    Economy (ICIFDE 2023), Atlantis Highlights in Economics, Business and Management 1, 506-514 (Atlantis Press).; P5-S,
+    round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4387994863` Chipwanya, R. (2023). Stock Market Directional Bias Prediction Using ML Algorithms. arXiv
+    2310.16855.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4388020207` Lin, Y. and Liu, B. (2023). A Framework for Enhancing Stock Investment Performance by
+    Predicting Important Trading Points with Return-Adaptive Piecewise Linear Representation and Batch Attention
+    Multi-Scale Convolutional Recurrent Neural Network. Entropy 25(11), 1500.; P5-K, round 4, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4.* `oaw4388202031` Shaju, B., & Narayan, V. (2023). Prediction Model for Stock Trading Using Combined Long Short
+    Term Memory and Neural Prophet with Regressors. International Journal of Intelligent Engineering and Systems 16(6).;
+    P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4388531802` Yang, S., Ding, Y., Xie, B., Guo, Y., Bai, X., Qian, J., Gao, Y., Wang, W., & Ren, J. (2023).
+    Advancing Financial Forecasts: A Deep Dive into Memory Attention and Long-Distance Loss in Stock Price Predictions.
+    Applied Sciences 13(22), 12160.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4388844339` Chen, A. Y. and Dim, C. (2023). High-Throughput Asset Pricing. arXiv:2311.10685 (v3, 2 June
+    2025).; P5-K, round 3, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4388863722` Mcwera, A., & Mba, J. C. (2023). Predicting stock market direction in South African banking
+    sector using ensemble machine learning techniques. Data Science in Finance and Economics 3(4), 401-426.; P5-S, round
+    3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4388969047` Tsai, P.-F., Gao, C.-H. and Yuan, S.-M. (2023). Stock Selection Using Machine Learning Based on
+    Financial Ratios. Mathematics 11(23), 4758.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4388994286` Wei, Z., Dai, B. and Lin, D. (2023). E2EAI: End-to-End Deep Learning Framework for Active
+    Investing. Proceedings of the Fourth ACM International Conference on AI in Finance (ICAIF 2023).; P5-K, round 4, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4389388190` Dutta, D. (2023). ARIMA-Based Forecasting of S&P BSE SENSEX Returns. Management Journal for
+    Advanced Research 3(6), 1-8.; P5-K, round 3, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4389428491` Reyes Santiago, A. and González Maíz Jiménez, J. (2023). Machine learning portfolios for US
+    stock prices: Directional forecasting before and during the COVID-19 pandemic. Contaduría y Administración 69(4),
+    254-277.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4389505778` Goel, H., Agarwal, M., Chhabra, M. and Som, B. K. (2023). The Predictive Power of Macroeconomic
+    Variables on the Indian Stock Market Utilizing an Ann Model Approach: An Empirical Investigation Based on BSE Sensex.
+    Folia Oeconomica Stetinensia 23(2), 116-131.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4391135931` Pathak, P. (2024). Stock Market Prediction using Machine Learning. International Journal For
+    Multidisciplinary Research 6(1).; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4392107045` Wang, Q., & Xiao, Y. (2024). Optimized Investment Strategy Based on Long Short-Term Memory
+    Networks (LSTMs). American Journal of Applied Mathematics and Statistics 12(1), 15-23.; P5-S, round 3, does not bear
+    on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4393259685` Dhokane, R. M., & Agarwal, S. (2023). Stock market prediction using the LSTM algorithm in
+    association with the Relative Strength Index (RSI) and Exponential Moving Average (EMA) indicators. Research Square
+    preprint, posted 4 October 2023 (published 2024 as 'A Predictive Model of the Stock Market Using the LSTM Algorithm
+    with a Combination of Exponential Moving Average (EMA) and Relative Strength Index (RSI) Indicators', Journal of The
+    Institution of Engineers (India): Series B).; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4398140683` Halder, S., Bagchi, D., Samanta, A., Mondal, D., Samanta, S., Hati, S. and Kundu, A. (2024).
+    Strategic Selection of Machine Learning Models for Short-term Trading Optimization. International Journal for
+    Multidisciplinary Research 6(3).; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4398206872` Zhou, C., Huang, Y., Cui, K., & Lu, X. (2024). R-DDQN: Optimizing algorithmic trading
+    strategies using a reward network in a double DQN. Mathematics 12(11), 1621.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw4399091994` Zolfagharinia, H., Najafi, M., Rizvi, S. and Haghighi, A. (2024). Unleashing the Power of
+    Tweets and News in Stock-Price Prediction Using Machine-Learning Techniques. Algorithms 17(6), 234.; P5-K, round 4,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4399457765` Hollstein, F., Prokopczuk, M., Tharann, B., & Wese Simen, C. (2025). Predicting the equity
+    premium around the globe: Comprehensive evidence from a large sample. International Journal of Forecasting 41(1),
+    208-228.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4399850177` Bessler, W., & Wolff, D. (2024). Portfolio optimization with sector return prediction
+    models. Journal of Risk and Financial Management 17(6), 254.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4400264091` Ardisurya and Rizkinia, M. (2024). Implementation of Diffusion Variational Autoencoder for
+    Stock Price Prediction with the Integration of Historical and Market Sentiment Data. International Journal of
+    Electrical, Computer and Biomedical Engineering 2(2), 229-242.; P5-R, round 5, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw4400469846` Akyüz, S. Ö., Karadayı Ataş, P. and Benkhaldoun, A. (2024). Predicting stock market by
+    sentiment analysis and deep learning. Operations Research and Decisions 34(2).; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw4400702902` Gui, H. (2024). Machine learning in weekly movement prediction. arXiv:2407.09831.; P5-K, round
+    4, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4400902176` Zhang, C. (2024). Fusion of Movement and Naïve Predictions for Point Forecasting in Univariate
+    Random Walks. SSRN 4903513; arXiv 2406.14469 (v11, 2025, retitled 'Movement Prediction-Adjusted Naive Forecast: Is the
+    Naive Baseline Unbeatable in Financial Time Series Forecasting?').; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4400980336` Ashby, M. (2024). Are Regulatory Short Sale Data a Profitable Predictor of UK Stock Returns?
+    Journal of Risk and Financial Management 17(8), 320.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4401063612` Tashakkori, A., Erfanibehrouz, N., Mirshekari, S., Sodagartojgi, A., & Gupta, V. (2024).
+    Enhancing stock market prediction accuracy with recurrent deep learning models: A case study on the CAC40 index. World
+    Journal of Advanced Research and Reviews 23(1), 2309-2321.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4401224434` Poernamawatie, F., Susipta, I. N., & Winarno, D. (2024). Sharia Bank of Indonesia Stock Price
+    Prediction using Long Short-Term Memory. Journal of Economics, Finance and Management Studies 7(7), 4777-4782.; P5-S,
+    round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4401684387` Yao, Y. (2024). Predicting Stock Prices Using The RF-LSTM Combination Model. Highlights in
+    Science, Engineering and Technology 111 (ACME 2024).; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4401918010` Xiao, S. (2024). A study of Chinese stock price prediction based on LSTM and time series
+    linear regression model. Advances in Economics, Management and Political Sciences 98 (Proceedings of ICFTBA 2024
+    Workshop).; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4402074318` Hu, L. and Shen, Y. (2024). Hybrid Machine Learning Models for Predicting Relative Returns of
+    Five Major Global Stock Indices. Research Square preprint, doi:10.21203/rs.3.rs-4818027/v1.; P5-K, round 3, bears on
+    E5 or PES; screen PASS.
+- *RQ4.* `oaw4402082994` Zografopoulos, L., Iannino, M. C., Psaradellis, I., & Sermpinis, G. (2025). Industry return
+    prediction via interpretable deep learning. European Journal of Operational Research 321, 257-268.; P5-J, round 2,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4402136487` Gurung, M., Neupane, P. and Shrestha, S. (2024). Stock Market Prediction in Nepali Stock Market
+    using Machine Learning Model. KEC Journal of Science and Engineering 8(1), 158-168.; P5-K, round 4, does not bear on
+    E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4402319571` Gao, Z., & Jing, J. (2024). Stock Price Forecasting with Optimized Long Short-Term Memory
+    Network with Manta Ray Foraging Optimization. International Journal of Advanced Computer Science and Applications
+    15(8).; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4402340734` Sunday, D. O. (2024). Application of Long Short-Term Memory (LSTM) in Stock Price Prediction.
+    International Journal of Development and Economic Sustainability 12(3), 36-45.; P5-S, round 3, does not bear on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4.* `oaw4402670431` Wang, M., Izumi, K. and Sakaji, H. (2024). LLMFactor: Extracting Profitable Factors through
+    Prompts for Explainable Stock Movement Prediction. Findings of the Association for Computational Linguistics: ACL
+    2024.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4402938219` Ayyıldız, N. (2024). Bankacılık Sektörüne Derin Öğrenme Yöntemiyle Bakış: BİST Banka Endeksi
+    Hareket Yönlerinin Tahmini. İnsan ve Toplum Bilimleri Araştırmaları Dergisi 13(3), 1277-1291.; P5-R, round 5, does not
+    bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4402990167` Sinha, A. K. (2024). Daily and Weekly Geometric Brownian Motion Stock Index Forecasts. Journal
+    of Risk and Financial Management 17(10), 434.; P5-K, round 4, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4403303078` Sang, S., & Li, L. (2024). A Stock Prediction Method Based on Heterogeneous Bidirectional LSTM.
+    Applied Sciences 14(20), 9158.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4403460289` Tripathi, A., Tripathi, A., Trenz, O., & Mishra, P. K. (2024). Comparative Analysis of Selected
+    Time Series Forecasting Approaches for Indian Markets. In Proceedings of the 26th International Scientific Conference
+    Economic Competitiveness and Sustainability (Brno, 21-22 March 2024), Mendel University in Brno, 167-.; P5-S, round 3,
+    does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4403928990` Phan, J. and Chang, H.-F. (2024). Leveraging Fundamental Analysis for Stock Trend Prediction
+    for Profit. arXiv:2410.03913.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4404149230` Li, P., Wei, Y. and Yin, L. (2025). Research on Stock Price Prediction Method Based on the
+    GAN-LSTM-Attention Model. Computers, Materials & Continua 82(1), 609-625.; P5-A, round 2, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4.* `oaw4404369585` Fatemi, S., & Hu, Y. (2024). FinVision: A Multi-Agent Framework for Stock Market Prediction. In
+    Proceedings of the 5th ACM International Conference on AI in Finance (ICAIF '24). (Read as arXiv:2411.08899v1.); P5-S,
+    round 3, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4404438176` Demirer, R., & Yüksel, A. (2025). Do industries lead the stock market? Evidence from an
+    emerging stock market. Borsa Istanbul Review 25, 21-33.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4404649746` Guo, J. (2024). Deep Learning in Long-Short Stock Portfolio Allocation: An Empirical Study.
+    arXiv 2411.13555.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4404754916` Ye, P., Zhang, H., & Zhou, X. (2024). CNN-CBAM-LSTM: Enhancing Stock Return Prediction Through
+    Long and Short Information Mining in Stock Prediction. Mathematics 12(23), 3738.; P5-S, round 3, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw4404860092` Xiao, J. (2024). Research on Stock Price Prediction Based on ARIMA and LSTM Neural Network:
+    Taking Citic Securities (600030) as an Example [in Chinese]. E-Commerce Letters 13(4), 6072-6083.; P5-R, round 5,
+    bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4404862536` Bhute, A., Tripathi, M. M., Jadav, D., Kasar, A. and Bathia, A. (2024). Backtesting Brilliance:
+    Leveraging Analytics for Comparing Buy & Hold Vs. Trading Strategies based on Technical Indicators. Journal of
+    Informatics Education and Research 4(3).; P5-K, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4405010097` Ayantse, C., Yaya, O. S., Joseph, O. U., & Arawomo, D. F. (2024). Predicting Nigerian Stock
+    Market Returns Based on Daily Business News Headlines. Science Journal of Applied Mathematics and Statistics 12(6),
+    90-98.; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ9.* `oaw4405075875` Shamraeva, V. V. (2024). Mathematical Methods for Forecasting Stock Price Changes and
+    Their Implementation Using Machine Learning Methods [in Russian]. Fundamental Research (Fundamental'nye issledovaniya)
+    11, 88-96.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4405135983` Saketha, N., & Chitra, K. (2024). FINSYNC AI: Stock Market Analysis. International Journal of
+    Advanced Research in Science, Communication and Technology 4(6), November 2024.; P5-S, round 3, does not bear on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4.* `oaw4405389670` Yuan, S. (2024). CSU's Predictive Power for Stock Expected Returns. Transactions on Economics,
+    Business and Management Research 13 (BMMFT 2024).; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw4405399017` Navani, J. and Giri, N. (2024). Can AI models Outperform the Traditional Buy-and-Hold Strategy?
+    Journal of Electrical Systems 20(11s), 1211-1219.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4405468694` Liang, Y., Liu, Y., Wang, N., Yang, H., Zhang, B. and Wang, C. D. (2024). FinGPT: Enhancing
+    Sentiment-Based Stock Movement Prediction with Dissemination-Aware and Context-Enriched LLMs. arXiv:2412.10823 (v2, 22
+    June 2025).; P5-K, round 4, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4405597245` Gülmez, B. (2024). Stock price prediction using the Sand Cat Swarm Optimization and an improved
+    deep Long Short Term Memory network. Borsa Istanbul Review 24, 32-46.; P5-S, round 4, does not bear on E5 or PES;
+    screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4406030387` Dai, Z., Zhu, H., Chang, X., & Wen, F. (2025). Forecasting stock returns: The role of
+    VIX-based upper and lower shadow. Financial Innovation 11, 19.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4406184350` Rudhistiar, D., Wahyudi, M. H., Wahyani, W., & Yusri, T. A. S. (2024). Stock Price Prediction
+    for Bank Syariah Indonesia Using Bidirectional Long Short-Term Memory (Bi-LSTM). International Journal of Computer
+    Science and Information Technology 1(2), November 2024.; P5-S, round 3, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw4406334409` Cici Karaboğa, E. N., Şekeroğlu, G., Kızıloğlu, E., Karaboğa, K. and Acılar, A. M. (2024).
+    Price prediction of dual-listed stocks with RF and LSTM algorithms: NYSE and BIST comparison. Mathematical Modelling
+    and Numerical Simulation with Applications 4(5), 207-230.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4406342316` de Almeida, D., Fuertes, A.-M., & Hotta, L. K. (2025). Out-of-sample predictability of the
+    equity risk premium. Mathematics 13(2), 257.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4406384499` Zeng, X., Liang, C., Yang, Q., Wang, F., & Cai, J. (2025). Enhancing stock index
+    prediction: A hybrid LSTM-PSO model for improved forecasting accuracy. PLOS ONE 20(1), e0310296.; P5-J, round 2, bears
+    on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4406628021` Tu, T. D., & Nath, B. (2025). Predicting Stock Market Trends in Vietnam Using SVM, XGBoost, and
+    LSTM Architectures. Journal on Information Technologies & Communications 2025(1).; P5-S, round 3, does not bear on E5
+    or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4407223634` Yang, J., Li, P., Cui, Y., Han, X. and Zhou, M. (2025). Multi-Sensor Temporal Fusion
+    Transformer for Stock Performance Prediction: An Adaptive Sharpe Ratio Approach. Sensors 25(3), 976.; P5-K, round 4,
+    does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4407287578` Pham, T. N., Bannigidadmath, D., & Powell, R. J. (2025). Industry return predictability
+    using health policy uncertainty. Financial Innovation 11, 82.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw4407667788` Zhu, C., Dawod, A. Y., Xi, Y., & Chen, G. (2025). A portfolio optimization model for
+    return trend rate and risk trend rate based on machine learning. IAES International Journal of Artificial Intelligence
+    14(2), 933-944.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4409002685` Shi, S., Li, F., & Li, W. (2025). A Hybrid Long Short-Term Memory-Graph Convolutional Network
+    Model for Enhanced Stock Return Prediction: Integrating Temporal and Spatial Dependencies. Mathematics 13(7), 1142.;
+    P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4409270785` Ayyıldız, N. (2025). Piyasa Yönünün Derin Öğrenme ile Tahmini: E-7 Ülke Borsaları Üzerine Bir
+    Uygulama [Predicting Market Direction With Deep Learning: An Application on E-7 Country Stock Markets]. Maliye Finans
+    Yazıları 123, 92-111.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4409612982` Sofyan, D. and Saepudin, D. (2024). Clustering-Based Stock Return Prediction using K-Medoids
+    and Long Short-Term Memory (LSTM). Building of Informatics, Technology and Science 6(3), 1301-1312.; P5-K, round 3,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4409779945` Batool, K. and Fatima, U. (2025). Multi-Modal Data Driven Algorithm for Efficient Trade Market
+    Prediction. Research Square preprint rs-6509598 v1.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4409891731` Jiang, Y. (2024). Forecasting Stock Prices with Machine Learning: A Practice in China A-Share
+    Market. Journal of Big Data and Computing 2(3), 130-135.; P5-R, round 5, does not bear on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4, RQ9.* `oaw4410468753` Saputra, I. A. A., Sidiq, M. R., Guritno, S. S. and Cahyono, H. D. (2024). Stock
+    Prediction Performance Optimization: Enhancing Covariance Matrix with KNN. Jurnal Teknik Informatika (JUTIF) 5(6),
+    1561-1567.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4410885507` Sendi, A., Hoque, F. and Hoque, M. T. (2025). Decoding Stock Trends: A Comparative Study of
+    GRU, LSTM, and Transformer Models in Tech Sector Prediction. Transactions on Engineering and Computing Sciences
+    13(03), 46-60.; P5-A, round 2, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4410940142` Rath, S., Das, N. R., & Pattanayak, B. K. (2025). Next-gen market predictor: Transformed moving
+    average Fast-RNN hybrid with advanced CNNs. International Journal of Image, Graphics and Signal Processing, 17(3),
+    104-122.; P5-J, round 1 (its stem: round 2), does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4411841342` Yoon, K., & Kim, J. (2025). Stock return prediction using macroeconomic drivers: The case
+    of the KOSPI index. Korean Journal of Financial Studies 54(3), 141-169.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw4411921479` Ibrahim, M. M., Islam Khan, A. U. and Kaplan, M. (2025). From headlines to stock trends:
+    Natural language processing and explainable artificial intelligence approach to predicting Türkiye's financial pulse.
+    Borsa Istanbul Review 25(6), 1152-1165.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4412185259` Li, J. (2025). Convex-Analytic Mean-Variance Allocation with LightGBM Forecasts. Advances in
+    Economics, Management and Political Sciences (Proceedings of ICEMGD 2025 Symposium).; P5-K, round 3, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw4412820232` Gani, M. I. A., & Setyaningsih, P. W. (2025). Comparison of LSTM and Transformer models in
+    predicting NVIDIA stock closing prices and the application of rule-based trading strategies. Sistemasi: Jurnal Sistem
+    Informasi 14(5).; P5-J, round 2, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4412876924` Wang, M., Ma, T. and Cohen, S. B. (2025). Pre-training Time Series Models with Stock Data
+    Customization. Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2025).; P5-K,
+    round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4413811231` Maradiya, D., Jindal, A. and Jos, C. (2025). Integrating price and textual data for next-day
+    stock movement prediction: a study using StockNet dataset. Discover Data 3, 34.; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4, RQ5.* `oaw4413825453` Faria, G., & Verona, F. (2024). Unlocking predictive potential: The frequency-domain
+    approach to equity premium forecasting. Bank of Finland Research Discussion Papers 10/2024.; P5-J, round 2, bears on
+    E5 or PES; screen FAIL.
+- *RQ4.* `oaw4414360605` Song, L., Li, H., Chen, S., Gan, X., Shi, B., Ma, J., Pan, Y., Wang, X. and Shang, X. (2025).
+    Multi-Scale Temporal Neural Network for Stock Trend Prediction Enhanced by Temporal Hyperedge Learning. Proceedings of
+    the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI-25).; P5-K, round 4, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw4414535161` Bursa, N. (2026). Stock market telepathy: Graph neural networks predicting the secret
+    conversations between MINT and G7 countries. Communications in Statistics: Case Studies, Data Analysis and
+    Applications 12(3), 415-435 (arXiv 2506.01945).; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4414809832` Ožbot, M., Škrjanc, I., & Štruc, V. (2025). A neuro-fuzzy system for interpretable
+    long-term stock market forecasting. arXiv 2510.00960.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4415221793` Xu, S., Cheng, Q. and Lee, C.-G. (2026). A Causal Perspective of Stock Prediction Models. IEEE
+    Transactions on Knowledge and Data Engineering, doi:10.1109/TKDE.2025.3621851.; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw4415240560` Luan, Y. (2025). Deep Learning for Short-Term Equity Trend Forecasting: A Behavior-Driven
+    Multi-Factor Approach. arXiv:2508.14656.; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4415916631` Fang, Y. (2025). Can the Multi-dimensional Random Forest Lacking Macroscopic Technical Features
+    Improve the Accuracy of Stock Prediction in Index Model? Advances in Economics, Management and Political Sciences
+    (Proceedings of ICFTBA 2025 Symposium).; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4416078683` Kwiatkowski, J. and Chudziak, J. A. (2025). On Evaluating Loss Functions for Stock Ranking: An
+    Empirical Analysis with Transformer Model. Proceedings of the 34th ACM International Conference on Information and
+    Knowledge Management (CIKM 2025), 4910-4914; arXiv 2510.14156.; P5-K, round 4, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw4416232539` Lee, J., & Jeon, H. (2025). Return prediction for mean-variance portfolio selection: How
+    decision-focused learning shapes forecasting models. arXiv 2409.09684v4.; P5-J, round 2, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw4416346062` Lwele, E., Emmanuel, S. and Sitali, S. G. (2025). Risk-Aware Deep Reinforcement Learning for
+    Dynamic Portfolio Optimization. arXiv 2511.11481.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4416688330` Gunapriya, B., Thirumalraj, M. A., Manjunatha, B., Gopikha, S. and Balku, R. (2025). Chinese
+    and Iran Stock Market Analysis Using DPO-Based Gated-Recurrent with Long-Short Term Memory. FMDB Transactions on
+    Sustainable Computing Systems 3(3).; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw4416999305` AlRashedy, A. S., & Mathkour, H. I. (2025). Label-Driven Optimization of Trading Models
+    Across Indices and Stocks: Maximizing Percentage Profitability. Mathematics 13(23), 3889.; P5-S, round 4 (its stem:
+    round 2), bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw4417024874` Li, Z., Lyu, J., Wang, Z. and Yang, L. (2025). Forecasting Stock Prices with Deep Learning
+    Models: A Comparison of Long-Short Term Memory (LSTM), Gated Recurrent Unit (GRU), Attention Mechanism, and
+    Transformer Model. Journal of Trends in Financial and Economics, doi:10.61784/jtfe3063.; P5-K, round 4, does not bear
+    on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4417107293` Lynch, S. T., Derakhshan, P. and Lynch, S. (2025). A Novel Hybrid Temporal Fusion Transformer
+    Graph Neural Network Model for Stock Market Prediction. AppliedMath 5(4), 176.; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw4417115566` Çalık, Ş. S., Akyüz, A., Kilimci, Z. H., & Çolak, K. (2025). Explainable-AI powered stock price
+    prediction using time series transformers: A case study on BIST100. arXiv 2506.06345.; P5-J, round 2, does not bear on
+    E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw4417183366` Guo, J. (2025). Integration of Wavelet Transform Convolution and Channel Attention with LSTM
+    for Stock Price Prediction based Portfolio Allocation. arXiv 2507.01973.; P5-R, round 5, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw4417194932` Jin, F., Song, X. and Zhong, J. (2025). Stock Market Prediction Using Machine Learning: A
+    Multi-Model Ensemble. Advances in Economics, Management and Political Sciences (Proceedings of the 4th International
+    Conference on Financial Technology and Business Analysis).; P5-K, round 4, bears on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw4417332268` Indra, Supian, S., Sukono, Riaman, Saputra, M. P. A., Azahra, A. S., & Pirdaus, D. I.
+    (2025). Stock return prediction on the LQ45 market index in the Indonesia Stock Exchange using a machine learning
+    algorithm based on technical indicators. Journal of Risk and Financial Management, 18(12), 714.; P5-J, round 2, bears
+    on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7103882313` Li, S., & Sherwood, B. (2025). Quantile predictions for equity premium using penalized quantile
+    regression with consistent variable selection across multiple quantiles. arXiv 2505.16019v1.; P5-J, round 2, bears on
+    E5 or PES; screen FAIL.
+- *RQ4.* `oaw7108226166` AlBalla, M., Alawajy, A., Alsalamah, S. and Almuallem, Z. (2025). Informative Inputs Over
+    Complex Features: Long Short-Term Memory Forecasting in the Saudi Stock Market. International Journal of Advanced
+    Computer Science and Applications 16(11).; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ8.* `oaw7109570914` Weinberg, A. I. (2025). Hybrid Quantum-Classical Ensemble Learning for S&P 500 Directional
+    Prediction. arXiv:2512.15738.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7113755027` Hidaka, T., Saito, Y., & Sakamoto, J. (2023). Historical relationships and international market
+    return predictability: The role of the UK in the former British colonies, protectorates and mandates. Discussion Paper
+    21-08-Rev., Graduate School of Economics, Osaka University.; P5-J, round 2, bears on E5 or PES; screen MIXED: u1 PASS;
+    u2 FAIL (S1 or S2 not PASS).
+- *RQ4.* `oaw7116350876` Alalmai, S. F. (2025). Prediction of TASI returns using sentiment analysis and hybrid modeling
+    methods: ARIMAX, random forest, and XGBoost. International Journal of Advanced and Applied Sciences 12(12), 266-279.;
+    P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7117363889` Zhang, Y. (2025). Forecasting The Closing Prices of Google and Microsoft with ARIMA Model.
+    Highlights in Business, Economics and Management 65, 200-206.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7117466052` Kaczmarek, K. and Rutkowska, A. (2025). Application of tree ensemble methods to the two-asset
+    portfolio selection problem – a case study. Przegląd Statystyczny (Statistical Review) 72(2), 54-83.; P5-R, round 5,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7124140191` Zou, Z., Zhou, X.-X., Liu, S.-J., & Hsu, C.-Y. (2026). FT-iTransformer: A stock price
+    prediction model based on time-frequency domain collaborative analysis. Technologies, 14(1), 61.; P5-J, round 2, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw7124443300` Cohen, G., Aiche, A. and Eichel, R. (2026). Entropy-Augmented Forecasting and Portfolio
+    Construction at the Industry-Group Level: A Causal Machine-Learning Approach Using Gradient-Boosted Decision Trees.
+    Entropy 28(1), 108.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7124967256` Luckianto, M. and Gunawan, A. A. S. (2026). MARAG-Fin: An Intelligent Multi-agent RAG-LLM
+    Architecture Integrating Financial News Sentiment and Time Series Data for Data-driven Trading Decision-making.
+    International Journal of Intelligent Engineering and Systems 19(2), 738-753.; P5-R, round 5, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw7125927312` Hargreaves, C. A. and Fan, Z. (2026). Denoising Stock Price Time Series with Singular Spectrum
+    Analysis for Enhanced Deep Learning Forecasting. Analytics 5(1), 9.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7126091356` Bukhori, H. A., Aruchunan, E., Anam, S., Bukhori, S. and Maulana, A. (2026). Heterogeneous
+    Graph Neural Networks for Stock Price Prediction: Modeling Temporal and Cross-Stock Dependencies. BAREKENG: Journal of
+    Mathematics and Its Applications 20(2), 981-1000.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7126245038` Yang, X. (2026). Theoretical Framework and Empirical Analysis of Stock Price and Trend
+    Prediction Using LSTM Models. Academic Journal of Science and Technology 19(2), 126-135.; P5-S, round 4, bears on E5
+    or PES; screen PASS.
+- *RQ4.* `oaw7126252234` Özden, C. (2026). The asymmetric impact of investor sentiment on stock returns: A sectoral deep
+    learning analysis on BIST 30 index. Niğde Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi 16, 1839166.;
+    P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7128518322` Saidd, N. A. (2026). Do Technical Indicators Improve Deep Learning Forecasts? An Empirical
+    Ablation Study Across Asset Classes. Preprints.org, doi 10.20944/preprints202602.0692.v1 (also SSRN 7686780).; P5-J,
+    round 1, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7128921727` Ben Jbara, A., Rabah Gana, M. and Dakhlaoui, M. (2026). Exploring Market Efficiency with GRU-D
+    Neural Networks: Evidence from Global Stock Markets. International Journal of Financial Studies 14(2), 46.; P5-K,
+    round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw7131367252` Wang, Y. (2026). Stock return prediction with financial and textual sentiment factors:
+    Evidence from the Chinese A-share market. In H. Chen et al. (Eds.), Proceedings of the 5th International Conference on
+    Economic Development and Business Culture (ICEDBC 2025), Advances in Economics, Business and Management Research 376.
+    Atlantis Press.; P5-J, round 1 (its stem: round 2), bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7135068890` Ozdemir, M. (2026). Performance Comparison of Deep and Shallow Artificial Neural Networks for
+    the S&P 500 Index. Turkish Journal of Forecasting 10(1), 8-19.; P5-R, round 5, bears on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4.* `oaw7140080376` Liao, P.-J., Lee, H.-S., Cheng, Y.-F., Chen, L.-W., Lee, H.-y. and Wang, H.-M. (2026).
+    Generalized Stock Price Prediction for Multiple Stocks Combined with News Fusion. arXiv:2603.19286.; P5-K, round 4,
+    bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7140224406` Wei, Y. (2026). Explainable Machine Learning for Stock Return Prediction-Taking Apple Data as
+    an Example. Advances in Economics, Management and Political Sciences (Proceedings of the 4th International Conference
+    on Management Research and Economic Development).; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7143280918` Wang, J., Fan, L., Li, B. and Zhang, L. (2026). A Dynamic Factor Gating Architecture with
+    Market Regime Awareness for Stock Return Forecasting. Preprints.org, 202603.2262, v1.; P5-A, round 3, does not bear on
+    E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw7144361936` Lee, H., & Chun, S. (2026). Do technical indicators enhance the predictability of the equity
+    market risk premium? Evidence from Korea. International Journal of Financial Studies, 14(4), 78.; P5-J, round 2, bears
+    on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7147017119` Akand, A. F. M. R. H., Shahidullah, M., Hossain, A., Islam, M. A., Hassan, A., Islam, A.,
+    Ferdousmou, J., Rob, M. A., & Hasan, R. (2026). Predictive Analytics for Stock Market Trends Using Ensemble Machine
+    Learning Models. In Proceedings of INCOSEF 2025, Advances in Economics, Business and Management Research 380.; P5-J,
+    round 1, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7150720250` Mudasar, A. Q., Bukhari, F., Talib, R., Khurshid, I., Jamil, M. A. and Naqvi, K. (2025).
+    Predicting Stock Exchange Closing Prices using Machine Learning Techniques. Journal of Statistics, Computing and
+    Interdisciplinary Research 7(1), 1-25.; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw7153289834` Babiak, M., Baruník, J., & Kurka, J. (2026). Skewness Dispersion and Stock Market Returns.
+    arXiv:2604.07870.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7160279148` Saha, B., Nath, S., Roy, D., Dey, A., Saha, A., Habib, D. and Ghosh, A. (2026). Building a
+    Robust Stock Price Prediction Using LSTM and VECM. KSII Transactions on Internet and Information Systems 20(4).; P5-K,
+    round 4, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw7160552681` Wang, H., Xie, D., Duan, Y., Xiong, W., & Chen, D. (2026). Optimizing stock market
+    prediction and stock trading strategies with deep learning models enhanced by nonlinear feature identification and
+    robust prediction evaluation. Financial Innovation, 12, 117.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7161231560` Huh, J., Jeon, J., & Jeong, S. (2026). Equity premium forecasting with reliability-screened
+    forward-looking signals. PLoS One, 21(5), e0341578.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ8.* `oaw7162131910` Das, S. R., Goyal, T., & Yadav, M. (2026). Multivariate Financial Forecasting using the
+    Chronos Time Series Foundation Models. arXiv:2605.21504.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7162328295` Patel, M., Panchal, S. S., Soni, N. and Panchal, S. R. (2026). Multi-Lag Smoothing Techniques
+    for Stock Market Time-Series Forecasting and Performance Evaluation. International Research Journal of
+    Multidisciplinary Technovation, doi:10.54392/irjmt26318.; P5-K, round 3, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7162506921` Yu, T. (2026). Evaluation of Deep Learning and Traditional Models for Index-Level and
+    Stock-Level Financial Forecasting. Empirical Studies in Economics and Finance 1(1).; P5-J, round 2, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw7162632831` Bielinskyi, A., Soloviev, V., Matviychuk, A. and Bezkorovainyi, V. (2026). Stock Market
+    Movement Forecasting Using Machine Learning and Complex Network Measures. Artificial Intelligence and Applications,
+    doi:10.47852/bonviewAIA62027537.; P5-K, round 4, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7164407409` Karaoglu, A. M. and Gowda, S. N. (2026). Can News Predict the Market? Limits of Zero-Shot
+    Financial NLP and the Role of Explainable AI. arXiv:2606.12210.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7164814215` Tian, C., Tansuchat, R., & Sriboonchitta, S. (2026). Regime-Aware Stock Index Forecasting Under
+    Latent Market States: A Hybrid Statistical Learning Framework with Cross-Market Validation. Forecasting 8(3), 50.;
+    P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7164857223` An, N. T. K. (2026). Modeling and forecasting excess market returns using a two-factor CIR
+    model. International Journal of Analysis and Applications, 24, 180.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ9.* `oaw7164999578` Fonseca, X. (2026). Point-in-Time Backtesting of Momentum-Trend Equity Strategies: A
+    Formal Bias Taxonomy, ATR Trailing Stop Analysis, and Investor-Experience Metrics. Mathematics 14(12), 2182.; P5-A,
+    round 2, does not bear on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7165120537` Zheng, H., Zeng, X., Hu, G., & Zhang, T. (2026). A hybrid model for stock index forecasting
+    integrating adaptive frequency-domain decomposition and enhanced Transformer encoder. Mathematics, 14(12), 2202.;
+    P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7166108232` Vinay, A., Jaswanth, G., Likhith, N., Shankar, A. and Bhaskar, M. G. (2026). StockSense: A
+    Real-Time Stock Market Sentiment Analysis. Iconic Research and Engineering Journals 9(12).; P5-K, round 4, bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw7167339126` Wafi, A. S., El-Halaby, S., & Albitar, K. (2026). Stock return forecasting under climate policy
+    uncertainty: A regime-dependent model comparison. Finance Research Letters 108, 110456.; P5-J, round 2, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw7167892079` Shiraya, K., Yamakami, T., & Yamazaki, A. (2026). Estimating the stochastic discount factor
+    from option prices and predicting the equity premium. arXiv 2607.08500v3.; P5-J, round 2, bears on E5 or PES; screen
+    PASS.
+- *RQ4.* `oaw7169714868` Xu, Y., & Song, A. (2026). Predicting Chinese stock market returns: Rich information from
+    business confidence index. Mathematics, 14(14), 2622.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7169887739` Peng, B. (2026). Bayesian-Optimized LSTM with Sentiment-Augmented Technical Indicators for
+    Stock Return Prediction: Evidence from CSI 300. Advances in Economics, Management and Political Sciences (Proceedings
+    of the 4th International Conference on Management Research and Economic Development).; P5-K, round 4, bears on E5 or
+    PES; screen FAIL.
+- *RQ4.* `oaw7172199641` Santosa, H., Kusrini and Martínez-Béjar, R. (2026). Comparative Evaluation of FinBERT and
+    IndoBERT for LSTM-Based Stock Price Prediction in Indonesia. Jurnal Masyarakat Informatika 17(2).; P5-K, round 4, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw7172445871` Wang, Z. (2026). Do technical indicators generate tradable value? Evidence from market
+    states, price-path images, and transaction costs. Advances in Economics, Management and Political Sciences
+    (Proceedings of ICFTBA 2026 Symposium).; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4, RQ9.* `oaw7197554664` Moskalenko, V., Santalova, A., Fonta, N. and Nikulina, E. (2022). The value of shares
+    prediction in an unstable economy using neural networks. COLINS-2022: 6th International Conference on Computational
+    Linguistics and Intelligent Systems, CEUR Workshop Proceedings 3171, paper 89.; P5-R, round 5, does not bear on E5 or
+    PES; screen NOT SCREENED.
+- *RQ4.* `oaw7202206167` Yang, C.-W. (2026). Does News Tone from Large Language Models (LLMs) Predict Stock Returns?
+    Evidence from Korea. Korean Journal of Financial Studies 55(4), 299-336.; P5-K, round 3, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw7204606549` Chen, A. (2026). A Statistical-Finance Benchmark for Same-Day Directional Stock Prediction:
+    Walk-Forward Evidence from SPY. arXiv:2608.26106.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw7209521927` Etcil, M., Kolukisa, B., & Bakir-Gungor, B. (2026). An explainable machine learning
+    approach using fundamental ratios for stock return prediction and portfolio rebalancing. Kahramanmaras Sutcu Imam
+    University Journal of Engineering Sciences, 29(3).; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw7213246523` Vancsura, L., & Tatay, T. (2026). Forecast-integrated trading algorithms with adaptive
+    risk management: Multi-asset empirical evaluation. FinTech, 5(3), 82.; P5-J, round 1 (its stem: round 2), bears on E5
+    or PES; screen FAIL.
+- *RQ4.* `oaw7213251478` Zhao, Y. (2026). Integrating FinBERT based news sentiment and technical indicators for LSTM
+    stock price forecasting. Journal of Applied Economics and Policy Studies 19(10).; P5-K, round 4, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw7213287274` Vuković, D., Gushchin, S., Lodiagin, B., & Poleshkin, G. (2026). Forecasting accuracy to
+    portfolio value: Model risk and regime dependence in an emerging equity market. Research Square preprint
+    rs-11010674/v1.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7214586772` Phan, P. L., Phan, T. K., Nguyen, V. T. and Tran, T. H. (2026). A Dynamic Dual-Graph GCN-GRU
+    Framework for Stock Movement Prediction. International Journal of Information Technology and Computer Science 18(5),
+    190-216.; P5-K, round 4, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7215091786` Almusned, A., Hassan, M. M., Al-Qurishi, M. and Alkhamees, B. (2026). Predicting
+    Next-Trading-Session Stock Movements from Arabic Corporate Announcements: A Hybrid Transformer-Boosted Ensemble.
+    International Journal of Advanced Computer Science and Applications 17(9).; P5-K, round 4, bears on E5 or PES; screen
+    NOT SCREENED.
+- *RQ4.* `oaw7220389750` Mehtarizadeh, H., Mansouri, N., Mohammad Hasani Zade, B. and Hosseini, M. M. (2026). An
+    innovative approach to stock forecasting: combining LSTM, VMD, and artificial rabbit optimization. Future Business
+    Journal 12, 313.; P5-A, round 2, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw7220649994` Muhidin, A., Nugroho, A. and Danny, M. (2026). Comparative analysis of ARIMA, RNN, LSTM, and
+    GRU for multi-sector Indonesian stock price forecasting. Journal of Soft Computing Exploration 7(3).; P5-K, round 4,
+    bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7221199476` Fang, Z., Yang, Z. and Zhou, L. (2026). Opening-Price Shortcut in Stock Prediction: A
+    Conditional Opening Prior-and-Evidence Framework. arXiv:2610.06948.; P5-K, round 4, bears on E5 or PES; screen NOT
+    SCREENED.
+- *RQ4, RQ5.* `oaw7221467319` Zhao, C. (2026). Predicting CSI 800 sector index returns in China: A multifactor
+    statistical and regularized learning approach. Student Journal of Business and Economics, 1(3), 161-174.; P5-J, round
+    2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7223175298` Sun, H. (2026). Short-Term Stock Price Direction Prediction Using Machine Learning Models. In
+    Proceedings of FIMM 2026, Advances in Economics, Business and Management Research 408, 549-555.; P5-A, round 1, does
+    not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4, RQ5.* `oaw7223180466` Zhang, Z. (2026). Comparing LSTM and Transformer architectures for daily close price
+    prediction on Chinese A-share stocks. In L. C. Yoong (Ed.), Proceedings of the 2026 2nd International Conference on
+    Financial Innovation and Marketing Management (FIMM 2026), Advances in Economics, Business and Management Research
+    408. Atlantis Press.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ4.* `oaw7223695257` Trung, L. B., Ngoc, D. K., Truong, L. V. and Anh, L. T. K. (2026). Time-Varying Stochastic
+    Graph Learning for Probabilistic Financial Forecasting. International Journal of Analysis and Applications 24, 363.;
+    P5-K, round 4, bears on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw7225337358` Sikder, M. S. (2026). Regime dependent machine learning and the limits of algorithmic
+    trading in the Dhaka Stock Exchange. Research Square preprint rs-11137245/v1.; P5-J, round 2, bears on E5 or PES;
+    screen FAIL.
+- *RQ4.* `oaw7225435293` Ang-ing, A., Thumronglaohapan, S., Minsan, P., & Minsan, W. (2026). Application of Time Series
+    Forecasting Techniques for Multi-step Forecasting of Stock Closing Prices in the S&P 500 Index. Academic Journal of
+    Science and Applied Science 2569(2), e5037.; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ4.* `oaw7225615170` Sadorsky, P. (2026). Investing in AI Stocks: Machine-Learning Forecasts, Portfolio Strategies,
+    and Stress Tests. Journal of Risk and Financial Management 19(11), 904.; P5-K, round 3, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw7239565207` Di, Z., Chen, J., Yang, Y., Ding, L. and Xiang, Y. (2024). LLM-Driven Knowledge Enhancement for
+    Securities Index Prediction. CEUR Workshop Proceedings, Vol-3818, paper 6.; P5-K, round 4, bears on E5 or PES; screen
+    FAIL.
+- *RQ4.* `oaw7241577656` Yıldız, U. E. and Kaya, T. (2026). Does Macro News Outweigh Firm News? LLM-Enriched Evidence on
+    Weekly Return Predictability from Borsa İstanbul. International Journal of Financial Studies 14(12), 331.; P5-K, round
+    4, bears on E5 or PES; screen FAIL.
+- *RQ4, RQ5.* `oaw7241987575` Liu, C. (2026). Forecasting Semiconductor Equity Returns and Volatility Across Market
+    States and AI Related Periods. Proceedings of ICFTBA 2026 Symposium, Advances in Economics, Management and Political
+    Sciences.; P5-J, round 2, bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7242007994` Liu, Q., Rao, H. and Dong, X. (2026). A New Chinese A-Share Market Benchmark for Data-Driven
+    Investment Management: MASTER-EXT25 and the CoSTER Stock-Ranking Model. Computation 14(12), 309.; P5-K, round 4, bears
+    on E5 or PES; screen PASS.
+- *RQ4, RQ5.* `oaw7242169459` Liu, Q., & Wang, Y. (2026). Quantitative stock selection based on ST-HGAT. Quantitative
+    Finance and Economics, 10(4), 801-847.; P5-J, round 1 (its stem: round 2), bears on E5 or PES; screen PASS.
+- *RQ4.* `oaw7250137013` P., S., De, S. and Datta, R. (2026). Comparative Study and Hybrid ARIMA-LSTM Framework for
+    Stock Price Forecasting with Interactive Visualization. International Journal of Information Engineering and
+    Electronic Business 18(6), 164-175.; P5-R, round 5, bears on E5 or PES; screen NOT SCREENED.
+- *RQ5.* `oaw7162025944` Xiong, Z. (2026). Continuous timing signals for growth-defensive style allocation: Factor
+    attribution, risk matching, out-of-sample evidence, and a bond/credit incremental extension. arXiv 2605.20636v2.;
+    P5-J, round 2, bears on E5 or PES; screen FAIL.
+- *RQ8.* `oaw4410636586` Li, X., Zeng, Y., Xing, X., Xu, J. and Xu, X. (2025). HedgeAgents: A Balanced-aware Multi-agent
+    Financial Trading System. Companion Proceedings of the ACM Web Conference 2025 (arXiv 2502.13165).; P5-R, round 5,
+    bears on E5 or PES; screen FAIL.
+- *RQ8, RQ4.* `oaw4417009334` Wang, H., Xiao, W., Han, S. and Huang, H. (2025). StockMem: An Event-Reflection Memory
+    Framework for Stock Forecasting. arXiv 2512.02720.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ4.* `oaw7092301035` Deng, Z., Yan, W., Yu, C. and Wang, J. (2025). AlphaQuanter: An End-to-End Tool-Augmented
+    Agentic Reinforcement Learning Framework for Stock Trading. arXiv 2510.14264.; P5-R, round 5, bears on E5 or PES;
+    screen FAIL.
+- *RQ8.* `oaw7140339128` Chen, L., Li, S., Yan, J., Liu, S., Cheng, X., Zhang, H., Deng, J., Li, X., Li, J., Zhu, W.,
+    Zhu, Y., Yuan, L., Xie, Q., Tang, N., Liu, Y. V. and Yang, Q. (2026). Benchmarking LLM-Based Investment Advisor Agents
+    for Asset Allocation in the Chinese ETF Market: Overview of NLPCC 2026 Shared Task 4. arXiv 2603.22305.; P5-R, round
+    5, bears on E5 or PES; screen PASS.
+- *RQ8, RQ9.* `oaw7162682214` Yadav, K., Naik, K., Rane, A. and Shimpi, O. (2026). REGIQUANT: A Multi-Agent LLM and
+    Reinforcement-Learning System for Regime-Aware Quantitative Trading. International Research Journal of Modernization
+    in Engineering Technology and Science 8(5).; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ4.* `oaw7163998496` Wu, Y., Zhang, B., Liu, Y., Fang, X., Luan, J., Zhang, M., Liu, J., Zeng, H., Yu, D., Liu,
+    C., Du, H., Ni, Y. and Li, Y. (2026). GIFT: LLM-Guided State-Reward Interface for Financial Reinforcement Learning.
+    arXiv 2606.08450.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8.* `oaw7168251472` Li, C., Ma, P., Duan, Q., Lin, Z. and Wu, P. (2026). NextFund: A Unified Performance Tracking
+    Platform for Agentic Portfolio Management. arXiv 2607.11141.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ4, RQ9.* `oaw7223242562` Qian, H., Jiang, Z., Li, W., Xu, C., Lin, X., Peng, Y., Han, R., Zheng, Y., Yang, K.,
+    Na, Q., Fu, Y. and Xiao, C. (2026). Quant-Arena: Benchmarking LLM Agents for Quantitative Trading Research. arXiv
+    2610.30113.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ9.* `oaw7225148395` Liu, Z., Lai, S. K., Feng, X., Shang, H., Li, Y., Fang, Z., Liu, X. and Guo, S. (2026).
+    AStockArena: Beyond Returns, Can We Entrust Real Capital to the Decisions of Financial Agents? arXiv 2611.00515.;
+    P5-R, round 5, bears on E5 or PES; screen PASS.
+- *RQ8, RQ9, RQ4.* `oaw7225174542` Liu, F., Li, M., You, J., Zheng, Y., Min, C., Zhang, Y., Chen, H. and Liu, Q. (2026).
+    FinForesight: A Diagnostic Backtesting Benchmark for Deep Research Systems in Financial Forecasting. arXiv
+    2611.01621.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ9.* `oaw7242287369` Hou, J., Song, Y. and Gao, K. (2026). Benchmarking LLM Trading Agents on Multimodal
+    Financial Data. arXiv 2612.01126.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ8, RQ9.* `oaw7248823791` Guo, Z., Gu, Y., Wang, C., Zha, L., Guo, Y. and Tan, F. (2026). TradeCraft: What Decision
+    Processes Set Profitable Trading Agents Apart? arXiv 2612.09395.; P5-R, round 5, bears on E5 or PES; screen FAIL.
+- *RQ9.* `oaw2115080396` Hjalmarsson, E. (2006). Should We Expect Significant Out-of-Sample Results when Predicting
+    Stock Returns? International Finance Discussion Papers 855. Washington: Board of Governors of the Federal Reserve
+    System.; P5-S, round 3, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ9.* `oaw7111342420` Merchant, H. and Levy, B. (2025). A Fast and Effective Solution to the Problem of Look-ahead
+    Bias in LLMs. arXiv 2512.06607.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+- *RQ9, RQ8.* `oaw7161806729` Zhang, Z. and Stadie, B. C. (2026). TEMPO: Temporal Enforcement via Mode-Separated Policy
+    Optimization for Trustworthy LLM Backtesting. arXiv 2605.18843.; P5-R, round 5, bears on E5 or PES; screen PASS.
+- *RQ9.* `oaw7163011273` Kotawala, A. (2026). NumLeak: Public Numeric Benchmarks as Latent Labels in Foundation Models.
+    arXiv 2605.30393.; P5-R, round 5, does not bear on E5 or PES; screen NOT SCREENED.
+
+---
+
 ## 3. Synthesis by research question
 
 ### RQ4 -- predictability of single-stock returns, by horizon
@@ -2019,6 +3107,120 @@ never a median), in the catalog as part 4's result review edited it (Part 5):
 
 ---
 
+### Part 5's additions, by RQ (v1.3)
+
+Part 5's additions by research question, with every new mapped screened value whose unit passes (counts and values
+listed, never a median; Part 5):
+
+- **RQ4** (319 sources, 239 bearing on E5 or PES): `borisovna2025`, `chuang2025news`, `kurisinkel2024`, `oaw1505940993`,
+    `oaw1562996097`, `oaw1685160399`, `oaw1918540025`, `oaw1930654410`, `oaw1990857600`, `oaw2011287014`, `oaw2033466599`,
+    `oaw2140433784`, `oaw2143409751`, `oaw2148875370`, `oaw2163952404`, `oaw2193665509`, `oaw2202287205`, `oaw2250964698`,
+    `oaw2310081078`, `oaw2342047277`, `oaw2399785704`, `oaw2566921287`, `oaw2590819004`, `oaw2609521642`, `oaw2610570919`,
+    `oaw2734777338`, `oaw2767764109`, `oaw2768095610`, `oaw2774823108`, `oaw2791387620`, `oaw2794265711`, `oaw2794757410`,
+    `oaw2804654044`, `oaw2890524355`, `oaw2892861093`, `oaw2901138302`, `oaw2907029474`, `oaw2907261132`, `oaw2911218645`,
+    `oaw2943261979`, `oaw2948842003`, `oaw2950843237`, `oaw2952727064`, `oaw2966123114`, `oaw2975166957`, `oaw2977140623`,
+    `oaw2987147499`, `oaw2990838508`, `oaw2995348872`, `oaw2995421442`, `oaw2997193501`, `oaw2997497843`, `oaw2998062930`,
+    `oaw2998217116`, `oaw2999889947`, `oaw3005978845`, `oaw3015568951`, `oaw3026955511`, `oaw3027969370`, `oaw3034493169`,
+    `oaw3040970586`, `oaw3046587362`, `oaw3052356208`, `oaw3090269120`, `oaw3096278480`, `oaw3101049831`, `oaw3107551118`,
+    `oaw3115276530`, `oaw3119920894`, `oaw3121251767`, `oaw3121577202`, `oaw3121774162`, `oaw3122613348`, `oaw3122679999`,
+    `oaw3122943125`, `oaw3123314333`, `oaw3123613927`, `oaw3124029809`, `oaw3124059488`, `oaw3124194156`, `oaw3124617862`,
+    `oaw3124660817`, `oaw3125210124`, `oaw3125324090`, `oaw3125343699`, `oaw3126338114`, `oaw3126479554`, `oaw3129107627`,
+    `oaw3145838940`, `oaw3149036107`, `oaw3150379512`, `oaw3154062084`, `oaw3154339981`, `oaw3160222876`, `oaw3164235215`,
+    `oaw3165031664`, `oaw3172892456`, `oaw3175475299`, `oaw3175739105`, `oaw3178576742`, `oaw3183041490`, `oaw3183681204`,
+    `oaw3183959511`, `oaw3194570300`, `oaw3202207894`, `oaw4205875928`, `oaw4224303069`, `oaw4226038403`, `oaw4283691037`,
+    `oaw4285376825`, `oaw4287589027`, `oaw4291007905`, `oaw4294534113`, `oaw4294691400`, `oaw4294865749`, `oaw4297105294`,
+    `oaw4297910699`, `oaw4307320955`, `oaw4308305283`, `oaw4308440268`, `oaw4311431117`, `oaw4312629921`, `oaw4312946116`,
+    `oaw4313479078`, `oaw4316039381`, `oaw4316496616`, `oaw4317930845`, `oaw4318473863`, `oaw4320085943`, `oaw4320917115`,
+    `oaw4323907194`, `oaw4324361235`, `oaw4365140906`, `oaw4365935582`, `oaw4366732161`, `oaw4366778062`, `oaw4376104808`,
+    `oaw4376646587`, `oaw4379404804`, `oaw4379986297`, `oaw4382491923`, `oaw4382582948`, `oaw4382654762`, `oaw4384518871`,
+    `oaw4385458056`, `oaw4385506464`, `oaw4386162289`, `oaw4386165526`, `oaw4387142759`, `oaw4387672029`, `oaw4387936145`,
+    `oaw4387994863`, `oaw4388020207`, `oaw4388202031`, `oaw4388531802`, `oaw4388844339`, `oaw4388863722`, `oaw4388969047`,
+    `oaw4388994286`, `oaw4389388190`, `oaw4389428491`, `oaw4389505778`, `oaw4391135931`, `oaw4392107045`, `oaw4393259685`,
+    `oaw4398140683`, `oaw4398206872`, `oaw4399091994`, `oaw4399457765`, `oaw4399850177`, `oaw4400264091`, `oaw4400469846`,
+    `oaw4400702902`, `oaw4400902176`, `oaw4400980336`, `oaw4401063612`, `oaw4401224434`, `oaw4401684387`, `oaw4401918010`,
+    `oaw4402074318`, `oaw4402082994`, `oaw4402136487`, `oaw4402319571`, `oaw4402340734`, `oaw4402670431`, `oaw4402938219`,
+    `oaw4402990167`, `oaw4403303078`, `oaw4403460289`, `oaw4403928990`, `oaw4404149230`, `oaw4404369585`, `oaw4404438176`,
+    `oaw4404649746`, `oaw4404754916`, `oaw4404860092`, `oaw4404862536`, `oaw4405010097`, `oaw4405075875`, `oaw4405135983`,
+    `oaw4405389670`, `oaw4405399017`, `oaw4405468694`, `oaw4405597245`, `oaw4406030387`, `oaw4406184350`, `oaw4406334409`,
+    `oaw4406342316`, `oaw4406384499`, `oaw4406628021`, `oaw4407223634`, `oaw4407287578`, `oaw4407667788`, `oaw4409002685`,
+    `oaw4409270785`, `oaw4409612982`, `oaw4409779945`, `oaw4409891731`, `oaw4410468753`, `oaw4410885507`, `oaw4410940142`,
+    `oaw4411841342`, `oaw4411921479`, `oaw4412185259`, `oaw4412820232`, `oaw4412876924`, `oaw4413811231`, `oaw4413825453`,
+    `oaw4414360605`, `oaw4414535161`, `oaw4414809832`, `oaw4415221793`, `oaw4415240560`, `oaw4415916631`, `oaw4416078683`,
+    `oaw4416232539`, `oaw4416346062`, `oaw4416688330`, `oaw4416999305`, `oaw4417009334`, `oaw4417024874`, `oaw4417107293`,
+    `oaw4417115566`, `oaw4417183366`, `oaw4417194932`, `oaw4417332268`, `oaw7092301035`, `oaw7103882313`, `oaw7108226166`,
+    `oaw7109570914`, `oaw7113755027`, `oaw7116350876`, `oaw7117363889`, `oaw7117466052`, `oaw7124140191`, `oaw7124443300`,
+    `oaw7124967256`, `oaw7125927312`, `oaw7126091356`, `oaw7126245038`, `oaw7126252234`, `oaw7128518322`, `oaw7128921727`,
+    `oaw7131367252`, `oaw7135068890`, `oaw7140080376`, `oaw7140224406`, `oaw7143280918`, `oaw7144361936`, `oaw7147017119`,
+    `oaw7150720250`, `oaw7153289834`, `oaw7160279148`, `oaw7160552681`, `oaw7161231560`, `oaw7162131910`, `oaw7162328295`,
+    `oaw7162506921`, `oaw7162632831`, `oaw7163998496`, `oaw7164407409`, `oaw7164814215`, `oaw7164857223`, `oaw7164999578`,
+    `oaw7165120537`, `oaw7166108232`, `oaw7167339126`, `oaw7167892079`, `oaw7169714868`, `oaw7169887739`, `oaw7172199641`,
+    `oaw7172445871`, `oaw7197554664`, `oaw7202206167`, `oaw7204606549`, `oaw7209521927`, `oaw7213246523`, `oaw7213251478`,
+    `oaw7213287274`, `oaw7214586772`, `oaw7215091786`, `oaw7220389750`, `oaw7220649994`, `oaw7221199476`, `oaw7221467319`,
+    `oaw7223175298`, `oaw7223180466`, `oaw7223242562`, `oaw7223695257`, `oaw7225174542`, `oaw7225337358`, `oaw7225435293`,
+    `oaw7225615170`, `oaw7239565207`, `oaw7241577656`, `oaw7241987575`, `oaw7242007994`, `oaw7242169459`, `oaw7250137013`.
+    Screened values that pass their unit: `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2 0.004300; h 10 class 3, h 21
+    class 2, h 42 class 2, h 63 class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2 -0.024000; h 10 class 3, h 21
+    class 2, h 42 class 2, h 63 class 3); `avino-dpcorr-r2hm-21d` [oaw2943261979] (R2 0.021800; h 10 class 3, h 21 class
+    2, h 42 class 2, h 63 class 3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2 0.014120; h 10 class 3, h 21 class 2, h 42
+    class 2, h 63 class 3); `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610; h 2 class 3, h 3 class 2, h 5 class 2, h
+    10 class 2); `kel06-med2-r2hm-21d` [oaw3124029809] (R2 0.085316; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class
+    3); `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
+    `ms25-med8-r2hm-63d` [oaw3183681204] (R2 0.010600; h 21 class 3, h 42 class 2, h 63 class 2); `ms25-med8-r2hm-126d`
+    [oaw3183681204] (R2 0.019700; h 42 class 3, h 63 class 2); `ms25-med8-r2hm-252d` [oaw3183681204] (R2 0.045300; h 63
+    class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2 -0.022500; h 63 class 3); `ua22-tech-med14-r2hm-21d`
+    [oaw4308305283] (R2 0.002350; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `aapv23-med64-r2hm-1d`
+    [oaw4313479078] (R2 0.005350; h 1 class 2, h 2 class 2, h 3 class 3); `yuan-csu-r2hm-21d` [oaw4405389670] (R2
+    0.014700; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `yuan-csu-r2hm-63d` [oaw4405389670] (R2 0.030500; h
+    21 class 3, h 42 class 2, h 63 class 2); `yuan-csu-r2hm-126d` [oaw4405389670] (R2 0.015400; h 42 class 3, h 63 class
+    2); `yuan-csu-r2hm-252d` [oaw4405389670] (R2 0.066300; h 63 class 3); `kc-median8-rankic-1d` [oaw4416078683] (R2
+    0.006356; h 1 class 0, h 2 class 0, h 3 class 2); `hss23-base-med105-r2hm-21d` [oaw7113755027] (R2 -0.003000; h 10
+    class 3, h 21 class 2, h 42 class 2, h 63 class 3); `syy26-med10-r2hm-21d` [oaw7167892079] (R2 0.017300; h 10 class 3,
+    h 21 class 2, h 42 class 2, h 63 class 3); `syy26-med10-r2hm-42d` [oaw7167892079] (R2 0.031550; h 21 class 2, h 42
+    class 2, h 63 class 2); `syy26-med10-r2hm-63d` [oaw7167892079] (R2 0.050900; h 21 class 3, h 42 class 2, h 63 class
+    2); `syy26-med10-r2hm-84d` [oaw7167892079] (R2 0.090650; h 21 class 3, h 42 class 2, h 63 class 2);
+    `syy26-med10-r2hm-126d` [oaw7167892079] (R2 0.088150; h 42 class 3, h 63 class 2); `syy26-med10-r2hm-189d`
+    [oaw7167892079] (R2 0.138900; h 63 class 3); `syy26-med10-r2hm-252d` [oaw7167892079] (R2 0.080350; h 63 class 3);
+    `liu-arma-r2hm-5d` [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2);
+    `liu-med4-r2hm-20d` [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h 63 class
+    3); `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2); `cos-csi300-ric-4d`
+    [oaw7242007994] (R2 0.005231; h 1 class 2, h 2 class 2, h 3 class 2, h 5 class 2, h 10 class 2).
+- **RQ5** (69 sources, 69 bearing on E5 or PES): `oaw1505940993`, `oaw1562996097`, `oaw1685160399`, `oaw1930654410`,
+    `oaw1990857600`, `oaw2140433784`, `oaw2143409751`, `oaw2148875370`, `oaw2193665509`, `oaw2202287205`, `oaw2342047277`,
+    `oaw2590819004`, `oaw2767764109`, `oaw2768095610`, `oaw2774823108`, `oaw2791387620`, `oaw2892861093`, `oaw2907261132`,
+    `oaw2952727064`, `oaw2995348872`, `oaw3005978845`, `oaw3040970586`, `oaw3046587362`, `oaw3090269120`, `oaw3101049831`,
+    `oaw3121577202`, `oaw3121774162`, `oaw3122613348`, `oaw3122679999`, `oaw3124059488`, `oaw3124660817`, `oaw3125343699`,
+    `oaw3149036107`, `oaw3154062084`, `oaw3175739105`, `oaw3183041490`, `oaw3183681204`, `oaw4294534113`, `oaw4308305283`,
+    `oaw4313479078`, `oaw4318473863`, `oaw4376104808`, `oaw4385458056`, `oaw4387142759`, `oaw4398206872`, `oaw4399850177`,
+    `oaw4401918010`, `oaw4404438176`, `oaw4406030387`, `oaw4406342316`, `oaw4406384499`, `oaw4407287578`, `oaw4407667788`,
+    `oaw4411841342`, `oaw4413825453`, `oaw4414809832`, `oaw4416232539`, `oaw4417332268`, `oaw7131367252`, `oaw7160552681`,
+    `oaw7162025944`, `oaw7172445871`, `oaw7209521927`, `oaw7213246523`, `oaw7221467319`, `oaw7223180466`, `oaw7225337358`,
+    `oaw7241987575`, `oaw7242169459`. Screened values that pass their unit: `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2
+    0.004300; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2
+    -0.024000; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2
+    0.014120; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610;
+    h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2); `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3,
+    h 21 class 2, h 42 class 2, h 63 class 3); `ms25-med8-r2hm-63d` [oaw3183681204] (R2 0.010600; h 21 class 3, h 42 class
+    2, h 63 class 2); `ms25-med8-r2hm-126d` [oaw3183681204] (R2 0.019700; h 42 class 3, h 63 class 2);
+    `ms25-med8-r2hm-252d` [oaw3183681204] (R2 0.045300; h 63 class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2
+    -0.022500; h 63 class 3); `ua22-tech-med14-r2hm-21d` [oaw4308305283] (R2 0.002350; h 10 class 3, h 21 class 2, h 42
+    class 2, h 63 class 3); `aapv23-med64-r2hm-1d` [oaw4313479078] (R2 0.005350; h 1 class 2, h 2 class 2, h 3 class 3);
+    `liu-arma-r2hm-5d` [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2);
+    `liu-med4-r2hm-20d` [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h 63 class
+    3); `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2).
+- **RQ7** (1 source, 0 bearing on E5 or PES): `oaw3124617862`. None reports a mapped screened value that passes its
+    unit.
+- **RQ8** (17 sources, 17 bearing on E5 or PES): `oaw2975166957`, `oaw3160222876`, `oaw4410636586`, `oaw4417009334`,
+    `oaw7092301035`, `oaw7109570914`, `oaw7140339128`, `oaw7161806729`, `oaw7162131910`, `oaw7162682214`, `oaw7163998496`,
+    `oaw7168251472`, `oaw7223242562`, `oaw7225148395`, `oaw7225174542`, `oaw7242287369`, `oaw7248823791`. None reports a
+    mapped screened value that passes its unit.
+- **RQ9** (26 sources, 17 bearing on E5 or PES): `oaw2011287014`, `oaw2115080396`, `oaw2310081078`, `oaw2794265711`,
+    `oaw2948842003`, `oaw2998062930`, `oaw3122943125`, `oaw3123314333`, `oaw3129107627`, `oaw3202207894`, `oaw4226038403`,
+    `oaw4365935582`, `oaw4405075875`, `oaw4410468753`, `oaw4416999305`, `oaw7111342420`, `oaw7161806729`, `oaw7162682214`,
+    `oaw7163011273`, `oaw7164999578`, `oaw7197554664`, `oaw7223242562`, `oaw7225148395`, `oaw7225174542`, `oaw7242287369`,
+    `oaw7248823791`. None reports a mapped screened value that passes its unit.
+
+---
+
 ## 4. Evidence matrix
 
 Setting distance is PR-2.2's class at the grid horizon(s) where the effect can enter; "-" = no mapping.
@@ -2049,11 +3251,113 @@ Setting distance is PR-2.2's class at the grid horizon(s) where the effect can e
 | Online early-stopping network (Wong, Chan, Azizi and Xu; part 3) | all US stocks (Gu et al.'s data), 1987-2016 | 1 month | mean monthly cross-sectional Pearson IC | 4.53% | class 1 at h 21, 42, class 2 at h 10, 63 (mapped; v1.1 PASS; not widened: the proposed method) | Section 5.2, Table 4 | "Without interaction terms, OES and DNN achieve IC of 4.53 % and 3.82 %, respectively." |
 | LASSO on 22 lagged features (Wang; part 3; the model the abstract names) | eleven US sector ETFs, pooled, 2024-2025 | 1 day; 22 days | R2 against the historical mean, from Table 2's RMSEs (P3-3) | -0.018%; 1.82% | class 2 at h 1, 2, 21, 42, class 3 at h 3, 10, 63 (mapped after part 3's result review, F3-1; v1.1 PASS, widened k 3) | Section 4.2, Table 2 | "At the 22-day horizon the two tests diverge sharply. LASSO attains an out-of-sample R-squared of 6.33 percent, ARIMA 4.93 percent and the historical mean 4.60 percent" |
 
+Part 5's additions are not added as rows: each one's method, task, horizon, metric, reported result, class and excerpt
+is in `catalogue.json` and `effects_tables.md`, and Part 3 lists the ones whose mapped value passes its unit.
+
 ---
 
 ## 5. The catalog's effects by (h, kind, class), ready for PR-2.2
 
-**Part 4: v1.2's reading, the reading that binds** (the part-4 protocol, P4-1 to P4-5; `determinability.json`,
+**Part 5's result review (2026-12-11; two lanes, F5 and C5, then its editor; every change post hoc, PR-0.5).** The
+tables below carry the catalog as the review's editor edited it
+(`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`); part 5's counts as delivered are kept beside as a record
+(`determinability.json`, `review5_counts_both_ways`, computed with the build's own functions by
+`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_scenarios.py`). As delivered, PES_h,k was determinable in 24 of 24 cells;
+as edited, in 20. Two changes move a cell's state. An index's (an index fund's, an industry group's) own past is the
+market-wide kind only, as `protocol.md` section 1 defines the kinds and parts 2 to 4 coded like effects (C5-1 with
+F5-14: 56 part-5 effects; the two sets that mix stocks with indexes keep own-ticker as well): own-ticker h 21, 42 and 63
+fall to UNDETERMINED (2, 2), and h 3, 5 and 10 lose sources and stay class 2. Almeida et al.'s S2 is UNCLEAR under R7
+(ii) and Q5 (the tail measure pools the intraday returns of an 875-stock panel whose selection rule is not stated:
+F5-5): market-wide h 5 falls to UNDETERMINED (2, 2) and market-wide h 3 moves to class 3 (6, 6). Changes that move
+listed values or counts but no state: Lee and Chun's, Babiak et al.'s and Iyke and Ho's S2 UNCLEAR (F5-3, F5-5, F5-6:
+the market-wide cells at h 10, 21, 42 and 63 lose them); CoSTER in both kinds, its value the ten-seed mean of its
+registered hypothesis (F5-7, F5-8: the cross-sectional cells at h 1 to 10 gain it); Hidaka et al.'s UK row, the source's
+headline predictor (F5-9: -0.003 listed at market-wide h 21 and 42). Ito et al.'s S3 is UNCLEAR (R8: F5-1), so its unit
+passes, but its hit rate and eight others are not mapped, their always-up p0 not shown to be the training data's
+constant (Q2: C5-6; 249 mapped values, not 258). Kwiatkowski and Chudziak's class 0 is kept under v1.3's words (F5-2:
+the part-5 protocol's P5-1 reads a chosen subset of US large caps as individual stocks of any universe, and yields to
+v1.3 by its own precedence clause). Lane F5's F5-4 was not adopted: Avino et al.'s Table 5 note estimates the
+linearization constant recursively. Listed for the Overtoad with the counts under each answer
+(`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`): C5-1's reading (its opposite makes 23 cells determinable), F5-5's (21),
+Q2's for Ito et al. (mapped against the always-up p0, Ito et al. would make own-ticker h 1 and 2 class 0 (3, 3)) and
+F5-2's (P5-1's reading leaves one value at h 1 and 2).
+
+**Part 5: v1.3's reading, the reading that binds** (the part-5 protocol, P5-1 to P5-3; `determinability.json`,
+`pes_by_h_kind`, `step1_moves_part5` and `part5_moves`; `effects_tables.md`, "Determinability under v1.3" and "What part
+5's additions move under v1.3"). The Overtoad ruled at 2026-12-10T22:53:54Z on the readings v0.10 listed for a ruling
+(the log's rows of that time, `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`; the candidate
+texts in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` and, for S1 to
+S10, `proposed_prereg_note_part4.txt` beside it), every ruling post hoc (PR-0.5), and v1.3 carries them: Q1 (adopted as
+its candidate A) in PR-2.2's setting distance, a statistic over a cross-section mixing individual stocks with
+portfolios, funds or indexes taking the farthest class any member would take; Q2 (candidate A) in PR-2.3, a hit rate's
+p0 being the hit rate of the constant a no-skill model fitted to the training data forecasts; Q3 (confirmed) in PR-2.2,
+a headline specification a headline at every horizon it reports and R4's same standing comparing a value with a value, a
+bound with a bound and a headline with a headline, whatever their kind; Q4 (confirmed) in PR-2.2, R5 mattering only for
+an even-count median of a statistic PR-2.3 does not map to itself; Q5 (confirmed) in PR-5.2's S2, the review's R7
+regrades standing, with a revised value not shown available unless its vintage is and a sample-wide filter an estimate
+the input depends on; Q6 (confirmed) in PR-2.2, class 1's "all US stocks" the broad universe itself. So the catalog as
+part 4's result review edited it binds (Feng et al.'s class and Zhang's train-mean p0 stand), and part 4's counts as
+delivered stay a record. Step 1 applied Q6 to the effects coded "all US stocks" (40 effects in 36 sources: 19 keep class
+1's universe, 20 are chosen subsets re-coded as individual stocks of any universe, and 1 pools stocks with ETFs and is
+coded a portfolio under Q1; `additions_part5.json`, `q6_us_all_stocks`, one line each), cataloged the sources S1 and S2
+re-code, and logged S10's counts: on part 4's catalog as its review edited it, step 1 moves no cell and no PR-5.4 row
+(RULINGS_NEEDED.txt expected Q6 to move no count; none moves). What part 5's additions move under v1.3 (the catalog
+without part 5's entries against the full catalog): h 1, own-ticker: UNDETERMINED (2, 2) without part 5's entries, class
+2 (4, 4) with them (added: oaw4416078683, oaw7242007994); h 1, cross-sectional: UNDETERMINED (2, 2) without part 5's
+entries, class 2 (4, 4) with them (added: oaw4416078683, oaw7242007994); h 1, market-wide: class 2 (3, 3) without part
+5's entries, class 2 (4, 4) with them (added: oaw4313479078); h 2, own-ticker: class 2 (3, 3) without part 5's entries,
+class 2 (5, 5) with them (added: oaw4416078683, oaw7242007994); h 2, cross-sectional: class 2 (3, 3) without part 5's
+entries, class 2 (5, 5) with them (added: oaw4416078683, oaw7242007994); h 2, market-wide: class 2 (3, 3) without part
+5's entries, class 2 (4, 4) with them (added: oaw3122613348, oaw4313479078, oaw7241987575); h 3, own-ticker: class 2 (3,
+3) without part 5's entries, class 2 (5, 5) with them (added: oaw4416078683, oaw7242007994); h 3, cross-sectional: class
+2 (4, 4) without part 5's entries, class 2 (6, 6) with them (added: oaw4416078683, oaw7242007994); h 3, market-wide:
+class 3 (3, 3) without part 5's entries, class 3 (6, 6) with them (added: oaw3122613348, oaw4313479078, oaw7241987575);
+h 5, own-ticker: UNDETERMINED (2, 2) without part 5's entries, class 2 (3, 3) with them (added: oaw7242007994); h 5,
+cross-sectional: class 2 (3, 3) without part 5's entries, class 2 (4, 4) with them (added: oaw7242007994); h 5,
+market-wide: UNDETERMINED (0, 0) without part 5's entries, UNDETERMINED (2, 2) with them (added: oaw3122613348,
+oaw7241987575); h 10, own-ticker: class 2 (3, 3) without part 5's entries, class 2 (4, 4) with them (added:
+oaw7242007994); h 10, cross-sectional: class 2 (5, 5) without part 5's entries, class 2 (6, 6) with them (added:
+oaw7242007994); h 10, market-wide: class 3 (8, 7) without part 5's entries, class 2 (3, 3) with them (added:
+oaw2768095610, oaw2943261979, oaw3121774162, oaw3122613348, oaw3124029809, oaw3183681204, oaw4405389670, oaw7113755027,
+oaw7167892079, oaw7241987575); h 21, market-wide: class 2 (8, 7) without part 5's entries, class 2 (17, 15) with them
+(added: oaw2768095610, oaw2943261979, oaw3121774162, oaw3124029809, oaw3183681204, oaw4405389670, oaw7113755027,
+oaw7167892079, oaw7241987575); h 42, market-wide: class 2 (9, 8) without part 5's entries, class 2 (18, 16) with them
+(added: oaw2768095610, oaw2943261979, oaw3121774162, oaw3124029809, oaw3183681204, oaw4405389670, oaw7113755027,
+oaw7167892079, oaw7241987575); h 63, market-wide: class 2 (5, 4) without part 5's entries, class 2 (9, 8) with them
+(added: oaw2768095610, oaw2943261979, oaw3121774162, oaw3124029809, oaw3183681204, oaw4294534113, oaw4405389670,
+oaw7113755027, oaw7167892079, oaw7241987575); PR-5.4: h 1: fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d; h
+2: fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d.
+
+**Determinability under v1.3** (binds; counts only: the values listed are the values a median WOULD take, never their median; `determinability.json`, `pes_by_h_kind`):
+
+| h | kind | state | effects | groups | sources counted (counted effect, R2) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | own-ticker | class 2 | 4 | 4 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231) |
+| 1 | cross-sectional | class 2 | 4 | 4 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231) |
+| 1 | market-wide | class 2 | 4 | 4 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw4313479078 aapv23-med64-r2hm-1d (0.005350), oaw7224317465 zw-csi300-hitp0-1d (0.028192), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 2 | own-ticker | class 2 | 5 | 5 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 2 | cross-sectional | class 2 | 5 | 5 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 2 | market-wide | class 2 | 4 | 4 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw4313479078 aapv23-med64-r2hm-1d (0.005350), oaw7224317465 zw-csi300-hitp0-1d (0.028192), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 3 | own-ticker | class 2 | 5 | 5 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 3 | cross-sectional | class 2 | 6 | 6 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 3 | market-wide | class 3 | 6 | 6 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw4313479078 aapv23-med64-r2hm-1d (0.005350), oaw7224317465 zw-csi300-hitp0-1d (0.028192), oaw7241987575 liu-arma-r2hm-5d (0.004900), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 5 | own-ticker | class 2 | 3 | 3 | lin2025chart lcc-all-rankic (0.002526), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 5 | cross-sectional | class 2 | 4 | 4 | lin2025chart lcc-all-rankic (0.002526), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 5 | market-wide | UNDETERMINED | 2 | 2 | oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw7241987575 liu-arma-r2hm-5d (0.004900) |
+| 10 | own-ticker | class 2 | 4 | 4 | lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 10 | cross-sectional | class 2 | 6 | 6 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-1m (0.014000), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7223374977 feng-ta-rankic-10d (0.000396), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 10 | market-wide | class 2 | 3 | 3 | mw2019 mw-r2-rx-1m (0.014000), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw7241987575 liu-arma-r2hm-5d (0.004900) |
+| 21 | own-ticker | UNDETERMINED | 2 | 2 | lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 21 | cross-sectional | class 2 | 4 | 4 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-1m (0.014000), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7223374977 feng-ta-rankic-20d (0.001054) |
+| 21 | market-wide | class 2 | 17 | 15 | chen2026lookahead chen-chrtiny-r2hm-1m (0.034500), kj2014 kj-tail-r2-m (0.003000), martin2017 m17-svix-r2-1m (0.004200), mw2019 mw-r2-rx-1m (0.014000), oaw2768095610 hollstein19-med11-r2hm-21d (-0.024000), oaw2943261979 avino-dpcorr-r2hm-21d (0.021800), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3093968402 gao-sins-r2os-m (0.022200), oaw3121774162 sil17-med10-r2hm-21d (0.014120), oaw3124029809 kel06-med2-r2hm-21d (0.085316), oaw3183681204 ms25-med8-r2hm-21d (0.000800), oaw4405389670 yuan-csu-r2hm-21d (0.014700), oaw7113755027 hss23-base-med105-r2hm-21d (-0.003000), oaw7167892079 syy26-med10-r2hm-21d (0.017300), oaw7241987575 liu-med4-r2hm-20d (0.002000), rrz2016 rrz-sii-m (0.019400), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 42 | own-ticker | UNDETERMINED | 2 | 2 | lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 42 | cross-sectional | class 2 | 3 | 3 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-3m (0.049700), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 42 | market-wide | class 2 | 18 | 16 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), kj2014 kj-tail-r2-m (0.003000), martin2017 m17-svix-r2-2m (0.011100), mw2019 mw-r2-rx-3m (0.049700), oaw2768095610 hollstein19-med11-r2hm-21d (-0.024000), oaw2943261979 avino-dpcorr-r2hm-21d (0.021800), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3093968402 gao-sins-r2os-m (0.022200), oaw3121774162 sil17-med10-r2hm-21d (0.014120), oaw3124029809 kel06-med2-r2hm-21d (0.085316), oaw3183681204 ms25-med8-r2hm-63d (0.010600), oaw4283784718 cx-joint-r2os-q (0.070000), oaw4405389670 yuan-csu-r2hm-63d (0.030500), oaw7113755027 hss23-base-med105-r2hm-21d (-0.003000), oaw7167892079 syy26-med10-r2hm-42d (0.031550), oaw7241987575 liu-arma-r2hm-60d (0.001000), rrz2016 rrz-sii-q (0.065400), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 63 | own-ticker | UNDETERMINED | 2 | 2 | lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 63 | cross-sectional | class 2 | 3 | 3 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-3m (0.049700), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 63 | market-wide | class 2 | 9 | 8 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), martin2017 m17-svix-r2-3m (0.014900), mw2019 mw-r2-rx-3m (0.049700), oaw3183681204 ms25-med8-r2hm-63d (0.010600), oaw4283784718 cx-joint-r2os-q (0.070000), oaw4405389670 yuan-csu-r2hm-63d (0.030500), oaw7167892079 syy26-med10-r2hm-63d (0.050900), oaw7241987575 liu-arma-r2hm-60d (0.001000), rrz2016 rrz-sii-q (0.065400) |
+
+**Part 4: v1.2's reading, the reading that bound part 4** (a record beside v1.3's above) (the part-4 protocol, P4-1 to P4-5; `determinability.json`,
 `pes_by_h_kind`, `r4_r5_against_part3_as_edited` and `part4_moves`; `effects_tables.md`, "Determinability under v1.2"
 and "R4 and R5 against part 3's as-edited tables"). The Overtoad ruled at 2026-12-08T04:30:09Z on every reading v0.8 had
 listed for a ruling (the log's rows of that time,
@@ -2176,7 +3480,7 @@ Together, with Antolín-Díaz et al.'s fuller author list (F4-7), which moves no
 determinable at class 2 (3, 3)); h 21 cross-sectional is determinable at class 2 (4, 4), not class 1 (3, 3); and
 PR-5.4 sees one value from one group at h 3, 5 and 10 and two from two groups at h 21.
 
-**Determinability under v1.2** (binds, in the catalog as part 4's result review edited it; counts only: the values
+**Determinability under v1.2** (bound part 4, a record beside v1.3's; in the catalog as part 4's result review edited it; counts only: the values
 listed are those a PES median would take at the class found, or at class 3 where the cell is UNDETERMINED, never their
 median; PR-0.4). Part 4's counts as delivered, and what each review change and each reading put to the Overtoad moves,
 are in `determinability.json`, `review4_counts_both_ways`:
@@ -2476,7 +3780,38 @@ rule can produce a value.
 
 ## 6. E5: the evidence PR-5.4 needs per use case and horizon
 
-**Part 4, under v1.2 (the reading that binds; `determinability.json`, `pr54_by_h`), in the catalog as part 4's result
+**The result review (2026-12-11) moves no PR-5.4 row.** Ito et al.'s unit now passes (S3 UNCLEAR: F5-1), but its hit
+rate is not mapped (C5-6: its always-up p0 is not shown to be the training data's constant), so PR-5.4 does not read it;
+Kwiatkowski and Chudziak's 110 S&P 500 stocks stay class 0 under v1.3's words (F5-2). Two readings listed for the
+Overtoad move these rows (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`; `determinability.json`,
+`review5_counts_both_ways`): the part-5 protocol's P5-1 (a chosen subset of US large caps is individual stocks of any
+universe) leaves one value at h 1 and 2, Fons et al.'s; Ito et al.'s hit rate mapped against its always-up p0 adds a
+third value from a third group at h 1 and 2, none with a bound of the same statistic; under both readings, one value.
+
+**Part 5, under v1.3 (the reading that binds; `determinability.json`, `pr54_by_h`).** The same counts as part 4's, in
+the catalog as part 4's result review edited it with part 5's additions, each eligible value's R2 listed; part 4's
+as-edited eligible values beside as a record. Counts only: no SESOI or m_u is compared and no verdict is computed
+(PR-0.4). The two readings v0.10 left open for the Overtoad before any E5 verdict are v1.3's text (the ruling of
+2026-12-10T22:53:54Z, post hoc: PR-0.5): Feng et al.'s cross-section of unnamed US stocks and ETFs takes the farthest
+class any member would take (Q1: class 2 within a factor 2, class 3 beyond), so PR-5.4, which reads classes 0 and 1
+only, does not read its values; and Zhang's hit rate is mapped against the train-mean constant forecast (Q2), a class-2
+and class-3 effect PR-5.4 does not read either.
+
+| h | v1.3 (binds): eligible values (class; R2) | groups | with a bound | LB above 0: unwidened; widened | (O1) bounds apart | v1.2 as edited (record, part 4): eligible |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | fons-lstm-hit-1d (0; 0.001194), kc-median8-rankic-1d (0; 0.006356) | 2 | 0 | 0; 0 | none | fons-lstm-hit-1d |
+| 2 | fons-lstm-hit-1d (0; 0.001194), kc-median8-rankic-1d (0; 0.006356) | 2 | 0 | 0; 0 | none | fons-lstm-hit-1d |
+| 3 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 5 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 10 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 21 | wong-oes-ic-all-m (1; 0.002052), mw-r2-rx-1m (0; 0.014000) | 2 | 0 | 0; 0 | none | wong-oes-ic-all-m, mw-r2-rx-1m |
+| 42 | wong-oes-ic-all-m (1; 0.002052), mw-r2-rx-3m (0; 0.049700) | 2 | 0 | 0; 0 | none | wong-oes-ic-all-m, mw-r2-rx-3m |
+| 63 | mw-r2-rx-3m (0; 0.049700) | 1 | 0 | 0; 0 | none | mw-r2-rx-3m |
+
+What part 5's additions move in PR-5.4's rows: h 1: fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d; h 2:
+fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d. Step 1 moved none.
+
+**Part 4, under v1.2 (a record; the reading that bound part 4; `determinability.json`, `pr54_by_h`), in the catalog as part 4's result
 review edited it.** The same counts as part 3's, with v1.2's counted effects (R4) and values (R5), each eligible value's
 R2 listed; part 3's as-edited eligible values beside as a record. Counts only: no SESOI or m_u is compared and no
 verdict is computed (PR-0.4).
@@ -2597,6 +3932,26 @@ counts beside it.
 ---
 
 ## 7. Implications
+
+**Part 5 (2026-12-11).** L5's pre-registration is next, whatever PR-5.6's state, with the coverage reported as a limit
+(Part 1.3; v1.3 PR-0.7 (22)). What part 5 added moves, under v1.3, in the catalog as its result review edited it: cells
+h 1 own-ticker: UNDETERMINED (2, 2) to class 2 (4, 4); h 1 cross-sectional: UNDETERMINED (2, 2) to class 2 (4, 4); h 1
+market-wide: class 2 (3, 3) to class 2 (4, 4); h 2 own-ticker: class 2 (3, 3) to class 2 (5, 5); h 2 cross-sectional:
+class 2 (3, 3) to class 2 (5, 5); h 2 market-wide: class 2 (3, 3) to class 2 (4, 4); h 3 own-ticker: class 2 (3, 3) to
+class 2 (5, 5); h 3 cross-sectional: class 2 (4, 4) to class 2 (6, 6); h 3 market-wide: class 3 (3, 3) to class 3 (6,
+6); h 5 own-ticker: UNDETERMINED (2, 2) to class 2 (3, 3); h 5 cross-sectional: class 2 (3, 3) to class 2 (4, 4); h 5
+market-wide: UNDETERMINED (0, 0) to UNDETERMINED (2, 2); h 10 own-ticker: class 2 (3, 3) to class 2 (4, 4); h 10
+cross-sectional: class 2 (5, 5) to class 2 (6, 6); h 10 market-wide: class 3 (8, 7) to class 2 (3, 3); h 21 market-wide:
+class 2 (8, 7) to class 2 (17, 15); h 42 market-wide: class 2 (9, 8) to class 2 (18, 16); h 63 market-wide: class 2 (5,
+4) to class 2 (9, 8); PR-5.4 rows h 1: fons-lstm-hit-1d to fons-lstm-hit-1d, kc-median8-rankic-1d; h 2: fons-lstm-hit-1d
+to fons-lstm-hit-1d, kc-median8-rankic-1d. PR-2.2's rule now finds a class holding three effects from two independent
+groups in 20 of the 24 cells (the result review leaves four UNDETERMINED: own-ticker h 21, 42 and 63, where an index's
+own past no longer counts as own-ticker, C5-1, and market-wide h 5, where Almeida et al.'s unit now fails, F5-5), at
+class 2 except market-wide h 3 (class 3): L5's pre-registration can fix a PES value per determinable cell from this
+catalog's listed values, each from settings at class-2 or class-3 distance. PR-5.4's class-0 and class-1 evidence stays
+thin: part 5 adds one eligible value (Kwiatkowski and Chudziak's, at h 1 and 2, no bound; class 0 under v1.3's words,
+class 2 under the part-5 protocol's P5-1, a reading listed for the Overtoad), so no horizon holds two eligible values
+with bounds.
 
 1. **For S and the pre-registration (PR-2.3).** The most-cited single-stock evidence reports an R2 against a ZERO
    forecast (GKX), means of per-date cross-sectional R2 (StockGPT), or hit rates and returns of extreme selections
@@ -2812,6 +4167,25 @@ counts beside it.
 
 ## 8. Not reached, and known limits
 
+- **Part 5: what part 5 could not reach.** Part 5 logged 432 records not retrieved (P5-R 52, P5-J 32, P5-K 218, P5-S
+  130; `tmp/reeval/l1/part5/not_retrieved.jsonl`, every route tried): closed publishers, SSRN-only reports (never
+  fetched), refused or failing hosts, and the eight NBER reports, whose series was in maintenance all day;
+  `lin2025chart` stays retrieved only by part 4's fetch (its host fails TLS). In all, 847 reports are sought and not
+  retrieved (`prisma.json`, `retrieval`); the records kept and never sought, the seeds not run and the rounds not
+  started are Part 1.3's limit statement.
+
+- **Part 5's result review: what it adds to the limit.** P5-S's title-level decisions made by keyword rules without the
+  title being read are re-coded not screened (C5-2; `tmp/reeval/l1/editor_p5/rescreen_review5.jsonl`, 2,962 decisions on
+  2,673 OpenAlex records): the build, which counts a record once after its duplicate detection, finds 2,599 records not
+  screened at title level (round 2 543, round 3 1,935, round 4 121; the other 74 are one report with a record another
+  decision screened), each leaving its round incomplete; part 5's budget being spent (v1.3 PR-0.7 (22)), none is
+  screened now. 48 kept records were retrieved and not assessed in full text (21 of them by part 5's forks; 16 of the 48
+  stopped for budget), listed per round (`prisma.json`, `stopping_rule.rounds`, `kept_retrieved_not_assessed`; C5-5),
+  and the 847 reports sought and not retrieved are placed per round (rounds 1 to 5: 18, 278, 287, 177 and 42; 45 in no
+  round). Lane F5 re-fetched 167 of the 168 sources it drew from their identifiers alone; `oaw3129107627` (a study of
+  firms tracked by Seeking Alpha) could not be re-fetched, its only route failing TLS, and its one effect is unmapped,
+  so no count rests on it; `lin2025chart` stays retrieved only by part 4's fetch.
+
 - **Part 4: routes for the reports not retrieved (item 7, P4-W), and what part 4 could not reach.** P4-W sought again
   every report part 2 and part 3 had not retrieved (89, less a thesis PR-5.1 does not admit), by every location OpenAlex
   lists (`fetch oa --max 50`), the authors' own pages and their institutions' repositories, working-paper series,
@@ -2914,7 +4288,128 @@ counts beside it.
 
 ---
 
-## 9. What part 4 did, and what remains
+## 9. What part 5 did, and what remains
+
+Part 5 (2026-12-11, from 12:14:50Z; brief `tmp/reeval/briefs/L1_PART5.md`) is the one bounded part of line L1 the
+Overtoad ruled before L5's pre-registration ("Bounded part 5, then L5", 2026-12-10T22:53:54Z: about 4 hours, round 5's
+seeds and the kept records that can bear on E5 or PES first; v1.3 PR-5.6 and PR-0.7 (22)). It took v0.10's Part 9, "What
+remains", item 3 (coverage) as its work list in that order, under v1.3 and the part-5 protocol. Step 0: the part-5
+protocol (`protocol_part5.md`, P5-1 to P5-8), its sha256 recorded (`b9963105...`, 12:22:11Z) before any change and given
+to every fork. Step 1 (P5-A, before any part-5 record was screened): v1.3's catalog changes (S1, S2, Q6, S10), shown by
+a rebuild on a snapshot of part 4's inputs plus step 1's files to move no PES cell and no PR-5.4 row (Parts 1.3 and 5);
+a seventh record S2 reaches (`oaw4366732161`, P4-F's FT-HORIZON for an unstated horizon) was found after that rebuild
+had been read and was cataloged the same way (post hoc as to its timing, PR-0.5; it moves no count but its round's).
+Forks: four forks of P5-A ran items 1 to 4, at most five processes at once, each owning the keys it claimed in an
+append-only registry (`tmp/reeval/l1/part5/claims_registry.jsonl`; P5-A pre-claimed the 4,545 kept records never sought
+for P5-J and P5-K). They fetched candidate sets and full texts from about 12:24Z but recorded no screening or full-text
+decision and created no catalog entry before `tmp/reeval/l1/part5/STEP1_DONE.txt` (12:36:50Z;
+`tmp/reeval/l1/part5/P5-A/gate_check.py` finds none). Every fork stopped at its 200-turn limit at least once (P5-J four
+times, P5-R, P5-K and P5-S three times each) and was resumed from its own files with its budget unchanged; P5-S, its
+seeds all run by about 13:30Z, then took its conventions' last clause: the kept records only it had kept. No fork
+started a new record after T0 + 2 h 45 min (14:59:50Z), and only P5-A ran the build and `verify ... run`. Per process
+(each process's latest full-text line per record; the records it logged not retrieved):
+
+| process | items | queries (records screened at title level; kept) | full-text decisions (the latest per record) | not retrieved (records) | cataloged (bearing on E5 or PES) |
+| --- | --- | --- | --- | --- | --- |
+| P5-A | step 1 (S1, S2, Q6, S10) | 10 metadata queries (0; 0) | cataloged 10 (the result review restored one to FT-HORIZON: F5-11) | 0 | 10 (3); 9 (2) after the result review (F5-11, C5-7) |
+| P5-R | round 5; NBER's retries; lin2025chart | 35 (1,420; 657) | FT-ASSET 3, FT-NOOOS 11, FT-REVIEW 3, FT-TOPIC 6, FT-TYPE 3, cataloged 68 | 52 | 68 (45) |
+| P5-J | kept records never sought, rounds 1 and 2 and database searches | 0 (0; 0) | FT-ASSET 1, FT-HORIZON 1, FT-NOOOS 12, FT-REVIEW 2, FT-SUPERSEDED 2, FT-TOPIC 1, cataloged 109, not_assessed 8 | 32 | 109 (105) |
+| P5-K | kept records never sought, rounds 3 and 4 | 3 (0; 0) | FT-ASSET 1, FT-HORIZON 5, FT-NOOOS 15, FT-REVIEW 1, FT-SUPERSEDED 1, FT-TOPIC 6, FT-TYPE 8, cataloged 101, not_assessed 8 | 218 | 101 (78) |
+| P5-S | seeds of rounds 2 to 4 not run | 382 (22,611; 8,212) | FT-ASSET 2, FT-DUP 1, FT-HORIZON 1, FT-NOOOS 5, FT-TOPIC 2, FT-TYPE 1, cataloged 44, not_assessed 5 | 130 | 44 (18) |
+
+**The order of the work** (the result review's C5-9). The ruling and the brief put round 5's seeds and the kept records
+that can bear on E5 or PES first, the seeds of rounds 2 to 4 third. P5-A gave each of its four forks one item from T0,
+in parallel (`tmp/reeval/l1/part5/CONVENTIONS_P5.txt`): P5-R round 5 (item 1), then NBER's retries and `lin2025chart`
+(item 4); P5-J and P5-K the kept records (item 2); P5-S the seeds of rounds 2 to 4 (item 3) and, its seeds run by about
+13:30Z, the kept records only it had kept. At the budget's end item 3 was finished (184 seeds) while items 1 and 2 were
+not (73 round-5 seeds not run; 203 of P5-J's and 32 of P5-K's T1 records not reached): a defensible allocation, but a
+choice that shaped the coverage Part 1.3 states as a limit.
+
+1. **Round 5** (P5-R): round 5 ran from round 4's additions as counted after step 1 (the five) and, as they landed, from
+   round-4 additions P5-K cataloged (S6): 35 logged queries, 235 records kept at title level. P5-R cataloged 68 sources
+   (45 bearing on E5 or PES; one mapped statistic, a Chinese A-shares rank IC, outside classes 0 and 1), excluded 23 in
+   full text (three theses FT-TYPE), coded 3 discovery only and logged 52 not retrieved (the NBER records among them).
+   Round 5 is not complete: 99 of its kept records are never sought (82 triaged T1) and 73 of its 90 seeds (the round-4
+   additions part 5 kept making) are not run. P5-R also applied S2 to 20 sources whose horizon is never stated (claims
+   only, not bearing). Eight records P5-R had triaged as round 5's were first returned by earlier rounds' queries
+   (P5-S's): the build places them there (S5, S9).
+
+2. **The kept records that can bear on E5 or PES** (P5-J for rounds 1 and 2 and the database searches' records, P5-K for
+   rounds 3 and 4): P5-A pre-claimed the 4,545 records part 4 left kept and never sought; P5-J (rounds 1 and 2, and the
+   database searches' 15) and P5-K (rounds 3 and 4) triaged every one by title and saved abstract before reading any
+   full text (T1a 30 and 21, T1 341 and 375, T2 634 and 1,553, T3 514 and 1,077) and assessed in that order. P5-J
+   cataloged 109 (105 bearing), excluded 17, coded 2 discovery only, left 8 retrieved and not assessed and logged 32 not
+   retrieved; P5-K cataloged 101 (78 bearing), excluded 37, left 8 not assessed and logged 218 not retrieved. Every T1a
+   record of both lists is decided, and P5-K's round-4 T1 records; 203 of P5-J's T1 records and 32 of P5-K's round-3 T1
+   records were not reached (most closed or SSRN-only). Of the three mapped class-0 or class-1 return effects at h 1 to
+   10 among them, one passes its unit: Kwiatkowski and Chudziak's median daily rank IC over 110 S&P 500 stocks
+   (`kc-median8-rankic-1d` [oaw4416078683]; S3 UNCLEAR), which PR-5.4 now reads at h 1 and 2. P5-S's own kept records
+   (2,927 claimed): triage T1a 13, T1 440, T2 1,478, T3 996; 44 cataloged (18 bearing), 12 excluded, 5 not assessed, 130
+   not retrieved, 2,736 not reached.
+
+3. **The seeds of rounds 2 to 4 not run in every direction** (P5-S): all 184 seeds it was given ran in every direction
+   missing (round 2: 51 backward, 35 forward, 16 with no citer; round 3: 113 and 92, 21; round 4: 20 and 13, 7), the
+   keyword filters of 17 large forward sets written before any citer was seen and every all-citer count logged; its 382
+   queries were screened at title level (22,611 decisions, 4,946 distinct records kept, 2,936 only by P5-S). **A
+   selection risk**: 3,046 of its title-level exclusions (E-TOPIC) were made by a keyword rule, titles with none of its
+   read terms not read one by one (rule A 464, rule B 2,582); targeted audits re-kept 31 of 90 and 37 of 176 rule decisions (most of them rule B), 1
+   of 19 in a rule-A check, and 6 of a random sample of 120 rule-B decisions (5.0%; 95% interval 2.3% to 10.5%), and
+   2,735 rule decisions stay unread, about 115 misses expected among the rule-B ones by that rate
+   (`tmp/reeval/l1/part5/P5-S/rule_decisions.tsv`, `audit_b2.txt`). Seeds made by part 5's own additions to rounds 1 to
+   4, and step 1's seventh record, were not in its list: Part 1.3 counts them as seeds not run. The result review re-coded the
+   unread rule decisions not screened (C5-2; 2,599 records after the build's duplicate detection: Part 1.3).
+
+4. **NBER's retries and `lin2025chart`** (P5-R): all seven NBER URLs of the eight records part 4 logged in maintenance
+   redirected to the maintenance page again (about 12:42Z, 12:58Z and 13:43Z); the other listed routes failed (CiteSeerX
+   and an author's page, HTTP 404); none was retrieved and each carries a part-5 not-retrieved line with every route
+   tried. `lin2025chart`'s only route (the publisher's PDF at inatgi.net, which OpenAlex lists) failed TLS again (SSL
+   EOF, about 12:59Z; never bypassed), OpenAlex lists no other location and a discovery search found none, so P4-K's raw
+   bytes stay its only copy and the result review cannot re-fetch it.
+
+5. **The remaining kept records, and rounds 6 and on**: not reached. 6,890 records kept at title level stay never sought
+   (round 1 103, round 2 1,987, round 3 2,803, round 4 1,890, round 5 99, plus 8 kept only by database searches; by part
+   5's triage: T1 554, T2 3,672, T3 2,594, not triaged 70); 243 seeds are not run in every direction; round 6 and every
+   later round not started (Part 1.3).
+
+**Process defects** (none moving a count unless it says so): P5-S's keyword-rule exclusions (item 3); P5-S assessed
+round-3 T1 records 93 to 118 after 119 to 196 (order only); P5-K appended 6 duplicate not-retrieved and 2 duplicate
+route-key lines (identical; the build reads by record); P5-J replaced two ledger lines (a placeholder time, a truncated
+URL; the later line governs); P5-K fixed a null evaluation period that stopped a trial build; and P5-A's integration
+made two post hoc corrections (PR-0.5), recorded in `additions_part5.json` and the build: 43 effects in 22 of P5-J's
+entries carried kind labels outside PR-2.2's kinds (for example option-implied, macro-financial, cross-market,
+own-index), which kept them out of every PES cell, and were mapped to PR-2.2's kinds
+(`util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py --integration`; the market-wide cells at h 21, 42 and 63 gain
+sources, no cell's state moves), and the build's triage reader read two forks' files by the wrong column (the coverage
+limit's triage counts only). Tool defects seen: the fetch tool's `arxiv` raises a parse error on a rate-limited answer, `verify check` reports FAIL on an arXiv 429 or 503, and OpenAlex answered HTTP 429 to title searches from about 14:38Z; the result review's editor fixed the first two (`fetch arxiv` and `search arxiv` ask again after a rate-limited answer and report one that persists as a failed query; `verify` asks again before it reports, and a check that still could not run stays a FAIL with that reason).
+
+**What remains** (L1 computes neither a PES value nor an E5 verdict):
+
+1. L5's pre-registration is next (v1.3 PR-0.7 (22) and PR-5.6's last bullet): it fixes PES_h,k from this catalog's cells
+   (v1.3, Part 9) and records SESOI_u,h and m_u, which E5's verdicts need; it proceeds whatever PR-5.6's state, with the
+   coverage reported as a limit (Part 1.3). The counts here say only where PR-2.2's rule can produce a value (20 of 24
+   cells under v1.3 after the result review; 24 as part 5 delivered them) and what PR-5.4 would see (Part 6).
+
+2. **The Overtoad's rulings.** Every reading v0.10 listed for a ruling was ruled at 2026-12-10T22:53:54Z and is v1.3's
+   text (post hoc, PR-0.5): Q1 and Q2 (adopted as candidate A) and Q3 to Q6 (confirmed) in PR-2.2, PR-2.3 and PR-5.2
+   (Part 5); S1 to S10 (adopted as recommended) in PR-5.1 and PR-5.6 (Part 1.3); and the next step, "Bounded part 5,
+   then L5", in PR-5.6 and PR-0.7 (22) (this Part). The readings part 5 fixed where v1.3's text left a choice are in
+   `tmp/reeval/l1/proposed_prereg_note.txt` (its part-5 section, p5-a to p5-g, fixed in the protocol or at step 1, and
+   p5-h to p5-l, raised during the work: an overnight close-to-open horizon read as 0 sessions under S4 (FT-HORIZON); a
+   score that rescales a mean rank correlation exactly, left unmapped; a horizon given in time steps whose unit is not
+   stated, read as never stated (S2); Q2's constant where the training data's sign is not printed (the source's own
+   always-up baseline taken, in 9 effects of 6 entries, none passing its unit); and P5-J's readings (11) to (19) and
+   P5-K's S2 grade of a target that starts before the forecast origin, in their `SUMMARY.txt` files), none needed before a PES value or an E5 verdict as part 5 delivered them. The result review's editor lists for the Overtoad, with the counts under each answer, the readings it decided or left open that move counts (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`): C5-1's kind of an index's own past, F5-5's cross-section membership, Q2's constant for Ito et al. (p5-k, which now matters: Ito et al.'s unit passes) and P5-1's large-cap sentence (F5-2), each before L5's pre-registration fixes any PES value or before an E5 verdict, and the accounting readings (p5-a with C5-3, p5-e with C5-7, F5-11), which no longer gate L5's pre-registration.
+
+3. **Coverage, as a limit** (Part 1.3; `prisma.json`, `stopping_rule.coverage_limit_part5`): PR-5.6's rule is NOT MET:
+   6,890 records kept at title level are never sought (round 1 103, round 2 1,987, round 3 2,803, round 4 1,890, round 5
+   99; part 5's triage classed T1 554, T2 3,672, T3 2,594, not triaged 70), 2,599 records were coded at title level by P5-S's keyword rules without being read, so not screened (round 2 543, round 3 1,935, round 4 121: the result review's C5-2), 48 kept records were retrieved and not assessed (21 of them in part 5: C5-5), 243 seeds are not run in every direction,
+   round 6 and every later round not started, and 847 reports stay not retrieved (Part 8). It is a budget stop, never
+   the rule met. On the counts after the result review, PES_h,k is determinable in 20 of 24 cells, at class 2 (portfolios, indexes, or individual stocks of any universe) except market-wide h 3 (class 3), never at class 0 or 1 (UNDETERMINED: own-ticker h 21, 42 and 63, market-wide h 5), and PR-5.4's rows hold two values from two groups at h 1
+   and 2 (no bound of the same statistic), one at h 3 to 10 (its one-sided lower bound above 0), two at h 21 and 42 and
+   one at h 63 (no bound): class-0 or class-1 evidence with a bound of its statistic is what would change what PR-5.4
+   sees.
+
+### What part 4 did (v0.10's Part 9, kept as a record)
 
 Part 4 (2026-12-10, from 14:49:58Z; brief `tmp/reeval/briefs/L1_PART4.md`) took v0.8's Part 9, item 3 (coverage) as its
 work list, in the brief's order, under v1.2 and the part-4 protocol. Item by item:
@@ -3667,3 +5162,59 @@ them to this note's v0.11; v1.3 carries them.
   MET; after one more budgeted part of line L1 it proceeds whatever the rule's state, with the coverage reported as
   a limit (the Overtoad's ruling of 2026-12-10T22:53:54Z, which amends that of 2026-12-08T04:30:09Z). Found by the
   drafter of v1.3 (`validation/prereg-v1_3-review/drafter/version_mentions.txt`).
+
+### Result review, part 5 (2026-12-11, two lanes)
+
+Two blind lanes reviewed part 5 against v1.3 (briefs `tmp/reeval/briefs/L1P5_REVIEW_COMMON.md` and
+`tmp/reeval/briefs/L1P5_LANES.md`; findings, fixes and reports archived in
+`reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p5/lane-F5/` and `lane-C5/`); each checked the delivered
+files against `tmp/reeval/s7/l1p5_delivered.sha256` before and after (17 of 17 unchanged). Lane F5 re-fetched raw, from
+identifiers alone, 168 sources (the 21 counted in `determinability.json`, 24 with an ineligible class-0 or class-1
+effect, the 10 step 1 changed, 20 Q6 re-codings and 93 drawn with seed 20261211 from the other 279): 167 re-fetched (164
+byte-identical; `oaw3129107627` failed TLS at its only route, its one effect unmapped), every identifier resolved, all
+1,183 excerpts found, and every counted median, 66 mappings (two paths) and 284 table numbers reproduced; verdict
+yes-with-fixes (0 BLOCKER, 5 MAJOR, 6 MINOR, 3 NIT). Lane C5 re-derived with its own code from v1.3's text all 24 cells
+and PR-5.4's 8 rows (matched but for C5-1's kind reading), part 4's as-edited counts and step 1's moves (none), the
+triage classes, the rule-decision counts and the audit's draw, the S10 arithmetic and the step-1 gate (all matched), and
+found no PES value, median across sources, SESOI comparison or E5 verdict; verdict yes-with-fixes (0 BLOCKER, 2 MAJOR, 7
+MINOR, 2 NIT).
+
+The editor (brief `tmp/reeval/briefs/L1P5_EDITOR.md`) decided each grade from v1.3's text, the protocols and the source,
+never from the count it moves, every change post hoc (PR-0.5): catalog edits by
+`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py` (each edited entry carries `review5_edits`), the counts both
+ways by `util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_scenarios.py` (`determinability.json`, `review5_counts_both_ways`:
+24 cells determinable as delivered, 20 as edited; PR-5.4 unchanged), and the build, the fetch tool and the verify script
+revised where a finding needed it (C5-2 to C5-5, C5-8, F5-11, F5-13 and the two tool defects part 5 reported). The
+lanes' fixes to this note were applied with `util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py` to a copy (C5's ten, all
+APPLIED; F5's six target catalog files and went through the edits script, F5-4's not adopted) and their numbers then
+brought into line with the rebuilt outputs. The rebuilt catalog verifies with 8,175 checks, 0 FAIL, 0 UNVERIFIED and 86
+SKIP. The readings the Overtoad is asked to rule on, with the counts under each answer, are in
+`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`.
+
+| finding | severity | disposition | what changed |
+| --- | --- | --- | --- |
+| F5-1 | MAJOR | adopted | Ito et al.'s S3 UNCLEAR (R8: an unnamed set from a stated source without a stated rule); its unit passes, its hit rate unmapped (C5-6): no count moves; the always-up reading listed for the Overtoad |
+| F5-2 | MAJOR | decided; listed | Kwiatkowski and Chudziak's class 0 kept under v1.3's words (P5-1's narrower large-cap sentence yields by its own precedence clause); the decision recorded in the entry; P5-1's reading (PR-5.4 at h 1 and 2: one value) listed for the Overtoad |
+| F5-3 | MAJOR | adopted | Lee and Chun's S2 UNCLEAR (Q5: industrial production at its current vintage; R7); market-wide h 10 to 63 lose it, no state moves |
+| F5-4 | MAJOR | not adopted | Avino et al.'s Table 5 note (page 48) estimates rho-bar recursively with the other parameters; page 19's whole-sample value builds the in-sample series; S2 PASS stands, its reason now cites the note |
+| F5-5 | MAJOR | adopted; listed | Babiak et al.'s and Almeida et al.'s S2 UNCLEAR (R7 (ii), Q5: the cross-section's selection not shown point in time); market-wide h 5 UNDETERMINED (2, 2), h 3 class 3 (6, 6); listed for confirmation |
+| F5-6 | MINOR | adopted | Iyke and Ho's S2 UNCLEAR (R7: Eq. (1)'s same-period term not shown left out of the forecasts); market-wide h 63 loses a class-3 listing |
+| F5-7 | MINOR | adopted | CoSTER own-ticker and cross-sectional, as like entries; the cross-sectional cells at h 1 to 10 gain it, no state moves |
+| F5-8 | MINOR | adopted | CoSTER's counted value the ten-seed mean 0.06908 (R2 0.005231), the statistic of its registered H1; seed 0's 0.07502 kept beside |
+| F5-9 | MINOR | adopted | Hidaka et al. count the UK row, the source's headline predictor: the median of its 15 targets, -0.003 (as sil17); the 105-pair median kept beside |
+| F5-10 | MINOR | adopted | eight arXiv ids recorded as arXiv identifiers (arXiv's title, first author, first version's year); the verify run resolves each (PASS) |
+| F5-11 | MINOR | adopted | `oaw4413866808` states its horizon (recursive forecasts over about five years): part 4's FT-HORIZON restored, the entry removed from the catalog; round 2's additions 280 to 279 |
+| F5-12 | NIT | adopted | Kellard et al.'s computed R2 carries its rounding range, 0.0825 to 0.0881 |
+| F5-13 | NIT | adopted | the printed first authors of two DOIs Crossref records without an author (Keren He, Hasan M Sami), checked on page 1; the verify line now says the registry records none |
+| F5-14 | NIT | adopted | with C5-1: the index technical-indicator effects coded market-wide only, as Liu's |
+| C5-1 | MAJOR | adopted; listed | an index's own past is market-wide only (`protocol.md` section 1; P3-9; parts 2 to 4): 56 part-5 effects re-coded; own-ticker h 21, 42 and 63 UNDETERMINED (2, 2); listed for confirmation |
+| C5-2 | MAJOR | adopted | P5-S's unread keyword-rule decisions re-coded not screened (2,962 decisions on 2,673 records; 2,599 records after the build's duplicate detection: 543, 1,935 and 121 in rounds 2 to 4), counted in the limit; their rounds incomplete on this ground too |
+| C5-3 | MINOR | adopted; listed | the outside-filter counts resting on part 5's late all-citer queries labeled as counts taken at two times, an approximation; the S10 reading listed (accounting only) |
+| C5-4 | MINOR | adopted | each seed work counted once: round 1 7,379 (not 7,657), round 2 31,969 (not 37,098) |
+| C5-5 | MINOR | adopted | per round, the kept records retrieved and not assessed (48 in all, 21 part 5's, 16 for budget), each leaving its round incomplete, and the reports not retrieved (847: 802 in rounds 1 to 5, 45 in none) |
+| C5-6 | MINOR | adopted; listed | nine hit rates against an always-up p0 unmapped (Q2): 258 to 249 mapped values; no count moves; the always-up reading for Ito et al. listed |
+| C5-7 | MINOR | adopted | the momentum-trend grid does not bear (P5-2's S1: its parameters are withheld): round 2's bearing additions 243 to 242 |
+| C5-8 | MINOR | adopted | the bearing flag's and the stopping rule's labels name v1.3 (the version constant); no field renamed |
+| C5-9 | MINOR | adopted | the allocation of the work to the forks stated in Part 9 |
+| C5-10 | NIT | adopted | the Q6 record's time corrected to about 12:32Z (its utc 12:33:53Z), before step 1's rebuilds |
+| C5-11 | NIT | adopted | Part 9's audit sentence says the targeted audits read mostly rule-B decisions |

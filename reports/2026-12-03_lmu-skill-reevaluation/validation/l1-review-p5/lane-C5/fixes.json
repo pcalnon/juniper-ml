@@ -1,0 +1,68 @@
+[
+ {
+  "id": "C5-8a",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "\"rule\": \"v1.2 PR-5.6; protocol_part4.md P4-5 (a)\"",
+  "new": "\"rule\": C.PREREG_VERSION + \" PR-5.6; protocol_part4.md P4-5 (a); protocol_part5.md P5-2\""
+ },
+ {
+  "id": "C5-3a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "7,657, round 2 23,791 to 35,261, round 4 728 to 903, each now exact.",
+  "new": "7,657, round 2 23,791 to 35,261, round 4 728 to 903 as summed per set (a seed work with two filtered sets counted\nonce: round 1 7,379 and round 2 30,132, the result review's C5-4), each computed from counts taken at two times, so\nan approximation, not an exact count."
+ },
+ {
+  "id": "C5-4a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 0 | 0 | 7,657 (exact; 4 filtered sets) |",
+  "new": "| 0 | 0 | 7,379 (counts taken at two times; 4 filtered sets of 3 seed works) |"
+ },
+ {
+  "id": "C5-4b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 0 | 0 | 37,098 (exact; 19 filtered sets) |",
+  "new": "| 0 | 0 | 31,969 (in part counts taken at two times; 19 filtered sets of 18 seed works) |"
+ },
+ {
+  "id": "C5-3b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 0 | 0 | 903 (exact; 7 filtered sets) |",
+  "new": "| 0 | 0 | 903 (in part counts taken at two times; 7 filtered sets) |"
+ },
+ {
+  "id": "C5-4c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 0 | 7,657 (exact) |",
+  "new": "| 0 | 7,379 (counts taken at two times) |"
+ },
+ {
+  "id": "C5-4d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 7 | 37,098 (exact) |",
+  "new": "| 7 | 31,969 (in part counts taken at two times) |"
+ },
+ {
+  "id": "C5-3c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 60 | 903 (exact) |",
+  "new": "| 60 | 903 (in part counts taken at two times) |"
+ },
+ {
+  "id": "C5-2a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Plus 8 records kept only by database searches (T2 4, T3 4), and 847 reports sought and not retrieved (Part 8). Not\nstarted: round 6 and every later round.",
+  "new": "Plus 8 records kept only by database searches (T2 4, T3 4), and 847 reports sought and not retrieved (Part 8). Coded\nE-TOPIC at title level without being read, so not screened at title level as PR-5.6 asks: 2,673 records P5-S set aside\nby its keyword rules A and B, which no protocol fixed before they ran (round 2 548, round 3 1,993, round 4 132;\n`tmp/reeval/l1/part5/P5-S/rule_decisions.tsv`; a random audit of 120 rule-B decisions re-kept 6, so about 5%, 2.3% to\n10.5%, of them would have been kept; the result review's C5-2). Retrieved and not assessed: 21 part-5 reports\n(`tmp/reeval/l1/part5/fulltext_decisions.jsonl`, `not_assessed`), each leaving its round incomplete as a record never\nsought does (the result review's C5-5). Not started: round 6 and every later round."
+ },
+ {
+  "id": "C5-2b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "99; part 5's triage classed T1 554, T2 3,672, T3 2,594, not triaged 70), 243 seeds are not run in every direction,",
+  "new": "99; part 5's triage classed T1 554, T2 3,672, T3 2,594, not triaged 70), 2,673 records were set aside at title level\n   by P5-S's keyword rules without being read (round 2 548, round 3 1,993, round 4 132: the result review's C5-2), 21\n   reports retrieved in part 5 were not assessed, 243 seeds are not run in every direction,"
+ },
+ {
+  "id": "C5-11a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "audits re-kept 31 of 90 and 37 of 176 rule-A decisions, 1",
+  "new": "targeted audits re-kept 31 of 90 and 37 of 176 rule decisions (most of them rule B), 1"
+ }
+]
