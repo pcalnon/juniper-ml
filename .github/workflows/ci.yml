@@ -1750,6 +1750,40 @@ jobs:
           # does not report LEVEL. The ahead/behind counts stay 0 when take_snapshot returns early, so the
           # level arm would otherwise claim the mirror is healthy. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_missing_ref.py
+          # tests/test_local_main_rebase_repair.py: repair moves main only in the checkout that really has it. A
+          # rebase of main (primary, linked, removed, recreated, relative links, an inherited GIT_DIR) is refused; a
+          # registered path that is not that worktree (no .git, an empty .git, a gitfile or symlink to another git
+          # dir, another clone, a work tree elsewhere, a bare git dir) is refused instead of resetting the enclosing
+          # or another repository's branch, and a submodule's main worktree is reset from its git dir; inherited
+          # GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE / GIT_COMMON_DIR / GIT_OBJECT_DIRECTORY are dropped. Carried
+          # from the 2026-12-04/05 Cursor flood's fix pull requests. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_rebase_repair.py
+          # tests/test_local_main_registry_hold.py: the registry scan. A worktree whose gitdir file is
+          # missing, empty, unreadable or blank still holds main through its HEAD or rebase head-name; a HEAD,
+          # head-name or registry that cannot be read refuses; a missing one holds nothing; mainline is not main;
+          # two holders and a reftable repository (git's own --show-ref-format) are refused; a symlinked HEAD naming
+          # main holds it; an unreadable admin dir refuses on every Python. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_registry_hold.py
+          # tests/test_local_main_missing_checkout.py: a registered checkout of main that was moved, deleted or
+          # replaced is refused, ahead or only behind, with the recovery (git worktree repair, move it back, prune
+          # only a deleted one, unlock a locked one); an operation in progress there is refused first, by its admin
+          # dir; a level main is left alone and the first line still names the holder; on git >= 2.54 the tool's own
+          # fetch and fast-forward prune no registration. Stdlib only.
+          python3 -m unittest -v tests/test_local_main_missing_checkout.py
+          # tests/test_local_main_repair_arms.py: pins repair's cherry-pick / revert / bisect refusals, a backup
+          # branch that cannot be created (exit 2, nothing else tried) and the two only-behind arms. Stdlib only.
+          python3 -m unittest -v tests/test_local_main_repair_arms.py
+          # tests/test_local_main_hook_edges.py: pins the pre-rebase hook's $2, its refs/heads/ strip and its
+          # uncountable refusal, and that only the exact string 1 bypasses either hook. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_hook_edges.py
+          # tests/test_local_main_guard_hook_state.py: pins guard's hook forms: a directory or a symlink at a hook
+          # name is foreign (install refused, --remove leaves it), a copy that lost its execute bit is stale and
+          # rewritten. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_guard_hook_state.py
+          # tests/test_local_main_status_report.py: pins status's report: a rename is a delete and an add, a binary
+          # keeps git's '-' counts, the 40-commit window (newest, oldest first, older ones counted), and a failed
+          # fetch exits 2 instead of reporting a stale LEVEL. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_status_report.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
