@@ -1,0 +1,296 @@
+L2 part A (the D4 rulings): fidelity check of the editor's pass (one lane, MEDIUM-HIGH rigor), 2026-12-05
+Lane directory: tmp/reeval-l2r/check/ ("lane:" paths below are relative to it). "The note" =
+notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md (v0.2, as on disk at this check).
+"The pre-registration" = reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0, sha256 8f161232...e44ba,
+verified). "The decision rules" = reports/2026-12-03_lmu-skill-reevaluation/l2/d4_decision_rules.md. "The plan" =
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md. "The record" =
+reports/2026-12-03_lmu-skill-reevaluation/validation/l2a-review/editor_record.txt. "The P1/P2 text" = the note's subsection
+"For the Overtoad: P1 and P2" (Validation record).
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 10, NIT 7.
+
+======================================================================================================================
+WHAT WAS RE-DERIVED (and matched unless a finding says otherwise)
+
+1. Every number of the P1/P2 text, from the committed summary sims/size_summary.json (sha256 bcb4f212... checked) with
+   this lane's own code (lane: c1_overtoad_from_summary.py -> c1_overtoad_from_summary.json): P1 option 1's and option 2's
+   tables (32 cells each, largest / smallest over designs), the "last block scored" reference rows, the three cells over
+   DR-1's bound (t1_lb64 heavy h 5 0.0585; t20_lb64 light h 2 0.0605, h 5 0.062), the drift check (forward_last_out
+   identical with and without the drift in all 64 cells, both runs), the reversal and constant-long ranges, B (1,265 ->
+   1,260 at h 1; 19 -> 14 at h 63); P2 option 1's table (route R2 at 2h at h 1, R1 after; 16 cells), its three cells over
+   the bound (h 1, 2, 10; t1_lb64 light; 1.09, 0.83 and 0.50 SE over), option 2's b = 1 table (16 cells), its power
+   (0.827 to 0.841), the five named routes' range 0.379 to 0.704 and DR-3's pick 0.379 to 0.570. All equal the text
+   within display rounding (the tables print with Python's binary rounding; see L2C-12).
+2. From the raw records (lane: c2_raw_runA.py -> c2_raw_runA.json): tmp/reeval/l2/sim/returns_runA_rev1.json, sha256
+   d15fab24... equal to what sims/returns_runA.json records (runB_rev1 0dce57ec... and the line's runA f96224f7... also
+   checked), decoded task by task with this lane's own decoder and Student t quantiles: run A's rejection rates for
+   PR-1.3's U1 statistic (gross and net), the proposal (gross, with drift), the reversal and constant-long checks, U2's
+   forecast-level ruled route, the method-level b = 1 route with 3.764, and option 1's routes on the method-level series,
+   in all 64 design-readout-horizon cells: 544 rates, 0 mismatches against sims/returns_runA.json and size_summary.json's
+   p_A (21 CPU-s).
+3. Pooling (lane: c3_pooling_check.py): every pooled rate in size_summary.json (6,224 fields) equals the reps-weighted
+   mean of runs A and B, and its p_A / p_B equal the two run summaries.
+4. Regeneration (lane: c4_regen_rulings.py): the committed util/ad-hoc/2026-12-04_lmu_reeval_l2_rulings.py (sha256
+   e814c263...), imported from its own place with only its output directory redirected into this lane, rebuilds
+   d4_rulings.json and size_tables.md byte-identical to the committed files from the committed inputs.
+5. Reproducibility coverage: diff of the frozen and current size_sims.py (lane: size_sims.diff). Changed producing paths:
+   returns (block_starts / nob_positions / u1_block_test / n_boot / large-b lags), vol (R1 column via nob_positions),
+   fixed-b grid, summarize. repro_check.json recomputes, with scripts_sha256_at_check equal to the committed scripts,
+   chunk 0 of all four return designs, both U3 designs, the whole fixed-b table and MCS run A: every design whose
+   producing code changed. Unchanged in effect: calibrate (returns before the changed fields), voltruth, the U1 probe
+   (run_u1_chunk / _u1_stat untouched, own first geometry). vol_run{A,B}_rev1.json sha256 equal to the summaries.
+   SHA256SUMS 20/20 OK; outputs_manifest.json 20/20 OK; D4.10's nine script sha256 equal the scripts on disk.
+6. Gates on the six edited scripts (pinned interpreter): G-TMP PASS, G-PATH PASS, CodeQL prescreen 0, unused
+   module-level loop variables 0, no `lambda x: f(x)`. pre-commit not run (its formatters could write outside this lane).
+7. American spelling (util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py, run under the pinned interpreter as
+   the hard rules require): the note 3 hits, 0 to convert (two `catalogue.json` code paths, "Granger Centre", a proper
+   name); editor_record.txt, size_tables.md, d4_rulings.json, size_sims.py, rulings.py 0; sources_catalog.json 0 to
+   convert ("behaviour" inside hlw-c6's verbatim excerpt).
+8. E8: tmp/reeval/l2/raw/cm2001/source.bin sha256 d5e737530ea2... (lane S's pin), meta.json records plain HTTP and the
+   generic User-Agent; the four excerpts cm-c1 to cm-c4 found verbatim in text.txt (whitespace-normalized grep), 14 to 38
+   words; sources_verify_report.txt PASS. E9: L1's catalogue.json sha256 ee9012f319d7... as the note and the catalog say.
+9. E10: the six archived lane files byte-identical to tmp/reeval-l2r/lane-{S,R}/; the three lines of
+   l2_log_decision_rule_lines.txt each occur verbatim exactly once in tmp/reeval/l2/LOG.md.
+10. Item 3: all 56 fixes (lane S 38, lane R 18) carry a disposition in the record (S-16a+S-16c recorded as "S-16a+c");
+   all 35 findings (S-1 to S-24, R-1 to R-11) are in the note's table with the lanes' severities; lane counts and CPU in
+   the lane table match the lanes' reports. Dropped or softened: R-4 (d) and R-4's net-of-cost request (L2C-4); R-11 in
+   part (L2C-16); R-9's JSON fields (disclosed as not added). S-16 (a)'s "carried only by replication" was kept and
+   hardened into a claim the line's own tables contradict (L2C-1).
+11. Item 4: E1 to E10 applied as briefed; E11 applied except that the P1/P2 text is not yet self-contained and exact
+   (L2C-1, L2C-2, L2C-5, L2C-10).
+12. Item 5: c = 10 bp then 5 bp disclosed in the header and D4.3; the two-lane deviation in the Validation record
+   ("Lanes."); plain HTTP for cm2001 in D4.9 (twice) and D4.10; the host-python3 scratch edit only in the record
+   (L2C-11).
+
+======================================================================================================================
+
+ID: L2C-1
+SEVERITY: MAJOR
+LOCATION: the note, the P1/P2 text, P2 option 1 ("whether the method beats the train mean on new data rests on PR-1.3's
+  replication rule (two of C1 to C3).") and the recommendation ("and the question option 2 asks is the one PR-1.3's
+  replication rule exists to answer."); the same claim in Part 1 item 1 ("Either way the method's generality is carried
+  by replication on C1 to C3."), Part D4.2's method-level bullet ("the pre-registration's replication rule ... carries the
+  method's generality either way") and Part D4.8 item 9 ("the method's generality rests on replication").
+DEFECT: Misleading by omission, in the text the Overtoad will read, on the one point that makes option 1 costless. The
+  line's own tables show that option 1's routes do not control the method-level question even with replication. A
+  method whose expected accuracy on new data equals the train mean's (option 2's null) is still passed by option 1's test
+  (R2 at 2h at h 1, R1 at h 2 to 63) on one dataset at 0.55 to 0.70 with one ticker on the light readout, 0.21 to 0.36 on
+  the five- and twenty-ticker books and 0.06 to 0.15 on the heavy readout, because its forecasts as made beat the train
+  mean in most samples while rare estimation blow-ups make it lose on average (the note's own mechanism, Part D4.2; on
+  the line's own model of that null, the differential shifted by its fold-position expectation, which P2 option 2 also
+  uses). The
+  replication rule (two of C1 to C3) does not repair this: with independent datasets a one-ticker light-readout method at
+  that null passes two of three at 0.57 to 0.79 (C1 and C2 share dates, so the true figure lies between the single-set
+  rate and that). Replication therefore shows that the method's forecasts typically beat the train mean, not that the
+  method does in expectation, which is option 2's question. The light readout is the one DR-10 likens to "the study's
+  low-penalty linear readouts". Under option 2 the replication rule does help: b = 1's 0.094 to 0.124 per dataset
+  becomes about 0.025 to 0.043 for a replicated claim if the sets were independent. The text says the reverse.
+EVIDENCE: lane: c1_overtoad_from_summary.json "p2_opt1_routes_at_method_level" (per design and readout, h 1 to 63:
+  t1_lb64 light 0.660 to 0.547; t1_lb32 light 0.687 to 0.585, 0.704 at h 2; t5 light 0.298 to 0.359; t20 light 0.214 to
+  0.292; heavy 0.063 to 0.148), the same values as size_tables.md Table 4's "size, method level" column and Table 1b's
+  "R2 at L_2h" (h 1) and "R1" columns; recomputed from run A's raw records with this lane's own code (lane:
+  c2_raw_runA.json, field "dtil_opt1_route", 0 mismatches); "two_of_three_independent" (3p^2 - 2p^3) and
+  "two_of_three_b1_kv_light_worst". PR-1.3's U2 threshold and its rationale (C1 and C2 share 2015-2022) in the
+  pre-registration; DR-10 in the decision rules.
+FIX: fixes.json L2C-1a to L2C-1e: state the cost in option 1 and drop the claim from the recommendation; correct Part 1
+  item 1, D4.2 and D4.8 item 9 the same way. Editor: if the numbers are kept, add a row to size_tables.md Table 11 (option
+  1's routes on the method-level series, per readout) through rulings.py so the text quotes a committed table, not this
+  lane's file. Whether this changes the recommendation is the line's to say; the Overtoad must see the cost.
+
+ID: L2C-2
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, P2 option 2 paragraph and the recommendation's second reason ("its routes hold size near nominal
+  on every readout and horizon, where option 2's best admitted route stays at 0.07 to 0.12").
+DEFECT: The reason compares option 1's routes on option 1's null with option 2's route on option 2's null. It omits that
+  the b = 1 route holds 0.049 to 0.063 on option 1's null too (SIZE-OK at h 1 to 21, over the bound at h 42 and 63), so
+  the reading and the route are separable: b = 1 caps the method-level failure at 0.124 where option 1's routes reach
+  0.70, at a cost in power (smallest 0.81 to 0.85 against 0.82 to 0.90) and in size at h 42 and 63. Lane R's R-2 said a
+  large-b route is SIZE-OK at h 1 to 5 where R1 is not; D4.2 and D4.8 item 2 carry the numbers, the P1/P2 text does not.
+EVIDENCE: size_tables.md Table 1c (forecast level, b 1 KV: 0.049, 0.051, 0.050, 0.050, 0.052, 0.051, 0.058, 0.063) and
+  Table 1; lane: c5_d4_numbers.txt (n_R2_L_b1_kv_minpower 0.8095 to 0.846); option 1's smallest power 0.817 to 0.8975.
+FIX: carried by fixes.json L2C-1b (the recommendation) and L2C-7 (option 2's paragraph).
+
+ID: L2C-3
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, P1 option 2 ("losing some power at long horizons."); Part D4.3 Ruling ("and with it some power
+  at long horizons").
+DEFECT: The power cost is understated and misattributed to the dropped block. Each scored block's later-block mean is the
+  mean of few blocks near a fold's end, which adds noise: on the same positions the proposal's standard error is 1.015
+  times PR-1.3's at h 1, 1.03 to 1.06 at h 2 to 5, 1.11 at h 10, 1.22 at h 21, 1.42 to 1.46 at h 42 and 1.65 to 1.73 at h
+  63 (median over repetitions, per design and readout), so an effect must be that much larger for the same t. This bears
+  on T1.2's U1 floor and U5's measurability at h 21 to 63. For independent no-skill positions the per-block variance is
+  sigma^2 (1 + 1/(K - k)) against PR-1.3's sigma^2 (1 - 1/K) with K blocks in the fold (this lane's derivation; the
+  measured ratios agree).
+EVIDENCE: lane: c6_u1_se_ratio.py -> c6_u1_se_ratio.json (run A's raw records, sha256 checked; 2,000 repetitions per
+  one- and five-ticker cell, 1,000 per twenty-ticker cell; ratio of variants.forward_last_out.gross_se to gross_se).
+FIX: fixes.json L2C-3. Editor: compute the ratio from the raw records (both runs) and add it to size_tables.md Table 10
+  through rulings.py, then quote the table.
+
+ID: L2C-4
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, P1 option 2 ("It changes PR-1.3's U1 metric (a new pre-registration version, PR-0.5)");
+  Part D4.3 Ruling; the record (R-4a "MERGED (NOT-FOUND) with S-1+S-6b").
+DEFECT: Lane R's finding R-4 was softened in two places. (d) "It is a different statistic, hence a different hypothesis
+  under alternatives (timing against a predictable average of earlier positions ...)": the note says only that the metric
+  changes, not what it credits when there is skill. R-4's FIX also asked for the proposal's sizes "gross and net of 5 bp":
+  the net figures (0.021 to 0.056) are in d4_rulings.json (demeaning_variants.forward_last_out_net_5bp) and the record
+  but in neither D4.3 nor the P1/P2 text. The proposal's net statistic also leaves the change into each fold's last block
+  uncharged (size_sims.py _u1_series docstring: "its change is not charged"), which no text states.
+EVIDENCE: tmp/reeval-l2r/lane-R/findings.txt R-4 (DEFECT (d), FIX); lane: c5_d4_numbers.txt (u1_flo_net5bp_range
+  0.021 to 0.056); util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py _u1_series.
+FIX: fixes.json L2C-4 (the alternative it credits); the net figures are carried by L2C-11. Editor: state the
+  uncharged change in D4.3 beside the proposal's net figures, or charge it.
+
+ID: L2C-5
+SEVERITY: MINOR
+LOCATION: the P1/P2 text: P1's recommendation ("option 1 lets a nominal 5% U1 claim be a 6% to 29% claim"); P2 option 2
+  ("Every U2 verdict would carry this residual size").
+DEFECT: The sizes are per test on one dataset; a U1 or U2 claim needs two of C1 to C3 and Holm over the horizons
+  (PR-1.3). Labeling a per-test rate a claim's or a verdict's misstates both, in opposite directions: for U1 the
+  replicated claim's inflation is larger than the text says (about 0.20 against a nominal 0.007 at a per-test 0.289, if
+  the sets were independent), for U2 option 2 smaller (L2C-1).
+EVIDENCE: the pre-registration's PR-1.3 (U1 threshold: "the second smallest of the three sets' p-values"; U2 threshold:
+  "replicated on at least two of C1 to C3"); 3p^2 - 2p^3 at p 0.289 = 0.20, at 0.05 = 0.00725.
+FIX: fixes.json L2C-5 (P1) and L2C-7 (P2 option 2's sentence).
+
+ID: L2C-6
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, P1 option 2 ("a constant long position ... at 0.043 to 0.065 (the largest on the twenty-ticker
+  book at h 63, from 14 blocks)."); Part D4.3 Ruling ("up to 0.065 for a constant long position").
+DEFECT: Two of the constant-long check's 32 cells exceed DR-1's bound (t20_lb64 h 42 0.0615 and h 63 0.065, against
+  0.0597), unstated, right after a sentence that counts the cells over the bound for the readout positions only.
+EVIDENCE: lane: c1_overtoad_from_summary.json "p1_const_long_cells_above_bound"; size_tables.md Table 5c.
+FIX: fixes.json L2C-6.
+
+ID: L2C-7
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, P2 option 2 ("Every U2 verdict would carry this residual size, and adopting the b = 1 route
+  is itself a post hoc choice of route."); the subsection's opening ("nothing else in D4 depends on the answers except
+  where it says so").
+DEFECT: Option 1 lists what it changes; option 2 does not. Under option 2, PR-3.1's date-block bootstrap, which the
+  pre-registration fixes, rejects at 0.55 to 0.57 on the method-level differential (0.080 to 0.152 at the forecast
+  level), and no admitted alternative replaces it there; and A.6's dm_t at h > 1 follows U2's route (D4-R6), which
+  PR-3.9 reads for E4's floor and N8's flips, so it moves with the answer, which the text does not say.
+EVIDENCE: size_tables.md Tables 1 and 1b (R3 columns); the note's D4.6 (D4-R6) and D4.2; the pre-registration's PR-3.9.
+FIX: fixes.json L2C-7 (also carries L2C-2 and L2C-5 for this sentence).
+
+ID: L2C-8
+SEVERITY: MINOR
+LOCATION: the note, Part D4.8 item 2 ("where none passes, the failure is listed and the comparison decides nothing at that
+  horizon"; lane S's S-7 text, applied as written).
+DEFECT: The recommended fallback sets a pre-registered verdict aside, the remedy decision E1 (finding S-1) denied D4 for
+  U1: PR-1.3 makes U2's threshold the fit-for-purpose verdict, and PR-0.2 lets L5 choose the test, not suspend the
+  verdict. The note now says a calibrated critical value needs the Overtoad's amendment but not that this does.
+EVIDENCE: tmp/reeval-l2r/lane-S/fixes.json S-7 "new"; the pre-registration's PR-0.2, PR-1.3, PR-3.8 (which requires the
+  calibration to pass but names no consequence); the note's D4.3 Ruling (E1).
+FIX: fixes.json L2C-8.
+
+ID: L2C-9
+SEVERITY: MINOR
+LOCATION: the note, Part D4.1 "When each applies" ("The Giacomini-White reading of DM is the one whose null is the
+  pre-registered one", unchanged from v0.1); the P1/P2 text's P2 opening ("The decision rules, written before any run,
+  named the method level primary").
+DEFECT: (a) D4.0 equates "Giacomini and White's" reading with the forecast level, so D4.1's sentence answers P2 inside a
+  ruling, contrary to E2 (the Overtoad decides). (b) The P2 text omits that the decision rules called the method-level
+  reading "Diebold-Mariano and Giacomini-White's reading", while its recommendation cites Giacomini and White for option 1;
+  the review's finding S-3 is what settles that Giacomini and White's own null is the conditional one. The reader cannot
+  see the reversal. (c) The recommendation's first reason cites Giacomini and White's null without the limit the note
+  states in D4.0 and D4.1: their theorem needs a finite estimation window and excludes the study's expanding folds
+  (gw-c1), so option 1 rests on the size check, not on their asymptotics.
+EVIDENCE: the decision rules ("Primary null for U2 (Diebold-Mariano and Giacomini-White's reading ...)"); the frozen note
+  line 56 (identical sentence); tmp/reeval-l2r/lane-S/findings.txt S-3 (b); sources_catalog.json gw-c1.
+FIX: fixes.json L2C-9a (D4.1), L2C-9b (the P2 opening) and L2C-9c (the recommendation).
+
+ID: L2C-10
+SEVERITY: MINOR
+LOCATION: the P1/P2 text, opening paragraph.
+DEFECT: Not self-contained for a reader of this text alone. It cites PR-n.n, DR-n and "the plan's E7 row" without naming
+  their files (the ecosystem rule: every document a summary references carries its filename), and uses "the gross
+  no-skill boundary" (P1) and "the line's local alternative" (P2) undefined. P1 states U1 as a net-of-cost test and then
+  gives gross sizes only, without saying that net of c = 5 bp option 1 still rejects at up to 0.28 and option 2 at 0.021
+  to 0.056.
+EVIDENCE: the subsection; lane: c5_d4_numbers.txt (u1_eval_net5bp_range 0.05125 to 0.278; u1_flo_net5bp_range 0.021 to
+  0.056).
+FIX: fixes.json L2C-10.
+
+ID: L2C-11
+SEVERITY: MINOR
+LOCATION: the note's Validation record, "The editor's pass" paragraph.
+DEFECT: The pass's one deviation from the binding interpreter rule (COMMON_RULES.md: Python only as the pinned
+  interpreter) is disclosed only in the record, section 7 ("one scratch text edit ran under the host's python3"), not
+  where the note describes the pass.
+EVIDENCE: the record, section 7; tmp/reeval-l2r/editor/AGENT_REPORT.txt ("one scratch heredoc under host python3").
+FIX: fixes.json L2C-11.
+
+ID: L2C-12
+SEVERITY: NIT
+LOCATION: the P1/P2 text, P1 option 1 ("passes at 0.072 (h 1) rising to 0.581 (h 63) on the twenty-ticker book");
+  Part D4.3 ("0.143 to 0.288 (5 bp), the figures lane R's re-run found"); D4.3 ("0.123 to 0.159", "0.205 to 0.289"); D4.7
+  ("0.063 to 0.289 (Table 5)"); the record ("editor 0.027 to 0.059" against the note's 0.026).
+DEFECT: Rounding conventions disagree with the committed tables. The twenty-ticker reversal rate at h 1 is 0.0715, which
+  Table 5c prints 0.071 (0.072 is t1_lb64's). Lane R printed 0.142 to 0.287 (pooled 0.1425 to 0.2875), as Table 5 does.
+  Table 5b prints 0.122 and 0.204 / 0.288 (pooled 0.1225, 0.2045, 0.2885).
+EVIDENCE: lane: c1_overtoad_from_summary.json "p1_reversal_eval" (t20 h 1 0.0715), "p1_line_net5bp_max_per_h";
+  c5_d4_numbers.txt; lane R's AGENT_REPORT.txt ("0.142-0.287").
+FIX: fixes.json L2C-12a and L2C-12b; the rest optional.
+
+ID: L2C-13
+SEVERITY: NIT
+LOCATION: the P1/P2 text, P1 opening ("U1 is the one-sided t (on B - 1 blocks)").
+DEFECT: B - 1 is the degrees of freedom; there are B blocks.
+EVIDENCE: size_sims.py _u1_t (cv = t's 0.95 quantile on arr.size - 1).
+FIX: fixes.json L2C-13.
+
+ID: L2C-14
+SEVERITY: NIT
+LOCATION: the P1/P2 text, P2 opening (the PR-1.3 quotation ending "of Giacomini and White's kind)").
+DEFECT: The quotation closes the parenthesis where PR-1.3 continues ("; a nested-model test such as Clark and West's ...
+  never decides this threshold: PR-0.7 (8))"), with no ellipsis.
+EVIDENCE: the pre-registration, PR-1.3 "U2 threshold".
+FIX: fixes.json L2C-14.
+
+ID: L2C-15
+SEVERITY: NIT
+LOCATION: the P1/P2 text: opening ("DR-1's bound for an acceptable size 0.057 and 0.060"), P1 option 2 table (light h 2
+  printed "0.060 / 0.048") and the sentence after it ("Three of the 64 cells exceed DR-1's bound (0.062, 0.0605 and
+  0.0585).").
+DEFECT: A cell printed 0.060 is listed as over a bound printed 0.060 (0.0605 against 0.0597), and the 0.0585 cell
+  (bound 0.0569) is unnamed; a reader checking the table cannot reconcile them.
+EVIDENCE: lane: c1_overtoad_from_summary.json "p1_opt2_cells_above_bound".
+FIX: fixes.json L2C-15a and L2C-15b.
+
+ID: L2C-16
+SEVERITY: NIT
+LOCATION: the note, Part D4.2 ("so those assignments are fragile (lane R's own seeds moved worst cells by about 0.01:
+  finding R-11)").
+DEFECT: R-11 in part: the DR-2 labels at h 3 and 5 are as fragile as the DR-3 labels at h 1, 2 and 10 (worst cells
+  0.0555 and 0.056, 0.38 and 0.25 SE under the bound 0.0569); the route, R1 at h 2 to 63, depends on neither.
+EVIDENCE: lane: LOG.md (h 3 and 5 worst cells, t1_lb64 light).
+FIX: fixes.json L2C-16.
+
+ID: L2C-17
+SEVERITY: NIT
+LOCATION: the note: Part D4.0 ("for multistep forecasts Clark and McCracken 2001 already found the limits to depend on the
+  data-generating process"); D4.1 ("for multistep forecasts their limits depend on the data-generating process"); D4.2
+  ("the twenty-ticker book's light readout the worst").
+DEFECT: cm-c3 says the distributions "appear to depend" and that the paper gives no multistep results; "found" and
+  "depend" overstate it. At b = 1 the worst cell at h 42 is the five-ticker book's (0.1095), not the twenty-ticker
+  book's (the record says so).
+EVIDENCE: sources_catalog.json cm-c3; lane: c5_d4_numbers.txt (dtil_b1_kv_worst_cell).
+FIX: fixes.json L2C-17a to L2C-17c.
+
+ID: L2C-18
+SEVERITY: NIT
+LOCATION: the P1/P2 text, P2 option 2 ("The review's lanes found 0.095 to 0.128 (lane S) and 0.107 to 0.143 (lane R) for
+  this route on their own seeds.").
+DEFECT: "This route" is defined in the same paragraph with Kiefer and Vogelsang's 3.764; lane R's figure used its own
+  simulated critical values, which lie below 3.764 near b = 1 (up to 0.057), so it is not the same route's rate. Part
+  D4.2 says so; the standalone text does not.
+EVIDENCE: tmp/reeval-l2r/lane-R/findings.txt R-2 EVIDENCE; the record, section 4.
+FIX: fixes.json L2C-18.
+
+======================================================================================================================
+VERDICTS
+- The P1/P2 text: quote-ready-with-fixes (every number matches the committed outputs; L2C-1 must be fixed before it is
+  quoted, L2C-2 to L2C-10 should be).
+- Landing: land-with-fixes (no BLOCKER; reproducibility, archive and gates hold).

@@ -1,0 +1,25 @@
+Lane P (session 4): pre-push check of the pull request landing pre-registration v1.1, on the frozen copy in tmp/reeval/s4/prepush/ (53 files: 23 changed, 30 new; equal to the live files and base 52b072d5). Outputs there: findings.txt, fixes.json, LOG.md, this file. No repository file changed; three scratch files first written in tmp/reeval/s4/ were moved into work/ at once.
+
+Counts: BLOCKER 0, MAJOR 2, MINOR 8, NIT 4. Verdict: push-with-fixes.
+
+MAJOR:
+- P-1: the new v1.1 row of reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md says "no PES value, E5 verdict or study cell had been computed"; LD, L0's N8, L3's V1 fits and the infrastructure's parity run had computed study cells, and "Read before it" omits L3.
+- P-3: reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json names the plan as 5693d6b1, an intermediate state; the pull request's plan is d0f17770. Re-record last.
+
+MINOR:
+- P-2: V11-14's fix is not mirrored in the log row; validation/prereg_v1_1_record.md marks it APPLIED.
+- P-4: that record overstates prove_checks: 12 of 13 scripts refuse v1.0; l3_v4_output_checks only records.
+- P-6: line 9 of notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md still says V4 checks v1.0.
+- P-8: two archived fix files lie outside the lane's sums; the pre-review change list is unarchived.
+- P-9: the record's Outputs bullet overstates.
+- P-10: Part 1 of notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md states the orchestrator's reading of P1 as the ruling.
+- P-11: three descriptions in reports/2026-12-03_lmu-skill-reevaluation/README.md are untrue of the files.
+- P-12: the header of notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md still names the path as v1.0.
+
+NIT: P-5, P-7, P-13, P-14 (section 5 and this check's archive pending; dates move if the push crosses midnight UTC).
+
+Held: v1.1 equals the reviewed bytes (frozen FINAL plus 16 fixes); sidecar, frozen v1.0 and log row right; the 13 scripts rebuild from main changing only constant lines, their named rules unchanged; every recorded sha256 recomputed; the plan change is exactly P01-P06, P08-P12 and V11-17's sentence; L0 and LD notes match their pins; quotations verbatim; spelling, links, tables and secret scan clean with controls; G-TMP, G-PATH, CodeQL prescreen clean.
+
+fixes.json: 19 fixes, each "old" unique in the live file, none overlapping, proven on copies.
+
+Not checked: l4's --verify and prove_checks.py (not re-run: both write outside my directory); #2912's merge time on GitHub (local commit 12:37:46Z and the running log agree); pre-commit (not run: its fixers modify files; its checks reproduced read-only).
