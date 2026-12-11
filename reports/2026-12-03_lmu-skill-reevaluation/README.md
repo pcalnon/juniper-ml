@@ -8,30 +8,34 @@ whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-1
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
 (below), and its lines LD, L0, L1 (parts 1 to 4), L2 (part A) and L3 have landed, with line L4's reference environments
-(step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.2. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+(step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.3. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
 ## The Phase-1 pre-registration
 
 | Path | What it is |
 | --- | --- |
-| `preregistration_phase1.md` | v1.2 (sha256 prefix `0058f770`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05 and 2026-12-08: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds under Q6 (PR-1.3), ratified by the Overtoad on 2026-12-04 and amended by the rulings since |
-| `preregistration_phase1.sha256` | Its sha256 (v1.2's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's V4, L4's environments and L4's comparisons (its PR-0.3, PR-8.1) |
+| `preregistration_phase1.md` | v1.3 (sha256 prefix `05304d7e`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds under Q6 (PR-1.3), ratified by the Overtoad on 2026-12-04 and amended by the rulings since |
+| `preregistration_phase1.sha256` | Its sha256 (v1.3's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's V4, L4's environments and L4's comparisons (its PR-0.3, PR-8.1) |
 | `preregistration_phase1_log.md` | Its ratification and deviation log, kept outside the hashed file |
 | `validation/prereg_round1_record.md` | Review round 1: three lanes (PS statistics, PF fidelity and completeness, PT facts) on v0.1; 86 findings and the editor's merge into v0.2 |
 | `validation/prereg_round2_record.md` | The second look: two lanes (S2, F2) on v0.2; 32 findings and the merge into v1.0 |
 | `validation/prereg_v1_1_record.md` | v1.1's review record: the one-lane fidelity review of the FINAL (0 BLOCKER, 1 MAJOR, 5 MINOR, 11 NIT; 22 fixes) and the pre-push check of the landing pull request |
 | `validation/frozen/prereg_v0_1.md`, `validation/frozen/prereg_v0_2.md` | The exact versions each round reviewed (sha256 prefixes `bf3d7d41`, `53afc9c1`) |
 | `validation/frozen/prereg_v1_0.md` | v1.0 as pushed on 2026-12-03 (sha256 prefix `8f161232`), frozen when v1.1 replaced it |
+| `validation/prereg_v1_3_record.md` | v1.3's review record: the one-lane fidelity review of the DRAFT (0 BLOCKER, 0 MAJOR, 4 MINOR, 3 NIT; 11 fixes) and the pre-push check of the landing pull request |
+| `validation/frozen/prereg_v1_2.md` | v1.2 as pushed on 2026-12-10 (sha256 prefix `0058f770`), frozen when v1.3 replaced it |
+| `validation/frozen/prereg_v1_3_draft.md` | The DRAFT of v1.3 that its fidelity review read (sha256 prefix `1e26f3b0`); the review's 2 fixes to it give v1.3 |
 | `validation/prereg_v1_2_record.md` | v1.2's review record: the one-lane fidelity review of the DRAFT (0 BLOCKER, 1 MAJOR, 4 MINOR, 7 NIT; 17 fixes) and the pre-push check of the landing pull request |
 | `validation/frozen/prereg_v1_1.md` | v1.1 as pushed on 2026-12-07 (sha256 prefix `705b5d9e`), frozen when v1.2 replaced it |
 | `validation/frozen/prereg_v1_2_draft.md` | The DRAFT of v1.2 that its fidelity review read (sha256 prefix `8173b227`); the review's 7 fixes to it give v1.2 |
 | `validation/frozen/prereg_v1_1_final.md` | The FINAL of v1.1 that its fidelity review read (sha256 prefix `fb054b64`); the review's 16 fixes to it give v1.1 |
 | `validation/prereg-r1/`, `validation/prereg-r2/` | Each lane's findings and text fixes, the orchestrator's decisions (`DECISIONS.txt`), the editor's and the hand merges |
 | `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks (`lane-V11/`); the drafter's change table, the candidate texts the Overtoad was shown and the moved numbers (`drafter/`); and the landing's reviewed plan change list, the scripts that applied it, moved the scripts' constants and appended the log row, and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
+| `validation/prereg-v1_3-review/` | The v1.3 fidelity review's findings and fixes (`lane-V13/`); the drafter's change table, plan change list, log row and version census (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-review/` | The v1.2 fidelity review's findings and fixes (`lane-V12/`); the drafter's change table, plan change list and log row (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-rulings/` | The candidate texts (`RULINGS_NEEDED.txt`, items R1 to R12, with the counts each moves) the Overtoad ruled on at 2026-12-08T04:30:09Z, after line L1's part 3 (the log's four rows of that time), and a `SHA256SUMS`; v1.2 carries the rulings |
-| `validation/prereg-v1_3-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-10T22:53:54Z, after line L1's part 4 (the log's four rows of that time): `RULINGS_NEEDED.txt` (items Q1 to Q6 before any PES value, S1 to S10 for the stopping rule's accounting, with the counts each moves) and `proposed_prereg_note_part4.txt` (part 4's readings p4-a to p4-j, the texts S1 to S10 name), and a `SHA256SUMS`; v1.3 is to carry the rulings |
+| `validation/prereg-v1_3-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-10T22:53:54Z, after line L1's part 4 (the log's four rows of that time): `RULINGS_NEEDED.txt` (items Q1 to Q6 before any PES value, S1 to S10 for the stopping rule's accounting, with the counts each moves) and `proposed_prereg_note_part4.txt` (part 4's readings p4-a to p4-j, the texts S1 to S10 name), and a `SHA256SUMS`; v1.3 carries the rulings |
 
 ## `infra/` -- the pinned environment every in-process run uses
 
@@ -59,7 +63,8 @@ paper's own code, was fetched and is read, not run. `util/ad-hoc/2026-12-04_lmu_
 checks them against this record, and `--rebuild` recreates them. The comparisons that use them are in `l4/comparisons/` and the paper-alone reference K5 in `l4/k5/` (below). The record was re-recorded
 under the pre-registration's v1.1 on 2026-12-07 (`--build record`, no rebuild: only the pre-registration, the script's
 and the plan's sha256, the times and the disk count changed; the freeze files are byte-identical; `--verify` passes;
-`validation/prereg_v1_1_record.md`), and under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`).
+`validation/prereg_v1_1_record.md`), under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`),
+and under its v1.3 on 2026-12-11 likewise, its disk count unchanged (`validation/prereg_v1_3_record.md`).
 
 ## `l4/comparisons/` -- line L4, comparisons C1 to C4 and C6 against known-good implementations
 
@@ -178,7 +183,7 @@ one, none failed), and `repro_check.json` runs the scripts against the stored ru
 identical). `SHA256SUMS` and `outputs_manifest.json` give every output's sha256; every output that records the
 pre-registration's sha256 records v1.0's, as computed. The scripts are the nine `util/ad-hoc/2026-12-04_lmu_reeval_l2_*.py`
 (the note's Part D4.10 gives each one's role and sha256; four of them held v1.1's sha256 from the pull request that
-landed it, and hold v1.2's from the pull request that lands v1.2). The result review (lanes S and R, then one lane checking the editor's pass) is in `validation/l2a-review/`:
+landed it and v1.2's from the pull request that landed v1.2, and hold v1.3's from the pull request that lands v1.3). The result review (lanes S and R, then one lane checking the editor's pass) is in `validation/l2a-review/`:
 each lane's findings, fixes and report, the check's findings and fixes, the editor's record and the line's
 decision-rule freeze lines.
 
