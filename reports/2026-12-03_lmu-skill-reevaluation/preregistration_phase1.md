@@ -3,12 +3,14 @@
 **Project**: juniper-ml (the reevaluation arc of juniper-recurrence's LMU equities skill study)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC)
-**Version**: v1.0 -- the Phase-1 pre-registration of record, after review round 1 (three lanes) and a second look (two lanes); it binds from its push (PR-0.3). PR-1.3's Q6 table awaits the Overtoad's ratification (PR-0.4)
+**Version**: v1.2 -- the Phase-1 pre-registration of record: v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
+**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.8 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, and v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`.
 **Plan of record**: `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.5), cited as
 "the plan"
 **Study**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, cited as "the study"
 **Owner rulings**: Q1 to Q3, Q6 and Q7 (the plan's Part 13). Q6 and Q7 are verbatim in
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md`.
+The rulings of 2026-12-04, 2026-12-05 and 2026-12-08 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt`.
 **Review record**: round 1 (lanes PS, PF and PT on v0.1),
 `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round1_record.md`; PS-n, PF-n and PT-n below are its
 findings.
@@ -30,10 +32,12 @@ Rules are numbered (PR-x.y) so that reviews, scripts and line documents can cite
     definitions (Part 6);
   - (e) the plan's Part 11's factorial: its factors, cells, outcome and test (Part 7);
   - (f) the horizon grid (PR-1.2).
-  It also proposes Q6's use case by horizon table of metrics and thresholds (PR-1.3), for the Overtoad to ratify.
+  It also carries Q6's use case by horizon table of metrics and thresholds (PR-1.3), which v1.0 proposed and the
+  Overtoad ratified at 2026-12-04T01:35:00Z, its c and U2's Sharpe ratios changed at 07:21:04Z and its U1 metric and U2 and U3
+  thresholds amended at 2026-12-05T10:01:10Z (post hoc: PR-0.5; Part 10).
 - **PR-0.2 Left to L5's pre-registration** (Phase 2, written with LD, L0, L1 and L2 in hand; this file's Part 9 lists
   what it must fix beside, never instead of, what the plan's Part 10 requires): the test for each comparison (within
-  the null PR-1.3 fixes for U2) and the Newey-West lag sets (after L2's D4 rulings, within PR-1.2e's rules), the Monte
+  the null and the routes PR-1.3 fixes for U2) and the Newey-West lag sets (after L2's D4 rulings, within PR-1.2e's rules), the Monte
   Carlo design, the parameters of E2, E3, E4, E6 and E7, and the SESOI and plausible-effect values that Part 2's rules
   yield.
 - **PR-0.3 Integrity.** v1.0 is pushed as a signed commit after its review round. Its sha256 (of the committed bytes)
@@ -104,7 +108,21 @@ Rules are numbered (PR-x.y) so that reviews, scripts and line documents can cite
   - (16) E0's share is also judged for U3, on the factorial's volatility rows, where the plan's E0 row reads it on
     the return target (PR-3.4, PR-4.6, PR-7.4);
   - (17) the Newey-West calibration of the plan's Part 10 resamples at PR-3.1's b and at 2b, where the plan asks a mean
-    block length of at least the dependence length, h for an h-session target (PR-3.8).
+    block length of at least the dependence length, h for an h-session target (PR-3.8);
+  - (18) RQ9's screen grades each effect on its own grades, S1 and S5 on the claim the counted effect rests on and S2
+    on the inputs of the counted specification (PR-5.2), where the plan's Part 6 has "a source reporting return or
+    volatility skill" pass the screen before it bears on E5 and its E5 row reads "L1's sources that pass RQ9's
+    screen"; post hoc (the Overtoad's ruling of 2026-12-04T07:21:04Z, as read at 2026-12-05T10:01:10Z);
+  - (19) the readout's correction (L0's J6: the intercept-only fit when GCV prefers it) is a one-change arm of L5's
+    design (Part 9), not a factor of the factorial (Part 7), where the plan's Part 11 crosses the corrections that
+    act on the same cells in one 2^k factorial (k <= 4); post hoc (the Overtoad's ruling of 2026-12-04T01:35:00Z);
+  - (20) U2's verdicts take one route per horizon, Bartlett weights at 2h lags with fixed-b critical values at h 1
+    and non-overlapping samples at h 2 to 63, with the method-level test reported beside them (PR-1.3), where the
+    plan's Part 10 has L5's pre-registration state a Newey-West lag rule of "several lags with the verdict at the
+    most conservative, or a stationary block bootstrap"; post hoc (the Overtoad's ruling of 2026-12-05T10:01:10Z);
+  - (21) snowballing stops after two consecutive rounds that add no eligible source bearing on E5 or PES, each round
+    complete or complete within its stated keyword filters (PR-5.6), where the plan's Part 6 has snowballing stop
+    "when two rounds add no eligible source"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z).
 
 ---
 
@@ -120,7 +138,7 @@ Rules are numbered (PR-x.y) so that reviews, scripts and line documents can cite
 | U4 | Model architecture and operation validation |
 | U5 | Model performance evaluation |
 
-### 1.2 The horizon grid (fixed by the review round; its upper end proposed to the Overtoad: PR-0.4)
+### 1.2 The horizon grid (fixed by the review round; its upper end ratified by the Overtoad at 2026-12-04T01:35:00Z: PR-0.4)
 
 - **PR-1.2a Grid.** h, in trading sessions, is one of 1, 2, 3 (days), 5, 10 (weeks), 21, 42 and 63 (months; a month
   is 21 sessions, 252 / 12, where the plan's T3.5 names 22: PR-0.7). Every measurement over the grid runs, and is
@@ -130,7 +148,7 @@ Rules are numbered (PR-x.y) so that reviews, scripts and line documents can cite
   1,522 to 1,554 windows; the study's A.6 counts these dates; the pool sizes were
   read from the archive's NPZs by review round 1's lane PT, PT-3), so h 63 leaves about 19 non-overlapping eval blocks per
   ticker (four in each of the first four folds, three in the last, whose final 62 rows PR-1.2b drops). The cap at 63 narrows Q6's
-  single-digit months; it is proposed to the Overtoad with PR-1.3 (PR-0.4). Horizons beyond 63, if the Overtoad adds
+  single-digit months; the Overtoad ratified it with PR-1.3 at 2026-12-04T01:35:00Z (PR-0.4). Horizons beyond 63, if the Overtoad adds
   them, run after the grid under the same rules, and the Holm families PR-1.3 and PR-2.4 take over "the eight
   horizons" then count them too; any other change is a logged deviation (PR-0.5).
 - **PR-1.2b Return target.** y_h(t) = y_1(t) + y_1(t+1) + ... + y_1(t+h-1), where y_1(t) is the study's target at
@@ -156,35 +174,57 @@ Rules are numbered (PR-x.y) so that reviews, scripts and line documents can cite
   t: 0.05). T1.2's floor at h is measured with the same
   overlap. L2's D4 ruling chooses the lag set within these rules.
 
-### 1.3 The use case by horizon table (PROPOSED: the Overtoad ratifies or changes each value)
+### 1.3 The use case by horizon table (RATIFIED by the Overtoad at 2026-12-04T01:35:00Z; c and U2's Sharpe ratios changed at 07:21:04Z; U1's metric and U2's and U3's thresholds amended at 2026-12-05T10:01:10Z)
 
 Each use case states its target, metric, baseline, the minimum acceptable threshold ("fit for purpose"), what
 "maximised above the threshold" reports, and the smallest effect of interest (SESOI) the threshold implies (Part 2).
 The table summarises U1 to U3; the row definitions under it state their metrics and thresholds in full and are part
-of PR-1.3, proposed like it. The rationale follows them.
+of PR-1.3, ratified with it. The rationale follows them.
 
 | Use case | Target and horizons | Metric | Baseline | Minimum acceptable threshold (fit for purpose) | Maximised above it, reported as | SESOI (Part 2) |
 | --- | --- | --- | --- | --- | --- | --- |
 | U1 trading | y_h, per ticker; every h, shortest first | net-of-cost return per h-block of a long/short sign rule, on demeaned returns (U1 metric) | the train mean, which takes no position and earns zero | that mean > 0, one-sided, replicated on C1 to C3, Holm over the grid (U1 threshold) | the same mean annualised; the hit rate on demeaned returns; a long/flat rule's net Sharpe ratio against buy-and-hold (raw returns) | SESOI_U1,h = (c p_h / m_h)^2, the break-even R2 (PR-2.1) |
 | U2 research claims | y_h, per ticker and pooled; cross-sectionally demeaned y_h on pools | out-of-sample R2 against the fold's train mean (the study's pooled R2), the recursive historical mean beside it (T3.1) | the train mean | R2 > 0 by a test of the forecasts as made, Holm, replicated; absence also needs a floor and equivalence (U2 threshold) | R2 with its interval; the A.6 outcome as the study's comparator | SESOI_U2,h = DeltaS2_h / (1 + S_h^2 + DeltaS2_h), the economic-significance R2 (PR-2.1) |
-| U3 risk forecasts | RV_h, per ticker; every h | QLIKE loss, Patton's normalised form (U3 metric); MSE on variance beside it | each of HAR (1-, 5- and 22-session averages) and GARCH(1,1) on the same folds (T3.2), and the per-ticker train mean | non-inferiority to HAR and to GARCH(1,1) by the ratio of mean QLIKE losses, replicated, Holm (U3 threshold) | the QLIKE ratio and its interval; superiority where the bound falls below 1 | delta_3 = 0.02, a 2% ratio margin (delta_3 q in Part 3's units: PR-2.1) |
+| U3 risk forecasts | RV_h, per ticker; every h | QLIKE loss, Patton's normalised form (U3 metric); MSE on variance beside it | each of HAR (1-, 5- and 22-session averages) and GARCH(1,1) on the same folds (T3.2), and the per-ticker train mean | non-inferiority to HAR and to GARCH(1,1) by the ratio of mean QLIKE losses after the proxy's noise floor is removed, replicated, Holm (U3 threshold) | the noise-corrected QLIKE ratio (PR-2.1) and its interval; superiority where the bound falls below 1 | delta_3 = 0.02, a 2% margin on the ratio of mean QLIKE losses after the proxy's measured noise floor is removed (delta_3 q in Part 3's units: PR-2.1) |
 | U4 architecture and operation | per benchmark (not the grid) | each benchmark's pre-registered metric: L0's N1 to N8, L4's C1 to C6, L5's T1.1 to T2.2 | the known outcome | each check's pre-registered pass criterion (the plan's Parts 5, 9 and 10; L5's file) | the measured error against its gate | each check's tolerance |
 | U5 performance evaluation | every target and h above, on D, C1 to C3, C4 and the pooled design | the full panel of U1 to U3's metrics, the study's A.6 outcome beside them | as each use case's | the evaluation itself is fit for purpose at h only where its fitted-model floor is at or below SESOI_U5,h; otherwise that horizon is reported NOT MEASURABLE for the use case, never "no skill" | the floor at each h, and the panel | SESOI_U5,h = min(SESOI_U1,h, SESOI_U2,h) on return targets; delta_3 on volatility |
 
-**Row definitions** (part of PR-1.3, proposed like the table):
+**Row definitions** (part of PR-1.3, ratified with the table):
 
-- **U1 metric.** Returns are demeaned by their eval block's own mean (per ticker and fold: a property of the target,
-  not of the forecast, so any constant position earns exactly zero and only timing is credited). The statistic is the
+- **U1 metric.** Each h-block's return is demeaned by the mean of the same ticker's later h-blocks in its fold, and each
+  fold's last h-block is left out of the score, though it still enters those later-block means (per ticker and fold: a
+  property of the target, not of the forecast). Each weight the statistic below puts on a block return is then fixed
+  before that block starts, and the weights sum to zero in every fold, so the test is a valid no-skill test whenever
+  the drift is constant within each fold: such a drift cancels exactly, and a constant position earns none of it (its score is zero in
+  expectation, though not, as under v1.0's statistic, in every sample), so only timing is credited; a drift that
+  changes within a fold is removed by neither statistic (line L2's proposal P1, option 2, in
+  `notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`, its "For the Overtoad",
+  cited below as the L2 note; the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5). The statistic is the
   mean net-of-cost return per non-overlapping h-block (the blocks starting at each fold's first eval row) of a
   long/short rule on the sign of the forecast's deviation from the fold's train mean, summed per block over an
-  equal-weight book of the dataset's tickers; costs c per round trip on every position change.
+  equal-weight book of the dataset's tickers; costs c per round trip on every position change. v1.0's statistic, the
+  same rule's mean net-of-cost return per block with each eval block's returns demeaned by their own mean and every
+  block scored, is still computed and displayed beside U1's verdict with its measured size (line L2 measured 0.063 to 0.288
+  at nominal 0.05 on its synthetic designs, at the gross no-skill boundary: the L2 note's P1, option 1), and the ratio of the amended statistic's standard
+  error to v1.0's statistic's, on the same positions, is evaluated and displayed at every horizon of the grid (line L2
+  measured 1.02 to 1.06 at h 1 to 5, 1.11 at h 10, 1.22 at h 21, 1.42 to 1.46 at h 42 and 1.65 to 1.73 at h 63: the L2 note's P1, option
+  2; the Overtoad's ruling of 2026-12-05T10:01:10Z).
 - **U1 threshold.** That mean > 0 at one-sided alpha 0.05 on at least two of C1 to C3 at one look-back (the study's
   replication rule, A.6; C3 as PR-3.9 reads it). Per horizon, the claim's p-value is the second smallest of the three
   sets' p-values at the look-back L5's pre-registration declares (both look-backs enter the family if both are tried),
   and Holm runs over all eight horizons of the grid (PR-1.2a), reported or not (Q6's priority: the notes below).
 - **U2 threshold.** R2 > 0 at one-sided alpha 0.05 against the null that the fitted forecast is no more accurate than
-  the train mean (a test of the forecasts as made, of Giacomini and White's kind; a nested-model test such as Clark
-  and West's asks whether population coefficients are non-zero, is reported beside it and never decides this
+  the train mean (a test of the forecasts as made, of Giacomini and White's kind, read at the forecast level: given each fold's fitted forecasts as made, they are
+  no more accurate over the eval targets than the train mean (Giacomini and White's conditional null, test function
+  1), tested by Bartlett weights at 2h lags with fixed-b critical values at h 1 and by PR-1.2e's non-overlapping
+  samples at h 2 to 63 (the blocks inside each fold, Student t on B - 1); the method-level test, whether the
+  forecasting method, re-fitted on new data, beats the train mean (the differential centered by its expectation at
+  each fold position), is reported beside every U2 verdict with its measured size and decides nothing: Bartlett
+  weights at b = 1 (T - 1 lags) with Kiefer and Vogelsang's fixed-b critical value 3.764 (line L2 measured 0.069 to 0.124
+  at nominal 0.05, the largest over its synthetic designs at each horizon and readout; the L2 note's D4.1, D4.2 and P2; the Overtoad's ruling of 2026-12-05T10:01:10Z,
+  post hoc: PR-0.5, reversing the last sentence of line L2's decision rule DR-10, under which the forecast-level series decided
+  nothing); a nested-model test such as Clark
+  and West's asks whether population coefficients are non-zero, is reported beside the forecast-level test and never decides this
   threshold: PR-0.7 (8)), family-wise (Holm) across the claim's pre-registered primary comparisons, replicated on at
   least two of C1 to C3 at one look-back (C3 as PR-3.9 reads it). A claim developed on the pooled design, which holds
   C1's and C2's tickers and dates (the plan's Part 10), is replicated instead by one of two routes, declared in L5's
@@ -195,7 +235,7 @@ of PR-1.3, proposed like it. The rationale follows them.
   megacap5's and sector5's are C4 partitions the study read for its carried rows (its G.4), and their dates lie inside
   D's 2017-2024 pools, so for a row selected on D they are a re-reading (Part 1.4). A claim of absence additionally needs a
   fitted-model floor (T1.2, 80% power, under this test: PR-2.4) at or below SESOI_U2,h and an equivalence result: R2's
-  one-sided 95% upper bound below m_U2 (PR-3.2) on the claim's configuration and dataset.
+  one-sided 95% upper bound, read at the forecast level by the route U2's verdict takes at h, below m_U2 (PR-3.2) on the claim's configuration and dataset.
 - **U3 metric.** QLIKE loss in Patton's normalised form, L = RV_h / f - ln(RV_h / f) - 1 for a variance forecast f
   (zero for a perfect forecast and never negative, so a ratio of means keeps its direction; the form ln f + RV_h / f
   is negative at daily scales, where such a ratio reads the better model as the worse). Rows whose proxy RV_h is 0 (a
@@ -204,21 +244,29 @@ of PR-1.3, proposed like it. The rationale follows them.
   volatility cells) enters as k g^2, k the fold's train mean of y_1^2 over its train mean of g^2. MSE on variance is
   reported beside.
 - **U3 threshold.** Non-inferiority to each of HAR and GARCH(1,1): the one-sided 95% upper bound of the ratio of mean
-  QLIKE losses (the model's mean over the baseline's on the same rows, never a mean of per-row ratios, whose
+  QLIKE losses after the proxy's measured noise floor NF_h is removed from
+  both (PR-2.1; ruling (d) on the noise-corrected scale as the L2 note's D4.3 reads it, by the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) (the model's mean less NF_h over the baseline's less NF_h on the same rows, never a mean of per-row ratios, whose
   denominators approach 0; PR-3.1's bootstrap) below 1 + delta_3, on at least two of C1 to C3 at one look-back (C3 as
   PR-3.9 reads it), Holm over the grid's eight horizons as for U1.
 
-**Proposed parameter values** (the Overtoad's to set): c = 10 basis points per round trip (5 per side) for liquid
-US large capitalisation stocks, with no short-borrow fee (at a typical 0.25% to 0.5% a year for general collateral, a
-reviewer's estimate not yet checked under L1's discipline, a short held 63 sessions pays 6 to 13 bp, about c, so U1's
-long horizons understate costs); the economic increment of U2 as an annualised Sharpe ratio rising from 0.50 to 0.60,
-so Delta(S_a^2) = 0.11 a year; delta_3 = 0.02; alpha = 0.05 one-sided; the replication rule A.6's (two of C1 to C3 at
-one look-back); the grid's upper end, 63 sessions (PR-1.2a). Offered for the Overtoad's choice: a floor on
+**Parameter values** (ratified by the Overtoad at 2026-12-04T01:35:00Z; c and U2's Sharpe ratios changed at
+07:21:04Z after the source check below, post hoc for every L1 effect already cataloged: PR-0.4, PR-0.5): c = 5 basis
+points per round trip (2.5 per side; a small trade's spread plus zero commission, with margin) for liquid
+US large capitalisation stocks, with no short-borrow fee (at the realized loan fees the source check found, 0.03% to
+0.19% a year in fee deciles 1 to 7 of 2004-2012 and 0.17% in 2000-2001, a short held 63 sessions pays about 1 to 5
+bp, up to about c; v1.0's typical 0.25% to 0.5% for general collateral, a reviewer's estimate, is reached only by
+Markit's indicative fee (buckets of 0.25% and 0.375% until 2018; 0.5% only as a 2016 mode), at which the same short
+pays 6 to 9 bp at the buckets; so U1's
+long horizons understate costs); the economic increment of U2 as an annualised Sharpe ratio rising from 0.40 to 0.45,
+so Delta(S_a^2) = 0.0425 a year; delta_3 = 0.02; alpha = 0.05 one-sided; the replication rule A.6's (two of C1 to C3 at
+one look-back); the grid's upper end, 63 sessions (PR-1.2a). Offered for the Overtoad's choice and not taken (the
+ratification set no floor): a floor on
 SESOI_U1,h at the R2 whose net annualised Sharpe ratio reaches a stated level, since the break-even alone falls to
-about 0.00002 at h 63 (the illustration below), under any floor the study's data can reach, so U1 and U5 would be NOT
+about 0.000005 at h 63 (the illustration below), under any floor the study's data can reach, so U1 and U5 would be NOT
 MEASURABLE there by construction (PS-27).
 
-**Where this table departs from Q6's words** (for the Overtoad, who may restore any of them):
+**Where this table departs from Q6's words** (readings the Overtoad ratified with the table at 2026-12-04T01:35:00Z;
+the alternatives named below were not adopted):
 
 - Q6's metric is "prediction accuracy"; U1 thresholds an economic value (a net-of-cost return), and the hit rate,
   an accuracy measure, is only reported. A hit-rate threshold, mapped by PR-2.3, is the alternative.
@@ -235,16 +283,27 @@ MEASURABLE there by construction (PS-27).
 - U5 is read as the evaluation's own fitness: whether its floor reaches the use cases' SESOI.
 - Q6's order is "approximate"; here it orders presentation (PR-3.4) and never drops a use case.
 
-**Reasoning for the proposed values** (proposed; each checked against sources under L1's claim discipline before
-the Overtoad ratifies it, as the handoff asks; transaction-cost and Sharpe-ratio sources are not E5 or PES evidence,
+**Reasoning for the values** (each checked against sources under L1's claim discipline in
+`reports/2026-12-03_lmu-skill-reevaluation/l1/q6_values_check.md`, a check read only after the ratification of
+01:35:00Z, a departure the log records, and shown to the Overtoad before the change of 07:21:04Z; transaction-cost
+and Sharpe-ratio sources are not E5 or PES evidence,
 so reading them reads no Phase-1 result):
 
-- c, 10 basis points per round trip: the proposed order of a round trip (half-spread, commission and impact at
-  small size) in liquid US large capitalisation stocks; the Overtoad may set it from the trading U1 foresees.
-- the Sharpe ratio rising from 0.50 to 0.60 a year: 0.50 as the proposed order of a broad equity market's long-run
-  Sharpe ratio, and 0.10 as the smallest rise a mean-variance investor is proposed to act on.
-- delta_3 = 0.02: a model 2% worse than HAR or GARCH(1,1) by mean QLIKE is proposed as one a risk desk would not
-  tell from them; it is set against the QLIKE differences L1's volatility sources report between those models.
+- c, 5 basis points per round trip: v1.0 proposed 10 as the order of a round trip (half-spread, commission and impact at
+  small size) in liquid US large capitalisation stocks; the source check found 10 HIGH for small trades (a spread of
+  3 to 5 bp a round trip in 2014-2017, and no commission at most retail brokers from late 2019), the total unsourced
+  before late 2019 and LOW against institutional round trips (17 to 22 bp in 1998-2011), and the Overtoad set 5: a
+  small trade's spread plus zero commission, with margin.
+- the Sharpe ratio rising from 0.40 to 0.45 a year: v1.0 proposed 0.50 as the order of a broad equity market's long-run
+  Sharpe ratio, and 0.10 as the smallest rise a mean-variance investor would act on; the source check found 0.50 HIGH
+  against the century-long samples (0.37 for 1871-2003, 0.42 for 1926-2015), though SUPPORTED for the 25- to
+  30-year S&P 500 windows ending in 2014 and 2016 (0.45 to 0.52), and the rise of 0.10 HIGH against the smallest
+  rises the sources call economically meaningful or significant (Delta(S^2) of 0.030 to 0.061 a year, monthly index
+  timing), and the Overtoad set 0.40 rising to 0.45 (Delta(S^2) = 0.0425 a year).
+- delta_3 = 0.02: a model 2% worse than HAR or GARCH(1,1) by mean QLIKE is taken as one a risk desk would not
+  tell from them; it is set against the QLIKE differences L1's volatility sources report between those models. The
+  source check found it SUPPORTED on realized-variance and noise-floor-removed ratios (close competitors 0% to 5%
+  apart), and ruling (d) states it on the ratio after the proxy's measured noise floor is removed (PR-2.1).
 
 **Rationale.**
 
@@ -252,11 +311,16 @@ so reading them reads no Phase-1 result):
   for its own trades is of no interest to a trader, so the smallest effect of interest is the break-even effect. The
   returns are demeaned so that the drift is neither credited nor charged: in a rising market an always-positive
   forecast would "earn" the drift without any skill (the study's best row is the train mean: its C.1), and a rule
-  judged against buy-and-hold would be charged the drift for every period it sits out. They are demeaned by each eval
-  block's own mean, not by the fold's train mean: demeaned by the train mean, any forecast whose deviations lean one
+  judged against buy-and-hold would be charged the drift for every period it sits out. They are demeaned within the eval
+  block, not by the fold's train mean: demeaned by the train mean, any forecast whose deviations lean one
   way earns the gap between the eval and train drifts, so that on stationary returns a constant long position passes
   the one-sided 5% test 8.2% of the time, and on C1 and C2, which share 2015-2022, both at once 4.4% of the time
-  against 0.7% for independent sets (review round 1's simulation, PS-11). Costs are charged on every position change.
+  against 0.7% for independent sets (review round 1's simulation, PS-11). Within the
+  eval block v1.0 demeaned by the block's own mean, but a position set later in the block from earlier returns is then
+  scored against a mean that contains those returns: on line L2's synthetic designs the one-sided 5% block t test
+  rejected a no-skill forecast at 0.063 to 0.288, against 0.042 to 0.062 with each h-block demeaned by the mean of
+  the later h-blocks and each fold's last block left out of the score (scoring it too would credit a constant drift
+  once per fold: the L2 note's D4.3 and P1; post hoc). Costs are charged on every position change.
   The break-even uses the sign-change rate p_h of the oracle forecast of the structure a verdict is judged on
   (PR-2.1), a property of the injected signal fixed before any result, and a change on half the blocks (independent
   signs) only where no structure applies, never one change per block. A SESOI above the break-even is not
@@ -279,13 +343,13 @@ so reading them reads no Phase-1 result):
 
   | h | 1 | 5 | 21 | 63 |
   | --- | --- | --- | --- | --- |
-  | SESOI_U1,h (c = 10 bp, p_h = 1/2) | 0.0012 | 0.00024 | 0.000058 | 0.000019 |
-  | SESOI_U2,h (S_a 0.50 to 0.60) | 0.00044 | 0.0022 | 0.0089 | 0.025 |
+  | SESOI_U1,h (c = 5 bp, p_h = 1/2) | 0.00030 | 0.000061 | 0.000014 | 0.0000048 |
+  | SESOI_U2,h (S_a 0.40 to 0.45) | 0.00017 | 0.00084 | 0.0035 | 0.010 |
 
   U1's SESOI falls with h (costs shrink against the move) and U2's rises (fewer bets a year must each carry more).
-  They cross between h 1 and h 2 (near h 1.7), so SESOI_U5,h is U2's at h 1 and U1's from h 2. At h 1, U1's SESOI
-  (0.0012) lies below the R2 the study's oracle needs for 80% detection by A.6 on one ticker (about 0.006 shrunk to
-  0.025 full scale) and, narrowly, below a five-ticker pool's (0.0013 to 0.006: its F.1 and I.1), and a fitted model
+  They cross between h 1 and h 2 (near h 1.3), so SESOI_U5,h is U2's at h 1 and U1's from h 2. At h 1, U1's SESOI
+  (0.00030) lies below the R2 the study's oracle needs for 80% detection by A.6 on one ticker (about 0.006 shrunk to
+  0.025 full scale) and below a five-ticker pool's (0.0013 to 0.006: its F.1 and I.1), and a fitted model
   needs more (its I.3 item 2): at these values a U1 verdict at h 1 would be NOT MEASURABLE on every design the study
   ran, and whether the pooled design (the plan's Part 10) reaches it is T1.2's to measure.
 
@@ -308,10 +372,11 @@ Parts 1.2 and 10 say "the plausible effect size", they mean SESOI_u,h (PR-0.7 (3
 as PR-2.4 says.
 
 - **PR-2.1 SESOI values.** Computed by these formulas from the ratified parameters and from data properties that do
-  not depend on the result of any model under test (U3's scale q depends on the baselines alone: below), and recorded
+  not depend on the result of any model under test (U3's scale q depends on the baselines and the proxy's measured noise floor alone: below), and recorded
   in L5's pre-registration before any T1.2 result is read:
   - SESOI_U1,h = rho^2 with rho = c p_h / m_h, p_h the probability that the sign of the oracle forecast of the structure the verdict is judged on (T1.2's in-span structure unless L5's pre-registration names another: PR-3.2) changes between consecutive h-blocks, fixed with that structure before any result, and 1/2 where no structure applies (E4's comparison, PR-5.4's literature effects: rho = c / (2 m_h)); m_h is the mean absolute deviation of y_h from the mean U1's
-    metric demeans by (each eval block's own: PR-1.3), over the eval rows, pooled over the dataset's tickers (for E5,
+    metric demeans by (for each scored h-block, the mean of the same ticker's later h-blocks in its fold: PR-1.3), over the scored
+    blocks' eval rows, pooled over the dataset's tickers (for E5,
     which has no dataset, the pooled design's). Derivation: for a forecast x and target y whose joint distribution is
     elliptical (the bivariate normal included) with correlation rho, E[y | x] is linear in x, so a long/short rule on
     the forecast's sign earns exactly rho m_h per block before costs (E[sign(x) y] = rho E|y|; treating |y_h| as
@@ -323,16 +388,27 @@ as PR-2.4 says.
     lower (at p_h 0.144, (2 p_h)^2 = 0.083 of the independent-sign value). Assumptions stated with each value:
     ellipticity (for a near-Gaussian forecast and heavier-tailed returns the rule earns rho sd(y_h) sqrt(2/pi), more
     than rho m_h, so the value overstates the break-even R2 somewhat), and p_h (PR-1.3's rationale).
-  - SESOI_U2,h = DeltaS2_h / (1 + S_h^2 + DeltaS2_h), with S_h = 0.50 sqrt(h/252) and DeltaS2_h = 0.11 h/252. It
+  - SESOI_U2,h = DeltaS2_h / (1 + S_h^2 + DeltaS2_h), with S_h = 0.40 sqrt(h/252) and DeltaS2_h = 0.0425 h/252 (PR-1.3's values, changed at 2026-12-04T07:21:04Z: post hoc, PR-0.5). It
     solves the identity in the plan's Part 1.2, DeltaS2 = R2 (1 + S^2) / (1 - R2), for R2. The identity's source is
     verified by L1 before S cites it; the formula is used here as an identity, not as a literature claim. Its
     assumptions, stated with each value: a mean-variance investor who knows the conditional mean (R2 is a population
     R2, the unit T1.2 injects in), unlimited leverage and no costs, a constant conditional variance, and independent
     non-overlapping h-session bets (S^2 and DeltaS2 scale with h/252). Costs and leverage limits raise the R2 a real
-    investor needs, so the value is a lower bound: conservative for an absence or measurability claim.
-  - SESOI_U3 = delta_3 on the ratio of mean QLIKE losses (PR-1.3). In Part 3's statistic (theta = 1 - r0, PR-3.1) it
-    is the change delta_3 q, q the stronger baseline's (HAR's or GARCH(1,1)'s) mean QLIKE over the train-mean
-    forecast's on the same rows, computed with theta from the baselines alone. So m_U3 = delta_3 q, with no
+    investor needs, so the value is a lower bound: conservative for an absence or measurability claim. S^2 and DeltaS2 are the
+    informed investor's average conditional squared Sharpe ratio, the units of Campbell and Thompson's identity; the realized squared Sharpe
+    ratio of a strategy timing on a Gaussian forecast rises less, its increment's ratio to the identity's tending, as
+    R2 tends to 0, to (1 - 3 S_h^2) / (1 + S_h^2), 0.997 at h 1, 0.987 at h 5, 0.947 at h 21 and 0.846 at h 63 at
+    PR-1.3's values, so read on the realized ratio the value is a further lower bound (the identities table of line L1's
+    note, `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`;
+    the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5).
+  - SESOI_U3 = delta_3 on the ratio of mean QLIKE losses (PR-1.3) after the volatility proxy's measured noise floor
+    NF_h is removed from both: (L_m - NF_h) / (L_b - NF_h), L_m and L_b the model's and the baseline's mean QLIKE on the
+    same rows and NF_h the loss the proxy's noise adds alike to every forecast's mean QLIKE (the L2 note's F_h, not
+    PR-2.4's fitted-model floor F_h). L5's pre-registration
+    states how NF_h is measured and records its values before any U3 result is read (ruling (d) of
+    2026-12-04T01:35:00Z; post hoc: PR-0.5). In Part 3's statistic (theta = 1 - r0, PR-3.1) it
+    is the change delta_3 q, q the stronger baseline's (HAR's or GARCH(1,1)'s) mean QLIKE less NF_h over the train-mean
+    forecast's mean QLIKE less NF_h (as in theta: PR-3.1) on the same rows, computed with theta from the baselines and NF_h alone. So m_U3 = delta_3 q, with no
     attenuation map (theta is the fitted model's own loss ratio, not an injected population effect), and U3's floor
     F_U3 is the change in theta that Part 3's test detects at 80% power: (z + 0.84) times the joint bootstrap's
     standard error of Delta, z the one-sided normal quantile at the Bonferroni level alpha / k, k the number of shares in U3's family (PR-3.4;
@@ -348,10 +424,24 @@ as PR-2.4 says.
   its pooled common arm, in that order):
   - Eligible effects: L1 catalogue entries that pass RQ9's screen (PR-5.2) and report an out-of-sample statistic on
     an equity return target that PR-2.3 maps. One effect per source per (h, k): the source's headline out-of-sample
-    specification, or the median over its reported specifications if it names no headline. A headline chosen among
-    several specifications enters PR-5.4's REFUTED condition only with its bounds widened by Bonferroni over the
+    specification, or the median over its reported specifications if it names no headline.
+    A source that registers several primary hypotheses and names none as its headline counts the median over them; a
+    hypothesis it later reports as replicated is not thereby its headline
+    (ruling R9 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), its registered hypotheses being the specifications that
+    median is taken over (rulings R1 and R5).
+    A source's median over its reported specifications is taken over the specifications' R2 values, each mapped by
+    PR-2.3 first, with its sign (ruling R5 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+    Among a source's effects at (h, kind) of the same standing and class, the one whose own horizon H is nearest h
+    (the smallest max(H/h, h/H)) counts; a remaining tie goes to the effect the catalog lists first
+    (ruling R4 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+    A headline chosen among
+    several specifications after the source's evaluation results were seen (a primary specification the source fixed before its
+    test is not one; the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) enters PR-5.4's REFUTED condition only with its bounds widened by Bonferroni over the
     number of specifications the source reports or bounds (S4), since a source's best of several carries the
     winner's curse that PES's median avoids across sources.
+    A headline that is the best of the reported specifications on the evaluation results is widened unless the source
+    shows it fixed before its test (ruling R11 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), so that, without that
+    showing, it is read as a headline chosen after the results were seen.
   - Setting distance (nearer first): class 0, individual US large-capitalisation stocks at a horizon within a factor
     2 of h, sample overlapping 2005 to 2026; class 1, individual stocks of a broader universe (all US stocks, or
     developed-market large capitalisation stocks) at a horizon within a factor 2; class 2, portfolios or indexes at a
@@ -364,27 +454,43 @@ as PR-2.4 says.
     this median is an upper estimate of a setting's typical effect; S says so wherever it reports PES. No class
     holding enough: PES_h,k = UNDETERMINED.
 - **PR-2.3 Mappings to the R2 of a return target** (closed-form identities only; each value states its assumption and
-  its kind). A mapped statistic of a fitted model's forecasts is of FITTED kind and, in expectation, lies below the
+  its kind). A mapped correlation keeps its sign: its square takes the correlation's sign, so a correlation below 0
+  (a specification worse than its constant forecast) maps to an R2 below 0, as PR-2.2's "Effects at or below zero
+  enter as reported" needs (ruling (a) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+  PR-0.5). A mapped statistic of a fitted model's forecasts is of FITTED kind and, in expectation, lies below the
   population R2 that SESOI and T1.2's levels are stated in (reported out-of-sample R2 <= the forecast's IC^2 <= the
   population R2: -0.005 and 0.0053 against 0.01 for 15 predictors on 1,000 rows: review round 1's simulation, PS-20). A
   fitted-kind value at or above a SESOI implies the population effect reaches it; one below does not imply the
   converse, and is read as "at most" (PR-2.4, PR-5.4):
-  - out-of-sample R2 against the historical mean at a horizon inside the class's tolerance: as reported;
-  - a Pearson information coefficient rho: rho^2 (the R2 of the fitted forecast optimally rescaled: an upper bound on
-    that forecast's own R2, of fitted kind); for a mean of per-date cross-sectional ICs, (mean IC)^2, never the mean of
+  - out-of-sample R2 against the historical mean at a horizon inside the class's tolerance: as reported, or computed exactly from the mean squared errors the source reports for the model and for the
+    historical mean on the same rows, R2 = 1 - MSE_model / MSE_mean (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5),
+    or computed from the R2 values against a common benchmark that the source reports for the model and for the
+    historical mean on the same rows, from which the ratio of mean squared errors follows exactly, labeled computed
+    (ruling R3 of 2026-12-08T04:30:09Z, post hoc: PR-0.5);
+  - out-of-sample R2 against a zero forecast, where the source reports the historical mean to be the worse benchmark
+    on the rows of the counted effect (a statement about another sample, or a reason given for using a zero benchmark,
+    does not cover them; ruling R12 of 2026-12-08T04:30:09Z, post hoc: PR-0.5): a lower bound on the R2 against the
+    historical mean (the mean's larger squared error makes that
+    R2 the larger), of fitted kind; a bound, not a value, so it may meet PR-5.4's conditions on a lower bound and a
+    point estimate (its REFUTED condition and SUPPORTED's last clause) but never enters PES's median or meets a
+    condition on an upper bound (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5);
+  - a Pearson information coefficient rho: rho |rho|, rho^2 with rho's sign (rho^2 is the R2 of the fitted forecast optimally rescaled: an upper bound on
+    that forecast's own R2, of fitted kind); for a mean of per-date cross-sectional ICs, (mean IC)^2 with the mean IC's sign, never the mean of
     IC^2, as the R2 of the cross-sectionally demeaned target (kind k cross-sectional), multiplied by the target's
     idiosyncratic share of variance (about 0.56 at the pooled design's mean pairwise correlation 0.44) before it meets
     a raw-return SESOI;
-  - a rank information coefficient rho_s: rho = 2 sin(pi rho_s / 6) (bivariate normal), then squared;
-  - a directional hit rate p on a zero-mean target: rho = sin(pi (p - 1/2)), then squared. A reported hit rate is on
+  - a rank information coefficient rho_s: rho = 2 sin(pi rho_s / 6) (bivariate normal), then squared with its sign;
+  - a directional hit rate p on a zero-mean target: rho = sin(pi (p - 1/2)), then squared with its sign. A reported hit rate is on
     a zero-mean target only if the source demeaned it, or reports its constant forecast's hit rate p0 on the same rows
     (then p - p0 + 1/2 is mapped, an approximation stated with the value); otherwise it is not mapped: on the study's
-    drifting target its no-skill train-mean predictor scored 0.5261 (its C.1), which would map to R2 0.0067, fifteen
+    drifting target its no-skill train-mean predictor scored 0.5261 (its C.1), which would map to R2 0.0067, forty
     times SESOI_U2,1;
   - a Sharpe-ratio increment with its baseline Sharpe ratio S at the effect's horizon: the PR-2.1 identity; a
     utility (certainty-equivalent) increment only where the source states its risk aversion gamma, through
     Delta(S^2) = 2 gamma Delta(CER);
-  - statistics without one of these forms (decile spreads, Fama-MacBeth slopes): not mapped; catalogued, excluded from
+  - statistics without one of these forms (decile spreads, Fama-MacBeth slopes), and information ratios against the
+    market or any other benchmark (ruling (c) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+    PR-0.5): not mapped; catalogued, excluded from
     PES. No horizon conversion: an effect enters PES only at the grid horizons within its class's tolerance.
 - **PR-2.4 How each verdict uses them** (refining the plan's Part 1.2):
   - share verdicts (Part 3) use SESOI_u,h: per use case U1 and U2 on return targets, U3 on volatility targets;
@@ -414,7 +520,9 @@ as PR-2.4 says.
 
 - **PR-3.1 The statistic.** For a cause and a use case u, Delta is the cause's effect on a statistic theta per cell:
   on return targets (U1, U2), pooled R2 against the train mean; on volatility targets (U3), theta = 1 - r0, r0 the
-  ratio of the model's mean QLIKE loss (PR-1.3) to that of the per-ticker train-mean variance forecast (PR-1.3's third
+  ratio of the model's mean QLIKE loss (PR-1.3) less the proxy's noise floor NF_h (PR-2.1: ruling (d) on the noise-corrected scale as the L2 note's D4.3 reads it, by the Overtoad's
+  ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) to that of the per-ticker train-mean variance forecast
+  less NF_h (PR-1.3's third
   baseline, the volatility counterpart of the train mean) on the same rows, the study's |y| cells (the positive
   control, F.1's raw-input rows) included, their forecasts converted as PR-1.3's U3 metric converts them. Each enters
   as its skill part, theta+ = max(theta, 0), before any contrast is taken, so that a correction that only removes
@@ -470,7 +578,7 @@ as PR-2.4 says.
 - **PR-3.4 Per use case.** Each share verdict is given for U1 and U2 (or U3 for volatility), in Q6's order. Within a
   use case, the SUPPORTED bounds of every share Part 3 judges (E0, E1, E3 and their interactions) form one family,
   each taken at Holm's level (the bootstrap quantile at alpha / (k - j + 1) for the j-th smallest of k p-values): at
-  h 1, where m_u is near 0 (SESOI_U2,1 is 0.00044), SUPPORTED is otherwise a nominal 5% significance test per cause.
+  h 1, where m_u is near 0 (SESOI_U2,1 is 0.00017), SUPPORTED is otherwise a nominal 5% significance test per cause.
   U5's verdict is computed by the same rules with SESOI_U5,h, the smaller of U1's and U2's, not chosen between their
   verdicts: the four values have no order of strictness, and a smaller SESOI makes SUPPORTED easier and REFUTED
   harder. U4's evidence is the known-outcome benchmarks, judged by their own criteria (E1's: PR-6.6).
@@ -605,32 +713,63 @@ as PR-2.4 says.
 
 - **PR-5.1 Eligibility** (fixed before searching). Admitted: peer-reviewed articles, preprints (arXiv, SSRN, NBER),
   documentation, competition reports, and books for L2's "textbook consensus" (never for E5 or PES). Only sources with
-  an out-of-sample evaluation bear on E5 or PES. Blogs and vendor material are catalogued for discovery only. Equities
+  an out-of-sample evaluation bear on E5 or PES. Blogs and vendor material are catalogued for discovery only. A review or survey is admitted under its type (an article or a preprint) and coded
+  discovery only at every stage, title, full text or catalog: it finds primary sources and bears on E5 or PES only
+  through them (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5). Equities
   (stocks, portfolios, indexes) bear on E5 and PES; other asset classes are catalogued for RQ3 and RQ5 to RQ8 only,
   never for E5 or PES.
-- **PR-5.2 RQ9's screen.** A source reporting a return or volatility effect, skill or a null, passes when it has no
-  FAIL and at most one UNCLEAR, and S1 and S2 are PASS:
+- **PR-5.2 RQ9's screen.** Each effect a source reports (a return or volatility effect, skill or a null) is screened
+  on its own grades, and passes when they have no
+  FAIL and at most one UNCLEAR, and S1 and S2 are PASS. S1 and S5 grade the claim the counted effect rests on, S2 the
+  inputs of the counted specification (S3 and S4 keep the source's one grade, as the counts the Overtoad was shown did: the Overtoad's ruling of 2026-12-05T10:01:10Z), so a source's separate trading claim does not fail its statistical
+  effect (graded per claim, not per source: the Overtoad's ruling of 2026-12-04T07:21:04Z; post hoc for every effect cataloged
+  before it: PR-0.5):
   - S1: the evaluation period follows the estimation and model-selection period (walk-forward or held out), with no
-    tuning on it;
-  - S2: point-in-time inputs (no value used before it was published);
-  - S3: survivorship handled (a universe fixed ex ante, or delistings included);
+    tuning on it.
+    S1 grades how a specification's architecture and settings were chosen; a later release date alone is not a failure
+    (ruling R2 of 2026-12-08T04:30:09Z, post hoc: PR-0.5);
+  - S2: point-in-time inputs (no value used before it was published; a pretrained model's training data are inputs,
+    PASS only where they provably end before the evaluation period begins, through a stated cut-off or a release
+    before it, FAIL where they reach into it, and UNCLEAR where the cut-off is undisclosed: the Overtoad's ruling of 2026-12-05T10:01:10Z,
+    post hoc, PR-0.5).
+    An input is shown available at forecast time only if its time stamp precedes the forecast time and any estimate it
+    depends on (a principal component, a fitted conditional variance) uses data before the forecast date; a stated
+    one-period lag alone shows neither; not shown is UNCLEAR (ruling R7 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+    Where PR-2.2 counts the median over a source's reported specifications, S2 grades every specification the median
+    is taken over, and the worst grade (FAIL over UNCLEAR over PASS) is the unit's
+    (ruling R1 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+    A sentiment lexicon or other scoring rule built by others from text is a pretrained model: PASS only if it was
+    published, or its corpus ends, before the evaluation period begins; UNCLEAR if neither is stated
+    (ruling R6 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+    For a pretrained model re-trained or re-issued at dates inside the evaluation period, the cut-off is read per
+    forecast: each forecast's model state must have a stated cut-off before that forecast's target window
+    (ruling R2 of 2026-12-08T04:30:09Z, post hoc: PR-0.5), so that for such a model (a lexicon re-issued inside the
+    evaluation period included) ruling (i) and ruling R6 read each forecast's target window in place of the
+    evaluation period;
+  - S3: survivorship handled (a universe fixed ex ante, or delistings included).
+    Individual stocks a source names without a stated ex-ante selection rule, listed at its writing and evaluated over
+    an earlier period, are survivors used back in time: FAIL. A set drawn from a stated source without a stated rule,
+    its members not named, is UNCLEAR (ruling R8 of 2026-12-08T04:30:09Z, post hoc: PR-0.5);
   - S4: the number of specifications tried is reported or bounded;
   - S5: an economic claim includes transaction costs (NOT APPLICABLE to a statistical claim, counted as neither FAIL
     nor UNCLEAR).
-- **PR-5.3 Independence and replication.** Two effects are independent when their sources share no author.
+- **PR-5.3 Independence and replication.** Two effects are independent when their sources share no author; authors are identified by ORCID where the sources give one, otherwise by full name, given and
+  family, so a shared family name alone is not a shared author (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5).
   Replicated means at least two independent effects.
 - **PR-5.4 E5's presence**, per use case u in {U1, U2} and horizon h (E5 concerns return targets):
   - SUPPORTED for (u, h): at least two independent (PR-5.3) eligible screened effects in setting classes 0 or 1 at h,
-    the standard REFUTED asks; their median below SESOI_u,h; at least one of them with a 95% upper bound, reported or
+    the standard REFUTED asks; their median below SESOI_u,h; at least one of them with a one-sided 95% upper bound, reported or
     derivable from a reported standard error or t statistic of that same statistic (never a nested-model test's t,
     which tests another null), below SESOI_u,h if it is of population kind, and, if it is of fitted kind (PR-2.3),
     below m_u on the pooled design at h (PR-3.2; the smallest over T1.2's configurations there whose m_u has a Monte Carlo 95% interval above 0, never SESOI_u,h in its place: where none has, no fitted-kind effect meets this condition), a well-powered null
-    relative to the use case; and no eligible screened effect in classes 0 or 1 at h with a 95% lower bound above 0
+    relative to the use case; and no eligible screened effect in classes 0 or 1 at h with a one-sided 95% lower bound above 0
     and a point estimate at or above SESOI_u,h;
-  - REFUTED for (u, h): at least two independent eligible screened effects in classes 0 or 1 at h with 95% lower
+  - REFUTED for (u, h): at least two independent eligible screened effects in classes 0 or 1 at h with one-sided 95% lower
     bounds above 0 and point estimates at or above SESOI_u,h;
   - UNDETERMINED otherwise, including when no eligible source exists.
-  The verdict does not depend on PES, so the literature's median cannot decide E4.
+  The verdict does not depend on PES, so the literature's median cannot decide E4. Its 95% bounds are one-sided, as
+  PR-1.3's tests and PR-5.5's are (ruling (b) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+  PR-0.5).
 - **PR-5.5 E5's share** (measured by L5 in Phase 3) follows Part 3. Each standard predictor of T3.1, T3.3 and T3.4
   is judged at its own floor and its own m_u (T1.2 run for that predictor on the pooled design, PR-3.2), never the
   LMU's, and never at the oracle's bound, which is reported beside: it bounds every fitted model's floor from below,
@@ -647,8 +786,40 @@ as PR-2.4 says.
   (curl or an API), its sha256 and text extraction kept under `tmp/`; every claim carries a verbatim excerpt of at
   most 50 words with its locator; a script resolves every arXiv id and DOI exactly and fails on a mismatch of title,
   first author or year, or on an excerpt absent from its source's extraction; a claim without a verifiable excerpt is
-  UNVERIFIED and cannot enter S. The search log carries PRISMA 2020 counts; snowballing stops after two rounds that
-  add no eligible source.
+  UNVERIFIED and cannot enter S.
+  A copy at a location OpenAlex or RePEc lists, or on an author's own page, is an admitted route even when it reposts
+  a publisher's PDF; its host, the host's owner and any download stamp are recorded with the entry
+  (ruling R10 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+  The search log carries PRISMA 2020 counts; snowballing stops after two consecutive rounds that
+  add no eligible source bearing on E5 or PES, each round complete or complete within its stated keyword filters (the
+  Overtoad's ruling of 2026-12-08T04:30:09Z, which scopes the rule; post hoc: PR-0.5; PR-0.7 (21)):
+  - Bearing on E5 or PES: an eligible source bears on E5 or PES when PR-5.1 lets it bear on them, that is when it
+    reports its own out-of-sample evaluation of forecasts of an equity return target (a stock's, a portfolio's or an
+    index's return, or its direction) at a horizon within a factor 4 of a grid horizon (PR-2.2), whether or not PR-2.3
+    maps its statistic or PR-5.2's screen passes it; a source whose out-of-sample effects are all on volatility (E5
+    and PES concern return targets: PR-2.2, PR-5.4) or on another asset class does not. It is line L1's protocol's
+    rule from PR-5.1, "only equity sources (stocks, portfolios, indexes) with an out-of-sample evaluation"
+    (`reports/2026-12-03_lmu-skill-reevaluation/l1/protocol.md`, section 1), with the return targets and horizons
+    that PR-2.2 and PR-5.4 give E5 and PES. The catalog's `bears_on_e5` flag, which line L1's part 3 counted toward
+    the rule (`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`,
+    Part 1.3; `reports/2026-12-03_lmu-skill-reevaluation/l1/prisma.json`, `stopping_rule`), does not follow this
+    definition in round 3, where it marks 5 of the round's 17 additions and leaves out return studies whose
+    statistics PR-2.3 does not map, so every addition is flagged under this definition before its round is counted;
+  - Complete: a round counts toward the rule only when it is complete or complete within its stated keyword filters.
+    It is complete when every candidate of each of its seeds (each reference and each citer; the round's seeds as line
+    L1's part-3 protocol defines them: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md`, P3-8) has
+    been screened at title level, and every record kept at title level has been assessed in full text (cataloged, or
+    excluded with a full-text code) or logged as not retrievable with the routes tried, no record being left
+    budget-coded (E-PRIORITY or E-BUDGET) or kept and never sought (P3-8);
+  - Complete within its stated keyword filters: a round meets the test above with each keyword-filtered forward set's
+    candidates taken to be the citers that match the filter its logged query states, every one of them screened at
+    title level (a first page or a most-cited subset of them does not suffice), and the citers outside the filter left
+    unscreened (P3-8; line L1's note, Part 1.3);
+  - Reviews and surveys: a review or survey, coded discovery only (PR-5.1, ruling (m)), never counts toward the rule,
+    whether it is cataloged or coded discovery only at title level and whatever another screen coded the same record:
+    it bears on E5 or PES only through the primary sources it finds, which count when they are cataloged and bear on
+    E5 or PES themselves, and a record coded discovery only at title level is not kept for full text, so it leaves
+    its round's completeness unchanged.
 
 ---
 
@@ -805,7 +976,7 @@ By the rules above, before any L5 run, and beside (never instead of) what the pl
 comparison's minimum detectable difference, the configurations fixed in advance or chosen on a named validation
 split, the joint analysis of overlapping datasets, the duplication rule, the deviation log, and PR-3.8's rules): the
 SESOI_u,h values (PR-2.1, from the ratified Q6 parameters) and the PES_h,k values (PR-2.2, from L1's catalogue); each
-comparison's test, within the null PR-1.3 fixes for U2, and its Newey-West lag set (L2's D4 rulings within PR-1.2e);
+comparison's test, within the null and the routes PR-1.3 fixes for U2, and its Newey-West lag set (L2's D4 rulings within PR-1.2e);
 U1's declared look-back and, for a claim on the pooled design, its replication route (PR-1.3); the Monte Carlo design
 of T1.2 and T1.3 (levels including every SESOI and every positive PES, repetitions, seeds, stopping rule, budget),
 with T1.2 extended to every configuration whose share is judged and to E5's standard predictors (PR-3.2, PR-5.5),
@@ -813,6 +984,26 @@ and any signal structure other than the in-span one that a cause is judged on (P
 E7's alpha and drift size; the known outcomes and tolerances of tier 1 and tier 2; the multiplicity control across
 the primary comparisons (Holm); the negative controls; the decision rules mapping L5's outcomes to the verdicts of E2,
 E3, E4, E6 and E7, within Parts 2 and 3.
+
+Added by v1.1, post hoc (PR-0.5): NF_h, the proxy's noise floor that SESOI_U3 removes, with its estimator and its
+values per ticker, recorded before any U3 result is read (PR-2.1; ruling (d) of 2026-12-04T01:35:00Z); and, by the
+Overtoad's ruling of the same time on L0's open points, the readout's correction (L0's J6: the intercept-only fit
+when GCV prefers it) as a one-change arm of L5's design, labeled post hoc wherever its result is used (PR-0.7 (19)), its
+result reported beside E1's share and not counted in it (PR-6.6 unchanged: the Overtoad's ruling of 2026-12-05T10:01:10Z), and E1's and E3's shares computed under both readings of L0's P4, for S to report both: the ledger's,
+which is primary (P4 an UNDOCUMENTED-DEVIATION, so ALIGNMENT is E3's: PR-7.5), and the other (P4 a DEFECT, so
+ALIGNMENT is E1's), reported beside it and deciding no share. PR-6.6 and PR-7.5 stand.
+
+Carried by v1.2 for L5's pre-registration to fix, as carry items and not rulings (each found after the results it
+comes from had been read; neither changes a rule here): which value an own-ticker median takes for an effect whose
+mapped R2 is that of the cross-sectionally demeaned target, Wong et al.'s and Wolff and Echterling's among them, the
+value as mapped or that value multiplied by the target's idiosyncratic share, as PR-2.3 multiplies it before it meets
+a raw-return SESOI (line L1's part-3 result review, C3-16:
+`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`, Part 5; no cell's
+state moves through it); and, for T1.1, line L4's finding that Figure 3's rising error is the paper code's read
+misalignment, so that a comparison of a fitted readout with the analytic decoder with C4's calibration reads each
+delay at its sample's center (rho = (s + 0.5)/theta under equation (4)'s drive, (s - 0.5)/theta under the model's),
+theta = T + 0.5 with rho = s/T being aligned at delay T alone
+(`notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md`, Parts 6 and 11).
 
 ---
 
