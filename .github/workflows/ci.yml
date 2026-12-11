@@ -388,6 +388,12 @@ jobs:
           # floors. Structural gate only (ubuntu CI has no conda env); a real-env
           # scan is a documented manual-verify step. util/ is not pre-commit-gated.
           python3 -m unittest -v tests/test_env_floor_drift_check.py
+          # tests/test_env_floor_name_fold.py: normalize leaves a dot in place and does
+          # not collapse a run of separators. JUNIPER.DATA and Juniper__Data are not
+          # juniper-data, so a 0.1.0 wheel is a soft MISSING. Juniper_Data still folds
+          # (0.1.0 is BELOW_FLOOR, 0.9.0 is OK). canonicalize_name fails the dot and
+          # doubled-separator cases and leaves the existing floor suite green.
+          python3 -m unittest -v tests/test_env_floor_name_fold.py
           # tests/test_env_drift_check.py: dogfoods the SHARED juniper-ci-tools
           # env-floor-drift console script (juniper-env-drift-check, plan §10.1) end
           # to end against synthetic site-packages + pyproject + requirements.lock
