@@ -1,0 +1,416 @@
+{
+  "activation": {
+    "activated_utc": "2026-12-04T03:05:00Z",
+    "blas": {
+      "numpy_build": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "blas",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        },
+        "lapack": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "lapack",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        }
+      },
+      "numpy_imported_before_activate": false,
+      "requested_threads": "1",
+      "runtime": [
+        {
+          "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+          "corename": "Zen",
+          "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+          "num_threads": 1,
+          "parallel": 1,
+          "symbol_prefix": "openblas_"
+        }
+      ]
+    },
+    "interpreter": {
+      "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+      "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "flags": {
+        "dont_write_bytecode": 1,
+        "ignore_environment": 0,
+        "isolated": 0,
+        "no_user_site": 0
+      },
+      "gil_enabled": true,
+      "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+      "python": "3.14.7",
+      "sys_dont_write_bytecode": true
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "scipy_imported": false
+    },
+    "pins_verified": {
+      "app": {
+        "distribution": "juniper-recurrence",
+        "files_verified": 23,
+        "identical_to_wheel": true,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.8.1",
+        "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+      },
+      "data_client": {
+        "distribution": "juniper-data-client",
+        "files_verified": 5,
+        "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+        "validate_npz_contract": "juniper_data_client/contract.py",
+        "version": "0.6.0"
+      },
+      "harness": {
+        "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+        "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+      },
+      "model": {
+        "distribution": "juniper-recurrence-model",
+        "files_verified": 9,
+        "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+        "module_version": "0.6.0",
+        "pin_root": "tmp/reeval/pins/model",
+        "version": "0.6.0",
+        "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+        "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+      },
+      "model_core": {
+        "distribution": "juniper-model-core",
+        "files_verified": 18,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.3.2"
+      }
+    },
+    "prereg": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+      "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+    },
+    "thread_env": {
+      "GOTO_NUM_THREADS": null,
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "closed_form_checks": {
+    "F1_gauss_closed_form": 1.2703628454614782,
+    "F1_t5_closed_form": 1.568054377998557,
+    "F1_t5_table": 1.562317852612248,
+    "Fh_gauss_closed_form": {
+      "1": 1.2703628454614782,
+      "10": 0.1033202440023,
+      "2": 0.5772156649015329,
+      "21": 0.04837422286579107,
+      "3": 0.3689751341295879,
+      "42": 0.023998445481273833,
+      "5": 0.21313409122891191,
+      "63": 0.015956991624024752
+    },
+    "Fh_gauss_table": {
+      "1": 1.286966619030075,
+      "10": 0.105112007688268,
+      "2": 0.5774897081800479,
+      "21": 0.0485839067148709,
+      "3": 0.36829357700788534,
+      "42": 0.024259375067395096,
+      "5": 0.2109796001632767,
+      "63": 0.016015830129250203
+    }
+  },
+  "days": 4000,
+  "floor_table": {
+    "draws": 100000,
+    "floor": {
+      "1": [
+        2.43380032073388,
+        2.0018847893108345,
+        1.8119983609019874,
+        1.7039022202696703,
+        1.626695556712557,
+        1.562317852612248,
+        1.4982626378325012,
+        1.4482798598648374,
+        1.4257684257133596,
+        1.3823051179543127,
+        1.3487983189980406,
+        1.3170801639978895,
+        1.2977241250896914,
+        1.286132131342938,
+        1.286966619030075
+      ],
+      "10": [
+        0.7722296025128332,
+        0.45719622878441174,
+        0.3312839215963734,
+        0.26950959016680937,
+        0.23240177372897539,
+        0.20801135077433414,
+        0.17628900533957953,
+        0.16193463481179304,
+        0.1516280451177547,
+        0.13600251847537856,
+        0.12334627422334651,
+        0.11381684525650335,
+        0.11401929240818244,
+        0.10755686810769992,
+        0.105112007688268
+      ],
+      "2": [
+        1.603021945040475,
+        1.1995936056705185,
+        1.016518271861218,
+        0.9340392958482905,
+        0.8669406946746466,
+        0.8083347389483057,
+        0.7534720536351766,
+        0.728431601514817,
+        0.7003775441623229,
+        0.6748006242373494,
+        0.6260478539558764,
+        0.617868112331324,
+        0.6064923111164183,
+        0.5932640011610026,
+        0.5774897081800479
+      ],
+      "21": [
+        0.5911058309230857,
+        0.30444929553573546,
+        0.20378176635094375,
+        0.15857701126531967,
+        0.1283255257217337,
+        0.11164526323592104,
+        0.09176559146033718,
+        0.08119197713607475,
+        0.07498155881087318,
+        0.06876710508652387,
+        0.060696139537670425,
+        0.05467722581368195,
+        0.053562670534288356,
+        0.051872118770704655,
+        0.0485839067148709
+      ],
+      "3": [
+        1.3020053782183563,
+        0.9150522528774181,
+        0.7629825592188658,
+        0.6625148104904508,
+        0.6107694114422022,
+        0.5687732572532913,
+        0.5231888890074471,
+        0.49344369535500326,
+        0.46660198770518646,
+        0.4482436280574074,
+        0.4173551733755805,
+        0.4048871802849706,
+        0.3902117673768179,
+        0.37403321643600035,
+        0.36829357700788534
+      ],
+      "42": [
+        0.45952589386161546,
+        0.2120377326248313,
+        0.13090225555736662,
+        0.09284591411354624,
+        0.07259218199554189,
+        0.060112516942070926,
+        0.049023114375022485,
+        0.042529560612529424,
+        0.03773491955446865,
+        0.03470377734097449,
+        0.030234357042437533,
+        0.028582876560838813,
+        0.026751890412352614,
+        0.025773321453685986,
+        0.024259375067395096
+      ],
+      "5": [
+        1.030692512479856,
+        0.6759809323173381,
+        0.5277258047013631,
+        0.4493951029437478,
+        0.4024275428600272,
+        0.3716365743277448,
+        0.3276465238771242,
+        0.30594367487874885,
+        0.28798481841170476,
+        0.26884009070411286,
+        0.24960798196681444,
+        0.23781940497528808,
+        0.22750196220560406,
+        0.2251000015214832,
+        0.2109796001632767
+      ],
+      "63": [
+        0.40088080646663043,
+        0.1733382242401041,
+        0.10128150926415481,
+        0.06678021716961102,
+        0.052153080062963784,
+        0.044221386074534165,
+        0.0336644652237113,
+        0.02953535094934117,
+        0.026650261597591533,
+        0.02390970625169219,
+        0.02045126560756186,
+        0.018786743444261435,
+        0.017107451948968906,
+        0.016841797940039,
+        0.016015830129250203
+      ]
+    },
+    "h": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      21,
+      42,
+      63
+    ],
+    "nu": [
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      50.0,
+      Infinity
+    ]
+  },
+  "garch": {
+    "alpha": 0.08,
+    "beta": 0.9,
+    "burn": 500,
+    "daily_sd": 0.018,
+    "nu": 5.0
+  },
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "reps": 400,
+  "seed": {
+    "experiment": "voltruth",
+    "run": "C"
+  },
+  "sv": {
+    "burn": 500,
+    "daily_sd": 0.018,
+    "nu": 5.0,
+    "phi": 0.98,
+    "sigma_eta": 0.15
+  },
+  "truth": {
+    "garch": {
+      "1": {
+        "F_proxy": 1.56828460052293,
+        "F_proxy_mc_se": 0.0018730862602265297,
+        "F_ret": 1.5682846005229303,
+        "F_ret_mc_se": 0.0018730862602265301
+      },
+      "10": {
+        "F_proxy": 0.28083806285549806,
+        "F_proxy_mc_se": 0.0013461822716636213,
+        "F_ret": 0.3098887334850118,
+        "F_ret_mc_se": 0.0017576633132403284
+      },
+      "2": {
+        "F_proxy": 0.8371169806661163,
+        "F_proxy_mc_se": 0.001535126645834141,
+        "F_ret": 0.8402980541101838,
+        "F_ret_mc_se": 0.0015741301140006678
+      },
+      "21": {
+        "F_proxy": 0.19802815862408224,
+        "F_proxy_mc_se": 0.0013377811879202927,
+        "F_ret": 0.2537803412355915,
+        "F_ret_mc_se": 0.0022031646968410255
+      },
+      "3": {
+        "F_proxy": 0.6056024242558716,
+        "F_proxy_mc_se": 0.00143482553758652,
+        "F_ret": 0.6122595866142333,
+        "F_ret_mc_se": 0.0015198863016434969
+      },
+      "42": {
+        "F_proxy": 0.149512586780467,
+        "F_proxy_mc_se": 0.0013268559799424471,
+        "F_ret": 0.2371110707309354,
+        "F_ret_mc_se": 0.002891590799228156
+      },
+      "5": {
+        "F_proxy": 0.4222905287190805,
+        "F_proxy_mc_se": 0.0013670048537833528,
+        "F_ret": 0.435803177123546,
+        "F_ret_mc_se": 0.0015475314398546494
+      },
+      "63": {
+        "F_proxy": 0.1267808750314286,
+        "F_proxy_mc_se": 0.0013286176740914812,
+        "F_ret": 0.23156436215176826,
+        "F_ret_mc_se": 0.0034479144651063886
+      }
+    },
+    "sv": {
+      "1": {
+        "F_proxy": 1.5676623257140616,
+        "F_proxy_mc_se": 0.0019331784771405784
+      },
+      "10": {
+        "F_proxy": 0.20942770228257096,
+        "F_proxy_mc_se": 0.0015887512858503503
+      },
+      "2": {
+        "F_proxy": 0.8150613380501214,
+        "F_proxy_mc_se": 0.0015494900695821778
+      },
+      "21": {
+        "F_proxy": 0.1143278462391735,
+        "F_proxy_mc_se": 0.001710596263391646
+      },
+      "3": {
+        "F_proxy": 0.5700883275714057,
+        "F_proxy_mc_se": 0.0015023405078670618
+      },
+      "42": {
+        "F_proxy": 0.06462932015982592,
+        "F_proxy_mc_se": 0.0018623249658697566
+      },
+      "5": {
+        "F_proxy": 0.37019559964778503,
+        "F_proxy_mc_se": 0.0015134270082891846
+      },
+      "63": {
+        "F_proxy": 0.046028608648731636,
+        "F_proxy_mc_se": 0.0019591350243184794
+      }
+    }
+  },
+  "wall_seconds": 16.90424084663391
+}

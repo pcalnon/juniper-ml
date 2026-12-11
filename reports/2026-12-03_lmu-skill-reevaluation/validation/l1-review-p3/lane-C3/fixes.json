@@ -1,0 +1,74 @@
+[
+ {
+  "id": "C3-5a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "; no other grade was changed after a trial build was\n  read)",
+  "new": "; three S2 grades of part 3's own entries (Yae and Luo, Laguerre, Nyberg and Pönkä) and the kinds of seven index\n  or portfolio effects were also changed after a trial build had been read, and Chen et al.'s per-forecast S2 reading\n  was confirmed then, all post hoc: Part 9)"
+ },
+ {
+  "id": "C3-5b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "One grade was corrected after a trial build had been read (Gu, Kelly and Xiu's S2;\n   Part 5), recorded with its time.",
+  "new": "One of the regrade's grades was corrected after a trial build had been read (Gu, Kelly and Xiu's S2;\n   Part 5), recorded with its time; three S2 grades of part 3's new entries and the kinds of seven effects were also\n   changed after a trial build had been read (below, \"Grades changed after a trial build had been read\"), all post hoc."
+ },
+ {
+  "id": "C3-6a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "round 1 budget-coded ones), and rounds 2 and 3 each added eligible sources.",
+  "new": "round 1 budget-coded ones), and rounds 2 and 3 each added eligible sources. Nor is any round complete within its\nkeyword filters: inside them, 476 matching citers of round 1's filtered forward sets (Fischer and Krauss 268, Gu, Kelly\nand Xiu 118, the LMU paper 90), 900 of round 2's other than Welch and Goyal's and Campbell and Thompson's (Krauss, Do\nand Huck 311; Ghosh, Neufeld and Sahoo 178; HiPPO 83; S4 144 and 184) and 249 of round 3's (Lopez-Lira and Tang) were\nnever screened at title level (`prisma.json`, `stopping_rule.rounds`, `keyword_filtered_forward_sets`: matching less\nscreened), and the citers outside those filters (this Part's part-1 and part-2 paragraphs) were not screened either.\nThe Fischer and Krauss, Gu, Kelly and Xiu and Krauss, Do and Huck sets hold the individual-stock daily studies that\nclasses 0 and 1 need."
+ },
+ {
+  "id": "C3-6b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "lie outside its filters,\n   unscreened;",
+  "new": "lie outside its filters,\n   unscreened; 1,625 citers matching the other forward sets' own filters (476 in round 1, 900 in round 2, 249 in\n   round 3) were never screened at title level, nor were the citers outside those filters (Part 1.3);"
+ },
+ {
+  "id": "C3-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "(the build's accounting; the forks' own summaries count 790 and 377 at their writing)",
+  "new": "(the build's accounting, per round; deduplicated over every query, rounds and database searches together,\n   `prisma.json` counts 1,142 kept records never sought, fewer than the rounds' 1,169, so the rounds overlap or count records it treats as sought;\n   the forks' own summaries count 790 and 377 at their writing)"
+ },
+ {
+  "id": "C3-11",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "decisions under the proper codes (93 kept, 3 E-NOOOS, 1 E-SUPERSEDED, 1 E-TYPE, 1 D-REVIEW), and part 3",
+  "new": "decisions under the proper codes (93 kept, 3 E-NOOOS, 1 E-SUPERSEDED, 1 E-TYPE, 1 D-REVIEW; of the 93 kept, 6 were\ncataloged, 2 excluded in full text and 27 not retrieved, and 58 were never sought, against the brief's \"the kept ones\nassessed in full text\"), and part 3"
+ },
+ {
+  "id": "C3-3-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "(2020; P3-U's follow-up), each through a passing unit and an effect PR-2.3 maps (Part 3, RQ4).",
+  "new": "(2020; P3-U's follow-up), each through a passing unit and an effect PR-2.3 maps (Part 3, RQ4). Two of the seven rest\n  on readings still to be ruled: Chen et al.'s unit passes S2 only under the per-forecast reading confirmed after trial\n  builds had been read (post hoc, p3-f: Part 9), and its S1 does not address the source's statement that the\n  architecture and released parameters were not available at the historical forecast dates; Jiang, Lee, Martin and\n  Zhou's tone index uses the Loughran and McDonald (2011) word lists, a lexicon released after their 2007-2014\n  evaluation began, which P3-5 grades UNCLEAR as it grades Mandal's VADER lexicon (2014) PASS (result review, part 3:\n  C3-3, C3-4). Without both, these cells hold 5 effects from 4 groups at h 10 to 42 and 3 from 2 at h 63, no state\n  changing. Every source in these pools forecasts with predictors that need no publication lag (option prices,\n  short interest, daily returns, filing text, the index's own history), while the sources built on the\n  Goyal-Welch accounting predictors without a stated lag fail S2, among them every comprehensive comparison the\n  catalog holds (Welch and Goyal; Campbell and Thompson; Goyal, Welch and Zafirov; Hjalmarsson): the pools hold mainly sources\n  that propose a predictor, a selection PR-2.2's warning that the median is an upper estimate applies to with force\n  (result review, part 3: C3-17)."
+ },
+ {
+  "id": "C3-1-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- **Unchanged:** the own-ticker kind is determinable at class 2 at h 2 and 3 (Becker and Leschinski, Mandal, Wolff and\n  Echterling), as part 2's per-claim column had it;",
+  "new": "- **Unchanged:** the own-ticker kind is determinable at class 2 at h 2 and 3 (Becker and Leschinski, Mandal, Wolff and\n  Echterling), as part 2's per-claim column had it, each of the three necessary. Two of their grades are more lenient\n  than part 3's grades of like cases and await the regrade the result review asks for (part 3: C3-1, C3-2): Becker\n  and Leschinski's S2 PASS, with the availability of their derived inputs (the yield curve's principal components,\n  the HAR-based variance premium) and the intraday cut-off of their market inputs unstated, where Kharitonov's S2 is\n  UNCLEAR on unstated news timing; Mandal's S3 UNCLEAR on two stocks named in 2026 without a selection rule, where\n  Park et al.'s ten and Markovic's one hand-named current large caps are FAIL. Graded alike, either unit fails and\n  these cells are UNDETERMINED (2 effects, 2 groups), and PR-5.4 at h 1 and 2 sees one value (Mandal's, without a\n  bound, if Becker and Leschinski's unit fails; theirs, with its bound, if Mandal's fails);"
+ },
+ {
+  "id": "C3-9-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Asked by P3-A after its own item was done, P3-U then read 11\n   kept and unclaimed round-2 records for class-0 or class-1 evidence",
+  "new": "Asked by P3-A at about 00:03Z, after its own item was done and after a trial build (23:46Z) had\n   shown which cells lacked effects (a search decision taken post hoc), P3-U then read 11 of the kept and unclaimed\n   round-2 records, chosen by title from its listings (`tmp/reeval/l1/part3/P3-U/kept_unclaimed_0016.txt`) as likely\n   class-0 or class-1 evidence at h 3 to 63"
+ },
+ {
+  "id": "C3-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "version, in `tmp/reeval/l1/proposed_prereg_note.txt`, its part-3 section (p3-a to p3-h, all post hoc).",
+  "new": "version, in `tmp/reeval/l1/proposed_prereg_note.txt`, its part-3 section (p3-a to p3-h, all post hoc). Before L5's\npre-registration fixes any PES value, p3-a, p3-f and p3-g need the Overtoad's ruling (each moves a market-wide pool's\nmembership, so the median L5 takes), and so do readings that list does not hold: the tie-break by catalog order among\na source's effects in one class (the counted horizon of Martin, Chen et al., Rapach, Ringgenberg and Zhou and Martin\nand Wagner at h 42 and 63); whether a sentiment lexicon is a pretrained model under P3-5 (Jiang, Lee, Martin and Zhou;\nMandal); how S2 grades derived inputs and intraday timing that a source leaves unstated, and how S3 grades hand-named\ncurrent large caps (Becker and Leschinski; Mandal: each decides the own-ticker cells at h 2 and 3); and whether a\npre-registered hypothesis the abstract does not name is a headline (Upadhyay's H9, which would make the market-wide\ncells at h 1 and 2 determinable at class 2 and at h 3 at class 3). Before any E5 verdict, p3-b and p3-c, which decide\nthe widening and the (O1) bounds that PR-5.4's REFUTED condition reads. p3-d, p3-e and p3-h bear on the stopping\nrule's accounting only (result review, part 3: C3-8)."
+ },
+ {
+  "id": "C3-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "P3-S1) joins Becker and Leschinski: 2 effects from 2 groups, still UNDETERMINED.",
+  "new": "P3-S1) joins Becker and Leschinski: 2 effects from 2 groups, still UNDETERMINED. Upadhyay's registered daily\n  hypothesis H9 (Kronos-small, rank IC +0.116 on NQ Blind; its unit would pass), read as the source's headline rather\n  than the median of H9 and H11 the catalog counts (the abstract names neither), would make these cells determinable,\n  at class 2 at h 1 and 2 and at class 3 at h 3: a reading listed for the Overtoad (Part 9)."
+ },
+ {
+  "id": "C3-13",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "its bound above 0 both ways (a median is not widened)",
+  "new": "its bound above 0 both ways (a median is not widened; the bound is the source's *** marker of an unnamed\ntest against 50% accuracy, read by duality as a t of at least 3.09, with no standard error, t or count reported and\nthe stock-week forecasts dependent by construction)"
+ }
+]
