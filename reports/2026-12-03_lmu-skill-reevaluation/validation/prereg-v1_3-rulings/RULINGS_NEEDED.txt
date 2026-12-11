@@ -1,0 +1,244 @@
+RULINGS NEEDED FROM THE OVERTOAD -- line L1, part 4, after its result review (2026-12-10)
+Prepared by the part-4 editor for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the pre-registration's v1.2 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+0058f770...) and part 4's protocol (reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md, sha256 7c1b39ae...).
+The counts below are the catalog as part 4's result review edited it ("as edited"; the L1 note v0.10, Parts 5 and 6;
+determinability.json), each alternative computed by util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_scenarios.py with the
+build's own functions (tmp/reeval/l1/editor_p4/scenarios.txt; determinability.json, review4_counts_both_ways). Counts
+only: no PES value, no median across sources, no SESOI comparison, no E5 verdict. Every item is post hoc (PR-0.5):
+asked after counts were read. A cell reads "state (effects, groups)"; "cs" is cross-sectional, "mw" market-wide, "ot"
+own-ticker.
+
+As edited, for reference: PES_h,k determinable in 17 of 24 cells: cs class 2 at h 2 (3, 3), 3 (4, 4), 5 (3, 3), 10
+(5, 5), 21 (4, 4), 42 (3, 3) and 63 (3, 3); mw class 2 at h 1 and 2 (3, 3), 21 (8, 7), 42 (9, 8) and 63 (5, 4), class 3
+at h 3 (3, 3) and 10 (8, 7); ot class 2 at h 2, 3 and 10 (3, 3); every other cell UNDETERMINED (cs h 1 (2, 2); ot h 1,
+5, 21, 42 and 63 (2, 2); mw h 5 none). PR-5.4: h 1 and 2 one value (Fons et al.), no bound; h 3, 5 and 10 one value
+(Wolff and Echterling), its lower bound above 0; h 21 and 42 two values from two groups, no bound; h 63 one value; no
+(O1) bound. As part 4 delivered the catalog: also 17 determinable, a different 17 (cs h 1 class 2 (3, 3) and ot h 10
+UNDETERMINED (2, 2); cs h 21 class 1 (3, 3)), and PR-5.4 two values from two groups at h 3, 5 and 10, three at h 21.
+
+=====================================================================================================================
+BEFORE L5'S PRE-REGISTRATION FIXES ANY PES VALUE
+=====================================================================================================================
+
+Q1. Feng et al.'s class (F4-3, C4-3) -- a cross-section that mixes individual stocks and funds [open in the rules]
+Question: When a source's statistic runs over a fixed set of US stocks it neither names nor sizes and exchange-traded
+funds, every symbol rated and scored, which of PR-2.2's setting classes holds it?
+What it moves: Feng et al.'s live Technical Analyst rank IC (5, 10 and 20 days; oaw7223374977). Part 4 coded it class 1
+(all US stocks). A, as edited: cs h 21 class 2 (4, 4); cs h 2, 42 and 63 (3, 3); PR-5.4 one value at h 3, 5 and 10
+(Wolff and Echterling's) and two at h 21. B: cs h 2, 42 and 63 (4, 4), the rest as A. C: cs h 5 class 3 (3, 3), cs h 3
+(3, 3), h 10 (4, 4), h 21 (3, 3), PR-5.4 as A. D (part 4's): cs h 21 class 1 (3, 3), cs h 2, 42 and 63 (4, 4), and
+PR-5.4 two values from two groups at h 3, 5 and 10 (one bound, Wolff and Echterling's, above 0) and three from three at
+h 21 (one bound, Feng et al.'s t of 1.2, its one-sided lower bound not above 0: C4-13). No other cell's state differs.
+Candidates:
+ A (recommended; as edited) The farthest class its members would take: funds are portfolios, class 2 within a factor 2
+   and class 3 within a factor 4, so the mixed cross-section is too. Why: the source says the Technical Analyst rates
+   each symbol and scores the whole universe, ETFs included (claims feng-c4 to feng-c6), so the statistic is not shown to
+   run over individual stocks only; reading a mixed set at its farthest member's class is the conservative choice, as
+   PR-5.2's worst-grade rule (R1) is for a median.
+   Text: "PR-2.2: a statistic computed over a cross-section that mixes individual stocks with portfolios, funds or
+   indexes takes the farthest class any of its members would take (class 2 within a factor 2, class 3 within a factor
+   4); class 0 or 1 holds only for a cross-section shown to be individual stocks of that class's universe."
+ B Individual stocks of any universe (class 2 within a factor 4), the funds being a minority not shown in the statistic.
+   Why not first: it reads the ratings count (about 77 a day for 80 stocks and 21 funds) against the text's "rates each
+   symbol".
+   Text: "PR-2.2: a fixed set of individual stocks with a minority of funds, its statistic not shown to exclude the funds,
+   is read as individual stocks of any universe (class 2 within a factor 4)."
+ C PR-2.2's "anything else that maps": class 3 within a factor 4.
+   Text: "PR-2.2: a cross-section mixing individual stocks with funds or indexes is class 3 within a factor 4."
+ D Class 1, as part 4 coded it. Why not: class 1 names a broad universe (all US stocks, or developed-market large
+   capitalization stocks), and the set is neither shown broad nor shown to be stocks alone.
+   Text: "PR-2.2: a fixed set of US stocks chosen before a live test is individual stocks of a broader universe (class 1)."
+
+Q2. The constant forecast behind a hit rate's p0 (F4-1, C4-11) [open in the rules]
+Question: When a source prints its evaluation rows' class shares but no constant forecast's hit rate, which constant's
+hit rate is PR-2.3's p0, and does a printed class share count as one at all?
+What it moves: Zhang (2026), the CSI 300's next-day direction (oaw7224317465; up days 49.17%, down days 50.83% of the
+test year; down days the majority in training too, whose cumulative return is -26.92%). A, as edited: p0 0.5083, R2
+0.028192 listed at mw h 1, 2 and 3. B (part 4's): p0 0.4917, R2 0.047989; no state differs. C: not mapped; mw h 1 and 2
+fall from class 2 (3, 3) and h 3 from class 3 (3, 3) to UNDETERMINED (2, 2): 14 of 24 cells determinable.
+Candidates:
+ A (recommended; as edited) The constant a no-skill model fitted to the training data forecasts: the training mean's
+   sign, for a direction target its majority class; a printed class share of the evaluation rows is that forecast's hit
+   rate. Why: PR-2.3 names the study's no-skill train-mean predictor as the case its correction exists for; the always-up
+   constant here has p0 below 1/2, so the correction would add skill (a no-skill always-down forecast would map to R2
+   +0.0027); the catalog already reads class shares as p0 elsewhere (the January barometer: "the market rose in 19 of
+   them").
+   Text: "PR-2.3: ... or reports its constant forecast's hit rate p0 on the same rows, the constant being the one a
+   no-skill model fitted to the training data forecasts (the training mean's sign; for a direction target, its majority
+   class); a printed share of the evaluation rows in that class is its hit rate."
+ B The always-up forecast's hit rate, as part 4 read it. Why not: with up days a minority, the correction credits the
+   model's down bias as skill.
+   Text: "PR-2.3: p0 is the always-up forecast's hit rate on the same rows."
+ C Only a hit rate the source reports for a constant forecast; a class share alone does not map. Why not first: it
+   discards an exact quantity the source prints, and every p0 the catalog took from a class share would be re-read too.
+   Text: "PR-2.3: p0 is mapped only where the source reports a constant forecast's hit rate; a printed class share is not
+   one."
+
+Q3. p4-f with F4-4 -- R4's "same standing", and a headline specification's other horizons
+Question: Under R4, is every reported horizon of a source's headline specification a headline (so that the nearest
+horizon decides among them), and does kind separate standing?
+What it moves: Chue and Xu's joint model (oaw4283784718): A, as edited, counts its quarterly R2 at mw h 63, class 2 (5,
+4); B counts the annual R2 at class 3 instead, (4, 3). Part 4's other headline specifications (Martin, Martin and
+Wagner, Rapach, Ringgenberg and Zhou, Chen et al.) are flagged at every horizon already. Kind separates nothing either way
+(every mapped value is of fitted kind).
+Candidates:
+ A (recommended; as edited) Yes: a headline at every horizon it reports. Why: PR-2.2's "headline out-of-sample
+   specification" is a specification, not a horizon, and R4 exists to choose among its horizons; the catalog flags the
+   like sources so.
+   Text: "PR-2.2 (R4): a source's headline specification is its headline at every horizon it reports; the same standing
+   compares a value with a value, an (O1) bound with a bound, and a headline with a headline, whatever their kind."
+ B Only at the horizon the source names as its main.
+   Text: "PR-2.2 (R4): a headline specification is a headline only at the horizon the source presents as its main one."
+
+Q4. p4-g -- R5's scope (fixed in protocol_part4.md before any count)
+Question: Does R5 re-read only a median over an even number of specifications of a statistic other than an R2 (an odd
+count, or an R2 against the historical mean, giving the same value either way)?
+What it moves: no current count; three values, none counted: Pallavi's median of four hit rates (-0.00715 to
+-0.00716), Upadhyay's median of two rank ICs (0.00193 to 0.00681), Becker and Leschinski's median of six hit rates
+(1.19e-5 to 1.44e-5).
+Candidates:
+ A (recommended; as fixed) Yes; an even-count median whose specifications are not recorded stops the build. Why: the
+   two orders agree for an odd count and for an identity mapping, so only the even case needs the rule.
+   Text: "PR-2.2 (R5): for an odd number of specifications, or a statistic PR-2.3 maps to itself, the median's value is
+   the same in either order; an even-count median of another statistic needs each specification's value."
+ B R5 applied to every median (no count or value differs from A).
+
+Q5. Confirm or amend: the editor's regrades from v1.2's text (F4-2, C4-4, F4-5, F4-6, C4-1, C4-2)
+Question: Do the review's regrades stand: Liu's, Scholz's and Cakmakli and van Dijk's S2 UNCLEAR under R7; Stockformer's
+S1 FAIL (its factors screened on a period it calls its test set) and S2 UNCLEAR; and Fons et al.'s and Lin et al.'s
+own-past models in the own-ticker kind as well as the cross-sectional one?
+What it moves: R7: as edited, mw h 10 and 21 (8, 7) and h 42 (9, 8); with the three S2 PASS on a lag alone (part 4's
+grades), (10, 9), (10, 9) and (11, 10); Cakmakli and van Dijk alone, (9, 8), (9, 8) and (10, 9). No state differs.
+Stockformer: as edited, cs h 1 UNDETERMINED (2, 2); passing (part 4's grades), cs h 1 class 2 (3, 3), ot h 1 class 2
+(3, 3), ot h 2 and 3 and cs h 2 (4, 4), cs h 3 (5, 5): 19 cells determinable. Kinds: as edited, ot h 10 class 2 (3, 3)
+and ot h 2 and 3 through Fons et al.; cross-sectional only for every like source (Fischer and Krauss, Krauss, Do and
+Huck, Stockformer, STRATA, Li et al., Wolff and Echterling, Fons et al., Lin et al.): ot h 2, 3 and 10 UNDETERMINED, 14
+cells determinable; Fons et al. alone kept cross-sectional only: ot h 2 and 3 UNDETERMINED (2, 2), 15 cells.
+Candidates:
+ A (recommended; as edited) Confirm all three. Why: each follows v1.2's words: R7's "a stated one-period lag alone shows
+   neither" (with (ii) naming a filter, and revised values not dated at forecast time); P3-1's S1 FAIL, "any of these
+   chosen on the reported evaluation period"; PR-2.2's "a specification enters every kind its predictors belong to",
+   as six like entries are coded. One clarification for R7 would record what F4-6 and F4-12 turned on:
+   Text: "PR-5.2, S2 (R7): a revised (current-vintage) value of an input is not shown available at forecast time unless
+   the source shows the vintage used; a filter, screen or normalization estimated over the sample is an estimate under
+   (ii), except an affine rescaling that a regression with an intercept leaves without effect on its forecasts."
+ B Restore part 4's grades (a stated lag passes S2; Stockformer's S1 PASS; one kind for a cross-sectional target), each
+   applied to every like entry.
+
+Q6. A convention for class 1's "all US stocks" (C4-3) -- no count moves
+Question: Is universe type "all US stocks" (class 1) kept for the broad universe itself, never a chosen subset?
+What it moves: no current count: none of part 4's 28 entries coded so has a counted, passing, mapped effect (167
+stocks with complete returns, 322 survivors, 200 Forcerank stocks, FinRL universes with sector funds among them).
+Candidates:
+ A (recommended) Yes. Text: "PR-2.2: class 1's 'all US stocks' is the broad universe itself (all listed stocks, CRSP's
+   universe, or a broad index's full membership over time); a chosen subset is individual stocks of any universe
+   (class 2), and a subset chosen on later data is graded by S3 as well."
+ B No convention; each entry's coding stands.
+
+=====================================================================================================================
+BEFORE ANY E5 VERDICT
+=====================================================================================================================
+
+Q1 decides PR-5.4 at h 3, 5, 10 and 21 (only its D reads Feng et al. in class 1). No other item moves a PR-5.4 row.
+
+=====================================================================================================================
+FOR THE STOPPING RULE'S ACCOUNTING ONLY (PR-5.6 is NOT MET under every answer below)
+=====================================================================================================================
+
+Their candidate texts are in tmp/reeval/l1/proposed_prereg_note.txt (part 4's section), which is part 4's record and is
+not edited here; the corrections the review adds are below. Each moves only the per-round counts named. As edited:
+round 1 adds 60 eligible sources (57 bearing on E5 or PES), round 2 172 (144), round 3 104 (102), round 4 5 (4); kept and
+never sought 116, 1,388, 1,035 and 1,991 (4,545 with the 15 kept only by database searches).
+
+S1. p4-i (post hoc, raised by P4-X) -- a fixed rule evaluated on later data
+Question: Is a rule fixed before the evaluation data, with nothing estimated or chosen on them, an out-of-sample
+evaluation?
+What it moves: A (yes): the Ichimoku rule (oaw3123613927, round 3) and the momentum-trend grid (oaw7164999578, round 2),
+excluded as FT-NOOOS, would be cataloged (one more addition each in rounds 2 and 3), and oaw3027969370 assessed; B (no):
+the January barometer (oaw7222072057) would be excluded, round 2's additions 171 and bearing 143. The barometer counts
+only at mw h 63, class 3, outside that cell's class-2 pool: no PES cell or PR-5.4 row moves.
+Candidates: A (recommended: the rule's parameters were fixed before the data, the defining property of an
+out-of-sample test); B. Texts: proposed_prereg_note.txt, p4-i.
+
+S2. p4-j (post hoc, raised by P4-X) with C4-7 -- a horizon the source never states
+Question: Is a source whose forecast horizon is never stated (daily data, the number of steps ahead unstated) shown to
+bear on E5 or PES?
+What it moves: seven records, read two ways in part 4: six excluded FT-HORIZON (oaw7223175298 in round 1;
+oaw7220389750, oaw4410885507, oaw4413866808 and oaw4404149230 in round 2; oaw7143280918 in round 3) and one cataloged as
+bearing at h 1 (yan2025hstmamba, round 2, P4-A's oos_equity_return record: "the target's horizon unstated; daily
+data"). A (p4-j's candidate): catalog the six with claims only, horizons none, so none bears; yan2025hstmamba no longer
+bears: round 2's bearing additions 143 (computed), and the six add 1, 4 and 1 eligible, non-bearing additions to
+rounds 1 to 3. B (daily data read as h 1): the six cataloged and bearing, rounds 1 to 3 bearing +1, +4 and +1;
+yan2025hstmamba as now. C (as now): the mixed reading C4-7 found.
+Candidates: A (recommended: as p4-h reads assets a source does not name, not shown is not shown; FT-HORIZON means a
+horizon outside every grid tolerance, which an unstated one is not); B; C is not recommended (one situation read two
+ways). Text (A): "PR-5.6: a horizon the source never states is not shown within a factor 4 of a grid horizon; the source
+is cataloged with its claims and does not bear on E5 or PES."
+
+S3. p4-a -- a future price as a return
+Question: Is a forecast of an equity's future price (or its high or low over a window), its current price known, a
+forecast of its return?
+What it moves: A (yes; as fixed): as edited. B (no): wang2024lmu, shuvo2026mamba, swamy2026frontier and
+liang2026priceseer stop bearing: bearing additions 56, 142 and 101 in rounds 1 to 3.
+Candidates: A (recommended: the conservative reading for the rule, which it can only make harder to meet); B.
+
+S4. p4-b -- intraday horizons
+Question: Does an intraday horizon convert to sessions at the market's regular session (390 minutes in the US), so that
+hourly and one-minute return forecasts fall below a quarter session?
+What it moves: A (as fixed): as edited. B (they bear): kadiyala2025mamba bears, round 2's bearing additions 145
+(wan2026collapse, from a database search, belongs to no round).
+Candidates: A (recommended: PR-2.2's factor 4 below h 1 is a quarter session); B.
+
+S5. p4-c -- a record's round
+Question: Does a record belong to the round of the earliest round query that returned it (as fixed), or of the first
+query that kept it?
+What it moves: records first returned by an earlier round's query and kept only later move into the earlier round; round
+1's kept-never-sought count is 116 under A, where P3-8's reading had none. No state of the rule changes.
+Candidates: A (recommended: one record, one round, as the result review's C3-12 asked); B.
+
+S6. p4-d -- a round's seeds
+Question: Is every eligible addition of round n a seed of round n + 1 in both directions (a review backward only)?
+What it moves: seeds not run, 50 of 79 in round 2, 109 of 172 in round 3 and 17 of 104 in round 4 under A, against the
+26 part 3 listed for round 3. Candidates: A (recommended: P3-8's own words); B (the seeds a process planned).
+
+S7. p4-e -- forward sets' screened citers
+Question: Are a forward set's screened citers counted as distinct OpenAlex ids over its pages?
+What it moves: the in-filter unscreened counts (0 in every round under A; the first trial build's merged-record count
+left 63 and 33 of two sets "unscreened"). Candidates: A (recommended, as fixed); B.
+
+S8. p4-h -- assets a source does not name (C4-12: fixed in P4-A's oos_equity_return record at 15:10:36Z, before any
+count, not in protocol_part4.md's text)
+Question: Is a source that evaluates out of sample on assets whose classes it does not state shown to bear on E5 or PES?
+What it moves: bulut2026 (round 3): A (no; as fixed): round 3's bearing additions 102; B (yes): 103.
+Candidates: A (recommended: not shown is not shown); B.
+
+S9. The build's post-hoc corrections, and the review's
+Question: Do the build's four corrections (P4-5 (g) placing each part-4 addition in the round of the earliest round query
+that returned a record kept under its key; twelve key pairs of one report read as one; screened citers as distinct ids;
+a logged query with no hit not unscreened) and the review's C4-5 (a kept record that a full-text decision resolves as
+the same report as a cataloged source, FT-DUP or FT-SUPERSEDED without a raw file, is assessed, not never sought) stand?
+What it moves: never-sought counts only: round 2 1,401 to 1,392 (the aliases) to 1,388 (C4-5), round 3 1,036 to 1,035,
+round 4 1,992 to 1,991; 10 of 240 additions placed in another round than their files record.
+Candidates: A (recommended: each makes the count follow protocol_part4.md's text, which did not change); B (no: the
+counts without them, round 2 1,401 without the aliases and 1,392 without C4-5, rounds 3 and 4 1,036 and 1,992 without
+C4-5; no text).
+Text for C4-5 (A): "PR-5.6 (P4-5 (c)): a record kept at title level is assessed when a full-text decision resolves it as
+the same report as a cataloged source, with or without a file of its own."
+
+S10. C4-6 -- a keyword-filtered set without a count of all citers
+Question: Must a keyword-filtered forward set log OpenAlex's count of all its citers for its round to be complete
+within its stated keyword filters ("the citers outside the filter left unscreened and counted")?
+What it moves: ten sets (round 1's four, five of round 2's, one of round 4's) logged none; the outside-filter counts are
+lower bounds in rounds 2 and 4 and absent in round 1. No round is complete for other reasons (kept records never sought),
+so nothing moves now.
+Candidates: A (recommended) Yes; the count is one metadata query per set, an admitted route, logged before the round is
+called complete. Text: "PR-5.6: a keyword-filtered forward set counts toward completeness within its filters only with
+the count of all its citers logged at the time of its query." B No; the in-filter set screened to its end suffices, the
+outside count reported where logged.
+
+FOR L5'S PRE-REGISTRATION, NOT A RULING (C3-16, unchanged): the mapped R2 of a mean cross-sectional IC in the
+own-ticker pools is that of the cross-sectionally demeaned target; PR-2.3 multiplies it by the target's idiosyncratic
+share before it meets a raw-return SESOI. Part 4's own-ticker cells now hold such values from Fons et al.'s hit rate on
+an above-median target, STRATA's and Lin et al.'s rank ICs, Wong et al.'s IC and Wolff and Echterling's accuracy.

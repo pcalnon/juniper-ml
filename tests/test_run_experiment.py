@@ -144,6 +144,9 @@ class _ScriptedState:
         self.completion_reason = "max_iterations"
         self.train_status = 200
         self.train_delay = 0.0
+        # The `diagnostics` block of a 200 /v1/train (W5.10; its `alignment` from juniper-recurrence 0.9.0, #247).
+        # None omits the key, as the stub always did.
+        self.train_diagnostics: "dict | None" = None
         self.predict_status = 200
         self.crossval_status = 200
         # The `detail` a failing /v1/crossval answers with. The W0.3 arms script the real F-D1
@@ -448,7 +451,10 @@ class _StubHandler(BaseHTTPRequestHandler):
                 self._send(state.train_status, json.dumps({"detail": f"train stub {state.train_status}"}).encode("utf-8"))
             else:
                 descriptor = {"dataset_id": "ds-stub123", "name": None, "split": ((body or {}).get("dataset") or {}).get("split", "train"), "n_windows": 100, "lookback": 64, "n_features": 3, "output_dim": 1, "has_target_dt": True, "has_seq_lengths": False}
-                self._send(200, json.dumps({"final_metrics": {"r2": 0.91, "mse": 0.01}, "n_epochs": 1, "stopped_reason": "converged", "dataset": descriptor}).encode("utf-8"))
+                reply = {"final_metrics": {"r2": 0.91, "mse": 0.01}, "n_epochs": 1, "stopped_reason": "converged", "dataset": descriptor}
+                if state.train_diagnostics is not None:
+                    reply["diagnostics"] = state.train_diagnostics
+                self._send(200, json.dumps(reply).encode("utf-8"))
         elif path == "/v1/predict":
             if state.predict_status != 200:
                 self._send(state.predict_status, json.dumps({"detail": "predict stub error"}).encode("utf-8"))
@@ -760,6 +766,12 @@ class ConfigValidationTest(unittest.TestCase):
         config = self._load(cfg)
         self.assertFalse(config["crossval"]["enabled"])
         self.assertFalse(config["predict"]["enabled"])
+
+    def test_recurrence_alignment_train_key_accepted(self) -> None:
+        # juniper-recurrence#247: the memory's input alignment is a train: key (forwarded; the service validates it).
+        cfg = _recurrence_config()
+        cfg["train"]["alignment"] = "current"
+        self.assertEqual(self._load(cfg)["train"]["alignment"], "current")
 
     def test_recurrence_unknown_train_key_rejected(self) -> None:
         cfg = _recurrence_config()
@@ -2544,6 +2556,63 @@ class PlotRendererUnitTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_NUMPY and HAVE_MPL, "numpy + matplotlib required for the SS8.2 plot set")
+class RecurrenceAlignmentTest(_StubTestCase):
+    """juniper-recurrence#247: ``train.alignment`` reaches both requests, and a service that ignored it stops the run.
+
+    The service's ``TrainRequest`` ignores a key it does not model, so a juniper-recurrence older than 0.9.0
+    answers 200 for a ``previous`` fit when the config asked for ``current``. From 0.9.0 the train response's
+    ``diagnostics`` block names the alignment the fit used, and the driver checks it before recording the fit.
+    """
+
+    def _run(self, alignment: "str | None", diagnostics: "dict | None") -> tuple[int, str]:
+        cfg = _recurrence_config()
+        if alignment is not None:
+            cfg["train"]["alignment"] = alignment
+        self.state.train_diagnostics = diagnostics
+        return _invoke(_write_config(self.tmp, cfg), self.run_dir)
+
+    def test_current_reaches_train_and_crossval_and_a_service_that_applied_it_passes(self) -> None:
+        code, stdout = self._run("current", {"readout": "linear", "theta": 3.0, "alignment": "current"})
+        self.assertEqual(code, rx.EXIT_SUCCESS, stdout)
+        self.assertEqual([body["alignment"] for body in self._posts("/v1/train")], ["current"])
+        self.assertEqual([body["alignment"] for body in self._posts("/v1/crossval")], ["current"])
+        self.assertEqual(_manifest(self.run_dir)["phases"]["train"], {"status": "ok"})
+
+    def test_a_service_that_ignored_current_stops_the_run_with_exit_2(self) -> None:
+        # The stub answers as a juniper-recurrence older than 0.9.0: no `alignment` in its diagnostics (here, none at all).
+        code, stdout = self._run("current", None)
+        self.assertEqual(code, rx.EXIT_MISUSE, stdout)
+        train = _manifest(self.run_dir)["phases"]["train"]
+        self.assertEqual(train["status"], "failed")
+        self.assertIn("fitted alignment 'previous', not the train.alignment 'current'", train["error"])
+        self.assertEqual(self._posts("/v1/crossval"), [])  # nothing after the train runs on the wrong fit
+        self.assertEqual(self._posts("/v1/predict"), [])
+        self.assertTrue((self.run_dir / "artifacts" / "results" / "train_response.json").is_file())  # the evidence is kept
+
+    def test_a_reported_alignment_other_than_the_requested_one_stops_the_run(self) -> None:
+        code, stdout = self._run("current", {"readout": "linear", "theta": 3.0, "alignment": "previous"})
+        self.assertEqual(code, rx.EXIT_MISUSE, stdout)
+
+    def test_an_explicit_previous_passes_against_a_service_without_the_report(self) -> None:
+        # Before 0.9.0 every fit held the previous observation, so an explicit `previous` matches an older service.
+        code, stdout = self._run("previous", None)
+        self.assertEqual(code, rx.EXIT_SUCCESS, stdout)
+        self.assertEqual(self._posts("/v1/train")[0]["alignment"], "previous")
+
+    def test_an_omitted_alignment_is_not_sent(self) -> None:
+        code, stdout = self._run(None, None)
+        self.assertEqual(code, rx.EXIT_SUCCESS, stdout)
+        self.assertNotIn("alignment", self._posts("/v1/train")[0])
+        self.assertNotIn("alignment", self._posts("/v1/crossval")[0])
+
+    def test_the_mismatch_helper(self) -> None:
+        self.assertIsNone(rx._train_alignment_mismatch({"d": 8}, {}))
+        self.assertIsNone(rx._train_alignment_mismatch({"alignment": "current"}, {"diagnostics": {"alignment": "current"}}))
+        self.assertIsNone(rx._train_alignment_mismatch({"alignment": "previous"}, {"diagnostics": None}))
+        self.assertIn("predates the field", rx._train_alignment_mismatch({"alignment": "current"}, {"diagnostics": "not-a-mapping"}))
+        self.assertIn("fitted alignment 'current'", rx._train_alignment_mismatch({"alignment": "previous"}, {"diagnostics": {"alignment": "current"}}))
+
+
 class RecurrencePlotsTest(_StubTestCase):
     """Wave 2.5: the SS8.2 recurrence plot set (closes G-5)."""
 
