@@ -11,7 +11,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc: line L0-P, the clause ledger)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5: the specification);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 and v1.2 change none of these rules, but v1.1 adds PR-0.7 (18) to (20) and v1.2 adds PR-0.7 (21));
          notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md (the L0 note);
          util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py (writes annotations/annotations.json, read here);
          util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (activate(): the pre-registration and pin check)
@@ -20,7 +20,7 @@ What it does
 ------------
 ``run`` (the only subcommand):
 
-1. calls ``activate()`` with the Phase-1 pre-registration's path and the sha256 this script was written against
+1. calls ``activate()`` with the Phase-1 pre-registration's path and the sha256 this script checks
    (refusing on a mismatch: PR-8.1) and the pin check (PR-8.2); refuses too when a fetched code-of-record file (K0,
    ``abr/keras-lmu`` at 16ff3d40) or the HiPPO paper differs from the sha256 recorded when it was fetched;
 2. verifies every locator of every ledger row: a code, design-record, harness or K0 locator's quote must be a substring
@@ -63,10 +63,10 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 HELPER = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_pinned_env.py"
 
-#: The Phase-1 pre-registration this script was written against (v1.0; PR-0.3, PR-8.1).
+#: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
 PREREG_PATH = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 
 OUT_DIR = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l0"
 ANNOT_DIR = OUT_DIR / "annotations"
