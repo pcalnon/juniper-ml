@@ -70,6 +70,42 @@ Revised by part 3's result review (2026-12-08; finding F3-2, archived in
 reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p3/): PR-2.3's squared correlation keeps its sign
 (v1.1 PR-2.3, ruling (a) of 2026-12-04T01:35:00Z) in map_effect's three branches that square one (an IC, a rank IC, a
 hit rate through Sheppard's identity), on both paths. No count moves: eligibility never read the sign.
+
+Extended by part 4 (2026-12-10; tmp/reeval/briefs/L1_PART4.md; reports/2026-12-03_lmu-skill-reevaluation/l1/
+protocol_part4.md, P4-1 to P4-8): pre-registration v1.2's reading is THE reading. ``counted_effect_v12`` chooses PR-2.2's
+effect per source per (h, kind) by standing, class, the nearest own horizon (ruling R4) and catalog order;
+``map_effect_v12`` maps R3's computed R2 and takes a median over an even number of specifications over the mapped,
+signed R2 values (R5; part 3's value kept beside as ``mapping_part3_reading``); ``determinability_v12`` counts under
+them and lists the values a median WOULD take, never the median; ``r4_r5_against_part3`` re-runs part 3's reading on
+part 3's catalog, checks that it reproduces part 3's committed as-edited determinability.json (P4-A's copy of HEAD's,
+tmp/reeval/l1/part4/P4-A/part3_outputs/) and compares v1.2's cell by cell; ``part4_moves`` says what part 4's additions
+move. Every source's bearing on E5 or PES is decided by ONE function (util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_common.py,
+``bears_on_e5_or_pes``; P4-5 (a)), and ``rounds_accounting_v12`` counts PR-5.6's rule as v1.2 scopes it: each record in
+the round of the earliest round query that returned it, each forward set's in-filter citers never screened (distinct
+OpenAlex ids), backward sets checked under P4-7, seeds not run, additions bearing on E5 or PES, completeness, and the
+never-sought keys reconciled with the deduplicated global count (C3-12). PRISMA reads part 4's re-screening overlay,
+full-text, not-retrieved and route-key files and counts part 4's queries apart; additions_part4.json is new. Part 3's
+determinability (as edited, as delivered) and part 2's readings are carried verbatim as records, and regrade_part3.json
+is no longer rewritten (part 3's record); the post-build step of util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py
+is retired (its result is the carried record). No function or module-level constant was removed or renamed. After
+part 4's first trial build had been read (2026-12-10, about 15:18Z), two implementation corrections were made so that
+the accounting matches protocol_part4.md's text, which did not change (post hoc as to implementation, PR-0.5): a
+forward set's screened citers are counted as distinct OpenAlex ids over its pages (P4-5 (h)), not as merged records;
+and a logged query that returned no hit is not an unscreened query. After the forks had reported (about 17:52Z), two
+more, each raised by P4-K's SUMMARY: a part-4 addition is placed in its round by P4-5 (g), as a never-sought key is,
+its stem's round used only where no kept decision carries its key (10 of 240 differ, each listed in prisma.json's
+stopping_rule.additions_round_check); and twelve pairs of keys under which one report was kept twice join
+KEPT_KEY_ALIASES (a duplicate correction).
+
+Revised by part 4's result review (2026-12-10; lanes F4 and C4, archived in
+reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p4/; every change post hoc, PR-0.5): a kept record that a
+full-text decision resolves as the same report as a cataloged source (FT-DUP or FT-SUPERSEDED, no raw file of its own;
+DUPLICATE_FT_CODES) is assessed, so it is no longer counted kept and never sought (C4-5; prisma.json lists them apart);
+each round lists its keyword-filtered forward sets that logged no count of all citers, so its outside-filter count is
+marked a lower bound (C4-6); map_effect_v12 notes, under R5, that the recorded rho is the median-then-map reading's
+(F4-8); the catalog's reading says prisma.json's P4-5 (g) placement governs an addition's round (C4-8); and
+additions_part4.json gains result_review_p4_changes, each entry's review4_edits (written by
+util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py). No function or module-level constant was removed or renamed.
 """
 
 from __future__ import annotations
@@ -78,6 +114,7 @@ import importlib.util
 import json
 import math
 import platform
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -96,6 +133,24 @@ def load_common() -> Any:
 
 
 C = load_common()
+# Part 4 (2026-12-10; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md): the rules pre-registration v1.2
+# adds (R3, R4, R5 and PR-5.6's scoped "bearing on E5 or PES"), from part 4's shared module.
+_PART4_COMMON = Path(__file__).resolve().with_name("2026-12-10_lmu_reeval_l1_part4_common.py")
+
+
+def load_part4_common() -> Any:
+    """Load part 4's shared rules by path (the ad-hoc directory is not a package)."""
+    spec = importlib.util.spec_from_file_location("lmu_reeval_l1_part4_common", _PART4_COMMON)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"cannot load {_PART4_COMMON}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+P4C = load_part4_common()
+# P4-A's oos_equity_return records of the entries cataloged before part 4 that have no equity return effect record.
+OOS_ANNOTATIONS = P4C.load_oos_annotations()
 GRID = (1, 2, 3, 5, 10, 21, 42, 63)
 IDIO_SHARE = 0.56  # PR-2.3: the target's idiosyncratic share at the pooled design's mean pairwise correlation 0.44
 TOL = 1e-12
@@ -235,6 +290,34 @@ def map_effect(effect: dict[str, Any]) -> dict[str, Any]:
         raise SystemExit(f"mapping paths disagree for {effect['id']}: {out['r2']} vs {out['r2_check']}")
     if metric.startswith("mean_cs") or "cross-sectional" in effect.get("kinds", []) and metric.startswith("hit_rate"):
         out["r2_raw_return_equivalent"] = out["r2"] * IDIO_SHARE
+    return out
+
+
+def map_effect_v12(effect: dict[str, Any]) -> dict[str, Any]:
+    """Part 4 (pre-registration v1.2; protocol_part4.md P4-2, P4-3): ``map_effect``'s mapping, with ruling R3 (an R2
+    against the historical mean computed exactly from the model's and the historical mean's R2 values against a common
+    benchmark, labeled computed) and ruling R5 (a median over an even number of specifications of a statistic other than
+    an R2, taken over the specifications' mapped, signed R2 values; an odd count selects the same specification either
+    way). Both computed by two paths and compared to 1e-12."""
+    if effect.get("metric") == "oos_r2_vs_hist_mean" and effect.get("r3_arithmetic"):
+        one, two = P4C.r3_computed_r2(effect)
+        if effect.get("value") is not None and abs(one - float(effect["value"])) > 5e-6:
+            raise SystemExit(f"R3 recomputation disagrees with the recorded value for {effect['id']}: {one} vs {effect['value']}")
+        return {"mapped": True, "r2": one, "r2_check": two, "value_recorded": effect.get("value"), "kind": "FITTED", "computed_rule": "R3",
+                "assumption": "R3: computed exactly from the R2 values the source reports for the model and the historical mean against a common benchmark on the same rows, 1 - (1 - a)/(1 - b) (v1.2 PR-2.3; protocol_part4.md P4-3)"}
+    base = map_effect(effect)
+    r5 = P4C.r5_median(effect, map_effect)
+    if r5 is None:
+        return base
+    if not r5.get("mapped"):
+        return {"mapped": False, "kind": None, "reason": r5["reason"]}
+    out = dict(base, r2=r5["r2"], r2_check=r5["r2_check"], r5={"specifications": r5["specifications"], "mapped_per_specification": r5["mapped_per_specification"], "rule": "R5 (v1.2 PR-2.2; protocol_part4.md P4-2)"},
+               assumption=str(base.get("assumption", "")) + "; R5: the median of the specifications' mapped, signed R2 values (v1.2 PR-2.2)")
+    if base.get("r2_raw_return_equivalent") is not None:
+        out["r2_raw_return_equivalent"] = r5["r2"] * IDIO_SHARE
+    if "rho" in out:
+        # Result review of part 4 (lane F4, F4-8): under R5 no single rho lies behind r2; base's rho is the median-then-map reading's.
+        out["rho_note"] = "rho is the median-then-map reading's (mapping_part3_reading); R5's r2 is the median of the per-specification signed squares"
     return out
 
 
@@ -406,10 +489,20 @@ def build_catalogue(prereg: dict[str, str]) -> dict[str, Any]:
         src["screen_result_per_claim"] = src["screen_result_part2_per_claim"]
         for effect in src.get("effects", []):
             effect["mapping"] = map_effect(effect)
+            # Part 4 (v1.2: R3 and R5; protocol_part4.md P4-2, P4-3): THE mapping; part 3's reading kept beside where
+            # it differs (a record).
+            mapping_v12 = map_effect_v12(effect)
+            if mapping_v12 != effect["mapping"]:
+                effect["mapping_part3_reading"] = effect["mapping"]
+                effect["mapping"] = mapping_v12
             if "volatility" in effect.get("kinds", []):
                 effect["classes"] = {}
                 continue
             effect["classes"] = {str(h): class_at(effect, h) for h in GRID}
+        # Part 4 (v1.2 PR-5.6, the Overtoad's ruling of 2026-12-08T04:30:09Z; protocol_part4.md P4-5 (a)): whether the
+        # source bears on E5 or PES, decided by ONE function for every source (part 3's eligibility flag kept beside).
+        bears, basis = P4C.bears_on_e5_or_pes(src, OOS_ANNOTATIONS)
+        src["bears_on_e5_or_pes_v12"] = {"value": bears, "basis": basis, "rule": "v1.2 PR-5.6; protocol_part4.md P4-5 (a)", "part3_flag_bears_on_e5": (src.get("eligibility") or {}).get("bears_on_e5")}
         sources.append(src)
     return {"prereg": prereg, "utc": C.utc_now(), "grid": list(GRID), "idiosyncratic_share": IDIO_SHARE, "n_sources": len(sources), "sources": sources}
 
@@ -430,6 +523,17 @@ def counted_effect(src: dict[str, Any], h: int, kind: str, override: dict[str, s
     return cands, cands[order[0]]["id"]
 
 
+def counted_effect_v12(src: dict[str, Any], h: int, kind: str) -> tuple[list[dict[str, Any]], str | None]:
+    """Part 4 (v1.2 PR-2.2, ruling R4; protocol_part4.md P4-1): ``counted_effect``'s order -- a value PR-2.3 maps, then
+    an (O1) lower bound, then a headline, then the nearest class -- with the effect whose own horizon H is nearest h
+    (the smallest max(H/h, h/H)) before catalog order among effects of the same standing and class."""
+    cands = [e for e in src.get("effects", []) if e.get("classes", {}).get(str(h)) is not None and kind in e.get("kinds", [])]
+    if not cands:
+        return [], None
+    order = sorted(range(len(cands)), key=lambda i: (not cands[i]["mapping"]["mapped"], cands[i]["mapping"].get("bound") != "lower", not cands[i].get("headline", False), cands[i]["classes"][str(h)], P4C.r4_ratio(cands[i], h), i))
+    return cands, cands[order[0]]["id"]
+
+
 def effects_tables(cat: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     """The mapped return effects by (h, kind, class), and the PR-5.4 evidence per (u, h); markdown and JSON."""
     rows, e5 = [], {}
@@ -440,33 +544,37 @@ def effects_tables(cat: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "",
         "## Return effects by grid horizon, signal kind and setting class (PR-2.2 inputs)",
         "",
-        "PR-2.2 admits one effect per source per (h, kind): where a source has several, the one marked \"yes\" counts (a value mapped by PR-2.3 first, then an (O1) lower bound, then the headline, then the nearest class), chosen before its screen is read (protocol_part3.md P3-1); the others are listed, not counted. The screen column gives the effect's v1.1 result (its unit), part 2's two readings beside as records.",
+        "PR-2.2 admits one effect per source per (h, kind): where a source has several, the one marked \"yes\" counts under v1.2 (a value mapped by PR-2.3 first, then an (O1) lower bound, then the headline, then the nearest class, then the nearest own horizon, ruling R4, then catalog order: protocol_part4.md P4-1), chosen before its screen is read (protocol_part3.md P3-1); the others are listed, not counted. The last column gives the effect part 3's reading counted (catalog order), a record. The mapped R2 is v1.2's (ruling R5 for a median over an even number of specifications: P4-2), part 3's value beside where it differs. The screen column gives the effect's unit result (P3-1 as v1.2 reads it), part 2's two readings beside as records.",
         "",
-        "| h | kind | class | effect | source | screen (v1.1; part 2's readings as records) | metric | reported | mapped R2 (kind) | raw-return equivalent | counts |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| h | kind | class | effect | source | screen (v1.2; part 2's readings as records) | metric | reported | mapped R2 (kind) | raw-return equivalent | counts | part 3's reading (record) |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     counted: dict[tuple[int, str, str], str] = {}
     for h in GRID:
         for kind in KINDS:
             for src in cat["sources"]:
-                cands, chosen = counted_effect(src, h, kind)
+                # Part 4: v1.2's counted effect (R4); part 3's (catalog order) kept as a record column.
+                cands, chosen = counted_effect_v12(src, h, kind)
+                _, chosen_part3 = counted_effect(src, h, kind)
                 if chosen is not None:
                     counted[(h, kind, src["key"])] = chosen
                 for eff in cands:
                     cls = eff["classes"][str(h)]
                     m = eff["mapping"]
                     mapped = f"{m['r2']:.6f} ({m['kind']})" if m["mapped"] else (f"lower bound {m['lower_bound_r2']:.6f} ({m['kind']}; O1: never a value)" if m.get("bound") == "lower" else f"not mapped: {m['reason']}")
+                    if eff.get("mapping_part3_reading", {}).get("mapped"):
+                        mapped += f"; part 3's reading {eff['mapping_part3_reading']['r2']:.6f} (record)"
                     raw_eq = f"{m['r2_raw_return_equivalent']:.6f}" if m.get("r2_raw_return_equivalent") is not None else "-"
                     counts = "yes" if eff["id"] == chosen else f"no ({chosen} counts)"
-                    # Part 3: the effect's v1.1 unit result (THE reading), part 2's two readings beside as records.
+                    counts_part3 = "yes" if eff["id"] == chosen_part3 else "no"
                     screen = f"{eff.get('screen_v11_result')} (part 2, records: per source {src['screen_result_part2_per_source']}; per claim {src['screen_result_part2_per_claim']})"
-                    rows.append({"h": h, "kind": kind, "class": cls, "effect": eff["id"], "source": src["key"], "screen_v11": eff.get("screen_v11_result"), "screen_part2_per_source": src["screen_result_part2_per_source"], "screen_part2_per_claim": src["screen_result_part2_per_claim"], "mapped": m, "counts": eff["id"] == chosen, "computed_from_reported": bool(eff.get("computed_from_reported"))})
-                    lines.append(f"| {h} | {kind} | {cls} | {eff['id']} | {src['key']} | {screen} | {eff['metric']} | {eff['value_text']} | {mapped} | {raw_eq} | {counts} |")
+                    rows.append({"h": h, "kind": kind, "class": cls, "effect": eff["id"], "source": src["key"], "screen_v11": eff.get("screen_v11_result"), "screen_part2_per_source": src["screen_result_part2_per_source"], "screen_part2_per_claim": src["screen_result_part2_per_claim"], "mapped": m, "counts": eff["id"] == chosen, "counts_part3_reading": eff["id"] == chosen_part3, "computed_from_reported": bool(eff.get("computed_from_reported"))})
+                    lines.append(f"| {h} | {kind} | {cls} | {eff['id']} | {src['key']} | {screen} | {eff['metric']} | {eff.get('value_text') or eff.get('value')} | {mapped} | {raw_eq} | {counts} | {counts_part3} |")
     lines += [
         "",
         "## Evidence PR-5.4 needs per use case and horizon (E5 concerns return targets; the same evidence serves U1 and U2)",
         "",
-        "Eligible = passes RQ9's screen as v1.1's PR-5.2 grades it (the effect's own unit: S1, S2 and S5 per unit, S3 and S4 per source; protocol_part3.md P3-1), maps to a VALUE by PR-2.3 (an (O1) lower bound is listed apart), setting class 0 or 1 at h, and is the effect PR-2.2's one effect per source per (h, kind) counts. Independent author groups follow ruling (l) (P3-6). No verdict is computed here: the counts only (PR-0.4); the bounds and their widening are in the Determinability section.",
+        "Eligible = passes RQ9's screen as v1.2's PR-5.2 grades it (the effect's own unit: S1, S2 and S5 per unit, S3 and S4 per source; protocol_part3.md P3-1 with protocol_part4.md P4-4), maps to a VALUE by PR-2.3 (an (O1) lower bound is listed apart), setting class 0 or 1 at h, and is the effect PR-2.2's one effect per source per (h, kind) counts under v1.2 (ruling R4). Independent author groups follow ruling (l) (P3-6). No verdict is computed here: the counts only (PR-0.4); the bounds and their widening are in the Determinability section.",
         "",
         "| h | eligible effects (class 0 or 1, values) | independent author groups | (O1) lower bounds (class 0 or 1), apart | note |",
         "| --- | --- | --- | --- | --- |",
@@ -788,10 +896,189 @@ def determinability_v11(cat: dict[str, Any]) -> tuple[dict[str, Any], str]:
     return {"pes_by_h_kind": pes, "pr54_by_h": pr54}, "\n".join(lines) + "\n"
 
 
+# Part 4 (2026-12-10): part 3's committed outputs as its result review edited them (a copy of the files at HEAD, made by
+# P4-A before any part-4 build; their sha256 equal HEAD's), against which R4 and R5 are compared cell by cell.
+PART3_AS_EDITED_DIR = C.L1_TMP / "part4" / "P4-A" / "part3_outputs"
+
+
+def _counted_v12(src: dict[str, Any], h: int, kind: str) -> dict[str, Any] | None:
+    """Part 4 (v1.2; P4-1): the effect PR-2.2 counts for a source at (h, kind), chosen BEFORE its screen is read."""
+    if src.get("q6_check") or src.get("discovery_only"):
+        return None
+    cands, chosen = counted_effect_v12(src, h, kind)
+    return next((e for e in cands if e["id"] == chosen), None) if chosen else None
+
+
+def _value_of(effect: dict[str, Any], reading: str) -> float | None:
+    """The mapped R2 a reading gives an effect: v1.2's (the effect's mapping) or part 3's (its record, where it
+    differs). A value is listed, never combined into a median (PR-0.4)."""
+    m = effect.get("mapping_part3_reading") if reading == "part3" and effect.get("mapping_part3_reading") else effect["mapping"]
+    return m.get("r2") if m.get("mapped") else None
+
+
+def _pes_by(cat: dict[str, Any], h: int, kind: str, chooser, reading: str = "v1.2") -> dict[str, Any]:
+    """PR-2.2's determinability at (h, kind) with a given counted-effect rule (``_counted_v12``: v1.2's; ``_counted_v11``:
+    part 3's catalog order), as ``_pes_v11`` counts it, and the counted values listed per source (never a median)."""
+    per_source: dict[str, tuple[int, dict[str, Any], dict[str, Any]]] = {}
+    left_out: dict[str, str] = {}
+    for src in cat["sources"]:
+        e = chooser(src, h, kind)
+        if e is None:
+            continue
+        cls = e["classes"][str(h)]
+        if not e["mapping"]["mapped"]:
+            left_out[src["key"]] = f"{e['id']}: " + ("an (O1) lower bound, never in PES" if e["mapping"].get("bound") == "lower" else "not mapped")
+        elif e.get("screen_v11_result") != "PASS":
+            left_out[src["key"]] = f"{e['id']}: screen {e.get('screen_v11_result')}"
+        else:
+            per_source[src["key"]] = (cls, src, e)
+    found = None
+    for c in range(4):
+        pool = [s for cls, s, _ in per_source.values() if cls <= c]
+        if len(pool) >= 3 and independent_groups_v11(pool) >= 2:
+            found = {"class": c, "effects": len(pool), "groups": independent_groups_v11(pool)}
+            break
+    pool3 = [s for _, s, _ in per_source.values()]
+    row = found or {"class": None, "effects": len(pool3), "groups": independent_groups_v11(pool3) if pool3 else 0, "state": "UNDETERMINED"}
+    row["sources"] = sorted(per_source)
+    row["counted_effects"] = {k: {"effect": e["id"], "class": cls} for k, (cls, _, e) in sorted(per_source.items())}
+    row["counted_but_not_eligible"] = dict(sorted(left_out.items()))
+    limit = row["class"] if row.get("class") is not None else 3
+    row["counted_values_listed_never_a_median"] = {k: {"effect": e["id"], "class": cls, "r2": _value_of(e, reading), "kind": e["mapping"].get("kind")} for k, (cls, _, e) in sorted(per_source.items()) if cls <= limit}
+    return row
+
+
+def _pr54_by(cat: dict[str, Any], h: int, chooser, reading: str = "v1.2") -> dict[str, Any]:
+    """PR-5.4's evidence at h (counts only) with a given counted-effect rule, as ``_pr54_v11`` counts it, the eligible
+    values listed (never a median or a comparison with any SESOI)."""
+    values: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    bounds: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for src in cat["sources"]:
+        for kind in KINDS:
+            e = chooser(src, h, kind)
+            if e is None or e["classes"][str(h)] not in (0, 1) or e.get("screen_v11_result") != "PASS":
+                continue
+            if e["mapping"]["mapped"]:
+                values[e["id"]] = (src, e)
+            elif e["mapping"].get("bound") == "lower":
+                bounds[e["id"]] = (src, e)
+    out = {"values": _bound_counts(list(values.values()), h), "o1_lower_bounds_apart": _bound_counts(list(bounds.values()), h)}
+    out["values"]["values_listed_never_a_median"] = {eid: _value_of(e, reading) for eid, (_, e) in sorted(values.items())}
+    return out
+
+
+def determinability_v12(cat: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Part 4: counts only under v1.2 (THE reading): per (h, kind) PR-2.2's determinability with R4's counted effect and
+    R5's values (listed, never a median), per h PR-5.4's evidence."""
+    pes = {f"{h}|{kind}": _pes_by(cat, h, kind, _counted_v12) for h in GRID for kind in KINDS}
+    pr54 = {str(h): _pr54_by(cat, h, _counted_v12) for h in GRID}
+    lines = ["", "## Determinability under v1.2 (counts only: no median, no PES value, no E5 verdict; PR-0.4)", "",
+             "The reading v1.2 binds (protocol_part4.md with protocol_part3.md): PR-5.2 per unit, (h) and R3 computed R2 values in, (O1) bounds never in PES, PR-2.2's counted effect by standing, class, nearest own horizon (R4) and catalog order, a median over an even number of specifications taken over the mapped, signed R2 values (R5), groups by ORCID or full name. Each cell: the class at which PR-2.2's pooling holds three eligible effects from two independent author groups, or UNDETERMINED with the effects and groups reached at class 3; then the sources counted with the values a median WOULD take there (listed, never their median).", "",
+             "| h | kind | state (effects, groups) | sources counted (effect, class, R2) | counted but not eligible |", "| --- | --- | --- | --- | --- |"]
+    for h in GRID:
+        for kind in KINDS:
+            r = pes[f"{h}|{kind}"]
+            vals = r["counted_values_listed_never_a_median"]
+            counted_txt = "; ".join(f"{k} ({v['effect']}, {v['class']}" + (f", {vals[k]['r2']:.6f}" if k in vals and vals[k]["r2"] is not None else "") + ")" for k, v in r["counted_effects"].items()) or "none"
+            left = "; ".join(f"{k}: {v}" for k, v in r["counted_but_not_eligible"].items()) or "-"
+            lines.append(f"| {h} | {kind} | {_cell(r)} | {counted_txt} | {left} |")
+    lines += ["", "PR-5.4 per h under v1.2 (U1 and U2 see the same evidence): eligible screened class-0 or class-1 values (with their R2, listed), their independent author groups, how many carry a t of the same statistic, and how many of those have a one-sided 95% lower bound above 0, unwidened and as PR-2.2 widens them; the (O1) lower bounds counted apart.", "",
+              "| h | values: eligible (id, R2) | groups | with a bound | LB>0 unwidened | LB>0 widened | (O1) bounds apart: ids | groups | with a bound | LB>0 unwidened | LB>0 widened |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for h in GRID:
+        v, b = pr54[str(h)]["values"], pr54[str(h)]["o1_lower_bounds_apart"]
+        listed = ", ".join(f"{eid} {val:.6f}" for eid, val in v["values_listed_never_a_median"].items()) or "none"
+        lines.append(f"| {h} | {len(v['eligible'])} ({listed}) | {v['independent_groups']} | {v['with_bound_of_same_statistic']} | {v['lb_above_0_unwidened']} | {v['lb_above_0_widened']} | {len(b['eligible'])} ({', '.join(b['eligible']) or 'none'}) | {b['independent_groups']} | {b['with_bound_of_same_statistic']} | {b['lb_above_0_unwidened']} | {b['lb_above_0_widened']} |")
+    return {"pes_by_h_kind": pes, "pr54_by_h": pr54}, "\n".join(lines) + "\n"
+
+
+def _state(row: dict[str, Any]) -> tuple[Any, int, int]:
+    return (row.get("class"), row["effects"], row["groups"])
+
+
+def r4_r5_against_part3(cat: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Part 4 (the brief's step 2): on part 3's catalog (every source but part 4's), part 3's reading (catalog order;
+    the median of a statistic, then mapped) against v1.2's (R4, R5), cell by cell; part 3's reading must reproduce the
+    as-edited determinability.json part 3 committed (P4-A's copy of HEAD's). Counts and listed values only."""
+    with open(PART3_AS_EDITED_DIR / "determinability.json", encoding="utf-8") as handle:
+        ref = json.load(handle)
+    part3_cat = dict(cat, sources=[s for s in cat["sources"] if s.get("part") != 4])
+    cells, not_reproduced, lines = [], [], []
+    for h in GRID:
+        for kind in KINDS:
+            name = f"{h}|{kind}"
+            p3 = _pes_by(part3_cat, h, kind, _counted_v11, "part3")
+            v12 = _pes_by(part3_cat, h, kind, _counted_v12, "v1.2")
+            old = ref["pes_by_h_kind"][name]
+            if _state(p3) != _state(old) or p3["sources"] != old["sources"] or p3["counted_effects"] != old["counted_effects"]:
+                not_reproduced.append(name)
+            changes = []
+            for src in part3_cat["sources"]:
+                a, b = _counted_v11(src, h, kind), _counted_v12(src, h, kind)
+                if a is None and b is None:
+                    continue
+                va, vb = (_value_of(a, "part3") if a else None), (_value_of(b, "v1.2") if b else None)
+                if (a or {}).get("id") != (b or {}).get("id") or va != vb:
+                    changes.append({"source": src["key"], "part3_effect": (a or {}).get("id"), "v12_effect": (b or {}).get("id"), "part3_r2": va, "v12_r2": vb,
+                                    "eligible_part3": src["key"] in p3["sources"], "eligible_v12": src["key"] in v12["sources"], "rule": "R4" if (a or {}).get("id") != (b or {}).get("id") else "R5"})
+            cells.append({"cell": name, "state_part3_as_edited": _cell(p3), "state_v12": _cell(v12), "state_unchanged": _state(p3) == _state(v12) and p3["sources"] == v12["sources"], "counted_changes": changes})
+    pr54 = []
+    for h in GRID:
+        p3, v12, old = _pr54_by(part3_cat, h, _counted_v11, "part3"), _pr54_by(part3_cat, h, _counted_v12, "v1.2"), ref["pr54_by_h"][str(h)]
+        fields = ("eligible", "independent_groups", "with_bound_of_same_statistic", "lb_above_0_unwidened", "lb_above_0_widened")
+        if any(p3["values"][f] != old["values"][f] for f in fields) or any(p3["o1_lower_bounds_apart"][f] != old["o1_lower_bounds_apart"][f] for f in fields):
+            not_reproduced.append(f"pr54|{h}")
+        pr54.append({"h": h, "part3_as_edited": {f: p3["values"][f] for f in fields} | {"values": p3["values"]["values_listed_never_a_median"]}, "v12": {f: v12["values"][f] for f in fields} | {"values": v12["values"]["values_listed_never_a_median"]},
+                     "counts_unchanged": all(p3["values"][f] == v12["values"][f] for f in fields[1:]) and len(p3["values"]["eligible"]) == len(v12["values"]["eligible"])})
+    moved_states = [c["cell"] for c in cells if not c["state_unchanged"]]
+    changed_cells = [c for c in cells if c["counted_changes"]]
+    lines += ["", "## R4 and R5 against part 3's as-edited tables (part 3's catalog; counts and listed values only)", "",
+              f"Part 3's reading (catalog order; the median of a statistic, then mapped) re-run here on part 3's catalog reproduces part 3's committed as-edited determinability.json: {'yes, every cell and PR-5.4 row' if not not_reproduced else 'NO: ' + ', '.join(not_reproduced)}. Cells whose state (class, effects, groups) or eligible sources change under v1.2's R4 and R5: {', '.join(moved_states) or 'none'}. Where a counted effect or its value changes (an effect that is not eligible is listed too, marked):", "",
+              "| cell | state (part 3, as edited) | state (v1.2) | source | part 3's counted effect (R2) | v1.2's counted effect (R2) | rule | eligible (part 3 / v1.2) |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for c in changed_cells:
+        for ch in c["counted_changes"]:
+            r2a = f"{ch['part3_r2']:.6f}" if isinstance(ch["part3_r2"], float) else "-"
+            r2b = f"{ch['v12_r2']:.6f}" if isinstance(ch["v12_r2"], float) else "-"
+            lines.append(f"| {c['cell']} | {c['state_part3_as_edited']} | {c['state_v12']} | {ch['source']} | {ch['part3_effect']} ({r2a}) | {ch['v12_effect']} ({r2b}) | {ch['rule']} | {'yes' if ch['eligible_part3'] else 'no'} / {'yes' if ch['eligible_v12'] else 'no'} |")
+    lines += ["", "PR-5.4 rows on part 3's catalog, part 3's reading against v1.2's (eligible values with their R2; counts):", "", "| h | part 3, as edited | v1.2 | counts unchanged |", "| --- | --- | --- | --- |"]
+
+    def fmt(d: dict[str, Any]) -> str:
+        listed = ", ".join(f"{k} {v:.6f}" for k, v in d["values"].items()) or "none"
+        return f"{len(d['eligible'])} ({listed}), groups {d['independent_groups']}, bounds {d['with_bound_of_same_statistic']}, LB>0 {d['lb_above_0_unwidened']}/{d['lb_above_0_widened']}"
+
+    for r in pr54:
+        lines.append(f"| {r['h']} | {fmt(r['part3_as_edited'])} | {fmt(r['v12'])} | {'yes' if r['counts_unchanged'] else 'NO'} |")
+    out = {"reference": "tmp/reeval/l1/part4/P4-A/part3_outputs/determinability.json (part 3's committed as-edited file, sha256 " + C.sha256_file(PART3_AS_EDITED_DIR / "determinability.json") + ")",
+           "part3_reading_reproduces_reference": not not_reproduced, "not_reproduced": not_reproduced, "cells_whose_state_changes": moved_states,
+           "cells": cells, "pr54": pr54, "note": "counts and listed values only: no median, no PES value, no E5 verdict (PR-0.4)"}
+    return out, "\n".join(lines) + "\n"
+
+
+def part4_moves(cat: dict[str, Any], det_v12: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Part 4: what part 4's additions and edits move under v1.2 -- the full catalog against part 3's catalog, both read
+    under v1.2 (counts only)."""
+    part3_cat = dict(cat, sources=[s for s in cat["sources"] if s.get("part") != 4])
+    cells, rows = [], []
+    for h in GRID:
+        for kind in KINDS:
+            name = f"{h}|{kind}"
+            base, full = _pes_by(part3_cat, h, kind, _counted_v12), det_v12["pes_by_h_kind"][name]
+            if _state(base) != _state(full) or base["sources"] != full["sources"]:
+                cells.append({"cell": name, "without_part4": _cell(base), "with_part4": _cell(full), "sources_added": sorted(set(full["sources"]) - set(base["sources"]))})
+    for h in GRID:
+        base, full = _pr54_by(part3_cat, h, _counted_v12), det_v12["pr54_by_h"][str(h)]
+        if base["values"]["eligible"] != full["values"]["eligible"] or base["o1_lower_bounds_apart"]["eligible"] != full["o1_lower_bounds_apart"]["eligible"]:
+            rows.append({"h": h, "without_part4": base["values"]["eligible"], "with_part4": full["values"]["eligible"], "o1_without": base["o1_lower_bounds_apart"]["eligible"], "o1_with": full["o1_lower_bounds_apart"]["eligible"]})
+    lines = ["", "## What part 4's additions move under v1.2 (counts only)", "", "Cells: " + ("; ".join(f"{c['cell']}: {c['without_part4']} -> {c['with_part4']} (added: {', '.join(c['sources_added']) or 'none'})" for c in cells) or "none moves") + ".",
+             "", "PR-5.4 rows: " + ("; ".join(f"h {r['h']}: {r['without_part4']} -> {r['with_part4']}" for r in rows) or "none moves") + "."]
+    return {"cells": cells, "pr54": rows, "note": "v1.2's reading on the catalog without part 4's entries against the full catalog"}, "\n".join(lines) + "\n"
+
+
 # Part 2 began at this UTC time (tmp/reeval/l1/LOG.md): queries logged from it on are part 2's.
 PART2_START = "2026-12-04T00:15:00Z"
 # Part 3 began at this UTC time (T0 in tmp/reeval/l1/LOG.md): queries logged from it on are part 3's.
 PART3_START = "2026-12-07T22:59:01Z"
+# Part 4 began at this UTC time (its T0 in tmp/reeval/l1/LOG.md): queries logged from it on are part 4's.
+PART4_START = "2026-12-10T14:49:58Z"
 # PR-5.6's stopping rule as part 2 left it (the round table is tmp/reeval/l1/part2/C/rounds.json, copied into prisma.json).
 STOPPING_RULE_STATE = "NOT MET: the rounds run are in snowballing_rounds; PR-5.6 asks for two consecutive rounds adding no eligible source"
 # PR-5.6's stopping rule as part 3 leaves it (protocol_part3.md P3-8; written at integration from the rounds records).
@@ -818,6 +1105,18 @@ PLAN_ROOTS = (
 # Part 3 (P3-S2's SUMMARY.txt, item 6c): title-level keys a screen gave a report the catalog or another kept record
 # holds under another key; the kept-never-sought count maps them first, so one report is not counted twice.
 KEPT_KEY_ALIASES = {"hxz2017": "hxz2020", "fk2017": "fk2018", "cpz2019": "cpz2024"}
+# Part 4 (P4-K's same-title sweep of its pool, 2026-12-10; a duplicate correction made after the forks had worked, not
+# a rule): one report kept under two keys by different screens, the second key of each pair read as the first. Ten pairs
+# carry the same title in their kept decisions; kps2019ipca is Kelly, Pruitt and Su (2019) and leung2000 is Leung, Daouk
+# and Chen (2000), the reports kps2019 and ldc2000 name.
+KEPT_KEY_ALIASES.update({
+    "oaw7171866153": "berkman2026", "oaw7223577626": "bhatti2026", "oaw4417144987": "chen2025crash", "oaw3006827629": "gssh2025",
+    "kps2019ipca": "kps2019", "leung2000": "ldc2000", "mz2016trees": "mz2016", "rubesam2022": "oaw4226061267",
+    "wang2022optcon": "oaw4310928421", "uddin2023gnn": "oaw4387267332", "wang2026fi": "oaw7160552681", "singh2026": "oaw7167210483",
+})
+# Result review of part 4 (lane C4, C4-5): the full-text codes that resolve a kept record as the same report as a cataloged
+# source without a raw file of its own (protocol_part4.md P4-5 (c): assessed in full text, excluded with an FT code).
+DUPLICATE_FT_CODES = ("FT-DUP", "FT-SUPERSEDED")
 ROUTE_KEYS = {
     "acm2023sm": "acm2023", "daul2022_html": "daul2022", "dh2012_orbilu": "dh2012", "gwz2024_oup": "gwz2024",
     "han2021_landing": "han2021", "jegadeesh1990_wiley": "jegadeesh1990", "jkl1994_landing": "jkl1994",
@@ -897,7 +1196,8 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     # E-PRIORITY decisions re-screened under the proper codes and its review codes re-coded D-REVIEW. The screen files
     # keep the original decisions; the overlay's last line per (query, hit) replaces the decision here.
     overlay: dict[tuple[str, int], dict[str, Any]] = {}
-    for line in _jsonl(C.L1_TMP / "part3" / "rescreen.jsonl"):
+    # Part 4 (protocol_part4.md P4-8): part 4's overlay (tmp/reeval/l1/part4/rescreen.jsonl) is read after part 3's.
+    for line in _jsonl(C.L1_TMP / "part3" / "rescreen.jsonl") + _jsonl(C.L1_TMP / "part4" / "rescreen.jsonl"):
         overlay[(line["tag"], int(line["i"]))] = line
     rescreened: dict[str, int] = {}
     for q in queries:
@@ -941,7 +1241,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
         log.append(entry)
     groups: dict[int, list[dict[str, Any]]] = {}
     for i, d in enumerate(decisions):
-        groups.setdefault(record[i], []).append({"tag": d["_tag"], "decision": d["decision"], "reason": d.get("reason"), "key": d.get("key")})
+        groups.setdefault(record[i], []).append({"tag": d["_tag"], "decision": d["decision"], "reason": d.get("reason"), "key": d.get("key"), "hit": (d.get("ids") or {}).get("openalex") or f"{d['_tag']}#{d.get('i')}"})
     kept_records, excluded_reasons, conflicts, discovery_only_records = 0, {}, [], 0
     not_reached_budget: dict[str, int] = {}
     for recs in groups.values():
@@ -964,12 +1264,14 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     # Part 2's increment: records whose first decision came from a part-2 query (logged from PART2_START on, before
     # PART3_START); part 3's likewise from PART3_START on (a re-run tag counts at its last logging).
     part2_tags = {q["tag"] for q in queries if PART2_START <= q["utc"] < PART3_START}
-    part3_tags = {q["tag"] for q in queries if q["utc"] >= PART3_START}
+    # Part 4: part 3's queries end where part 4's begin (PART4_START); part 4's are counted apart.
+    part3_tags = {q["tag"] for q in queries if PART3_START <= q["utc"] < PART4_START}
+    part4_tags = {q["tag"] for q in queries if q["utc"] >= PART4_START}
     # Part 3: which part's query first gave each record its budget code (the record never kept).
     budget_by_part: dict[str, int] = {}
     for recs in groups.values():
         if not any(x["decision"] == "kept" or x["reason"] == "D-REVIEW" for x in recs) and recs[0]["reason"] in ("E-PRIORITY", "E-BUDGET"):
-            part = "part 3" if recs[0]["tag"] in part3_tags else ("part 2" if recs[0]["tag"] in part2_tags else "part 1")
+            part = "part 4" if recs[0]["tag"] in part4_tags else ("part 3" if recs[0]["tag"] in part3_tags else ("part 2" if recs[0]["tag"] in part2_tags else "part 1"))
             budget_by_part[part] = budget_by_part.get(part, 0) + 1
     first_tag = {}
     for i, d in enumerate(decisions):
@@ -978,6 +1280,8 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     part2_kept = sum(1 for r in part2_groups if any(x["decision"] == "kept" for x in groups[r]))
     part3_groups = [r for r, tag in first_tag.items() if tag in part3_tags]
     part3_kept = sum(1 for r in part3_groups if any(x["decision"] == "kept" for x in groups[r]))
+    part4_groups = [r for r, tag in first_tag.items() if tag in part4_tags]
+    part4_kept = sum(1 for r in part4_groups if any(x["decision"] == "kept" for x in groups[r]))
     attempts = [json.loads(x) for x in (C.RAW / "attempts.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     q6_raw = {s["raw_key"] for s in cat["sources"] if s.get("q6_check")} | Q6_EXTRA_RAW_KEYS
     # Part 3: an attempt under one of part A's extra raw keys made from PART3_START on is the review's, not the Q6
@@ -986,7 +1290,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     # PRISMA counts REPORTS, not fetch attempts: a raw key is mapped to its report (the catalog key whose raw_key it
     # is, a route key's report, or itself); a fetched file that is not the report does not retrieve it. Part 3's route
     # keys (tmp/reeval/l1/part3/route_keys.jsonl) join part 2's.
-    part3_routes = _jsonl(C.L1_TMP / "part3" / "route_keys.jsonl")
+    part3_routes = _jsonl(C.L1_TMP / "part3" / "route_keys.jsonl") + _jsonl(C.L1_TMP / "part4" / "route_keys.jsonl")
     route_keys = dict(ROUTE_KEYS) | {r["raw_key"]: r["report"] for r in part3_routes}
     not_the_report = NOT_THE_REPORT | {r["raw_key"] for r in part3_routes if r.get("not_the_report")}
     raw_to_report = {s["raw_key"]: s["key"] for s in cat["sources"]} | route_keys
@@ -997,7 +1301,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
 
     ok_keys = {a["key"] for a in review_attempts if a.get("ok")}
     ok_reports = {report_of(k) for k in ok_keys - not_the_report}
-    no_route = _jsonl(C.L1_TMP / "part2" / "not_retrieved.jsonl") + _jsonl(C.L1_TMP / "part3" / "not_retrieved.jsonl")
+    no_route = _jsonl(C.L1_TMP / "part2" / "not_retrieved.jsonl") + _jsonl(C.L1_TMP / "part3" / "not_retrieved.jsonl") + _jsonl(C.L1_TMP / "part4" / "not_retrieved.jsonl")
     # A record whose key is a catalog key notes that the PUBLISHED version was not retrievable while a working paper
     # was retrieved and cataloged: a version note, not a report not retrieved. Part 3: only where the entry's excerpts
     # come from another version ("excerpts from" in its evidence grade); a report part 2 could not retrieve and part 3
@@ -1011,7 +1315,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     ft = {}
     # Part 3's full-text decisions (tmp/reeval/l1/part3/fulltext_decisions.jsonl) follow part 2's; a later line for the
     # same report replaces an earlier one (part 3 re-codes part 2's four reviews FT-REVIEW, discovery only: P3-7).
-    for d in _jsonl(C.L1_TMP / "part2" / "fulltext_decisions.jsonl") + _jsonl(C.L1_TMP / "part3" / "fulltext_decisions.jsonl"):
+    for d in _jsonl(C.L1_TMP / "part2" / "fulltext_decisions.jsonl") + _jsonl(C.L1_TMP / "part3" / "fulltext_decisions.jsonl") + _jsonl(C.L1_TMP / "part4" / "fulltext_decisions.jsonl"):
         ft[d.get("raw_key") or d.get("key")] = d
     ft_excluded = {k: d for k, d in ft.items() if d.get("decision") == "excluded" and k in ok_keys and k not in catalogued_raw and k not in not_the_report}
     ft_discovery = {k: d for k, d in ft.items() if d.get("decision") == "discovery_only" and k in ok_keys and k not in catalogued_raw and k not in not_the_report}
@@ -1020,7 +1324,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     unread = {report_of(k): f"retrieved, not assessed in full text: {d.get('reason')}" for k, d in ft.items() if d.get("decision") == "not_assessed"}
     # A part-3 not-retrieved line for a report whose file was fetched (a scan without a usable text layer: ab2007)
     # gives the same reason; the report counts as retrieved and not assessed, as ab1998 does.
-    for r in _jsonl(C.L1_TMP / "part3" / "not_retrieved.jsonl"):
+    for r in _jsonl(C.L1_TMP / "part3" / "not_retrieved.jsonl") + _jsonl(C.L1_TMP / "part4" / "not_retrieved.jsonl"):
         if report_of(r.get("key") or "") in ok_reports and r.get("key") not in catalog_keys and not r.get("superseded"):
             unread.setdefault(report_of(r["key"]), f"retrieved, not assessed in full text: {r.get('why')}")
     not_assessed = {r: NOT_CATALOGUED_NOTES.get(r, unread.get(r, "retrieved, not assessed in full text; no exclusion reason")) for r in sorted(ok_reports - assessed_reports - catalog_keys)}
@@ -1031,12 +1335,22 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
     # Records kept at screening whose report was never sought: not reached (budget), never excluded on merit.
     kept_keys = {KEPT_KEY_ALIASES.get(x["key"], x["key"]) for recs in groups.values() for x in recs if x["decision"] == "kept" and x.get("key")}
     never_sought = sorted(k for k in kept_keys if report_of(k) not in ok_reports | failed_reports | catalog_keys)
+    # Result review of part 4 (lane C4, C4-5; protocol_part4.md P4-5 (c)): a kept record that a full-text decision resolves
+    # as the same report as a cataloged source (FT-DUP or FT-SUPERSEDED, with no raw file of its own) was assessed in full
+    # text, excluded with an FT code, so it is not kept and never sought; it is listed apart.
+    resolved_as_duplicates = {KEPT_KEY_ALIASES.get(d["key"], d["key"]): d for d in ft.values() if d.get("decision") == "excluded" and d.get("code") in DUPLICATE_FT_CODES and not d.get("raw_key") and d.get("key")}
+    resolved_never_sought = [{"record": k, "code": resolved_as_duplicates[k].get("code"), "by": resolved_as_duplicates[k].get("by"), "reason": resolved_as_duplicates[k].get("reason")} for k in never_sought if k in resolved_as_duplicates]
+    never_sought = [k for k in never_sought if k not in resolved_as_duplicates]
     stats = {
         "queries": len(queries), "queries_part2": len(part2_tags), "records_identified_by_search": sum(q["n_returned"] for q in queries),
         "records_identified_part2": sum(q["n_returned"] for q in queries if q["tag"] in part2_tags), "records_returned_and_screened_by_the_line": n_screened_total,
         "duplicates_removed_before_screening": n_screened_total - len(groups), "records_screened": len(groups), "kept_at_screening": kept_records,
         "records_first_screened_in_part2": len(part2_groups), "kept_at_screening_part2": part2_kept,
         "queries_part3": len(part3_tags), "records_identified_part3": sum(q["n_returned"] for q in queries if q["tag"] in part3_tags),
+        "queries_part4": len(part4_tags), "records_identified_part4": sum(q["n_returned"] for q in queries if q["tag"] in part4_tags),
+        "records_first_screened_in_part4": len(part4_groups), "kept_at_screening_part4": part4_kept,
+        # Part 4 (P4-5 (g)): each record's decisions (query tag, decision, code, key), for the per-round accounting.
+        "_record_groups": groups,
         "records_first_screened_in_part3": len(part3_groups), "kept_at_screening_part3": part3_kept,
         "decisions_rescreened_in_part3": dict(sorted(rescreened.items())), "discovery_only_at_screening": discovery_only_records,
         "not_reached_budget_codes": dict(sorted(not_reached_budget.items())), "not_reached_budget_by_part": dict(sorted(budget_by_part.items())),
@@ -1046,6 +1360,7 @@ def search_log(cat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any
         "fetched_files_that_are_not_the_report": sorted(ok_keys & not_the_report),
         "reports_discovery_only_at_full_text": {k: {"code": d.get("code"), "reason": d.get("reason"), "by": d.get("by")} for k, d in sorted(ft_discovery.items())},
         "kept_at_screening_never_sought": never_sought,
+        "kept_records_resolved_as_duplicates_at_full_text": resolved_never_sought,
         "reports_not_retrieved_no_open_route": sorted(no_route_keys),
         "published_versions_not_retrieved_working_paper_cataloged": version_notes,
         "reports_excluded_at_full_text": {k: {"code": d.get("code"), "reason": d.get("reason"), "by": d.get("by")} for k, d in sorted(ft_excluded.items())},
@@ -1174,6 +1489,289 @@ def stopping_rule_record(acc: dict[str, Any]) -> dict[str, Any]:
     return dict(acc, summary=text)
 
 
+# Part 4 (protocol_part4.md P4-5 (b)): seed names in part 1's and part 2's query tags that differ from catalog keys.
+SEED_TAG_ALIASES = {"lmu": "lmu2019", "fk": "fk2018", "gkx": "gkx2020", "s4": "s4_2022", "m6": "m6_2023", "wg": "wg2008", "ct": "ct2008"}
+
+
+def _rounds_files() -> list[dict[str, Any]]:
+    """Part 3's and part 4's per-process rounds records (tmp/reeval/l1/part3/*/rounds.json, part4/*/rounds.json)."""
+    out = []
+    for path in sorted(list((C.L1_TMP / "part3").glob("*/rounds.json")) + list((C.L1_TMP / "part4").glob("*/rounds.json"))):
+        with open(path, encoding="utf-8") as handle:
+            out.append(dict(json.load(handle), _path=C.rel(path)))
+    return out
+
+
+def _seed_name(text: Any) -> str:
+    match = re.match(r"[A-Za-z0-9_]+", str(text or ""))
+    return match.group(0) if match else ""
+
+
+def rounds_accounting_v12(cat: dict[str, Any], log: list[dict[str, Any]], stats: dict[str, Any], rounds_p2: dict[str, Any] | None) -> dict[str, Any]:
+    """Part 4 (v1.2 PR-5.6 as the Overtoad's ruling of 2026-12-08T04:30:09Z scopes it; protocol_part4.md P4-5): per
+    snowballing round, every record counted once in the round of the earliest round query that returned it (P4-5 (g));
+    its kept records, kept and never sought, budget-coded and review-coded records; each keyword-filtered forward set's
+    in-filter unscreened citers (P4-5 (h), the result review's C3-6); unfiltered forward sets not paged to their end;
+    backward sets failing P4-7; seeds not run in each direction; the eligible additions and those bearing on E5 or PES by
+    the ONE function (``bears_on_e5_or_pes_v12``), part 3's flag beside; completeness; and the rule's state. Counts only."""
+    queries_raw = {q["tag"]: q for q in _jsonl(C.SEARCH / "queries.jsonl")}
+    utc_of = {e["tag"]: e["utc"] for e in log}
+    files = _rounds_files()
+    round_of: dict[str, int] = {}
+    runs: dict[str, set[str]] = {}
+    no_citers: set[str] = set()
+    for entry in log:
+        match = re.match(r"^sb([12])_(.+?)_(bwd|fwd)", entry["tag"])
+        if match:
+            round_of[entry["tag"]] = int(match.group(1))
+            seed = SEED_TAG_ALIASES.get(match.group(2), match.group(2))
+            runs.setdefault(seed, set()).add("backward" if match.group(3) == "bwd" else "forward")
+    for record in files:
+        for q in record.get("queries", []):
+            if q.get("tag") and isinstance(q.get("round"), (int, str)) and str(q.get("round")).isdigit():
+                round_of.setdefault(q["tag"], int(q["round"]))
+                if q.get("seed") and q.get("direction") in ("backward", "forward"):
+                    runs.setdefault(_seed_name(q["seed"]), set()).add(q["direction"])
+        for r in record.get("rounds", []):
+            for s in r.get("seeds_run_backward_no_citers", []) if isinstance(r.get("seeds_run_backward_no_citers"), list) else []:
+                no_citers.add(_seed_name(s))
+    for seed in no_citers:
+        runs.setdefault(seed, set()).add("forward")
+    known = sorted(round_of, key=len, reverse=True)
+    for entry in log:
+        tag = entry["tag"]
+        if tag.startswith("p4a_") and tag.endswith("_miss") and tag[4:-5] in round_of:
+            round_of.setdefault(tag, round_of[tag[4:-5]])
+        elif re.match(r"^p4[a-z]_", tag) and tag not in round_of:
+            # A part-4 query that pages or completes a logged set (p4f_<original tag>_p2, ...) is that set's round
+            # (P4-5 (b)) when the fork's rounds.json does not list it.
+            rest = tag[4:]
+            origin = next((t for t in known if rest.startswith(t)), None)
+            if origin is not None:
+                round_of[tag] = round_of[origin]
+    sources = {s["key"]: s for s in cat["sources"] if not s.get("q6_check")}
+    added: dict[str, int] = {}
+    for r in (rounds_p2 or {}).get("rounds", []):
+        for k in r.get("eligible_sources_added") or []:
+            added[k] = int(r["round"])
+    for k, s in sources.items():
+        if isinstance(s.get("round"), int) and s.get("part") in (3, 4):
+            added.setdefault(k, s["round"])
+    groups = stats["_record_groups"]
+    rec_round: dict[int, int | None] = {}
+    for rid, decs in groups.items():
+        tagged = sorted((utc_of.get(d["tag"], ""), round_of[d["tag"]]) for d in decs if d["tag"] in round_of)
+        rec_round[rid] = tagged[0][1] if tagged else None
+    never = set(stats["kept_at_screening_never_sought"])
+    key_round: dict[str, int | None] = {}
+    for rid, decs in groups.items():
+        for d in decs:
+            if d["decision"] == "kept" and d.get("key"):
+                k = KEPT_KEY_ALIASES.get(d["key"], d["key"])
+                if k in never:
+                    prior = key_round.get(k, "unset")
+                    mine = rec_round[rid]
+                    if prior == "unset" or (mine is not None and (prior is None or mine < prior)):
+                        key_round[k] = mine
+    # Part 4 (P4-5 (g) for the additions; post hoc, raised by P4-K's SUMMARY): a part-4 addition counts in the round of
+    # the earliest round query that returned a record kept under its key, as a never-sought key does; its stem's round
+    # (the fork's reading of P4-5 (b)) is used only where no kept decision carries the key. Differences are listed.
+    key_round_all: dict[str, Any] = {}
+    for rid, decs in groups.items():
+        for d in decs:
+            if d["decision"] == "kept" and d.get("key"):
+                k = KEPT_KEY_ALIASES.get(d["key"], d["key"])
+                prior = key_round_all.get(k, "unset")
+                mine = rec_round[rid]
+                if prior == "unset" or (mine is not None and (prior is None or mine < prior)):
+                    key_round_all[k] = mine
+    round_differences = [{"source": k, "stem_round": s.get("round"), "p4_5_g_round": key_round_all.get(k, "no kept decision under this key")}
+                         for k, s in sorted(sources.items()) if s.get("part") == 4 and key_round_all.get(k, "no kept decision under this key") != s.get("round")]
+    for k, s in sources.items():
+        if s.get("part") == 4 and k in key_round_all:
+            if isinstance(key_round_all[k], int):
+                added[k] = key_round_all[k]
+            else:
+                added.pop(k, None)
+    rounds = sorted({r for r in round_of.values()} | {v for v in added.values()})
+    roots_retrieved = [r["report"] for r in stats["plan_roots"] if r["status"] == "retrieved raw"]
+    out = []
+    for n in rounds:
+        tags = [e for e in log if round_of.get(e["tag"]) == n]
+        tagset = {e["tag"] for e in tags}
+        recs_n = [rid for rid, rr in rec_round.items() if rr == n]
+        kept_recs = [rid for rid in recs_n if any(d["decision"] == "kept" for d in groups[rid])]
+        review_recs = [rid for rid in recs_n if rid not in kept_recs and any(d.get("reason") == "D-REVIEW" for d in groups[rid])]
+        budget_recs = [rid for rid in recs_n if rid not in kept_recs and rid not in review_recs and groups[rid][0].get("reason") in ("E-PRIORITY", "E-BUDGET")]
+        never_n = sorted(k for k, rr in key_round.items() if rr == n)
+        filtered: dict[tuple[str, str], dict[str, Any]] = {}
+        unfiltered: dict[str, dict[str, Any]] = {}
+        for e in tags:
+            m = re.match(r"works citing (W\d+)(?: matching '(.*)')?$", e["query"])
+            if not m:
+                continue
+            target = filtered.setdefault((m.group(1), m.group(2)), {"work": m.group(1), "filter": m.group(2), "tags": [], "matching_filter": 0, "utc": ""}) if m.group(2) is not None else unfiltered.setdefault(m.group(1), {"work": m.group(1), "tags": [], "all_citers": 0, "utc": ""})
+            target["tags"].append(e["tag"])
+            count_field = "matching_filter" if m.group(2) is not None else "all_citers"
+            if e["utc"] >= target["utc"] and isinstance(e.get("total_reported"), int):
+                target["utc"], target[count_field] = e["utc"], e["total_reported"]
+        for group in list(filtered.values()) + list(unfiltered.values()):
+            tg = set(group["tags"])
+            # Citers screened: distinct OpenAlex ids among the set's decisions (its pages and an earlier first page
+            # overlap; the record groups also merge a citer with its duplicates elsewhere, so they are not counted).
+            group["screened_records"] = len({d["hit"] for decs in groups.values() for d in decs if d["tag"] in tg})
+            total = group.get("matching_filter", group.get("all_citers", 0))
+            group["unscreened"] = max(0, total - group["screened_records"])
+        all_citers_known = {}
+        for record in files:
+            for q in record.get("queries", []):
+                if q.get("tag") in tagset and isinstance(q.get("all_citers"), int):
+                    all_citers_known[q["tag"]] = q["all_citers"]
+        for group in filtered.values():
+            known = [all_citers_known[t] for t in group["tags"] if t in all_citers_known]
+            group["all_citers"] = max(known) if known else None
+            group["outside_filter"] = (group["all_citers"] - group["matching_filter"]) if known else None
+        backward_fail = []
+        for e in tags:
+            if e["engine"] != "openalex-references":
+                continue
+            raw = queries_raw.get(e["tag"], {})
+            comp = raw.get("refs_completeness")
+            if comp is not None:
+                if comp.get("unresolved"):
+                    backward_fail.append(f"{e['tag']}: unresolved {comp['unresolved']}")
+                continue
+            path = C.REPO / raw.get("raw_file", "")
+            if not raw.get("raw_file") or not path.exists():
+                backward_fail.append(f"{e['tag']}: no saved reference list")
+                continue
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            missing = {w for w in saved.get("referenced_works", [])} - {h.get("openalex") for h in saved.get("hits", [])}
+            companion = queries_raw.get(f"p4a_{e['tag']}_miss", {})
+            covered = {h.get("requested_as") for h in companion.get("hits", [])} if companion else set()
+            if missing - covered:
+                backward_fail.append(f"{e['tag']}: {len(missing - covered)} references never returned")
+        seeds_needed: dict[str, set[str]] = {}
+        prior_additions = [k for k, r in added.items() if r == n - 1]
+        for k in prior_additions:
+            seeds_needed[k] = {"backward"} if sources.get(k, {}).get("discovery_only") else {"backward", "forward"}
+        if n == 2:
+            for k in roots_retrieved:
+                seeds_needed.setdefault(k, {"backward", "forward"})
+        seeds_not_run = sorted(f"{k} ({', '.join(sorted(d - runs.get(k, set())))})" for k, d in seeds_needed.items() if d - runs.get(k, set()))
+        unscreened_queries = [e["tag"] for e in tags if not e.get("screened") and (e.get("hits_returned") or 0) > 0]
+        additions = sorted(k for k, r in added.items() if r == n)
+        primary = [k for k in additions if not sources[k].get("discovery_only")] if additions else []
+        bearing = [k for k in primary if sources[k].get("bears_on_e5_or_pes_v12", {}).get("value")]
+        part3_flag = [k for k in additions if (sources[k].get("eligibility") or {}).get("bears_on_e5")]
+        # The additions parts 1 to 3 landed, read both ways (v1.2's PR-5.6 asks rounds 1 to 3 to be flagged under its
+        # definition beside part 3's landed counts), and part 4's own additions to the round.
+        landed = [k for k in additions if sources[k].get("part") != 4]
+        landed_counts = {"additions": len(landed), "without_reviews": sum(1 for k in landed if not sources[k].get("discovery_only")),
+                         "bearing_v12": sum(1 for k in landed if not sources[k].get("discovery_only") and sources[k].get("bears_on_e5_or_pes_v12", {}).get("value")),
+                         "bearing_part3_flag": sum(1 for k in landed if (sources[k].get("eligibility") or {}).get("bears_on_e5"))}
+        part4_added = [k for k in additions if sources[k].get("part") == 4]
+        rqs: dict[str, int] = {}
+        for k in additions:
+            for rq in sources[k].get("rqs", []):
+                rqs[rq] = rqs.get(rq, 0) + 1
+        reasons = []
+        if never_n:
+            reasons.append(f"{len(never_n)} kept records never sought")
+        if budget_recs:
+            reasons.append(f"{len(budget_recs)} budget-coded records")
+        in_filter = sum(g["unscreened"] for g in filtered.values())
+        if in_filter:
+            reasons.append(f"{in_filter} in-filter citers never screened")
+        unpaged = [g["work"] for g in unfiltered.values() if g["unscreened"]]
+        if unpaged:
+            reasons.append(f"{len(unpaged)} unfiltered forward sets not paged to their end")
+        if backward_fail:
+            reasons.append(f"{len(backward_fail)} backward sets failing P4-7")
+        if seeds_not_run:
+            reasons.append(f"{len(seeds_not_run)} seeds not run in every direction")
+        if unscreened_queries:
+            reasons.append(f"{len(unscreened_queries)} logged queries unscreened")
+        complete = ("no (" + "; ".join(reasons) + ")") if reasons else ("within its filters" if filtered else "yes")
+        out.append({"round": n, "queries": len(tags), "records_first_returned": len(recs_n), "kept_records": len(kept_recs), "kept_never_sought": len(never_n), "kept_never_sought_keys": never_n,
+                    "budget_coded_records": len(budget_recs), "discovery_only_records_apart": len(review_recs),
+                    "keyword_filtered_forward_sets": sorted(filtered.values(), key=lambda g: (g["work"], g["filter"])), "in_filter_unscreened": in_filter,
+                    "outside_filters_known": sum(g["outside_filter"] for g in filtered.values() if isinstance(g.get("outside_filter"), int)),
+                    # Result review of part 4 (lane C4, C4-6): outside_filters_known counts only the filtered sets whose query
+                    # logged OpenAlex's count of all citers; the sets without one are listed, so the count is a lower bound.
+                    "keyword_filtered_sets_without_all_citers": sorted(f"{g['work']} matching '{g['filter']}'" for g in filtered.values() if g.get("all_citers") is None),
+                    "outside_filters_known_is": "complete" if all(g.get("all_citers") is not None for g in filtered.values()) else "a lower bound: the sets in keyword_filtered_sets_without_all_citers logged no count of all citers (the result review of part 4, C4-6)",
+                    "unfiltered_forward_sets": sorted(unfiltered.values(), key=lambda g: g["work"]), "backward_sets_failing_p4_7": backward_fail,
+                    "seeds_needed": len(seeds_needed), "seeds_not_run": seeds_not_run, "unscreened_queries": unscreened_queries,
+                    "eligible_additions": additions, "eligible_additions_without_reviews": primary, "additions_bearing_on_e5_or_pes": bearing,
+                    "additions_bearing_part3_flag_record": part3_flag, "additions_by_rq": dict(sorted(rqs.items())), "complete": complete,
+                    "landed_by_parts_1_to_3": landed_counts, "added_by_part4": part4_added,
+                    "added_by_part4_bearing": [k for k in part4_added if k in bearing]})
+    met, met_at = False, None
+    for a, b in zip(out, out[1:]):
+        ok = all(r["complete"] in ("yes", "within its filters") and not r["additions_bearing_on_e5_or_pes"] for r in (a, b))
+        if ok and not met:
+            met, met_at = True, [a["round"], b["round"]]
+    database_only = sorted(k for k, rr in key_round.items() if rr is None)
+    # A never-sought key no screen decision carries (none is expected) is listed apart and makes the sums unequal.
+    unassigned = sorted(never - set(key_round))
+    reconciled = sum(r["kept_never_sought"] for r in out) + len(database_only)
+    return {"state": "MET" if met else "NOT MET", "met_at_rounds": met_at,
+            "additions_round_check": {"part4_additions": sum(1 for s in sources.values() if s.get("part") == 4), "differences": round_differences,
+                                      "how": "post hoc (raised by P4-K's SUMMARY after the forks had worked): each part-4 addition is placed by P4-5 (g), in the round of the earliest round query that returned a record kept under its key (computed as for the never-sought keys; a key kept only by database searches is no round's addition), and by its stem's round (the fork's reading of P4-5 (b)) only where no kept decision carries the key; every addition whose two rounds differ is listed"},
+            "rule": "v1.2 PR-5.6 (the Overtoad's ruling of 2026-12-08T04:30:09Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5)",
+            "rounds": out,
+            "never_sought_reconciliation": {"global_deduplicated": len(never), "by_round": {str(r["round"]): r["kept_never_sought"] for r in out}, "database_searches_only": len(database_only), "database_searches_only_keys": database_only,
+                                            "unassigned": unassigned, "sum": reconciled, "equal": reconciled == len(never) and not unassigned,
+                                            "how": "each never-sought key is counted once, in the round of the earliest round query (by logged UTC) that returned a record kept under it, after the build's duplicate detection and key aliases; a key kept only by database searches is counted under them (protocol_part4.md P4-5 (g); the result review's C3-12)"}}
+
+
+def stopping_rule_record_v12(acc: dict[str, Any]) -> dict[str, Any]:
+    """Part 4: the stopping rule's state in words, from the v1.2 per-round accounting (never a hand-typed count)."""
+    parts = []
+    for r in acc["rounds"]:
+        parts.append(f"round {r['round']}: complete {r['complete']}; {len(r['eligible_additions'])} eligible additions ({len(r['eligible_additions_without_reviews'])} without reviews), {len(r['additions_bearing_on_e5_or_pes'])} bearing on E5 or PES (part 3's flag: {len(r['additions_bearing_part3_flag_record'])}); in-filter citers never screened {r['in_filter_unscreened']}")
+        # Result review of part 4 (lane C4, C4-6): the citers outside the keyword filters, counted only where a query logged all citers.
+        missing = r.get("keyword_filtered_sets_without_all_citers") or []
+        if r["keyword_filtered_forward_sets"] and len(missing) == len(r["keyword_filtered_forward_sets"]):
+            parts[-1] += f"; citers outside the keyword filters not counted (none of its {len(missing)} filtered sets logged a count of all citers)"
+        elif r["keyword_filtered_forward_sets"]:
+            parts[-1] += f"; citers outside the keyword filters {'at least ' if missing else ''}{r['outside_filters_known']}" + (f" ({len(missing)} of its {len(r['keyword_filtered_forward_sets'])} filtered sets logged no count of all citers)" if missing else "")
+    rec = acc["never_sought_reconciliation"]
+    last = max((r["round"] for r in acc["rounds"]), default=0)
+    if any(r["round"] == last and r["eligible_additions"] for r in acc["rounds"]):
+        parts.append(f"round {last + 1} not started (its seeds are round {last}'s additions)")
+    text = f"{acc['state']} (part 4, v1.2's scoped PR-5.6): " + "; ".join(parts) + f". Kept and never sought: {rec['global_deduplicated']} records deduplicated, by round {rec['by_round']} plus {rec['database_searches_only']} kept only by database searches ({'equal' if rec['equal'] else 'NOT equal'}). PR-5.6 asks for two consecutive rounds, complete or complete within their stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5)"
+    return dict(acc, summary=text)
+
+
+def additions_part4_record(cat: dict[str, Any], comparison: dict[str, Any], acc: dict[str, Any]) -> dict[str, Any]:
+    """Part 4: every source part 4 added or edited, with the rule that decided it, and every value R4 or R5 moved on part
+    3's catalog (counts and listed values only)."""
+    added, edited = [], []
+    for s in cat["sources"]:
+        if s.get("q6_check"):
+            continue
+        if s.get("part") == 4:
+            effects = [{"id": e["id"], "metric": e.get("metric"), "mapped": e["mapping"].get("mapped"), "bound": e["mapping"].get("bound"), "r2": e["mapping"].get("r2"), "classes": e.get("classes"), "unit_result": e.get("screen_v11_result")} for e in s.get("effects", [])]
+            added.append({"source_id": s["key"], "added_by": s.get("added_by"), "added_utc": s.get("added_utc"), "origin": s.get("origin"), "round": s.get("round"), "rqs": s.get("rqs"),
+                          "discovery_only": bool(s.get("discovery_only")), "bears_on_e5_or_pes": s["bears_on_e5_or_pes_v12"], "screen_result": s.get("screen_result"), "units": s.get("screen_v11_units"),
+                          "effects": effects, "provenance_v12": s.get("provenance_v12"), "rule": "protocol_part4.md P4-4 (with protocol_part3.md P3-1 to P3-7) for the grades; P4-5 (a) for the bearing; P4-6 for the route"})
+        elif s.get("part4_edits"):
+            edited.append({"source_id": s["key"], "part4_edits": s["part4_edits"]})
+    value_changes = [dict(ch, cell=c["cell"]) for c in comparison["cells"] for ch in c["counted_changes"]]
+    r5_values = [{"source_id": s["key"], "effect": e["id"], "part3_r2": e["mapping_part3_reading"].get("r2"), "v12_r2": e["mapping"].get("r2"), "rule": e["mapping"].get("r5", {}).get("rule") or e["mapping"].get("computed_rule")}
+                 for s in cat["sources"] for e in s.get("effects", []) if e.get("mapping_part3_reading")]
+    # Result review of part 4 (2026-12-10): every entry the review's editor changed, with each change (all post hoc, PR-0.5;
+    # util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py).
+    review4 = [{"source_id": s["key"], "part": s.get("part"), "review4_edits": s["review4_edits"]} for s in cat["sources"] if s.get("review4_edits")]
+    return {"note": "counts and listed values only: no PES value, no median across sources, no E5 verdict (PR-0.4)", "protocol": "reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md",
+            "sources_added": added, "sources_edited": edited, "r4_r5_value_changes_on_part3_catalog": value_changes, "values_r5_or_r3_moves_counted_or_not": r5_values,
+            "rounds_additions": {str(r["round"]): {"eligible_additions": r["eligible_additions"], "bearing_on_e5_or_pes": r["additions_bearing_on_e5_or_pes"]} for r in acc["rounds"]},
+            "result_review_p4_changes": {"note": "every catalog change the part-4 result review's editor made (util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py), all post hoc (PR-0.5: made after the counts were read); the findings are archived in reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p4/; the counts both ways are determinability.json's review4_counts_both_ways",
+                                         "entries": review4}}
+
+
 def regrade_record(cat: dict[str, Any], det_v11: dict[str, Any], det_part2: dict[str, Any]) -> dict[str, Any]:
     """Part 3: every grade, mapping and group that changed under v1.1, with the ruling and the protocol rule
     (protocol_part3.md) that changed it; part 2's values beside. The catalog edits are the regrade script's
@@ -1209,11 +1807,20 @@ def main() -> int:
     cat = build_catalogue(prereg)
     tables_md, tables = effects_tables(cat)
     log, stats = search_log(cat)
-    det, det_md = determinability(cat)
-    det_v11, det_v11_md = determinability_v11(cat)
-    tables_md += det_v11_md + "\n## Records: part 2's readings, superseded by v1.1\n" + det_md
+    # Part 4: part 2's readings are carried verbatim from part 3's determinability.json (records_part2), not recomputed.
+    det_v11_md = determinability_v11(cat)[1]
+    # Part 4 (protocol_part4.md): v1.2's reading is THE reading; R4 and R5 compared cell by cell on part 3's catalog
+    # against part 3's as-edited tables; what part 4's additions move; part 3's and part 2's counts carried as records.
+    det_v12, det_v12_md = determinability_v12(cat)
+    comparison, comparison_md = r4_r5_against_part3(cat)
+    moves, moves_md = part4_moves(cat, det_v12)
+    with open(PART3_AS_EDITED_DIR / "determinability.json", encoding="utf-8") as handle:
+        det_part3 = json.load(handle)
+    with open(PART3_AS_EDITED_DIR / "prisma.json", encoding="utf-8") as handle:
+        prisma_part3 = json.load(handle)
+    tables_md += det_v12_md + comparison_md + moves_md + "\n## Records\n\nPart 3's determinability under v1.1 as its result review edited it, part 3's counts as delivered and part 2's readings are carried verbatim in determinability.json (records_part3_as_edited, from part 3's committed file); part 3's v1.1 reading of THIS catalog follows, a record.\n" + det_v11_md
     review = [s for s in cat["sources"] if not s.get("q6_check")]
-    part12 = [s for s in review if s.get("part") != 3]
+    part12 = [s for s in review if s.get("part") not in (3, 4)]
     units = [(s["key"], u, r) for s in review for u, r in s.get("screen_v11_units", {}).items()]
     roots = stats["plan_roots"]
     rounds_path = C.L1_TMP / "part2" / "C" / "rounds.json"
@@ -1223,10 +1830,12 @@ def main() -> int:
         path = C.L1_TMP / "part3" / tag / "rounds.json"
         if path.exists():
             rounds_p3[tag] = json.loads(path.read_text(encoding="utf-8"))
+    rounds_p4 = {r["_path"]: {k: v for k, v in r.items() if k != "_path"} for r in _rounds_files() if "/part4/" in r["_path"]}
+    acc_v12 = rounds_accounting_v12(cat, log, stats, rounds)
     prisma = {
         "prereg": prereg, "utc": C.utc_now(), "standard": "PRISMA 2020 flow counts (the statement, refused to part 1 (HTTP 403), was retrieved by part 3 as its PLOS Medicine co-publication: catalog entry prisma2020; a report is any document that provides relevant information, its item 16a asks for the flow from records identified to studies included)",
-        "review_part": "PARTS 1 TO 3 of line L1's review (the note v0.7): part 1 on 2026-12-03, part 2 from 2026-12-04T00:15Z, part 3 from 2026-12-07T22:59:01Z under pre-registration v1.1 and protocol_part3.md; the Q6 parameter check's searches and sources are outside these counts (q6_stream)",
-        "identification": {"database_and_register_searches": {"queries": stats["queries"], "records": stats["records_identified_by_search"], "of_which_part2": {"queries": stats["queries_part2"], "records": stats["records_identified_part2"]}, "of_which_part3": {"queries": stats["queries_part3"], "records": stats["records_identified_part3"]}, "queries_logged_unscreened": stats["unscreened_queries"]}, "other_methods": {"seed_corpus_pdfs_in_papers": 14, "roots_named_by_the_plan": len(roots), "roots_retrieved_raw": sum(1 for r in roots if r["status"] == "retrieved raw"), "roots": roots, "named_by_the_result_review_or_kept_unsought_in_part1": "sought by identifier in part 2 (fulltext_decisions and not_retrieved records, origins named-by-review and part1-kept)", "part3": "the records kept and never sought, and the reports not retrieved, sought again by identifier (tmp/reeval/l1/part3/: fulltext_decisions, not_retrieved, route_keys)"}},
+        "review_part": "PARTS 1 TO 4 of line L1's review (the note v0.9): part 1 on 2026-12-03, part 2 from 2026-12-04T00:15Z, part 3 from 2026-12-07T22:59:01Z under pre-registration v1.1 and protocol_part3.md, part 4 from 2026-12-10T14:49:58Z under v1.2 and protocol_part4.md; the Q6 parameter check's searches and sources are outside these counts (q6_stream)",
+        "identification": {"database_and_register_searches": {"queries": stats["queries"], "records": stats["records_identified_by_search"], "of_which_part2": {"queries": stats["queries_part2"], "records": stats["records_identified_part2"]}, "of_which_part3": {"queries": stats["queries_part3"], "records": stats["records_identified_part3"]}, "of_which_part4": {"queries": stats["queries_part4"], "records": stats["records_identified_part4"]}, "queries_logged_unscreened": stats["unscreened_queries"]}, "other_methods": {"seed_corpus_pdfs_in_papers": 14, "roots_named_by_the_plan": len(roots), "roots_retrieved_raw": sum(1 for r in roots if r["status"] == "retrieved raw"), "roots": roots, "named_by_the_result_review_or_kept_unsought_in_part1": "sought by identifier in part 2 (fulltext_decisions and not_retrieved records, origins named-by-review and part1-kept)", "part3": "the records kept and never sought, and the reports not retrieved, sought again by identifier (tmp/reeval/l1/part3/: fulltext_decisions, not_retrieved, route_keys)"}},
         "screening": {
             "records_returned_by_the_screened_queries": stats["records_returned_and_screened_by_the_line"],
             "duplicates_removed_before_screening": stats["duplicates_removed_before_screening"],
@@ -1236,8 +1845,10 @@ def main() -> int:
             "not_reached_budget_codes": {"by_code": stats["not_reached_budget_codes"], "by_part_of_first_decision": stats["not_reached_budget_by_part"], "note": "E-PRIORITY and E-BUDGET are budget codes, never merit exclusions (protocol_part3.md P3-8): the records were not reached, and a round holding one is incomplete"},
             "kept_at_screening": stats["kept_at_screening"],
             "kept_at_screening_never_sought": {"count": len(stats["kept_at_screening_never_sought"]), "keys": stats["kept_at_screening_never_sought"], "note": "not reached (budget), not excluded on merit"},
+            "kept_records_resolved_as_duplicates_at_full_text": {"count": len(stats["kept_records_resolved_as_duplicates_at_full_text"]), "records": stats["kept_records_resolved_as_duplicates_at_full_text"], "note": "kept at title level and resolved in full text as the same report as a cataloged source (FT-DUP or FT-SUPERSEDED, no raw file of their own): assessed, so not kept and never sought (protocol_part4.md P4-5 (c); the result review of part 4, C4-5)"},
             "of_which_first_screened_in_part2": {"records": stats["records_first_screened_in_part2"], "kept": stats["kept_at_screening_part2"]},
             "of_which_first_screened_in_part3": {"records": stats["records_first_screened_in_part3"], "kept": stats["kept_at_screening_part3"]},
+            "of_which_first_screened_in_part4": {"records": stats["records_first_screened_in_part4"], "kept": stats["kept_at_screening_part4"]},
             "decisions_rescreened_in_part3": {"by_change": stats["decisions_rescreened_in_part3"], "note": "tmp/reeval/l1/part3/rescreen.jsonl: part 2's E-PRIORITY decisions re-screened under the proper codes (P3-8) and its title-level review codes re-coded D-REVIEW (P3-7); the screen files keep the original decisions"},
             "records_kept_and_excluded_or_kept_under_two_keys": stats["records_with_several_decisions_or_keys"],
             "method": "duplicates removed before counting: decisions are one record when they share identifiers, a normalised title or a kept key; a record kept by any query counts as kept, otherwise as excluded under its first decision's reason (the result review's L1F-19, L1C-13); part 3's re-screening overlay applied first",
@@ -1248,9 +1859,12 @@ def main() -> int:
         "eligibility_and_inclusion": {
             "sources_catalogued": len(review),
             "sources_catalogued_part3": sum(1 for s in review if s.get("part") == 3),
+            "sources_catalogued_part4": sum(1 for s in review if s.get("part") == 4),
+            "sources_bearing_on_e5_or_pes_v12": sum(1 for s in review if s["bears_on_e5_or_pes_v12"]["value"]),
+            "bearing_rule": "v1.2 PR-5.6 (protocol_part4.md P4-5 (a)): one function for every source (bears_on_e5_or_pes_v12); sources_bearing_on_e5 is part 3's flag, a record",
             "discovery_only_sources": sorted(s["key"] for s in review if s.get("discovery_only")),
             "sources_bearing_on_e5": sum(1 for s in review if s["eligibility"]["bears_on_e5"]),
-            "screen_v11": {"sources_screened": sum(1 for s in review if s.get("screen_v11")), "units": len(units), "units_pass": sum(1 for _, _, r in units if r == "PASS"), "sources_all_units_pass": sum(1 for s in review if s["screen_result"] == "PASS"), "sources_with_a_passing_unit": sum(1 for s in review if any(r == "PASS" for r in s.get("screen_v11_units", {}).values())), "reading": "v1.1's PR-5.2 per unit (protocol_part3.md P3-1): THE reading"},
+            "screen_v11": {"sources_screened": sum(1 for s in review if s.get("screen_v11")), "units": len(units), "units_pass": sum(1 for _, _, r in units if r == "PASS"), "sources_all_units_pass": sum(1 for s in review if s["screen_result"] == "PASS"), "sources_with_a_passing_unit": sum(1 for s in review if any(r == "PASS" for r in s.get("screen_v11_units", {}).values())), "reading": "PR-5.2 per unit (protocol_part3.md P3-1), its grades read under v1.2 (protocol_part4.md P4-4): THE reading"},
             "records_part2": {"sources_screened": sum(1 for s in part12 if s.get("screen_part2_per_source") or s.get("screen")), "screen_pass_per_source": sum(1 for s in part12 if s["screen_result_part2_per_source"] == "PASS"), "screen_pass_per_claim": sum(1 for s in part12 if s["screen_result_part2_per_claim"] == "PASS"), "note": "part 2's two readings of the screen over part 1's and part 2's sources, superseded by v1.1: records"},
             "not_screened_bearing_on_e5": sorted(s["key"] for s in review if s["eligibility"]["bears_on_e5"] and not s.get("screen_v11") and not s.get("discovery_only")),
             "not_screened_rq5": sorted(s["key"] for s in review if "RQ5" in s.get("rqs", []) and not s.get("screen_v11")),
@@ -1261,12 +1875,13 @@ def main() -> int:
         },
         "e5_evidence_by_h": tables["e5_evidence"],
         "determinability": "determinability.json (counts only; v1.1's reading primary, part 2's readings as records)",
-        "snowballing_rounds": {"part1_and_part2": rounds, "part3": rounds_p3},
-        "stopping_rule": stopping_rule_record(rounds_accounting(cat, log, stats, rounds, rounds_p3)),
+        "snowballing_rounds": {"part1_and_part2": rounds, "part3": rounds_p3, "part4": rounds_p4},
+        "stopping_rule": stopping_rule_record_v12(acc_v12),
+        "stopping_rule_part3_as_landed": dict(prisma_part3["stopping_rule"], note="part 3's accounting as its committed prisma.json carried it (the flag bears_on_e5, v1.1's unscoped rule): a record"),
     }
     C.OUT.mkdir(parents=True, exist_ok=True)
     outputs = {}
-    outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading="v1.1 (protocol_part3.md): screen_v11 per unit is THE screen; screen_part2_per_source (superseded) and screen_per_claim are part 2's records", sources=[C.output_fields(s) for s in cat["sources"]]))
+    outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading="v1.2 (protocol_part4.md with protocol_part3.md): screen_v11 per unit is THE screen, its grades read under v1.2; each effect's mapping is v1.2's (R3, R5), part 3's beside as mapping_part3_reading where it differs; bears_on_e5_or_pes_v12 is PR-5.6's bearing; screen_part2_per_source (superseded) and screen_per_claim are part 2's records; a part-4 entry's round is its cataloging fork's reading of P4-5 (b) (its file's round), while prisma.json's stopping_rule places every addition by P4-5 (g) and governs, the entries whose two rounds differ listed in stopping_rule.additions_round_check (the result review of part 4, C4-8); review4_edits lists each change the part-4 result review made, all post hoc", sources=[C.output_fields(s) for s in cat["sources"]]))
     data = "".join(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n" for e in log).encode("utf-8")
     (C.OUT / "search_log.jsonl").write_bytes(data)
     outputs["search_log.jsonl"] = C.sha256_bytes(data)
@@ -1275,16 +1890,23 @@ def main() -> int:
     # sha256 is recorded as it stands.
     if (C.OUT / "identity_check.json").exists():
         outputs["identity_check.json"] = C.sha256_file(C.OUT / "identity_check.json")
-    records = {k: det[k] for k in ("readings", "rulings", "primary_scenario", "scenarios", "c_unadopted_alternative_adds", "headline_alternative", "bonferroni")}
-    outputs["determinability.json"] = C.write_json(C.OUT / "determinability.json", dict(prereg=prereg, utc=C.utc_now(), note="counts only: no median, no PES value, no E5 verdict (PR-0.4); U1 and U2 see the same evidence", reading="v1.1 (protocol_part3.md P3-1 to P3-6): THE reading; pes_by_h_kind and pr54_by_h are v1.1's, the (O1) bounds counted apart", **det_v11, records_part2=dict(records, note="part 2's readings (per source; per claim and per specification), each with and without the R2 values computed from reported losses: superseded by v1.1, kept as records"), z={"one_sided": Z_ONE, "two_sided": Z_TWO}))
-    outputs["regrade_part3.json"] = C.write_json(C.OUT / "regrade_part3.json", dict(regrade_record(cat, det_v11, det), prereg=prereg, utc=C.utc_now()))
-    for name in ("q6_values_check.json", "q6_values_check.md", "protocol.md", "protocol_part3.md", "papers_disposition.md"):
+    # Part 4: v1.2's counts are THE counts; part 3's as-edited counts, its counts as delivered (review3_counts_both_ways)
+    # and part 2's readings are carried verbatim from part 3's committed determinability.json, as records. The post-build
+    # step util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py is not re-run (it checks the rebuilt file against
+    # part 3's catalog, which part 4 extends): its result is the carried record.
+    records_part3 = {k: det_part3[k] for k in ("pes_by_h_kind", "pr54_by_h", "reading", "utc", "prereg", "review3_counts_both_ways", "records_part2") if k in det_part3}
+    outputs["determinability.json"] = C.write_json(C.OUT / "determinability.json", dict(prereg=prereg, utc=C.utc_now(), note="counts only: no median, no PES value, no E5 verdict (PR-0.4); U1 and U2 see the same evidence; the values listed per cell are the values a median WOULD take, never their median", reading="v1.2 (protocol_part4.md P4-1 to P4-5 with protocol_part3.md P3-1 to P3-6): THE reading; pes_by_h_kind and pr54_by_h are v1.2's (R4's counted effect, R5's values), the (O1) bounds counted apart", **det_v12, r4_r5_against_part3_as_edited=comparison, part4_moves=moves, records_part3_as_edited=dict(records_part3, source="tmp/reeval/l1/part4/P4-A/part3_outputs/determinability.json, sha256 " + C.sha256_file(PART3_AS_EDITED_DIR / "determinability.json") + " (part 3's committed file, as its result review edited it)"), z={"one_sided": Z_ONE, "two_sided": Z_TWO}))
+    # regrade_part3.json is part 3's record and is not rewritten by part 4: its sha256 is recorded as it stands.
+    if (C.OUT / "regrade_part3.json").exists():
+        outputs["regrade_part3.json"] = C.sha256_file(C.OUT / "regrade_part3.json")
+    outputs["additions_part4.json"] = C.write_json(C.OUT / "additions_part4.json", dict(additions_part4_record(cat, comparison, acc_v12), prereg=prereg, utc=C.utc_now()))
+    for name in ("q6_values_check.json", "q6_values_check.md", "protocol.md", "protocol_part3.md", "protocol_part4.md", "papers_disposition.md"):
         if (C.OUT / name).exists():
             outputs[name] = C.sha256_file(C.OUT / name)
     (C.OUT / "effects_tables.md").write_text(tables_md, encoding="utf-8")
     outputs["effects_tables.md"] = C.sha256_file(C.OUT / "effects_tables.md")
     env = {"python": sys.version.split()[0], "executable": Path(sys.executable).name, "platform": platform.platform(), "flags": {"isolated": sys.flags.isolated, "dont_write_bytecode": sys.dont_write_bytecode}}
-    C.write_json(C.OUT / "outputs_manifest.json", {"prereg": prereg, "utc": C.utc_now(), "environment": env, "seeds": "nothing in part 3's build is random; identity_check.json (not rewritten) records its own Monte Carlo seed", "outputs_sha256": outputs, "mapping_check": f"closed form against bisection, tolerance {TOL}; (h) values by two algebraic forms, tolerance {TOL}"})
+    C.write_json(C.OUT / "outputs_manifest.json", {"prereg": prereg, "utc": C.utc_now(), "environment": env, "seeds": "nothing in part 3's or part 4's build is random; identity_check.json (not rewritten) records its own Monte Carlo seed", "outputs_sha256": outputs, "mapping_check": f"closed form against bisection, tolerance {TOL}; (h) and R3 values by two algebraic forms, tolerance {TOL}; R5 medians over the closed forms and over the bisection checks, tolerance {TOL}"})
     print(json.dumps({"sources": cat["n_sources"], "effects_mapped": prisma["eligibility_and_inclusion"]["effects_mapped_values"], "screen_v11": prisma["eligibility_and_inclusion"]["screen_v11"], "outputs": outputs}, indent=1))
     return 0
 
