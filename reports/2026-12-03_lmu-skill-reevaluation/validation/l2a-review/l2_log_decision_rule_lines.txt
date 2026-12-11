@@ -1,0 +1,3 @@
+- 2026-12-04T01:59:23Z wrote tmp/reeval/l2/DECISION_RULES.md BEFORE any simulation and before reading any source for a ruling; sha256 cd95b315a3bfd61250b93993a62f05680bb136735831f5e8127866cc2b954438
+- 2026-12-04T02:00:22Z appended DR-9 (floor estimator choice) to DECISION_RULES.md before any simulation; sha256 d6504e1f9e731551158f76a057f82db648875d0731b0eacf5889c45b5f08757d
+- 2026-12-04T02:34:47Z appended DR-10 (both readouts count under DR-2) while runs A/B ran, before any output existed (sims/ held only fixedb and calibration files); sha256 4e2b531c156b642ced530be1d8cd71a9afde27cabe4d79f932a8e1664d19a9db

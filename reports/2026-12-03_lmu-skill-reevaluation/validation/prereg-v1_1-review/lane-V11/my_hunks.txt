@@ -1,0 +1,530 @@
+=== HUNK 1 replace v1.0 L6-6  v1.1 L6-7
+  [replace] OLD<<v1.0>>
+          NEW<<v1.1>>
+  [replace] OLD<<record,>>
+          NEW<<record:>>
+  [replace] OLD<<after>>
+          NEW<<v1.0 (after>>
+  [replace] OLD<<lanes);>>
+          NEW<<lanes), pushed 2026-12-03) amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z, verbatim in the log (Part 10), and checked by a one-lane fidelity review;>>
+  [replace] OLD<<(PR-0.3).>>
+          NEW<<(PR-0.3, PR-0.5).>>
+  [replace] OLD<<awaits>>
+          NEW<<is ratified (PR-0.4), with>>
+  [replace] OLD<<Overtoad's>>
+          NEW<<values>>
+  [replace] OLD<<ratification>>
+          NEW<<changed>>
+  [replace] OLD<<(PR-0.4)>>
+          NEW<<at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).>>
+  [insert] OLD<<>>
+          NEW<<**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.7 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`.
+>>
+=== HUNK 2 insert v1.0 L12-11  v1.1 L13-13
+  [insert] OLD<<>>
+          NEW<<The rulings of 2026-12-04 and 2026-12-05 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10).
+>>
+=== HUNK 3 replace v1.0 L33-33  v1.1 L35-37
+  [replace] OLD<<proposes>>
+          NEW<<carries>>
+  [replace] OLD<<for>>
+          NEW<<which v1.0 proposed and>>
+  [replace] OLD<< >>
+          NEW<<
+  >>
+  [replace] OLD<<to>>
+          NEW<<ratified>>
+  [replace] OLD<<ratify.>>
+          NEW<<at 2026-12-04T01:35:00Z, its values changed at 07:21:04Z and its U1 metric and U2 and U3
+  thresholds amended at 2026-12-05T10:01:10Z (post hoc: PR-0.5; Part 10).>>
+=== HUNK 4 replace v1.0 L36-36  v1.1 L40-40
+  [insert] OLD<<>>
+          NEW<< and the routes>>
+=== HUNK 5 replace v1.0 L107-107  v1.1 L111-122
+  [replace] OLD<<(PR-3.8).>>
+          NEW<<(PR-3.8);
+  - (18) RQ9's screen grades each effect on its own grades, S1 and S5 on the claim the counted effect rests on and S2
+    on the inputs of the counted specification (PR-5.2), where the plan's Part 6 has "a source reporting return or
+    volatility skill" pass the screen before it bears on E5 and its E5 row reads "L1's sources that pass RQ9's
+    screen"; post hoc (the Overtoad's ruling of 2026-12-04T07:21:04Z);
+  - (19) the readout's correction (L0's J6: the intercept-only fit when GCV prefers it) is a one-change arm of L5's
+    design (Part 9), not a factor of the factorial (Part 7), where the plan's Part 11 crosses the corrections that
+    act on the same cells in one 2^k factorial (k <= 4); post hoc (the Overtoad's ruling of 2026-12-04T01:35:00Z);
+  - (20) U2's verdicts take one route per horizon, Bartlett weights at 2h lags with fixed-b critical values at h 1
+    and non-overlapping samples at h 2 to 63, with the method-level test reported beside them (PR-1.3), where the
+    plan's Part 10 has L5's pre-registration state a Newey-West lag rule of "several lags with the verdict at the
+    most conservative, or a stationary block bootstrap"; post hoc (the Overtoad's ruling of 2026-12-05T10:01:10Z).>>
+=== HUNK 6 replace v1.0 L123-123  v1.1 L138-138
+  [replace] OLD<<proposed>>
+          NEW<<ratified>>
+  [replace] OLD<<to>>
+          NEW<<by>>
+  [replace] OLD<<Overtoad:>>
+          NEW<<Overtoad at 2026-12-04T01:35:00Z:>>
+=== HUNK 7 replace v1.0 L133-133  v1.1 L148-148
+  [delete] OLD<<it is proposed to >>
+          NEW<<>>
+  [insert] OLD<<>>
+          NEW<<ratified it >>
+  [insert] OLD<<>>
+          NEW<< at 2026-12-04T01:35:00Z>>
+=== HUNK 8 replace v1.0 L159-159  v1.1 L174-174
+  [replace] OLD<<(PROPOSED:>>
+          NEW<<(RATIFIED by>>
+  [replace] OLD<<ratifies>>
+          NEW<<at>>
+  [replace] OLD<<or>>
+          NEW<<2026-12-04T01:35:00Z;>>
+  [replace] OLD<<changes>>
+          NEW<<c>>
+  [replace] OLD<<each>>
+          NEW<<and>>
+  [replace] OLD<<value)>>
+          NEW<<U2's Sharpe ratios changed at 07:21:04Z; U1's metric and U2's and U3's thresholds amended at 2026-12-05T10:01:10Z)>>
+=== HUNK 9 replace v1.0 L164-164  v1.1 L179-179
+  [replace] OLD<<proposed>>
+          NEW<<ratified>>
+  [replace] OLD<<like>>
+          NEW<<with>>
+=== HUNK 10 replace v1.0 L170-170  v1.1 L185-185
+  [replace] OLD<<losses,>>
+          NEW<<losses after the proxy's noise floor is removed,>>
+  [insert] OLD<<>>
+          NEW<<noise-corrected >>
+  [insert] OLD<<>>
+          NEW<< (PR-2.1)>>
+  [insert] OLD<<>>
+          NEW<<margin on the >>
+  [replace] OLD<<margin>>
+          NEW<<of mean QLIKE losses after the proxy's measured noise floor is removed>>
+=== HUNK 11 replace v1.0 L174-174  v1.1 L189-189
+  [replace] OLD<<proposed>>
+          NEW<<ratified>>
+  [replace] OLD<<like>>
+          NEW<<with>>
+=== HUNK 12 replace v1.0 L176-177  v1.1 L191-199
+  [replace] OLD<<Returns>>
+          NEW<<Each>>
+  [replace] OLD<<are>>
+          NEW<<h-block's return is>>
+  [replace] OLD<<their eval block's own>>
+          NEW<<the>>
+  [insert] OLD<<>>
+          NEW<< of the same ticker's later h-blocks in its fold, and each
+  fold's last h-block is left out of the score, though it still enters those later-block means>>
+  [replace] OLD<< >>
+          NEW<<
+  >>
+  [replace] OLD<<
+  >>
+          NEW<< >>
+  [replace] OLD<<forecast,>>
+          NEW<<forecast). Each weight the statistic below puts on a block return is then fixed
+  before that block starts, and the weights sum to zero in every fold,>>
+  [replace] OLD<<any>>
+          NEW<<the test is a valid no-skill test whenever
+  the drift is constant within each fold: such a drift cancels exactly, and a>>
+  [replace] OLD<<exactly>>
+          NEW<<none>>
+  [replace] OLD<<zero>>
+          NEW<<of>>
+  [replace] OLD<<and>>
+          NEW<<it in
+  expectation (though not in every sample, as under v1.0's statistic), so>>
+  [replace] OLD<<credited).>>
+          NEW<<credited; a drift that
+  changes within a fold is removed by neither statistic (line L2's proposal P1, option 2, in
+  `notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`, its "For the Overtoad",
+  cited below as the L2 note; the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5).>>
+=== HUNK 13 replace v1.0 L180-180  v1.1 L202-208
+  [insert] OLD<<>>
+          NEW<< v1.0's statistic, the
+  same rule's mean net-of-cost return per block with each eval block's returns demeaned by their own mean and every
+  block scored, is still computed and displayed beside U1's verdict with its measured size (0.063 to 0.288 at nominal
+  0.05 on line L2's synthetic designs: the L2 note's P1, option 1), and the ratio of the amended statistic's standard
+  error to v1.0's statistic's, on the same positions, is evaluated and displayed at every horizon of the grid (line L2
+  measured 1.02 to 1.06 at h 1 to 5, 1.11 at h 10, 1.22 at h 21, 1.42 to 1.46 at h 42 and 1.65 to 1.73 at h 63: the L2 note's P1, option
+  2; the Overtoad's ruling of 2026-12-05T10:01:10Z).>>
+=== HUNK 14 replace v1.0 L186-186  v1.1 L214-223
+  [replace] OLD<<kind;>>
+          NEW<<kind, read at the forecast level: given each fold's fitted forecasts as made, they are
+  no more accurate over the eval targets than the train mean (Giacomini and White's conditional null, test function
+  1), tested by Bartlett weights at 2h lags with fixed-b critical values at h 1 and by PR-1.2e's non-overlapping
+  samples at h 2 to 63 (the blocks inside each fold, Student t on B - 1); the method-level test, whether the
+  forecasting method, re-fitted on new data, beats the train mean (the differential centered by its expectation at
+  each fold position), is reported beside every U2 verdict with its measured size and decides nothing: Bartlett
+  weights at b = 1 (T - 1 lags) with Kiefer and Vogelsang's fixed-b critical value 3.764, at 0.069 to 0.124 against
+  nominal 0.05 on line L2's synthetic designs (the L2 note's D4.1, D4.2 and P2; the Overtoad's ruling of 2026-12-05T10:01:10Z,
+  post hoc: PR-0.5, reversing line L2's decision rule DR-10, under which the forecast-level series decided
+  nothing);>>
+=== HUNK 15 replace v1.0 L207-207  v1.1 L244-245
+  [insert] OLD<<>>
+          NEW<< after the proxy's measured noise floor F_h is removed from
+  both (PR-2.1; ruling (d) as the Overtoad's ruling of 2026-12-05T10:01:10Z reads it, post hoc: PR-0.5)>>
+=== HUNK 16 replace v1.0 L211-216  v1.1 L249-260
+  [replace] OLD<<**Proposed parameter>>
+          NEW<<**Parameter>>
+  [replace] OLD<<(the>>
+          NEW<<(ratified>>
+  [replace] OLD<<Overtoad's>>
+          NEW<<by>>
+  [replace] OLD<<to>>
+          NEW<<the>>
+  [replace] OLD<<set):>>
+          NEW<<Overtoad at 2026-12-04T01:35:00Z; c and U2's Sharpe ratios changed at
+07:21:04Z after the source check below, post hoc for every L1 effect already cataloged: PR-0.4, PR-0.5):>>
+  [replace] OLD<<10>>
+          NEW<<5>>
+  [replace] OLD<< >>
+          NEW<<
+>>
+  [replace] OLD<<(5>>
+          NEW<<(2.5>>
+  [replace] OLD<<side)>>
+          NEW<<side; a small trade's spread plus zero commission, with margin)>>
+  [replace] OLD<<a>>
+          NEW<<the>>
+  [replace] OLD<<typical>>
+          NEW<<realized>>
+  [replace] OLD<<0.25%>>
+          NEW<<loan fees the source check found, 0.03%>>
+  [replace] OLD<< 0.5%>>
+          NEW<<
+0.19%>>
+  [replace] OLD<<for>>
+          NEW<<in>>
+  [replace] OLD<<general>>
+          NEW<<fee>>
+  [replace] OLD<<collateral,>>
+          NEW<<deciles>>
+  [replace] OLD<<a
+reviewer's>>
+          NEW<<1>>
+  [replace] OLD<<estimate>>
+          NEW<<to>>
+  [replace] OLD<<not>>
+          NEW<<7>>
+  [replace] OLD<<yet>>
+          NEW<<of>>
+  [replace] OLD<<checked>>
+          NEW<<2004-2012>>
+  [replace] OLD<<under>>
+          NEW<<and>>
+  [replace] OLD<<L1's>>
+          NEW<<0.17%>>
+  [replace] OLD<<discipline,>>
+          NEW<<in 2000-2001,>>
+  [insert] OLD<<>>
+          NEW<<about 1 to 5
+bp, up to about c; v1.0's typical 0.25% to 0.5% for general collateral, a reviewer's estimate, is reached only by
+Markit's indicative fee (buckets of 0.25% and 0.375% until 2018; 0.5% only as a 2016 mode), at which the same short
+pays >>
+  [replace] OLD<<13>>
+          NEW<<9>>
+  [replace] OLD<<bp,>>
+          NEW<<bp>>
+  [replace] OLD<<about>>
+          NEW<<at>>
+  [replace] OLD<<c,>>
+          NEW<<the buckets;>>
+  [replace] OLD<<0.50>>
+          NEW<<0.40>>
+  [replace] OLD<<0.60,>>
+          NEW<<0.45,>>
+  [replace] OLD<<0.11>>
+          NEW<<0.0425>>
+  [replace] OLD<<choice:>>
+          NEW<<choice and not taken (the
+ratification set no floor):>>
+=== HUNK 17 replace v1.0 L218-218  v1.1 L262-262
+  [replace] OLD<<0.00002>>
+          NEW<<0.000005>>
+=== HUNK 18 replace v1.0 L221-221  v1.1 L265-266
+  [replace] OLD<<(for>>
+          NEW<<(readings>>
+  [replace] OLD<<Overtoad,>>
+          NEW<<Overtoad>>
+  [replace] OLD<<who>>
+          NEW<<ratified>>
+  [replace] OLD<<may>>
+          NEW<<with>>
+  [replace] OLD<<restore>>
+          NEW<<the>>
+  [replace] OLD<<any>>
+          NEW<<table>>
+  [replace] OLD<<of>>
+          NEW<<at>>
+  [replace] OLD<<them):>>
+          NEW<<2026-12-04T01:35:00Z;>>
+  [insert] OLD<<>>
+          NEW<<the alternatives named below were not adopted):
+>>
+=== HUNK 19 replace v1.0 L238-239  v1.1 L283-286
+  [delete] OLD<<proposed >>
+          NEW<<>>
+  [replace] OLD<<(proposed; each>>
+          NEW<<(each>>
+  [replace] OLD<<before>>
+          NEW<<in>>
+  [insert] OLD<<>>
+          NEW<<`reports/2026-12-03_lmu-skill-reevaluation/l1/q6_values_check.md`, a check read only after the ratification of
+01:35:00Z, a departure the log records, and shown to >>
+  [replace] OLD<<ratifies it, as>>
+          NEW<<before>>
+  [replace] OLD<<handoff>>
+          NEW<<change>>
+  [replace] OLD<<asks;>>
+          NEW<<of 07:21:04Z;>>
+  [replace] OLD<< >>
+          NEW<<
+>>
+=== HUNK 20 replace v1.0 L242-247  v1.1 L289-303
+  [replace] OLD<<10>>
+          NEW<<5>>
+  [replace] OLD<<the>>
+          NEW<<v1.0>>
+  [insert] OLD<<>>
+          NEW<< 10 as the>>
+  [insert] OLD<<>>
+          NEW<<source check found 10 HIGH for small trades (a spread of
+  3 to 5 bp a round trip in 2014-2017, and no commission at most retail brokers from late 2019), the total unsourced
+  before late 2019 and LOW against institutional round trips (17 to 22 bp in 1998-2011), and the >>
+  [delete] OLD<< may>>
+          NEW<<>>
+  [replace] OLD<<it>>
+          NEW<<5:>>
+  [replace] OLD<<from>>
+          NEW<<a
+  small>>
+  [replace] OLD<<the>>
+          NEW<<trade's>>
+  [replace] OLD<<trading>>
+          NEW<<spread>>
+  [replace] OLD<<U1>>
+          NEW<<plus>>
+  [replace] OLD<<foresees.>>
+          NEW<<zero commission, with margin.>>
+  [replace] OLD<<0.50>>
+          NEW<<0.40>>
+  [replace] OLD<<0.60>>
+          NEW<<0.45>>
+  [insert] OLD<<>>
+          NEW<< v1.0 proposed>>
+  [delete] OLD<< proposed>>
+          NEW<<>>
+  [replace] OLD<<is>>
+          NEW<<would>>
+  [replace] OLD<<proposed>>
+          NEW<<act on; the source check found 0.50 HIGH
+  against the century-long samples (0.37 for 1871-2003, 0.42 for 1926-2015), though SUPPORTED for the 25- to
+  30-year S&P 500 windows ending in 2014 and 2016 (0.45>>
+  [replace] OLD<<act>>
+          NEW<<0.52),>>
+  [replace] OLD<<on.>>
+          NEW<<and the rise of 0.10 HIGH against the smallest
+  rises the sources call economically meaningful or significant (Delta(S^2) of 0.030 to 0.061 a year, monthly index
+  timing), and the Overtoad set 0.40 rising to 0.45 (Delta(S^2) = 0.0425 a year).>>
+  [replace] OLD<<proposed>>
+          NEW<<taken>>
+  [insert] OLD<<>>
+          NEW<< The
+  source check found it SUPPORTED on realized-variance and noise-floor-removed ratios (close competitors 0% to 5%
+  apart), and ruling (d) states it on the ratio after the proxy's measured noise floor is removed (PR-2.1).>>
+=== HUNK 21 replace v1.0 L255-256  v1.1 L311-312
+  [replace] OLD<<by>>
+          NEW<<within>>
+  [replace] OLD<<each>>
+          NEW<<the>>
+  [replace] OLD<<block's own mean,>>
+          NEW<<block,>>
+=== HUNK 22 replace v1.0 L259-259  v1.1 L315-320
+  [insert] OLD<<>>
+          NEW<<Within the
+  eval block v1.0 demeaned by the block's own mean, but a position set later in the block from earlier returns is then
+  scored against a mean that contains those returns: on line L2's synthetic designs the one-sided 5% block t test
+  rejected a no-skill forecast at 0.063 to 0.288, against 0.042 to 0.062 with each h-block demeaned by the mean of
+  the later h-blocks and each fold's last block left out of the score (scoring it too would credit a constant drift
+  once per fold: the L2 note's D4.3 and P1; post hoc). >>
+=== HUNK 23 replace v1.0 L282-283  v1.1 L343-344
+  [replace] OLD<<10>>
+          NEW<<5>>
+  [replace] OLD<<0.0012>>
+          NEW<<0.00030>>
+  [replace] OLD<<0.00024>>
+          NEW<<0.000061>>
+  [replace] OLD<<0.000058>>
+          NEW<<0.000014>>
+  [replace] OLD<<0.000019>>
+          NEW<<0.0000048>>
+  [replace] OLD<<0.50>>
+          NEW<<0.40>>
+  [replace] OLD<<0.60)>>
+          NEW<<0.45)>>
+  [replace] OLD<<0.00044>>
+          NEW<<0.00017>>
+  [replace] OLD<<0.0022>>
+          NEW<<0.00084>>
+  [replace] OLD<<0.0089>>
+          NEW<<0.0035>>
+  [replace] OLD<<0.025>>
+          NEW<<0.010>>
+=== HUNK 24 replace v1.0 L286-288  v1.1 L347-349
+  [replace] OLD<<1.7),>>
+          NEW<<1.3),>>
+  [replace] OLD<<(0.0012)>>
+          NEW<<(0.00030)>>
+  [replace] OLD<<and, narrowly,>>
+          NEW<<and>>
+=== HUNK 25 replace v1.0 L311-311  v1.1 L372-372
+  [insert] OLD<<>>
+          NEW<<and the proxy's measured noise floor >>
+=== HUNK 26 replace v1.0 L314-314  v1.1 L375-376
+  [replace] OLD<<(each>>
+          NEW<<(for>>
+  [replace] OLD<<eval>>
+          NEW<<each>>
+  [replace] OLD<<block's>>
+          NEW<<scored>>
+  [replace] OLD<<own:>>
+          NEW<<h-block, the mean of the same ticker's later h-blocks in its fold:>>
+  [insert] OLD<<>>
+          NEW<< scored
+    blocks'>>
+=== HUNK 27 replace v1.0 L326-326  v1.1 L388-388
+  [replace] OLD<<0.50>>
+          NEW<<0.40>>
+  [replace] OLD<<0.11>>
+          NEW<<0.0425>>
+  [replace] OLD<<h/252.>>
+          NEW<<h/252 (PR-1.3's values).>>
+=== HUNK 28 replace v1.0 L332-335  v1.1 L394-407
+  [insert] OLD<<>>
+          NEW<< S^2 and DeltaS2 are the
+    informed investor's average conditional squared Sharpe ratio, the identity's own units; the realized squared Sharpe
+    ratio of a strategy timing on a Gaussian forecast rises less, its increment's ratio to the identity's tending, as
+    R2 tends to 0, to (1 - 3 S_h^2) / (1 + S_h^2), 0.997 at h 1, 0.987 at h 5, 0.947 at h 21 and 0.846 at h 63 at
+    PR-1.3's values, so read on the realized ratio the value is a further lower bound (the identities table of line L1's
+    note, `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`;
+    the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5).>>
+  [replace] OLD<<(PR-1.3).>>
+          NEW<<(PR-1.3) after the volatility proxy's measured noise floor
+    F_h is removed from both: (L_m - F_h) / (L_b - F_h), L_m and L_b the model's and the baseline's mean QLIKE on the
+    same rows and F_h the loss the proxy's noise adds alike to every forecast's mean QLIKE. L5's pre-registration
+    states how F_h is measured and records its values before any U3 result is read (ruling (d) of
+    2026-12-04T01:35:00Z; post hoc: PR-0.5).>>
+  [insert] OLD<<>>
+          NEW<<less F_h >>
+  [insert] OLD<<>>
+          NEW<< mean QLIKE less F_h (as in theta: PR-3.1)>>
+  [insert] OLD<<>>
+          NEW<<and F_h >>
+=== HUNK 29 replace v1.0 L352-352  v1.1 L424-425
+  [insert] OLD<<>>
+          NEW<< after the source's evaluation results were seen (a primary specification the source fixed before its
+    test is not one; the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5)>>
+=== HUNK 30 replace v1.0 L367-367  v1.1 L440-443
+  [insert] OLD<<>>
+          NEW<< A mapped correlation keeps its sign: its square takes the correlation's sign, so a correlation below 0
+  (a specification worse than its constant forecast) maps to an R2 below 0, as PR-2.2's "Effects at or below zero
+  enter as reported" needs (ruling (a) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+  PR-0.5).>>
+=== HUNK 31 replace v1.0 L372-374  v1.1 L448-456
+  [replace] OLD<<reported;>>
+          NEW<<reported, or computed exactly from the mean squared errors the source reports for the model and for the
+    historical mean on the same rows, R2 = 1 - MSE_model / MSE_mean (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5);
+  - out-of-sample R2 against a zero forecast, where the source reports the historical mean to be the worse benchmark
+    on the same rows: a lower bound on the R2 against the historical mean (the mean's larger squared error makes that
+    R2 the larger), of fitted kind; a bound, not a value, so it may meet PR-5.4's conditions on a lower bound and a
+    point estimate (its REFUTED condition and SUPPORTED's last clause) but never enters PES's median or meets a
+    condition on an upper bound (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5);>>
+  [insert] OLD<<>>
+          NEW<<rho |rho|, >>
+  [replace] OLD<<(the>>
+          NEW<<with rho's sign (rho^2 is the>>
+  [replace] OLD<<IC)^2,>>
+          NEW<<IC)^2 with the mean IC's sign,>>
+=== HUNK 32 replace v1.0 L378-379  v1.1 L460-461
+  [replace] OLD<<squared;>>
+          NEW<<squared with its sign;>>
+  [replace] OLD<<squared.>>
+          NEW<<squared with its sign.>>
+=== HUNK 33 replace v1.0 L382-382  v1.1 L464-464
+  [replace] OLD<<fifteen>>
+          NEW<<forty>>
+=== HUNK 34 replace v1.0 L387-387  v1.1 L469-471
+  [replace] OLD<<slopes):>>
+          NEW<<slopes), and information ratios against the
+    market or any other benchmark (ruling (c) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+    PR-0.5):>>
+=== HUNK 35 replace v1.0 L417-417  v1.1 L501-503
+  [insert] OLD<<>>
+          NEW<<less the proxy's noise floor F_h (PR-2.1: ruling (d) as the Overtoad's
+  ruling of 2026-12-05T10:01:10Z reads it, post hoc: PR-0.5) >>
+  [insert] OLD<<>>
+          NEW<<
+  less F_h>>
+=== HUNK 36 replace v1.0 L473-473  v1.1 L559-559
+  [replace] OLD<<0.00044),>>
+          NEW<<0.00017),>>
+=== HUNK 37 replace v1.0 L608-608  v1.1 L694-696
+  [insert] OLD<<>>
+          NEW<<A review or survey is admitted under its type (an article or a preprint) and coded
+  discovery only at every stage, title, full text or catalog: it finds primary sources and bears on E5 or PES only
+  through them (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5). >>
+=== HUNK 38 replace v1.0 L611-612  v1.1 L699-704
+  [replace] OLD<<A>>
+          NEW<<Each effect a>>
+  [replace] OLD<<reporting>>
+          NEW<<reports>>
+  [replace] OLD<<a>>
+          NEW<<(a>>
+  [replace] OLD<<null,>>
+          NEW<<null) is screened
+  on its own grades, and>>
+  [replace] OLD<<it>>
+          NEW<<they>>
+  [replace] OLD<<has>>
+          NEW<<have>>
+  [replace] OLD<<PASS:>>
+          NEW<<PASS. S1 and S5 grade the claim the counted effect rests on, S2 the
+  inputs of the counted specification (S3 and S4 keep the source's one grade, as the counts the Overtoad was shown did: the Overtoad's ruling of 2026-12-05T10:01:10Z), so a source's separate trading claim does not fail its statistical
+  effect (graded per claim, not per source: the Overtoad's ruling of 2026-12-04T07:21:04Z; post hoc for every effect cataloged
+  before it: PR-0.5):>>
+=== HUNK 39 replace v1.0 L615-615  v1.1 L707-710
+  [replace] OLD<<published);>>
+          NEW<<published; a pretrained model's training data are inputs,
+    PASS only where they provably end before the evaluation period begins, through a stated cut-off or a release
+    before it, FAIL where they reach into it, and UNCLEAR where the cut-off is undisclosed: the Overtoad's ruling of 2026-12-05T10:01:10Z,
+    post hoc, PR-0.5);>>
+=== HUNK 40 replace v1.0 L620-620  v1.1 L715-716
+  [replace] OLD<<author.>>
+          NEW<<author; authors are identified by ORCID where the sources give one, otherwise by full name, given and
+  family, so a shared family name alone is not a shared author (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5).>>
+=== HUNK 41 replace v1.0 L624-624  v1.1 L720-720
+  [insert] OLD<<>>
+          NEW<<one-sided >>
+=== HUNK 42 replace v1.0 L628-628  v1.1 L724-724
+  [insert] OLD<<>>
+          NEW<<one-sided >>
+=== HUNK 43 replace v1.0 L630-630  v1.1 L726-726
+  [insert] OLD<<>>
+          NEW<<one-sided >>
+=== HUNK 44 replace v1.0 L633-633  v1.1 L729-731
+  [insert] OLD<<>>
+          NEW<< Its 95% bounds are one-sided, as
+  PR-1.3's tests and PR-5.5's are (ruling (b) of 2026-12-04T01:35:00Z; post hoc for every effect cataloged before it:
+  PR-0.5).>>
+=== HUNK 45 replace v1.0 L808-808  v1.1 L906-906
+  [insert] OLD<<>>
+          NEW<< and the routes>>
+=== HUNK 46 insert v1.0 L817-816  v1.1 L915-922
+  [insert] OLD<<>>
+          NEW<<Added by v1.1, post hoc (PR-0.5): F_h, the proxy's noise floor that SESOI_U3 removes, with its estimator and its
+values per ticker, recorded before any U3 result is read (PR-2.1; ruling (d) of 2026-12-04T01:35:00Z); and, by the
+Overtoad's ruling of the same time on L0's open points, the readout's correction (L0's J6: the intercept-only fit
+when GCV prefers it) as a one-change arm of L5's design, labeled post hoc wherever its result is used (PR-0.7 (19)), its
+result reported beside E1's share and not counted in it (PR-6.6 unchanged: the Overtoad's ruling of 2026-12-05T10:01:10Z), and E1's and E3's shares computed under both readings of L0's P4, for S to report both: the ledger's,
+which is primary (P4 an UNDOCUMENTED-DEVIATION, so ALIGNMENT is E3's: PR-7.5), and the other (P4 a DEFECT, so
+ALIGNMENT is E1's), reported beside it and deciding no share. PR-6.6 and PR-7.5 stand.
+
+>>

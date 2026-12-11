@@ -1,0 +1,122 @@
+[
+ {
+  "id": "C2-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "class-0 effects from independent author groups at h 1 and 2, one at every other grid horizon.",
+  "new": "class-0 effects from independent author groups at h 1 and 2, one at every other grid horizon. Both rest on the line's\ngrades and its reading of PR-2.3's \"as reported\": with Wolff and Echterling's S5 graded as Fieberg et al.'s (FAIL),\nor with Mandal's R2, computed from reported losses, left unmapped, the own-ticker kind is UNDETERMINED at every h;\nread per claim and per specification, the market-wide kind becomes determinable (Parts 5 and 6)."
+ },
+ {
+  "id": "C2-14",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "29 reports\ncould not be retrieved without SSRN, a login or a challenge page (Parts 1.2, 1.3 and 8). No PES value and no E5 verdict\nare computed: the Q6 values are unratified (PR-0.4), and amendment candidates are before the Overtoad (Part 7, item 1;\n`tmp/reeval/l1/proposed_prereg_note.txt`).",
+  "new": "29 reports\nwere sought and not retrieved (for 25 of them the routes tried are recorded, none open without SSRN, a login or a\nchallenge page; Parts 1.2, 1.3 and 8). No PES value and no E5 verdict are computed. This version was written before the\nOvertoad's rulings of 2026-12-04T01:35:00Z (`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`):\nPR-1.3's values now bind as proposed and candidates (a) to (d) are adopted, the text to change in v1.1 before any PES\nvalue or E5 verdict is computed; anything part A contradicts (Part 7, item 8) comes back to the Overtoad as a logged\namendment before any result is read against it. Under (a) to (c) as ruled, the counts in Parts 5 and 6 stand."
+ },
+ {
+  "id": "C2-4a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "not assessed by priority (E-PRIORITY) 169;",
+  "new": "not assessed by priority (E-PRIORITY) 169 (97 first decided in part 2);"
+ },
+ {
+  "id": "C2-18",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "and Andersen and Bollerslev (1998), left to the Q6 check and closed at its publisher (`kept_at_screening_never_sought`) |",
+  "new": "and Andersen and Bollerslev (1998), left to the Q6 check and closed at its publisher (`kept_at_screening_never_sought`; one of the 34, Andersen, Bollerslev and Meddahi 2005, was sought by part A and not retrieved: Part 8) |"
+ },
+ {
+  "id": "C2-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "FT-TYPE 1: a PhD thesis); none retrieved and left unassessed |",
+  "new": "FT-TYPE 1: a PhD thesis, judged from its repository landing page `tobek2019_landing`, which the build counts as a retrieved report while it treats five other fetched files that are not the report (four landing pages and a slide summary) as retrieving nothing: counted alike, 94 retrieved and 5 excluded); none retrieved and left unassessed |"
+ },
+ {
+  "id": "C2-4b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "\"Not assessed by priority\" (`E-PRIORITY`) counts records left unread under part 1's budget, not records excluded on\nmerit; part 2 assigned it to no record.",
+  "new": "\"Not assessed by priority\" (`E-PRIORITY`) counts records left unread under the budget, not records excluded on\nmerit. Part 2 assigned it too: 72 of the 169 records were first decided by part 1 and 97 by part 2 (99 decisions in 18\npart-2 queries, 13 of them in the forward sets from Campbell and Thompson and from Welch and Goyal). Part 2 applied it\nbeyond the code's definition (a setting at best class 2 or 3 by title, or a statistic unlikely to map): to an S&P 500\nstock-selection study (Caparrini, Arroyo and Escayola Mansilla 2024, a class-0 setting by its title) and to index\nreturn-predictability studies among the 13, the market-wide kind's candidate evidence."
+ },
+ {
+  "id": "C2-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Gu, Kelly and Xiu). Its 26",
+  "new": "Gu, Kelly and Xiu); not run in round 2: backward from Welch and Goyal, Campbell and Thompson, Lehmann, Chronos and\nTimesFM, and forward from the 12 other retrieved roots. Its 26"
+ },
+ {
+  "id": "C2-17",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "`wg2008` now carries its 15 monthly per-predictor effects, each computed from\n  its out-of-sample RMSE and the prevailing mean's, and is screened (FAIL: S2 UNCLEAR).",
+  "new": "`wg2008` now carries one effect, the median of its 15 monthly per-specification\n  out-of-sample R2 (each computed from its out-of-sample RMSE and the prevailing mean's; the 15 are kept under\n  `per_specification`, not as effects), and is screened (FAIL: S2 UNCLEAR)."
+ },
+ {
+  "id": "C2-15a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| h | kind | v1.0 (and candidates (a), (b)) | candidate (c) |",
+  "new": "| h | kind | v1.0, and as ruled on 2026-12-04 ((a) to (c)) | (c)'s unadopted alternative (an information ratio mapped) |"
+ },
+ {
+  "id": "C2-15b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Candidates (a), a signed mapping, and (b), one-sided bounds, change no effect's eligibility, so they cannot change\nPES's determinability. Candidate (c), an information ratio against the market mapped as DeltaS^2 = IR^2, adds no\neligible effect: no screened source reports one.",
+  "new": "Rulings (a), a signed mapping, and (b), one-sided bounds, change no effect's eligibility, so they cannot change\nPES's determinability; ruling (c) leaves information ratios unmapped, as v1.0 does. Its unadopted alternative, an\ninformation ratio against the market mapped as DeltaS^2 = IR^2, would add no eligible effect: no screened source\nreports one."
+ },
+ {
+  "id": "C2-3a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "index sources above would become eligible in classes 2 and 3. Their counts under that reading are not computed, since\nthe reading would come after the results (PR-0.5).",
+  "new": "index sources above would become eligible in classes 2 and 3. Counted by the part-2 result review (lane C2): with S5\ngraded per claim and S2 per specification, Welch and Goyal, Campbell and Thompson and Rapach, Ringgenberg and Zhou\njoin Martin and Wagner, and the market-wide kind is determinable at class 2 at h 21 and 42 and at class 3 at h 10 and\n63 (four effects, four author groups); graded per source throughout (Becker and Leschinski's trading claims rest on a\nclassifier chosen on the test period, S1; Wolff and Echterling's economic claims are before costs, S5), the own-ticker\nkind is UNDETERMINED at every h. The line's grades mix the two readings (Part 6). Either reading is post hoc (PR-0.5),\nas candidates (a) to (c) were; the counts show what the choice moves."
+ },
+ {
+  "id": "C2-2a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "other grid horizon one eligible effect exists. Two choices before the Overtoad move these counts:",
+  "new": "other grid horizon one eligible effect exists. These choices move the counts:"
+ },
+ {
+  "id": "C2-2b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "would be a third class-0\n  effect at h 1 and 2;\n- PR-2.2's Bonferroni rule (item (g)): Becker and Leschinski's bound is above 0 only unwidened.\nPart 1 found no eligible effect at any h; part 2's changes come from the catalog's growth, under unchanged rules.",
+  "new": "would be a third class-0\n  effect at h 1 and 2 (the same overlap concern is graded under S1 for Brini et al., UNCLEAR, and not at all for\n  Goel et al. or Rahimikia et al., PASS: item (i) should cover all four);\n- PR-2.2's Bonferroni rule (item (g)): Becker and Leschinski's bound is above 0 only unwidened;\n- whether the logistic regression is Becker and Leschinski's headline (PR-2.2: the source's headline, or the median):\n  the paper names it the best performer after the 2004-2017 hit rates were read; if the median of six counts (50.97%\n  against 50.86%, no bound), no eligible effect at h 1 and 2 has a bound;\n- PR-2.3's \"as reported\" (item (h)): Mandal's R2 is computed from reported MSEs; read strictly it is not mapped, which\n  leaves one eligible effect at h 1 and 2 and the own-ticker kind UNDETERMINED at h 2 and 3;\n- S5 applied evenly: Wolff and Echterling's economic claims are before costs, with break-even costs only, graded\n  UNCLEAR where Fieberg et al.'s like claims (turnover only) grade FAIL; graded alike, it fails the screen, leaving no\n  eligible effect at h 3, 5 and 10 and the own-ticker kind UNDETERMINED at h 2 and 3;\n- the screen's granularity (item (k); Part 5): per source throughout, only Mandal (h 1, 2) and Martin and Wagner\n  (h 21, 42, 63) stay eligible; per claim and per specification, the market-wide kind becomes determinable.\nPart 1 found no eligible effect at any h; part 2's changes come from the catalog's growth, under the line's grades,\nwhich mix the two readings: S1 per claim for Becker and Leschinski, S2 per claim for Rapach, Ringgenberg and Zhou and\nS5 per claim for Gu, Kelly and Xiu, but per source for the other index sources and for Kelly, Malamud and Zhou."
+ },
+ {
+  "id": "C2-16",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- **Unscreened sources the synthesis uses:** wan2026collapse and huang2026pretrained (RQ8 return-forecasting nulls, read\n  as unscreened), tsiakas2004 (an index volatility claim, RQ6) and patton2011 (theory).",
+  "new": "- **Unscreened sources the synthesis uses:** wan2026collapse and huang2026pretrained (RQ8 return-forecasting nulls, read\n  as unscreened), m6_2023 (live forecasting-skill and investment-performance claims on 100 assets, RQ8: within\n  PR-5.2's scope, screened by neither part), tsiakas2004 (an index volatility claim, RQ6) and patton2011 (theory)."
+ },
+ {
+  "id": "C2-7",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- **The Q6 check's gaps (Part 7, item 8):** no trading-cost source covers 2018 to 2024; no HAR-against-GARCH(1,1) QLIKE\n  comparison on the same daily data;",
+  "new": "- **The Q6 check's gaps (Part 7, item 8):** part A logged three queries, all on spread estimators, and no search for\n  delta_3, c's small-size setting or the Sharpe values; the part-2 result review's lane C2 found, with one query each,\n  open sources the check did not read. No cataloged trading-cost source covers 2018 to 2024, but Huang, Jorion, Lee\n  and Schwarz (FEDS 2024-080) placed $100 market orders at seven retail accounts from December 2021 to May 2023,\n  commission-free at all but one, with an average effective spread of 0.09 to 0.53 times the quoted spread by broker\n  (random stocks of every size), and Schwarz et al. (JF 2025) and Dyhrberg, Shkilko and Werner (JFE 2025) measure\n  retail execution costs; no cataloged HAR-against-GARCH(1,1) QLIKE comparison on the same daily data, but Kourtis,\n  Markellos and Symeonidis (J. Futures Markets 2016) compare HAR with GJR-GARCH(1,1) by QLIKE on 13 equity indexes at\n  1, 5 and 22 days (HAR best at one day);"
+ },
+ {
+  "id": "C2-15c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "1. The Overtoad's decisions: the Q6 values (PR-0.4), part 1's amendment candidates (a) to (c) and part 2's items (f)\n   to (l) (`tmp/reeval/l1/proposed_prereg_note.txt`), each in a logged amendment before any E5 verdict or PES value is\n   computed. The counts in Parts 5 and 6 show which of them move what.",
+  "new": "1. The Overtoad's decisions. Ruled at 2026-12-04T01:35:00Z, after this version was written\n   (`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`): PR-1.3's values bind as proposed and\n   candidates (a) to (d) are adopted, the text to change in v1.1 before any PES value or E5 verdict is computed. Still\n   open: part A's contradictions of the now-binding values (HIGH for c, the market Sharpe ratio, the 0.10 rise and\n   delta_3 at short h), each to come back as a logged amendment before any result is read against it; part 2's items\n   (f) to (l) (`tmp/reeval/l1/proposed_prereg_note.txt`); and the grading choices of Part 6 (item (h), Becker and\n   Leschinski's headline, S5 for Wolff and Echterling, the screen's granularity), which move the own-ticker and\n   market-wide counts."
+ },
+ {
+  "id": "C2-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "3. The 41 kept records never sought, then snowballing round 3 and later rounds until PR-5.6's stopping rule is met.",
+  "new": "3. The 41 kept records never sought. Ten, by their titles and the line's own screen notes, study market-return\n   predictability out of sample (Kelly and Jiang 2014; Jiang, Lee, Martin and Zhou 2019; Martin 2017; Pettenuzzo,\n   Timmermann and Valkanov 2014; Elliott, Gargano and Timmermann 2013; Li, Ng and Swaminathan 2013; Rapach, Strauss and\n   Zhou 2013; Huang, Jiang, Tu and Zhou 2015; Cooper and Priestley 2009; Cenesizoglu and Timmermann 2012), so the\n   market-wide kind's UNDETERMINED rests on coverage as much as on the screen; two bear on part A's proxy-noise question\n   (Andersen, Bollerslev and Meddahi 2004; Hansen and Lunde 2006). Then the rest of round 2: 1,535 of Welch and Goyal's\n   and 1,134 of Campbell and Thompson's citers matching their filters unscreened, no forward set from 12 retrieved\n   roots, no backward set from Welch and Goyal, Campbell and Thompson, Lehmann, Chronos and TimesFM, and the 97 records\n   part 2 coded E-PRIORITY (Part 1.2). Then snowballing round 3 and later rounds until PR-5.6's stopping rule is met."
+ },
+ {
+  "id": "C2-7b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "4. The screening gaps: wan2026collapse and huang2026pretrained, and the RQ5 gap of a HAR-against-GARCH(1,1) QLIKE\n   comparison on the same daily data.",
+  "new": "4. The screening gaps: wan2026collapse, huang2026pretrained and m6_2023; the sources Part 8 names for the Q6 check\n   (Kourtis, Markellos and Symeonidis 2016 for the HAR-against-GARCH-family QLIKE gap; Huang, Jorion, Lee and Schwarz\n   2024, Schwarz et al. 2025 and Dyhrberg, Shkilko and Werner 2025 for retail-size costs after 2018); and one code for\n   reviews (part 2 coded them E-TYPE at title level, FT-TOPIC in full text, and cataloged one, buczynski2021)."
+ },
+ {
+  "id": "C2-13a",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "| any 95% lower bound > 0 reported | note |",
+  "new": "| a reported lower_95 above 0 (bounds derived from a t: the Determinability section) | note |"
+ },
+ {
+  "id": "C2-13b",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "note = \"UNDETERMINED by PR-5.4 (no eligible source)\" if not eligible else (\"fewer than two independent groups: neither SUPPORTED nor REFUTED can hold\" if groups < 2 else \"verdict awaits SESOI_u,h\")",
+  "new": "note = \"no eligible source on this catalog (a count)\" if not eligible else (\"fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)\" if groups < 2 else \"two or more independent author groups: the verdict awaits v1.1 (PR-0.4)\")"
+ }
+]

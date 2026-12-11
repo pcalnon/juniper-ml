@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The experiment runner takes a recurrence `train.alignment` key, and stops a run whose service ignored it**
+  (juniper-recurrence#247, R3b). `util/experiments/run_experiment.py` adds `alignment` to `TRAIN_KEYS_RECURRENCE`
+  and to `_SAVE_MODEL_FLAG_MAP` (`--alignment`), so it reaches `POST /v1/train`, `POST /v1/crossval` and the
+  `save_model` CLI re-run. `previous` (the default) or `current`: which observation the LMU memory holds over each
+  interval. juniper-recurrence takes it from app 0.9.0; an older service drops a key its request model does not
+  define and answers 200 for a `previous` fit. So `_train_alignment_mismatch` compares the train response's
+  `diagnostics.alignment` (absent before 0.9.0, read as `previous`) with the config, and a mismatch stops the run
+  with exit 2 before predict or crossval run; `train_response.json` is kept. `tests/test_run_experiment.py` gains
+  `RecurrenceAlignmentTest` and a config-validation case; 5 of 5 targeted mutants of the change are killed.
+  `docs/REFERENCE.md` 0.6.102 follows.
+- **`util/ad-hoc/2026-12-07_verify_model_0_8_0_data_0_18_0_published.py`** checks the two releases the Overtoad's gates
+  published on 2026-12-07 (17:11Z): juniper-recurrence-model 0.8.0 and juniper-data 0.18.0 are on PyPI, each file's
+  sha256 equals TestPyPI's, and every file of each wheel and sdist is blob-identical to the release tag's tree; it
+  also finds each release's own change inside (the model's `alignment`; data's `[api]` floor
+  `juniper-service-core>=0.7.2` and `feature_set="log_return_range"`). `--control` runs it on model 0.7.0 and data
+  0.17.1, which must fail the content checks (they do).
 - **`util/local_main_sync.py` keeps a checkout's local `main` a mirror of `origin/main`.** On 2026-11-29 the
   primary's `main` held two commits, and `git push` was refused (GH013, pull requests only). Both would have
   deleted work since landed on `main`: a revert of the change #2701 merged, and the deletion of the handoff #2705
