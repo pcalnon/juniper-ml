@@ -1,0 +1,230 @@
+[
+ {
+  "id": "S-18a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "D4 chooses only among what these admit and loosens nothing.",
+  "new": "The Overtoad changed PR-1.3's values at 2026-12-04T07:21:04Z, after this line ran (c = 5 bp per round trip; U2's market Sharpe ratio 0.40 rising to 0.45; logged in the same file): in D4 the change touches only U1's net-of-cost rejection rates (Part D4.3, Table 5), computed at 10 bp, and changes no ruling. D4 chooses only among what these admit and loosens nothing."
+ },
+ {
+  "id": "S-2a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "**Post hoc**: the pre-registered method-level null fails every admitted route (0.38 to 0.70), because the per-fold estimation penalty is a five-draw random effect; that question is carried by replication on C1 to C3, not by one dataset's test.",
+  "new": "**Post hoc**, for the Overtoad (P2): the pre-registered method-level null fails every admitted route this line tried (0.38 to 0.70), because the per-fold estimation penalty is a five-draw random effect; the result review found an admitted route this line did not try, Bartlett lags near T with fixed-b critical values, that holds it to about 0.10 to 0.13 (Part D4.2), so the reading is a choice, and the method's generality is carried by replication on C1 to C3 either way."
+ },
+ {
+  "id": "S-14",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "16 sources, 25 identifiers, 65 excerpts",
+  "new": "16 sources, 21 identifiers, 65 excerpts"
+ },
+ {
+  "id": "S-3a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "and test whether its forecasts, with the parameter estimates kept rather than replaced by their probability limits, beat another's; their unconditional case is the test function 1 (gw-c2). That is exactly PR-1.3's U2 null.",
+  "new": "and test whether its forecasts, with the parameter estimates kept rather than replaced by their probability limits, beat another's. Their null is conditional on the information at the forecast's origin, which fixes the estimates (E[dL | F_t] = 0; for one-step forecasts the differential is then a martingale difference sequence, whose variance the sample variance estimates: gw2006's Section 3.2.1 and Theorem 1's comment 4, and Section 2.3, excerpts the result review asks to add), and test function 1 tests its unconditional implication with the estimates kept; the standard unconditional approach of Diebold and Mariano and of West is that test function with the estimates replaced by their probability limits (gw-c2, whose sentence ends 'replaced with its probability limit'). PR-1.3's U2 null is read here at that conditional, forecast level (post hoc, for the Overtoad: Part D4.9)."
+ },
+ {
+  "id": "S-11",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "A population-level DM test of West's (1996) kind is valid only for non-nested models (gw2006's Section 2.4), or when estimation is by OLS under squared-error loss, or when the forecast sample is small relative to the estimation sample (hlw2017: hlw-c7, stating West's conditions; West 1996 itself was not fetched: Part D4.9).",
+  "new": "A population-level DM test of West's (1996) kind is valid only for non-nested models (gw2006's Section 2.4), and with estimated parameters only where their estimation noise is asymptotically irrelevant: linear models estimated by OLS under squared-error loss, or a forecast sample small relative to the estimation sample (hlw2017: hlw-c7, stating West's conditions jointly; West 1996 itself was not fetched: Part D4.9)."
+ },
+ {
+  "id": "S-5a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The size checks of Part D4.7 are that calibration, at the study's sizes and fold geometry, under Diebold's reading (the per-date differential is the stationary primitive, its full dependence the test's business).",
+  "new": "The size checks of Part D4.7 are that calibration, at the study's sizes and fold geometry, on two readings of the null: the forecast level (the differential's noise given the forecasts as made, Giacomini and White's conditional null), on which the ruling rests, and the method level (the differential centered by its fold-position expectation, read as Diebold's stationary primitive), which the decision rules had named primary (Part D4.9)."
+ },
+ {
+  "id": "S-3b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "with the parameter estimates kept: Giacomini and White's unconditional test, test function 1, of the forecasts as made (gw2006: gw-c2).",
+  "new": "with the parameter estimates kept: Giacomini and White's test with test function 1 of their conditional null, the forecasts as made (gw2006, Sections 3.2.1 and 2.3; gw-c2 names the population-level case this is not)."
+ },
+ {
+  "id": "S-24",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Its inference route, lag set and critical values are R2's (Part D4.2), per horizon.",
+  "new": "Its inference route, lag set and critical values are Ruling R2's (Part D4.2: route R1), per horizon."
+ },
+ {
+  "id": "S-13b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Clark and McCracken's (2001) statistics with simulated critical values are not ruled: their limits are context-specific (gw2006's Section 2.4; cw-c6), and this line's size check is the calibration at the study's design.",
+  "new": "Clark and McCracken's (2001) statistics are not ruled: their tabulated critical values hold for one-step forecasts with conditionally homoskedastic martingale-difference disturbances, and for multistep forecasts their limits depend on the data-generating process (their own Assumption 4 and Section 3, in an open copy the result review found: Part D4.9; gw2006's Section 2.4; cw-c6, which concerns Clark and McCracken 2005a), and this line's size check is the calibration at the study's design."
+ },
+ {
+  "id": "S-5b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The ruling therefore rests on the size check under Diebold's reading (Part D4.0), with the fold-position expectation removed (the primary null), not on GW's asymptotics.",
+  "new": "The ruling therefore rests on the size check of the forecast-level series (Table 1), not on GW's asymptotics; on the method-level series (the fold-position expectation removed, the decision rules' primary null) the routes this line tried do not control size (Table 1b; Part D4.2)."
+ },
+ {
+  "id": "S-10a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Evidence strength: textbook consensus for DM with a robust standard error; one author group for the forecasts-as-made framing (peer-reviewed, Econometrica, and since standard); several independent groups for Clark-West's statistic.",
+  "new": "Evidence strength: several independent groups for DM with a robust standard error (dm1995 and diebold2015; hlw2017; ci2020; llsw2018; no textbook was fetched); one author group for the forecasts-as-made framing (peer-reviewed, Econometrica), restated by an independent group (ci2020's introduction, an excerpt the result review asks to add); one author group for Clark-West's statistic (Clark and West 2007 and Clark and McCracken 2001 share an author, so they are not independent under PR-5.3)."
+ },
+ {
+  "id": "S-4a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "(each fold's rows counted from its own first eval row, so B is a little above T/h)",
+  "new": "(each fold's rows counted from its own first eval row, so B is a little above T/h; at every h of 2 or more this counts four blocks, the last of folds 0 to 3, whose targets share 1 to 62 sessions with the next fold's first block, h - 1 of h at h 21, 42 and 63. PR-1.2e asks for non-overlapping samples, and blocks wholly inside each fold's eval span number 19 at h 63, PR-1.2a's count; L5 uses those, and the result review measured R1 on them at 0.033 to 0.050 at h 21 to 63, against 0.050 to 0.070 with the boundary blocks)"
+ },
+ {
+  "id": "S-8a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The decision rules (DR-2 at h 5 and 10, DR-3 elsewhere) select R1 at every horizon on the forecast-level null:",
+  "new": "The decision rules (DR-2 at h 5 and 10, DR-3 elsewhere) select R1 at every horizon on the forecast-level null, among R1 and R2 at L_A and L_B (R3, PR-3.1's bootstrap, was not computed on this series):"
+ },
+ {
+  "id": "S-19",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "a truncation bias the fixed-b critical values do not correct: they account for the estimator's randomness, not its bias (kv2005: kv-c1, kv-c2; llsw2018: llsw-c7).",
+  "new": "a truncation bias (this line's derivation: for an equal-weight h-overlapping sum the relative bias is (h^2 - 1) / (3 h (L + 1))) that the fixed-b critical values, derived for dependence short relative to b T, do not correct; the cited sources support only that distortions grow with persistence and fall with the bandwidth (kv2005: kv-c1, kv-c2; llsw2018: llsw-c7)."
+ },
+ {
+  "id": "S-2b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "- **The method level, read as pre-registered, fails every route** (Table 1b",
+  "new": "- **The method level, read as pre-registered, fails every route this line tried** (Table 1b"
+ },
+ {
+  "id": "S-2c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "in most samples it falls below its expectation, and no within-sample variance estimate sees five draws. Every admitted route then rejects at 0.38 to 0.70 in the worst cell",
+  "new": "in most samples it falls below its expectation, and a variance estimate with a short window does not see five draws. Every admitted route this line tried then rejects at 0.38 to 0.70 in the worst cell"
+ },
+ {
+  "id": "S-2d",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "So the method-level question (does this forecasting method, re-fitted on new data, beat the train mean?) is not testable from one dataset's five expanding folds by any admitted route; the pre-registration's replication rule (two of C1 to C3: PR-1.3) is what carries it.",
+  "new": "The result review (lane S, finding S-2) re-simulated this null with Bartlett lags far beyond L_B, which PR-1.2e admits (any lag of at least 2h with fixed-b critical values; kv2005's Table I gives them to b = 1): at b = 1 (lag T - 1, critical value 3.764) the worst cell over the four designs and both readouts is 0.095 to 0.128 per horizon, so by DR-3 the method-level question (does this forecasting method, re-fitted on new data, beat the train mean?) has an admitted route with a residual distortion of about 0.1, at some cost in power. Which reading U2 takes is the Overtoad's choice (P2); the pre-registration's replication rule (two of C1 to C3: PR-1.3) carries the method's generality either way."
+ },
+ {
+  "id": "S-9a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "several independent groups for fixed-b inference and for the non-overlapping-samples route's exactness;",
+  "new": "several independent groups for fixed-b inference (kv2005, llsw2018, ci2020); no fetched source addresses the non-overlapping-samples route, whose standing is PR-1.2e's admission and this line's size check (Student t on B - 1 is exact only for independent normal blocks);"
+ },
+ {
+  "id": "S-4b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The blocks do not overlap by construction, so the route is R1 at every horizon and no HAC is needed:",
+  "new": "Taken wholly inside each fold's eval span the blocks do not overlap (as built for Tables 5 and 5b, each fold's last block shares sessions with the next fold's first block at h of 2 or more: Part D4.2), so the route is R1 at every horizon and no HAC is needed:"
+ },
+ {
+  "id": "S-18b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "even net of c = 10 bp, where costs make the null interior, it reaches 0.28.",
+  "new": "even net of c = 10 bp (the value when this line ran; at the 5 bp the Overtoad set at 2026-12-04T07:21:04Z these rates, not recomputed, lie between the 10 bp and gross values), where costs make the null interior, it reaches 0.28."
+ },
+ {
+  "id": "S-6a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "so the book's mean demeaned return carries a term whose sign is random per sample, coherent across a book through the common factor, and invisible to the t test's standard error.",
+  "new": "so the book's mean demeaned return carries a term whose sign is random per sample for this line's randomly fitted readouts, coherent across a book through the common factor, and invisible to the t test's standard error; for a forecast that leans against recent in-fold returns, as the study's reversal-signed development folds did, the term is systematically positive (the result review's check: a no-skill reversal rule passes at 0.12 to 0.19 for one ticker and 0.31 to 0.55 for the twenty-ticker book at h 21 to 63)."
+ },
+ {
+  "id": "S-6c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "and 0.037 to 0.056 when each block is demeaned by the mean of the fold's later blocks, which no position taken before them can depend on.",
+  "new": "and 0.037 to 0.056 when each block is demeaned by the mean of the fold's later blocks, which no position taken before them can depend on (the light readout only, gross of costs, at zero drift, on the overlapping blocks of Part D4.2)."
+ },
+ {
+  "id": "S-1+S-6b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "which removes a constant drift in expectation and charges a constant position zero in expectation rather than exactly. Until an amendment, a U1 verdict computed on PR-1.3's statistic is reported with this measured distortion and decides nothing.",
+  "new": "which removes a constant drift in expectation on every block but the fold's last, whose raw return keeps it (a constant position earns the drift there in expectation; the result review found the test conservative for a constant long position at an 8% a year drift, 0.000 to 0.048, and dropping each fold's last block an option, 0.044 to 0.056 on a reversal-leaning forecast), and charges a constant position zero only in expectation; before the Overtoad is asked it is size-checked on both readouts, under a drift, on non-overlapping blocks. Until the Overtoad rules on it, PR-1.3's statistic remains U1's pre-registered verdict, which D4 cannot set aside: D4 asks for that ruling before L5's pre-registration is frozen, and any U1 verdict computed on PR-1.3's statistic is reported with this measured distortion beside it."
+ },
+ {
+  "id": "S-9b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "A t test on non-overlapping returns: textbook consensus.",
+  "new": "A t test on non-overlapping returns: no source was fetched for it; its standing is PR-1.3's and PR-1.2e's admission and this line's size check."
+ },
+ {
+  "id": "S-10b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "several independent groups for the robust losses.",
+  "new": "one author group for the robust losses among the fetched sources (Patton 2011, who credits Hansen and Lunde 2006 with the sufficient condition and Meddahi 2001 with the regression result; neither was fetched)."
+ },
+ {
+  "id": "S-10c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the R2-versus-economic-value disagreement itself is textbook (the plan's Part 1.3).",
+  "new": "the R2-versus-economic-value disagreement itself is stated in the plan's Part 1.3 (no textbook was fetched)."
+ },
+ {
+  "id": "S-20",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "(P = T at fold 0: the plan's Part 6, RQ7), Nagel's regime;",
+  "new": "(P = T at fold 0: the plan's Part 6, RQ7), the edge of Nagel's regime (his result is stated for P >> T: nagel-c1; in later folds P < T);"
+ },
+ {
+  "id": "S-8b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the bootstrap machinery's size on a return differential is R3's route in Table 1, and",
+  "new": "the bootstrap machinery's size on a return differential was not computed on the forecast-level series (Table 1's R3 column is empty), and where it was computed it is not SIZE-OK at any horizon (Table 3, the Clark-West series: 0.087 to 0.126; Table 1b, the method level: 0.55 to 0.57), so"
+ },
+ {
+  "id": "S-2e",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "| U2, method level (pre-registered primary) | any admitted route | 0.38 to 0.70 (Table 1b) | DR-3 at every h: no usable test |",
+  "new": "| U2, method level (pre-registered primary) | every admitted route this line tried | 0.38 to 0.70 (Table 1b); R2 at b = 1, untried here: 0.095 to 0.128 (the result review) | DR-3 among the routes tried: no usable test; R2 at b near 1 would be DR-3's choice |"
+ },
+ {
+  "id": "S-7",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Recommended: no admitted route was more robust than R1 in these designs, so a comparison whose configuration fails the calibration is reported against the calibrated critical value (the 95% quantile of the statistic over the calibration's own resamples), never the nominal one, and the failure is listed.",
+  "new": "Recommended: a comparison whose configuration fails the calibration at the ruled route is tried on the other admitted routes (PR-1.2e) and reported on one that passes there; where none passes, the failure is listed and the comparison decides nothing at that horizon. A calibrated critical value (the 95% quantile of the statistic over the calibration's own resamples) is not among PR-1.2e's routes on an overlapping target and would need the Overtoad's amendment."
+ },
+ {
+  "id": "S-16b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "with HC1 the variance.",
+  "new": "with HC1 the variance at h 1 (heteroskedasticity-consistent with no lag, consistent for a martingale-difference score) and an admitted HAC route at h > 1 (PR-1.2e), since the ratified E7 row reads \"HAC-estimated\" coefficients."
+ },
+ {
+  "id": "S-16a+S-16c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "8. **Whether the model confidence set is reported, and on which sets** (R4: it decides nothing either way).",
+  "new": "8. **Which sets the model confidence set is reported on** (R4: at h 1 only, deciding nothing).\n9. **U2's reading** (P2, post hoc), ratified by the Overtoad or replaced, and its consequence: at the forecast level every U2 verdict, U2's equivalence bound for an absence claim (PR-1.3), T1.2's floor under the ruled test and PR-3.1's date-block intervals (the factorial's included) are conditional on the fitted forecasts, and the method's generality rests on replication; at the method level, the residual distortion of R2 at b near 1.\n10. **U1's statistic**, pending the Overtoad's ruling on the proposed amendment (Part D4.3), and U1's handling until then.\n11. **R1's blocks** (and U1's): those wholly inside each fold's eval span (Part D4.2).\n12. **The SESOI values** (Part 9's first item) at the values the Overtoad set at 2026-12-04T07:21:04Z (c = 5 bp; U2's market Sharpe ratio 0.40 rising to 0.45), every one among T1.2's levels; and T1.3's Monte Carlo design and the stopping rule, which Part 9 names beside T1.2's.\n13. **The negative control** (the plan's Part 10): its pass rate read against the ruled route's measured residual size."
+ },
+ {
+  "id": "S-12",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "their correction enters through two later papers that state it (hlw2017: hlw-c5, hlw-c6, two of its three authors; ci2020: ci-c5).",
+  "new": "their correction enters through hlw2017, which states it (hlw-c5, hlw-c6; two of its three authors), and ci2020 names it in a sentence not yet excerpted (\"the modified statistic and critical value proposed by Harvey et al. (1997)\"); ci-c5 states only DM's small-sample distortion."
+ },
+ {
+  "id": "S-13a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Clark and McCracken (2001): the Federal Reserve Bank of Kansas City's copy timed out three times; its result enters through cw2007 (cw-c2, cw-c6, cw-c7) and gw2006.",
+  "new": "Clark and McCracken (2001): the Federal Reserve Bank of Kansas City's copy timed out three times, but the result review found the same working paper (Research Working Paper 99-11, October 1999) openly archived at http://fmwww.bc.edu/RePEc/es2000/0319.pdf; until it is fetched under the claim discipline its result enters through cw2007 (cw-c2, cw-c7) and gw2006, and cw-c6 concerns Clark and McCracken (2005a)."
+ },
+ {
+  "id": "S-15",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the method-level route's residual size (typed as 0.38 to 0.60; it is 0.38 to 0.57)",
+  "new": "the residual size of the route DR-3 would select at the method level among those tried (R3 at h <= 10, R2 at L_B at h >= 21; typed as 0.38 to 0.60; it is 0.38 to 0.57, while every route tried spans 0.38 to 0.70)"
+ },
+ {
+  "id": "S-17",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "both are timestamped and hashed in `tmp/reeval/l2/LOG.md`.",
+  "new": "both are timestamped and hashed in `tmp/reeval/l2/LOG.md`.\n- **Departures the result review found undisclosed.** The forecast-level ruling reverses DR-10's last sentence (\"The noise-only series (forecasts held as made) is reported beside and decides nothing\") and the decision rules' naming of the centered differential as \"Diebold-Mariano and Giacomini-White's reading\"; R3 was not computed on the forecast-level series, so DR-2 and DR-3 chose there among R1 and R2 only; Bartlett lags beyond L_B (b up to 1, admitted by PR-1.2e) were not tried at the method level; the brief asked for a size check at each horizon of the grid, and E7's covers h 1 to 5 on the one-ticker designs; the U1 probe covers the light readout, gross of costs, at zero drift; and the L1 catalog this line read had sha256 `eb71a919...` (the catalog's `l1_catalogue` record), neither the committed version nor the copy frozen for review, whose nine cited claims are identical and verified."
+ },
+ {
+  "id": "S-2f+S-3c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The decision rules had named the method-level reading primary; on it no admitted route is usable (Table 1b), so the ruling applies the same rules (DR-1 to DR-3, DR-10) to the forecast-level series, the reading PR-1.3's own words give",
+  "new": "The decision rules had named the method-level reading primary, and DR-10 had said the forecast-level series \"is reported beside and decides nothing\"; on the method level no admitted route this line tried is usable (Table 1b; the result review found one it did not try: Part D4.2), so the ruling applies DR-1 to DR-3 and DR-10's readout rule to the forecast-level series instead, reversing DR-10's last sentence. It goes to the Overtoad as P2: it is the reading Giacomini and White's conditional null gives (Part D4.0) and the reading PR-1.3's own words give"
+ },
+ {
+  "id": "S-2g",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "A reviewer who reads PR-1.3 at the method level should conclude that no admitted route tests it at the study's design.",
+  "new": "A reviewer who reads PR-1.3 at the method level should conclude that the routes this line tried do not test it at the study's design, and that R2 at b near 1 (untried here) does, with a residual of about 0.1."
+ }
+]

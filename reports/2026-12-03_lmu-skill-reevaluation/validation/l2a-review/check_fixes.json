@@ -1,0 +1,170 @@
+[
+ {
+  "id": "L2C-1a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "whether the method beats the train mean on new data rests on PR-1.3's replication rule (two of C1 to C3).",
+  "new": "whether the method, re-fitted on new data, beats the train mean in expectation is not tested: when it does not (option 2's null), these same routes still reject in its favor on one dataset at 0.55 to 0.70 with one ticker on the light readout, the one the decision rules liken to the study's low-penalty linear readouts (0.21 to 0.36 on the five- and twenty-ticker books, 0.06 to 0.15 on the heavy readout: Table 1b's \"R2 at L_2h\" (h 1) and \"R1\" columns, per design in Table 4's method-level column), because a noisy readout's forecasts as made beat the train mean in most samples while rare estimation blow-ups make it lose on average. PR-1.3's replication rule (two of C1 to C3) does not repair this (two of three independent datasets would pass such a one-ticker method at 0.57 to 0.79; C1 and C2 share dates): it shows that the method's forecasts typically beat the train mean, not that the method does in expectation."
+ },
+ {
+  "id": "L2C-1b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "its routes hold size near nominal on every readout and horizon, where option 2's best admitted route stays at 0.07 to 0.12 and the decision rules' own choice at 0.38 to 0.57; and the question option 2 asks is the one PR-1.3's replication rule exists to answer.",
+  "new": "its routes hold size near nominal on every readout and horizon on its own null, where option 2's best admitted route stays at 0.07 to 0.12 on option 2's null and the decision rules' own choice at 0.38 to 0.57. Its cost is that option 2's question is left untested, replication included (above). The b = 1 route also holds 0.049 to 0.063 on option 1's null (Table 1c), so it could serve either reading, at some cost in power (its smallest 0.81 to 0.85 against 0.82 to 0.90 for option 1's routes) and in size at h 42 and 63 (0.058 and 0.063); adopting it would be a post hoc choice of route."
+ },
+ {
+  "id": "L2C-1c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Either way the method's generality is carried by replication on C1 to C3.",
+  "new": "At the forecast level the method's generality is not tested: replication on C1 to C3 shows that its forecasts typically beat the train mean, not that it does in expectation (P2)."
+ },
+ {
+  "id": "L2C-1d",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the pre-registration's replication rule (two of C1 to C3: PR-1.3) carries the method's generality either way.",
+  "new": "at the forecast level the pre-registration's replication rule (two of C1 to C3: PR-1.3) shows only that the method's forecasts typically beat the train mean (the forecast level's ruled routes reject in favor of a method at this null on one dataset at 0.55 to 0.70 with one ticker on the light readout: Table 4's method-level column), while at the method level it lowers the b = 1 route's residual for a replicated claim."
+ },
+ {
+  "id": "L2C-1e",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "and the method's generality rests on replication",
+  "new": "and the method's generality is not tested (replication shows only that its forecasts typically beat the train mean)"
+ },
+ {
+  "id": "L2C-3",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "losing some power at long horizons.",
+  "new": "losing some power; and its later-block means, taken over the few blocks left near a fold's end, add noise: on the same positions its standard error is 1.02 to 1.06 times PR-1.3's at h 1 to 5, 1.11 at h 10, 1.22 at h 21, 1.42 to 1.46 at h 42 and 1.65 to 1.73 at h 63, so an effect must be that much larger for the same power (measured on run A's raw records by the fidelity check of 2026-12-05)."
+ },
+ {
+  "id": "L2C-3b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "It costs one block per fold (B 1,260 at h 1, 14 at h 63) and with it some power at long horizons.",
+  "new": "It costs one block per fold (B 1,260 at h 1, 14 at h 63) and, through the noise of later-block means over few blocks, power at long horizons: on the same positions its standard error is 1.22 times PR-1.3's at h 21, about 1.45 at h 42 and about 1.7 at h 63."
+ },
+ {
+  "id": "L2C-4",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "It changes PR-1.3's U1 metric (a new pre-registration version, PR-0.5) and scores one block per fold fewer (B 1,260 instead of 1,265 at h 1, 14 instead of 19 at h 63), ",
+  "new": "It changes PR-1.3's U1 metric (a new pre-registration version, PR-0.5) and with it what U1 credits when there is skill: timing against a predictable average of earlier positions, not against the fold's average position (lane R's finding R-4 (d)). It scores one block per fold fewer (B 1,260 instead of 1,265 at h 1, 14 instead of 19 at h 63), "
+ },
+ {
+  "id": "L2C-5",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "option 1 lets a nominal 5% U1 claim be a 6% to 29% claim",
+  "new": "option 1 lets a nominal 5% U1 test on one dataset reject at 6% to 29%"
+ },
+ {
+  "id": "L2C-6",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "at 0.043 to 0.065 (the largest on the twenty-ticker book at h 63, from 14 blocks).",
+  "new": "at 0.043 to 0.065 (two of its 32 cells above DR-1's bound: 0.0615 and 0.065 on the twenty-ticker book at h 42 and 63, from 24 and 14 blocks)."
+ },
+ {
+  "id": "L2C-7",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Every U2 verdict would carry this residual size, and adopting the b = 1 route is itself a post hoc choice of route.",
+  "new": "Every U2 test on one dataset would carry this residual size (PR-1.3's replication rule lowers it for a replicated claim), and adopting the b = 1 route is itself a post hoc choice of route. Under this option PR-3.1's date-block bootstrap, which the pre-registration fixes, rejects at 0.55 to 0.57 on the method-level differential (Table 1b's R3 column; 0.080 to 0.152 at the forecast level, Table 1), with no admitted alternative for it, and A.6's `dm_t` at h > 1, which follows U2's route (D4-R6) and which PR-3.9 reads for E4's floor and N8's flips, moves with the answer."
+ },
+ {
+  "id": "L2C-8",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "where none passes, the failure is listed and the comparison decides nothing at that horizon.",
+  "new": "where none passes, the failure is listed and the verdict is reported with that configuration's measured size beside it, as U1's is (Part D4.3); setting a pre-registered verdict aside at that horizon would need the Overtoad's amendment (PR-0.5)."
+ },
+ {
+  "id": "L2C-9a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The Giacomini-White reading of DM is the one whose null is the pre-registered one",
+  "new": "A reading of DM that keeps the parameter estimates (either level P2 offers; Giacomini and White's own null is the conditional one, P2's option 1) is the one whose null can be the pre-registered one"
+ },
+ {
+  "id": "L2C-9b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "named the method level primary and said",
+  "new": "named the method level primary, calling it \"Diebold-Mariano and Giacomini-White's reading\" (the result review's finding S-3 found Giacomini and White's own null to be the conditional one), and said"
+ },
+ {
+  "id": "L2C-9c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "it is the reading PR-1.3's own words give and Giacomini and White's own null;",
+  "new": "it is the reading PR-1.3's own words give and Giacomini and White's own null (their theorem needs a finite estimation window and excludes the study's expanding folds, gw-c1, so the sizes above, not their asymptotics, carry it);"
+ },
+ {
+  "id": "L2C-10",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the full grids are Tables 10 and 11 of `reports/2026-12-03_lmu-skill-reevaluation/l2/size_tables.md`.",
+  "new": "the full grids are Tables 10 and 11 of `reports/2026-12-03_lmu-skill-reevaluation/l2/size_tables.md`. PR-n.n are rules of the Phase-1 pre-registration (`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, v1.0), DR-n this line's decision rules, written before any simulation ran (`reports/2026-12-03_lmu-skill-reevaluation/l2/d4_decision_rules.md`), and \"the plan\" is `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md`. P1's sizes are at the gross no-skill boundary: positions with no skill, before costs, the least favorable point of U1's null; net of c = 5 bp, where costs make the null interior, option 1 still rejects at 0.05 to 0.28 and option 2 at 0.021 to 0.056 (its net statistic leaves the change into each fold's last block uncharged). Power is read at the line's local alternative, a mean shift of 2.487 standard deviations of each series' numerator across repetitions (an oracle z test's 80% point), so powers on different series are not comparable."
+ },
+ {
+  "id": "L2C-11",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "re-ran U3's two runs and extended the fixed-b table to b = 1: about 1.7 CPU-hours, at most four worker processes.",
+  "new": "re-ran U3's two runs and extended the fixed-b table to b = 1: about 1.7 CPU-hours, at most four worker processes. One scratch text edit of the pass ran under the host's `python3`, not the pinned interpreter (no repository module was loaded; a scratch file only: `editor_record.txt`, section 7)."
+ },
+ {
+  "id": "L2C-12a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "passes at 0.072 (h 1) rising to 0.581 (h 63) on the twenty-ticker book",
+  "new": "passes at 0.071 (h 1) rising to 0.581 (h 63) on the twenty-ticker book"
+ },
+ {
+  "id": "L2C-12b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "to 0.143 to 0.288 (5 bp), the figures lane R's re-run found",
+  "new": "to 0.142 to 0.287 (5 bp; pooled 0.1425 to 0.2875), the figures lane R's re-run found"
+ },
+ {
+  "id": "L2C-13",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "U1 is the one-sided t (on B - 1 blocks)",
+  "new": "U1 is the one-sided t (B blocks, Student t on B - 1 degrees of freedom)"
+ },
+ {
+  "id": "L2C-14",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "of Giacomini and White's kind)\".",
+  "new": "of Giacomini and White's kind; ...)\"."
+ },
+ {
+  "id": "L2C-15a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "DR-1's bound for an acceptable size 0.057 and 0.060",
+  "new": "DR-1's bound for an acceptable size 0.0569 and 0.0597"
+ },
+ {
+  "id": "L2C-15b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Three of the 64 cells exceed DR-1's bound (0.062, 0.0605 and 0.0585).",
+  "new": "Three of the 64 cells exceed DR-1's bound: 0.062 and 0.0605 (the twenty-ticker light readout at h 5 and 2, against 0.0597; the table prints the second as 0.060) and 0.0585 (the one-ticker heavy readout at h 5, look-back 64, against 0.0569)."
+ },
+ {
+  "id": "L2C-16",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "so those assignments are fragile",
+  "new": "so those assignments are fragile, as are the DR-2 labels at h 3 and 5, whose worst cells (0.0555 and 0.056) lie 0.4 and 0.25 SE under that bound; the route, R1 at h 2 to 63, depends on neither"
+ },
+ {
+  "id": "L2C-17a",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "Clark and McCracken 2001 already found the limits to depend on the data-generating process",
+  "new": "Clark and McCracken 2001 already gave no results because the limits appear to depend on the data-generating process"
+ },
+ {
+  "id": "L2C-17b",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "for multistep forecasts their limits depend on the data-generating process",
+  "new": "for multistep forecasts their limits appear to depend on the data-generating process"
+ },
+ {
+  "id": "L2C-17c",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "the twenty-ticker book's light readout the worst",
+  "new": "the twenty-ticker book's light readout the worst (the five-ticker book's at h 42)"
+ },
+ {
+  "id": "L2C-18",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "and 0.107 to 0.143 (lane R) for this route on their own seeds.",
+  "new": "and 0.107 to 0.143 (lane R, with its own simulated critical values, which lie below 3.764 near b = 1) for the b = 1 route on their own seeds."
+ }
+]
