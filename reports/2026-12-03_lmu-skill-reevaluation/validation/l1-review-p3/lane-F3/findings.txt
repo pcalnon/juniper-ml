@@ -1,0 +1,187 @@
+LANE F3 -- result review of line L1, part 3 (raw re-fetch from identifiers alone). Written 2026-12-08, 01:09-01:46Z.
+Reviewer: lane F3. Everything below was re-derived from bytes this lane fetched itself (tmp/reeval-l1-review-p3/lane-F3/raw/,
+prov/), never from tmp/reeval/l1/raw/. User-Agent lit-review/1.0; >= 3.5 s per host, 6.5 s for arXiv (scripts/f3.py).
+
+SCOPE AND WHAT WAS RE-DERIVED (scripts/f3.py plan; worklist.json)
+- (b) the 7 new sources with a counted effect (determinability.json or pr54_by_h): chen2026lookahead, fang2026csihf,
+  jlmz2019, kj2014, martin2017, oaw3003243649, oaw3015751288.
+- (a) the 19 existing sources whose numbers part 3 regraded (Bonferroni k, (h) arithmetic, (O1) flags) or that are counted:
+  babiak2026 becker2018 dehkordi2026 fieberg2022 fk2018 gkx2020 gpz2025 kmz2024 kp2013 lehmann1990 llt2026 mandal2026
+  mw2019 nrtz2014 rahimikia2025 rrz2016 stockgpt2024 we2023 wg2008; and the 33 new sources with a numeric effect.
+- (c) a random third of the other 54 new sources: random.Random(20261208).sample(sorted(others), 18) = abm2005
+  bollerslev2018risk chang2026debate dehaan2026tfm feng2018deep ht2012 jheng2026 kronos2026 liu2026agents lmuformer2024
+  marconi2026 mehrabian2025 oaw4367692654 oaw7201884821 park2026joint prisma2020 rahimi2007 yan2025hstmamba. Done in full.
+- Beyond the brief (group x_extra, scripts/f3_extend.py): the existing entries whose v1.1 screen decides an
+  E5/PES-bearing effect's eligibility (ct2008, fsc2011, kdh2017) and those part 3 screened for the first time or gave new
+  ruling-(i) evidence (m6_2023, huang2026pretrained, wan2026collapse, timesfm2024, brini2026, goel2025rv): 9 more.
+- Results (out/check_all.json, out/check_all.txt): 86 sources, 85 re-fetched (lns2013 not: F3-6); 82 byte-identical to
+  the catalog's raw_sha256, 3 not (EconStor: F3-7). Identifiers: 97 DOI/arXiv ids resolved through Crossref and the arXiv
+  API, all MATCH on title, first author and year; 3 sources without either (becker2018, ht2012, rahimi2007) pass their
+  recorded first_page_check on page 1 of the lane's extraction. arXiv versions: the catalog's stated version equals the
+  API's latest for all 31 arXiv sources in (a) to (c), and the page-1 stamp for the 29 that print one
+  (out/arxiv_versions.json). Routes: every non-arXiv route
+  is an OpenAlex location of the DOI except the WP/author/repository copies listed in out/openalex_routes.json.
+- Excerpts: 825 excerpts and table-cell strings (every dict carrying an excerpt anywhere in each entry, not only the
+  line's iterator; scripts/f3_uncovered.py found no excerpt outside the line's iterator) occur, whitespace-normalized, on
+  their stated pages of the lane's own pdftotext extraction (825 ON PAGE, all in plain mode, none over 50 words; 742 of
+  them in the brief's groups (a) to (c)).
+- Numbers (scripts/f3_numbers.py, f3_medians.py, out/numbers.json): every mapped R2 recomputed from the metric
+  (as reported; rho|rho|; 2 sin(pi rs/6) signed; sin(pi(p - p0)) signed; (h) 1 - MSE/MSE and 1 - (RMSE/RMSE)^2); every
+  value found in its verified excerpt or table cells, or its median recomputed from the cells on the table page (chen
+  med5, becker median6, mandal (h) median5, wg2008 (h) median15 incl. the kitchen-sink and ms rows, gwz2024 medians 37/5/7,
+  egt2013 median12, kang med8, messmer large/all med8, lai att median9, jalali full17, pallavi med4, upadhyay median2);
+  classes recomputed from horizon factors and universe types (no difference); Bonferroni k for the counted
+  headlines (becker 6 = Table 3's six classifiers; Lee 4 = technical/fundamental x dropout/BN; chen 5 = Table 2's five
+  PIT models) and PR-5.4's bound (becker t 2.14 > z 1.645 unwidened, < z 2.394 at k = 6) all match. Author identity for
+  the counted sources checked on page 1 (Xiumin vs Ian Martin, Fuwei vs Hao Jiang, Joshua vs Sang Il Lee kept apart):
+  the 7 effects / 5 groups at market-wide h 21-42 reproduce (scripts/f3_wang_h.py, "as built"). A P3-3 sweep of every
+  in-scope source with an unmapped effect (scripts/f3_h_sweep.py, out/h_sweep.txt) finds a historical-mean benchmark
+  beside a squared loss only in wang2026sector (F3-1). Also recomputed: hja-median92-r2hm-m from Table 5's 46 rows
+  (scripts/f3_hja_median.py: median -0.159%, middle pair -0.160/-0.158, 36 positive: all as cataloged) and
+  ptv-constrained-median32-m (scripts/f3_ptv_median.py: 32 values on page 54, median 0.165%, column means 0.19%/0.18%
+  as printed). Not recomputed: ptv-constrained-median30-q (30 quarterly cells; screen FAIL, no count).
+- (e) Mutation test of part 3's edited verify script (scripts/f3_mutation_setup.py, f3_mutation_run.bash; mut/results.txt):
+  copies of util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py (sha256 d6d1443a...) and its common module (5eb0f391...)
+  pointed at lane directories and the lane's own fetches; 3 controls (kj2014: two DOIs; chen2026lookahead: arXiv;
+  becker2018: URL + first_page_check) PASS with 0 FAIL; all 21 mutants FAIL as they should: a corrupted excerpt in an
+  effect, in screen_v11 S3, in a screen_v11 unit's S1 and in screen_part2_per_source; a wrong year (DOI, arXiv, URL
+  identifier, first_page_check date); a wrong first author (DOI, arXiv, URL identifier, first_page_check); a true
+  excerpt on a wrong page. No finding.
+
+F3-1
+SEVERITY: MAJOR
+LOCATION: catalog entry wang2026sector (tmp/reeval/l1/cat/p3s1_wang2026sector.json; catalogue.json effects
+  wang-lasso-r2zero-1d and wang-lasso-r2zero-22d, their o1_basis); determinability.json pes_by_h_kind 1|, 2|, 3|, 10|,
+  21|, 42|, 63|market-wide; effects_tables.md; regrade_part3.json; the note (v0.7) lines 13-14, the Part 5 table rows
+  for market-wide h 1 to 63 (lines 1127-1132), the "Market-wide, h 10 to 63" and "h 1 to 3" bullets (lines 1137-1150),
+  and Part 9's sentence on the unmapped sector-ETF R2 (lines 1663-1665); tmp/reeval/l1/proposed_prereg_note.txt (p3-g).
+DEFECT: Table 2 of Wang (2026) (page 6) prints, for every model and for the historical mean on the same pooled rows,
+  the out-of-sample RMSE at h = 1, 5 and 22. P3-3 (protocol_part3.md) maps exactly this: "for the model and for the
+  historical mean on the SAME rows ... their root mean squared errors ... (with RMSE, 1 - (RMSE_model / RMSE_mean)^2)".
+  Part 3 left both effects unmapped as R2 against a zero forecast; the 1-day effect's o1_basis says the source "reports
+  the historical mean only as indistinguishable from the zero forecast", which is false (Table 2: historical mean RMSE
+  1.1305, R2 against zero 0.0013, larger than LASSO's 0.0011); for the 22-day effect P3-S1 asked whether the ratio of the
+  two R2 against zero qualifies and P3-A recorded it as a rule gap (p3-g), but no rule change is needed: the RMSEs are
+  printed. The source's 5-day row (Table 2) has no effect at all. Once mapped, the (screen PASS, unit u1) effects are
+  eligible and change part 3's headline counts: market-wide h 1 and 2 go from UNDETERMINED to determinable at class 2
+  (becker2018 class 0, fang2026csihf 2, wang2026sector 2: 3 effects, 3 groups), h 3 to determinable at class 3 (becker
+  2, fang 3, wang 3), and h 10, 21, 42 carry 8 effects from 6 groups (states unchanged); h 63 unchanged (wang class 3).
+  PR-5.4 is unaffected (class 2). No PES value is implied.
+EVIDENCE: lane fetch raw/wang2026sector/source.pdf sha256 71250e7b0b99f8bbdc67496c096a2b3b9cfc2a2682e21069cd404deb20629bab
+  (= the catalog's raw bytes); Table 2 cells (page 6, printed): h1 Historical mean 1.1305, ARIMA 1.1537, LASSO 1.1306,
+  XGBoost 1.1470; h5 2.4292, 2.4318, 2.4300, 2.4848; h22 4.5387, 4.5308, 4.4973, 4.8095. scripts/f3_wang_h.py (output in
+  out/wang_h_recount.json): LASSO R2 vs historical mean h1 -0.000177 (rounding range -0.000354 to 0.000000), h5 -0.000659
+  (-0.000741 to -0.000576), h22 +0.018160 (0.018116 to 0.018203); cross-check from the printed R2 against zero
+  1 - (1 - R2_lasso)/(1 - R2_hm): -0.000200, -0.000605, +0.018134. The recount reproduces the built states first
+  ("as built" rows), then: 1|market-wide class 2 (3 effects, 3 groups), 2| class 2 (3, 3), 3| class 3 (3, 3), 10| class 3
+  (8, 6), 21| and 42| class 2 (8, 6), 63| class 2 (4, 3).
+FIX: In the cat file, for each effect set metric "oos_r2_vs_hist_mean", value = the (h) R2 (-0.000177 at 1 day,
+  0.018160 at 22 days), "computed_from_reported": true, "h_arithmetic": {"loss": "RMSE", "model": 1.1306 / 4.4973,
+  "mean": 1.1305 / 4.5387, "rows": "Table 2: the same pooled expanding-window test rows of the eleven sector ETFs at
+  this h", "locator": "Table 2 (page 6)"}, table_cells with the two printed rows (fillpages), and drop o1_lower_bound /
+  o1_basis (an (h) value is not an (O1) bound); add a 5-day effect (model 2.4300, mean 2.4292; class 2 at h 3, 5, 10,
+  class 3 at h 2) to unit u1; keep the LASSO headline and its g fields. Rebuild; re-run verify; re-state the counts in the
+  note (fixes.json F3-1a to F3-1i give the text for the 1d + 22d mapping; with the 5-day effect the h 3 and h 10 rows
+  list wang2026sector at class 2 and h 5 gains 1 effect, states unchanged) and in AGENT_REPORT_P3.txt; withdraw p3-g
+  for this source (or keep it as a general rule question, noting wang does not need it).
+
+F3-2
+SEVERITY: MAJOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py map_effect (lines 209-220); catalogue.json and effects_tables.md
+  for kh-hit-combined-d (kharitonov2026news), pal-med4-hitp0-1d (pallavi2022sp500), upa-h9-holdout-ic-d (upadhyay2026);
+  the note's claim (Part 5, line ~1226) that the counts use "a signed mapping (rulings (a) and (b))".
+DEFECT: v1.1 PR-2.3 (ruling (a) of 2026-12-04T01:35:00Z): "A mapped correlation keeps its sign: its square takes the
+  correlation's sign". The build computes value**2 and rho**2 unsigned for Pearson ICs, rank ICs and hit rates, so the
+  three part-3 effects with a negative correlation carry a POSITIVE mapped R2: kh-hit-combined-d rho -0.030155 -> r2
+  +0.000909 (should be -0.000909; accuracy 0.5080 against the majority rule's 0.5176); pal-med4-hitp0-1d rho -0.084565 ->
+  +0.007151 (should be -0.007151; median 50.005% against the always-up 52.7%); upa-h9-holdout-ic-d rank IC -0.008 ->
+  +0.0000702 (should be -0.0000702). No count moves today (the first two fail the screen, the third is not its source's
+  counted effect), but effects_tables.md prints negative skill as positive, pallavi's is the counted effect of its
+  source for own-ticker h 1 to 3 (it would enter class 0 as the cell's largest positive effect if its screen changed),
+  and L5's PES median would read these values.
+EVIDENCE: scripts/f3_numbers.py (out/numbers.json: "DIFF (catalog 0.0009093..., recomputed -0.0009093...)" and the two
+  others); the cells verified on their pages in the lane's extractions: kharitonov p. 8 ("The majority rule achieves
+  0.5176 accuracy ... the combined model 0.5080"; sha256 176e128e...); pallavi p. 10 (52.7 percent; learner accuracies
+  49.92, 50.09, 49.82, 50.17 in the extraction; sha256 709d18bd...); upadhyay p. 15 ("Hold-out NQ IC -0.008"; sha256
+  ba6adc58...). A whole-catalog scan finds no other mapped effect with a negative correlation.
+FIX: fixes.json F3-2a to F3-2c (math.copysign in the three branches, r2 and r2_check alike); rebuild and re-run verify.
+
+F3-3
+SEVERITY: MINOR
+LOCATION: the note, Part 8 ("Two of these are publisher PDFs posted on an author's own site", lines 1516-1518) and the
+  observations paragraph (line 1642).
+DEFECT: Item (d). Three, not two, part-3 retrievals are publisher PDFs on an author's own site: Voelker and Eliasmith
+  (2018) is the MIT Press Neural Computation PDF ("(c) 2018 Massachusetts Institute of Technology"; no download stamp) on the
+  authors' lab site compneuro.uwaterloo.ca. Whose sites served the other two, verified: both Google Drive files
+  (ids 11HdJIDv... for Goyal, Welch and Zafirov; 1bKjGRlv... for Chordia, Goyal and Saretto) are linked from Amit Goyal's
+  own page sites.google.com/view/agoyal145 (page title "Amit Goyal"; both ids in its HTML). Chordia, Goyal and Saretto's
+  page stamp reads "Downloaded from https://academic.oup.com/rfs/article-abstract/33/5/2134/5739455 by Universite and
+  EPFL Lausanne user on 01 May 2020": a licensed institutional download. Admitted routes for it: OpenAlex lists the
+  publisher (closed), SSRN (not admitted), the Swiss Finance Institute series rp1737 (an IDEAS page whose file is SSRN's),
+  Figshare and UNIL's IRIS/SERVAL (script-only pages, no static file link); none serving the report was reachable.
+  Goyal, Welch and Zafirov's is Open Access (OpenAlex: hybrid, cc-by-nc), so the publisher's copy is an admitted route to
+  the same report (not fetched: OpenAlex gives no file URL).
+EVIDENCE: prov/goyal_site/meta.json (drive_ids both present); prov/cgs2020_drive/source.pdf sha256
+  47706e7d82b8657e558aebbac9964f6d9094c22909626a8ef2c9c1a1b185b656 (= the line's), text lines 48 and 68 (the stamp);
+  prov/cgs2020_openalex/body.bin (locations); prov/voelker2018_cnrg/source.pdf sha256 1054924a78bc6a275d58d258493d03a3d9981148099ce70803af9891f8e15336
+  (= the catalog's), text line 38; raw/gwz2024 sha256 61e0ffc0... (= the line's); api/openalex_10.1093_rfs_hhae044.json.
+FIX: fixes.json F3-3a and F3-3b.
+
+F3-4
+SEVERITY: MINOR
+LOCATION: the note, Part 8 (lines 1532-1534, the down.aefweb.net sentence).
+DEFECT: Item (d). The note names the three reposts but not whose host serves them, nor whether an admitted route serves
+  the same reports. Findings: down.aefweb.net names no owner (its root returns a default nginx page; www.aefweb.net fails
+  TLS certificate verification, not bypassed); OpenAlex lists the files as RePEc locations marked submittedVersion, but
+  they are typeset publisher PDFs: Huang, Jiang, Tu and Zhou's RFS article as a JSTOR download ("This content downloaded
+  from 123.124.19.5 on Thu, 02 Jun 2022 11:12:49 UTC / All use subject to https://about.jstor.org/terms"); Jiang, Lee,
+  Martin and Zhou's and Rapach, Ringgenberg and Zhou's Elsevier JFE PDFs ("(c) 2018 / 2016 Elsevier B.V. All rights
+  reserved."). Admitted routes OpenAlex lists: SMU's InK repository for Huang et al. (served an Incapsula challenge page:
+  not passed) and BYU ScholarsArchive for Jiang et al. (HTTP 403); none for Rapach et al. besides SSRN. Two of the three
+  (jlmz2019, rrz2016) are counted sources. Other part-3 copies outside the publisher, arXiv, a working-paper series or an
+  institutional repository, recorded in the catalog but not in this paragraph: lns2013 (LSV Asset Management's site, an
+  author's firm; manuscript), jm2020 (a Humboldt University finance seminar's page; accepted version), ptv2014 (the AEA
+  2014 meeting's paper site), egt2013 and cheng2021 (authors' own pages: manuscripts), jheng2026 (Zenodo, CC BY 4.0, in
+  the 'eu' and 'digitalfinance' communities).
+EVIDENCE: prov/aefweb_down/meta.json, prov/aefweb_www/meta.json, prov/hjtz2015_smu/body.bin (the challenge script),
+  prov/jlmz2019_byu/meta.json (403), api/openalex_10.1093_rfs_hhu080.json, api/openalex_10.1016_j.jfineco.2018.10.001.json,
+  api/openalex_10.1016_j.jfineco.2016.03.004.json, prov/jheng2026_zenodo_api/body.bin; raw/hjtz2015 text lines 57-59;
+  lane sha256 hjtz2015 f869b10d..., jlmz2019 c0da613e..., rrz2016 d9314e87... (all = the catalog's).
+FIX: fixes.json F3-4.
+
+F3-5
+SEVERITY: MINOR
+LOCATION: catalog effect upa-median2-ic-d (tmp/reeval/l1/cat/p3s2_upadhyay2026.json); also bl-median6-hr-d (becker2018)
+  and pal-med4-hitp0-1d (pallavi2022sp500), recorded medians of an even count.
+DEFECT: With an even number of specifications the median of the raw statistic, then mapped, differs from the median of
+  the mapped values, and P3-3 takes "a median over specifications ... over the specifications' computed R2 values"
+  (map first). Upadhyay's two registered daily rank ICs (+0.116, -0.032): median-then-map gives r2 0.001934 (the catalog);
+  map-then-median gives 0.006808 (0.014738 and -0.001123), 3.5 times larger. Becker's six hit rates: 1.19e-5 against
+  1.44e-5. The protocol fixes the order only for (h); no count moves (upadhyay fails S1 or S2; becker's median is not
+  counted; pallavi fails).
+EVIDENCE: scripts/f3_median_order.py, output out/median_order.txt (upadhyay: median-then-map 0.001934131, map-then-median
+  0.006807591 from parts 0.014738019 and -0.001122837; becker: 1.194e-05 against 1.441e-05); the inputs are cells
+  verified on their pages (upadhyay p. 15: +0.116 and -0.032; becker Table 3, p. 15).
+FIX: Write the order into protocol_part3.md's P3-3/P3-1 text as a dated post-hoc clarification (map each specification,
+  then take the median, as for (h)) or record both values in the entry and say which L5 is to read; rebuild.
+
+F3-6
+SEVERITY: NIT
+LOCATION: lns2013 (catalog entry; 3 claims, 1 effect, screen FAIL, no count).
+DEFECT: Not re-fetched by this lane: www.lsvasset.com ended the TLS handshake (Python: SSLEOFError, at 01:17, 01:23 and
+  01:29Z; curl with certificate verification: "TLS connect error ... unexpected eof"). Its DOI resolves (Crossref MATCH);
+  its 5 excerpts were not re-verified here. 76 of the 77 sources in scope were re-fetched.
+EVIDENCE: raw/lns2013/meta.json; raw/lns2013_curl/ (empty).
+FIX: None required; record in the review's validation record that lns2013 rests on the line's own fetch alone.
+
+F3-7
+SEVERITY: NIT
+LOCATION: fk2018 (raw key fk2017), we2023 and kdh2017 (EconStor copies).
+DEFECT: EconStor serves a different byte stream of the same length on every download (two lane downloads of we2023 differ
+  from each other in 72 bytes and from the catalog's sha256), so the catalog's raw_sha256 cannot be reproduced by any
+  re-fetch; every excerpt still verifies on its stated page.
+EVIDENCE: raw/we2023/source.pdf sha256 3b4b2242...; prov/we2023_econstor_second/source.pdf sha256 2e3de875...; catalog
+  729f046e...; cmp -l: 72 differing bytes, same length 1,762,145. fk2018: lane 56bcfe41..., catalog caf25e8c..., same length.
+  kdh2017: lane e7aa273f..., catalog 6f30bef0..., same length 707,743.
+FIX: Optional: a sentence in the note's Validation record that EconStor stamps each download, so a re-fetch matches by
+  content, not by sha256.
