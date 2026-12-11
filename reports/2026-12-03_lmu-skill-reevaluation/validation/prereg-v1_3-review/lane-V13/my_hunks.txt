@@ -1,0 +1,44 @@
+Lane V13: every difference between pre-registration v1.2 and the v1.3 DRAFT, and what each maps to
+======================================================================================================
+
+v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (sha256 0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7, 1,013 lines)
+DRAFT: tmp/reeval/v1_3/preregistration_phase1_v1_3_DRAFT.md (sha256 1e26f3b054a2f397ff74753afb93a0d0b3e718becd0cc3ccd6b0bcd24ed8e74e, 1,058 lines)
+Made by my own diff (diff -u: my_v1_2_to_v1_3.diff, 9 hunks; difflib line opcodes: checks/hunks.txt, 14 opcodes;
+difflib word opcodes: checks/word_diff.txt). Every v1.2 word an opcode removes is listed below with its replacement;
+no British form of v1.2's text is converted (the words removed are version bookkeeping, a punctuation mark moved to
+the end of an added text, and S3's ruled replacement of v1.2's target list). Numbers: checks/numbers.txt (no v1.2
+number lost; "05" fell by one only because my tokenizer reads "2026-12-05," with its comma).
+
+opcode  DRAFT lines  v1.2 lines  kind     maps to (CHANGES.md id)                                  v1.2 words removed -> replaced by
+------  -----------  ----------  -------  ---------------------------------------------------------  -----------------------------------------------
+ 1      6-7          6-7         replace  header: version line and sha256 line (C01, C02):          "v1.2" -> "v1.3"; v1.1's nested description
+                                          bookkeeping; v1.2 nested as v1.2 nested v1.1, "pushed       becomes v1.2's; "scoped)," -> "scoped) and checked
+                                          2026-12-10" true (juniper-ml#2927 merged 2026-12-10T15:52:51Z) ... pushed 2026-12-10) amended by ... 2026-12-10T22:53:54Z
+                                                                                                     (items Q1 to Q6 and S1 to S10 ..., and line L1's next
+                                                                                                     step),"; "v0.8" -> "v0.9"; "and v1.1's ..." -> ", v1.1's
+                                                                                                     ..., and v1.2's 0058f770..."
+ 2      13           13          replace  header: owner-rulings line (C03): bookkeeping + DERIVED  "2026-12-05 and 2026-12-08" -> "2026-12-05, 2026-12-08
+                                          label clause                                              and 2026-12-10"; "at 2026-12-08T04:30:09Z," -> "at ... and
+                                                                                                     2026-12-10T22:53:54Z,"; the v1.3 rulings file added
+ 3      125-129      125         replace  PR-0.7: (21)'s "." -> ";" and new (22) (C04): line L1's    "2026-12-08T04:30:09Z)." -> "...);"
+                                          next step's departure (DERIVED, the log row's words)
+ 4      438-440      (after 433) insert   PR-2.2: Q4's candidate A text (C05)                       none
+ 5      444-446      (after 436) insert   PR-2.2: Q3's candidate A text (C06)                       none
+ 6      460-466      (after 449) insert   PR-2.2: Q1's candidate A text, then Q6's (C07, C08)       none
+ 7      502-505      485         replace  PR-2.3: Q2's candidate A text joined (C09)                "value);" -> "value), the constant being ... (ruling Q2
+                                                                                                     ..., post hoc: PR-0.5);"
+ 8      741-742      (after 720) insert   PR-5.1: S1 = p4-i's candidate text (C10)                  none
+ 9      760-763      (after 737) insert   PR-5.2 S2: Q5's R7 clarification (C11), "(ii)" adapted    none
+10      823-827      797-798     replace  PR-5.6 bearing: S8 ("shown by the source"), S3 (the target "or its direction)" -> "its direction, or its price at a
+                                          list), S4 (H in sessions) (C12)                           future date; rulings S3 and S8 ...)"; "(PR-2.2)," ->
+                                                                                                     "(PR-2.2; H in sessions, ...: ruling S4 ...),"
+11      836-838      807         replace  PR-5.6 bearing: S2's candidate A text (C13)               "counted;" -> "counted." + S2 + ";"
+12      844-852      813         replace  PR-5.6 complete: S6 (+ DERIVED review clause), S5, S9      "(P3-8);" -> "(P3-8)." + four sentences + ";"
+                                          (P4-5 (g)), S9 (C4-5) (C14 to C17)
+13      856-858      817         replace  PR-5.6 within filters: S10's candidate A text (C18)       "1.3);" -> "1.3)." + S10 + ";"
+14      863-867      822         replace  PR-5.6: new last sub-bullet, line L1's next step (C19,    "unchanged." -> "unchanged;"
+                                          DERIVED, the log row's words verbatim)
+
+Unmapped differences: none. Rulings with no hunk: S7 (no text; v1.2's "every one of them screened" holds it), S9's
+key aliases and no-hit query (no text; see V13-3: the key aliases are not v1.2's words, but the ruling gives them no
+text). Part 9: no hunk (C3-16 stays true; the next step's coverage limit is carried in PR-5.6's words).

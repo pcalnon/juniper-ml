@@ -122,11 +122,14 @@ nothing here is read against them. The pre-registration's v1.1 (sha256
 2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as
 `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is
 bound by v1.1. Every output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` held
-it, and holds v1.2's since the pull request that lands v1.2); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
+it, held v1.2's from the pull request that landed v1.2, and holds v1.3's since the pull request that lands v1.3); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
 The pre-registration's v1.2 (sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`), cited as
 "v1.2", carries the Overtoad's rulings of 2026-12-08T04:30:09Z and replaces v1.1 at that path in the pull request that
 lands it (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`); part 4 is
-bound by v1.2, and every output part 4 writes records v1.2's sha256.
+bound by v1.2, and every output part 4 writes records v1.2's sha256. The pre-registration's v1.3 (sha256
+`05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b`), cited as "v1.3", carries the Overtoad's rulings of 2026-12-10T22:53:54Z and replaces v1.2 at
+that path in the pull request that lands it (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`); line L1's part 5
+is bound by v1.3.
 **Part 3's protocol**: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md` (sha256
 `0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9`, recorded in `tmp/reeval/l1/LOG.md` at
 2026-12-07T23:05:15Z, before any part-3 grade, mapping, author group or screening code changed and before any part-3
@@ -2985,8 +2988,9 @@ bound where a filtered set logged no count of all citers (Part 1.3). The determi
 
 1. PES_h,k is L5's pre-registration's to fix from this catalog's cells (v1.2, Part 9); E5's verdicts need SESOI_u,h and
    m_u, which L5's pre-registration records. The counts here say only where PR-2.2's rule can produce a value and what
-   PR-5.4 would see. L5's pre-registration also waits for PR-5.6's scoped rule (the ruling of 2026-12-08T04:30:09Z),
-   which is NOT MET.
+   PR-5.4 would see. L5's pre-registration no longer waits for PR-5.6's scoped rule, which is NOT MET: after one more budgeted
+   part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the ruling of
+   2026-12-10T22:53:54Z, which amends that of 2026-12-08T04:30:09Z: v1.3's PR-5.6 and PR-0.7 (22)).
 2. **The Overtoad's rulings.** Every reading v0.8 listed was ruled at 2026-12-08T04:30:09Z (Part 5, part 4's block). The
    readings part 4 fixed where v1.2's text left a choice are in `tmp/reeval/l1/proposed_prereg_note.txt` (its part-4
    section, p4-a to p4-j: p4-a to p4-g fixed in `protocol_part4.md`, and p4-h in P4-A's `oos_equity_return` record
@@ -3012,8 +3016,9 @@ bound where a filtered set logged no count of all citers (Part 1.3). The determi
    build for round 1's four filtered sets, nor for five of round 2's and one of round 4's, whose all-citer counts were
    not logged: the result review's C4-6) were not, as "complete within its stated keyword filters" allows. 391 reports
    stay not retrieved (Part 8). Meeting the rule needs every kept record assessed and every seed run in two consecutive
-   rounds that then add no source bearing on E5 or PES; L5's pre-registration waits for it (the ruling of
-   2026-12-08T04:30:09Z). On the counts, the PES cells left UNDETERMINED and PR-5.4's rows, which hold one value at h 3
+   rounds that then add no source bearing on E5 or PES; L5's pre-registration no longer waits for it: after one
+   more budgeted part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the
+   ruling of 2026-12-10T22:53:54Z). On the counts, the PES cells left UNDETERMINED and PR-5.4's rows, which hold one value at h 3
    to 10 (its bound above 0) and none with a bound elsewhere, are where further class-0 or class-1 evidence with a bound
    of its statistic would change what the rules see.
 
@@ -3647,3 +3652,18 @@ against `tmp/reeval/s6/l1p4_delivered.sha256` before starting (18 of 18).
 - **Verdict**: yes, with the fixes above. The counts as edited bind and part 4's counts as delivered are records beside
   them; the readings in `RULINGS_NEEDED.txt` go to the Overtoad, those marked so before L5's pre-registration fixes any
   PES value.
+
+### Landing edits, 2026-12-11 (session 7)
+
+Made for the pull request that lands the pre-registration's v1.3; no grade, count, source or output changed. The
+status line's two readings that "go to the Overtoad" and Part 9's item 2, which still present the rulings of
+2026-12-10T22:53:54Z as open, are left to line L1's part 5, whose brief (`tmp/reeval/briefs/L1_PART5.md`) assigns
+them to this note's v0.11; v1.3 carries them.
+
+- The header records v1.3: which version `util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` holds, and v1.3's
+  sha256, the rulings it carries (2026-12-10T22:53:54Z), where it replaces v1.2 and where v1.2 is frozen; line L1's
+  part 5 is bound by v1.3.
+- Part 9, "What remains", items 1 and 3: L5's pre-registration no longer waits for PR-5.6's rule, which is NOT
+  MET; after one more budgeted part of line L1 it proceeds whatever the rule's state, with the coverage reported as
+  a limit (the Overtoad's ruling of 2026-12-10T22:53:54Z, which amends that of 2026-12-08T04:30:09Z). Found by the
+  drafter of v1.3 (`validation/prereg-v1_3-review/drafter/version_mentions.txt`).

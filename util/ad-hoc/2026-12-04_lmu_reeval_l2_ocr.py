@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RAW = REPO / "tmp" / "reeval" / "l2" / "raw"
 PREREG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
 
 
 def sha256_file(path: Path) -> str:
@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args(argv)
     if sha256_file(PREREG_PATH) != PREREG_SHA256:
-        raise SystemExit("the pre-registration's sha256 differs from v1.2's: refusing")
+        raise SystemExit("the pre-registration's sha256 differs from v1.3's: refusing")
     for key in args.keys:
         print(json.dumps(ocr_key(key, args.threads)), flush=True)
     return 0

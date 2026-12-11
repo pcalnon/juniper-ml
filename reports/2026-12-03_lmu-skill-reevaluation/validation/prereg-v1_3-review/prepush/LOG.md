@@ -1,0 +1,35 @@
+# LOG of lane P7 (pre-push check of the v1.3 landing pull request), session 7
+
+- 2026-12-11T12:19:30Z start; read S7_PREPUSH_CHECK.md and COMMON_RULES.md, COMMON_RULES_S2.md to COMMON_RULES_S7.md
+- 2026-12-11T12:19:37Z read session 6's handoff (HANDOFF_2026-12-10_lmu-reeval-s6-...-prereg-v1-3-next.md), item 1 = the specification
+- 2026-12-11T12:20:06Z snapshot verified: 75 frozen = SHA256SUMS = live; git's changed set (25 M, 50 ??) = files.txt
+- 2026-12-11T12:20:42Z check 1a: v1.3 (05304d7e) = frozen DRAFT (1e26f3b0, = the file the review read per inputs_before.sha256) + V13-1a + V13-2a, my own application; frozen v1.2 = main's (0058f770); sidecar holds 05304d7e
+- 2026-12-11T12:22:09Z read the log's 4 ruling rows + v1.2 push row + new v1.3 row; RULINGS_NEEDED.txt (db50143d) and proposed_prereg_note_part4.txt (38b85429) from main; v1.3's added texts match their candidates (Q5 'under (ii)' -> 'the input depends on', Q6 quote style adapted)
+- 2026-12-11T12:23:01Z check 5a: plan v0.9 (c96f244e) = main v0.8 (ff7c4174) + P01..P06 of patched_plan_v0_9.md with fill-ins, own parser; byte-identical
+- 2026-12-11T12:24:18Z FINDING candidate: record §1 item 4 says 'the 3 on the log row's draft'; fixes.json has 4 log_row fixes (V13-1b, V13-2b, V13-1c, V13-3a); 2+1+3+1+3=10 != 11
+- 2026-12-11T12:24:36Z FINDING candidate: record §2 'Every one of Q1 to Q6 and S1 to S10 appears in its rule' but v1.3 has no S7 text (record §1.2 says so; lane fidelity.txt lists 16 texts without S7)
+- 2026-12-11T12:25:40Z archive: lane-V13 26/26 OK (6 listed unarchived = record), drafter 9/9 OK (18 listed unarchived; record's enumeration omits new_text.txt, spelling_check.py/.txt, v1_2_to_v1_3_DRAFT.diff: NIT)
+- 2026-12-11T12:25:53Z NOTE: a git diff over util/ad-hoc/ (too wide) showed part 5's live edit of util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py (not a PR path; a code edit, not a result); judged nothing of it; from here I diff only frozen/ vs main/ of the 75 paths
+- 2026-12-11T12:26:38Z check 2: 14 script diffs = 14 sha + 11 version + 12 header/comment + 2 refusal (matches record/log); claims true vs v1.2->v1.3 diff; v1.2 sha holders on HEAD outside PR = reports/ history + s6 handoff only
+- 2026-12-11T12:28:03Z check 2: own re-prove (work/reprove.py) 14 of 14 accept v1.3 + refuse v1.2; prove_checks.json (12:14:14Z, after scripts written 12:14:07Z, unchanged since) proves what record/log say
+- 2026-12-11T12:29:59Z notes: L2 D4.10 9/9 hashes OK, before-v1.3 prefixes OK; L3 lines 8-9 OK (28e3094f...8dd619); L1 edits true; FINDING candidate: L1 note status ('Two readings ... go to the Overtoad') and Part 9 item 2 (rulings listed as what remains) stale after v1.3 carries them, beside the PR's new line 129
+- 2026-12-11T12:30:50Z check 4: environments.json differs from main only in finished/activated times, prereg sha+version (x2 incl pin record), script sha (da1c8c21 = PR's l4_envs), plan sha (c96f244e = PR's plan); disk count unchanged; l4/SHA256SUMS verifies; freeze files unchanged. Did NOT run --verify (writes tmp/reeval/l4/logs/, outside my dir)
+- 2026-12-11T12:31:03Z RUNNING_LOG l.221 says 'log row 3' (source of the record's miscount); l.223 says 'landing 11' (archive has 10; 10+27+10=47 as stated)
+- 2026-12-11T12:32:07Z FINDING candidate: L1 note l.30 ('go to the Overtoad') and Part 9 item 2 (rulings as 'what remains') left to part 5 per L1_PART5.md deliverables, undisclosed in record/landing entry
+- 2026-12-11T12:33:09Z plan status 'Not yet run: ... L1's bounded part 5': same as v1.2 pre-push NIT P6-18 (part 4); recurs -> NIT, fix by record disclosure (plan edit would cascade to l4 record)
+- 2026-12-11T12:34:43Z record §6 omits v1.2 §6's 'p3-d's and p3-h's own answers' (NIT); starting check 10 (conventions)
+- 2026-12-11T12:37:05Z spelling: 0 hits in PR added lines + record (control 6); archive hits are a full v1.3 copy, controls, identifiers and verbatim v1.2 quotes
+- 2026-12-11T12:37:16Z doc links: juniper-check-doc-links on the 39 PR .md/.txt files: all valid (exit 0)
+- 2026-12-11T12:37:48Z tables: 84 tables in the 18 PR md files, 0 malformed rows (own check); structure checker 0 problems
+- 2026-12-11T12:37:58Z secrets: pinned scanner on the 75-file frozen copy (2,569,059 bytes = all): no leaks; control l1p2_scan: 26
+- 2026-12-11T12:40:48Z FINDING (BLOCKER candidate): new file landing/note_pin_edits.py l.73-75: a list element of 3 adjacent literals in l2_entry() -> predicted CodeQL py/implicit-string-concatenation-in-list (List element, other strings in list, not parenthesized; PR CodeQL = security-and-quality, no path filter); unresolved thread blocks merge (memory ref); v1.2's archived copy had no such list. Prescreen 0/25, loopvars 0, G-TMP/G-PATH pass (14 util files; 11 archived .py hand-checked clean)
+- 2026-12-11T12:41:41Z census: all 18 PRESENT/made-false pairs' old texts gone; the new-ABSENT ones handled by note_pin_edits/apply_plan/readme_edits wording; README l4/ 'likewise' inherits 'disk count changed' (unchanged at v1.3): NIT. Reading HEAD's l1/determinability.json review4_counts_both_ways counts only (part 4's, not part 5's)
+- 2026-12-11T12:42:02Z log row counts verified vs HEAD determinability.json review4_counts_both_ways (counts only) + RULINGS_NEEDED.txt values
+- 2026-12-11T12:43:47Z old script-sha holders: only history (v1.2 record/prepush), and the PR's own moved pins; markdownlint excludes notes/
+- 2026-12-11T12:43:58Z live=frozen 75/75 at 12:43:52Z; part 5 changed 6 non-PR paths (names only); pyflakes clean on 11 new .py; drafting fixes
+- 2026-12-11T12:46:20Z anchors unique; no pin holds the record, log, README, L1 note or archived note_pin_edits.py (only lane V13's record of the s7 copy); writing work/build_fixes.py
+- 2026-12-11T12:47:00Z fixes.json: 17 fixes (P7-1a/b, 2, 3, 4a/b, 5, 6, 7a/b, 8, 9a/b, 10, 11, 12, 14); proven on copies (work/fixed/): old unique + no overlap, spelling 0 (control 6), l2_entry identical, 0 list-concat alerts, pyflakes/prescreen clean, 25 tables 0 bad rows, structure 0, log 30 lines; no new markdown link; live 75/75 unchanged
+- 2026-12-11T12:48:05Z P7-9a/b anchors extended (no cross-file collision); arc applier --strict per file: 5/5 rc 0, outputs = my copies; writing findings.txt
+- 2026-12-11T12:50:49Z findings.txt written (BLOCKER 1, MAJOR 0, MINOR 3, NIT 10; push-with-fixes); line refs re-verified (README l.67, joined line 331 chars, L1 note l.129-131)
+- 2026-12-11T12:50:49Z AGENT_REPORT.txt (372 words); spelling 0 on findings/report/LOG/fixes; secret scan of the 4 deliverables: none (control 26); no markdown links
+- 2026-12-11T12:50:49Z end: live = frozen 75/75 at 12:50:41Z; non-PR changes only part 5's six paths; no repository file changed by this lane; fixes.json sha256 7972e6aed489b9d2...
