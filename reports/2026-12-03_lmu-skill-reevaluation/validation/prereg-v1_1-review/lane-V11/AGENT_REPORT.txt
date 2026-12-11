@@ -1,0 +1,16 @@
+One-lane fidelity review of pre-registration v1.1 FINAL (fb054b64...) against v1.0 (8f161232...); lane tmp/reeval-v1_1-review/.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 5, NIT 11. fixes.json: 22 fixes (16 pre-registration, 6 plan), each "old" unique, none overlapping, proven on patched copies in the lane.
+
+Re-derived by two paths (my_numbers.py): every v1.0 printed number from v1.0's values first, then v1.1's: SESOI_U1,h and SESOI_U2,h at all eight h, the table, crossing 1.341, h-63 4.8e-6, PR-3.4 0.000169, "forty" (39.8), borrow 0.75-4.75 and 6.25-9.375 bp, O2 ratios 0.997/0.987/0.947/0.846 (own realized-Sharpe derivation, Monte Carlo checked), KV 3.764 (MC 3.755 +- 0.018), P1's SE ratios (closed form 1.016 to 1.733). All match. Own diff: 46 hunks, each maps to a ruling, a number it moves, or bookkeeping; no stray byte, spelling conversion or lost sentence; new text: 0 British hits.
+
+Findings:
+- V11-1 MAJOR: U1's and U2's "with its measured size" parentheticals equate it with L2's synthetic figures, settling a reading the rulings left open (L2's D4.8/D4.9 point to L5's own sizes). Fix: attribute ("line L2 measured ...").
+- V11-2 MINOR: U1 metric says a constant position earns no drift "in expectation (though not in every sample)"; the drift cancels in every sample, only the score is zero in expectation.
+- V11-3 MINOR: noise floor named F_h, colliding with PR-2.4's fitted-model floor F_h, which covers U3. Rename NF_h.
+- V11-4 MINOR: (d)'s "as line L2's D4.3 reads it" dropped.
+- V11-5/V11-6 MINOR: plan P01/P10 omit the 12-05 rulings; P07 is not forced.
+
+Open questions: (1) leave to L5; (2) must not be settled implicitly (V11-1's fix); (3) already settled by the forecast-level reading and PR-0.2.
+
+Verdict: push-with-fixes (V11-1 to V11-6; NITs optional), after juniper-ml#2912 and the 12-05 log rows land.

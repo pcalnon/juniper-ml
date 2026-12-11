@@ -1,0 +1,55 @@
+Lane V12 -- every hunk between pre-registration v1.1 and the v1.2 DRAFT, and what it maps to
+==========================================================================================
+
+v1.1: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d (929 lines).
+DRAFT: tmp/reeval/v1_2/preregistration_phase1_v1_2_DRAFT.md, sha256
+8173b22706a495245e9f36ce9dd689f4a7b9c122354d306b8a471cde28265040 (1008 lines).
+Diff made independently of the drafter's (analysis/v1_1_to_v1_2_DRAFT.mine.diff is `diff v1.1 DRAFT`, 11 hunks; the
+drafter's unified diff, tmp/reeval/v1_2/v1_1_to_v1_2_DRAFT.diff, has 10 because its one-line context joins hunks 6
+and 7 in "@@ -449,5 +464,10 @@"). Word-level accounting of each hunk:
+analysis/hunk_words.py -> analysis/hunk_words.out (the v1.1 tokens each hunk removes).
+
+Change ids Cnn are the drafter's (tmp/reeval/v1_2/CHANGES.md). "Removed" lists every v1.1 token the hunk drops.
+
+Hunk 1  v1.1 6-7 -> DRAFT 6-7   Header: Version and sha256 lines. Version bookkeeping (C01, C02).
+        Version: v1.1 -> v1.2; v1.1's own history nested in a parenthesis (pushed 2026-12-07, as the log's
+        "2026-12-07 (push)" row has it); "amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and
+        PR-5.6's stopping rule scoped)". sha256: "the plan's v0.7" -> "v0.8"; v1.1's sha256 added beside v1.0's.
+        Removed: v1.1, "v1.0 (after", "2026-12-03)", "2026-12-05T10:01:10Z,", v0.7, v1.0's sha256 with its period
+        (each re-added in the restructured sentence). Values checked: v1.0's 8f161232... (frozen/prereg_v1_0.md),
+        v1.1's 705b5d9e... (live file and preregistration_phase1.sha256).
+Hunk 2  v1.1 13 -> DRAFT 13       Header: Owner rulings line. Bookkeeping (C03): 2026-12-08 added; RULINGS_NEEDED.txt
+        named as the source of the carried words. Removed: punctuation only ("2026-12-04", "2026-12-05", "10).").
+Hunk 3  v1.1 122 -> DRAFT 122-125 PR-0.7: (20)'s closing period becomes ";"; new (21), the scoped stopping rule's
+        departure from the plan's Part 6 (ruling of 2026-12-08T04:30:09Z, PR-5.6 row) (C04). Removed: the period.
+        Fix V12-2a lands here ("two consecutive rounds").
+Hunk 4  v1.1 424 -> DRAFT 427-436 PR-2.2, eligible effects: R9 (C05), R5 (C06), R4 (C07), each on its own line, each
+        attributed; v1.1's "A headline chosen among" moves to the next line, words unchanged. Removed: none.
+        Fix V12-4 lands here (R9's joining clause).
+Hunk 5  v1.1 after 428 -> DRAFT 441-443  PR-2.2: R11 with the reconciliation with ruling (g) (C08). Removed: none.
+Hunk 6  v1.1 450 -> DRAFT 465-468 PR-2.3: R3 joined to ruling (h)'s clause after a comma; v1.1's ";" moves to the end
+        (C09). Removed: none (the ";" token is re-emitted after R3's attribution). Fix V12-3a lands here.
+Hunk 7  v1.1 452 -> DRAFT 470-472 PR-2.3, (O1): R12 replaces "on the same rows" with "on the rows of the counted
+        effect" and its second clause sits in a parenthesis with the attribution (C10); v1.1's following words
+        rewrapped. Removed: "same rows:" (the ruling's replacement).
+Hunk 8  v1.1 707 -> DRAFT 727-729 PR-5.2, S1: R2's S1 sentence (C11); "tuning on it;" -> "tuning on it." and the
+        bullet's ";" after the attribution. Removed: "it;" (punctuation).
+Hunk 9  v1.1 711-712 -> DRAFT 733-750  PR-5.2, S2: R7 (C12), R1 (C13), R6 (C14), R2's S2 sentence with the
+        reconciliation with ruling (i) (C15); S3: R8 (C16). Removed: "PR-0.5);", "included);" (punctuation).
+        Fix V12-10 lands here (R2's reconciliation extended to R6).
+Hunk 10 v1.1 749-750 -> DRAFT 787-817  PR-5.6: R10 (C17); the stopping rule scoped, with its four definition
+        sub-bullets (bearing on E5 or PES; complete; complete within its stated keyword filters; reviews and surveys)
+        (C18). Removed: "source." (the rule's sentence continues). Fixes V12-2b, V12-1a and V12-9 land here.
+Hunk 11 v1.1 after 922 -> DRAFT 990-1001  Part 9: the two carry items for L5's pre-registration (C3-16; T1.1's read at
+        each delay's sample center), labeled "carry items and not rulings" (C19). Removed: none.
+
+Nothing outside these eleven spans differs (the drafter's inversion check and this lane's diff agree). No v1.1 word is
+lost beyond the punctuation, version tokens, R12's "same rows" and the rule's "source." listed above, so no British
+form of v1.1 is converted (the removed tokens hold none) and no number moves but the version bookkeeping (v0.7 -> v0.8,
+v1.1 -> v1.2). The patched copy (patched_preregistration_phase1_v1_2.md, after fixes.json) has the same eleven hunks
+with the same removed tokens (analysis/hunk_words_patched.out): every fix lies inside an existing hunk.
+
+Mapping summary: rulings R1 to R12 (hunks 4 to 10, each once), the scoped stopping rule (hunks 3 and 10),
+reconciliations R11 with (g) (hunk 5) and R2 with (i) (hunk 9), carry items (hunk 11), version bookkeeping (hunks 1
+and 2). No hunk is unaccounted for.

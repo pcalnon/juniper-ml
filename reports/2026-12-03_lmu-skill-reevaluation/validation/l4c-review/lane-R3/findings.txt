@@ -1,0 +1,140 @@
+LANE R3 -- K5'S INDEPENDENCE (plan Part 9, result review check 3). HIGH-rigor review of line L4, 2026-12-08 ~00:13-00:35 UTC.
+Source audited: K5's author's transcript agent-a12c7ae0c9b2eb70e.jsonl (498 records, read-only), parsed by the p0*.py scripts in this lane.
+Counts: BLOCKER 0, MAJOR 1, MINOR 0, NIT 4.
+
+RE-DERIVATION RECORD (what was checked; not a finding)
+(a) Extract: 102 tool calls (Bash 57, Write 22, Edit 16, Read 5, ToolSearch 1, Monitor 1) and 102 results; every tool_use id echoed in the
+    api-request blobs is among them (p05_extract.py). Compact extract with a per-call verdict and a summary of the harness context:
+    k5_tool_calls.json; full inputs and results: k5_tool_calls_full.json, k5_results_full.txt; agent text: k5_agent_text.txt;
+    per-call audit: k5_access_audit.txt (p14_allowlist_audit.py).
+(1)(2) Reads: the brief; its own pdftotext extraction (47,152 chars, not truncated); util/ad-hoc/README.md lines 1-619 of 810 (the Read
+    tool truncated it; those lines hold no LMU, recurrence or discretization text); its own statement_tail and k5_statement.md.
+    Bash: the unannotated PDF only through pdftotext / pdfinfo / sha256sum (papers/ never listed, the _annotated copy never touched); the
+    four tools' --help (the prescreen printed a traceback instead) and their runs on the module; mpmath and numpy.polynomial.legendre
+    docstrings; flake8; its own scratch and outputs; ps/pgrep, whose output was a count or its own processes only (#67, #102).
+    #4 and #42 were refused by the worktree guard (nothing ran; #42 because "digits" contains "git"); #49 was blocked (sleep).
+    No WebFetch, WebSearch, MCP or connector call (ToolSearch loaded only Monitor's schema); no git command; no pip; no import or
+    `pip show` of juniper*; pre-commit installed no hook environment. Nothing under notes/, reports/ other than l4/k5/, other tmp/
+    directories, util/ beyond the allowed files, any sibling repository, the model, the study harness, or any LMU/HiPPO
+    implementation. Automated path-token check: 41 tokens outside the allow-list prefixes, all benign (shell variables such as
+    "$root/papers/...Paper.pdf", shebangs, prose like "/theta"; p14_allowlist_audit.out). The four background-task notifications
+    in its context are its own tasks (#51, #58, #64, #69).
+(3) Harness-preloaded context (record L7: ~/.claude/CLAUDE.md, Juniper/CLAUDE.md, the worktree's CLAUDE.md, MEMORY.md; L8: the git
+    status; also the system prompt, environment, skill/agent/MCP listings and deferred tools, none model-related). Model-related
+    text: MEMORY.md lines 86, 87 and 103; Juniper/CLAUDE.md's juniper-recurrence row and release notes (derive_full_split, crossval
+    folds, versions); the git status's R3b "train.alignment" and pre-registration v1.1 commit subjects. Only MEMORY.md line 87's
+    "ZOH wrong from d17 (#248)" says anything about the memory's discretization. It did not steer the reference:
+    - "#248" and "d17" first appear in K5's own output at 23:50:49, in the Independence record; no earlier action or visible text
+      refers to them (the d17 hits at records L116/L118 are UUID substrings).
+    - The choices the line could have primed (mpmath at >= 50 digits; float64 rounding for d = 1..64) are the brief's own. The
+      two-precision rule traces to K5's logged probe s05 (23:17-23:21; d 64, tau 10: 6.1e-24 at 60 digits). T04 sweeps d = 1..64
+      uniformly, and the dense d 1..16 / sparse 24-64 split of T01 and T03 follows cost (mpmath eig at d 64 took 65 s).
+    - "eigen" occurs nowhere in the preloads or the brief, so the statement's line-204 remark that a float64 eigendecomposition
+      "cannot discretize this memory at moderate d" rests on K5's own condition estimates (3.1e12 at d 24), not on the model.
+    - The outputs (A, B, decoder, ZOH pair, trajectories) are fixed by eq. (2)-(4) and correctly rounded arithmetic, so no belief
+      about the model can move them.
+    Limit: see R3-5.
+(4) Statement section 7 matches the transcript item by item. Six of its seven quotations are byte-exact substrings of the preloads
+    (p10_verify_record.out); see R3-2 for the seventh.
+(5) Module util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py (sha256 f8c5c4a3..., equal to selftest.json's record):
+    - It imports only the standard library, numpy (numpy.polynomial.legendre) and mpmath (AST: p09_imports.out). Loading it and
+      computing pairs, the decoder and trajectories leaves no scipy* or juniper* module in sys.modules (p11_runtime_imports.out,
+      in JuniperCascor1 with -I -B and one BLAS thread).
+    - Its ZOH is the blocks of mpmath.expm(tau [[A, B], [0, 0]]) at 60 and 100 digits, accepted at >= 20 agreeing digits and
+      rounded through the exact binary value (lines 204-276). No scipy (K4) code is involved.
+    - All five Appendix A golden values reproduce, and my own Pade-route mpmath recomputation at 80 digits equals
+      zoh_pair(4, 1.0, 0.1) bit for bit.
+    - The comparisons' K5 legs (util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_legs.py) call memory_trajectory without pair_fn (K5's own
+      ZOH) in a separate process, check the module's sha256, and record juniper_modules_loaded = [] (c1_k5.json).
+    - selftest.json: 625 criteria, all ok. The "766" in the author's interim message is a miscount; no deliverable carries it.
+
+ID: R3-1
+SEVERITY: MAJOR (blocks the commit hooks and the docs CI lane; the fix is mechanical)
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md lines 365, 366, 367
+DEFECT: The Independence record quotes three memory-index lines together with their markdown links, e.g.
+  `[LMU REEVALUATION arc 12-03](project_lmu_skill_reevaluation_arc_2026-12-03.md)`. The targets do not exist in the repository, so
+  juniper-check-doc-links fails. The pre-commit hook walks the whole tree whenever any .md is committed (pass_filenames: false;
+  reports/ is not excluded), and the docs CI lane does the same.
+  Root cause: K5's brief (tmp/reeval/briefs/L4_K5.md) says "pre-commit skips reports/". That holds for other hooks but not for
+  the doc-link hook, so K5's own report checker (tmp/reeval/l4/k5/s13_check_reports.py) never checked links.
+EVIDENCE: p12_doclink_fix.py and p12_doclink_fix.out.
+  - The in-repo checker (juniper-doc-tools, with the hook's arguments) reports exactly three broken links, at 365, 366 and 367
+    (rc 1).
+  - With this lane's five statement fixes (R3-1a to R3-1c, R3-2, R3-3) applied to a lane copy (k5_statement.fixed_copy.md):
+    rc 0, "All links valid". The line count is unchanged.
+  - The three code-span contents are byte-exact substrings of the MEMORY.md the harness preloaded (transcript record L7).
+  - The checker deletes inline code spans before matching links (juniper-doc-tools/juniper_doc_tools/check_doc_links.py,
+    check_line = re.sub(r"`[^`]+`", "", line)).
+FIX: fixes.json R3-1a, R3-1b, R3-1c wrap each quotation's content in a code span inside the existing double quotes. The text stays
+  byte-exact, renders literally, and is skipped by the checker. Then:
+  (1) Regenerate reports/2026-12-03_lmu-skill-reevaluation/l4/k5/SHA256SUMS after all statement fixes:
+      cd reports/2026-12-03_lmu-skill-reevaluation/l4/k5 && sha256sum k5_statement.md selftest.json > SHA256SUMS
+      With this lane's five statement fixes alone, the statement's sha256 becomes 34e5bf6221d82ffa...; selftest.json stays
+      9b50c33e....
+  (2) The old digest 554ab0392fdd1747... is also pinned as K5's status when the legs and C6 checked it at 00:09Z:
+      reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/c1_k5.json:29, c3_k5.json:475, c6_operational.json:61 and 106.
+      Either:
+      (a) the smaller fix: record in the note's section 12 that the statement was edited after the legs ran (section 7 only,
+          lines 362-363 and 365-367, no line added or removed), with the old and new sha256. Those JSONs then stay true records
+          of what was checked.
+      (b) re-run util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_legs.py and util/ad-hoc/2026-12-07_lmu_reeval_l4_c6_operational.py,
+          regenerate reports/.../l4/comparisons/SHA256SUMS (which pins all four of their outputs), and append a line to
+          tmp/reeval/l4/compare/LOG.md.
+      No comparison reads the statement's text: the legs check the module's sha256 (unchanged) and the statement's
+      SHA256SUMS entry.
+  (3) Future briefs: run juniper-check-doc-links on every .md written under reports/.
+
+ID: R3-2
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md line 363
+DEFECT: The record promises "Quoted exactly where relevant", but its quotation "juniper-recurrence | LMU recurrence service +
+  model + client" is a condensation of Juniper/CLAUDE.md's table row, not the text shown. The row reads:
+  | **juniper-recurrence** | `juniper-recurrence/` | LMU recurrence service + model + client (multi-package: ...) |
+  The record also omits that the instruction files name the model package's data-split and cross-validation functions
+  (derive_full_split, build_folds, walk_forward_folds) and its release history. None of that concerns the memory.
+EVIDENCE: p10_verify_record.out item 1: six of seven section-7 quotations are exact substrings of the transcript's preloads, and this
+  one is not. See also ctx/ctx_L7_instructions_1.txt lines 28, 207 and 224-237.
+FIX: fixes.json R3-2 (an exact quotation, plus one clause on what else the files name).
+
+ID: R3-3
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md line 362
+DEFECT: The record says "None contains an equation, a matrix, code or a numeric result of another implementation." Yet the
+  fragment it quotes three lines later, "ZOH wrong from d17 (#248)", is a result (with a numeric threshold) about another
+  implementation. The record's own last paragraph calls it "a claim about some existing implementation".
+EVIDENCE: k5_statement.md lines 362, 365 and 370.
+FIX: fixes.json R3-3.
+
+ID: R3-4
+SEVERITY: NIT
+LOCATION: notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 256
+DEFECT: "three references independent of line L0's and of each other" is true of the code and its authors. But three of the
+  arc's exponentials are the same library routine applied to the same augmented matrix, so a fault in mpmath.expm would be
+  common to all three:
+  - K5's ZOH (module lines 204-219);
+  - line L0's N3 reference (util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py:363, 564 and 702, mpmath.expm of
+    [[A, B], [0, 0]] dt/theta);
+  - K4mp (util/ad-hoc/2026-12-07_lmu_reeval_l4_c3_trajectories.py:169).
+  K5's values are independent of that routine only because of its self-test T03: fixed-step Taylor integration (agreement to
+  6.46e-60) and a 120-digit eigendecomposition (>= 37.5 digits), neither of which calls mpmath.expm (module lines 483-549;
+  statement line 204). The conclusion stands; the sentence should say where the independence comes from.
+EVIDENCE: the cited lines.
+FIX: fixes.json R3-4.
+
+ID: R3-5
+SEVERITY: NIT
+LOCATION: notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 297 (Validation record, not yet written)
+DEFECT: The plan's check 3 ("confirm its author had read neither the model nor its docstrings") can be confirmed only from the
+  transcript's actions and visible text. 58 of K5's author's 66 thinking blocks are stored as signatures without text, so its
+  unexpressed reasoning (for example about the "#248" line) cannot be audited. A validation record that does not say so would
+  overstate what the transcript shows.
+EVIDENCE: k5_agent_text.txt (58 "[empty; signature only]" blocks); p05_extract.py output ("thinking non-empty: 8").
+FIX: When composing the Validation record, state the basis, for example:
+  "K5's independence (Part 9, check 3): confirmed from its author's transcript (agent-a12c7ae0c9b2eb70e.jsonl): 102 tool calls,
+  every file opened within its brief's allow-list, and no web, MCP, git or juniper* call. The harness preloaded the memory index
+  line 'ZOH wrong from d17 (#248)', which K5's statement section 7 discloses; no action before that disclosure refers to it.
+  58 of 66 thinking blocks carry no text, so the check covers actions and visible text."
+  This is not a fixes.json entry: that record is the orchestrator's to compose from the three lanes.
+
+VERDICT: yes-with-fixes. K5 is independent of the model: its author read neither the model nor its docstrings, opened nothing outside
+its brief's allow-list, and computes its ZOH without scipy or any juniper code. R3-1 must be fixed before the commit.
