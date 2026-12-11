@@ -1,0 +1,12 @@
+Lane D3: pre-registration v1.3 DRAFT, tmp/reeval/v1_3/. Inputs frozen, sha256 equal to live and to the archive's SHA256SUMS (v1.2 0058f770, RULINGS_NEEDED.txt db50143d, proposed_prereg_note_part4.txt 38b85429, log 25dd7f5a, plan v0.8 ff7c4174).
+
+Changes (CHANGES.md; 19): header 3; PR-0.7 1, new departure (22); PR-2.2 4 (Q4, Q3, Q1, Q6); PR-2.3 1 (Q2); PR-5.1 1 (S1); PR-5.2 1 (Q5); PR-5.6 8 (S3+S4+S8, S2, S6, S5, S9 twice, S10, next step). Part 9 unchanged: C3-16 stays true.
+Adaptations: locator prefixes dropped; Q2 joined after v1.2's "(then p - p0 + 1/2 ...)"; Q5's "under (ii)" became "the input depends on" (v1.2 numbers no conditions; "(i)" names a ruling); Q6's quotes; S3 and S8 merged; S5 joined by P3-8's "A record belongs to". Reconciliations: none.
+DERIVED: the next-step sub-bullet (no v1.2 sentence makes L5's pre-registration wait: V12-8 found the same), departure (22), S6's "a review or survey backward only", the header's label clause. Already v1.2's: S7, S9's key aliases and no-hit query.
+Ambiguities: Q3's "kind"; Q6's "chosen subset" against class 0; Q/S labels against the plan's Q1-Q7 and PR-5.2's S1-S5; S3's window high/low; S4 in PR-5.6 only; who reports the coverage limit; S6's clause against "each reference and each citer"; (22) is a judgment.
+
+Plan (plan_v0_9.md, 6): v0.9, v1.3 recorded, L1 parts 1 to 4 (#2928), "L1's bounded part 5" not yet run, Part 6 aligned to (22), new Part 14.8.
+Version mentions (version_mentions.txt): 126 lines, 13 PRESENT: README 4, L1 note 2, L2 note 2, L3 note 2, L4 note 2, plan 1; also 2 stale "L5 waits" sentences (L1 note, Part 9). JSON/CSV: l1/ 6, l4/ 1.
+Scripts (script_constants.txt): 14 hold v1.2's sha256, 39 pairs; part B 67 lines, 12 PRESENT (build output labels).
+
+Checks: inversion exact; fidelity 16 rulings, every fragment found, attributed, new; no number moved; spelling convert 0 (2 identifier keeps; control 4); CodeQL prescreen 0 after one fix; loop-variable check 0; G-TMP/G-PATH vacuous on tmp/, hand-checked clean. No tracked file edited, no git write; CPU about 30 s. The preloaded memory index agreed with the brief.
