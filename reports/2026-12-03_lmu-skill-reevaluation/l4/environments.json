@@ -2,19 +2,19 @@
   "schema": "lmu-reeval-l4-environments/1",
   "what": "line L4 step 0: the isolated reference environments and sources of plan Part 9 (K0 to K4); no comparison was run",
   "started_utc": "2026-12-04T01:55:14Z",
-  "finished_utc": "2026-12-04T02:10:41Z",
+  "finished_utc": "2026-12-10T14:53:00Z",
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
-    "version": "v1.0"
+    "sha256": "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7",
+    "version": "v1.2"
   },
   "script": {
     "path": "util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py",
-    "sha256": "3806a8775da32e83ffd4b17863536fcf33277330ccf3cfe1587f3a57112fb3cc"
+    "sha256": "191175d57254269912c8396b4548c319cb4f9be92534eca648025f3f2c80c1f4"
   },
   "specification": {
     "tmp/reeval/briefs/L4_ENV.md": "f5553ab6adc5f33d9e8494e9a32562fa29db4583e09909bc6ed128e7f642eb67",
-    "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md": "b6e5b82e013da865b6f6adafd684a60597e7a497ce64fd320336baf66f154d3f"
+    "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md": "ff7c41743253941959476507f27be2aec1dcc202aafc9bd65edc777aefcdfc33"
   },
   "notes": [
     "keras-lmu 0.9.0 declares only tensorflow>=2.8.0 (requires_dist); the 2.8 to 2.19 range is its changelog's line for 0.9.0 in its PyPI description, so the build imposed tensorflow<2.20 itself. Its Python classifiers stop at 3.11; TensorFlow 2.19 has cp312 wheels and the plan asks for Python 3.12",
@@ -2436,7 +2436,7 @@
               "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
               "manifest_built_utc": "2026-12-03T13:14:52Z"
             },
-            "activated_utc": "2026-12-04T02:10:30Z",
+            "activated_utc": "2026-12-10T14:52:56Z",
             "pins_verified": {
               "model": {
                 "distribution": "juniper-recurrence-model",
@@ -2587,7 +2587,7 @@
             },
             "prereg": {
               "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-              "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+              "sha256": "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
             }
           }
         },
@@ -2871,10 +2871,10 @@
         "tmp/reeval/venvs/l4-k3",
         "tmp/reeval/l4"
       ],
-      "du": 3469766656,
-      "walk": 3469766656,
+      "du": 4739092480,
+      "walk": 4739092480,
       "agree": true,
-      "gib": 3.231
+      "gib": 4.414
     },
     "note": "uv hard-links installed files to its cache (same file system), so each venv's own figure counts files the cache also holds; the total counts every inode once"
   },

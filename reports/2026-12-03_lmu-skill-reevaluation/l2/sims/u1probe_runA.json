@@ -1,0 +1,674 @@
+{
+  "activation": {
+    "activated_utc": "2026-12-04T03:09:29Z",
+    "blas": {
+      "numpy_build": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "blas",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        },
+        "lapack": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "lapack",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        }
+      },
+      "numpy_imported_before_activate": false,
+      "requested_threads": "1",
+      "runtime": [
+        {
+          "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+          "corename": "Zen",
+          "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+          "num_threads": 1,
+          "parallel": 1,
+          "symbol_prefix": "openblas_"
+        }
+      ]
+    },
+    "interpreter": {
+      "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+      "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "flags": {
+        "dont_write_bytecode": 1,
+        "ignore_environment": 0,
+        "isolated": 0,
+        "no_user_site": 0
+      },
+      "gil_enabled": true,
+      "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+      "python": "3.14.7",
+      "sys_dont_write_bytecode": true
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "scipy_imported": false
+    },
+    "pins_verified": {
+      "app": {
+        "distribution": "juniper-recurrence",
+        "files_verified": 23,
+        "identical_to_wheel": true,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.8.1",
+        "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+      },
+      "data_client": {
+        "distribution": "juniper-data-client",
+        "files_verified": 5,
+        "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+        "validate_npz_contract": "juniper_data_client/contract.py",
+        "version": "0.6.0"
+      },
+      "harness": {
+        "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+        "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+      },
+      "model": {
+        "distribution": "juniper-recurrence-model",
+        "files_verified": 9,
+        "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+        "module_version": "0.6.0",
+        "pin_root": "tmp/reeval/pins/model",
+        "version": "0.6.0",
+        "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+        "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+      },
+      "model_core": {
+        "distribution": "juniper-model-core",
+        "files_verified": 18,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.3.2"
+      }
+    },
+    "prereg": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+      "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+    },
+    "thread_env": {
+      "GOTO_NUM_THREADS": null,
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "post_hoc": "DR-8: written and run after reading runs A and B's U1 sizes",
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "readout": "light",
+  "run": "A",
+  "summary": {
+    "t1_lb32": {
+      "1": {
+        "eval": {
+          "mc_se": 0.006525488487462069,
+          "n": 2000,
+          "p": 0.094
+        },
+        "forward": {
+          "mc_se": 0.004987171041783107,
+          "n": 2000,
+          "p": 0.0525
+        },
+        "none": {
+          "mc_se": 0.005075911248239078,
+          "n": 2000,
+          "p": 0.0545
+        }
+      },
+      "10": {
+        "eval": {
+          "mc_se": 0.0063508956061330436,
+          "n": 2000,
+          "p": 0.0885
+        },
+        "forward": {
+          "mc_se": 0.004165573189850348,
+          "n": 2000,
+          "p": 0.036
+        },
+        "none": {
+          "mc_se": 0.005031786462082826,
+          "n": 2000,
+          "p": 0.0535
+        }
+      },
+      "2": {
+        "eval": {
+          "mc_se": 0.006556485338960197,
+          "n": 2000,
+          "p": 0.095
+        },
+        "forward": {
+          "mc_se": 0.004850244839180801,
+          "n": 2000,
+          "p": 0.0495
+        },
+        "none": {
+          "mc_se": 0.005119558086397693,
+          "n": 2000,
+          "p": 0.0555
+        }
+      },
+      "21": {
+        "eval": {
+          "mc_se": 0.0062359842847781455,
+          "n": 2000,
+          "p": 0.085
+        },
+        "forward": {
+          "mc_se": 0.004109440351191388,
+          "n": 2000,
+          "p": 0.035
+        },
+        "none": {
+          "mc_se": 0.004987171041783107,
+          "n": 2000,
+          "p": 0.0525
+        }
+      },
+      "3": {
+        "eval": {
+          "mc_se": 0.006478570444164361,
+          "n": 2000,
+          "p": 0.0925
+        },
+        "forward": {
+          "mc_se": 0.0048269555622566076,
+          "n": 2000,
+          "p": 0.049
+        },
+        "none": {
+          "mc_se": 0.004987171041783107,
+          "n": 2000,
+          "p": 0.0525
+        }
+      },
+      "42": {
+        "eval": {
+          "mc_se": 0.006334666526345329,
+          "n": 2000,
+          "p": 0.088
+        },
+        "forward": {
+          "mc_se": 0.004248161366991607,
+          "n": 2000,
+          "p": 0.0375
+        },
+        "none": {
+          "mc_se": 0.005432816948876522,
+          "n": 2000,
+          "p": 0.063
+        }
+      },
+      "5": {
+        "eval": {
+          "mc_se": 0.006383171233799075,
+          "n": 2000,
+          "p": 0.0895
+        },
+        "forward": {
+          "mc_se": 0.005097793640389928,
+          "n": 2000,
+          "p": 0.055
+        },
+        "none": {
+          "mc_se": 0.0052477495176503994,
+          "n": 2000,
+          "p": 0.0585
+        }
+      },
+      "63": {
+        "eval": {
+          "mc_se": 0.006571900410079264,
+          "n": 2000,
+          "p": 0.0955
+        },
+        "forward": {
+          "mc_se": 0.004459694496263169,
+          "n": 2000,
+          "p": 0.0415
+        },
+        "none": {
+          "mc_se": 0.005667406814408156,
+          "n": 2000,
+          "p": 0.069
+        }
+      }
+    },
+    "t1_lb64": {
+      "1": {
+        "eval": {
+          "mc_se": 0.0062691307212403855,
+          "n": 2000,
+          "p": 0.086
+        },
+        "forward": {
+          "mc_se": 0.004803527349771208,
+          "n": 2000,
+          "p": 0.0485
+        },
+        "none": {
+          "mc_se": 0.0047799581588126895,
+          "n": 2000,
+          "p": 0.048
+        }
+      },
+      "10": {
+        "eval": {
+          "mc_se": 0.006285608562422576,
+          "n": 2000,
+          "p": 0.0865
+        },
+        "forward": {
+          "mc_se": 0.004109440351191388,
+          "n": 2000,
+          "p": 0.035
+        },
+        "none": {
+          "mc_se": 0.005031786462082826,
+          "n": 2000,
+          "p": 0.0535
+        }
+      },
+      "2": {
+        "eval": {
+          "mc_se": 0.006302023484564303,
+          "n": 2000,
+          "p": 0.087
+        },
+        "forward": {
+          "mc_se": 0.004659922209651144,
+          "n": 2000,
+          "p": 0.0455
+        },
+        "none": {
+          "mc_se": 0.0053103672189407005,
+          "n": 2000,
+          "p": 0.06
+        }
+      },
+      "21": {
+        "eval": {
+          "mc_se": 0.006252589463574272,
+          "n": 2000,
+          "p": 0.0855
+        },
+        "forward": {
+          "mc_se": 0.0045107510461119445,
+          "n": 2000,
+          "p": 0.0425
+        },
+        "none": {
+          "mc_se": 0.0052687284993630104,
+          "n": 2000,
+          "p": 0.059
+        }
+      },
+      "3": {
+        "eval": {
+          "mc_se": 0.006100778638829638,
+          "n": 2000,
+          "p": 0.081
+        },
+        "forward": {
+          "mc_se": 0.00468422885862764,
+          "n": 2000,
+          "p": 0.046
+        },
+        "none": {
+          "mc_se": 0.005075911248239078,
+          "n": 2000,
+          "p": 0.0545
+        }
+      },
+      "42": {
+        "eval": {
+          "mc_se": 0.006678285708173917,
+          "n": 2000,
+          "p": 0.099
+        },
+        "forward": {
+          "mc_se": 0.004275277768753745,
+          "n": 2000,
+          "p": 0.038
+        },
+        "none": {
+          "mc_se": 0.005761412587204634,
+          "n": 2000,
+          "p": 0.0715
+        }
+      },
+      "5": {
+        "eval": {
+          "mc_se": 0.006168914004912048,
+          "n": 2000,
+          "p": 0.083
+        },
+        "forward": {
+          "mc_se": 0.004536022486716748,
+          "n": 2000,
+          "p": 0.043
+        },
+        "none": {
+          "mc_se": 0.005097793640389928,
+          "n": 2000,
+          "p": 0.055
+        }
+      },
+      "63": {
+        "eval": {
+          "mc_se": 0.006431135203057078,
+          "n": 2000,
+          "p": 0.091
+        },
+        "forward": {
+          "mc_se": 0.004635461142108733,
+          "n": 2000,
+          "p": 0.045
+        },
+        "none": {
+          "mc_se": 0.0056483515294287415,
+          "n": 2000,
+          "p": 0.0685
+        }
+      }
+    },
+    "t20_lb64": {
+      "1": {
+        "eval": {
+          "mc_se": 0.013581752464244074,
+          "n": 1000,
+          "p": 0.244
+        },
+        "forward": {
+          "mc_se": 0.007851369307324678,
+          "n": 1000,
+          "p": 0.066
+        },
+        "none": {
+          "mc_se": 0.007331507348424334,
+          "n": 1000,
+          "p": 0.057
+        }
+      },
+      "10": {
+        "eval": {
+          "mc_se": 0.014183053267896867,
+          "n": 1000,
+          "p": 0.279
+        },
+        "forward": {
+          "mc_se": 0.005891010100144117,
+          "n": 1000,
+          "p": 0.036
+        },
+        "none": {
+          "mc_se": 0.007331507348424334,
+          "n": 1000,
+          "p": 0.057
+        }
+      },
+      "2": {
+        "eval": {
+          "mc_se": 0.013729384545565033,
+          "n": 1000,
+          "p": 0.252
+        },
+        "forward": {
+          "mc_se": 0.00720936890441875,
+          "n": 1000,
+          "p": 0.055
+        },
+        "none": {
+          "mc_se": 0.007906389820898032,
+          "n": 1000,
+          "p": 0.067
+        }
+      },
+      "21": {
+        "eval": {
+          "mc_se": 0.014022802858202064,
+          "n": 1000,
+          "p": 0.269
+        },
+        "forward": {
+          "mc_se": 0.005969170796685248,
+          "n": 1000,
+          "p": 0.037
+        },
+        "none": {
+          "mc_se": 0.00695693898205238,
+          "n": 1000,
+          "p": 0.051
+        }
+      },
+      "3": {
+        "eval": {
+          "mc_se": 0.013836039895866157,
+          "n": 1000,
+          "p": 0.258
+        },
+        "forward": {
+          "mc_se": 0.006826346021115542,
+          "n": 1000,
+          "p": 0.049
+        },
+        "none": {
+          "mc_se": 0.007270763371201128,
+          "n": 1000,
+          "p": 0.056
+        }
+      },
+      "42": {
+        "eval": {
+          "mc_se": 0.014198591479439079,
+          "n": 1000,
+          "p": 0.28
+        },
+        "forward": {
+          "mc_se": 0.006046155803483731,
+          "n": 1000,
+          "p": 0.038
+        },
+        "none": {
+          "mc_se": 0.006826346021115542,
+          "n": 1000,
+          "p": 0.049
+        }
+      },
+      "5": {
+        "eval": {
+          "mc_se": 0.014214042352547005,
+          "n": 1000,
+          "p": 0.281
+        },
+        "forward": {
+          "mc_se": 0.006414904519944158,
+          "n": 1000,
+          "p": 0.043
+        },
+        "none": {
+          "mc_se": 0.006826346021115542,
+          "n": 1000,
+          "p": 0.049
+        }
+      },
+      "63": {
+        "eval": {
+          "mc_se": 0.014151713677148785,
+          "n": 1000,
+          "p": 0.277
+        },
+        "forward": {
+          "mc_se": 0.005394441583704471,
+          "n": 1000,
+          "p": 0.03
+        },
+        "none": {
+          "mc_se": 0.006892024376045111,
+          "n": 1000,
+          "p": 0.05
+        }
+      }
+    },
+    "t5_lb64": {
+      "1": {
+        "eval": {
+          "mc_se": 0.007906887820122402,
+          "n": 2000,
+          "p": 0.1465
+        },
+        "forward": {
+          "mc_se": 0.004708383480558906,
+          "n": 2000,
+          "p": 0.0465
+        },
+        "none": {
+          "mc_se": 0.004873397172404482,
+          "n": 2000,
+          "p": 0.05
+        }
+      },
+      "10": {
+        "eval": {
+          "mc_se": 0.008349962574766428,
+          "n": 2000,
+          "p": 0.1675
+        },
+        "forward": {
+          "mc_se": 0.004561126505590478,
+          "n": 2000,
+          "p": 0.0435
+        },
+        "none": {
+          "mc_se": 0.005097793640389928,
+          "n": 2000,
+          "p": 0.055
+        }
+      },
+      "2": {
+        "eval": {
+          "mc_se": 0.007884470495854494,
+          "n": 2000,
+          "p": 0.1455
+        },
+        "forward": {
+          "mc_se": 0.004485309353879618,
+          "n": 2000,
+          "p": 0.042
+        },
+        "none": {
+          "mc_se": 0.004756245893559331,
+          "n": 2000,
+          "p": 0.0475
+        }
+      },
+      "21": {
+        "eval": {
+          "mc_se": 0.008176765864325577,
+          "n": 2000,
+          "p": 0.159
+        },
+        "forward": {
+          "mc_se": 0.004137617067830226,
+          "n": 2000,
+          "p": 0.0355
+        },
+        "none": {
+          "mc_se": 0.004987171041783107,
+          "n": 2000,
+          "p": 0.0525
+        }
+      },
+      "3": {
+        "eval": {
+          "mc_se": 0.008155856791288085,
+          "n": 2000,
+          "p": 0.158
+        },
+        "forward": {
+          "mc_se": 0.004248161366991607,
+          "n": 2000,
+          "p": 0.0375
+        },
+        "none": {
+          "mc_se": 0.004659922209651144,
+          "n": 2000,
+          "p": 0.0455
+        }
+      },
+      "42": {
+        "eval": {
+          "mc_se": 0.008553244998244818,
+          "n": 2000,
+          "p": 0.178
+        },
+        "forward": {
+          "mc_se": 0.004635461142108733,
+          "n": 2000,
+          "p": 0.045
+        },
+        "none": {
+          "mc_se": 0.005492711079239468,
+          "n": 2000,
+          "p": 0.0645
+        }
+      },
+      "5": {
+        "eval": {
+          "mc_se": 0.008238810593768981,
+          "n": 2000,
+          "p": 0.162
+        },
+        "forward": {
+          "mc_se": 0.004459694496263169,
+          "n": 2000,
+          "p": 0.0415
+        },
+        "none": {
+          "mc_se": 0.004610843198374892,
+          "n": 2000,
+          "p": 0.0445
+        }
+      },
+      "63": {
+        "eval": {
+          "mc_se": 0.008448187675472178,
+          "n": 2000,
+          "p": 0.1725
+        },
+        "forward": {
+          "mc_se": 0.0042208411483968455,
+          "n": 2000,
+          "p": 0.037
+        },
+        "none": {
+          "mc_se": 0.005705260730238366,
+          "n": 2000,
+          "p": 0.07
+        }
+      }
+    }
+  },
+  "wall_seconds": 183.89326071739197
+}

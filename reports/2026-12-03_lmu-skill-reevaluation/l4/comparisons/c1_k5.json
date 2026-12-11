@@ -1,0 +1,629 @@
+{
+ "all_exact": true,
+ "comparison": "C1 (K5 leg)",
+ "cpu_seconds_shared_run": {
+  "children": 2358.695356,
+  "self": 608.9422770000001,
+  "total": 2967.6376330000003
+ },
+ "k5": {
+  "configuration": "lmu_matrices(d), lmu_matrices_int(d) as K5's statement documents (section 1.2)",
+  "module": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+   "sha256": "f8c5c4a36a8833848e101e87579d50074436d93d1e0195c8e7052ab957120314"
+  },
+  "process": {
+   "_wall_seconds": 80.45585092296824,
+   "interpreter": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "juniper_modules_loaded": [],
+   "mpmath": "1.3.0",
+   "numpy": "2.5.3",
+   "python": "3.14.7"
+  },
+  "status": {
+   "checked_utc": "2026-12-08T01:34:52Z",
+   "entries": [
+    {
+     "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md",
+     "ok": true,
+     "sha256": "34e5bf6221d82ffa72ae7f1da641562279eb39dd60cc38bd8940a11f12028bec"
+    },
+    {
+     "file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/selftest.json",
+     "ok": true,
+     "sha256": "9b50c33e2e7c3c4476eb7347c91d96d0b88bc15b1aa814ec847cda0b9452c1d1"
+    }
+   ],
+   "present": true,
+   "reason": "every sum checks",
+   "script": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py",
+   "script_present": true,
+   "sums_file": "reports/2026-12-03_lmu-skill-reevaluation/l4/k5/SHA256SUMS",
+   "sums_sha256": "73c32fc9f92dd57849e24fd36e71f479bedc6bb8073e65ad8d07c4f3ca22314d",
+   "usable": true
+  }
+ },
+ "outcome": "PASS",
+ "pr_6_4": "C1's K5 leg agrees at every d 1..64",
+ "provenance": {
+  "common_module": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py",
+   "sha256": "91939d77a568f90ac4e5815b6097b9c346ea515594e86de83946254ce024ab29"
+  },
+  "created_utc": "2026-12-08T01:36:14Z",
+  "decision_rules": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md",
+   "sha256": "75d44c6032e4c4b230708f8b3c2aa6008a7ba004ddcec6d49afb2948f6b7d2a5"
+  },
+  "interpreter": {
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "isolated": 1
+   },
+   "version": "3.14.7"
+  },
+  "pinned_environment": {
+   "activated_utc": "2026-12-08T01:34:53Z",
+   "blas": {
+    "numpy_build": {
+     "blas": {
+      "detection method": "pkgconfig",
+      "found": true,
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "name": "blas",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+      "version": "3.9.0"
+     },
+     "lapack": {
+      "detection method": "pkgconfig",
+      "found": true,
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "name": "lapack",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+      "version": "3.9.0"
+     }
+    },
+    "numpy_imported_before_activate": false,
+    "requested_threads": "1",
+    "runtime": [
+     {
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "num_threads": 1,
+      "parallel": 1,
+      "symbol_prefix": "openblas_"
+     }
+    ]
+   },
+   "host": {
+    "logical_cpus": 16,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+   },
+   "interpreter": {
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "flags": {
+     "dont_write_bytecode": 1,
+     "ignore_environment": 1,
+     "isolated": 1,
+     "no_user_site": 1
+    },
+    "gil_enabled": true,
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "python": "3.14.7",
+    "sys_dont_write_bytecode": true
+   },
+   "modules_loaded": {
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ]
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "pyyaml": "6.0.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false
+   },
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_built_utc": "2026-12-03T13:14:52Z",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+   },
+   "pinned_env_module": "lmu_reeval_pinned_env",
+   "pins_verified": {
+    "app": {
+     "distribution": "juniper-recurrence",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "version": "0.8.1",
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "files_verified": 5,
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "validate_npz_contract": "juniper_data_client/contract.py",
+     "version": "0.6.0"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    },
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+     "module_version": "0.6.0",
+     "pin_root": "tmp/reeval/pins/model",
+     "version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "files_verified": 18,
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "version": "0.3.2"
+    }
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+   },
+   "thread_env": {
+    "GOTO_NUM_THREADS": null,
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   }
+  },
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d",
+   "version": "v1.1"
+  },
+  "pythondontwritebytecode": "1",
+  "references": [],
+  "script": {
+   "path": "util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_legs.py",
+   "sha256": "5c8fa68b87beebd5052f99a365485a2c2e744f891fff58ed2d2f7982438bb162"
+  }
+ },
+ "rows": [
+  {
+   "d": 1,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 2,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 3,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 4,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 5,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 6,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 7,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 8,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 9,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 10,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 11,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 12,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 13,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 14,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 15,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 16,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 17,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 18,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 19,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 20,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 21,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 22,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 23,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 24,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 25,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 26,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 27,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 28,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 29,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 30,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 31,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 32,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 33,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 34,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 35,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 36,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 37,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 38,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 39,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 40,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 41,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 42,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 43,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 44,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 45,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 46,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 47,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 48,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 49,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 50,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 51,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 52,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 53,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 54,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 55,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 56,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 57,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 58,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 59,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 60,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 61,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 62,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 63,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  },
+  {
+   "d": 64,
+   "exact": true,
+   "normwise": 0.0,
+   "pass": true
+  }
+ ],
+ "what": "K5's lmu_matrices and lmu_matrices_int against the model's lmu_matrices, d 1 to 64, in equation (2)'s basis (decision_rules.md, addendum 2)",
+ "worst_normwise": 0.0
+}
