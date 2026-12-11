@@ -1,0 +1,282 @@
+LANE V13 -- ONE-LANE FIDELITY REVIEW (HIGH RIGOR) OF THE PHASE-1 PRE-REGISTRATION v1.3 DRAFT
+==============================================================================================
+
+Session 7 of the LMU skill-study reevaluation arc, 2026-12-11 (UTC; started 11:42:52Z). Brief:
+tmp/reeval/briefs/PREREG_V1_3_FIDELITY.md, under tmp/reeval/briefs/COMMON_RULES.md and COMMON_RULES_S2.md to
+COMMON_RULES_S7.md. Read-only outside tmp/reeval-v1_3-review/; no git write; nothing written under /tmp or /var/tmp; no
+other session messaged. No PES value, median across sources, SESOI comparison or E5 verdict was computed, and no source
+was graded. Of reports/2026-12-03_lmu-skill-reevaluation/l1/determinability.json I read only review4_counts_both_ways'
+determinable-cell counts and stopping-rule counts (to check the log row), never a cell's values.
+
+REVIEWED (sha256 before the review, inputs_before.sha256; each unchanged after it: LOG.md's last line)
+- DRAFT: tmp/reeval/v1_3/preregistration_phase1_v1_3_DRAFT.md
+  1e26f3b054a2f397ff74753afb93a0d0b3e718becd0cc3ccd6b0bcd24ed8e74e (1,058 lines), the same after the review
+- against v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7 (1,013 lines)
+- tmp/reeval/v1_3/CHANGES.md c0792a2b6584b2e737820307becbd0669a71b913faa93553545f7bd741a02efb
+- tmp/reeval/v1_3/plan_v0_9.md 63e51032b196e2ffc9d1a5fee68e1422ee98a9650dafb7082c07f80c9f35d3e2, against the plan,
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.8,
+  ff7c41743253941959476507f27be2aec1dcc202aafc9bd65edc777aefcdfc33
+- tmp/reeval/v1_3/log_row.txt d28133984545be2cdc592afa1b30efd0b28cb5757e9b8af76065d85380640159
+- tmp/reeval/v1_3/script_constants.txt 39f5429c8acfd496fc063b7ab853730f48919e0e3bfe6e3ddbf123e03392101c
+- tmp/reeval/v1_3/version_mentions.txt 3eaf42231a0f2ac9e4811f66d1eef6f33364dbd3444bed8c4cc5e1bc7c75dd65
+- tmp/reeval/v1_3/AGENT_REPORT.txt f973a8fe8c1fb0845da48d8223053b2c2c9c8d9a831cf3a9647acfd87cb892ca
+- tmp/reeval/s7/edit_scripts.py 7c810f295e479370040339f272d427dd8b68a75f4396f677e64ecfffc22656fa
+- tmp/reeval/s7/note_pin_edits.py 8b96e2d3dd934b0452c6737b9ac99af5a8525887464c2c688228507b8de0ad50
+- the rulings: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md
+  25dd7f5ab1b43fe360bc0a3bfed5c1bef8c84bbf4eae468e3987f60bcc0ef853 (its four rows of 2026-12-10T22:53:54Z);
+  reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt
+  db50143d09a4a875ee00379e6d297755fda209a9dafe1708856532585d7050fb and proposed_prereg_note_part4.txt beside it
+  38b85429dddbb080963b8916f3c924624ced8c8665c1b1a5b312855f62ef21d8; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md
+  7c1b39ae4669ccf9e9ffc00a38ce0d91b62967e6211fc3b2f12d4afd9d4a279f
+- the task: item 1 of "Remaining, in order" in
+  prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-10_lmu-reeval-s6-prereg-v1-2-and-l1p4-landed-rulings-logged-prereg-v1-3-next.md
+  1664e3d9940ba3fc130d5b3c2f512047cd00858180e64a2a3fae7d10e7fe9f2a
+
+COUNTS: BLOCKER 0, MAJOR 0, MINOR 4 (V13-1, V13-2, V13-3, V13-4), NIT 3 (V13-5, V13-6, V13-7). fixes.json: 11 fixes
+(prereg 2, log_row 4, plan 1, changes 1, version_mentions 3; edit_scripts 0, note_pin_edits 0); build_fixes.py
+applies them to copies here (build_fixes.out), and the arc's applier, util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py
+--strict, gives the same pre-registration bytes. Patched pre-registration: patched_preregistration_phase1_v1_3.md,
+sha256 05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b.
+
+VERDICT: push-with-fixes.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID: V13-1
+SEVERITY: MINOR
+LOCATION: DRAFT line 824 (PR-5.6, sub-bullet "Bearing on E5 or PES", the target list S3 carries); log_row.txt (S3's
+  clause, and its "in the words of the candidate texts ruled on").
+DEFECT: S3's ruling covers a forecast of an equity's high or low over a window; the carried text does not plainly
+  cover it. The item asked "Is a forecast of an equity's future price (or its high or low over a window), its current
+  price known, a forecast of its return?" and the Overtoad adopted A (yes); the log row adopts "part 4's readings p4-a
+  to p4-e and p4-h", and p4-a reads "a forecast of a future price (or price level, a high or a low over a window) of an
+  equity whose current price is known is read as a forecast of its return" and names wang2024lmu (the next 20 days'
+  high and low prices) among the sources it decides. The DRAFT carries p4-a's candidate text, "its price at a future
+  date", which a strict reader need not extend to a window's extreme (a price at an unstated date inside the window).
+  Read so, v1.3 takes wang2024lmu out of round 1's bearing additions (57 to 56, the count S3's B gives), against the
+  ruling. It moves one per-round count only (PR-5.6 stays NOT MET either way), but it is a case the ruling decided and
+  the text loses. ("Its current price known" needs no words: an equity's current price is known at any forecast time,
+  and p4-a's candidate text left it out too.) This rules on the drafter's AMBIGUITY 4, first half.
+EVIDENCE: RULINGS_NEEDED.txt, S3 (the question; "B (no): wang2024lmu, shuvo2026mamba, swamy2026frontier and
+  liang2026priceseer stop bearing: bearing additions 56, 142 and 101 in rounds 1 to 3"); proposed_prereg_note_part4.txt,
+  p4-a; the log's third row of 2026-12-10T22:53:54Z ("the recommended answer of each of S3 to S10 (part 4's readings
+  p4-a to p4-e and p4-h, ...)"); protocol_part4.md P4-5 (a) 4, fixed before any count ("price at a future date (a price
+  forecast of an asset whose current price is known is a forecast of its return ...)"), under which part 4 counted
+  wang2024lmu as bearing; DRAFT lines 822-827.
+FIX: V13-1a (prereg): "or its price at a future date;" becomes "or its price at a future date or its high or low over
+  a window;" (the item's own words; the attribution "rulings S3 and S8" stands). V13-1b and V13-1c (log_row): the row
+  says that the item's own words complete a candidate text that leaves out part of the reading its item adopts (S3's
+  window, and S6's DERIVED "a review or survey backward only", which the row also states among the carried words), and
+  S3's clause names the window. V13-1d (changes): CHANGES.md records the correction.
+
+ID: V13-2
+SEVERITY: MINOR
+LOCATION: DRAFT lines 444-446 (PR-2.2, Q3's sentence after R4's); log_row.txt (Q3's clause).
+DEFECT: "whatever their kind" carries Q3's words, but in PR-2.2 "kind" is the signal kind ("each signal kind k" in
+  PR-2.2's opening; "effects at (h, kind)" in R4's sentence just above), while the ruling's kind is PR-2.3's, fitted or
+  population. Read as the signal kind, the clause is vacuous (R4 already compares only effects at one (h, kind)) and
+  leaves open exactly what Q3 settled: whether a fitted-kind and a population-kind value have the same standing. It
+  moves nothing today ("every mapped value is of fitted kind"), but part 5 or L5 could catalog a population-kind
+  value. This rules on the drafter's AMBIGUITY 1: the ruling means PR-2.3's kind.
+EVIDENCE: RULINGS_NEEDED.txt, Q3 ("and does kind separate standing?"; "Kind separates nothing either way (every mapped
+  value is of fitted kind)"); proposed_prereg_note_part4.txt, p4-f ("kind separates nothing (every mapped value is of
+  fitted kind)"); v1.2's own pointers to PR-2.3's kind ("with PES's kind (PR-2.3)" in PR-2.4; "if it is of fitted kind
+  (PR-2.3)" in PR-5.4).
+FIX: V13-2a (prereg): the attribution becomes "(fitted or population: PR-2.3; ruling Q3 of 2026-12-10T22:53:54Z, post
+  hoc: PR-0.5)"; the ruling's words stay, and the pointer, in v1.2's style, names the kind they mean (no rule added).
+  V13-2b (log_row): "whatever their kind, fitted or population (Q3)". V13-2c (changes): recorded.
+
+ID: V13-3
+SEVERITY: MINOR
+LOCATION: log_row.txt ("S7's reading and two of the build's corrections ... carry no text, v1.2's words holding
+  them"); plan_v0_9.md P06 (Part 14.8: "S7's reading and two of the build's corrections are v1.2's words already");
+  CHANGES.md ("Already v1.2's", the bullet on S9's key aliases, and C17's note).
+DEFECT: For S9's key aliases (twelve pairs of keys under which one report was kept twice, read as one), "v1.2's words
+  hold them" is not true. v1.2 never says that two keys of one report are one record: no deduplication or alias
+  appears in v1.2, in l1/protocol.md or in l1/protocol_part3.md (whose P3-8 v1.2 cites); only protocol_part4.md P4-5
+  (g) says "after the build's duplicate detection and key aliases". C4-5's carried text (C17) covers a duplicate that
+  a full-text decision resolves, not a pair found by P4-K's same-title sweep. The conclusion (no text) is right for
+  another reason: the ruling gives the aliases no candidate text, and S9's recommended answer reads each correction as
+  making "the count follow protocol_part4.md's text, which did not change". S7's reading (v1.2's "every one of them
+  screened": a citer is one work, so its distinct ids) and the no-hit query (no candidate, so nothing unscreened) are
+  v1.2's words; the aliases are not. The log row is the permanent record, so its reason should be the true one.
+EVIDENCE: a search of preregistration_phase1.md (v1.2), l1/protocol.md and l1/protocol_part3.md for duplicate, alias,
+  dedup, "same report" and "one report": no hit in any stopping-rule text; protocol_part4.md P4-5 (g);
+  RULINGS_NEEDED.txt, S9 (A's reason; a "Text for C4-5 (A)" only); proposed_prereg_note_part4.txt, the second post hoc
+  paragraph, (2) ("read as one (the build's KEPT_KEY_ALIASES)", no candidate text).
+FIX: V13-3a (log_row): "carry no text, the ruling giving them none (each makes the count follow
+  `l1/protocol_part4.md`'s P4-5, which did not change: S9's recommended answer);". V13-3b (plan): "S7's reading and
+  two of the build's corrections carry no text, the ruling giving them none)". V13-3c (changes): recorded. The DRAFT
+  needs no change.
+
+ID: V13-4
+SEVERITY: MINOR
+LOCATION: version_mentions.txt, section "Not version mentions, but made false by the ruling of 2026-12-10T22:53:54Z";
+  the L1 note, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md, lines
+  2988-2989 and 3015-3016.
+DEFECT: The L1 note's Part 9 says "L5's pre-registration also waits for PR-5.6's scoped rule (the ruling of
+  2026-12-08T04:30:09Z), which is NOT MET" and "L5's pre-registration waits for it (the ruling of
+  2026-12-08T04:30:09Z)". Once v1.3 lands, its PR-5.6 (C19) and PR-0.7 (22) say the opposite, and the landing edits
+  this note anyway (its lines 125 and 126, version_mentions.txt's PRESENT entries). version_mentions.txt gives correct
+  new texts but leaves them "for the landing or part 5's note version", so main could carry v1.3 beside a note that
+  contradicts it until part 5 lands (the class of lane V12's V12-7, MINOR).
+EVIDENCE: the L1 note, lines 2986-2989 and 3014-3016; DRAFT lines 126-129 and 863-867; version_mentions.txt (that
+  section; its two new texts are correct and American).
+FIX: V13-4 (version_mentions): the section says the landing applies both replacements.
+
+ID: V13-5
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/README.md line 34 (the row of validation/prereg-v1_3-rulings/);
+  version_mentions.txt.
+DEFECT: "...; v1.3 is to carry the rulings" is a present-tense version statement that neither a "v1.2" search nor a
+  prefix finder catches (the trap COMMON_RULES_S7.md names); after the landing it should read as line 33 reads for
+  v1.2: "v1.3 carries the rulings".
+EVIDENCE: README.md lines 33-34; version_mentions.txt has no entry for it (it searched "v1.2", the sha256 and four
+  present-tense phrases).
+FIX: V13-5 (version_mentions): an entry, old "v1.3 is to carry the rulings |", new "v1.3 carries the rulings |" (the
+  old text occurs once in README.md).
+
+ID: V13-6
+SEVERITY: NIT
+LOCATION: version_mentions.txt, the PRESENT entries for the L2 note (lines 8 and 206) and the L3 note (lines 8 and 9);
+  tmp/reeval/s7/note_pin_edits.py.
+DEFECT: Both files move the same four lines, in different words (for the L2 note's line 8, version_mentions.txt
+  keeps "and v1.2 replaces ..., and v1.3 replaces ...", where note_pin_edits.py drops the first "and"; for its line 206
+  the two word the list differently). Applied one after the other, the second finds no old text and stops (or, by
+  hand, edits twice). note_pin_edits.py's texts are correct and compute the L3 pin; they are the ones to apply.
+EVIDENCE: version_mentions.txt's PRESENT entries; note_pin_edits.py, l2_edits() and l3_edits(); checks/editors.txt
+  (every pair of note_pin_edits.py occurs once in the notes as they stand).
+FIX: V13-6 (version_mentions): a note at the head of the PRESENT section: those four lines are moved by
+  note_pin_edits.py, not by these entries.
+
+ID: V13-7
+SEVERITY: NIT
+LOCATION: tmp/reeval/s7/note_pin_edits.py: l2_entry() ("### v0.5 (2026-12-11)") and l3_edits() ("moved to v1.3 on
+  2026-12-11", "v1.2's until 2026-12-11").
+DEFECT: The landing date is a literal in three texts, where plan_v0_9.md and log_row.txt leave {DATE} to the landing.
+  Session 6's landing ran into the next day (juniper-ml#2930 needed three merge runs); if this landing's commit is made
+  on a later UTC day, the L2 and L3 notes record a wrong date.
+EVIDENCE: note_pin_edits.py; plan_v0_9.md P06 and log_row.txt ({DATE}); tmp/reeval/RUNNING_LOG.md (#2930's merge runs).
+FIX: procedural (no fixes.json entry): compare `date -u +%F` with 2026-12-11 before running note_pin_edits.py, and
+  change the three literals if they differ.
+
+=====================================================================================================================
+RULINGS ON THE ITEMS THE DRAFTER FLAGGED (each checked against the rulings' words, not the drafter's reasoning)
+=====================================================================================================================
+
+1. Q3's "kind": PR-2.3's fitted or population kind, not PR-2.2's signal kind. V13-2.
+2. Q6's "a chosen subset" against class 0: no conflict as placed; no change. The sentence's subject is class 1's "all
+   US stocks", and the item asked only "Is universe type 'all US stocks' (class 1) kept for the broad universe itself,
+   never a chosen subset?" (part 4's 28 entries coded so; no count moves). Class 0 is tried first ("nearer first") and
+   is defined by what its members are, and Q1, ruled at the same time, keeps class 0 or 1 "for a cross-section shown
+   to be individual stocks of that class's universe". So a set shown to be individual US large-capitalization stocks
+   keeps class 0, chosen or not, and Q6 re-reads only sets that would otherwise take class 1's "all US stocks". Read
+   so, both rulings and v1.2's class list hold; part 5's protocol should state this reading when it applies Q6 to the
+   28 entries.
+3. The labels Q1 to Q6 and S1 to S10: acceptable as drafted. Each carried text is attributed "ruling Qn (or Sn) of
+   2026-12-10T22:53:54Z", the time stamp separating it from the plan's Part 13 questions Q1 to Q7 and from PR-5.2's
+   grades S1 to S5, as v1.2's "ruling R2 of 2026-12-08T04:30:09Z" was separated from the R2 statistic; the header's
+   DERIVED clause (C03) names the distinction and adds no rule. Q6's own "graded by S3" reads, by "graded", as
+   PR-5.2's grade.
+4. S3 and a window's high or low: not plainly covered; the ruling covers it. V13-1.
+5. S4 in PR-5.6 only: correct. RULINGS_NEEDED.txt files S4 under "FOR THE STOPPING RULE'S ACCOUNTING ONLY", and its
+   answer moves only round 2's bearing count; carrying it into PR-2.2's classes would extend the ruling to PES, which
+   the Overtoad did not do. The bearing test's "(PR-2.2; H in sessions, ...)" applies the conversion where PR-5.6 uses
+   PR-2.2's tolerance.
+6. Who reports the coverage limit: the ruling names no reporter. Its clause belongs to "L5's pre-registration
+   proceeds", so L5's pre-registration states it, and the handoff's item 2 has line L1's part 5 state its coverage as
+   a limit too. C19 carries the ruling's words verbatim in PR-5.6, which binds L5's pre-registration. Part 9 need not
+   change (an item there would name a reporter the ruling did not name); L5's pre-registration brief should cite C19.
+7. S6's "a review or survey backward only" against v1.2's "each reference and each citer": both hold. The clause is
+   the item's own question ("in both directions (a review backward only)") and p4-d's adopted reading ("(a review or
+   survey backward only, P3-7)"), so it is within the ruling; protocol_part3.md P3-7 already had a review seed
+   backward snowballing. v1.2's parenthesis lists a seed's candidates in the directions the seed is snowballed, and the
+   specific clause limits it for a review seed. No change.
+8. Departure (22): needed, and with it the plan's Part 6 change (P05) and Part 14.8's departure sentence. The plan
+   stops line L1's snowballing only when its stopping rule is met (Part 6) and, by its phases (Part 4.2: L1 in Phase
+   1, L5's pre-registration in Phase 2 after it), puts L5's pre-registration after L1's search; it names no budget for
+   that search (Part 4.8 budgets agents, pull requests and CPU, not L1's search). v1.3 ends L1's search for L5's
+   purposes after one budgeted part, whatever the rule's state. That is a difference, and PR-0.6 makes an unlisted
+   difference an error. "A budget stop is a budget stop" is line L1's protocol's (P3-8; P4-5 (f)), not the plan's.
+9. No v1.2 sentence makes L5's pre-registration wait for PR-5.6's rule: confirmed independently. My search of v1.2 for
+   wait, until, snowball, stopping, "L5's pre-registration" (11 lines), "in hand", "before L5", "Phase 2", complete,
+   met and first finds one sequencing sentence, PR-0.2's "written with LD, L0, L1 and L2 in hand", which stays true
+   after part 5 (L1's results in hand, the coverage reported as a limit). The 2026-12-08 sequencing lived in that
+   ruling's log row, the handoffs and the L1 note (V13-4), and plan v0.8's Part 14.7 records it as history. So the
+   next-step ruling's DERIVED sub-bullet (C19) amends no v1.2 sentence and states the ruling where the rule is; its
+   ruling words are the row's, verbatim, and (22) gives them in (21)'s form.
+
+=====================================================================================================================
+CHECKS BY BRIEF ITEM (evidence files in this directory; checks/ holds the script outputs)
+=====================================================================================================================
+
+1. Fidelity. Q1 to Q6 (candidate A; Q5 its R7 clarification), S1 to S6, S8, S9 (P4-5 (g); C4-5) and S10: each text
+   found once in the DRAFT, attributed to its ruling with "post hoc: PR-0.5", and absent from v1.2
+   (checks/fidelity.txt; check_review.py). Adaptations, each against the rulings' words: locator prefixes dropped
+   (placement, not words); capitals; Q2 joined after v1.2's "(then p - p0 + 1/2 ...)" (v1.2's "otherwise" still answers
+   its "only if"); Q5's "an estimate under (ii)" became "an estimate the input depends on" (R7's candidate text in
+   validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt and v1.2 number no conditions; protocol_part4.md P4-4 does, and
+   its (ii) is "any estimate it depends on"); Q6's quotation marks; S3 and S8 merged; S5's "A record belongs to"
+   (P3-8's own words). Each keeps the ruling's meaning. S1's text is p4-i's ("no parameter estimated or chosen"), which
+   the item names as its text; the log row's paraphrase ("nothing estimated or chosen") agrees, a rule "fixed before
+   the evaluation data" being chosen before them. DERIVED: C19 and (22) are the next-step row's words (C19 verbatim);
+   C14's review clause is the item's (ruling 7); C03's label clause adds no rule. S7: no text, and v1.2's words hold
+   it. S9's no-hit query: v1.2's words. S9's key aliases: V13-3. Gaps: V13-1, V13-2.
+2. The next-step ruling: ruling 9 above; C19 equals the row's words; (22) is in (21)'s style.
+3. Every difference: 9 hunks (14 line opcodes), each mapped in my_hunks.txt; the words removed are version
+   bookkeeping, punctuation moved to the end of an added text, and S3's ruled target list (checks/word_diff.txt); no
+   British form of v1.2 converted (the drafter kept whole the lines holding v1.2's British forms); no number lost or
+   moved (checks/numbers.txt).
+4. PR-0.7: every ruling checked against the plan's text (Parts 1.2, 4.2, 4.8, 6, 10 and 13): only the next step
+   departs, and (22) lists it. S6 does not depart from Part 6's "Wohlin's procedure": the plan has surveys find
+   primary sources, and reviews were already backward seeds (P3-7).
+5. Header and Part 9: the version line (v1.2 pushed 2026-12-10: juniper-ml#2927, merged 15:52:51Z), the sha256 line
+   (v1.2's beside v1.1's and v1.0's; v1.3's recorded in the plan's v0.9, the sidecar, the log row and the running log)
+   and the owner-rulings line are accurate. Part 9 unchanged is right: RULINGS_NEEDED.txt's last paragraph says "C3-16,
+   unchanged" and "NOT A RULING"; v1.2's "Wong et al.'s and Wolff and Echterling's among them" stays true; a positive
+   factor moves no cell's state; its cited passage is in the L1 note's Part 5 (line 2391).
+6. The plan's change list: P01 to P06 each occur once in plan v0.8, apply in order and give plan_v0_9_APPLIED.md
+   exactly (checks/plan_spans.txt). Part 14.8 is accurate but for V13-3's clause. Part 6 is aligned to (22); Parts 4.2,
+   10 and 14.7 are not contradicted. The status line is true on main: L1's part 4 landed in juniper-ml#2928 (squash
+   18dd2202, 2026-12-10T19:40:00Z) and is indexed in the evidence README (lines 10 and 136 to 158); "L1's bounded part
+   5" is the ruling's next step; the Part numbering (5 L0, 5A LD, 6 L1, 7 L2, 8 L3, 9 L4, 10 L5, 11 S; 14.1 to 14.7,
+   then 14.8) matches the plan's headings.
+7. The log row: every count checked against l1/determinability.json's review4_counts_both_ways (17 and 17
+   determinable; 60, 172, 104 and 5 eligible and 57, 144, 102 and 4 bearing, both ways; 4,551 never sought as
+   delivered and 4,545 as edited; NOT MET both ways) and RULINGS_NEEDED.txt (Zhang's 0.028192 and 0.047989; +0.0027;
+   Feng et al.'s t of 1.2; R5's three single-source medians). Its "no median across sources and no SESOI comparison"
+   and "No PES value or E5 verdict had been computed" match the four rows; "no study cell beyond those the v1.1 row
+   lists" matches tmp/reeval/RUNNING_LOG.md after v1.2's merge (line L1's part 4, its reviews, the rulings and the
+   handoff only); of part 4's five scripts, four call check_prereg and the library part4_common is imported only by
+   the build and part4_tools, both of which call it. Defects: V13-1, V13-2, V13-3.
+8. Scripts and notes: 14 scripts hold v1.2's sha256 (my search of util/, scripts/ and tests/, tmp/ excluded), the same
+   14 that edit_scripts.py edits; every line naming a version in them is covered; every pair occurs once and leaves
+   only true history naming v1.2 (checks/editors.txt, with DEPS "PR-0.7 (22)" and with ""). The header claims hold
+   against the DRAFT's diff: v1.3 touches none of Part 4, Part 6, PR-3.9, PR-4.4, PR-6.1 to PR-6.5, PR-8.1, PR-8.2 or
+   PR-0.7 (12), and adds PR-0.7 (22), which the departures clause names when edit_scripts.py runs with DEPS "PR-0.7
+   (22)" (ruling 8 keeps (22)). note_pin_edits.py: every pair occurs once; the L2 note's v0.5 entry is true (only
+   D4.10's pins, the status, the header and the scripts' paragraph move; v1.3 changes no D4 number, source, route or
+   ruling; Part 9 is unchanged, so --part9-amended must not be passed); the L3 texts hold (V13-7 aside).
+   script_constants.txt part B: the build's 12 PRESENT labels are for part 5's brief (agreed; nothing false is
+   written at the landing).
+9. Version mentions: my census of the 8 arc notes and the 27 .md and .txt files under the evidence directory outside
+   validation/ (checks/census.txt) finds the drafter's 126 lines, plus two history lines my wider pattern caught (the
+   plan's Part 14.6 and the log's v1.1 row); its 13 PRESENT lines and their new texts are right, and no HISTORICAL line
+   is changed. Additions: V13-4, V13-5, V13-6.
+10. Spelling: every new line (the DRAFT's 56 added lines, plan_v0_9.md's new blocks, the log row, the scripts' and
+   notes' new texts and version_mentions.txt's new texts: checks/spelling_input.txt, 167 lines) gives 0 hits with the
+   draft-hits helper and codespell 2.4.1's en-GB to en-US dictionary; the control gives 5 (spelling_check.txt). This
+   file, fixes.json's new texts and AGENT_REPORT.txt: 0 hits.
+
+=====================================================================================================================
+VERDICT: push-with-fixes
+=====================================================================================================================
+
+No BLOCKER or MAJOR. Apply V13-1a and V13-2a to the DRAFT (patched_preregistration_phase1_v1_3.md, sha256
+05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b), the log-row, plan and CHANGES.md fixes, and the
+three version_mentions.txt notes; run note_pin_edits.py only after the date check (V13-7), and edit_scripts.py with
+DEPS "PR-0.7 (22)". The preloaded memory index agreed with the brief (v1.2 and L1 part 4 landed; v1.3 next, then the
+bounded part 5, then L5) and contradicted nothing in it.

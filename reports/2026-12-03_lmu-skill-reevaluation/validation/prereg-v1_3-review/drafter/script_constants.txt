@@ -1,0 +1,387 @@
+Scripts that hold or name the Phase-1 pre-registration v1.2, and the text each must carry for v1.3 (PR-0.3: "every
+script's constant moves to it in the same pull request")
+====================================================================================================================
+
+Written by the v1.3 drafter, lane D3 (brief tmp/reeval/briefs/PREREG_V1_3_DRAFT.md), by
+tmp/reeval/v1_3/script_constants.py at 2026-12-11T11:40:33Z. Read-only survey of the worktree at main f4e51b58; no
+script was edited. Each old text below occurs exactly once in its script (the surveyor stops otherwise), so the
+landing's edit script (tmp/reeval/s7/edit_scripts.py, adapted from session 6's) can apply the pairs as they stand;
+script_edits.json holds the same pairs as data. Every line of a part-A script that names v1.0, v1.1 or v1.2 is
+covered by a pair (the surveyor stops otherwise).
+
+Search: every util/ad-hoc/*lmu_reeval*.py (54 files) and util/*.py for v1.2's full sha256: 14 hold it, the
+14 that held v1.1's (v1.2's landing moved them); no script holds only a prefix of it. The orchestrator's own re-find
+(tmp/reeval/s7/script_pins.out, 2026-12-11T11:03:30Z) also finds 14. Part 4's five 2026-12-10 scripts hold none: four
+(part4_edits, part4_tools, review4_edits, review4_scenarios) call util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py's
+check_prereg, and the library part4_common calls none and is imported by the build and those tools, so l1_common's
+constant moves their check.
+
+v1.2 sha256: 0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7
+v1.3 sha256: {V1_3_SHA256} (not known until v1.3's bytes are final: fill in at landing)
+
+Kinds: MUST = a value the refusal check or an output depends on (the constant, the version); header = a docstring or
+comment line that names the version the script checks (editorial: it changes no behavior); refusal = a message that
+names v1.2 literally. Counts: MUST 25, header 12, refusal 2.
+
+The header lines keep v1.2's landing pattern ("written against v1.0; v1.1 and v1.2 change none of these rules"),
+widened to v1.3: v1.3 changes PR-2.2, PR-2.3, PR-5.1, PR-5.2 and PR-5.6, adds PR-0.7 (22) and rewrites the header;
+it changes no rule of Parts 3, 4, 6, 7 or 8 and leaves Part 9 unchanged, so the L0, LD, L2, L3 and L4 header claims
+("change none of these rules") hold for the rules each names. l1_common's header names L1's rules without a version,
+and v1.3 does change them: its constants move and nothing else.
+
+PART A -- the 14 scripts that hold v1.2's sha256
+--------------------------------------------------
+
+ 1. util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py
+    sha256 now: b99a406ace4ac618448e239cc33574cbc9e5698426084b75e47a015e11230bd5
+    header   line 12    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 and v1.2 change none of these rules, but v1.1 adds PR-0.7 (18) to (20) and v1.2 adds PR-0.7 (21));
+             new: preregistration_phase1.md (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     script 2 (l0_n8_recompute) refuses when this module's PREREG_SHA256 differs from its own: move both in the same edit. v1.3 changes none of Part 6, PR-6.3, PR-8.1 or PR-8.2; PR-0.7 gains (22).
+
+ 2. util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py
+    sha256 now: 49014716732f2048906f70b344e15073bd7d91b6444027d2bab7c45c447fc385
+    header   line 12    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and neither v1.1 nor v1.2 changes these rules);
+             new: preregistration_phase1.md (v1.3: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.3 changes these rules);
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 53    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     left: line 95's 'the checks module was written against another pre-registration' compares two modules' constants and names no version. v1.3 changes none of PR-6.5, PR-3.9, PR-4.4 or PR-0.7 (12).
+
+ 3. util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py
+    sha256 now: a5901a271f28477b8454e32b64195d103eb647dcf2b96890d9cc2960198976c6
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2; PR-8.1, PR-8.2; written against v1.0, and neither v1.1 nor v1.2 changes these rules);
+             new: preregistration_phase1.md (v1.3; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+    header   line 67    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     left: the output key 'sha256_written_against' (a field name; renaming it breaks its readers). v1.3 changes neither PR-8.1 nor PR-8.2.
+
+ 4. util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py
+    sha256 now: 686c361081c6f1f3959cb2878cb325f001697a584930fe562cf71703c13c327c
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 and v1.2 change none of these rules, but v1.1 adds PR-0.7 (18) to (20) and v1.2 adds PR-0.7 (21));
+             new: preregistration_phase1.md (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+    header   line 66    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.2; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 68    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 69    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     left: the output key 'sha256_written_against'. v1.3 changes none of PR-6.1, PR-6.2, PR-6.4 or PR-8.1; PR-0.7 gains (22).
+
+ 5. util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py
+    sha256 now: e7bdf05b226f2542c373cb1d5692aa57cfc18c64e55d3dd009ef821d9c5596d5
+    MUST     line 42    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 43    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     its header names L1's rules without a version (PR-2.2, PR-2.3, PR-5.1 to PR-5.6, PR-8.1), and v1.3 changes PR-2.2, PR-2.3, PR-5.1, PR-5.2 and PR-5.6: only the constants move. Its check_prereg is how part 4's five 2026-12-10 scripts check the pre-registration (they hold no sha256): moving this constant moves their check too. Its refusal text reads the version from PREREG_VERSION.
+
+ 6. util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py
+    sha256 now: 3f11fa9b538a038fdcfb41c3402a95fb3c5d63670ca2b701f29f76239bd69146
+    header   line 66    module docstring (V4's pre-registration check)
+             old: also checks the Phase-1 pre-registration's sha256 (v1.2; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+             new: also checks the Phase-1 pre-registration's sha256 (v1.3; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+    header   line 1515  comment above the constants
+             old: #: The Phase-1 pre-registration (v1.2; V4 was drawn against v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+             new: #: The Phase-1 pre-registration (v1.3; V4 was drawn against v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+    MUST     line 1517  the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    MUST     line 1518  the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    note     V4's check refuses on a mismatch; its refusal text reads PREREG_VERSION. The L3 note's line 8 pins this script's sha256 (version_mentions.txt).
+
+ 7. util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
+    sha256 now: c70a52d9ab3ee6b99b6d4a761699072ec6366a5b15119e9a4044ebe36f1c9c39
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2, Part 4, PR-8.1; written against v1.0, and neither v1.1 nor v1.2 changes these rules);
+             new: preregistration_phase1.md (v1.3, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     v1.3 changes neither Part 4 nor PR-8.1.
+
+ 8. util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py
+    sha256 now: 570f2fea3f0988368a6d4f3328a811c6dcafecc11849401656541eaf42330342
+    MUST     line 137   the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    refusal  line 147   the pre-registration check's refusal message
+             old: the pre-registration's sha256 differs from v1.2's: refusing
+             new: the pre-registration's sha256 differs from v1.3's: refusing
+    note     no version constant; its refusal message names v1.2 literally. The L2 note's D4.10 table pins this script's sha256 (version_mentions.txt).
+
+ 9. util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py
+    sha256 now: 8eb27283ce8fcb22f12a313c8ba0fe0cc6370b40e24976a7c5187b4763a745db
+    header   line 13    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2; written against v1.0);
+             new: preregistration_phase1.md (v1.3; written against v1.0);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     its check's refusal text reads PREREG_VERSION. The L2 note's D4.10 table pins this script's sha256.
+
+10. util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py
+    sha256 now: 4d19e54829ba4a30e7ec25d0c0263845d71388dbea38a6d19daae630f97b0c64
+    MUST     line 36    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    refusal  line 90    the pre-registration check's refusal message
+             old: the pre-registration's sha256 differs from v1.2's: refusing
+             new: the pre-registration's sha256 differs from v1.3's: refusing
+    note     no version constant; its refusal message names v1.2 literally. The L2 note's D4.10 table pins this script's sha256.
+
+11. util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py
+    sha256 now: 6485e4c8ed405082e2206e0fe82438f0ed22dd686a33aef5845d57f958a4a600
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    note     no version constant and no line naming a version. The L2 note's D4.10 table pins this script's sha256.
+
+12. util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py
+    sha256 now: 4a03387deeff50ca14385bc49c95ab6b116dd39c543f9e9ad79b85aab8d43adf
+    header   line 52    comment above the constants
+             old: #: The Phase-1 pre-registration this script records (v1.2; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+             new: #: The Phase-1 pre-registration this script records (v1.3; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+    MUST     line 55    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    MUST     line 56    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    note     the one script that records the pre-registration without enforcing it ("matches": actual == PREREG_SHA256): its own check records the mismatch, as at v1.2's landing.
+
+13. util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py
+    sha256 now: 191175d57254269912c8396b4548c319cb4f9be92534eca648025f3f2c80c1f4
+    MUST     line 80    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 81    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     its refusal text reads PREREG_VERSION. Its record, reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json, is re-recorded last by the orchestrator only (COMMON_RULES_S6.md: PYTHONDONTWRITEBYTECODE=1 ... -I -B ... --build record, then --verify).
+
+14. util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py
+    sha256 now: 72c1c622a134a6a8a4f52f4142547e84733e4ab82753a06c91fff149512fc66e
+    header   line 14    module docstring, Binding line
+             old: preregistration_phase1.md (v1.2: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and v1.2 changes none of these rules);
+             new: preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+    MUST     line 47    the sha256 constant
+             old: PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+             new: PREREG_SHA256 = "{V1_3_SHA256}"
+    MUST     line 48    the version constant
+             old: PREREG_VERSION = "v1.2"
+             new: PREREG_VERSION = "v1.3"
+    note     its refusal text reads PREREG_VERSION. v1.3 changes none of PR-6.3, PR-6.4, PR-8.1 or PR-8.2. The L4 note's Scripts paragraph says which version the scripts take (version_mentions.txt).
+
+PART B -- part 4's five 2026-12-10 scripts and the L1 build: every line naming v1.2
+------------------------------------------------------------------------------------
+
+Criterion. HISTORICAL: true as written after v1.3 -- provenance of a part-4 script, a record of what part 4 or its
+review did under v1.2, a citation of a rule by the version that introduced it (v1.3 keeps every rule these scripts
+cite: R3, R4, R5, R7, R8, (a), (k2) and PR-5.6's scoped rule and bearing, the bearing as part 4 read it, which v1.3's
+S2 to S4 and S8 adopt), a selector value, or code documentation of a part-4 extension. PRESENT: false after v1.3 --
+text the build writes into its outputs that labels the version under which the counts are computed or which binds
+("under v1.2", "v1.2 binds", "THE reading"), since a run after v1.3 records v1.3 as the pre-registration in the same
+outputs. The build's outputs on main keep v1.2's labels as computed (PR-8.1); the PRESENT lines matter only when the
+build runs again (line L1's part 5), so their new text is for part 5's brief or the landing, as the orchestrator
+chooses. Identifiers named after v1.2 (counted_effect_v12, rounds_accounting_v12, determinability_v12, _counted_v12,
+the field bears_on_e5_or_pes_v12) are not renamed: Sequence Safety fails a pull request that loses a symbol
+(COMMON_RULES_S5.md), and a renamed field breaks its readers. A version-neutral alternative for the PRESENT strings is
+to read the label from l1_common's PREREG_VERSION (an f-string), which part 5 may prefer.
+Counts: 55 HISTORICAL, 12 PRESENT (all PRESENT lines are the build's; part 4's five scripts have none).
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_common.py (sha256 now 6f404b17cc531d679f4ac20eb3c1b71d5191016e3b5f50bdbb4f4c34c8db3b61): 4 lines naming v1.2, 0 PRESENT
+
+  line 3     HISTORICAL Line L1, part 4: the rules part 4 adds under pre-registration v1.2, shared by the build and part 4's tools.
+             why: the rules part 4 adds under v1.2 (the brief's own example)
+  line 9     HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1 part 4: plan Part 6; pre-registration v1.2,
+             why: provenance: the script was written for line L1's part 4 (or its result review) under v1.2, which this line records, like its Created date
+  line 18    HISTORICAL - ``bears_on_e5_or_pes``: PR-5.6's "bearing on E5 or PES" as v1.2 defines it (the Overtoad's ruling of
+             why: cites PR-5.6's bearing by the version that defined it (the ruling of 2026-12-08T04:30:09Z); v1.3's S2, S3, S4 and S8 adopt as rulings the readings protocol_part4.md P4-5 (a) already applies here (S2 through the catalog's oos_equity_return records), so the function's behavior is v1.3's and the citation stays true
+  line 70    HISTORICAL """PR-5.6 (v1.2): whether an eligible source bears on E5 or PES, and why (protocol_part4.md P4-5 (a)). Returns
+             why: cites PR-5.6's bearing by the version that defined it (the ruling of 2026-12-08T04:30:09Z); v1.3's S2, S3, S4 and S8 adopt as rulings the readings protocol_part4.md P4-5 (a) already applies here (S2 through the catalog's oos_equity_return records), so the function's behavior is v1.3's and the citation stays true
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_edits.py (sha256 now bdff8abad070cc5e65178c663c2c3732fb4f7f22271b51ac7816bf0bbcd7a4f2): 8 lines naming v1.2, 0 PRESENT
+
+  line 9     HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1 part 4: plan Part 6; pre-registration v1.2,
+             why: provenance: the script was written for line L1's part 4 (or its result review) under v1.2, which this line records, like its Created date
+  line 17    HISTORICAL to tmp/reeval/l1/part4/backup_cat/, the v1.2 screen (``screen_v11``, its grades read under v1.2) is written with each
+             why: item 6's edit, made once under v1.2 (an idempotent edit script)
+  line 49    HISTORICAL RULE = "protocol_part4.md P4-4 with protocol_part3.md P3-1 (v1.2 PR-5.2)"
+             why: the rule label item 6's records carry; made under v1.2, whose PR-5.2 (k2) v1.3 keeps
+  line 51    HISTORICAL # Item 6: the v1.2 screens of the two entries, one unit each (P3-1: a source with no effect record has one unit, the
+             why: records what part 4 (or its result review) did under v1.2; true after v1.3
+  line 55    HISTORICAL "rule": "P3-1 (protocol_part3.md) as protocol_part4.md P4-4 reads it under v1.2: S1, S2, S5 per unit; S3, S4 once per source",
+             why: records what part 4 (or its result review) did under v1.2; true after v1.3
+  line 64    HISTORICAL "rule": "P3-1 (protocol_part3.md) as protocol_part4.md P4-4 reads it under v1.2: S1, S2, S5 per unit; S3, S4 once per source",
+             why: records what part 4 (or its result review) did under v1.2; true after v1.3
+  line 65    HISTORICAL "S3": {"grade": "FAIL", "reason": "one named stock (IBM), listed at the writing and evaluated over an earlier period with no stated ex-ante selection rule: a survivor used back in time (v1.2 PR-5.2, ruling R8)", "excerpt [...]
+             why: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true (ruling R8)
+  line 106   HISTORICAL "ruling": "v1.2 PR-5.2 (k2), with ruling R8 for S3", "rule": RULE})
+             why: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true ((k2) and R8)
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_tools.py (sha256 now 581dd270db2b9566414279d80b4bb4bc6faf20a45624e308c46ea83f1378d155): 1 lines naming v1.2, 0 PRESENT
+
+  line 9     HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1 part 4: plan Part 6; pre-registration v1.2,
+             why: provenance: the script was written for line L1's part 4 (or its result review) under v1.2, which this line records, like its Created date
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py (sha256 now 73b0c975b69cfd6dedbd5c7e06884b3ab9b14ac9cccf2ba3f247a55869e6f02d): 4 lines naming v1.2, 0 PRESENT
+
+  line 10    HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1 part 4's result review: pre-registration v1.2,
+             why: provenance: the script was written for line L1's part 4 (or its result review) under v1.2, which this line records, like its Created date
+  line 155   HISTORICAL """v1.2 PR-2.3, ruling (a) of 2026-12-04T01:35:00Z: a mapped correlation's square keeps its sign."""
+             why: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true (ruling (a))
+  line 213   HISTORICAL # R7 regrades (v1.2 PR-5.2, ruling R7; protocol_part4.md P4-4): a stated one-period lag alone shows neither condition.
+             why: the R7 regrades made under v1.2's words, which the Overtoad confirmed as applications of v1.2's words (Q5, 2026-12-10T22:53:54Z)
+  line 219   HISTORICAL "R7 (v1.2 PR-5.2; protocol_part4.md P4-4): the source states only a one-period lag (the EPU index of month p+1 forecasts the return of month p+2, "
+             why: the R7 regrades made under v1.2's words, which the Overtoad confirmed as applications of v1.2's words (Q5, 2026-12-10T22:53:54Z)
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_scenarios.py (sha256 now cab36580df99668ae23f3c473698ca39cf8f80c2cfc6d019a3aff4cc2946355b): 2 lines naming v1.2, 0 PRESENT
+
+  line 10    HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1 part 4's result review: pre-registration v1.2,
+             why: provenance: the script was written for line L1's part 4 (or its result review) under v1.2, which this line records, like its Created date
+  line 245   HISTORICAL record("reading_r7_lag_alone_passes", "as edited", e_rows, counts(cat), "Liu's, Scholz's and Cakmakli and van Dijk's S2 PASS on a stated lag alone (part 4's grades; what v1.2's R7 says a lag alone does not show)")
+             why: what v1.2's R7 says, which v1.3 keeps (its Q5 adds a clarification beside it)
+
+util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py (sha256 now aebaa60055a5b8b473b53eb7e05cf0533a108108a119e102ead104f7594052ea): 48 lines naming v1.2, 12 PRESENT
+
+  line 75    HISTORICAL protocol_part4.md, P4-1 to P4-8): pre-registration v1.2's reading is THE reading. ``counted_effect_v12`` chooses PR-2.2's
+             why: the docstring's "Extended by part 4" paragraph: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 81    HISTORICAL tmp/reeval/l1/part4/P4-A/part3_outputs/) and compares v1.2's cell by cell; ``part4_moves`` says what part 4's additions
+             why: the same paragraph (the comparison with part 3's reading)
+  line 83    HISTORICAL ``bears_on_e5_or_pes``; P4-5 (a)), and ``rounds_accounting_v12`` counts PR-5.6's rule as v1.2 scopes it: each record in
+             why: the same paragraph: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 136   HISTORICAL # Part 4 (2026-12-10; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md): the rules pre-registration v1.2
+             why: the rules v1.2 adds (the brief's own form)
+  line 297   HISTORICAL """Part 4 (pre-registration v1.2; protocol_part4.md P4-2, P4-3): ``map_effect``'s mapping, with ruling R3 (an R2
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 307   HISTORICAL "assumption": "R3: computed exactly from the R2 values the source reports for the model and the historical mean against a common benchmark on the same rows, 1 - (1 - a)/(1 - b) (v1.2 PR-2.3; protocol_part4.md P4-3)"}
+             why: an output field: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true (R3 in PR-2.3)
+  line 314   HISTORICAL out = dict(base, r2=r5["r2"], r2_check=r5["r2_check"], r5={"specifications": r5["specifications"], "mapped_per_specification": r5["mapped_per_specification"], "rule": "R5 (v1.2 PR-2.2; protocol_part4.md P4-2)"},
+             why: an output field: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true (R5 in PR-2.2)
+  line 315   HISTORICAL assumption=str(base.get("assumption", "")) + "; R5: the median of the specifications' mapped, signed R2 values (v1.2 PR-2.2)")
+             why: an output field: cites a rule by the version that introduced it; v1.3 keeps the rule unchanged, so the citation stays true (R5 in PR-2.2)
+  line 492   HISTORICAL # Part 4 (v1.2: R3 and R5; protocol_part4.md P4-2, P4-3): THE mapping; part 3's reading kept beside where
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 502   HISTORICAL # Part 4 (v1.2 PR-5.6, the Overtoad's ruling of 2026-12-08T04:30:09Z; protocol_part4.md P4-5 (a)): whether the
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 505   HISTORICAL src["bears_on_e5_or_pes_v12"] = {"value": bears, "basis": basis, "rule": "v1.2 PR-5.6; protocol_part4.md P4-5 (a)", "part3_flag_bears_on_e5": (src.get("eligibility") or {}).get("bears_on_e5")}
+             why: an output field naming the rule by its version and protocol; the field's name (bears_on_e5_or_pes_v12) cannot change without breaking its readers; cites PR-5.6's bearing by the version that defined it (the ruling of 2026-12-08T04:30:09Z); v1.3's S2, S3, S4 and S8 adopt as rulings the readings protocol_part4.md P4-5 (a) already applies here (S2 through the catalog's oos_equity_return records), so the function's behavior is v1.3's and the citation stays true
+  line 527   HISTORICAL """Part 4 (v1.2 PR-2.2, ruling R4; protocol_part4.md P4-1): ``counted_effect``'s order -- a value PR-2.3 maps, then
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 547   PRESENT    "PR-2.2 admits one effect per source per (h, kind): where a source has several, the one marked \"yes\" counts under v1.2 (a value mapped by PR-2.3 first, then an (O1) lower bound, then the headline, then the nearest clas [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (effects_tables.md: "counts under v1.2", "The mapped R2 is v1.2's", "P3-1 as v1.2 reads it")
+             new: every "v1.2" on the line becomes "v1.3" (3): "PR-2.2 admits one effect per source per (h, kind): where a source has several, the one marked \"yes\" counts under v1.3 (a value mapped by PR-2.3 first, then an (O1) lower bound, then the headline, then the nearest clas [...]
+  line 549   PRESENT    "| h | kind | class | effect | source | screen (v1.2; part 2's readings as records) | metric | reported | mapped R2 (kind) | raw-return equivalent | counts | part 3's reading (record) |",
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (effects_tables.md's table header: "screen (v1.2; ...)")
+             new: every "v1.2" on the line becomes "v1.3" (1): "| h | kind | class | effect | source | screen (v1.3; part 2's readings as records) | metric | reported | mapped R2 (kind) | raw-return equivalent | counts | part 3's reading (record) |",
+  line 556   HISTORICAL # Part 4: v1.2's counted effect (R4); part 3's (catalog order) kept as a record column.
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 577   PRESENT    "Eligible = passes RQ9's screen as v1.2's PR-5.2 grades it (the effect's own unit: S1, S2 and S5 per unit, S3 and S4 per source; protocol_part3.md P3-1 with protocol_part4.md P4-4), maps to a VALUE by PR-2.3 (an (O1) low [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (effects_tables.md: "as v1.2's PR-5.2 grades it", "counts under v1.2")
+             new: every "v1.2" on the line becomes "v1.3" (2): "Eligible = passes RQ9's screen as v1.3's PR-5.2 grades it (the effect's own unit: S1, S2 and S5 per unit, S3 and S4 per source; protocol_part3.md P3-1 with protocol_part4.md P4-4), maps to a VALUE by PR-2.3 (an (O1) low [...]
+  line 905   HISTORICAL """Part 4 (v1.2; P4-1): the effect PR-2.2 counts for a source at (h, kind), chosen BEFORE its screen is read."""
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 913   HISTORICAL """The mapped R2 a reading gives an effect: v1.2's (the effect's mapping) or part 3's (its record, where it
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 919   HISTORICAL def _pes_by(cat: dict[str, Any], h: int, kind: str, chooser, reading: str = "v1.2") -> dict[str, Any]:
+             why: a selector value, not a statement: `reading` picks v1.2's mapping unless it is "part3" (line 915); it labels the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5
+  line 920   HISTORICAL """PR-2.2's determinability at (h, kind) with a given counted-effect rule (``_counted_v12``: v1.2's; ``_counted_v11``:
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 951   HISTORICAL def _pr54_by(cat: dict[str, Any], h: int, chooser, reading: str = "v1.2") -> dict[str, Any]:
+             why: a selector value, not a statement: `reading` picks v1.2's mapping unless it is "part3" (line 915); it labels the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5
+  line 971   HISTORICAL """Part 4: counts only under v1.2 (THE reading): per (h, kind) PR-2.2's determinability with R4's counted effect and
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 975   PRESENT    lines = ["", "## Determinability under v1.2 (counts only: no median, no PES value, no E5 verdict; PR-0.4)", "",
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (effects_tables.md's heading "Determinability under v1.2")
+             new: every "v1.2" on the line becomes "v1.3" (1): lines = ["", "## Determinability under v1.3 (counts only: no median, no PES value, no E5 verdict; PR-0.4)", "",
+  line 976   PRESENT    "The reading v1.2 binds (protocol_part4.md with protocol_part3.md): PR-5.2 per unit, (h) and R3 computed R2 values in, (O1) bounds never in PES, PR-2.2's counted effect by standing, class, nearest own horizon (R4) and ca [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false ("The reading v1.2 binds")
+             new: every "v1.2" on the line becomes "v1.3" (1): "The reading v1.3 binds (protocol_part4.md with protocol_part3.md): PR-5.2 per unit, (h) and R3 computed R2 values in, (O1) bounds never in PES, PR-2.2's counted effect by standing, class, nearest own horizon (R4) and ca [...]
+  line 985   PRESENT    lines += ["", "PR-5.4 per h under v1.2 (U1 and U2 see the same evidence): eligible screened class-0 or class-1 values (with their R2, listed), their independent author groups, how many carry a t of the same statistic, an [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false ("PR-5.4 per h under v1.2")
+             new: every "v1.2" on the line becomes "v1.3" (1): lines += ["", "PR-5.4 per h under v1.3 (U1 and U2 see the same evidence): eligible screened class-0 or class-1 values (with their R2, listed), their independent author groups, how many carry a t of the same statistic, an [...]
+  line 1000  HISTORICAL the median of a statistic, then mapped) against v1.2's (R4, R5), cell by cell; part 3's reading must reproduce the
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1010  HISTORICAL v12 = _pes_by(part3_cat, h, kind, _counted_v12, "v1.2")
+             why: a selector value, not a statement: `reading` picks v1.2's mapping unless it is "part3" (line 915); it labels the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5
+  line 1019  HISTORICAL va, vb = (_value_of(a, "part3") if a else None), (_value_of(b, "v1.2") if b else None)
+             why: a selector value, not a statement: `reading` picks v1.2's mapping unless it is "part3" (line 915); it labels the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5
+  line 1026  HISTORICAL p3, v12, old = _pr54_by(part3_cat, h, _counted_v11, "part3"), _pr54_by(part3_cat, h, _counted_v12, "v1.2"), ref["pr54_by_h"][str(h)]
+             why: a selector value, not a statement: `reading` picks v1.2's mapping unless it is "part3" (line 915); it labels the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5
+  line 1035  HISTORICAL f"Part 3's reading (catalog order; the median of a statistic, then mapped) re-run here on part 3's catalog reproduces part 3's committed as-edited determinability.json: {'yes, every cell and PR-5.4 row' if not not_reprod [...]
+             why: output text of the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5 against part 3's reading on part 3's catalog: true as named
+  line 1036  HISTORICAL "| cell | state (part 3, as edited) | state (v1.2) | source | part 3's counted effect (R2) | v1.2's counted effect (R2) | rule | eligible (part 3 / v1.2) |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+             why: output text of the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5 against part 3's reading on part 3's catalog: true as named
+  line 1042  HISTORICAL lines += ["", "PR-5.4 rows on part 3's catalog, part 3's reading against v1.2's (eligible values with their R2; counts):", "", "| h | part 3, as edited | v1.2 | counts unchanged |", "| --- | --- | --- | --- |"]
+             why: output text of the R4/R5-against-part-3 comparison, whose subject is v1.2's R4 and R5 against part 3's reading on part 3's catalog: true as named
+  line 1057  HISTORICAL """Part 4: what part 4's additions and edits move under v1.2 -- the full catalog against part 3's catalog, both read
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1058  HISTORICAL under v1.2 (counts only)."""
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1071  PRESENT    lines = ["", "## What part 4's additions move under v1.2 (counts only)", "", "Cells: " + ("; ".join(f"{c['cell']}: {c['without_part4']} -> {c['with_part4']} (added: {', '.join(c['sources_added']) or 'none'})" for c in ce [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false ("## What part 4's additions move under v1.2"; part 5 may re-scope the section to its own additions)
+             new: every "v1.2" on the line becomes "v1.3" (1): lines = ["", "## What part 4's additions move under v1.3 (counts only)", "", "Cells: " + ("; ".join(f"{c['cell']}: {c['without_part4']} -> {c['with_part4']} (added: {', '.join(c['sources_added']) or 'none'})" for c in ce [...]
+  line 1073  PRESENT    return {"cells": cells, "pr54": rows, "note": "v1.2's reading on the catalog without part 4's entries against the full catalog"}, "\n".join(lines) + "\n"
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (determinability.json part4_moves.note)
+             new: every "v1.2" on the line becomes "v1.3" (1): return {"cells": cells, "pr54": rows, "note": "v1.3's reading on the catalog without part 4's entries against the full catalog"}, "\n".join(lines) + "\n"
+  line 1511  HISTORICAL """Part 4 (v1.2 PR-5.6 as the Overtoad's ruling of 2026-12-08T04:30:09Z scopes it; protocol_part4.md P4-5): per
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1667  HISTORICAL # The additions parts 1 to 3 landed, read both ways (v1.2's PR-5.6 asks rounds 1 to 3 to be flagged under its
+             why: v1.2's PR-5.6 asks every addition flagged under its definition; v1.3 keeps that sentence
+  line 1722  HISTORICAL "rule": "v1.2 PR-5.6 (the Overtoad's ruling of 2026-12-08T04:30:09Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md [...]
+             why: an output field citing the stopping rule's statement by version and ruling; v1.3 keeps the statement (a run under v1.3 may add the ruling of 2026-12-10T22:53:54Z to the citation)
+  line 1730  HISTORICAL """Part 4: the stopping rule's state in words, from the v1.2 per-round accounting (never a hand-typed count)."""
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1744  PRESENT    text = f"{acc['state']} (part 4, v1.2's scoped PR-5.6): " + "; ".join(parts) + f". Kept and never sought: {rec['global_deduplicated']} records deduplicated, by round {rec['by_round']} plus {rec['database_searches_only']} [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (prisma.json stopping_rule.summary: "(part 4, v1.2's scoped PR-5.6)"; the run's part label is part 5's to set)
+             new: every "v1.2" on the line becomes "v1.3" (1): text = f"{acc['state']} (part 4, v1.3's scoped PR-5.6): " + "; ".join(parts) + f". Kept and never sought: {rec['global_deduplicated']} records deduplicated, by round {rec['by_round']} plus {rec['database_searches_only']} [...]
+  line 1812  HISTORICAL # Part 4 (protocol_part4.md): v1.2's reading is THE reading; R4 and R5 compared cell by cell on part 3's catalog
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1837  HISTORICAL "review_part": "PARTS 1 TO 4 of line L1's review (the note v0.9): part 1 on 2026-12-03, part 2 from 2026-12-04T00:15Z, part 3 from 2026-12-07T22:59:01Z under pre-registration v1.1 and protocol_part3.md, part 4 from 2026- [...]
+             why: an output field recording part 4's run ("part 4 from 2026-12-10T14:49:58Z under v1.2"): true; the same string's "(the note v0.9)" is stale since the note's v0.10 (not a pre-registration version; part 5 extends the string)
+  line 1864  HISTORICAL "bearing_rule": "v1.2 PR-5.6 (protocol_part4.md P4-5 (a)): one function for every source (bears_on_e5_or_pes_v12); sources_bearing_on_e5 is part 3's flag, a record",
+             why: an output field: cites PR-5.6's bearing by the version that defined it (the ruling of 2026-12-08T04:30:09Z); v1.3's S2, S3, S4 and S8 adopt as rulings the readings protocol_part4.md P4-5 (a) already applies here (S2 through the catalog's oos_equity_return records), so the function's behavior is v1.3's and the citation stays true
+  line 1867  PRESENT    "screen_v11": {"sources_screened": sum(1 for s in review if s.get("screen_v11")), "units": len(units), "units_pass": sum(1 for _, _, r in units if r == "PASS"), "sources_all_units_pass": sum(1 for s in review if s["scree [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (prisma.json: "its grades read under v1.2 (...): THE reading")
+             new: every "v1.2" on the line becomes "v1.3" (1): "screen_v11": {"sources_screened": sum(1 for s in review if s.get("screen_v11")), "units": len(units), "units_pass": sum(1 for _, _, r in units if r == "PASS"), "sources_all_units_pass": sum(1 for s in review if s["scree [...]
+  line 1884  PRESENT    outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading="v1.2 (protocol_part4.md with protocol_part3.md): screen_v11 per unit is THE screen, its grades read under v1.2; each effect's mapping  [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (catalogue.json's reading: "v1.2 (...)", "its grades read under v1.2", "each effect's mapping is v1.2's")
+             new: every "v1.2" on the line becomes "v1.3" (3): outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading="v1.3 (protocol_part4.md with protocol_part3.md): screen_v11 per unit is THE screen, its grades read under v1.3; each effect's mapping  [...]
+  line 1893  HISTORICAL # Part 4: v1.2's counts are THE counts; part 3's as-edited counts, its counts as delivered (review3_counts_both_ways)
+             why: code documentation of a part-4 function or extension: it records the reading v1.2 introduced (R3, R4, R5, PR-5.6's scoped rule), which v1.3 keeps (Q3 and Q4 state R4's standing and R5's scope as the build applies them), so it stays true
+  line 1898  PRESENT    outputs["determinability.json"] = C.write_json(C.OUT / "determinability.json", dict(prereg=prereg, utc=C.utc_now(), note="counts only: no median, no PES value, no E5 verdict (PR-0.4); U1 and U2 see the same evidence; the [...]
+             why: output text that labels the version under which the build's counts are computed or which binds; a run after v1.3 (part 5's) records v1.3 as the pre-registration in the same output (l1_common's PREREG_VERSION), so the label would be false (determinability.json's reading: "v1.2 (...): THE reading", "pr54_by_h are v1.2's")
+             new: every "v1.2" on the line becomes "v1.3" (2): outputs["determinability.json"] = C.write_json(C.OUT / "determinability.json", dict(prereg=prereg, utc=C.utc_now(), note="counts only: no median, no PES value, no E5 verdict (PR-0.4); U1 and U2 see the same evidence; the [...]

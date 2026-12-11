@@ -1,0 +1,8 @@
+plan v0.8 sha256 ff7c41743253941959476507f27be2aec1dcc202aafc9bd65edc777aefcdfc33; 6 changes parsed
+P01: occurrences in v0.8 = 1; in the running text = 1
+P02: occurrences in v0.8 = 1; in the running text = 1
+P03: occurrences in v0.8 = 1; in the running text = 1
+P04: occurrences in v0.8 = 1; in the running text = 1
+P05: occurrences in v0.8 = 1; in the running text = 1
+P06: occurrences in v0.8 = 1; in the running text = 1
+applied == plan_v0_9_APPLIED.md: True

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "P7-1a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-review/landing/note_pin_edits.py",
+  "old": "        \"- D4.10: the four scripts move to v1.3 (PR-0.3), in the lines that name the version (the sha256 constant and, \"\n        \"where present, the version constant, the refusal message and the common module's header reference); their \"\n        \"sha256 before the move are given, and the outputs keep the sha256 they recorded (v1.0's), as computed.\\n\",",
+  "new": "        \"- D4.10: the four scripts move to v1.3 (PR-0.3), in the lines that name the version (the sha256 constant and, where present, the version constant, the refusal message and the common module's header reference); their sha256 before the move are given, and the outputs keep the sha256 they recorded (v1.0's), as computed.\\n\","
+ },
+ {
+  "id": "P7-1b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "and a dated entry (`landing/note_pin_edits.py`).",
+  "new": "and a dated entry (`landing/note_pin_edits.py`, archived with the three adjacent string literals of one\n  list element in its `l2_entry` joined into one, which CodeQL's `py/implicit-string-concatenation-in-list` would\n  flag; the text it writes is unchanged, and the copy that ran is `tmp/reeval/s7/note_pin_edits.py`, sha256\n  `8b96e2d3...`)."
+ },
+ {
+  "id": "P7-2",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "the 3 on the log row's draft give",
+  "new": "the 4 on the log row's draft give"
+ },
+ {
+  "id": "P7-3",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "Every one of Q1 to Q6 and S1 to S10 appears in its rule, attributed and labeled post hoc.",
+  "new": "Every one of Q1 to Q6 and S1 to S10 that carries text (all but S7 and two of S9's parts: section 1, item 2)\nappears in its rule, attributed and labeled post hoc."
+ },
+ {
+  "id": "P7-4a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "`landing/l1_note_landing_entry.py`). The L4 note,",
+  "new": "`landing/l1_note_landing_entry.py`); its status line and Part 9's item 2, which still present\n  the rulings of 2026-12-10T22:53:54Z as open, are left to line L1's part 5, whose brief\n  (`tmp/reeval/briefs/L1_PART5.md`) assigns them to the note's v0.11. The L4 note,"
+ },
+ {
+  "id": "P7-4b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Made for the pull request that lands the pre-registration's v1.3; no grade, count, source or output changed.",
+  "new": "Made for the pull request that lands the pre-registration's v1.3; no grade, count, source or output changed. The\nstatus line's two readings that \"go to the Overtoad\" and Part 9's item 2, which still present the rulings of\n2026-12-10T22:53:54Z as open, are left to line L1's part 5, whose brief (`tmp/reeval/briefs/L1_PART5.md`) assigns\nthem to this note's v0.11; v1.3 carries them."
+ },
+ {
+  "id": "P7-5",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "sha256, this record's path): P01 to P06 and nothing else.",
+  "new": "sha256, this record's path): P01 to P06 and nothing else. Its status line lists line L1's bounded part 5 as not\n  yet run, though part 5 started before the push and has no result yet, as v0.8 listed part 4 (v1.2's pre-push\n  finding P6-18, `validation/prereg-v1_2-review/prepush/findings.txt`); the plan's next version corrects it."
+ },
+ {
+  "id": "P7-6",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "its survey and census scripts and their JSON outputs.",
+  "new": "its survey and census scripts and their JSON outputs, its new-text file (`new_text.txt`), its v1.2-to-DRAFT diff,\nand its spelling check and that check's output."
+ },
+ {
+  "id": "P7-7a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "Still open from v1.1's and v1.2's records (their section 6): whether",
+  "new": "Still open from v1.1's and v1.2's records (`validation/prereg_v1_1_record.md` and\n  `validation/prereg_v1_2_record.md`, section 6 of each): whether"
+ },
+ {
+  "id": "P7-7b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "level too.",
+  "new": "level too; and, from v1.2's alone, p3-d's and p3-h's own answers, for the counts reported beside the stopping\n  rule (neither is among the items ruled at 2026-12-10T22:53:54Z)."
+ },
+ {
+  "id": "P7-8",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "It edits none of this pull request's files, and the L1 note only after this pull\n  request merges.",
+  "new": "Until this pull request merges it edits none of this pull request's files; it edits the\n  L1 note only after the merge (its brief, `tmp/reeval/briefs/L1_PART5.md`)."
+ },
+ {
+  "id": "P7-9a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "two refusal texts that named v1.2 (the others name it through the version constant)",
+  "new": "two refusal texts that named v1.2 (five others name it through the version constant, and the rest name only the sha256)"
+ },
+ {
+  "id": "P7-9b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "which name v1.3 (the others name it through the version constant)",
+  "new": "which name v1.3 (five others name it through the version constant, and the rest name only the sha256)"
+ },
+ {
+  "id": "P7-10",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "coverage as a limit (its brief), and L5's pre-registration, which proceeds whatever that state, is where the limit\n  is carried into the verdicts.",
+  "new": "coverage as a limit (its brief, `tmp/reeval/briefs/L1_PART5.md`), and L5's pre-registration, which proceeds\n  whatever that state, is, on lane V13's reading (its flagged item 6), where the limit is carried into the verdicts."
+ },
+ {
+  "id": "P7-11",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "its V12-8);",
+  "new": "its V12-8 in `validation/prereg-v1_2-review/lane-V12/findings.txt`);"
+ },
+ {
+  "id": "P7-12",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "and under its v1.3 on 2026-12-11 likewise (`validation/prereg_v1_3_record.md`).",
+  "new": "and under its v1.3 on 2026-12-11 likewise, its disk count unchanged (`validation/prereg_v1_3_record.md`)."
+ },
+ {
+  "id": "P7-14",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_3_record.md",
+  "old": "and the header's clause that tells the items' labels apart.",
+  "new": "and the header's clause that tells the items' labels apart. S3's \"or its high or low over a window\", the item's own\n   words like S6's clause, came from the lane's V13-1 (`lane-V13/patched_CHANGES.md`)."
+ }
+]
