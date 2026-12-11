@@ -1,0 +1,17 @@
+Lane F5: L1 part 5 result review, raw re-fetch from identifiers alone (2026-12-11, 15:25Z to 16:00Z).
+
+Counts: 0 BLOCKER, 5 MAJOR, 6 MINOR, 3 NIT (findings.txt). fixes.json: 6 span fixes on the line's cat files, each "old" unique; applied to a shadow copy, they reproduce the modeled moves. Delivered files: 17 of 17 OK before and after.
+
+Re-derived: 168 sources (21 counted, 24 with ineligible class-0/1 effects, 10 from step 1, 20 Q6 regrades, 93 drawn with seed 20261211 from 279). 167 were re-fetched by identifier-derived routes; oaw3129107627 was not (TLS failure on its only route). 164 are byte-identical to the line's. All 1,183 excerpts occur, the identifiers resolve, and the counted medians, 66 mappings (two paths) and 284 table numbers reproduce. The line's build, run read-only, reproduces determinability.json exactly; scenarios.json gives each finding's moves.
+
+Main findings:
+- F5-1: ito21's S3 FAIL contradicts R8 (an unnamed, undated set is UNCLEAR). Regraded, 1 and 2|own-ticker become class 0 (3, 3); PR-5.4 at h 1 and 2 gets 3 values from 3 groups.
+- F5-2: kc keeps class 0 against protocol P5-1's own large-cap rule, unlabeled. Under P5-1, PR-5.4 at h 1 and 2 falls to one value.
+- F5-3: lc26's S2 PASS ignores Q5 and R7 (revised industrial production, lagged earnings), unlike the line's like grades.
+- F5-4: Avino's linearization constant is whole-sample; S2 should be UNCLEAR.
+- F5-5: Babiak's and Almeida's predictor cross-sections are not shown point in time (R7 (ii), Q5). Almeida's regrade makes 5|market-wide UNDETERMINED and 3|market-wide class 3.
+- MINOR: iyke21's same-period term; CoSTER's kinds and seed-0 value; hss23's UK headline; eight arXiv ids never resolved; oaw4413866808 states its horizon.
+
+No PES value or E5 verdict seen. The preloaded context said nothing about part 5's sources.
+
+Verdict: yes-with-fixes.
