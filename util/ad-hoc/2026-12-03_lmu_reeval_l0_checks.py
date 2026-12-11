@@ -9,7 +9,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L0, numeric half L0-N: checks N1 to N7 and the cell grades)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5, Method 2; Parts 4.3, 4.4);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 and v1.2 change none of these rules, but v1.1 adds PR-0.7 (18) to (20) and v1.2 adds PR-0.7 (21));
          util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py (N8); juniper-recurrence#248
 
 What it checks (the plan's Part 5 table; the gates are the pre-registration's PR-6.3, fixed before any run)
@@ -66,8 +66,8 @@ import mpmath
 REPO = Path(__file__).resolve().parents[2]
 HELPER = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_pinned_env.py"
 PREREG_REL = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
+PREREG_VERSION = "v1.2"
 OUT = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l0"
 SCRATCH = REPO / "tmp" / "reeval" / "l0n"
 STUDY = REPO / "reports" / "2026-12-01_lmu-equities-skill-study"
