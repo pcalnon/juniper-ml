@@ -1,0 +1,29 @@
+numbers whose count FELL from v1.2 to the DRAFT (a lost or moved number):
+  05: v1.2 21 -> DRAFT 20
+numbers whose count ROSE (added by the DRAFT):
+  0: v1.2 35 -> DRAFT 36
+  0.5: v1.2 46 -> DRAFT 62
+  0.7: v1.2 15 -> DRAFT 16
+  0058: v1.2 0 -> DRAFT 1
+  03: v1.2 14 -> DRAFT 15
+  05,: v1.2 0 -> DRAFT 1
+  08: v1.2 18 -> DRAFT 19
+  09: v1.2 18 -> DRAFT 19
+  1: v1.2 78 -> DRAFT 81
+  10: v1.2 55 -> DRAFT 76
+  12: v1.2 88 -> DRAFT 111
+  13: v1.2 2 -> DRAFT 3
+  2: v1.2 83 -> DRAFT 85
+  2,: v1.2 10 -> DRAFT 11
+  2.3: v1.2 12 -> DRAFT 13
+  2026: v1.2 69 -> DRAFT 92
+  22: v1.2 5 -> DRAFT 7
+  3: v1.2 33 -> DRAFT 34
+  30: v1.2 22 -> DRAFT 23
+  4: v1.2 14 -> DRAFT 21
+  5: v1.2 21 -> DRAFT 23
+  5.2: v1.2 4 -> DRAFT 5
+  5.6: v1.2 4 -> DRAFT 5
+  53: v1.2 0 -> DRAFT 19
+  54: v1.2 0 -> DRAFT 19
+  6: v1.2 12 -> DRAFT 13

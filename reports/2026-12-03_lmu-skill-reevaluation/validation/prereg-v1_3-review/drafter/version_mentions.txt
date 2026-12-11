@@ -1,0 +1,299 @@
+Version mentions of the Phase-1 pre-registration v1.2 in the arc's notes and evidence documents, for v1.3's landing
+====================================================================================================================
+
+Written by the v1.3 drafter, lane D3 (brief tmp/reeval/briefs/PREREG_V1_3_DRAFT.md), by tmp/reeval/v1_3/version_mentions.py
+at 2026-12-11T11:39:54Z. Read-only; no file was edited. Scope: the arc's notes
+(notes/JUNIPER_2026-12-0*_JUNIPER-RECURRENCE_LMU-*.md: 8 files) and every .md and .txt file under
+reports/2026-12-03_lmu-skill-reevaluation/ outside validation/ (27 files; validation/'s files are records). A mention is a line holding "v1.2",
+v1.2's sha256 or its prefix 0058f770, or a present-tense version phrase ("current version", "is at v1.", "holds v1.",
+"checks v1."): lane V12's V12-7 found that the sha256-prefix finders miss present-tense version statements, so the
+version words are searched as well as the hashes. PRESENT: false once v1.3 lands, or (BY OMISSION) true as written
+but the last word on which version is at the path, so the landing appends v1.3's clause as v1.2's landing appended
+v1.2's. HISTORICAL: true as written after v1.3. Each PRESENT line's old text occurs exactly once in its file (the
+surveyor stops otherwise). Placeholders for the landing: {V1_3_SHA256}, {V1_3_PREFIX} (its first 8 hex),
+{V1_3_RECORD}, {DATE}, {L3_VIZ_SHA256_V13} (l3_topology_viz's sha256 after its constants move, written as the note
+writes the others: first 8 and last 6 hex).
+
+Counts (lines): 126 mentions, 13 PRESENT, 113 HISTORICAL. By file:
+
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md: 2 PRESENT, 55 HISTORICAL
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md: 1 PRESENT, 4 HISTORICAL
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md: 2 PRESENT, 0 HISTORICAL
+  notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md: 2 PRESENT, 6 HISTORICAL
+  notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md: 2 PRESENT, 0 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/README.md: 4 PRESENT, 9 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/l1/effects_tables.md: 0 PRESENT, 12 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md: 0 PRESENT, 15 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/l1/verify_report.txt: 0 PRESENT, 1 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md: 0 PRESENT, 2 HISTORICAL
+  reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md: 0 PRESENT, 9 HISTORICAL
+
+Files in scope with no mention: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md, reports/2026-12-03_lmu-skill-reevaluation/evidence/mackey_glass_notebooks.txt, reports/2026-12-03_lmu-skill-reevaluation/infra/q7_juniper_recurrence_env/conda_list.txt, reports/2026-12-03_lmu-skill-reevaluation/infra/q7_juniper_recurrence_env/conda_list_explicit.txt, reports/2026-12-03_lmu-skill-reevaluation/infra/q7_juniper_recurrence_env/pip_freeze.txt, reports/2026-12-03_lmu-skill-reevaluation/l0/annotations/disposition.md, reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md, reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.md, reports/2026-12-03_lmu-skill-reevaluation/l1/papers_disposition.md, reports/2026-12-03_lmu-skill-reevaluation/l1/protocol.md, reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md, reports/2026-12-03_lmu-skill-reevaluation/l1/q6_values_check.md, reports/2026-12-03_lmu-skill-reevaluation/l2/d4_decision_rules.md, reports/2026-12-03_lmu-skill-reevaluation/l2/size_tables.md, reports/2026-12-03_lmu-skill-reevaluation/l2/sources_verify_report.txt, reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/c6_operational.md, reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md, reports/2026-12-03_lmu-skill-reevaluation/l4/freeze_l4-k1.txt, reports/2026-12-03_lmu-skill-reevaluation/l4/freeze_l4-k2.txt, reports/2026-12-03_lmu-skill-reevaluation/l4/freeze_l4-k3.txt, reports/2026-12-03_lmu-skill-reevaluation/l4/k5/k5_statement.md, reports/2026-12-03_lmu-skill-reevaluation/ld/checks_summary.md.
+
+JSON and CSV outputs that record v1.2 (PR-8.1: they keep the version they were computed under; counts by directory only):
+  reports/2026-12-03_lmu-skill-reevaluation/l1/: 6 files
+  reports/2026-12-03_lmu-skill-reevaluation/l4/: 1 files
+
+PRESENT -- the new text for each
+--------------------------------
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md:11
+  why: says the pre-registration "is at v1.2"
+  old: the pre-registration is at v1.2.
+  new: the pre-registration is at v1.3.
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md:18
+  why: the evidence table's row for the pre-registration names v1.2 and its prefix (the handoff's "the evidence README's first rows")
+  old: | `preregistration_phase1.md` | v1.2 (sha256 prefix `0058f770`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05 and 2026-12-08:
+  new: | `preregistration_phase1.md` | v1.3 (sha256 prefix `{V1_3_PREFIX}`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10:
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md:19
+  why: the sidecar's row: "Its sha256 (v1.2's), the constant every arc script checks"
+  old: | `preregistration_phase1.sha256` | Its sha256 (v1.2's), the constant every arc script checks:
+  new: | `preregistration_phase1.sha256` | Its sha256 (v1.3's), the constant every arc script checks:
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md:181
+  why: line L2's four scripts "hold v1.2's from the pull request that lands v1.2" (present tense)
+  old: landed it, and hold v1.2's from the pull request that lands v1.2).
+  new: landed it and v1.2's from the pull request that landed v1.2, and hold v1.3's from the pull request that lands v1.3).
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md:125
+  why: l1_common "holds v1.2's since the pull request that lands v1.2" (present tense)
+  old: it, and holds v1.2's since the pull request that lands v1.2)
+  new: it, held v1.2's from the pull request that landed v1.2, and holds v1.3's since the pull request that lands v1.3)
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md:126
+  why: BY OMISSION: true as written, but the header's last word on which version is at the path; the landing appends v1.3's sentence, as v1.2's landing appended v1.2's
+  old: bound by v1.2, and every output part 4 writes records v1.2's sha256.\n
+  new: bound by v1.2, and every output part 4 writes records v1.2's sha256. The pre-registration's v1.3 (sha256\n`{V1_3_SHA256}`), cited as "v1.3", carries the Overtoad's rulings of 2026-12-10T22:53:54Z and replaces v1.2 at\nthat path in the pull request that lands it (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`); line L1's part 5\nis bound by v1.3.\n
+
+notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md:8
+  why: BY OMISSION: the header's "Pre-registration" line ends with v1.2 replacing v1.1 at the path; the landing appends v1.3's clause, as v1.2's landing appended v1.2's
+  old: and v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`)
+  new: and v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), and v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`)
+
+notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md:206
+  why: D4.10: the four scripts' sha256 history ends at v1.2, and "now as the table gives them" becomes false when their constants move (the table's rows are pins the landing moves too)
+  old: and again when its v1.2 landed (v0.4), as PR-0.3 requires:
+  new: again when its v1.2 landed (v0.4) and again when its v1.3 landed (v0.5), as PR-0.3 requires:
+  old: before v1.1 and `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 (sha256, first 8 hex)
+  new: before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md:8
+  why: the status pins util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py's sha256 "since ... moved to v1.2"; its constants and two comments move to v1.3 (script_constants.txt), so the pin moves
+  old: (sha256 `3f11fa9b...d69146` since its pre-registration constants, the two comments that name the version and the pre-registration check's docstring and refusal text moved to v1.2 on 2026-12-10; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1;
+  new: (sha256 `{L3_VIZ_SHA256_V13}` since its pre-registration constants and the two comments that name the version moved to v1.3 on {DATE}; `3f11fa9b...d69146` from 2026-12-10, when they, the pre-registration check's docstring and its refusal text moved to v1.2; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1;
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md:9
+  why: "v1.2's since" (present)
+  old: (v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's since)
+  new: (v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's until {DATE}, v1.3's since)
+
+notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md:15
+  why: BY OMISSION: the Binding rules block ends with v1.2 replacing v1.1 at the path; v1.3 changes none of PR-6.3, PR-6.4, PR-8.1 or PR-8.2, and (22) concerns none of C1 to C6
+  old: frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`).\n**Decision rules**
+  new: frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`); v1.3, which changes none of them either,\nreplaces v1.2 there in the pull request that lands v1.3 (v1.2 is frozen as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`).\n**Decision rules**
+
+notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md:120
+  why: the Scripts paragraph: "v1.2's since the pull request that lands v1.2" (present)
+  old: v1.1's when the comparisons ran and\n  v1.2's since the pull request that lands v1.2,
+  new: v1.1's when the comparisons ran,\n  v1.2's from the pull request that landed v1.2 and v1.3's since the pull request that lands v1.3,
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md:7
+  why: the status line names v1.2 as the latest version recorded: fixed by plan_v0_9.md's P01 and P02 (not repeated here)
+  new: see plan_v0_9.md (P01, P02)
+
+HISTORICAL, with the landing extending the text beside it (as v1.2's landing did)
+--------------------------------------------------------------------------------
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md:62
+  why: HISTORICAL (L4's record re-recorded under v1.2); the landing re-records it under v1.3 (the handoff's item 1), so the sentence gains v1.3's clause
+  old: ), and under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`).
+  new: ), under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`) and under its v1.3 on {DATE} in the same way (`{V1_3_RECORD}`).
+
+notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md:6
+  why: HISTORICAL (v0.4's record); the landing moves this note to v0.5 (its D4.10 table pins the four scripts' sha256), which adds a sentence: "v0.5 records that the same four scripts moved to the pre-registration's v1.3, which carries the Overtoad's rulings of 2026-12-10 (Part D4.10; the Validation record's v0.5 entry)."
+
+Not version mentions, but made false by the ruling of 2026-12-10T22:53:54Z on line L1's next step (outside the
+brief's classes; for the landing or part 5's note version). Searched in the same scope for "waits for" statements:
+only these two; the plan's line 612, the L2 note's status line and the README's line 164 concern L2's D4 rulings,
+and the log's rows are records.
+--------------------------------------------------------------------------------
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md:2988 (Part 9, "What remains", item 1)
+  old: L5's pre-registration also waits for PR-5.6's scoped rule (the ruling of 2026-12-08T04:30:09Z),\n   which is NOT MET.
+  new: L5's pre-registration no longer waits for PR-5.6's scoped rule, which is NOT MET: after one more budgeted\n   part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the ruling of\n   2026-12-10T22:53:54Z, which amends that of 2026-12-08T04:30:09Z: v1.3's PR-5.6 and PR-0.7 (22)).
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md:3015 (Part 9, "What remains", item 3)
+  old: L5's pre-registration waits for it (the ruling of\n   2026-12-08T04:30:09Z).
+  new: L5's pre-registration no longer waits for it: after one\n   more budgeted part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the\n   ruling of 2026-12-10T22:53:54Z).
+
+Pins, not version mentions (they move with the scripts' bytes; the orchestrator's note-pin step finds them by prefix):
+the L2 note's D4.10 table rows for the four l2 scripts (current sha256 prefixes 8eb27283, 570f2fea, 4d19e548, 6485e4c8),
+and the L3 note's line 8 (above). The README's table gains rows for v1.3's record, review directory and frozen v1.2,
+as #2927 added v1.2's.
+
+Every mention, by file (HISTORICAL lines carry their file's reason; PRESENT lines theirs)
+----------------------------------------------------------------------------------------
+
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md
+  reason (HISTORICAL): records line L1's part 4, its result review, its counts or its readings as made or computed under v1.2 (PR-8.1), or cites a rule by the version that introduced it; v1.3 keeps every rule named (its Q1 to Q6 are the catalog as edited, its S1 to S10 touch only the stopping rule's accounting, and none moves a PES cell or a PR-5.4 row), so the statement stays true; part 5's note version labels its own counts
+      8  HISTORICAL                      is bound by the pre-registration's v1.2 and by its own protocol, `protocol_part4.md`, written before any grade, build or
+     18  HISTORICAL                      under v1.2's definition) and 10 Q6 parameter sources; the verify script reports 4,905 checks, 0 FAIL, 0 UNVERIFIED and
+     19  HISTORICAL                      50 SKIP. Under v1.2, as the review edited the catalog, PES_h,k is determinable for the cross-sectional kind at class 2
+     31  HISTORICAL                      et al.'s class; the constant forecast behind Zhang's hit rate: Part 9). PR-5.6's stopping rule, as v1.2 scopes it, is
+     35  HISTORICAL                      `tmp/reeval/briefs/L1_PART4.md`) is bound by the pre-registration's v1.2, which carries the Overtoad's rulings of
+     37  HISTORICAL                      bear on E5 or PES; Part 5's part-4 block gives each with the v1.2 rule it became), and by its own protocol,
+     52  HISTORICAL                      423 review sources (240 added by part 4, 233 of them bearing on E5 or PES under v1.2's definition) and 10 Q6 parameter
+     53  HISTORICAL                      sources; the verify script reports 4,896 checks, 0 FAIL, 0 UNVERIFIED and 49 SKIP. Under v1.2, PES_h,k is determinable
+     62  HISTORICAL                      one-sided lower bound above 0 (0 as widened); no (O1) bound is eligible. PR-5.6's stopping rule, as v1.2 scopes it, is
+    125  PRESENT                         it, and holds v1.2's since the pull request that lands v1.2); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
+    126  PRESENT                         The pre-registration's v1.2 (sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`), cited as
+    127  HISTORICAL                      "v1.2", carries the Overtoad's rulings of 2026-12-08T04:30:09Z and replaces v1.1 at that path in the pull request that
+    129  HISTORICAL                      bound by v1.2, and every output part 4 writes records v1.2's sha256.
+    186  HISTORICAL                      v1.2's reading: `catalogue.json` carries each effect's v1.2 mapping (part 3's beside as `mapping_part3_reading` where R5
+    187  HISTORICAL                      moved it) and each source's `bears_on_e5_or_pes_v12`; `determinability.json` gives v1.2's counts first, the values a
+    191  HISTORICAL                      stopping rule as v1.2 scopes it, part 3's accounting beside (`stopping_rule_part3_as_landed`). Scripts: part 4's
+    192  HISTORICAL                      `util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_common.py` (the rules v1.2 adds: the one bearing function, R3, R4 and R5),
+    316  HISTORICAL                      what v1.2 adds to v1.1, as decision rules a second reader can apply to the same entry (P4-1, R4's tie-break and what
+    318  HISTORICAL                      with the part-3 rule it matches; P4-5, PR-5.6 as v1.2 scopes it: the one function that decides bearing on E5 or PES,
+    339  HISTORICAL                      - `util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py`: v1.2's reading is THE reading (R4's counted effect; R5's and R3's
+    341  HISTORICAL                      exactly and is compared with v1.2's cell by cell; every source's bearing on E5 or PES comes from one function; the
+    342  HISTORICAL                      stopping rule is accounted as v1.2 scopes it (Part 1.3); part 4's re-screening overlay and its full-text,
+    379  HISTORICAL                      result review's C3-1 to C3-3 fail four units; part 2's two readings kept as records) | 347 in 386 units under v1.2's per-unit reading, 70 units passing: 60 sources pass in every unit, 7 in some (as pa
+    478  HISTORICAL                      `prisma.json` as `snowballing_rounds.part4`), accounted as v1.2's PR-5.6 scopes it (the Overtoad's ruling of
+    485  HISTORICAL                      and 17 (v1.2's PR-5.6 records the gap in round 3). The one function marks five of round 2's landed additions that part
+    502  HISTORICAL                      | in-filter citers never screened | seeds not run (of needed) | parts 1 to 3's additions: all; bearing under v1.2 (part 3's flag) | part 4's additions (bearing) | complete |
+    752  HISTORICAL                      where the fork's stem recorded another, that one beside it: Part 1.3), whether it bears on E5 or PES under v1.2's
+    753  HISTORICAL                      definition (P4-5 (a)), and its screen result under v1.2 (P3-1 with P4-4). The claims, effects, grades and excerpts are
+   1928  HISTORICAL                      ### Part 4's additions, by RQ (v1.2)
+   2053  HISTORICAL                      **Part 4: v1.2's reading, the reading that binds** (the part-4 protocol, P4-1 to P4-5; `determinability.json`,
+   2054  HISTORICAL                      `pes_by_h_kind`, `r4_r5_against_part3_as_edited` and `part4_moves`; `effects_tables.md`, "Determinability under v1.2"
+   2059  HISTORICAL                      (post hoc, PR-0.5), and v1.2 carries them: R1 (p3-a) and R7 in PR-5.2's S2; R2 (p3-f) in S1 and S2; R6 in S2; R8 in S3;
+   2065  HISTORICAL                      starting point of v1.2's. R3 maps no entry part 3 cataloged (Wang's R2 values come from printed RMSEs, P3-3); among part
+   2071  HISTORICAL                      v1.2 on the same catalog, the cells whose state (class, effects, groups) or eligible sources change: none. Where a
+   2074  HISTORICAL                      | cell | source | part 3's counted effect (R2) | v1.2's counted effect (R2) | rule | eligible |
+   2099  HISTORICAL                      additions move under v1.2, in the catalog as the result review edited it: h 1, own-ticker: UNDETERMINED (0, 0) without
+   2176  HISTORICAL                      **Determinability under v1.2** (binds, in the catalog as part 4's result review edited it; counts only: the values
+   2181  HISTORICAL                      | h | kind | v1.2 (binds): state | sources counted (class; R2 listed, never a median) |
+   2367  HISTORICAL                      tate changing: both readings were put to the Overtoad, who adopted p3-f as ruling R2 on 2026-12-08T04:30:09Z (v1.2's PR-5.2, S2 read per forecast), so the counts as edited stand.
+   2382  HISTORICAL                      two-month R2 (class 2; part 3's build took Martin's earlier-listed effect when two tie in class; under v1.2's R4 his three-month R2 counts: Part 5, part 4) join Martin and
+   2476  HISTORICAL                      **Part 4, under v1.2 (the reading that binds; `determinability.json`, `pr54_by_h`), in the catalog as part 4's result
+   2477  HISTORICAL                      review edited it.** The same counts as part 3's, with v1.2's counted effects (R4) and values (R5), each eligible value's
+   2481  HISTORICAL                      | h | v1.2 (binds): eligible values (class; R2) | groups | with a bound | LB above 0: unwidened; widened | (O1) bounds apart | v1.1 as edited (record, part 3): eligible |
+   2492  HISTORICAL                      Against part 3's as-edited rows: h 1: none as edited, fons-lstm-hit-1d under v1.2; h 2: none as edited, fons-lstm-hit-1d
+   2493  HISTORICAL                      under v1.2; h 3: we-acc-median-w as edited, feng-ta-rankic-5d, we-acc-median-w under v1.2; h 5: we-acc-median-w as
+   2494  HISTORICAL                      edited, feng-ta-rankic-5d, we-acc-median-w under v1.2; h 10: we-acc-median-w as edited, feng-ta-rankic-10d,
+   2495  HISTORICAL                      we-acc-median-w under v1.2; h 21: wong-oes-ic-all-m, mw-r2-rx-1m as edited, wong-oes-ic-all-m, feng-ta-rankic-20d,
+   2496  HISTORICAL                      mw-r2-rx-1m under v1.2; h 42: wong-oes-ic-all-m, mw-r2-rx-1m as edited, wong-oes-ic-all-m, mw-r2-rx-3m under v1.2. R4
+   2670  HISTORICAL                      hoc, PR-0.5), and scoped PR-5.6's stopping rule to additions bearing on E5 or PES; v1.2 carries them (Part 5's part-4
+   2671  HISTORICAL                      block lists each with its v1.2 rule), and part 4 applies them under `protocol_part4.md` (R4 and R5 in the build; R1,
+   2672  HISTORICAL                      R2 and R6 to R12 to every new source). Part 4's own choices where v1.2's text left one are p4-a to p4-h in the same
+   2917  HISTORICAL                      work list, in the brief's order, under v1.2 and the part-4 protocol. Item by item:
+   2986  HISTORICAL                      1. PES_h,k is L5's pre-registration's to fix from this catalog's cells (v1.2, Part 9); E5's verdicts need SESOI_u,h and
+   2991  HISTORICAL                      readings part 4 fixed where v1.2's text left a choice are in `tmp/reeval/l1/proposed_prereg_note.txt` (its part-4
+   3007  HISTORICAL                      3. Coverage. PR-5.6's rule, as v1.2 scopes it, is NOT MET (Part 1.3): 4,545 records kept at title level are never sought
+   3571  HISTORICAL                      - **Lane C4 (fidelity to v1.2, coverage and selection, the stopping rule, R4 and R5, the counts).** Re-derived by its
+   3591  HISTORICAL                      - **Decisions the editor took, from v1.2's text, the part-4 protocol and the sources, not from the counts they move**
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md
+  reason (HISTORICAL): Part 14.7, the record of v1.2: its "hold v1.2's from the same pull request" dates the move by its pull request, as Part 14.6's "hold v1.1's from the same pull request" did, which v0.8 kept; Part 14.8 records the next move
+      7  PRESENT                         5), its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6) and its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7). The statis
+    999  HISTORICAL                      ### 14.7 The Phase-1 pre-registration v1.2 (v0.8, 2026-12-10)
+   1001  HISTORICAL                      `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.2, sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`, after a one-lane
+   1024  HISTORICAL                      that held v1.1's sha256 hold v1.2's from the same pull request.
+   1081  HISTORICAL                      Current version of Experimental Design, Verification, and Results Dcument for the LMU Equities Skill Studies round 1 and round 2:
+         (its own reason: Appendix A, the Overtoad's prompt verbatim: its "Current version" names the study's design document, not the pre-registration (a false positive of the phrase search; kept so the search is shown complete))
+
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md
+  reason (HISTORICAL): (none: every mention here is PRESENT)
+      8  PRESENT                         , the two comments that name the version and the pre-registration check's docstring and refusal text moved to v1.2 on 2026-12-10; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1; `ea07ec3
+      9  PRESENT                         t V4: since 2026-12-04 `figures` checks that file's sha256 (v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's since) whenever it draws V4, a full run included, and refuses on a mismatch before
+
+notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md
+  reason (HISTORICAL): a record of this note's v0.4 or of the versions that amended the pre-registration's Part 9 (v1.3 does not amend Part 9)
+      6  HISTORICAL + landing extension  or the Overtoad" and its v0.3 entry). v0.4 records that the same four scripts moved to the pre-registration's v1.2, which carries the Overtoad's rulings of 2026-12-08 (Part D4.10; the Validation recor
+      8  PRESENT                         's v0.3 (v1.0 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`), and v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen a
+    145  HISTORICAL                      D4 rules the tests; L5's pre-registration still fixes, before any L5 run (beside the plan's Part 10 and the pre-registration's Part 9, as v1.1 and v1.2 amend it):
+    206  PRESENT                         edit does. Four changed again when the pre-registration's v1.1 landed (this note's v0.3), and again when its v1.2 landed (v0.4), as PR-0.3 requires: `2026-12-04_lmu_reeval_l2_common.py`, `2026-12-04_ ... 8d28b252`, `636baf7d` and `4495decd` before v1.1 and `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 (sha256, first 8 hex), now as the table gives them, in only the lines that name or ch ... t and, where present, the version constant, the refusal message, the common module's header reference and, at v1.2, the common module's check docstring). The outputs and the reproduction check below w
+    407  HISTORICAL                      Made for the pull request that lands the pre-registration's v1.2; no number, source, route or ruling of D4 changed.
+    409  HISTORICAL                      - D4.10: the four scripts that moved to v1.1 move to v1.2 (PR-0.3), in the same lines and the common module's check docstring; their sha256 bef
+    410  HISTORICAL                      - The header says where v1.2 replaces v1.1 and where v1.1 is frozen.
+    411  HISTORICAL                      - D4.8 points to the pre-registration's Part 9 as v1.1 and v1.2 amend it (v1.2 adds two carry items for L5's pre-registration).
+
+notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md
+  reason (HISTORICAL): (none: every mention here is PRESENT)
+     15  PRESENT                         v1.2, which changes none of these rules, replaces v1.1 at that path in the pull request that lands v1.2 (v1.1 is
+    120  PRESENT                         v1.2's since the pull request that lands v1.2, refuses on a mismatch, checks the pins through `activate()`, and records
+
+reports/2026-12-03_lmu-skill-reevaluation/README.md
+  reason (HISTORICAL): describes a record (a review, a frozen file, a rulings archive) or part 4's work and its outputs as computed under v1.2 (PR-8.1)
+     11  PRESENT                         (step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.2. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+     18  PRESENT                         | `preregistration_phase1.md` | v1.2 (sha256 prefix `0058f770`), which carries the Overtoad's rulings of 2026-12-04, 2026- ... | `preregistration_phase1.md` | v1.2 (sha256 prefix `0058f770`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05 and 2026-12-08:
+     19  PRESENT                         | `preregistration_phase1.sha256` | Its sha256 (v1.2's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's V4, L4's environments and L4's comparisons (its PR-0.3, PR-8.1) |
+     26  HISTORICAL                      | `validation/prereg_v1_2_record.md` | v1.2's review record: the one-lane fidelity review of the DRAFT (0 BLOCKER, 1 MAJOR, 4 MINOR, 7 NIT; 17 fixes) and the pre-push check of the landing pull request |
+     27  HISTORICAL                      | `validation/frozen/prereg_v1_1.md` | v1.1 as pushed on 2026-12-07 (sha256 prefix `705b5d9e`), frozen when v1.2 replaced it |
+     28  HISTORICAL                      | `validation/frozen/prereg_v1_2_draft.md` | The DRAFT of v1.2 that its fidelity review read (sha256 prefix `8173b227`); the review's 7 fixes to it give v1.2 |
+     32  HISTORICAL                      | `validation/prereg-v1_2-review/` | The v1.2 fidelity review's findings and fixes (`lane-V12/`); the drafter's change table, plan
+     33  HISTORICAL                      ed on at 2026-12-08T04:30:09Z, after line L1's part 3 (the log's four rows of that time), and a `SHA256SUMS`; v1.2 carries the rulings |
+     62  HISTORICAL + landing extension  `validation/prereg_v1_1_record.md`), and under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`).
+    136  HISTORICAL                      counts had been read. Part 4 (2026-12-10), bound by the pre-registration's v1.2 (the Overtoad's rulings of
+    150  HISTORICAL                      `determinability.json` gives v1.2's counts first, with the values a median would take listed per cell (never their
+    153  HISTORICAL                      readings carried verbatim as records (`records_part3_as_edited`); `prisma.json` carries the stopping rule as v1.2 scopes
+    181  PRESENT                         landed it, and hold v1.2's from the pull request that lands v1.2). The result review (lanes S and R, then one lane checking the editor's pass) is in `validation/l2a-review/`:
+
+reports/2026-12-03_lmu-skill-reevaluation/l1/effects_tables.md
+  reason (HISTORICAL): a computed output of the L1 build: it records the version it was computed under (PR-8.1); part 5's build rewrites it (its PRESENT label lines: script_constants.txt, part B)
+      3  HISTORICAL                      Pre-registration v1.2 sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`.
+      7  HISTORICAL                      2.2 admits one effect per source per (h, kind): where a source has several, the one marked "yes" counts under v1.2 (a value mapped by PR-2.3 first, then an (O1) lower bound, then the headline, then th ... ounted. The last column gives the effect part 3's reading counted (catalog order), a record. The mapped R2 is v1.2's (ruling R5 for a median over an even number of specifications: P4-2), part 3's valu ... ons: P4-2), part 3's value beside where it differs. The screen column gives the effect's unit result (P3-1 as v1.2 reads it), part 2's two readings beside as records.
+      9  HISTORICAL                      | h | kind | class | effect | source | screen (v1.2; part 2's readings as records) | metric | reported | mapped R2 (kind) | raw-return equivalent | counts | part 3's reading (record) |
+   1242  HISTORICAL                      Eligible = passes RQ9's screen as v1.2's PR-5.2 grades it (the effect's own unit: S1, S2 and S5 per unit, S3 and S4 per sour ... part), setting class 0 or 1 at h, and is the effect PR-2.2's one effect per source per (h, kind) counts under v1.2 (ruling R4). Independent author groups follow ruling (l) (P3-6). No verdict is comput
+   1255  HISTORICAL                      ## Determinability under v1.2 (counts only: no median, no PES value, no E5 verdict; PR-0.4)
+   1257  HISTORICAL                      The reading v1.2 binds (protocol_part4.md with protocol_part3.md): PR-5.2 per unit, (h) and R3 compute
+   1286  HISTORICAL                      PR-5.4 per h under v1.2 (U1 and U2 see the same evidence): eligible screened class-0 or class-1 values (with
+   1301  HISTORICAL                      : yes, every cell and PR-5.4 row. Cells whose state (class, effects, groups) or eligible sources change under v1.2's R4 and R5: none. Where a counted effect or its value changes (an effect that is not
+   1303  HISTORICAL                      | cell | state (part 3, as edited) | state (v1.2) | source | part 3's counted effect (R2) | v1.2's counted effect (R2) | rule | eligible (part 3 / v1.2) |
+   1320  HISTORICAL                      PR-5.4 rows on part 3's catalog, part 3's reading against v1.2's (eligible values with their R2; counts):
+   1322  HISTORICAL                      | h | part 3, as edited | v1.2 | counts unchanged |
+   1333  HISTORICAL                      ## What part 4's additions move under v1.2 (counts only)
+
+reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md
+  reason (HISTORICAL): part 4's protocol, its sha256 recorded before part 4's work (tmp/reeval/l1/LOG.md, 2026-12-10T14:58:07Z); it binds part 4, which ran under v1.2, and is not edited
+      1  HISTORICAL                      # Line L1, part 4 -- how part 4 applies the pre-registration's v1.2 (written before any grade, build or screening change)
+      9  HISTORICAL                      **Binds**: `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.2, sha256
+     10  HISTORICAL                      `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7` (PR-0.7 (18) and (21), PR-2.2, PR-2.3, PR-5.1 to
+         (its own reason: part 4's protocol's Binds line, v1.2's sha256 (its sha256 recorded before part 4's work; it binds part 4, which ran under v1.2))
+     14  HISTORICAL                      (part 1) and `protocol_part3.md` (part 3, rules P3-1 to P3-9) stay in force where v1.2 did not change them; both are
+     15  HISTORICAL                      unchanged. This file only turns what v1.2 adds to v1.1 into decision rules a second reader can apply to the same entry
+     16  HISTORICAL                      and get the same result; where it seems to differ from v1.2, v1.2 governs.
+     42  HISTORICAL                      counts, which the build reproduces beside v1.2's.
+     66  HISTORICAL                      its test" covers a single named specification, never one chosen from a registered set; v1.2 governs. Part 3's review
+     83  HISTORICAL                      Each is the decision rule part 4 applies to a new entry, with the part-3 rule it matches; where v1.2's words differ from
+     84  HISTORICAL                      P3-n, v1.2 governs. The catalog's existing entries keep the grades part 3's review gave them.
+     88  HISTORICAL                      - **R2** (P3-1's S1 and P3-5; v1.2 adds the per-forecast reading): S1 grades how a specification's architecture,
+    104  HISTORICAL                      UNCLEAR. Where P3-1's text reads PASS for "a stated lag rule", v1.2 governs: the rule must show (i), and (ii) where an
+    123  HISTORICAL                      ## P4-5 PR-5.6's stopping rule, as v1.2 scopes it
+    217  HISTORICAL                      grades read under v1.2), with `authors` (P3-6), `oos_equity_return` (P4-5 (a)), `provenance_v12` (P4-6) and
+    219  HISTORICAL                      - **The build**: v1.2's reading is THE reading (R4 and R5 choose the counted effect and its value; R3 where an entry
+
+reports/2026-12-03_lmu-skill-reevaluation/l1/verify_report.txt
+  reason (HISTORICAL): a computed output of the verify script: it records the version it was computed under (PR-8.1)
+      3  HISTORICAL                      pre-registration: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.2 sha256 0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7
+
+reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  reason (HISTORICAL): v1.2's own text, which v1.3 replaces at the path (its version and sha256 lines: the draft's C01 and C02; Part 9's "Carried by v1.2" is kept as history)
+      6  HISTORICAL                      **Version**: v1.2 -- the Phase-1 pre-registration of record: v1.1 (v1.0, after review round 1 (three la
+    996  HISTORICAL                      Carried by v1.2 for L5's pre-registration to fix, as carry items and not rulings (each found after the results it
+
+reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md
+  reason (HISTORICAL): a row of the log: a record (v1.3's push row is log_row.txt)
+     21  HISTORICAL                      n or other scoring rule built by others from text is a pretrained model under ruling (i). The text changes in v1.2. | L1 part 3's catalog, counts as delivered and as edited by its result review (junip
+     22  HISTORICAL                      he entry. So the catalog as landed binds, and part 3's counts as delivered stay a record. The text changes in v1.2. | As the row above. |
+     23  HISTORICAL                      statement about another sample or a reason given for a zero benchmark not covering them. The text changes in v1.2. | As the row above. |
+     24  HISTORICAL                      ord filters; line L1's part 4 snowballs under it, and L5's pre-registration waits for it. The text changes in v1.2. | As the row above. |
+     25  HISTORICAL                      | 2026-12-10 (push) | v1.2 | **v1.2 pushed** as a signed commit after a one-lane fidelity review (`validation/pr ... | 2026-12-10 (push) | v1.2 | **v1.2 pushed** as a signed commit after a one-lane fidelity review (`validation/prereg_v1_2 ... fidelity review (`validation/prereg_v1_2_record.md`, its files in `validation/prereg-v1_2-review/`); sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`, which replaces v1.1's i ... from part 3's protocol (`l1/protocol_part3.md`, P3-8), which the ruling presupposes, and the definitions are v1.2's readings of PR-5.1, PR-2.2, PR-5.4 and P3-8, reviewed, not ruled. PR-0.7 gains (21) ... labeled post hoc where PR-0.5 requires. The scripts that held v1.1's sha256 (14, re-grepped at landing) hold v1.2's from the same pull request (PR-0.3), and each one's own check accepts v1.2 and refu ... (14, re-grepped at landing) hold v1.2's from the same pull request (PR-0.3), and each one's own check accepts v1.2 and refuses v1.1, but one, which records the pre-registration without enforcing it, r ... he pre-registration where they said it "was written against" it, and three refusal texts that named v1.1 name v1.2 (one through the version constant); the outputs they wrote before it keep the sha256 ... 17 additions, while its second field `bears_on_e5_or_pes` and part 3's own round-3 count (P3-S2) mark all 17; v1.2's definition follows neither, and line L1's part 4 flags every addition under it; no ... ed, and no study cell beyond those the v1.1 row lists. Line L1's part 4 started at 2026-12-10T14:49:58Z under v1.2 as installed in the worktree at 2026-12-09T21:43:52Z, before this push; its agents re ... agents read the records they screened as they worked, and the orchestrator had read none of its results when v1.2 was pushed. |
+     26  HISTORICAL                      | 2026-12-10T22:53:54Z | v1.2 | **The grades left open before any PES value ruled** (line L1's part 4 result review
+     27  HISTORICAL                      | 2026-12-10T22:53:54Z | v1.2 | **Line L1 part 4's review readings confirmed** (post hoc, PR-0.5), asked in the sam ... tistic PR-2.3 does not map to itself, which needs each specification's value; (Q5) the review's regrades from v1.2's words stand (Liu's, Scholz's and Cakmakli and van Dijk's S2 UNCLEAR under R7; Stock
+     28  HISTORICAL                      | 2026-12-10T22:53:54Z | v1.2 | **The stopping rule's accounting ruled** (post hoc, PR-0.5), asked in the same ques
+     29  HISTORICAL                      | 2026-12-10T22:53:54Z | v1.2 | **Line L1's next step ruled** (post hoc, PR-0.5; it amends the ruling of 2026-12-08

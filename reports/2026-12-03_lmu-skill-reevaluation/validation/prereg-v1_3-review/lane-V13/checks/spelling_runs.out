@@ -1,0 +1,23 @@
+== checks/spelling_control.txt
+L1 catalogue [prose] convert: prose
+L1 behaviour [prose] convert: prose
+L1 analyse [prose] convert: prose
+L1 labelled [prose] convert: prose
+L1 colour [prose] convert: prose
+hits: 5 {'convert': 5, 'keep': 0, 'undecided': 0}
+exit 1
+== checks/spelling_input.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== findings.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== AGENT_REPORT.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== my_hunks.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== checks/fixes_new_texts.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0

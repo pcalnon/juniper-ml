@@ -10,7 +10,7 @@ Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L2 part 
         PR-0.7 (7), (8), (13), (14), (17), PR-1.2e, PR-1.3, Part 3, Part 7 and Part 9)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Parts 4.4, 7 and 10);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.2; written against v1.0);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3; written against v1.0);
          notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md
 
 Loaded by the other ``2026-12-04_lmu_reeval_l2_*.py`` scripts through ``importlib`` (``load_common()`` in each).
@@ -42,8 +42,8 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 PREREG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7"
-PREREG_VERSION = "v1.2"
+PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+PREREG_VERSION = "v1.3"
 PREREG_LOG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1_log.md"
 L2_TMP = REPO / "tmp" / "reeval" / "l2"
 RAW = L2_TMP / "raw"
