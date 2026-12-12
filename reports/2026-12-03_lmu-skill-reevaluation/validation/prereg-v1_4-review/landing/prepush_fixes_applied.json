@@ -1,0 +1,40 @@
+[
+ {
+  "fixes": "fixes_prereg_v1_4_record.json",
+  "ids": [
+   "P8-1",
+   "P8-2",
+   "P8-10"
+  ],
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md",
+  "before": "c0d25627c5c0e1d1c763f9abe8b5e21167232598a6bffeac6ab4924b0c0ec647",
+  "after": "232d08cc1f8b85263aa171f471c9c818a9605a0929ae3bb59f90dac6fd5322c3"
+ },
+ {
+  "fixes": "fixes_preregistration_phase1_log.json",
+  "ids": [
+   "P8-4"
+  ],
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "before": "cc76b10e066d8fc0c277e6398d0c766c4a873a701094462fd081a6d81df7768b",
+  "after": "9fe679c9d4b45392363649ccf7ecb0eafe35d2c360564128b2cad00e93f1b7a7"
+ },
+ {
+  "fixes": "fixes_commit_body.json",
+  "ids": [
+   "P8-9a"
+  ],
+  "file": "tmp/reeval/s8/commit_body.txt",
+  "before": "53efb59377af76610588709d1c0be4a6cb7dcf46c720cf6f57ea92bb6a2014e4",
+  "after": "7936d23a072b2f6f1278fa22775427ed9f04a84cd3699c3becfa4ece46c77279"
+ },
+ {
+  "fixes": "fixes_commit_message_full.json",
+  "ids": [
+   "P8-9b"
+  ],
+  "file": "tmp/reeval/s8/commit_message_full.txt",
+  "before": "a578a78c9d8661905da5ab5bb1c3fa65db76a2aab064bc137006f9d134f2b6cf",
+  "after": "48c5a55278bb93494f3af39cc83c0aebe8a53458d9d644f825b0ac7c7bdbb08d"
+ }
+]

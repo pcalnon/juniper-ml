@@ -1,0 +1,21 @@
+Lane P8 checked the pull request that lands pre-registration v1.4 (71 paths) on 2026-12-12, 02:35Z to 03:15Z. Files: tmp/reeval/s8/prepush/ (findings.txt, fixes.json, LOG.md, check scripts).
+
+Verdict: push-with-fixes. BLOCKER 0, MAJOR 0, MINOR 4, NIT 6. fixes.json has 6 entries, each proven on copies: its old text occurs once in its own live file, and the arc's applier with --strict gives the same bytes.
+
+MAJOR and BLOCKER findings: none.
+
+MINOR:
+- P8-1: section 6 of prereg_v1_4_record.md gives as R1's reach only part 4's eight unmapped own-ticker effects. It leaves out the eight market-wide-only index effects of parts 3 and 4 that the log row names.
+- P8-2: the record's "six statements" of the L1 note that the rulings make stale is incomplete. Main's lines 18, 3266-3277 ("An index's ... own past is the market-wide kind only"), 3949 and 4346 also contradict v1.4.
+- P8-3: v1.4's header says its sha256 is recorded in tmp/reeval/RUNNING_LOG.md, but only the prefix 03cfac65 is there. Append the full value before the push.
+- P8-4: the log row's sentence on the catalog re-edit is true only if the push comes before any of lane E8's output is read. The fix names the reader, as v1.3's row did.
+
+NIT: the plan's "Not yet run" for the running re-edit (disclosed; no change); the log row discloses only the build half of the deliberate departure (the record and the L1 note disclose the rest); a docstring's "P01 to P06"; probes cited by tmp/ paths; the commit body's "refuse"; edit_scripts.py's unarchived import.
+
+Verified exactly: v1.4 is the DRAFT plus V14-1a and V14-4 (03cfac65); the log row's counts and rulings; the 39 script lines; prove_checks re-run (14 of 14); every recorded sha256; environments.json (7 permitted values changed); the plan, notes, README and scripts replayed byte for byte from main's files; all gates clean.
+
+Conditions for the push: archive these files in validation/prereg-v1_4-review/prepush/; fill the record's section 5; do P8-3's and P8-4's steps; commit on 2026-12-12 UTC.
+
+Could not check: line L4's --verify (it writes outside my directory); pre-commit and the doc-link run over the whole tree (relied on the gate log); the Sequence Safety probe (relied on its log); CodeQL itself; lane E8's start time from its own files.
+
+Disclosure: printing the probe JSON displayed single-source catalog values that determinability.json already lists; none was used. No PES value, median across sources, SESOI comparison or E5 verdict was computed.
