@@ -39,66 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the 0.11.6 cut's review). 0.7.0 raised `juniper-cascor-client` from 0.6.0's `>=0.4.0` to `>=0.5.0`, so the `0.6.x`
   row shows 0.7.x's floors. 0.7.0 also added the `recurrence` extra, and 0.7.1 (0.7.0 never reached PyPI) published
   its first pins, which the paragraph's history left out. Checked against the tags and PyPI's `requires_dist`.
-- **`util/local_main_sync.py repair` moves `main` only where it can show where `main` is checked out.** It learned
-  that from `git worktree list` and ran every git command with the caller's environment. On throwaway repositories
-  that moved the wrong ref in 25 of 48 layouts (`main` under a live rebase or checkout, or another branch or
-  repository's), and exited 2 with a raw OS error in 6 more. The local-main cluster of the 2026-12-04/05
-  Cursor flood (40 pull requests) is carried here in one change, by the Overtoad's rulings S22-Q7 and S22-Q8 of
-  2026-12-11; each refusal now changes nothing, and all but the `could not be ruled out`, two-holder and main-worktree
-  ones say how to recover.
-  - **A rebase of `main`** detaches HEAD, so the list said `main` was checked out nowhere and `update-ref` moved it
-    under the running rebase; `git rebase --continue` then could not lock `main`. **A linked checkout of `main` the
-    list omits** (its `gitdir` file missing, empty or unreadable) got the same `update-ref`, which left its index as
-    a staged revert of `origin/main`. `repair` now reads the worktree registry itself, every admin dir's `HEAD` (a `ref:` line, or a symlink
-    naming the ref, as git reads it) and `rebase-*/head-name`, and refuses both. A `HEAD`, `head-name`, admin dir or registry it cannot read refuses too, on every Python, as do two
-    worktrees holding `main` and a reftable repository (`git rev-parse --show-ref-format`), whose HEAD files do not
-    name the branch.
-  - **A registered path that is not that worktree** (its `.git` gone or empty, a gitfile or symlink naming the
-    primary's git dir, another clone, a `core.worktree` elsewhere) made `reset --keep` or `merge --ff-only` move the
-    enclosing checkout's branch or another repository's. `repair` now checks that git, started there, uses that
-    worktree's git dir, that directory as its work tree and `main` as HEAD. A submodule's main worktree, which
-    `git worktree list` places at its git dir, is reset from there, where git finds its work tree (`core.worktree`).
-  - **An inherited `GIT_DIR`** fast-forwarded the primary's branch instead of `main`. Every git command now drops
-    `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`,
-    `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_IMPLICIT_WORK_TREE` and `GIT_PREFIX`.
-  - **A registered checkout of `main` whose directory was moved or deleted** made `repair` exit 2 with a raw OS
-    error. It is refused, with the recovery the Overtoad ruled on 2026-12-12 (S23-Q4): for a moved checkout,
-    `git worktree repair` in the new location (or move it back); for a deleted one, `git worktree remove <path>`
-    when nothing is at the path (`git worktree unlock <path>` first when the registration is locked, since `remove`
-    refuses a locked one), and otherwise deleting that registration's admin directory, which the refusal names;
-    neither for a moved checkout, whose admin directory either deletes. No refusal advises `git worktree prune`: it
-    also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired. An
-    operation in progress there is refused first, named by the worktree's admin dir.
-  - **From git 2.54 a fetch or a merge starts automatic maintenance**, whose worktree-prune task deletes the
-    registration of a checkout whose gitdir file is empty, or that was moved and whose admin index is three months
-    old. On git 2.56.1 (CI's) the previous tool's own fetch (`status`, and `repair` without `--no-fetch`) and
-    fast-forward did exactly that, to the checkouts the refusals say not to prune. Every git command the tool runs now
-    carries `-c maintenance.auto=false -c gc.auto=0` (`git gc --auto` was the trigger before git 2.29).
-  - `status`'s first line names the holder from the same scan, instead of saying `not checked out in any worktree`
-    above a refusal. The docs carry #2870's hook forms and #2871's 40-commit window.
-  - **Tests.** Seven suites, CI-wired (275 in the regression list): `tests/test_local_main_rebase_repair.py`,
-    `tests/test_local_main_registry_hold.py` and `tests/test_local_main_missing_checkout.py` (the fixes; 66 of their
-    88 tests fail against the previous tool on git 2.56.1, 64 on git 2.53.0, three of them only on the
-    first line's new wording), and
-    `tests/test_local_main_repair_arms.py`,
-    `tests/test_local_main_hook_edges.py`, `tests/test_local_main_guard_hook_state.py` and
-    `tests/test_local_main_status_report.py` (22 pins of behavior that was already right). A code review and a
-    claims review of the first version added 17 of these tests: a `HEAD` symlink naming `main`, a submodule, the ref
-    format, unreadable directories on every Python, an operation in progress in a moved checkout, a main worktree's
-    refusals without `git worktree` advice, three more location variables (one a no-op pin), a bare repository and
-    a stray registry file. A second review added four: git 2.54's automatic maintenance (two, which skip on an older
-    git) and a locked registration (two). The ruling S23-Q4 added three: no refusal advises prune, and a file or a
-    dangling link at a deleted checkout's path is cleared by deleting the registration the refusal names; the
-    removed and locked tests now run the advised step, then the tool again. The fixture in
-    `tests/test_local_main_sync.py` turns git 2.54's automatic maintenance off for its own git commands: on git 2.56.1 its fetch pruned the registrations two carried tests build.
-    Of 82 one-line mutants of the tool and both hooks, run on git 2.56.1 (CI's), 72 fail a carried
-    test. The other 10 change nothing a test can see: keeping `GIT_ALTERNATE_OBJECT_DIRECTORIES`,
-    `GIT_IMPLICIT_WORK_TREE` or `GIT_PREFIX` (the previous tool, which drops none, levels under each), `ref:` without
-    a space (git always writes one), an older git's echo of `--show-ref-format` (git 2.53 and 2.56 know the
-    option), either maintenance setting alone (each keeps the registrations on git 2.56.1; `gc.auto=0` is for a git
-    before 2.29), and three checks only a race could fail (the identity check's HEAD comparison, git failing to
-    start in the path, and a `HEAD` link vanishing between two reads). `docs/REFERENCE.md` 0.6.103 and
-    `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md` §5 follow.
 
 ## [0.11.6] - 2026-12-11
 
