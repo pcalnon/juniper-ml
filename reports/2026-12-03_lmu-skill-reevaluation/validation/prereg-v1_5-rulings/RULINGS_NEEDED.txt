@@ -1,0 +1,197 @@
+RULINGS NEEDED FROM THE OVERTOAD -- line L1's catalog re-edited to the rulings of 2026-12-11T22:32:51Z (session 8, 2026-12-12)
+Prepared by lane E8, the re-edit's editor, for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the pre-registration's v1.4 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+03cfac65..., landed by juniper-ml#2946 at 2026-12-12T03:32:17Z), which carries the rulings R1 to R4 and A1 to
+A5 of 2026-12-11T22:32:51Z in the words of the candidate texts ruled on
+(reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt: R1, R2 and R4 as candidate B,
+R3, A1 and A2 as candidate A). The counts below are the catalog as re-edited to those rulings ("way (iv)", the catalog every
+output carries), each alternative computed with the build's own functions by
+util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py (ways (i) to (iv): tmp/reeval/l1/editor_s8/scenarios.txt;
+determinability.json, rulings_s8_counts_four_ways) and tmp/reeval/l1/editor_s8/alt_scenarios.py (the alternatives:
+alt_scenarios.txt). Counts only: no PES value, no median across sources, no SESOI comparison, no E5 verdict. Every item is
+post hoc (PR-0.5): decided or asked after counts were read. A cell reads "class (effects, groups)"; "ot" is own-ticker,
+"cs" cross-sectional, "mw" market-wide. These R1 to R4 are the rulings of 2026-12-11T22:32:51Z, not the rulings R1 to R12 of
+2026-12-08T04:30:09Z nor the adjacent R1 to R5 arc's items.
+
+As re-edited (way (iv)), for reference: PES_h,k determinable in 24 of 24 cells, every one at class 2: ot h 1 (7, 7), 2 (8,
+8), 3 (8, 8), 5 (6, 6), 10 (7, 7), 21 (9, 9), 42 (8, 8), 63 (4, 4); cs h 1 (4, 4), 2 (5, 5), 3 (6, 6), 5 (4, 4), 10 (6, 6),
+21 (4, 4), 42 (3, 3), 63 (3, 3); mw h 1 (5, 5), 2 (5, 5), 3 (4, 4), 5 (4, 4), 10 (5, 5), 21 (20, 18), 42 (21, 19), 63 (12,
+11). PR-5.4: h 1 and 2, one value (Fons et al.), no bound of the same statistic; h 3, 5 and 10, one value (Wolff and
+Echterling), its one-sided lower bound above 0; h 21 and 42, two values from two groups (Martin and Wagner; Wong et al.), no
+bound; h 63, one value (Martin and Wagner), no bound; no (O1) bound. The four ways: (i) as part 5 delivered the catalog, 24
+cells; (ii) as part 5's result review edited it, 20; (iii) the rulings at part 5's scope (C5-1 and F5-5 undone, R4's B on
+part 5's chosen subsets), 24, reproducing session 8's probe exactly; (iv) 24. PR-5.6's accounting is the same under every
+way (tmp/reeval/l1/editor_s8/scenarios.json, stopping_rule.unchanged_by_the_rulings: true).
+
+=====================================================================================================================
+BEFORE L5'S PRE-REGISTRATION FIXES ANY PES VALUE
+=====================================================================================================================
+
+S1. The scope of the rulings [the orchestrator's decision, applied; confirm or amend]
+Question: Do v1.4's sentences carrying the rulings of 2026-12-11T22:32:51Z reach every catalog entry they describe, whatever
+part of line L1 cataloged it, or only the entries the candidate texts named (C5-1's 56 effects, F5-5's three units
+and R4's chosen subsets in part 5: way (iii))?
+What it moves (way (iv), every entry, against way (iii), the entries the candidate texts named): no cell's state and no
+PR-5.4 row; 24 of 24 cells either way; effects and groups rise in 14 cells: ot h 1 (4, 4) to (7, 7), h 2 (5, 5) to (8, 8), h 3 (6, 6) to (8, 8), h 5
+(4, 4) to (6, 6), h 10 (5, 5) to (7, 7), h 21 (5, 5) to (9, 9), h 42 (5, 5) to (8, 8), h 63 (3, 3) to (4, 4); mw h 3 (3,
+3) to (4, 4), h 5 (3, 3) to (4, 4), h 10 (4, 4) to (5, 5), h 21 (19, 17) to (20, 18), h 42 (20, 18) to (21, 19), h 63 (11,
+10) to (12, 11); mw h 2 lists one more class-3 effect. By ruling: R1's like entries (94 effects in 76 entries: 87 effects
+predicting an index's, a fund's or a portfolio's return from its own past given own-ticker as well, among them Fang and Ślepaczuk's
+CSI 300 model, Zhang's CSI 300 hit rate, Wang's sector funds, Chen et al.'s foundation model, Lee's DNN on technical
+signals, Haase and Neuenkirch's regime-switching models and Feng et al.'s technical ratings of 80 stocks and 21 ETFs (five of the 87, coded
+cross-sectional only, given market-wide as well: Feng et al.'s three, see S4), and 7 part-4 own-ticker index or fund
+effects given market-wide as well) make every move but Guo and Savickas's; R2's like entries (6 units in 5 entries: Guo and Savickas
+(2006)'s average idiosyncratic variance over the 100 largest stocks and one graph model's relations pass; one FAIL becomes
+UNCLEAR and three UNCLEAR grades keep UNCLEAR on another ground the source shows) add Guo and Savickas (2006) to mw h 21
+(class 3), 42 and 63; R3's (9 hit rates unmapped, 5 checked and kept) and R4's (parts 1 to 4: 68 effects in 61 entries re-coded other_stocks,
+26 in 20 kept class 0) move none. Fons et al., Wolff and Echterling and Martin and Wagner, the class-0 values PR-5.4 reads,
+are a large-capitalization index's full membership over time (each entry's universe_type_r4_check_rulings_s8, with an
+excerpt located in its source; but see S9).
+Candidates:
+ A (recommended; applied) Every part. Why: v1.4's sentences carry no clause limiting them to part 5's entries (v1.4's log
+   row: R4's "candidate text carries no clause on like entries, a rule reaching every entry it describes"), and the arc
+   codes like entries alike (part 5's step 1 applied ruling Q6 to every part's entries; R4's candidate B named like
+   entries). Text: none needed (v1.4 as written); if a clarifying sentence is wanted, "PR-2.2, PR-2.3 and PR-5.2: the
+   sentences carrying the rulings of 2026-12-11T22:32:51Z apply to every catalog entry they describe, whatever part of line
+   L1 cataloged it."
+ B Only the entries the candidate texts named (way (iii)). Why not first: like entries in every part, part 5's own included
+   (38 of R1's like effects, Haase and Neuenkirch's among them, and 5 of R2's like units, Guo and Savickas's among them),
+   would stay coded as part 5's review read protocol.md (an index's own past market-wide only, Guo and Savickas's S2
+   UNCLEAR on its cross-section's date, chosen subsets of large caps class 0), against the sentences v1.4 now carries.
+   Text: "PR-2.2, PR-2.3 and PR-5.2: the sentences carrying the rulings of 2026-12-11T22:32:51Z apply to the entries the
+   candidate texts ruled on named (C5-1's, F5-5's and R4's); every other entry keeps the coding its part and its result
+   review gave it." Read instead as every entry part 5 cataloged (part 5's like entries included, parts 1 to 4 as their
+   parts left them), the counts are way (iii) with Haase and Neuenkirch's own-ticker and Guo and Savickas's PASS: ot h 3
+   (7, 7), h 5 (5, 5) and h 10 (6, 6), mw h 42 (21, 19) and h 63 (12, 11), and one more class-3 effect listed at ot h 2
+   and at mw h 21; 24 of 24 cells, no state, no PR-5.4 row (computed by lane K8:
+   tmp/reeval-l1-reedit-check-s8/scope_b.json).
+
+S2. An effect that is a median (or a combination) over specifications only some of which take the index's own past [the
+editor's reading under R1, applied; confirm or amend]
+Question: When an effect is the median over a source's specifications and only some of them include the target index's own
+past (Neely et al.'s 14 technical indicators beside 14 macroeconomic predictors, for example), does the effect enter
+own-ticker as well as market-wide?
+What it moves: 12 of R1's like entries are such medians or combinations (nrtz-median31-m, yin21-med18-r2hm-21d,
+lc26-med32-r2hm-21d, hollstein-comb-dev-r2hm-21d, daf25-med30-r2hm-21d, bm16-pc-med3-r2hm-21d, ua22-pc-med3-r2hm-21d,
+soderlind-r2hm-6m, mcm-median25-rec-q, hn22-med31-r2hm-5d, cnb-median13-sr-t2, pap-conv-sr-d); only hn22-med31-r2hm-5d passes
+its unit and is mapped (Haase and Neuenkirch's Model A is an MS-AR(1) in returns, page 11, so each of its 15 A-*
+combinations holds the index's own lag in every model; the B-* combinations hold it only through B-R). A (applied): as
+way (iv). B: ot h 3 (8, 8) to (7, 7), h 5 (6, 6) to (5, 5), h 10 (7, 7) to (6, 6),
+and ot h 2 lists one class-3 effect fewer; no state, no PR-5.4 row (alt_scenarios.txt, S2).
+Candidates:
+ A (recommended; applied) Yes: a specification enters every kind its predictors belong to, and a median over a source's
+   specifications enters every kind any of them belongs to, as part 5 coded bt17-med7 and bw24-market-med8, whose coding
+   R1's candidate B restored. Text: "PR-2.2: a median over a source's specifications enters every kind any of them belongs
+   to."
+ B Only when every specification it is taken over includes the index's own past (the median is then over own-past
+   specifications alone). Why not first: it codes part 5's restored medians and these like entries differently. Text:
+   "PR-2.2: a median over a source's specifications enters a kind only when every specification it is taken over belongs
+   to it."
+
+S3. An index's own realized variance among its predictors [the editor's reading under R1, applied; confirm or amend]
+Question: Is a realized variance or volatility of the index used as a predictor (Goyal and Welch's svar, a 12-month
+volatility of the equity premium, a market variance beside an average idiosyncratic one) the index's "own past" under R1?
+What it moves: of the effects that pass their units and are mapped, only Guo and Savickas (2006) (guo06-med2-r2hm-63d:
+market variance and average idiosyncratic variance) is affected. A (applied: not its own past): as way (iv). B: ot h 42 (8, 8) to (9, 9), h
+63 (4, 4) to (5, 5), and ot h 21 lists it at class 3; no state, no PR-5.4 row (alt_scenarios.txt, S3). Many unmapped or
+failing equity-premium effects whose predictor sets include svar would also enter own-ticker under B (not counted here: none
+moves a count).
+Candidates:
+ A (recommended; applied) No: a realized variance used as a risk predictor among aggregate predictors is a risk measure,
+   as tail risk is (the session-8 brief's list: "a valuation ratio, sentiment, an option-implied bound, tail risk or short
+   interest is not its own past"); its own past is its own returns, prices or technical signals. Text: "PR-2.2: an index's
+   own past is its own lagged returns or prices, or signals computed from its own prices or volume; a realized variance or
+   volatility used as a risk predictor is not."
+ B Yes: any statistic of the index's own past returns is its own past. Text: "PR-2.2: an index's own past includes any
+   statistic computed from its own past returns, its realized variance included."
+
+S4. A statistic pooled over stocks and index funds together, each member's own past its predictor [the editor's reading
+under R1, applied; confirm or amend]
+Question: Feng et al. (oaw7223374977) report one rank IC over a fixed universe of 80 US stocks and 21 ETFs, each symbol
+rated by a Technical Analyst that reads its own prices and volume. Part 4 coded the three rank ICs cross-sectional only. Does
+the effect take market-wide as well as own-ticker, through the ETFs' own past (R1: an index's own past is market-wide as
+well)?
+What it moves: only Feng et al.'s three effects are counted (feng-ta-rankic-5d, -10d, -20d; class 2). A (applied): as way
+(iv). B: mw h 3 (4, 4) to (3, 3), h 5 (4, 4) to (3, 3), h 10 (5, 5) to (4, 4), h 21 (20, 18) to (19, 17), and mw h 2, 42
+and 63 list one class-3 effect fewer; no state, no PR-5.4 row (alt_scenarios.txt, S4, which also takes market-wide from the
+long-short strategies of oaw4388844339, not mapped: L9). Own-ticker stays either way (the 80 stocks' own past).
+Candidates:
+ A (recommended; applied) Yes: a specification enters every kind its predictors belong to, and part 5's review coded the
+   two part-5 sets that mix stocks with indexes so (C5-1: own-ticker kept, market-wide added; caporale-overreact-us-1d,
+   wsz-idx-price-1d), which R1 leaves as they are. Text: "PR-2.2: a statistic pooled over individual stocks and index funds,
+   each member's own past its predictor, enters own-ticker and market-wide."
+ B No: the market-wide kind takes a statistic of the market's or an index's own return; a statistic pooled over a mixed set
+   is own-ticker (and cross-sectional where it ranks the members). Why not first: it codes Feng et al. unlike the two mixed
+   part-5 sets. Text: "PR-2.2: a statistic pooled over a set mixing individual stocks with index funds
+   takes the market-wide kind only where the source reports its index members apart."
+
+=====================================================================================================================
+BEFORE ANY E5 VERDICT
+=====================================================================================================================
+
+S9. Fons et al.'s universe: the index's membership over time, though its point-in-time lists are not stated [the editor's
+reading under R4, applied; confirm or amend]
+Question: Is Fons et al.'s universe, "all constituent stocks of the S&P500 index, from 1990 to 2018 ... approximately 500
+stocks per day" (page 2; its S3 UNCLEAR because point-in-time lists are not stated), a large-capitalization index's full
+membership over time (class 0) or not shown to be (class 2)?
+What it moves: A (applied): as way (iv), PR-5.4 at h 1 and 2 one value (Fons et al.). B: PR-5.4 at h 1 and 2 no value; Fons
+et al.'s value stays in the class-2 pools of ot and cs h 1 and 2 (no state moves; alt_scenarios.txt, S9).
+Candidates:
+ A (recommended; applied) Class 0: R4 classes the universe the source states, and about 500 stocks a day over 28 years is
+   the index's membership at each date, not today's members carried back; whether the lists were point in time is
+   survivorship, which S3 grades (UNCLEAR, which the unit's other grades let pass). Text: none needed.
+ B Class 2: class 0 holds only a membership the source shows to be point in time. Text: "PR-2.2: class 0's full membership
+   over time is shown only where the source states point-in-time constituents or delisted stocks included."
+ Wolff and Echterling (historical S&P 500 constituents, the members at the end of each training period) and Martin and
+ Wagner (time-t constituents from Compustat's lists) state point-in-time membership. Martin and Wagner add that their
+ data have "high but less than perfect coverage of the cross-section of index constituent firms, due to limited
+ availability of option data" (page 35): applied here as the membership (a gap in the data, not a subset they chose);
+ read as a chosen subset (class 2), PR-5.4 would hold one value at h 21 and 42 (Wong et al.'s) and none at h 63, no
+ cell's state moving (computed by lane K8).
+
+=====================================================================================================================
+NEEDED FOR NO COUNT (limits of the re-edit; each listed so that the coding is not mistaken for settled)
+=====================================================================================================================
+
+L1. The January barometer (oaw7222072057, jb-janbar-hitp0-231d): a calendar rule with no training data, so no training
+constant; the source cites always-up right about 75% of February-to-December periods since 1927, which implies an up
+majority before its 2001 to 2025 evaluation years. Kept mapped (p0 0.76, the always-up constant's hit rate), left open under
+R3. Not mapped instead: no count moves (it is class 3 at h 63; alt_scenarios.txt, S6). Lane K8 reads R3's text as
+deciding it: with no training data the source shows neither the training data's mean sign nor its majority class, and
+a cited share over 1927 onward, the evaluation years included, is no training data's, so the hit rate is not mapped.
+L2. Becker and Leschinski (becker2018, two hit rates): the recorded p0 0.5086 is the always-up forecast's, the evaluation
+rows' own up share; the source's historical majority forecast (an expanding window) hits 50.03%, while the classifiers refit
+on a rolling 1,000-observation window. Not mapped (applied: the training data's majority class not shown for these rows);
+mapped against 0.5003 instead: no count moves (their units' S2 is UNCLEAR; alt_scenarios.txt, S5).
+L3. Kharitonov and Algazinov (kh-hit-combined-d): not mapped (the majority rule's class source not shown); the source prints the
+training-mean forecast's direction accuracy on the regression test rows (0.516617, Table 4), a training constant's hit rate
+on other rows than the counted classification hit rate's. No count moves (its unit fails).
+L4. One graph model's relations (oaw2975166957, u1): the undated supplier and customer relations read as the membership of
+the cross-section each stock's graph layer aggregates (R2: S2 PASS); read instead as a time-stamped input, S2 stays UNCLEAR
+under R7 (i). No count moves (its unit fails S3 and S5; its effect is not mapped).
+L5. Two universes R4 reads as chosen subsets though point in time: the top 50 S&P 500 constituents each day
+(oaw7154083884) and the S&P 500 members whose news passed a learned filter each session (dehkordi2026). No count moves
+(the first is not mapped; the second's unit fails).
+L6. R1 undecidable from the text read: liu2026etf (its eight adopted features are never named; SPY's own return and
+momentum are among the 24 candidates) and oaw7133227832 (the policy's "market features" never named): kept market-wide only;
+neither is mapped.
+L7. Grades R2 left on other grounds: Gruener and Finke's lead-lag portfolios (oaw2774823108; two value screens use later
+returns)
+and NETpred (oaw4311431117; the index weights' date) keep UNCLEAR unchanged; oaw4387142759 and oaw4413858580 keep UNCLEAR
+on grounds the sources show beside the membership (principal components and fitted betas over unstated windows), and
+oaw4205875928's FAIL becomes UNCLEAR (a variable selection over an unstated window). No count moves. Lane K8 reads
+R2 as not reaching oaw4205875928: its KOSPI50 stocks and the series kept for whole-period availability are separate
+inputs, not a cross-section one predictor is computed from, so Q5's sample-wide filter keeps S2 FAIL (to restore it:
+drop its R2_LIKE entry in util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py and rebuild).
+L8. The re-edit's order: util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py must not run after the re-edit without
+util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py --undo first (it reads current files as part 5 delivered them for the
+stems it holds no backup of, and once re-coded four part-5 index effects; undone, recorded in the editor's LOG.md); and it
+re-records in its report the pre-registration it runs under (its v1.3 record restored from additions_part5.json's
+embedded copy).
+L9. R1's reach to portfolios that are neither an index nor a fund: the editor gave own-ticker beside market-wide to the own
+past of 75 Fama-French portfolios (manahov2026tcn), 17 and 10 industry portfolios (oaw7117766478, oaw4402082994), a
+growth-minus-defensive ETF-basket spread (oaw7162025944) and long-short strategy portfolios (oaw4388844339, market-wide as
+well), reading R1's "whatever the instrument" as reaching them, as part 5 delivered an industry group's own past
+own-ticker. Read as reaching only the instruments R1 names (a stock, an index, a fund), they keep their former kinds: no
+count moves (none is counted; alt_scenarios.txt, S10).

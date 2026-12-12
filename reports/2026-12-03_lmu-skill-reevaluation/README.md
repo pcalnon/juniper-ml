@@ -39,6 +39,7 @@ Part 4.4 gives the rules).
 | `validation/prereg-v1_4-review/` | The v1.4 fidelity review's findings and fixes (`lane-V14/`); the drafter's change table, plan change list, log row and version census (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-review/` | The v1.2 fidelity review's findings and fixes (`lane-V12/`); the drafter's change table, plan change list and log row (`drafter/`); the landing's scripts and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 | `validation/prereg-v1_2-rulings/` | The candidate texts (`RULINGS_NEEDED.txt`, items R1 to R12, with the counts each moves) the Overtoad ruled on at 2026-12-08T04:30:09Z, after line L1's part 3 (the log's four rows of that time), and a `SHA256SUMS`; v1.2 carries the rulings |
+| `validation/prereg-v1_5-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-12T04:26:35Z, after line L1's catalog re-edit (the log's two rows of that time): `RULINGS_NEEDED.txt` (items S1 to S4 before any PES value, S9 before an E5 verdict, with the counts each moves, and the editor's recorded limits L1 to L9) and a `SHA256SUMS`; v1.5 is to carry the texts of S2, S3 and S4 |
 | `validation/prereg-v1_4-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-11T22:32:51Z, after line L1's part 5 (the log's three rows of that time): `RULINGS_NEEDED.txt` (items R1 to R4 before any PES value, R3 and R4 before an E5 verdict too, A1 to A5 for the stopping rule's accounting, with the counts each moves) and `proposed_prereg_note_part5.txt` (part 5's readings p5-a to p5-l), and a `SHA256SUMS`; v1.4 carries the rulings |
 | `validation/prereg-v1_3-rulings/` | The candidate texts the Overtoad ruled on at 2026-12-10T22:53:54Z, after line L1's part 4 (the log's four rows of that time): `RULINGS_NEEDED.txt` (items Q1 to Q6 before any PES value, S1 to S10 for the stopping rule's accounting, with the counts each moves) and `proposed_prereg_note_part4.txt` (part 4's readings p4-a to p4-j, the texts S1 to S10 name), and a `SHA256SUMS`; v1.3 carries the rulings |
 
@@ -152,16 +153,27 @@ checked against Q6, and the missing all-citer counts of ten keyword-filtered set
 moves), then runs round 5, assesses kept records that can bear on E5 or PES, runs the seeds rounds 2 to 4 had not run,
 and retries NBER's reports: 754 review sources after its result review, 331 of them part 5's (`additions_part5.json`:
 every source part 5 added or edited, with the rule that decided it, step 1's moves, what part 5's additions move, the Q6
-record, and `result_review_p5_changes`). Its result review (2026-12-11, two lanes) edited 63 entries, every change post
-hoc: an index's own past coded market-wide only, four units failed under R7 and Q5, nine hit rates left unmapped under
-Q2, one record restored to FT-HORIZON, and the title-level decisions P5-S coded by keyword rules without reading the
-title re-coded as not screened and counted in the coverage limit.
-`determinability.json` gives v1.3's counts first, on the catalog as part 5's result review edited it (PES determinable in
-20 of 24 cells; 24 as part 5 delivered them, kept beside in `review5_counts_both_ways` with what each review change and
-each reading put to the Overtoad moves), with the values a median would take listed per cell (never their median), what
-part 5's additions move (`part5_moves`), step 1's moves (`step1_moves_part5`), and part 4's counts as its result review
-edited them and part 3's carried verbatim as records;
-`prisma.json` carries the stopping rule as v1.3 words it, NOT MET, with the coverage stated as a limit
+record, and `result_review_p5_changes`). Its result review (2026-12-11, two lanes) edited 63 entries, every change post hoc: an index's own past coded market-wide
+only, four units failed under R7 and Q5, nine hit rates left unmapped under Q2, one record restored to FT-HORIZON, and the
+title-level decisions P5-S coded by keyword rules without reading the title re-coded as not screened and counted in the
+coverage limit. The Overtoad ruled on its readings at 2026-12-11T22:32:51Z (R1, R2 and R4 as candidate B, R3 as candidate
+A, A1 to A5 as recommended; the pre-registration's v1.4 carries them), and the catalog was re-edited to those rulings on
+2026-12-12 (`util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py`; every change post hoc), in every part each ruling
+reaches, like entries coded alike: 221 entries changed, an index's, a fund's or a portfolio's own past coded own-ticker and
+market-wide (the review's 56 part-5 effects, 54 of them own-ticker again; 94 like effects in parts 2 to 5), Babiak et al.'s and Almeida et
+al.'s S2 PASS again with six like units regraded, nine more hit rates left unmapped whose p0 is not the training data's
+constant, and every effect coded "individual US large-capitalization stocks" re-read under R4 (89 re-coded as individual
+stocks of any universe, Kwiatkowski and Chudziak's among them; 27 kept as a large-capitalization index's full membership
+over time or the broad universe's large-capitalization segment). `additions_part5.json` records every change
+(`rulings_s8_changes`, with the editor's report).
+`determinability.json` gives v1.4's counts first, on the catalog re-edited to the rulings of 2026-12-11T22:32:51Z (PES
+determinable in 24 of 24 cells, every one at class 2), the counts four ways beside (`rulings_s8_counts_four_ways`: as part 5
+delivered the catalog, 24; as its result review edited it, 20; the rulings at part 5's scope, 24; the rulings with like
+entries in every part, 24, with what each group of like-entry changes moves), part 5's review's counts carried verbatim, a label
+added (`review5_counts_both_ways`), with the values a median would take listed per cell (never their median), what part 5's
+additions move (`part5_moves`), step 1's moves (`step1_moves_part5`), and part 4's counts as its result review edited them
+and part 3's carried verbatim as records;
+`prisma.json` carries the stopping rule as v1.4 words it (ruling A1: the ten keyword-filtered sets whose count of all citers a later metadata query took count toward completeness within their filters, each count an approximation), NOT MET, its accounting unchanged by the re-edit, with the coverage stated as a limit
 (`coverage_limit_part5`: per round the records kept and never sought, the records coded at title level without being
 read, the kept records retrieved and not assessed, the reports not retrieved, the seeds not run and the citers outside
 the keyword filters, each seed work counted once), part 4's accounting beside. `regrade_part3.json` and `additions_part4.json` are earlier parts'
