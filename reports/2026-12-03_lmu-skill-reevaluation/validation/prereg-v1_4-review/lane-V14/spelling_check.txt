@@ -1,0 +1,23 @@
+Spelling check (lane V14), 2026-12-12T02:01:12Z: python3 -B util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py <codespell 2.4.1 en-GB to en-US dictionary> FILE
+
+== control (tmp/reeval-v1_4-review/spelling_control.txt: capitalisation, catalogue, behaviour, analysed, labelled)
+L1 capitalisation [prose] convert: prose
+L1 catalogue [prose] convert: prose
+L1 behaviour [prose] convert: prose
+L1 analysed [prose] convert: prose
+L1 labelled [prose] convert: prose
+hits: 5 {'convert': 5, 'keep': 0, 'undecided': 0}
+exit 1
+
+== new_lines_pre_fix.txt (131 lines: the draft's added lines, plan_v0_10.md New blocks, the log row, edit_scripts.py and note_pin_edits.py new texts, version_mentions.txt new: lines)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+
+== new_lines_post_fix.txt (194 lines: the same, plus every fixes.json new text and the patched copy's added lines)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+
+== findings.txt and AGENT_REPORT.txt (this lane's own prose)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0

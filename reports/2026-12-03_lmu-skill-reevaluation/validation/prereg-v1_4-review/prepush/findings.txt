@@ -1,0 +1,296 @@
+LANE P8 -- ONE-LANE, HIGH-RIGOR PRE-PUSH CHECK OF THE PULL REQUEST THAT LANDS PRE-REGISTRATION v1.4
+=====================================================================================================
+
+Session 8 of the LMU skill-study reevaluation arc (orchestrator d2290f3f), 2026-12-12 (UTC; 02:35Z to 03:15Z). Brief:
+tmp/reeval/briefs/S8_PREPUSH_CHECK.md, under tmp/reeval/briefs/COMMON_RULES.md and COMMON_RULES_S2.md to
+COMMON_RULES_S8.md. Read-only outside tmp/reeval/s8/prepush/; no git write; nothing written under /tmp or /var/tmp; no
+other session messaged; no live file edited (every fix proven on copies in tmp/reeval/s8/prepush/fixed/). No PES value,
+median across sources, SESOI comparison or E5 verdict was computed. Lane E8's results were not read (no file under
+tmp/reeval/l1/ or tmp/reeval/l1/editor_s8/ opened; reports/2026-12-03_lmu-skill-reevaluation/l1/ read only as main's
+bytes, git show HEAD).
+
+JUDGED: the 71 paths of tmp/reeval/s8/prepush_in/files.txt (25 tracked and changed, 46 new). Every live file equals its
+frozen copy (verify_frozen.py, at 02:35Z and again at 03:10Z); SHA256SUMS matches all 71; main/ equals HEAD (cea85bc7);
+pr.diff equals the live diff on the 25 tracked paths. The specification: item 1 (a) of "Remaining, in order" in
+prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-11_lmu-reeval-s7-prereg-v1-3-and-l1p5-landed-rulings-logged-prereg-v1-4-and-catalog-reedit-next.md.
+
+COUNTS: BLOCKER 0, MAJOR 0, MINOR 4 (P8-1 to P8-4), NIT 6 (P8-5 to P8-10). fixes.json: 6 entries (P8-1, P8-2 and P8-10
+on reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md; P8-4 on
+reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md; P8-9a and P8-9b on the commit body,
+tmp/reeval/s8/commit_body.txt and tmp/reeval/s8/commit_message_full.txt, one entry per file, the same text by design).
+Each old occurs exactly once in its own live file and in no other target (the commit pair excepted), no two overlap, and
+the arc's applier (util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict, one target per run) gives the same bytes
+as a plain replacement (make_fixes.py; fixed/). P8-3 is procedural (the running log is scratch).
+
+VERDICT: push-with-fixes.
+
+==================================================================================================================
+ID: P8-1
+SEVERITY: MINOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md, lines 212-213 (section 6, first
+  bullet: "(R1's reach includes part 4's eight unmapped own-ticker index effects, which session 7's handoff had kept
+  as coded; R4's, all 116 effects coded as US large-capitalization stocks)").
+DEFECT: The record names, as R1's reach beyond part 5, only the count-neutral set (part 4's eight unmapped effects
+  already coded own-ticker, which gain market-wide), and leaves out the set that moves counts: the eight index effects
+  of parts 3 and 4 coded market-wide only that predict an index's return from its own past and, coded alike, join the
+  own-ticker cells. That set is the one session 8's probes measured, the one the log's v1.4 row (the same pull request)
+  names, and the first one lane E8's brief applies; the record's account of the re-edit's scope, which "goes to the
+  Overtoad", disagrees with the log row.
+EVIDENCE: the log's v1.4 row ("R1's text reaching eight index effects of parts 3 and 4 coded market-wide only, which,
+  coded alike, move no cell's state and no PR-5.4 row"); tmp/reeval/briefs/COMMON_RULES_S8.md (the eight named:
+  chen2026lookahead x2, fang2026csihf, oaw3003243649, oaw7222072057, oaw7224317465, wang2026sector x2);
+  tmp/reeval/briefs/L1_REEDIT_S8.md, scope (a) (both sets: "COMMON_RULES_S8 names the eight that move counts ... part
+  4's eight unmapped own-ticker index effects gain market-wide if they lack it"); RULINGS_NEEDED.txt R1's last paragraph
+  (part 4's eight are coded own-ticker); tmp/reeval/s8/r1_r4_scope_probe2.out section (ii) (22 candidates, the eight
+  among them, each coded market-wide only). The row's own claim holds: r1_scope_probe.json's (b) adds own-ticker to all
+  117 index-universe effects of parts 1 to 4, an upper bound, and no cell's state or PR-5.4 row moves.
+FIX: P8-1 (fixes.json): the parenthetical names both sets, the count-moving eight first, with the log row's words.
+
+==================================================================================================================
+ID: P8-2
+SEVERITY: MINOR
+LOCATION: prereg_v1_4_record.md, lines 224-227 (section 6, "Left to the re-edit": "Six statements of the L1 note that
+  the rulings make stale (... v0.12's lines 27, 3280, 3785, 3953, 4387 and 4401 on main)"); the census it relies on,
+  validation/prereg-v1_4-review/drafter/version_mentions.txt, "made stale" section (an archived record: not edited).
+DEFECT: The six are the census's phrase hits ("listed for the Overtoad" and the like), not every present-tense
+  statement of notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md that v1.4's
+  rulings make false. Among those it misses is the exact class check 7 of the brief names ("an index's own past is
+  market-wide only"). On main: line 18 (status: "the part-5 protocol's narrower large-cap sentence is listed for the
+  Overtoad: F5-2"); Part 5, lines 3266-3277 ("An index's (an index fund's, an industry group's) own past is the
+  market-wide kind only, as `protocol.md` section 1 defines the kinds"; "Almeida et al.'s S2 is UNCLEAR under R7 (ii)
+  and Q5"; Babiak et al.'s S2 UNCLEAR, line 3272; "Kwiatkowski and Chudziak's class 0 is kept under v1.3's words");
+  Part 7, line 3949 ("an index's own past no longer counts as own-ticker, C5-1, and market-wide h 5, where Almeida et
+  al.'s unit now fails"); Part 9, line 4346 ("which PR-5.4 now reads at h 1 and 2"). Each contradicts v1.4's R1, R2 or
+  R4 once v1.4 lands. Mitigation: the note's new entry "Landing edits, 2026-12-12 (session 8)" covers them in general
+  terms ("the status line's open readings, Part 5's, Part 6's, Part 7's and Part 9's items 1 and 2 ... describe the
+  catalog as part 5's result review edited it, which the outputs still carry"), and lane E8's brief rewrites Parts 1.3,
+  5 and 6 and every claim in the note's v0.13. So this is the record's enumeration, the class of lane V13's V13-4
+  (MINOR).
+EVIDENCE: main's L1 note at the lines named (tmp/reeval/s8/prepush_in/main/...); check7_census.py with census_p2.out and
+  census_p3.out (the PR view: frozen copies plus HEAD); version_mentions.txt's search phrases (its "made stale"
+  section's first paragraph).
+FIX: P8-2 (fixes.json): the record says the list is not exhaustive and names lines 18, 3266 to 3277, 3949 and 4346.
+
+==================================================================================================================
+ID: P8-3
+SEVERITY: MINOR
+LOCATION: preregistration_phase1.md (v1.4), line 7: its sha256 is "recorded outside them ... in
+  `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.10 and
+  in the arc's running log (`tmp/reeval/RUNNING_LOG.md`)".
+DEFECT: The running log holds only the prefix of v1.4's sha256 ("03cfac65...", its 02:03:13Z lane-V14 line); the full
+  value is in none of its lines. For v1.2 and v1.3 it holds the full value (one line each). v1.4's hashed text cannot
+  change, so the claim must be made true outside it.
+EVIDENCE: command grep -c on tmp/reeval/RUNNING_LOG.md: 03cfac6505d317ad...239414ed 0 lines, prefix 1; v1.3's
+  05304d7e9b6e...c859b 1 (the 12:14:04Z lane-V13 line); v1.2's 0058f770...00fb7 1 (the 14:48:53Z lane-V12 line). The
+  sidecar, the log's v1.4 row and the plan's Part 14.9 hold the full value (checked).
+FIX: procedural, no fixes.json entry (the running log is scratch and its tail moves): before the push, append a
+  running-log line holding 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed in full.
+
+==================================================================================================================
+ID: P8-4
+SEVERITY: MINOR (a condition on the push, and a wording)
+LOCATION: the log's v1.4 row, its last sentence: "Line L1's catalog re-edit (lane E8) started at about
+  2026-12-12T02:04Z under v1.4 as installed in the worktree at 02:02:47Z, before this push; none of its results had
+  been read when v1.4 was pushed."
+DEFECT: (a) The sentence is true only if the push precedes any reading of lane E8's output. E8 runs beside this check,
+  and its final message (its brief asks for the counts four ways, the cells and PR-5.4 rows that differ) reaches the
+  orchestrator as a completion notification; if that arrives and is read before the push, the sentence is false.
+  (b) "had been read" names no reader, and E8 reads its own work; v1.3's row names the reader ("its agents read the
+  records they screened as they worked, and the orchestrator had read none of its results when v1.3 was pushed").
+EVIDENCE: the row (frozen log line 34); v1.3's row (line 30); tmp/reeval/briefs/L1_REEDIT_S8.md ("Your final
+  message"); tmp/reeval/RUNNING_LOG.md (02:06:43Z: E8 launched ~02:04Z); the install time 02:02:47Z (the files' mtimes;
+  the record says the same).
+FIX: P8-4 (fixes.json): "its agent reads the entries and sources it re-codes as it works, and the orchestrator had read
+  none of its results when v1.4 was pushed." Procedural: push before opening E8's notification, AGENT_REPORT.txt or
+  outputs; if any is read first, rewrite the sentence to say what was read. The archived
+  validation/prereg-v1_4-review/landing/log_row_final.txt stays the row as appended; the record's section 5 lists the
+  pre-push fixes (as v1.3's prepush_fixes_applied.json did).
+
+==================================================================================================================
+ID: P8-5
+SEVERITY: NIT
+LOCATION: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md line 7 (v0.10's status: "Not
+  yet run: ... L1's catalog re-edited to the pre-registration's v1.4, ...").
+DEFECT: The brief asks whether this holds for a line that started before the push and has no results. It holds only
+  in the status line's own sense (results on main or not): E8 has run since about 02:04Z, as the log's v1.4 row says,
+  so read strictly, the plan and the log disagree. This is the third time (v0.8 with part 4, P6-18; v0.9 with part 5,
+  P7-5); the record's section 4 discloses it with that precedent.
+EVIDENCE: the plan's line 7; the log's v1.4 row; prereg_v1_4_record.md section 4; validation/prereg_v1_3_record.md
+  section 4; validation/prereg-v1_3-review/prepush/findings.txt, P7-5.
+FIX: none now: a change moves the plan's sha256 (97bf112b), which l4/environments.json, l4/SHA256SUMS and the record
+  hold, and forces line L4's re-record. At v0.11 the list could read "Not yet on main".
+
+==================================================================================================================
+ID: P8-6
+SEVERITY: NIT
+LOCATION: the log's v1.4 row ("its one output label naming v1.3's S10 and one docstring ... are left to the catalog's
+  re-edit"); prereg_v1_4_record.md sections 4 and 6; the L1 note's "Landing edits, 2026-12-12 (session 8)".
+DEFECT: The brief asks whether the record and the log row disclose the deliberate departure (the build's two PRESENT
+  lines and the L1 note's stale statements left to lane E8). The record discloses both (section 6) and the note
+  discloses its own (its landing entry); the log row discloses the build half only. v1.3's row set that precedent (it
+  named the build's labels, not the note's statements), and the log records the pre-registration's bookkeeping.
+EVIDENCE: the three texts; the log's v1.3 row.
+FIX: none needed. Optional, after "which rebuilds the outputs under v1.4": ", as are the statements of the L1 note that
+  the rulings make stale, which its next version brings up to date".
+
+==================================================================================================================
+ID: P8-7
+SEVERITY: NIT
+LOCATION: validation/prereg-v1_4-review/landing/apply_plan_v0_10.py, docstring line 2 ("apply the plan's v0.10 change
+  list (P01 to P06, ...)").
+DEFECT: The code applies, and requires exactly, P01 to P05 (EXPECTED); "P06" is v1.3's applier's count carried over.
+EVIDENCE: the archived file's docstring and its EXPECTED list; my rebuild of v0.10 (check5_plan.py: five sections).
+FIX: none to the archived copy (it must stay a byte copy of the script that ran); name it in the record's section 5.
+  (The scratch tmp/reeval/s8/archive_review.py, not archived, likewise calls the drafter "lane D3".)
+
+==================================================================================================================
+ID: P8-8
+SEVERITY: NIT
+LOCATION: the log's v1.4 row, "Read before it" (`tmp/reeval/s8/r1_scope_probe.json`,
+  `tmp/reeval/s8/r1_r4_scope_probe2.out`); prereg_v1_4_record.md section 3, V14-3's row.
+DEFECT: The row cites two outputs that the pull request does not archive (gitignored scratch). The row states their
+  counts inline, so the disclosure stands alone, and the log has one such citation already (2026-12-05's
+  `tmp/reeval/v1_1/SLOTS.md`).
+EVIDENCE: the PR's 71 paths; HEAD's log line 16.
+FIX: none needed. Optional: archive the two outputs (not the two probe scripts, which hold a home-directory literal) in
+  validation/prereg-v1_4-review/ and point the row there.
+
+==================================================================================================================
+ID: P8-9
+SEVERITY: NIT
+LOCATION: tmp/reeval/s8/commit_body.txt lines 6-7 and tmp/reeval/s8/commit_message_full.txt (the squash commit's body):
+  "each one's own check proven to accept v1.4 and refuse v1.3".
+DEFECT: One of the 14, util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py, records the pre-registration without
+  refusing (the log row and the record say so); the commit body, which lands on main, says all 14 refuse.
+  tmp/reeval/s8/pr_body_draft.md line 48 repeats prove_checks.py's own summary ("14 of 14 scripts accept v1.4 and
+  refuse v1.3").
+EVIDENCE: landing/prove_checks.json (that script's control: "AssertionError: matches=false", an emulation of its
+  recorded comparison); the log's v1.4 row ("but one, which records the pre-registration without enforcing it, records
+  the mismatch").
+FIX: P8-9a and P8-9b (fixes.json, one per file): "... refuse v1.3 (one, which only records the version, records the
+  mismatch); ...". Reword the PR body's line 48 the same way when it is filled.
+
+==================================================================================================================
+ID: P8-10
+SEVERITY: NIT
+LOCATION: validation/prereg-v1_4-review/landing/edit_scripts.py (it loads `tmp/reeval/s7/edit_scripts.py`);
+  prereg_v1_4_record.md line 132 (section 4, "The scripts").
+DEFECT: The archived editor is not self-contained: it imports session 7's editor from scratch, which this pull request
+  does not archive and nothing in it names. Those bytes are on main as
+  validation/prereg-v1_3-review/landing/edit_scripts.py (sha256 7c810f295e47...656fa, equal to
+  tmp/reeval/s7/edit_scripts.py), so a reader can rebuild the run only by knowing that.
+EVIDENCE: the archived file's spec_from_file_location line; sha256 of both copies; my replay (sandbox2: that file at
+  tmp/reeval/s7/, main's 14 scripts, the archived editor run with v1.4's sha256 and no departure): 14 of 14 scripts
+  equal the pull request's bytes, 39 pairs.
+FIX: P8-10 (fixes.json): the record names the dependency and its archived copy.
+
+==================================================================================================================
+CHECKED AND ACCEPTED (each with its evidence; no fix)
+
+1. v1.4 and its bookkeeping (check1_prereg.py, check1_logrow.py, check1_counts.py). The landed
+   preregistration_phase1.md is the DRAFT (tmp/reeval/v1_4/preregistration_phase1_v1_4_DRAFT.md, a0377682) with
+   V14-1a and V14-4 applied, byte for byte (each old once in the DRAFT): 03cfac65..., 108,089 bytes, 1,072 lines (the
+   record is right that V14's "1,073" counts split("\n") pieces: build_fixes.py line 98). It equals the lane's patched
+   copy and tmp/reeval/s8/v14_reviewed/. The sidecar holds it in its own format. The install time 02:02:47Z is the
+   files' mtimes. validation/frozen/prereg_v1_3.md equals main's v1.3 (05304d7e); validation/frozen/prereg_v1_4_draft.md
+   equals the DRAFT lane V14 read (its LOG.md records a0377682 at start and end). The log's first 33 lines equal main's;
+   the new row is the drafter's row plus V14-1b, V14-1c, V14-3 and V14-7 plus the six fill-ins, nothing else, and
+   equals landing/log_row_final.txt.
+   Every count in the row matches main's l1/determinability.json (review5_counts_both_ways: 24 and 20 cells; eligible
+   68, 280, 167, 90, 68 and 68, 279, 167, 90, 68; bearing 63, 243, 138, 66, 45 and 63, 242, 138, 66, 45; 6,890 kept,
+   never sought, either way) and l1/prisma.json (stopping_rule.coverage_limit_part5: 2,599, 48 and 847; NOT MET). The
+   probes' counts are right: at part 5's scope 24 of 24 and one PR-5.4 value at h 1 and 2; the every-entry R4 bound
+   gives none at h 1, 2, 3, 5, 10 and 63 and one at h 21 and 42. The rulings are summarized faithfully against the log's
+   three rows of 2026-12-11T22:32:51Z and RULINGS_NEEDED.txt; the three reconciliations are disclosed as such.
+   The script facts hold: 10 dated line-L1 scripts, 8 calling check_prereg, part4_common imported only by l1_build,
+   part4_tools and part5_tools, the snapshot builder running the build in process. "One output label ... and one
+   docstring" is main's l1_build.py (068f2a7b) lines 1832 and 1934; the build labels through C.PREREG_VERSION.
+2. The 14 scripts. The diffs change only 39 lines: 14 sha256 constants, 11 version constants, 12 header and comment
+   lines, 2 refusal texts. No line names v1.3 after them. Each "v1.1 to v1.4 change none of these rules" names only
+   rules v1.4 leaves alone (Part 4, Part 6, PR-0.7, PR-3.9, PR-4.4, PR-6.x, PR-8.x; v1.4 changes PR-2.2, PR-2.3, PR-5.1,
+   PR-5.2 and PR-5.6). The departures clause keeps (22) last, and PR-0.7 still holds (1) to (22).
+   My re-run of prove_checks.py (a copy with its control directory in my directory) gives 14 of 14, and so does the
+   archived prove_checks.json. That proves what the record says, the recording script by an emulated comparison, as
+   its comment states. Replaying the archived edit_scripts.py on main's scripts reproduces all 14.
+   Holders of v1.3's sha256 in the PR view (frozen 71 plus HEAD; check2_holders.py), judged history:
+   - the session-7 handoff;
+   - main's l1/ outputs as computed (PR-8.1; the re-edit rebuilds them) and l1/protocol_part5.md;
+   - validation/l1-review-p5/, prereg_v1_3_record.md, prereg-v1_3-review/, prereg-v1_4-rulings/, this archive and the
+     frozen DRAFT;
+   - the log's v1.3 row; v1.4's header; the plan's Parts 14.8 and 14.9; the L1 note's header; the README's
+     frozen-v1.3 row.
+   None is under util/ or tests/. (Gitignored util/ad-hoc/__pycache__/*.pyc files of 2026-12-11T14:34Z hold it;
+   outside the PR, never imported under -B.)
+3. Every recorded sha256, computed:
+   - the record's script table, 14 of 14 both columns;
+   - the L2 note's D4.10 rows (d6d0f3c7, 3a82c991, 7e9f6604, 3126d351 equal the frozen scripts);
+   - the L3 note's line 8 (3313d428...aaa55c and 28e3094f...8dd619);
+   - the sidecar; the log row; the plan's Part 14.9 (both full values);
+   - l4/SHA256SUMS (environments.json bc98687d; the freeze files equal HEAD);
+   - the archive's SHA256SUMS: drafter 12 of 12 archived (29 listed), lane-V14 17 of 17 (49 listed); the unarchived
+     entries are exactly those the record's section 2 describes.
+   All 43 archived files are byte copies of their scratch sources. The L0 and LD notes are not in the pull request.
+4. l4/environments.json (check4_l4.py): exactly 7 leaves differ from main:
+   - finished_utc and activated_utc;
+   - the pre-registration's sha256 (top level and pin record) and its version;
+   - the script's sha256, f45b19b3, equal to the PR's l4_envs.py;
+   - the plan's sha256, 97bf112b, equal to the PR's plan.
+   The disk count is unchanged.
+5. The plan's v0.10 (check5_plan.py, my own parser). Main's v0.9 (c96f244e) with P01 to P05 of
+   tmp/reeval-v1_4-review/patched_plan_v0_10.md (equal to its archived copy) and the three fill-ins gives the PR's plan
+   byte for byte (97bf112b). The patched list is the drafter's list with V14-1d+V14-5 and V14-2. The status line's
+   facts are true: #2936 is L1 part 5; PR-5.6 NOT MET; L1 note v0.12. So is Part 14.9 (rulings, the reconciliations'
+   words, "twenty-two in all", Part 9 unchanged, scripts).
+6. The record. Every count, sha256, date, number, PR number and finding paraphrase checked against its source:
+   - the drafter's times, 00:37:22Z to 01:21:43Z;
+   - V14's times, 01:22:57Z to 02:01:29Z;
+   - 9 changes; inversion exact (build_report.json); census 166/15/151 and 41 + 2 = 43 build lines;
+   - 8 hunks, the first holding C01 and C02; 6 removed and 20 added;
+   - note_pin_edits_prefix 49b7028a + V14-6a/b = landing copy a3829467;
+   - drafter CHANGES.md + V14-1e+4+8 = patched_CHANGES.md;
+   - review5_edits.py lines 38 and 258 on main;
+   - 25 + 2 + 1 + 43 = 71.
+   Section 5 is the placeholder. Its archive is complete as it claims, and mirrors v1.3's (juniper-ml#2934).
+7. The notes. The archived editors, replayed on main's copies in a sandbox (check7_replay_editors.py:
+   version_mentions_apply, l1_note_landing_entry, note_pin_edits, readme_edits), reproduce the PR's L1, L2, L3 and L4
+   notes and README byte for byte. Each edit is true and minimal:
+   - the L2 note: v0.6 status, header, D4.10 sentence, table and entry;
+   - the L3 note: lines 8 and 9;
+   - the L1 note: lines 171 and 178-181 and its landing entry;
+   - the L4 note: binding rules and Scripts.
+   No other present-tense version statement survives in the PR view (census_v13.out). The rulings' stale class is
+   P8-2.
+8. The README: the intro, the two pre-registration rows, four new rows (record counts 0/1/2/5 and 11 fixes; prefixes
+   05304d7e and a0377682; 2 fixes), line 38's "carries", the l2/ and l4/ lines.
+9. The rulings' texts and PR-0.7. R1, A1 and A2 are their candidates' words. R2, R3 and R4 carry the disclosed
+   adaptation (R7 (ii) as "the input depends on") and the three reconciliations. The record and the row state none of
+   them as a ruling, and C03's DERIVED clause is labeled DERIVED. PR-0.7 (5) creates the own-ticker kind without
+   defining its members, so R1 needs no new departure; none is claimed and none is missing. Part 9's C3-16 stays true
+   after R1 and R4.
+10. Conventions:
+   - spelling: 0 hits in pr.diff's 142 added lines, in the record and the landing files, and in my fixes' new texts
+     (control 6); the archive's hits are quotations of v1.3's "capitalisation", the catalogue.json identifier, or
+     spelling reports and controls;
+   - links: 9 relative links in the PR's .md and .txt files, all resolving; no broken table row;
+   - secrets: the pinned gitleaks finds no leak in the frozen copies (2.63 MB; control 26);
+   - code: CodeQL prescreen 0 in 26 .py, loop variables 0, implicit concatenation 0 (control 2); the 12 archived .py
+     hand-checked for /tmp, /var/tmp, /home, expanduser and TMPDIR, 0 hits (G-TMP and G-PATH passed vacuously on them:
+     "14 files"); ruff F401, F841 and B007 find nothing new (7 pre-existing hits, equal on main).
+
+CONDITIONS FOR THE PUSH (beyond the fixes): archive this lane's files in validation/prereg-v1_4-review/prepush/, since
+the README row and the record's section 4 name that directory; fill the record's section 5; do P8-3 and P8-4's
+procedure; commit on 2026-12-12 UTC (the L2 and L3 notes' dates); re-run the gates on whatever the fixes change.
+
+DISCLOSURE: printing tmp/reeval/s8/r1_scope_probe.json's structure and its b_vs_a list displayed single-source mapped
+values, some only partly masked. They are values that main's l1/determinability.json already lists (Fons et al.,
+Kwiatkowski and Chudziak, Wolff and Echterling, Martin and Wagner, Wong et al. and others). None was used, combined or
+compared. Preloaded context: the memory index's arc line (S7 landed #2934, #2936, #2940; v1.4 and the catalog re-edit
+next) agrees with the brief; nothing in it contradicts the files.
+
+COULD NOT CHECK:
+- line L4's `--verify`: it writes uv logs into tmp/reeval/l4/logs/; the running log at 02:06:43Z says OK;
+- pre-commit and the tree-wide doc-link run: relied on tmp/reeval/s5/gates_s8_v14.log, plus my own link check;
+- the Sequence Safety probe: relied on tmp/reeval/s8/seqsafety_v14.log; the diffs change only constants and comments;
+- CodeQL itself;
+- E8's start time from its own files (not read): the running log says about 02:04Z;
+- whether "eight" is R1's final count beyond part 5: E8 decides each effect from its source.

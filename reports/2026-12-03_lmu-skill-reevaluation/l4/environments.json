@@ -2,19 +2,19 @@
   "schema": "lmu-reeval-l4-environments/1",
   "what": "line L4 step 0: the isolated reference environments and sources of plan Part 9 (K0 to K4); no comparison was run",
   "started_utc": "2026-12-04T01:55:14Z",
-  "finished_utc": "2026-12-11T12:16:13Z",
+  "finished_utc": "2026-12-12T02:05:36Z",
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-    "sha256": "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b",
-    "version": "v1.3"
+    "sha256": "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed",
+    "version": "v1.4"
   },
   "script": {
     "path": "util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py",
-    "sha256": "da1c8c214d427aaead51ab862c1f9647cadc3205abe826bf0b62ecf972e14607"
+    "sha256": "f45b19b3eda8e0aa8aeb5c5b787b503aeec7a88a2b023ee1b7c86f8cea87a5d1"
   },
   "specification": {
     "tmp/reeval/briefs/L4_ENV.md": "f5553ab6adc5f33d9e8494e9a32562fa29db4583e09909bc6ed128e7f642eb67",
-    "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md": "c96f244e8146a53c977b43f8f263aa5163613671ab7a86c934c074a40a19ac27"
+    "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md": "97bf112b7639b8166078c7966b10b560e13022e51f47db94cf291f1940dcfc11"
   },
   "notes": [
     "keras-lmu 0.9.0 declares only tensorflow>=2.8.0 (requires_dist); the 2.8 to 2.19 range is its changelog's line for 0.9.0 in its PyPI description, so the build imposed tensorflow<2.20 itself. Its Python classifiers stop at 3.11; TensorFlow 2.19 has cp312 wheels and the plan asks for Python 3.12",
@@ -2436,7 +2436,7 @@
               "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
               "manifest_built_utc": "2026-12-03T13:14:52Z"
             },
-            "activated_utc": "2026-12-11T12:16:07Z",
+            "activated_utc": "2026-12-12T02:05:15Z",
             "pins_verified": {
               "model": {
                 "distribution": "juniper-recurrence-model",
@@ -2587,7 +2587,7 @@
             },
             "prereg": {
               "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-              "sha256": "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+              "sha256": "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
             }
           }
         },
