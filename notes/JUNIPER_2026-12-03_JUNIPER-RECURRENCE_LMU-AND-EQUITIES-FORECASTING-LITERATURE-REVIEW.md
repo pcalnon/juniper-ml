@@ -168,14 +168,17 @@ nothing here is read against them. The pre-registration's v1.1 (sha256
 2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as
 `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is
 bound by v1.1. Every output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` held
-it, held v1.2's from the pull request that landed v1.2, and holds v1.3's since the pull request that lands v1.3); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
+it, held v1.2's from the pull request that landed v1.2 and v1.3's from the pull request that landed v1.3, and holds v1.4's since the pull request that lands v1.4); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
 The pre-registration's v1.2 (sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`), cited as
 "v1.2", carries the Overtoad's rulings of 2026-12-08T04:30:09Z and replaces v1.1 at that path in the pull request that
 lands it (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`); part 4 is
 bound by v1.2, and every output part 4 writes records v1.2's sha256. The pre-registration's v1.3 (sha256
 `05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b`), cited as "v1.3", carries the Overtoad's rulings of 2026-12-10T22:53:54Z and replaces v1.2 at
 that path in the pull request that lands it (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`); line L1's part 5
-is bound by v1.3.
+is bound by v1.3. The pre-registration's v1.4 (sha256
+`03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed`), cited as "v1.4", carries the Overtoad's rulings of 2026-12-11T22:32:51Z and replaces v1.3 at
+that path in the pull request that lands it (v1.3 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_3.md`); the re-edit of
+line L1's catalog to those rulings is bound by v1.4.
 **Part 3's protocol**: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md` (sha256
 `0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9`, recorded in `tmp/reeval/l1/LOG.md` at
 2026-12-07T23:05:15Z, before any part-3 grade, mapping, author group or screening code changed and before any part-3
@@ -5218,3 +5221,15 @@ SKIP. The readings the Overtoad is asked to rule on, with the counts under each 
 | C5-9 | MINOR | adopted | the allocation of the work to the forks stated in Part 9 |
 | C5-10 | NIT | adopted | the Q6 record's time corrected to about 12:32Z (its utc 12:33:53Z), before step 1's rebuilds |
 | C5-11 | NIT | adopted | Part 9's audit sentence says the targeted audits read mostly rule-B decisions |
+
+### Landing edits, 2026-12-12 (session 8)
+
+Made for the pull request that lands the pre-registration's v1.4; no grade, count, source or output changed.
+
+- The header records v1.4: that `util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` holds v1.4's sha256 since the pull
+  request that lands v1.4, and v1.4's sha256, the rulings it carries (2026-12-11T22:32:51Z), where it replaces v1.3
+  and where v1.3 is frozen; the re-edit of line L1's catalog to those rulings is bound by v1.4. Found by the drafter
+  of v1.4 (`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-review/drafter/version_mentions.txt`).
+- The statements the rulings make stale (the status line's open readings, Part 5's, Part 6's, Part 7's and Part 9's
+  items 1 and 2) describe the catalog as part 5's result review edited it, which the outputs still carry: the
+  catalog's re-edit to the rulings brings them up to date in this note's next version.

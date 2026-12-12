@@ -4,7 +4,7 @@
 2026-12-01 skill study)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC)
-**Status**: v0.9 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed), the Phase-1 pre-registration v1.0 recorded (Part 14.5), its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6), its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7) and its v1.3, which carries the Overtoad's rulings of 2026-12-10, recorded (Part 14.8). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Of Parts 5 to 11, these lines have results on main, each indexed in `reports/2026-12-03_lmu-skill-reevaluation/README.md`: L0 (Part 5; juniper-ml#2778), LD (Part 5A; #2775), L1's parts 1 to 4 (Part 6; #2776, #2909, #2924, #2928), L2's part A (Part 7; #2912), L3 (Part 8; #2774, figure V4 #2785) and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5 (Part 9; #2787, #2923). Not yet run: LD's re-selection under the pre-registration's PR-4.6, L1's bounded part 5, L2's part B, L3's V7, L4's C5, L5 (Part 10) and S (Part 11).
+**Status**: v0.10 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed), the Phase-1 pre-registration v1.0 recorded (Part 14.5), its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6), its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7), its v1.3, which carries the Overtoad's rulings of 2026-12-10, recorded (Part 14.8) and its v1.4, which carries the Overtoad's rulings of 2026-12-11, recorded (Part 14.9). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Of Parts 5 to 11, these lines have results on main, each indexed in `reports/2026-12-03_lmu-skill-reevaluation/README.md`: L0 (Part 5; juniper-ml#2778), LD (Part 5A; #2775), L1's parts 1 to 5 (Part 6; #2776, #2909, #2924, #2928, #2936; part 5, the bounded one, ended with the pre-registration's PR-5.6 NOT MET and the coverage stated as a limit, the L1 note v0.12), L2's part A (Part 7; #2912), L3 (Part 8; #2774, figure V4 #2785) and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5 (Part 9; #2787, #2923). Not yet run: LD's re-selection under the pre-registration's PR-4.6, L1's catalog re-edited to the pre-registration's v1.4, L2's part B, L3's V7, L4's C5, L5 (Part 10) and S (Part 11).
 **Predecessor**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md` (juniper-ml#2751, merged
 2026-12-02), cited below as "the study"; the study's last handoff,
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-02_lmu-equities-skill-study-round1-corrections-and-landing.md`,
@@ -1053,6 +1053,30 @@ requires; none moves a number. It adds one departure from this plan, twenty-two 
 next step, where Part 6 had snowballing stop when its stopping rule is met (Part 6 now says so). Its PR-0.7 (1) to
 (17) stay aligned by reference only, as Part 14.6 records; (18) to (22) are aligned in the body. Its Part 9 is
 unchanged. The scripts that held v1.2's sha256 hold v1.3's from the same pull request.
+
+### 14.9 The Phase-1 pre-registration v1.4 (v0.10, 2026-12-12)
+
+`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.4, sha256 `03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed`, after a one-lane
+fidelity review (`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md`), replaces v1.3 (sha256
+`05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b`, Part 14.8), frozen as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_3.md`. It carries the Overtoad's rulings of
+2026-12-11T22:32:51Z logged in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`, asked after
+line L1's part 5 and its result review with the candidate texts whose words it carries
+(`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt`, its items R1 to R4 and
+A1 to A5, not the pre-registration's rulings R1 to R12 of 2026-12-08T04:30:09Z): before any PES value, a ticker's own
+past predicting its return own-ticker whatever the instrument, an index's own past market-wide as well (R1), and the
+membership of the cross-section a predictor is computed from, however chosen, no estimate the input depends on (R2);
+before any E5 verdict too, a hit rate not mapped where the source shows neither the training data's mean sign nor its
+majority class unless the source demeaned the target (R3), and class 0's stocks a large-capitalization index's full
+membership over time or the broad universe's large-capitalization segment, a chosen subset of them individual stocks of
+any universe (R4); and the stopping rule's
+accounting (A1, a keyword-filtered set's count of all its citers taken by a later metadata query, both times recorded
+and the outside count an approximation; A2, a rule whose parameters the source does not state not shown fixed before
+the evaluation data; A3 to A5 carry no text, the ruling giving them none). R1, R2 and R4 differ from line L1's part-5
+result review's edits, so line L1's catalog is re-edited to the rulings under v1.4 (C5-1 with F5-14 and F5-5 undone, R4
+applied where F5-2 kept class 0, and each ruling's text applied to like entries in every part). Each is labeled post hoc
+where its PR-0.5 requires; none moves a number. It adds no departure from this plan (twenty-two in all, as Part 14.8
+records). Its Part 9 is unchanged. The scripts that held v1.3's sha256 hold v1.4's from the same pull request.
 
 ---
 
