@@ -1,16 +1,16 @@
-"""Regression pins: an ATX heading marker is one to six hashes, then whitespace.
+"""Regression pins: an ATX heading marker is one to six hashes, then a space or a tab.
 
-``_extract_headings`` matches ``^(#{1,6})\\s+(.+)$`` on the raw line. A same-file anchor and,
-since juniper-ml#2735, a link into another markdown file both use that set. The cross-file
-suite's headings are ``#``, ``##`` and ``###`` with a space after the marker, so each of
-these stays green there:
+``_scan_markdown`` matches ``_ATX_HEADING`` (`` {0,3}(#{1,6})(?:[ \\t]+(.*))?``) on each line
+outside code. A same-file anchor and, since juniper-ml#2735, a link into another markdown file both
+use that set. The cross-file suite's headings are ``#``, ``##`` and ``###`` with a space after the
+marker, so each of these stays green there:
 
 - ``#{1,6}`` becoming ``#{1,}`` accepts ``####### Not a heading`` as ``#not-a-heading``
 - ``#{1,6}`` becoming ``#{1,5}`` drops ``###### Real heading``, so ``#real-heading`` is broken
-- ``\\s+`` becoming ``\\s*`` accepts ``##No space`` as ``#no-space``
-- ``\\s`` becoming a literal space drops a heading whose marker is followed by a tab
+- ``[ \\t]+`` becoming ``[ \\t]*`` accepts ``##No space`` as ``#no-space``
+- ``[ \\t]`` becoming a literal space drops a heading whose marker is followed by a tab
 
-CommonMark and GitHub treat one to six hashes followed by whitespace as a heading. A seventh
+CommonMark and GitHub treat one to six hashes followed by a space or a tab as a heading. A seventh
 hash is ordinary text, and a marker glued to the words is not a heading, so a fragment of
 that text is a broken link.
 """

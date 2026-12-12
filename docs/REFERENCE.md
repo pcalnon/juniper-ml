@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.103
+**Version:** 0.6.104
 **Status:** Active
 **Last Updated:** 2026-12-12
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -8561,30 +8561,101 @@ When adding a publishing sibling: register it in `util/release_train/registry.ya
 
 ## Heading anchors
 
-`juniper-check-doc-links` compares a link fragment to the id `_heading_to_anchor` builds in [`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py). A same-file fragment in any file the checker scans uses that id. A fragment into another file is checked only when the target is `.md` or `.markdown`. An anchor into any other file, such as `script.py#L10`, is left alone.
+`juniper-check-doc-links` compares a link fragment to the ids GitHub gives the rendered markdown file (the Overtoad's rulings S22-Q3 of 2026-12-10 and S22-Q6 of 2026-12-11, "Follow GitHub"). The code is `_extract_headings` and `_heading_to_anchor` in [`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py). A same-file fragment in any file the checker scans uses those ids. A fragment into another file is checked only when the target is `.md` or `.markdown`. An anchor into any other file, such as `script.py#L10`, is left alone.
 
-The fragment is compared as written. `#café`, `#Cafe`, and `#caf%C3%A9` are reported missing for a heading whose id is `cafe`.
+The fragment is compared as written, and also percent-decoded, as a browser decodes it: `#café-setup` and `#caf%C3%A9-setup` name the same id (GitHub renders both links as `#caf%C3%A9-setup`). The comparison is case-sensitive, so `#Cafe` is reported missing for the id `café`.
 
-The id is built in this order:
+### What gets an id
 
-1. Strip the heading and lowercase it.
-2. Normalize with NFKD, then drop every character that is not a Unicode word character, whitespace, or a hyphen. A combining mark left by NFKD drops in that pass, so `Café` is `cafe` and `Ångström` is `angstrom`. A letter NFKD does not split stays, so `Straße` is `straße` and `øl` is `øl`. An underscore stays. An ampersand, a backtick, and a period drop.
-3. Turn each whitespace character into one hyphen. A removed character between two spaces leaves both, so both become hyphens. A hyphen in the middle stays, including a run of them. Nothing collapses `--` into `-`.
-4. Strip hyphens from either end.
+- A heading: one to six `#` after at most three spaces, then a space, a tab, or the end of the line. `###### Real heading` is `real-heading`, and `##`, a tab, `Tabbed heading` is `tabbed-heading`. A closing run of `#` after a space is not part of the heading, so `## Heading ##` is `heading`. A heading with no text gets no id. A line ends at a line feed or a carriage return only, so a vertical tab, a form feed or U+2028 inside a heading is one of its characters, which the id deletes: `## Left`, U+2028, `right` is `leftright`.
+- A paragraph underlined with `=` or `-` (a setext heading) in a `.md` or `.markdown` file.
+- A heading inside a `>` block quote.
+- An `id` or `name` attribute of an HTML tag. `<a id="x"></a>` and `<a name="x"></a>` are both reached by `#x`: GitHub renders the attribute as `user-content-x`.
+
+These add no id:
+
+| Line or block | What a reader might write | Why |
+|---|---|---|
+| `####### Not a heading` | `#not-a-heading` | seven hashes are ordinary text |
+| `##No space` | `#no-space` | the marker is glued to the words |
+| `#`, a non-breaking space, `Present heading` | `#present-heading` | the marker needs a space or a tab after it |
+| `    ## Four spaces`, or a tab before `##`, outside a list item | `#four-spaces` | four columns of indentation make indented code |
+| a `##` line inside a ```` ``` ```` or `~~~` fence | its id | fenced code is not markdown |
+| a `##` line inside an HTML comment, or inside an HTML block before the blank line that ends it | its id | GitHub renders it as part of the HTML |
+| `- item` over `---` | `#item` | a list item and a rule, not a heading |
+| YAML front matter at the top of the file | the id of its last line | GitHub renders front matter as a table |
+| a tag written in a code span or a fence, or an `<input>` | its `id` | the tag is text, or GitHub drops it |
+
+A fence closes on a run of its own character at least as long as the opening one, indented at most three spaces. Inside a fence opened outside a block quote, a `> ```` line is code, not a closing fence: a GitHub alert that holds a code block, shown inside a ```` ```markdown ```` block, does not end that block early. A line that starts with three backticks and holds another backtick (```` ```js``` marks a block ````) is a paragraph with a code span, not a fence; a `~~~` fence's first line may hold a backtick.
+
+An HTML comment block, a line that starts with `<!--`, ends on the first line that holds `-->`, looked for from the start of its first line: `<!-->` and `<!--->` open a block and end it on one line, as `<?>` does. HTML also ends a comment at `--!>`, but a `--!>` line does not end the block, and a heading after it is still inside.
+
+### The id
+
+GitHub takes the text the heading renders, lowercases it, deletes every character github-slugger does not keep but two (step 3), and turns each space into one hyphen:
+
+1. Markup is removed and its text kept. `_italics_` and `__strong__` are their words, a code span is its content, a link is its text (`## [Guide](x.md) part` is `guide-part`), and an entity is its character (`&eacute;` is `é`). An image, an HTML tag and an HTML comment add nothing. HTML ends a comment at its first `-->` or `--!>`, and `<!-->` and `<!--->` where they stand; what follows a `--!>` up to the `-->` is HTML, so `## A <!-- b --!> <b>c</b> --> d` is `a--c----d`. An underscore inside a word (`snake_case`) is not emphasis and stays. A reference link (`[text][label]`, `[text][]`, `[text]`) is a link only when the file defines its label, and a label is at most 1000 bytes in UTF-8, as GitHub's parser (cmark-gfm) counts. A link's title, `"..."`, `'...'` or `(...)`, is not text, and a title in parentheses may not hold an unescaped `(`.
+2. Letters are lowercased and keep their accents: `Café` is `café`, `Straße` is `straße`, `Алгоритмы` is `алгоритмы`.
+3. Punctuation other than `-` and `_` is deleted, and so are symbols (emoji among them) and every whitespace character but the ASCII space: a tab, a non-breaking space or U+1680 between two words is deleted, so `Left`, a tab, `right` is `leftright`. GitHub keeps two characters github-slugger deletes, the zero-width non-joiner and joiner (U+200C, U+200D): the man-and-laptop emoji is U+1F468, U+200D, U+1F4BB, so the id of a heading that is that emoji, a space and `Install` is U+200D followed by `-install`, and a link reaches it as `#%E2%80%8D-install`.
+4. Each ASCII space becomes one hyphen. Nothing collapses a run of hyphens, and nothing trims a hyphen at either end.
+5. A repeated id gets `-1`, `-2`, and so on in document order, skipping one an earlier heading already has: `## A`, `## A-1`, `## A` are `a`, `a-1` and `a-2`.
 
 | Heading text | Id | Reported missing |
 |---|---|---|
-| `Café` | `cafe` | `#café`, `#Cafe` |
-| `- Warning -` | `warning` | `#-warning`, `#warning-`, `#--warning--` |
+| `Café` | `café` | `#cafe`, `#Café` |
+| `- Warning -` | `--warning--` | `#warning`, `#-warning`, `#warning-` |
+| `🚀 Launch` | `-launch` | `#launch` |
 | `Left -- right` | `left----right` | `#left-right` |
 | `Design & the model` | `design--the-model` | `#design-the-model` |
 | `` `predict_merge.py` operator contract `` | `predict_mergepy-operator-contract` | `#predict_merge.py-operator-contract` |
-
-The hashes are the first characters on the line. `  ## Café` adds no id. Extraction does not look at fences, so a heading line inside a fence is still an id. The link scan does skip a fence, so a link written there is not checked. A second heading with the same text keeps the same id. `#dup` matches both copies. `#dup-1` is reported missing.
+| `Title <a name="pinned"></a>` | `title-`, and `pinned` | `#title` |
+| `Dup`, then `Dup` again | `dup`, then `dup-1` | `#dup-2` |
 
 A same-file miss prints `<absolute path>:<line>: broken anchor #<fragment> (heading not found)`. A cross-file miss prints `<relative path>:<line>: broken anchor [<text>](<target>) -> heading #<fragment> not found in <file>`.
 
-`juniper-doc-tools/tests/test_cross_file_anchors.py` uses ASCII headings with a single space and no hyphen at either end. Deleting the NFKD step, deleting the final `strip("-")`, or collapsing a run of hyphens leaves that suite green and reports a link written to the id above as broken. The package README states the same id: [Heading anchors](../juniper-doc-tools/README.md#heading-anchors).
+### Link destinations
+
+`_LINK_PATTERN` reads an inline link as `[text](destination)` with `](` flush, so `[text] (file.md)` is not a link, on GitHub either. Whitespace at either end of the destination is stripped before the fragment is split off and before a cross-repo link is classified: `str.strip()` removes every character for which `str.isspace()` is true, a space, a tab and a non-breaking space among them. `[ok]( target.md#present-heading )` names `target.md` and the fragment `present-heading`, and a tab before `../juniper-data/docs/api.md` is still a cross-repo link. An external URL with whitespace around it is still skipped, and a destination that is only whitespace is empty, so the checker reports nothing for it.
+
+A destination written `<target.md>` is the path inside the brackets, and it may hold a space (`<my file.md>`). A title after the destination, `"title"` or `'title'`, is not part of the path or the fragment. The first `#` starts the fragment: `target.md#present-heading#extra` is the fragment `present-heading#extra`, which names no heading. An error line shows the destination the checker used, unwrapped and without its title. `validate_file` reads a file line by line (`str.splitlines`), so a carriage return, a vertical tab or a form feed inside the parentheses ends the line, and the link on it is not checked.
+
+### Relative images
+
+A markdown image is a file link. The pattern matches `[text](target)` and the `!` sits outside it, so `![plot](images/plot.png)` and `![](images/plot.png)`, with an empty alt text, are both checked. A missing file is `broken link [](images/missing.png) -> file not found`, and a present one adds no error. The file may sit beside the markdown file or at that same path from the repository root. A fragment on an image (`images/present.png#L1`) is not a heading check: the file still has to exist.
+
+These are not read, so a missing file in them does not fail the run: an `http://`, `https://`, `mailto:` or `ftp://` URL; a `data:` URI; a protocol-relative `//host/...` link; an HTML `<img>`; a reference-style image (`![alt][id]` with an `[id]: path` definition); an image inside a fence or inline code; a reStructuredText `.. image::` or `.. figure::` directive; `![]()`, which does not match, and `![]( )`, whose path is empty. A title or angle brackets do not change the path: `![ok](images/present.png "title")` and `![](<images/present.png>)` pass when the file exists.
+
+### Anchors into scanned `.rst` and `.txt` files
+
+The directory scan reads `.md`, `.markdown`, `.rst` and `.txt` (`_DOC_EXTENSIONS`), matched as written, so `GUIDE.RST` is not scanned. A heading check reads `.md` and `.markdown` targets only (`_MARKDOWN_SUFFIXES`), so an anchor into an existing `.rst` or `.txt` file is accepted once the file exists. A missing one is `broken link [gone](../gone.rst#install) -> file not found`, fragment kept. A same-file anchor is a heading check in every scanned file. In a `.rst` or `.txt` file only its `#` headings count: `[text](#install)` is `broken anchor #install (heading not found)` when the only `Install` is a reStructuredText section title, and it passes when the file has a `# Install` line.
+
+### Where the checker still differs from GitHub
+
+These are unchanged: they lie outside the list of differences this change was scoped to. GitHub's own rendering of probe text (`POST /markdown`) established the first five. The sixth follows from github/markup, which renders a `.md` or `.markdown` file as markdown, a `.rst` file with docutils, and a `.txt` file not at all; `POST /markdown` renders markdown only. The seventh is not established:
+
+- A heading that starts a list item (`- ## In a list`), or one indented four or more spaces inside a list item, is an id on GitHub. The checker does not see it.
+- GitHub keeps a non-breaking space or U+1680 at either end of a destination in the path. The checker strips it.
+- A vertical tab, a form feed or U+2028 inside a link's parentheses is part of the destination on GitHub. The checker ends the line there.
+- A space inside a destination without angle brackets makes `[x](a b.md)` text on GitHub. The checker reports a missing file `a b.md`.
+- A parenthesized title, `[x](a.md (title))`, is a title on GitHub. The checker's pattern stops at the first `)` and reports a missing file `a.md (title`.
+- Markdown link syntax in a `.rst` or `.txt` file is text on GitHub. The checker checks it.
+- Whether GitHub's page reaches an id through a fragment in another case (`#Cafe` for `café`) is not established. The checker compares case-sensitively.
+
+These differ as well. GitHub's rendering of probe text through `POST /markdown` established each:
+
+- A heading written as an HTML tag (`<h1 align="center">Title</h1>`, `<h2>Title</h2>`) has an id on GitHub and takes part in the numbering: `<h1 align="center">Title</h1>`, `<h2>Title</h2>` and `## Title` are `title`, `title-1` and `title-2`. The checker gives a tag heading no id, so it knows only `title`, and `#title-2` is reported missing.
+- A fence line indented four or more columns, or by a tab, outside a list item is indented code on GitHub, so the lines after it are still markdown. The checker opens a fence there and finds no heading until a line closes it.
+- The checker closes a fence on a closing line indented up to three columns more than the opening one, because it does not track list items, whose fences are indented. On GitHub a closing fence is indented at most three spaces in its block, so after a fence opened two spaces in, a closing line five spaces in closes the checker's fence and not GitHub's.
+- A footnote reference in a heading renders as its number: with `[^ref]: a note` defined, `## Notes[^ref]` is `notes1` on GitHub. The checker keeps the label's text and makes `notesref`.
+- A paragraph in a list item underlined with an indented `---` (`- Foo`, then `  ---`) is a heading on GitHub. The checker does not see it.
+- A table directly above `---` is a table and a rule on GitHub. The checker reads its rows as a paragraph that `---` underlines, a heading GitHub does not have. A line that starts with a number other than 1 (`1986. A great year`) does not interrupt a paragraph on GitHub, so `The year was`, that line and `---` make the heading `the-year-was1986-a-great-year`; the checker takes the line for a list item and sees no heading.
+- An `id` or `name` on a `<button>`, `<iframe>`, `<select>` or `<form>` is not in GitHub's rendering; the checker accepts it. One on a `<pre>` tag, inside a `<pre>` block, or on a tag split over two lines is in GitHub's rendering; the checker does not see it. An `id=` inside another attribute's quoted value (`<a title=" id=fake" id="real">`) is a target to the checker only.
+- `## A <!-- b ---> c` is text on GitHub (`a----b-----c`) and a comment to the checker (`a--c`).
+- The checker reads no `id` or `name` on the lines of an HTML comment block. HTML ends the comment at `-->` or `--!>`, so on GitHub a tag after either is a target: `<!-- note --> <a id="x"></a>` on one line, or `<a id="x"></a>` on a line after a `--!>` line inside the block.
+- A link on a line inside a fence that sits in a block quote (each line starting with `>`) is code on GitHub. The checker's link scan does not see a quoted fence, and checks the link.
+- An id can depend on the Python that runs the checker: U+1C89, a letter added in Unicode 16.0, is lowercased and kept by GitHub and on Python 3.14, and deleted on Python 3.12 and 3.13, whose Unicode data is 15.0 and 15.1.
+
+The tests are in `juniper-doc-tools/tests/`. `test_github_heading_ids.py` pins at least one case of each heading and id rule above, with `test_heading_marker_bounds.py` (the marker's bounds), `test_heading_anchor_fold.py` (the accent, the hyphens at either end) and `test_heading_anchor_slug.py` (an ampersand, an underscore). `test_link_destination_whitespace.py` and `test_link_destination_isspace.py` pin the strip and the title, and `test_destination_pattern_bounds.py` pins `](` flush, the first `#` and the link scan's line split. `test_relative_image_links.py`, `test_rst_image_and_doc_suffix.py` and `test_same_file_anchor_in_scanned_rst_and_txt.py` pin the image and `.rst` / `.txt` rules, and `test_heading_scan_work_bounds.py` pins that the scan's work grows linearly with the length of a line. The package README states the same rules: [Heading anchors](../juniper-doc-tools/README.md#heading-anchors).
 
 ---
 
@@ -10149,6 +10220,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.101 | 2026-12-04 | [Heading anchors](#heading-anchors): the doc-link checker lowercases, NFKD-folds, drops non-word characters, turns each whitespace character into a hyphen, and strips hyphens at either end. `Café` is `cafe`. `- Warning -` is `warning`. `Left -- right` is `left----right`. An underscore stays. A repeated heading has no `-1` suffix. |
 | 0.6.102 | 2026-12-07 | The recurrence input `alignment` (juniper-recurrence#247, R3b; app 0.9.0): [What an omitted model field becomes](#what-an-omitted-model-field-becomes) gains its row (`previous`), the paragraph after it says that each fit's `diagnostics` block reports the resolved θ, ridge and gamma (since app 0.7.0, W5.10; it said the crossval response echoed none of them) and, from app 0.9.0, the alignment, which the start logs do not print and the routes log after each fit, and the Operator pitfalls table of [Recurrence Crossval Hyperparameters](#recurrence-crossval-hyperparameters) gains the row for an older service that ignores `train.alignment`, which the driver now stops with exit 2. |
 | 0.6.103 | 2026-12-12 | The local-main carrier (the 40 pull requests of the 2026-12-04/05 Cursor flood's local-main cluster, in one change; the Overtoad's rulings S22-Q7 and S22-Q8 of 2026-12-11 and S23-Q4 of 2026-12-12). § Utility Script Reference's `util/local_main_sync.py` entry: `repair` drops the git location variables, reads the worktree registry instead of `git worktree list` (a `HEAD` symlink naming `main` included; the ref format from `git rev-parse --show-ref-format`; a submodule's main worktree from its git dir), and refuses a rebase of `main`, a holder whose directory is unknown, missing or not that worktree, two holders and a reftable repository, most with a recovery (for a deleted checkout `git worktree remove <path>`, or deleting the registration's admin directory when something is at the path; neither for a moved worktree; never `git worktree prune`); `status`'s first line names the holder; the 40-commit window (#2871) and the guard's hook forms (#2870). Phase 7 of the worktree cleanup says never to prune or remove a moved worktree (#2892, #2894). The Test Suite Reference gains the seven carried suites, and Running every suite lists them: 275, where the count line had said 266 while the list held 268. |
+| 0.6.104 | 2026-12-12 | [Heading anchors](#heading-anchors) follows GitHub's ids (the Overtoad's rulings S22-Q3 and S22-Q6, "Follow GitHub"; the doc-link checker change of `juniper-doc-tools/CHANGELOG.md` [Unreleased]): a repeated heading is `-1`, `-2`; an HTML `id` or `name` is a target; a heading in fenced code, an HTML comment or block, or YAML front matter adds no id; a heading may be indented three spaces, quoted, or underlined (setext); the marker needs a space or a tab; the id is the rendered text, lowercased with its accents kept, every whitespace character but the space deleted, and no hyphen trimmed; a percent-encoded fragment is decoded, a `<...>` destination unwrapped and a title dropped; a fence closes as GitHub's does (a `>` line inside a fence opened outside a quote is code, a closing fence is indented at most three spaces, a backtick fence's first line holds no other backtick), the zero-width joiner and non-joiner stay in an id, a line ends only at a line feed or a carriage return, a link label is at most 1000 bytes, an HTML comment ends where GitHub ends it (a comment block on a line holding `-->`, a comment in a line at its first `-->` or `--!>`), and the scan's work grows linearly with a line. Gains the true parts of juniper-ml#2806, #2809, #2819 and #2824 (Link destinations, Relative images, Anchors into scanned `.rst` and `.txt` files) and a list of where the checker still differs from GitHub; #2813's rules were GitHub's opposite. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10733,5 +10805,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-12
-**Version:** 0.6.103
+**Version:** 0.6.104
 **Maintainer:** Paul Calnon

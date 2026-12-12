@@ -1,12 +1,12 @@
 """Regression pins: a heading's anchor keeps a doubled hyphen and an underscore.
 
-``_heading_to_anchor`` is what a cross-file link is compared to (flood-4 ruling 51). It removes
-punctuation, then turns each remaining whitespace character into one hyphen, and ``_`` is a word
-character so it stays. ``test_cross_file_anchors.py``'s present headings are ``Present heading`` and
-``Step 2: run `it```: one space between words, and no underscore. Replacing ``\\s`` with ``\\s+``
-collapses the two spaces an ``&`` leaves behind, and an ASCII class that drops ``_`` joins
-``predict_merge`` to ``predictmerge``. Either change leaves that suite green, and a link written to
-the anchor this function generates (``design--the-model``, ``predict_mergepy-operator-contract``)
+``_heading_to_anchor`` is what a cross-file link is compared to (flood-4 ruling 51). Its ``_slug``
+deletes punctuation, then turns each remaining space into one hyphen, and ``_`` is a connector that
+github-slugger keeps. ``test_cross_file_anchors.py``'s present headings are ``Present heading`` and
+``Step 2: run `it```: one space between words, and no underscore. Turning each run of spaces into one
+hyphen collapses the two spaces an ``&`` leaves behind, and deleting the connector category ``Pc``
+joins ``predict_merge`` to ``predictmerge``. Either change leaves that suite green, and a link written
+to the anchor GitHub generates (``design--the-model``, ``predict_mergepy-operator-contract``)
 starts failing while the collapsed or stripped fragment starts passing.
 """
 
