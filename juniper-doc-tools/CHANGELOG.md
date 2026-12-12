@@ -35,7 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rendered text (markup removed), lowercased with its accents kept, with every whitespace character but the space
   deleted and no hyphen trimmed, but the zero-width non-joiner and joiner kept (GitHub keeps them, github-slugger does
   not). A fence closes as GitHub's does: a `>` line inside a fence opened outside a quote is code, a closing fence is
-  indented at most three spaces, and a backtick fence's first line holds no other backtick. A line ends only at a line
+  indented at most three spaces, and a backtick fence's first line holds no other backtick. An HTML comment ends as
+  GitHub ends it: a comment block on a line holding `-->`, looked for from the start of its first line, and a comment
+  in a line at its first `-->` or `--!>`, or where `<!-->` or `<!--->` stands. A line ends only at a line
   feed or a carriage return, a link label is at most 1000 bytes (cmark-gfm), and a parenthesized title holds no
   unescaped `(`. The scan's work grows linearly with a line: the code review of this change found lines on which it
   was quadratic (a 40 KB line took 17.6 s). A percent-encoded fragment is decoded, a `<...>` destination is the path
@@ -43,9 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for 528 markdown files of the ten Juniper repositories and for juniper-ml's `docs/REFERENCE.md` as of 2026-10-18
   (457 headings); a count over every repository's `main` on 2026-12-11 found no link that breaks and none that
   newly passes. Where it still differs from GitHub is listed in juniper-ml's `docs/REFERENCE.md` (Heading anchors).
-  - **Tests**: `tests/test_github_heading_ids.py` (new, 81 cases, each named for one of GitHub's rules and checked
+  - **Tests**: `tests/test_github_heading_ids.py` (new, 85 cases, each named for one of GitHub's rules and checked
     against GitHub's rendering, with juniper-ml#2805's letter test carried and juniper-ml#2810's three tests inverted);
-    `tests/test_heading_scan_work_bounds.py` (new, 14 cases: the scan's work at four times a line's length is at
+    `tests/test_heading_scan_work_bounds.py` (new, 17 cases: the scan's work at four times a line's length is at
     most five times the work, counted in executed lines, or a line long enough that quadratic work runs for
     minutes); `tests/test_heading_anchor_fold.py` (juniper-ml#2801's two pins inverted: `#café` and `#--warning--`);
     `tests/test_link_destination_isspace.py` (the quoted-title pin inverted); `tests/test_destination_pattern_bounds.py`

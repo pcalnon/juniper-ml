@@ -9,6 +9,8 @@ are the ones those sources were checked with.
 
 - A repeated id gets ``-1``, ``-2``; a heading inside fenced code, an HTML comment or an HTML block is not one.
 - ``<a id>`` and ``<a name>`` are targets; markup in code is not.
+- An HTML comment block ends on a line holding ``-->``, looked for from the start of its first line. Inside a line,
+  a comment ends at its first ``-->`` or ``--!>``, and ``<!-->`` and ``<!--->`` end where they stand.
 - A heading marker is one to six ``#`` after at most three spaces, then a space or a tab (not a non-breaking
   space). A ``>`` block quote and a ``=`` or ``-`` underline (setext) make headings too. A line ends at a line feed
   or a carriage return only. A fence closes on a run of its character, indented at most three spaces; a ``>`` line
@@ -546,6 +548,42 @@ def test_an_id_inside_an_html_comment_is_not_a_target(make_repo: Callable[..., P
     reported = _broken(make_repo(), target, ["in-inline-comment", "after-open"])
 
     assert reported == ["in-inline-comment"]
+
+
+def test_a_bang_closing_marker_does_not_end_an_html_comment_block(make_repo: Callable[..., Path]) -> None:
+    """HTML ends a comment at ``--!>`` too, but GitHub ends an HTML comment block only on a line holding ``-->``, anywhere in the line."""
+    target = "<!--\n## Hidden\n--!>\n## Hidden after a bang\n--> text after the end\n## Shown\n\n<!-- one line --!>\n## Hidden after a one-line bang\n-->\n## Shown again\n"
+
+    reported = _broken(make_repo(), target, ["shown", "shown-again", "hidden", "hidden-after-a-bang", "hidden-after-a-one-line-bang"])
+
+    assert reported == ["hidden", "hidden-after-a-bang", "hidden-after-a-one-line-bang"]
+
+
+def test_an_html_block_whose_opener_holds_its_closer_ends_on_its_first_line(make_repo: Callable[..., Path]) -> None:
+    """GitHub looks for an HTML block's end from the start of its first line, so ``<!-->``, ``<!--->`` and ``<?>`` end there."""
+    target = "<!-->\n## After an empty comment\n<!--->\n## After a dashed comment\n<?>\n## After an empty instruction\n"
+
+    reported = _broken(make_repo(), target, ["after-an-empty-comment", "after-a-dashed-comment", "after-an-empty-instruction", "nowhere"])
+
+    assert reported == ["nowhere"]
+
+
+def test_a_comment_in_a_line_ends_at_a_bang_closing_marker_or_where_it_is_empty(make_repo: Callable[..., Path]) -> None:
+    """HTML ends a comment at its first ``-->`` or ``--!>``, and ``<!-->`` and ``<!--->`` where they stand, so a tag after one is a target."""
+    target = 'Text <!-- x --!> <a id="after-bang"></a> -->\n\nText <!-- a --!> <a id="between"></a> <!-- <a id="hidden"></a> --> <a id="after"></a>\n\nText <!--> <a id="after-empty"></a> -->\n\nText <!---> <a id="after-dashed"></a> -->\n'
+
+    reported = _broken(make_repo(), target, ["after-bang", "between", "after", "after-empty", "after-dashed", "hidden"])
+
+    assert reported == ["hidden"]
+
+
+def test_a_heading_shows_the_html_after_a_bang_closing_marker(make_repo: Callable[..., Path]) -> None:
+    """What follows ``--!>`` up to ``-->`` is HTML: its tags show their text, its comments none, ``&amp;`` is ``&``, ``_h_`` is not emphasis and ``-->`` is text."""
+    target = "## A <!-- b --!> c --> d\n\n## E <!-- f --!> <b>g</b> &amp; _h_ --> i\n\n## J <!--> k --> l\n\n## M <!---> n --> o\n\n## P <!-- q --!> r <!-- s --> t\n"
+
+    reported = _broken(make_repo(), target, ["a--c----d", "e--g--_h_----i", "j--k----l", "m--n----o", "p--r--t", "a--d", "e--i", "j--l", "m--o", "p--r----s----t"])
+
+    assert reported == ["a--d", "e--i", "j--l", "m--o", "p--r----s----t"]
 
 
 def test_an_unclosed_backtick_run_hides_no_anchor(make_repo: Callable[..., Path]) -> None:

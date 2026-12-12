@@ -135,6 +135,20 @@ def test_an_unclosed_raw_html_opener_repeated_along_a_heading_is_text(unit: str,
     assert cdl._extract_headings("## " + unit * 50_000 + "\n") == {(id_unit * 50_000)[:-1]}
 
 
+@pytest.mark.parametrize(
+    ("head", "unit", "tail", "github_ids"),
+    [
+        ("Text ", "<!-- x --> ", '<a id="y"></a>', {"y"}),
+        ("Text ", "<!-- x --!> ", '<a id="y"></a> -->', {"y"}),
+        ("## ", "<!-- x --> ", "", {"-" * 399_999}),
+    ],
+    ids=["closed-comments", "comments-a-bang-closes-before-one-closer", "closed-comments-in-a-heading"],
+)
+def test_comments_closed_along_a_line_are_read_once(head: str, unit: str, tail: str, github_ids: set[str]) -> None:
+    """400,000 comments: a search for ``--!>`` stops at the comment's ``-->``, and the ``-->`` found last serves the comments before it."""
+    assert cdl._extract_headings(head + unit * 400_000 + tail + "\n") == github_ids
+
+
 def test_unclosed_comment_openers_before_an_anchor_are_read_once() -> None:
     """``<!-- <a id=x> `` 50,000 times in a paragraph: no comment closes, so every tag is an anchor."""
     assert cdl._extract_headings("Text " + "<!-- <a id=x> " * 50_000 + "\n") == {"x"}

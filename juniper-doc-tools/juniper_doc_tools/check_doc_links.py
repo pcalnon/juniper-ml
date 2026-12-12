@@ -472,13 +472,17 @@ def _code_span(source: str, index: int, runs: dict[int, list[int]]) -> tuple[str
     return content, close + run_end - index
 
 
-def _inline_html_end(source: str, index: int, last: dict[str, int]) -> int | None:
-    """The index after the raw HTML at ``source[index]`` (a tag, comment, processing instruction, declaration or CDATA).
+def _inline_html_end(source: str, index: int, last: dict[str, int]) -> tuple[int, str] | None:
+    """The index after the raw HTML at ``source[index]`` (a tag, comment, processing instruction, declaration or CDATA), and the text it shows.
 
     ``last`` holds where ``-->``, ``?>``, ``]]>`` and ``>`` last start in ``source``: an opener whose closer
-    occurs nowhere after it is not scanned for one, so a line of unclosed openers is read once.
+    occurs nowhere after it is not scanned for one, so a line of unclosed openers is read once. A comment is
+    ``<!-->``, ``<!--->``, or ``<!--`` up to the first ``-->`` after it. HTML ends it at a ``--!>`` before that
+    ``-->``, and what follows the ``--!>`` is HTML again, whose text GitHub shows.
     """
     if source.startswith("<!--", index):
+        if source.startswith((">", "->"), index + 4):
+            return source.index(">", index + 4) + 1, ""
         closer, start = "-->", index + 4
     elif source.startswith("<?", index):
         closer, start = "?>", index + 2
@@ -488,10 +492,13 @@ def _inline_html_end(source: str, index: int, last: dict[str, int]) -> int | Non
         closer, start = ">", index + 3
     else:
         tag = _TAG.match(source, index)
-        return tag.end() if tag else None
+        return (tag.end(), "") if tag else None
     if last[closer] < start:
         return None
-    return source.index(closer, start) + len(closer)
+    close = source.index(closer, start)
+    if closer == "-->" and (bang := source.find("--!>", start, close)) >= 0:
+        return close + 3, _html_text(source[bang + 4 : close + 3])
+    return close + len(closer), ""
 
 
 def _rendered_text(source: str, labels: frozenset[str] = frozenset()) -> str:
@@ -518,8 +525,10 @@ def _rendered_text(source: str, labels: frozenset[str] = frozenset()) -> str:
         elif char == "<" and (autolink := _AUTOLINK.match(source, index)):
             nodes.append(_Inline("text", autolink.group(1)))
             index = autolink.end()
-        elif char == "<" and (html_end := _inline_html_end(source, index, last)) is not None:
-            index = html_end
+        elif char == "<" and (raw_html := _inline_html_end(source, index, last)) is not None:
+            index, shown = raw_html
+            if shown:
+                nodes.append(_Inline("text", shown))
         elif char == "&" and (entity := _ENTITY.match(source, index)):
             nodes.append(_Inline("text", html.unescape(entity.group(0))))
             index = entity.end()
@@ -580,18 +589,29 @@ _HTML_BLOCK_TAGS = (
     "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset"
     "|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul"
 )
-# CommonMark's seven HTML block starts: (start, end -- None for "at a blank line", whether it may interrupt a paragraph).
-_HTML_BLOCKS: tuple[tuple[re.Pattern[str], re.Pattern[str] | None, bool], ...] = (
+# CommonMark's seven HTML block starts: (start, end, whether it may interrupt a paragraph). The end is type 1's
+# tag pattern, the string types 2 to 5 end at, or None for "at a blank line". GitHub ends an HTML comment block
+# only on a line holding ``-->``, though HTML also ends a comment at ``--!>``.
+_HTML_BLOCKS: tuple[tuple[re.Pattern[str], re.Pattern[str] | str | None, bool], ...] = (
     (re.compile(r" {0,3}<(?:pre|script|style|textarea)(?:[ \t>]|$)", re.I), re.compile(r"</(?:pre|script|style|textarea)>", re.I), True),
-    (re.compile(r" {0,3}<!--"), re.compile(r"-->"), True),
-    (re.compile(r" {0,3}<\?"), re.compile(r"\?>"), True),
-    (re.compile(r" {0,3}<![A-Za-z]"), re.compile(r">"), True),
-    (re.compile(r" {0,3}<!\[CDATA\["), re.compile(r"\]\]>"), True),
+    (re.compile(r" {0,3}<!--"), "-->", True),
+    (re.compile(r" {0,3}<\?"), "?>", True),
+    (re.compile(r" {0,3}<![A-Za-z]"), ">", True),
+    (re.compile(r" {0,3}<!\[CDATA\["), "]]>", True),
     (re.compile(r" {0,3}</?(?:" + _HTML_BLOCK_TAGS + r")(?:[ \t>]|/>|$)", re.I), None, True),
     (re.compile(r" {0,3}(?:" + _OPEN_TAG + "|" + _CLOSING_TAG + r")[ \t]*$"), None, False),
 )
 _TAG_ATTRIBUTES = re.compile(r"<([A-Za-z][A-Za-z0-9-]*)((?:" + _ATTRIBUTE + r")*)\s*/?>")
 _ANCHOR_ATTRIBUTE = re.compile(r"\s(?:id|name)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s\"'=<>`]+))", re.I)
+
+
+def _block_closes(end: re.Pattern[str] | str, line: str) -> bool:
+    """Whether ``line`` holds an HTML block's ``end``: type 1's tag pattern, or the string types 2 to 5 end at.
+
+    GitHub looks for it from the start of the line, the block's opener included, so ``<!-->``, ``<!--->`` and
+    ``<?>`` open a block and end it on one line.
+    """
+    return end in line if isinstance(end, str) else end.search(line) is not None
 
 
 def _fence_closes(fence: str, stripped_line: str) -> bool:
@@ -635,17 +655,37 @@ def _without_code_spans(text: str) -> str:
 
 
 def _without_comments(text: str) -> str:
-    """``text`` without its HTML comments; an opener with no ``-->`` after it is text, and is not scanned for one."""
-    last = text.rfind("-->")
+    """``text`` without its HTML comments, which end where HTML ends them.
+
+    A comment is ``<!-->``, ``<!--->``, or ``<!--`` up to the first ``-->`` after it; an opener with no ``-->``
+    after it is text, and is not scanned for one. A ``--!>`` before that ``-->`` ends the comment, and what follows
+    it is HTML again. ``close`` keeps the ``-->`` found last, so each stretch of ``text`` is searched once.
+    """
     pieces: list[str] = []
     kept = 0
+    close = -1
     index = text.find("<!--")
-    while 0 <= index and index + 4 <= last:
+    while index >= 0:
+        start = index + 4
+        if text.startswith((">", "->"), start):
+            end = text.index(">", start) + 1
+        else:
+            if close < start:
+                close = text.find("-->", start)
+                if close < 0:
+                    break
+            bang = text.find("--!>", start, close)
+            end = close + 3 if bang < 0 else bang + 4
         pieces.append(text[kept:index])
-        kept = text.index("-->", index + 4) + 3
-        index = text.find("<!--", kept)
+        kept = end
+        index = text.find("<!--", end)
     pieces.append(text[kept:])
     return "".join(pieces)
+
+
+def _html_text(fragment: str) -> str:
+    """The text HTML ``fragment`` shows: its comments and tags removed and its character references decoded."""
+    return html.unescape(_TAG.sub("", _without_comments(fragment)))
 
 
 def _html_anchors(text: str) -> list[str]:
@@ -684,7 +724,7 @@ def _scan_markdown(content: str, setext: bool) -> tuple[list[str], list[str], fr
     anchors: list[str] = []
     labels: set[str] = set()
     fence: tuple[int, str, int] | None = None
-    html_block: tuple[int, re.Pattern[str] | None, bool] | None = None
+    html_block: tuple[int, re.Pattern[str] | str | None, bool] | None = None
     paragraph: list[str] | None = None
     paragraph_depth = 0
     underlinable = False
@@ -708,7 +748,7 @@ def _scan_markdown(content: str, setext: bool) -> tuple[list[str], list[str], fr
             if depth >= block_depth and (block_end is not None or stripped):
                 if scan:
                     anchors += _html_anchors(text)
-                if block_end is not None and block_end.search(text):
+                if block_end is not None and _block_closes(block_end, text):
                     html_block = None
                 continue
             html_block = None
@@ -743,11 +783,10 @@ def _scan_markdown(content: str, setext: bool) -> tuple[list[str], list[str], fr
             continue
         block = next(((begin, end, interrupts) for begin, end, interrupts in _HTML_BLOCKS if begin.match(text)), None) if first == "<" else None
         if block is not None and (block[2] or paragraph is None):
-            begin, end, _ = block
+            end = block[1]
             if end is None:
                 anchors += _html_anchors(text)
-            opened = begin.match(text)
-            if end is None or not (opened and end.search(text, opened.end())):
+            if end is None or not _block_closes(end, text):
                 html_block = (depth, end, end is None)
             paragraph = None
             continue
