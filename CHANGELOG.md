@@ -45,6 +45,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`docs/REFERENCE.md` gives the recurrence service's `default_ridge` as `gcv`, as it has been since juniper-recurrence
+  0.7.0 (2026-10-19)** (juniper-ml#2943). It said the code default was 0.0 and that the E-H suite's base file,
+  juniper-recurrence's `conf/experiments/irregular-sine-rff.yaml`, sets `default_ridge: 0.0`; the file has set `gcv`
+  since juniper-recurrence `5fb7dbf` (2026-10-18). The precedence it describes still holds (the copied YAML's
+  `service:` block, then the environment, then the class default). The October measurements under the old default (the
+  E-H replay pair, the E-H listener pitfall, the troubleshooting row, the dataset-id section's bare-body pitfall, and the
+  crossval instruments' two recorded runs and recorded pair) stay as history, each now stating the app version it ran
+  on. REFERENCE 0.6.105.
 - **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.6 resolved to on 2026-12-12** (0.3.47). From
   the cut, the extras table above it excluded the sample's recurrence 0.8.x and model 0.6.x. The sample now lists
   recurrence 0.9.x and model 0.8.x, with canopy 0.10.x, cascor 0.14.x, ci-tools 0.10.x and data 0.18.x, as

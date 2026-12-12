@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.104
+**Version:** 0.6.105
 **Status:** Active
 **Last Updated:** 2026-12-12
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -6291,7 +6291,7 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | Repeats are not repeats | `include` cells do not inherit `matrix`. Put the repeat axis on `matrix` (PF-1's `experiment.description` list). |
 | `make_baseline` / `compare_baseline` names "no countable work" on a recurrence suite | Expected — recurrence has no work-done counter. Report the run (`read_run_metrics.py --run RUN_DIR --json`); do not cut a speed-only baseline. See [Recurrence Work Is Not Countable](#recurrence-work-is-not-countable). |
 | Recurrence `work_invariant` is false even when every cell looks the same | Third state: `work_countable` is false, so the invariant is false because the question does not apply — not because the counts differed. Use `--json`; the human table is cascor-shaped. |
-| A hand-written `POST /v1/crossval` blows up while the suite cell is sane | The body omitted the `train:` keys. Crossval fits a fresh model per fold from the body — linear at `default_ridge`, 0.0 on an E-H stack — and never reuses the trained weights. See [Recurrence Crossval Hyperparameters](#recurrence-crossval-hyperparameters). |
+| A hand-written `POST /v1/crossval` blows up while the suite cell is sane | The body omitted the `train:` keys. Crossval fits a fresh model per fold from the body — linear at `default_ridge` (0.0 on an E-H stack before app 0.7.0, where this was seen; `gcv` from 0.7.0) — and never reuses the trained weights. See [Recurrence Crossval Hyperparameters](#recurrence-crossval-hyperparameters). |
 | Recurrence train exit `4` on `HTTP 409` | Another caller's fit or restore holds the service (a timed-out driver fit keeps running too). See [One caller per recurrence service](#one-caller-per-recurrence-service). |
 | A recurrence phase error quotes a header value | The HTTP `detail` is upstream exception text, and the driver copies it into the manifest, `stats.json` and the suite registry. Do not paste those files. See [Recurrence Upstream Error Text](#recurrence-upstream-error-text). |
 
@@ -7282,7 +7282,7 @@ In-flight [#1689](https://github.com/pcalnon/juniper-ml/pull/1689) adds `tests/t
 
 How `util/experiments/run_experiment.py` builds `POST /v1/crossval`, and how juniper-recurrence fills a field the body left out. The fold-geometry block (`crossval:`) and the model block (`train:`) are different objects: a request that carries only the first one is a different fit from the E-H suite.
 
-Driver side: `_lmu_hyperparams` and `_run_recurrence` in `util/experiments/run_experiment.py`. Service side (the resolution below is the same in PyPI `juniper-recurrence` 0.5.0 and on `main`):
+Driver side: `_lmu_hyperparams` and `_run_recurrence` in `util/experiments/run_experiment.py`. Service side (the resolution below holds from PyPI `juniper-recurrence` 0.5.0 to `main`, except where a row names the release that changed it):
 
 - [`schemas.py`](https://github.com/pcalnon/juniper-recurrence/blob/main/juniper-recurrence/juniper_recurrence/schemas.py) — `TrainRequest` / `CrossValRequest`
 - [`routers/crossval.py`](https://github.com/pcalnon/juniper-recurrence/blob/main/juniper-recurrence/juniper_recurrence/routers/crossval.py) and [`routers/training.py`](https://github.com/pcalnon/juniper-recurrence/blob/main/juniper-recurrence/juniper_recurrence/routers/training.py)
@@ -7322,7 +7322,7 @@ The service has the same `scheme` default. An omitted `embargo` is omitted from 
 | `readout` | `linear` |
 | `d` | `settings.default_d` (code default **16**) |
 | `theta` | `settings.default_theta` (code default **null**). Null means each fold resolves θ from that fold's elapsed time. |
-| `ridge` on the linear rung | `settings.default_ridge` (code default **0.0**; the type also allows the string `gcv`) |
+| `ridge` on the linear rung | `settings.default_ridge` (code default **`gcv`** from app 0.7.0, **0.0** before it; the type is a float or the string `gcv`) |
 | `ridge` on the RFF rung | **`gcv`**. `default_ridge` is not consulted. |
 | `rff_features` / `rff_gamma` when `readout` is `rff` | **256** / **`median`** |
 | `ridge` when `readout` is `mlp` | Rejected (schema **422**). The MLP regularizes with `mlp_weight_decay`. RFF knobs on a linear or omitted readout are also a schema **422**. |
@@ -7348,16 +7348,16 @@ The body the driver builds from that `train:` / `crossval:` (θ is dropped becau
  "d": 16, "ridge": 1.0, "readout": "rff", "rff_features": 256, "rff_gamma": "median"}
 ```
 
-The same fold geometry with no model keys is the service default: linear, `d` 16, data-driven θ, ridge 0.0.
+The same fold geometry with no model keys is the service default: linear, `d` 16, data-driven θ, and a GCV-selected ridge (ridge 0.0 before app 0.7.0).
 
 ```json
 {"dataset": {"dataset_id": "<id>"}, "n_folds": 5, "scheme": "expanding", "embargo": 2}
 ```
 
-That ridge 0.0 is the copied YAML's, not only the class default. The base file's `service:` block sets `default_ridge: 0.0`; `experiment_stack.bash` copies the YAML to `$RUN_DIR/config/experiment.yaml` and exports `JUNIPER_RECURRENCE_CONFIG_FILE` at the copy; and `Settings.settings_customise_sources` ranks init/CLI, then that `service:` block, then the environment, then the class default.
-Raising `Settings.default_ridge` or setting `JUNIPER_RECURRENCE_DEFAULT_RIDGE` therefore leaves a stack launched from this file on ridge 0.0. Change the YAML.
+That ridge is the copied YAML's, not only the class default. The base file's `service:` block sets `default_ridge: gcv` (it set `0.0` until juniper-recurrence `5fb7dbf`, the 0.7.0 change of 2026-10-18); `experiment_stack.bash` copies the YAML to `$RUN_DIR/config/experiment.yaml` and exports `JUNIPER_RECURRENCE_CONFIG_FILE` at the copy; and `Settings.settings_customise_sources` ranks init/CLI, then that `service:` block, then the environment, then the class default.
+Changing `Settings.default_ridge` or setting `JUNIPER_RECURRENCE_DEFAULT_RIDGE` therefore leaves a stack launched from this file on the YAML's ridge. Change the YAML.
 
-Both bodies were captured in one replay against one `dataset_id` (`equities_seq-6.0.0-15505731cba5b86d`, HTTP 200 each):
+Both bodies were captured in one replay on 2026-10-04, before app 0.7.0, while the base file still set `default_ridge: 0.0`, against one `dataset_id` (`equities_seq-6.0.0-15505731cba5b86d`, HTTP 200 each):
 
 - [`10-crossval-eh-rff.json`](../reports/2026-10-04_recurrence-equities-cv-matrix/10-crossval-eh-rff.json): `eval_aggregate.r2` **−0.11526096841533144**. The suite's own cell recorded the same digits (`cv_r2` of `equities-seq-aapl` in [`scenario-a-rerun/registry.jsonl`](../reports/2026-10-04_recurrence-equities-cv-matrix/scenario-a-rerun/registry.jsonl)).
 - [`10-crossval-service-defaults.json`](../reports/2026-10-04_recurrence-equities-cv-matrix/10-crossval-service-defaults.json): **−20344.637730773607**.
@@ -7371,8 +7371,8 @@ Canopy and the CLI resolve the same way. A canopy recurrence fit is always linea
 
 | What you see | What the service did |
 |--------------|----------------------|
-| A hand-written `POST /v1/crossval` on an E-H listener returns eval r² around −2×10^4 while the suite cell is about −0.1 | The body omitted the `train:` keys, so every fold fitted a new linear model at the listener's `default_ridge` (0.0). The start log prints `readout=linear` when the field is absent. Send the `train:` block. |
-| Raised `Settings.default_ridge` (or `JUNIPER_RECURRENCE_DEFAULT_RIDGE`) and the stack still solves ridge 0 | The copied YAML `service.default_ridge: 0.0` ranks above both. Change the YAML. |
+| A hand-written `POST /v1/crossval` on an E-H listener returns eval r² around −2×10^4 while the suite cell is about −0.1 | The body omitted the `train:` keys, so every fold fitted a new linear model at the listener's `default_ridge`: 0.0 on the app before 0.7.0, where this was measured; from 0.7.0 that default, and the E-H base file's, is `gcv`. The start log prints `readout=linear` when the field is absent. Send the `train:` block. |
+| Changed `Settings.default_ridge` (or `JUNIPER_RECURRENCE_DEFAULT_RIDGE`) and the stack still solves at the old ridge | The copied YAML's `service.default_ridge` ranks above both: `gcv` in the E-H base file since juniper-recurrence `5fb7dbf` (app 0.7.0), `0.0` before. Change the YAML. |
 | `service.default_ridge: 1.0` and an RFF request that omits `ridge` | RFF's omitted ridge is `gcv`. `default_ridge` is the linear fallback only. |
 | `train.theta: null` together with `service.default_theta: 91` | The null is dropped on the wire, and a JSON null would fall back to `default_theta` anyway, so every fold uses 91. `stats.json` labels it `service default from service.default_theta; train.theta is unset`, value 91 (it reads the YAML `train:` and `service:` blocks; a `default_theta` the service takes from its own environment is not visible to it). Data-driven θ needs `default_theta: null`. |
 | Train r² quoted as the held-out result | `final_metrics` are in-sample. Held-out numbers are the crossval eval fields. |
@@ -8926,7 +8926,7 @@ No producer guard is shipped. Plan item W5.7 proposes an `actions_present` meta 
 | Symptom | Check / Fix |
 |---------|-------------|
 | Same `dataset_id`, service-default r² −18081 in the audit and −20344.64 later | Compare `meta.checksum`. `037baab7…` is the Scenario-B mint (−18081.54317403171); `c02004e1…` is the complete mint (−20344.637730773607). Do not call that rounding. |
-| Same id and same checksum, r² −0.115 on one call and −20344.64 on another | Two crossval bodies. The E-H body sets `readout: rff` and `ridge: 1.0`; a bare body takes the listener's default (linear, ridge 0.0 on an E-H-launched stack). |
+| Same id and same checksum, r² −0.115 on one call and −20344.64 on another | Two crossval bodies. The E-H body sets `readout: rff` and `ridge: 1.0`; a bare body takes the listener's default (linear, ridge 0.0 on an E-H-launched stack before app 0.7.0, where these were measured; `gcv` from 0.7.0). |
 | AAPL `dividend` / `split_ratio` column is all zeros | The generator zero-filled an omitted action column. A create for an id the store already holds returns the stored copy, so re-mint on a fresh store (a new per-run stack) and require `c02004e1…` before comparing to the 2026-10-04 captures. |
 | A text says the checksum fingerprints the NPZ container, or that the 2026-10-03 and 2026-10-04 arrays were byte-identical | Superseded. `compute_checksum` hashes the arrays, and the two days measured two mints. The docstring of `util/ad-hoc/2026-10-04_recurrence_equities_linear_conditioning.py` still carries that v1.0.0 premise. |
 
@@ -8947,7 +8947,7 @@ Both scripts hard-code the E-H dataset selector from [`util/experiments/suites/p
 | folds | `n_folds` 5, `scheme` `expanding`, `embargo` 2 |
 | E-H model body (`replay` label `eh-rff` only) | `d` 16, `ridge` 1.0, `readout` `rff`, `rff_features` 256, `rff_gamma` `median`. No `theta` key |
 | `service-defaults` body | dataset id plus the three fold keys. No readout, ridge, `d`, theta, or RFF keys |
-| matrix model | `d` 16. RFF features 256 and gamma `median` only when that cell's readout is `rff`. `default_ridge` passed to the builder is `0.0`; the RFF seed is the model default `0` |
+| matrix model | `d` 16. RFF features 256 and gamma `median` only when that cell's readout is `rff`. `default_ridge` passed to the builder is `0.0`, the script's own value whatever the service's; the RFF seed is the model default `0` |
 
 `replay` creates the dataset on juniper-data first (HTTP timeout 900 s), then POSTs `/v1/crossval` twice on that `dataset_id`. The script header states why: a cold fetch inside the recurrence request can trip the service's data-client timeout. The recurrence URL only receives an id.
 
@@ -8990,7 +8990,7 @@ DATA_PORT=$(jq -r .data "$RUN_DIR/ports.json"); REC_PORT=$(jq -r .recurrence "$R
 | `matrix` | `20-matrix-datasets.json`, `21-matrix-cells.json`, `22-matrix-table.md` |
 | conditioning | `23-linear-conditioning.json` |
 
-Two recorded runs use these names: `reports/2026-10-04_recurrence-equities-cv-matrix/` and `reports/2026-10-05_recurrence-equities-cv-consensus/laneA3-rerun/`. Re-running writes only the directory you pass.
+Two recorded runs use these names: `reports/2026-10-04_recurrence-equities-cv-matrix/` and `reports/2026-10-05_recurrence-equities-cv-consensus/laneA3-rerun/`. Both ran against an app before 0.7.0, where the `service-defaults` body resolved ridge 0.0; from 0.7.0 the same body selects its ridge by GCV, so a re-run measures a different default. Re-running writes only the directory you pass.
 
 ### What exit 0 does not mean
 
@@ -9026,7 +9026,7 @@ Last-step feature stds are `X[:, -1, :]` reduced in float64 and again in float32
 
 | Observation | What it means |
 | --- | --- |
-| `10-crossval-eh-rff.json` aggregate near −0.1 and `10-crossval-service-defaults.json` in the tens of thousands | The expected pair on the E-H artifact (recorded −0.115 and −20344.64): one artifact, two bodies. The bare body takes the listener's linear / ridge 0.0 default. |
+| `10-crossval-eh-rff.json` aggregate near −0.1 and `10-crossval-service-defaults.json` in the tens of thousands | The pair recorded on the E-H artifact before app 0.7.0 (−0.115 and −20344.64): one artifact, two bodies. The bare body took the listener's linear / ridge 0.0 default; from app 0.7.0 its default ridge is `gcv`, so a re-run need not reproduce the tens of thousands. |
 | A digit differs from a recorded run under the same `dataset_id` | Compare `meta.checksum` in `00-dataset-create.json` first. Within one env the solve is bit-identical across processes and days; BLAS thread count alone moves a fold by at most 4e-4 relative. A different checksum is a different mint. |
 | E-H aggregate −0.12 read as the suite comment failing | The comment expects r² near 0, not a blow-up. −0.12 is bounded and finite: no demonstrated next-day skill with these features. The E-H suite has no acceptance band; R5 is not ruled (note §3.4 recommends `cv_r2` in [−1.0, +0.5] and `cv_r2_std` ≤ 0.5, both `gate`). |
 | `normalize_features` turned on to fix the blow-up | It does not: the normalized linear ridge-0 aggregate is −4289388869437.35. The sane RFF cell moves −0.12 → −0.14, inside the RFF seed spread, so that supports no direction. |
@@ -10221,6 +10221,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.102 | 2026-12-07 | The recurrence input `alignment` (juniper-recurrence#247, R3b; app 0.9.0): [What an omitted model field becomes](#what-an-omitted-model-field-becomes) gains its row (`previous`), the paragraph after it says that each fit's `diagnostics` block reports the resolved θ, ridge and gamma (since app 0.7.0, W5.10; it said the crossval response echoed none of them) and, from app 0.9.0, the alignment, which the start logs do not print and the routes log after each fit, and the Operator pitfalls table of [Recurrence Crossval Hyperparameters](#recurrence-crossval-hyperparameters) gains the row for an older service that ignores `train.alignment`, which the driver now stops with exit 2. |
 | 0.6.103 | 2026-12-12 | The local-main carrier (the 40 pull requests of the 2026-12-04/05 Cursor flood's local-main cluster, in one change; the Overtoad's rulings S22-Q7 and S22-Q8 of 2026-12-11 and S23-Q4 of 2026-12-12). § Utility Script Reference's `util/local_main_sync.py` entry: `repair` drops the git location variables, reads the worktree registry instead of `git worktree list` (a `HEAD` symlink naming `main` included; the ref format from `git rev-parse --show-ref-format`; a submodule's main worktree from its git dir), and refuses a rebase of `main`, a holder whose directory is unknown, missing or not that worktree, two holders and a reftable repository, most with a recovery (for a deleted checkout `git worktree remove <path>`, or deleting the registration's admin directory when something is at the path; neither for a moved worktree; never `git worktree prune`); `status`'s first line names the holder; the 40-commit window (#2871) and the guard's hook forms (#2870). Phase 7 of the worktree cleanup says never to prune or remove a moved worktree (#2892, #2894). The Test Suite Reference gains the seven carried suites, and Running every suite lists them: 275, where the count line had said 266 while the list held 268. |
 | 0.6.104 | 2026-12-12 | [Heading anchors](#heading-anchors) follows GitHub's ids (the Overtoad's rulings S22-Q3 and S22-Q6, "Follow GitHub"; the doc-link checker change of `juniper-doc-tools/CHANGELOG.md` [Unreleased]): a repeated heading is `-1`, `-2`; an HTML `id` or `name` is a target; a heading in fenced code, an HTML comment or block, or YAML front matter adds no id; a heading may be indented three spaces, quoted, or underlined (setext); the marker needs a space or a tab; the id is the rendered text, lowercased with its accents kept, every whitespace character but the space deleted, and no hyphen trimmed; a percent-encoded fragment is decoded, a `<...>` destination unwrapped and a title dropped; a fence closes as GitHub's does (a `>` line inside a fence opened outside a quote is code, a closing fence is indented at most three spaces, a backtick fence's first line holds no other backtick), the zero-width joiner and non-joiner stay in an id, a line ends only at a line feed or a carriage return, a link label is at most 1000 bytes, an HTML comment ends where GitHub ends it (a comment block on a line holding `-->`, a comment in a line at its first `-->` or `--!>`), and the scan's work grows linearly with a line. Gains the true parts of juniper-ml#2806, #2809, #2819 and #2824 (Link destinations, Relative images, Anchors into scanned `.rst` and `.txt` files) and a list of where the checker still differs from GitHub; #2813's rules were GitHub's opposite. |
+| 0.6.105 | 2026-12-12 | The recurrence `default_ridge` is `gcv` from app 0.7.0 (juniper-ml#2943): [What an omitted model field becomes](#what-an-omitted-model-field-becomes)'s linear-rung row gave the code default as 0.0, and [E-H suite](#e-h-suite) said the base file sets `default_ridge: 0.0` (`gcv` since juniper-recurrence `5fb7dbf`). The October measurements under the old default stay, each with the app version stated: the replay pair, the E-H listener pitfall, the troubleshooting row, the bare-body pitfall of [Equities Dataset Id Does Not Pin Array Content](#equities-dataset-id-does-not-pin-array-content), and [Recurrence Equities Crossval Instruments](#recurrence-equities-crossval-instruments)' recorded runs and recorded pair. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10805,5 +10806,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-12
-**Version:** 0.6.104
+**Version:** 0.6.105
 **Maintainer:** Paul Calnon
