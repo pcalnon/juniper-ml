@@ -3,11 +3,10 @@
   "e5_evidence_by_h": {
     "1": {
       "eligible": [
-        "fons-lstm-hit-1d",
-        "kc-median8-rankic-1d"
+        "fons-lstm-hit-1d"
       ],
-      "independent_groups": 2,
-      "note": "two or more independent author groups (a count; no verdict: PR-0.4)",
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups (PR-5.4's two-group precondition unmet: a count, not a verdict)",
       "o1_bounds_apart": []
     },
     "10": {
@@ -20,11 +19,10 @@
     },
     "2": {
       "eligible": [
-        "fons-lstm-hit-1d",
-        "kc-median8-rankic-1d"
+        "fons-lstm-hit-1d"
       ],
-      "independent_groups": 2,
-      "note": "two or more independent author groups (a count; no verdict: PR-0.4)",
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups (PR-5.4's two-group precondition unmet: a count, not a verdict)",
       "o1_bounds_apart": []
     },
     "21": {
@@ -95,7 +93,7 @@
       "wang-lasso-r2zero-22d",
       "wg-median15-m"
     ],
-    "effects_mapped_values": 249,
+    "effects_mapped_values": 240,
     "effects_o1_lower_bounds": 1,
     "not_screened_bearing_on_e5": [
       "feng2018deep",
@@ -135,12 +133,12 @@
       "sources_screened": 41
     },
     "screen_v11": {
-      "reading": "PR-5.2 per unit (protocol_part3.md P3-1), its grades read under v1.3 (protocol_part4.md P4-4): THE reading",
-      "sources_all_units_pass": 99,
+      "reading": "PR-5.2 per unit (protocol_part3.md P3-1), its grades read under v1.4 (protocol_part4.md P4-4): THE reading",
+      "sources_all_units_pass": 102,
       "sources_screened": 578,
-      "sources_with_a_passing_unit": 110,
+      "sources_with_a_passing_unit": 113,
       "units": 648,
-      "units_pass": 113
+      "units_pass": 117
     },
     "sources_bearing_on_e5": 564,
     "sources_bearing_on_e5_or_pes_v12": 587,
@@ -1132,8 +1130,8 @@
   },
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-    "sha256": "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b",
-    "version": "v1.3"
+    "sha256": "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed",
+    "version": "v1.4"
   },
   "q6_stream": {
     "note": "the Q6 parameter check (part A; q6_values_check.json): catalogued and verified like every source, never E5 or PES evidence, outside the review's counts",
@@ -89371,7 +89369,7 @@
           "kept_retrieved_not_assessed_for_budget": 3,
           "keyword_filtered_sets_without_all_citers": [],
           "outside_filters_counted": 7379,
-          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 4 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 4 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
           "records_coded_unread_not_screened": 0,
           "reports_sought_not_retrieved": 18,
           "round": 1,
@@ -89393,7 +89391,7 @@
           "kept_retrieved_not_assessed_for_budget": 6,
           "keyword_filtered_sets_without_all_citers": [],
           "outside_filters_counted": 31969,
-          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 5 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 5 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
           "records_coded_unread_not_screened": 543,
           "reports_sought_not_retrieved": 278,
           "round": 2,
@@ -89549,7 +89547,7 @@
           "kept_retrieved_not_assessed_for_budget": 5,
           "keyword_filtered_sets_without_all_citers": [],
           "outside_filters_counted": 903,
-          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 1 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+          "outside_filters_counted_is": "computed in part from counts taken at two times: the count of all citers of 1 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
           "records_coded_unread_not_screened": 121,
           "reports_sought_not_retrieved": 177,
           "round": 4,
@@ -90385,7 +90383,7 @@
         },
         "outside_filters_counted_how": "each seed work once: all its citers less its filtered sets' matching citers (one set: the count its query logged; several: the union of the sets' screened OpenAlex ids), the result review of part 5's C5-4",
         "outside_filters_known": 7379,
-        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 4 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 4 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
         "outside_filters_per_set_sum_record": 7657,
         "queries": 11,
         "records_coded_unread_not_screened": 0,
@@ -94319,7 +94317,7 @@
         },
         "outside_filters_counted_how": "each seed work once: all its citers less its filtered sets' matching citers (one set: the count its query logged; several: the union of the sets' screened OpenAlex ids), the result review of part 5's C5-4",
         "outside_filters_known": 31969,
-        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 5 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 5 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
         "outside_filters_per_set_sum_record": 37098,
         "queries": 205,
         "records_coded_unread_not_screened": 543,
@@ -103409,7 +103407,7 @@
         },
         "outside_filters_counted_how": "each seed work once: all its citers less its filtered sets' matching citers (one set: the count its query logged; several: the union of the sets' screened OpenAlex ids), the result review of part 5's C5-4",
         "outside_filters_known": 903,
-        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 1 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)",
+        "outside_filters_known_is": "computed in part from counts taken at two times: the count of all citers of 1 set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)",
         "outside_filters_per_set_sum_record": 903,
         "queries": 225,
         "records_coded_unread_not_screened": 121,
@@ -105191,9 +105189,9 @@
         "unscreened_queries": []
       }
     ],
-    "rule": "v1.3 PR-5.6 (scoped by the Overtoad's ruling of 2026-12-08T04:30:09Z; S1 to S10 of 2026-12-10T22:53:54Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5; protocol_part5.md P5-2)",
+    "rule": "v1.4 PR-5.6 (scoped by the Overtoad's ruling of 2026-12-08T04:30:09Z; S1 to S10 of 2026-12-10T22:53:54Z; A1 of 2026-12-11T22:32:51Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5; protocol_part5.md P5-2)",
     "state": "NOT MET",
-    "summary": "NOT MET (part 5, v1.3's scoped PR-5.6): round 1: complete no (103 kept records never sought; 3 kept records retrieved and not assessed in full text); 68 eligible additions (68 without reviews), 63 bearing on E5 or PES (part 3's flag: 63); in-filter citers never screened 0; citers outside the keyword filters 7379 (each seed work once; computed in part from counts taken at two times, an approximation); round 2: complete no (1987 kept records never sought; 22 kept records retrieved and not assessed in full text; 543 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 7 seeds not run in every direction); 279 eligible additions (278 without reviews), 242 bearing on E5 or PES (part 3's flag: 239); in-filter citers never screened 0; citers outside the keyword filters 31969 (each seed work once; computed in part from counts taken at two times, an approximation); round 3: complete no (2803 kept records never sought; 15 kept records retrieved and not assessed in full text; 1935 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 103 seeds not run in every direction); 167 eligible additions (167 without reviews), 138 bearing on E5 or PES (part 3's flag: 127); in-filter citers never screened 0; citers outside the keyword filters 29263; round 4: complete no (1890 kept records never sought; 7 kept records retrieved and not assessed in full text; 121 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 60 seeds not run in every direction); 90 eligible additions (90 without reviews), 66 bearing on E5 or PES (part 3's flag: 66); in-filter citers never screened 0; citers outside the keyword filters 903 (each seed work once; computed in part from counts taken at two times, an approximation); round 5: complete no (99 kept records never sought; 73 seeds not run in every direction); 68 eligible additions (68 without reviews), 45 bearing on E5 or PES (part 3's flag: 45); in-filter citers never screened 0; round 6 not started (its seeds are round 5's additions). Kept and never sought: 6890 records deduplicated, by round {'1': 103, '2': 1987, '3': 2803, '4': 1890, '5': 99} plus 8 kept only by database searches (equal). PR-5.6 asks for two consecutive rounds, complete or complete within their stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5)"
+    "summary": "NOT MET (part 5, v1.4's scoped PR-5.6): round 1: complete no (103 kept records never sought; 3 kept records retrieved and not assessed in full text); 68 eligible additions (68 without reviews), 63 bearing on E5 or PES (part 3's flag: 63); in-filter citers never screened 0; citers outside the keyword filters 7379 (each seed work once; computed in part from counts taken at two times, an approximation); round 2: complete no (1987 kept records never sought; 22 kept records retrieved and not assessed in full text; 543 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 7 seeds not run in every direction); 279 eligible additions (278 without reviews), 242 bearing on E5 or PES (part 3's flag: 239); in-filter citers never screened 0; citers outside the keyword filters 31969 (each seed work once; computed in part from counts taken at two times, an approximation); round 3: complete no (2803 kept records never sought; 15 kept records retrieved and not assessed in full text; 1935 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 103 seeds not run in every direction); 167 eligible additions (167 without reviews), 138 bearing on E5 or PES (part 3's flag: 127); in-filter citers never screened 0; citers outside the keyword filters 29263; round 4: complete no (1890 kept records never sought; 7 kept records retrieved and not assessed in full text; 121 records coded at title level without being read (not screened: PR-5.6; the result review of part 5, C5-2); 60 seeds not run in every direction); 90 eligible additions (90 without reviews), 66 bearing on E5 or PES (part 3's flag: 66); in-filter citers never screened 0; citers outside the keyword filters 903 (each seed work once; computed in part from counts taken at two times, an approximation); round 5: complete no (99 kept records never sought; 73 seeds not run in every direction); 68 eligible additions (68 without reviews), 45 bearing on E5 or PES (part 3's flag: 45); in-filter citers never screened 0; round 6 not started (its seeds are round 5's additions). Kept and never sought: 6890 records deduplicated, by round {'1': 103, '2': 1987, '3': 2803, '4': 1890, '5': 99} plus 8 kept only by database searches (equal). PR-5.6 asks for two consecutive rounds, complete or complete within their stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5)"
   },
   "stopping_rule_part3_as_landed": {
     "note": "part 3's accounting as its committed prisma.json carried it (the flag bears_on_e5, v1.1's unscoped rule): a record",
@@ -114900,5 +114898,5 @@
     "state": "NOT MET",
     "summary": "NOT MET (part 4, v1.2's scoped PR-5.6): round 1: complete no (116 kept records never sought); 60 eligible additions (60 without reviews), 57 bearing on E5 or PES (part 3's flag: 57); in-filter citers never screened 0; citers outside the keyword filters not counted (none of its 4 filtered sets logged a count of all citers); round 2: complete no (1388 kept records never sought; 50 seeds not run in every direction); 172 eligible additions (171 without reviews), 144 bearing on E5 or PES (part 3's flag: 139); in-filter citers never screened 0; citers outside the keyword filters at least 23791 (5 of its 17 filtered sets logged no count of all citers); round 3: complete no (1035 kept records never sought; 109 seeds not run in every direction); 104 eligible additions (104 without reviews), 102 bearing on E5 or PES (part 3's flag: 91); in-filter citers never screened 0; citers outside the keyword filters 13305; round 4: complete no (1991 kept records never sought; 17 seeds not run in every direction); 5 eligible additions (5 without reviews), 4 bearing on E5 or PES (part 3's flag: 4); in-filter citers never screened 0; citers outside the keyword filters at least 728 (1 of its 7 filtered sets logged no count of all citers); round 5 not started (its seeds are round 4's additions). Kept and never sought: 4545 records deduplicated, by round {'1': 116, '2': 1388, '3': 1035, '4': 1991} plus 15 kept only by database searches (equal). PR-5.6 asks for two consecutive rounds, complete or complete within their stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5)"
   },
-  "utc": "2026-12-11T16:25:03Z"
+  "utc": "2026-12-12T02:48:52Z"
 }

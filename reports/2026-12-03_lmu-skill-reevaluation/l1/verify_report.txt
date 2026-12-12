@@ -1,7 +1,7 @@
 L1 citation verification (util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py)
-UTC: 2026-12-11T16:29:59Z
-pre-registration: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.3 sha256 05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b
-catalogue: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json sha256 b7e85408dae40169fa78a18b7c8de4c331646674c87cc765d8c3357205f16a76
+UTC: 2026-12-12T03:00:02Z
+pre-registration: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.4 sha256 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed
+catalogue: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json sha256 26932cab3a6ff9bd591440d66caedace7874fcbefceafc6e71a504d75bbd4bcc
 identifier responses: cached where present (tmp/reeval/l1/verify_cache), live otherwise
 checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no registry resolves, and 24 citation years no registry here records, a later venue or volume year or none); UNVERIFIED items: 0
 
@@ -3698,7 +3698,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4413858580] E PASS screen v1.1 S3: 14 words; found on page(s) [2] (plain); stated page 2
 [oaw4413858580] E PASS screen v1.1 S4: 6 words; found on page(s) [3] (plain); stated page 3
 [oaw4413858580] E PASS screen v1.1 u1 S1: 17 words; found on page(s) [3] (plain); stated page 3
-[oaw4413858580] E PASS screen v1.1 u1 S2: 13 words; found on page(s) [2] (plain); stated page 2
+[oaw4413858580] E PASS screen v1.1 u1 S2: 11 words; found on page(s) [3] (plain); stated page 3
 [oaw4414834770] R PASS: sha256 bc0e4c6e4c2fb479 (catalogue bc0e4c6e4c2fb479), extraction reproduced: True
 [oaw4414834770] I PASS arxiv 2502.15813: title, first author and year match (cached response)
 [oaw4414834770] I PASS citation year 2025 against the identifiers' years [2025]
@@ -4648,7 +4648,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw3154062084] E PASS screen v1.1 u1 S2: 19 words; found on page(s) [5] (plain); stated page 5
 [oaw3175739105] R PASS: sha256 f15e7cae7df2d4be (catalogue f15e7cae7df2d4be), extraction reproduced: True
 [oaw3175739105] I SKIP url https://arxiv.org/abs/2012.10215: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw3175739105] I PASS arxiv 2012.10215: title, first author and year match
+[oaw3175739105] I PASS arxiv 2012.10215: title, first author and year match (cached response)
 [oaw3175739105] I SKIP citation year 2021 against the identifiers' years [2020]: a later venue or volume year, or no year to compare, which no registry here records
 [oaw3175739105] E PASS claim ito21-c1: 17 words; found on page(s) [6] (plain); stated page 6
 [oaw3175739105] E PASS effect ito21-tc-hit-1d: 17 words; found on page(s) [6] (plain); stated page 6
@@ -4770,9 +4770,9 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4387142759] E PASS screen v1.1 S3: 23 words; found on page(s) [5] (plain); stated page 5
 [oaw4387142759] E PASS screen v1.1 S4: 24 words; found on page(s) [2] (plain); stated page 2
 [oaw4387142759] E PASS screen v1.1 u1 S1: 18 words; found on page(s) [5] (plain); stated page 5
-[oaw4387142759] E PASS screen v1.1 u1 S2: 8 words; found on page(s) [4] (plain); stated page 4
+[oaw4387142759] E PASS screen v1.1 u1 S2: 26 words; found on page(s) [5, 6] (plain); stated page 5
 [oaw4387142759] E PASS screen v1.1 u2 S1: 36 words; found on page(s) [4] (plain); stated page 4
-[oaw4387142759] E PASS screen v1.1 u2 S2: 8 words; found on page(s) [4] (plain); stated page 4
+[oaw4387142759] E PASS screen v1.1 u2 S2: 26 words; found on page(s) [5, 6] (plain); stated page 5
 [oaw4398206872] R PASS: sha256 d07f837b71be6bdc (catalogue d07f837b71be6bdc), extraction reproduced: True
 [oaw4398206872] I PASS doi 10.3390/math12111621: title, first author and year match (cached response)
 [oaw4398206872] I PASS citation year 2024 against the identifiers' years [2024]
@@ -4935,7 +4935,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4413825453] E PASS screen v1.1 u2 S2: 15 words; found on page(s) [8] (plain); stated page 8
 [oaw4414809832] R PASS: sha256 e18fa0408163127f (catalogue e18fa0408163127f), extraction reproduced: True
 [oaw4414809832] I SKIP url https://arxiv.org/abs/2510.00960: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw4414809832] I PASS arxiv 2510.00960: title, first author and year match
+[oaw4414809832] I PASS arxiv 2510.00960: title, first author and year match (cached response)
 [oaw4414809832] I PASS citation year 2025 against the identifiers' years [2025]
 [oaw4414809832] E PASS claim ozbot25-c1: 12 words; found on page(s) [1] (plain); stated page 1
 [oaw4414809832] E PASS effect ozbot25-sp500-unmapped-21d: 16 words; found on page(s) [3] (plain); stated page 3
@@ -4945,7 +4945,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4414809832] E PASS screen v1.1 u1 S2: 16 words; found on page(s) [3] (plain); stated page 3
 [oaw4416232539] R PASS: sha256 465053568fd01ee1 (catalogue 465053568fd01ee1), extraction reproduced: True
 [oaw4416232539] I SKIP url https://arxiv.org/abs/2409.09684: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw4416232539] I PASS arxiv 2409.09684: title, first author and year match
+[oaw4416232539] I PASS arxiv 2409.09684: title, first author and year match (cached response)
 [oaw4416232539] I PASS citation year 2025 against the identifiers' years [2024, 2025]
 [oaw4416232539] E PASS claim lj25-c1: 5 words; found on page(s) [6] (plain); stated page 6
 [oaw4416232539] E PASS effect lj25-dfl-unmapped-1d: 16 words; found on page(s) [4] (plain); stated page 4
@@ -4956,7 +4956,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4416232539] E PASS screen v1.1 u1 S5: 16 words; found on page(s) [4] (plain); stated page 4
 [oaw4417115566] R PASS: sha256 7a4092ac02a2953c (catalogue 7a4092ac02a2953c), extraction reproduced: True
 [oaw4417115566] I SKIP url https://arxiv.org/abs/2506.06345: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw4417115566] I PASS arxiv 2506.06345: title, first author and year match
+[oaw4417115566] I PASS arxiv 2506.06345: title, first author and year match (cached response)
 [oaw4417115566] I PASS citation year 2025 against the identifiers' years [2025]
 [oaw4417115566] E PASS claim calik25-c1: 33 words; found on page(s) [2] (plain); stated page 2
 [oaw4417332268] R PASS: sha256 8cfb53a0c5a0311c (catalogue 8cfb53a0c5a0311c), extraction reproduced: True
@@ -4973,7 +4973,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4417332268] E PASS screen v1.1 u1 S5: 8 words; found on page(s) [22] (plain); stated page 22
 [oaw7103882313] R PASS: sha256 08b049f1f009636c (catalogue 08b049f1f009636c), extraction reproduced: True
 [oaw7103882313] I SKIP url https://arxiv.org/abs/2505.16019: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw7103882313] I PASS arxiv 2505.16019: title, first author and year match
+[oaw7103882313] I PASS arxiv 2505.16019: title, first author and year match (cached response)
 [oaw7103882313] I PASS citation year 2025 against the identifiers' years [2025]
 [oaw7103882313] E PASS claim lishe25-c1: 11 words; found on page(s) [2] (plain); stated page 2
 [oaw7103882313] E PASS effect lishe25-med6-r2hm-21d: 29 words; found on page(s) [27] (plain); stated page 27
@@ -5068,7 +5068,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw7153289834] E PASS screen v1.1 S3: 10 words; found on page(s) [10, 19] (plain); stated page 10
 [oaw7153289834] E PASS screen v1.1 S4: 10 words; found on page(s) [20] (plain); stated page 20
 [oaw7153289834] E PASS screen v1.1 u1 S1: 15 words; found on page(s) [20, 21, 25] (plain); stated page 20
-[oaw7153289834] E PASS screen v1.1 u1 S2: 31 words; found on page(s) [6] (plain); stated page 6
+[oaw7153289834] E PASS screen v1.1 u1 S2: 16 words; found on page(s) [20] (plain); stated page 20
 [oaw7160552681] R PASS: sha256 4408bd57934854d2 (catalogue 4408bd57934854d2), extraction reproduced: True
 [oaw7160552681] I PASS doi 10.1186/s40854-026-00929-6: title, first author and year match (cached response)
 [oaw7160552681] I PASS citation year 2026 against the identifiers' years [2026]
@@ -5090,7 +5090,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw7161231560] E PASS screen v1.1 u1 S2: 13 words; found on page(s) [9] (plain); stated page 9
 [oaw7162025944] R PASS: sha256 afb415c89fb23934 (catalogue afb415c89fb23934), extraction reproduced: True
 [oaw7162025944] I SKIP url https://arxiv.org/abs/2605.20636: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw7162025944] I PASS arxiv 2605.20636: title, first author and year match
+[oaw7162025944] I PASS arxiv 2605.20636: title, first author and year match (cached response)
 [oaw7162025944] I PASS citation year 2026 against the identifiers' years [2026]
 [oaw7162025944] E PASS claim xiong26-c1: 14 words; found on page(s) [1] (plain); stated page 1
 [oaw7162025944] E PASS effect xiong26-alloc-unmapped-1d: 17 words; found on page(s) [11] (plain); stated page 11
@@ -5170,7 +5170,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw7167339126] E PASS screen v1.1 u1 S2: 10 words; found on page(s) [6] (plain); stated page 6
 [oaw7167892079] R PASS: sha256 a9bad6f923f415a6 (catalogue a9bad6f923f415a6), extraction reproduced: True
 [oaw7167892079] I SKIP url https://arxiv.org/abs/2607.08500: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw7167892079] I PASS arxiv 2607.08500: title, first author and year match
+[oaw7167892079] I PASS arxiv 2607.08500: title, first author and year match (cached response)
 [oaw7167892079] I PASS citation year 2026 against the identifiers' years [2026]
 [oaw7167892079] E PASS claim syy26-c1: 14 words; found on page(s) [18] (plain); stated page 18
 [oaw7167892079] E PASS effect syy26-med10-r2hm-21d: 14 words; found on page(s) [18] (plain); stated page 18
@@ -5422,7 +5422,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw2975166957] E PASS screen v1.1 S3: 14 words; found on page(s) [5] (plain); stated page 5
 [oaw2975166957] E PASS screen v1.1 S4: 25 words; found on page(s) [1] (plain); stated page 1
 [oaw2975166957] E PASS screen v1.1 u1 S1: 24 words; found on page(s) [5] (plain); stated page 5
-[oaw2975166957] E PASS screen v1.1 u1 S2: 10 words; found on page(s) [5] (plain); stated page 5
+[oaw2975166957] E PASS screen v1.1 u1 S2: 29 words; found on page(s) [6] (plain); stated page 6
 [oaw2977140623] R PASS: sha256 b42f82f0e9584408 (catalogue b42f82f0e9584408), extraction reproduced: True
 [oaw2977140623] I PASS arxiv 1909.12227: title, first author and year match (cached response)
 [oaw2977140623] I PASS citation year 2019 against the identifiers' years [2019]
@@ -6304,7 +6304,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4205875928] E PASS screen v1.1 S3: 9 words; found on page(s) [7] (plain); stated page 7
 [oaw4205875928] E PASS screen v1.1 S4: 17 words; found on page(s) [21] (plain); stated page 21
 [oaw4205875928] E PASS screen v1.1 u1 S1: 17 words; found on page(s) [18] (plain); stated page 18
-[oaw4205875928] E PASS screen v1.1 u1 S2: 9 words; found on page(s) [6] (plain); stated page 6
+[oaw4205875928] E PASS screen v1.1 u1 S2: 12 words; found on page(s) [9] (plain); stated page 9
 [oaw4224303069] R PASS: sha256 2c95d704d5d03eed (catalogue 2c95d704d5d03eed), extraction reproduced: True
 [oaw4224303069] I PASS doi 10.3390/app12084067: title, first author and year match (cached response)
 [oaw4224303069] I PASS citation year 2022 against the identifiers' years [2022]
@@ -6983,7 +6983,7 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw3015568951] E PASS claim buk20-c2: 17 words; found on page(s) [4] (plain); stated page 4
 [oaw3034493169] R PASS: sha256 dfdd6242c032ec09 (catalogue dfdd6242c032ec09), extraction reproduced: True
 [oaw3034493169] I SKIP url https://arxiv.org/pdf/2006.04992: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)
-[oaw3034493169] I PASS arxiv 2006.04992: title, first author and year match
+[oaw3034493169] I PASS arxiv 2006.04992: title, first author and year match (cached response)
 [oaw3034493169] I PASS citation year 2020 against the identifiers' years [2020]
 [oaw3034493169] E PASS claim dos20-c1: 26 words; found on page(s) [1] (plain); stated page 1
 [oaw3034493169] E PASS claim dos20-c2: 15 words; found on page(s) [1] (plain); stated page 1
@@ -7066,9 +7066,9 @@ checks: 8175; FAIL: 0; SKIP: 86 (nothing checked: 62 URL identifiers, which no r
 [oaw4297910699] E PASS screen v1.1 S3: 7 words; found on page(s) [49] (plain); stated page 49
 [oaw4297910699] E PASS screen v1.1 S4: 6 words; found on page(s) [20] (plain); stated page 20
 [oaw4297910699] E PASS screen v1.1 u1 S1: 19 words; found on page(s) [20] (plain); stated page 20
-[oaw4297910699] E PASS screen v1.1 u1 S2: 19 words; found on page(s) [13] (plain); stated page 13
+[oaw4297910699] E PASS screen v1.1 u1 S2: 32 words; found on page(s) [8] (plain); stated page 8
 [oaw4297910699] E PASS screen v1.1 u2 S1: 19 words; found on page(s) [20] (plain); stated page 20
-[oaw4297910699] E PASS screen v1.1 u2 S2: 19 words; found on page(s) [13] (plain); stated page 13
+[oaw4297910699] E PASS screen v1.1 u2 S2: 32 words; found on page(s) [8] (plain); stated page 8
 [oaw4312629921] R PASS: sha256 25af1034128de8f1 (catalogue 25af1034128de8f1), extraction reproduced: True
 [oaw4312629921] I PASS doi 10.35842/ijicom.v4i1.50: title, first author and year match (cached response)
 [oaw4312629921] I PASS citation year 2022 against the identifiers' years [2022]
