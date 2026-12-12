@@ -57,33 +57,37 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 | Link class | Example | Check |
 |---|---|---|
 | Relative file links | `[text](path/to/file.md)` | target exists on disk |
-| Same-file anchors | `[text](#some-heading)` | heading exists in the file |
-| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
+| Relative images | `![plot](images/plot.png)`, `![](images/plot.png)` | the image file exists; an empty alt text is still a link |
+| Same-file anchors | `[text](#some-heading)` | the fragment names an id GitHub gives the file: a heading's, or an HTML `id` or `name` |
+| Cross-file anchors | `[text](other.md#some-heading)` | the fragment names an id GitHub gives the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown is left alone, including a scanned `.rst` or `.txt` file, a GitHub line anchor (`script.py#L10`), a directory, or an ecosystem-root file |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
 
-External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
+External URLs (`http`, `https`, `mailto`, `ftp`), `data:` URIs and protocol-relative `//` links are skipped. So are an HTML `<img>`, a reference-style image, a reStructuredText image directive, and a link or image inside a fence or inline code.
 
 ### Heading anchors
 
-A same-file fragment (`#cafe`) and a fragment into another `.md` or `.markdown` file must equal the heading id. `_heading_to_anchor` in [`check_doc_links.py`](juniper_doc_tools/check_doc_links.py) builds that id, and the checker compares the fragment as written.
+A fragment must name an id GitHub gives the rendered file, the way GitHub makes it. `_extract_headings` and `_heading_to_anchor` in [`check_doc_links.py`](juniper_doc_tools/check_doc_links.py) build the ids:
 
-1. Strip the heading and lowercase it.
-2. Normalize with NFKD, then drop every character that is not a Unicode word character, whitespace, or a hyphen. A combining mark left by NFKD drops in that pass, so `Café` is `cafe` and `Ångström` is `angstrom`. A letter NFKD does not split stays, so `Straße` is `straße` and `øl` is `øl`. An underscore stays. An ampersand, a backtick, and a period drop.
-3. Turn each whitespace character into one hyphen. A hyphen in the middle stays, including a run of them. Nothing collapses `--` into `-`.
-4. Strip hyphens from either end.
+1. A heading is one to six `#` after at most three spaces, then a space, a tab or the end of the line, or a paragraph underlined with `=` or `-` in a markdown file, or either one inside a `>` block quote. A line ends at a line feed or a carriage return only. A heading inside fenced code, an HTML comment or an HTML block, and YAML front matter, add no id.
+   A fence closes on a run of its character at least as long, indented at most three spaces; a `>` line inside a fence opened outside a quote is code; and a line that starts with three backticks and holds another backtick is no fence.
+2. The id is the heading's rendered text: markup removed (emphasis, a code span's backticks, a link's destination, an image, an HTML tag or comment, a closing `#` run), then lowercased. Letters keep their accents. Punctuation other than `-` and `_`, symbols such as emoji, and every whitespace character but the ASCII space are deleted, but the zero-width non-joiner and joiner (U+200C, U+200D) stay. Each space becomes one hyphen, and a hyphen at either end stays.
+3. A repeated id gets `-1`, `-2`, and so on, in document order.
+4. An HTML `id` or `name` (`<a id="x"></a>`, `<a name="x"></a>`) is reached by `#x`.
 
 | Heading text | Id | Reported missing |
 |---|---|---|
-| `Café` | `cafe` | `#café`, `#Cafe` |
-| `- Warning -` | `warning` | `#-warning`, `#warning-`, `#--warning--` |
-| `Left -- right` | `left----right` | `#left-right` |
+| `Café` | `café` | `#cafe`, `#Café` |
+| `- Warning -` | `--warning--` | `#warning`, `#-warning`, `#warning-` |
+| `🚀 Launch` | `-launch` | `#launch` |
 | `Design & the model` | `design--the-model` | `#design-the-model` |
 | `` `predict_merge.py` operator contract `` | `predict_mergepy-operator-contract` | `#predict_merge.py-operator-contract` |
+| `Left`, a tab, `right` | `leftright` | `#left-right` |
+| `Dup`, then `Dup` again | `dup`, then `dup-1` | `#dup-2` |
 
-The hashes are the first characters on the line, so a heading with leading spaces adds no id. A heading line inside a fence is still an id. A link inside a fence is skipped. A second copy of a heading keeps the same id: `#dup` matches both, and `#dup-1` is reported missing.
+The fragment is compared as written, and percent-decoded as a browser does it, so `#caf%C3%A9` names the id `café`. A link's destination is stripped of whitespace at either end, a `<...>` destination is the path inside the brackets, and a `"title"` after the destination is not part of it.
 
-The error text and the CI command are in [Heading anchors](../docs/REFERENCE.md#heading-anchors).
+The rules, the places the checker still differs from GitHub, and the error text are in [Heading anchors](../docs/REFERENCE.md#heading-anchors).
 
 ## Status
 

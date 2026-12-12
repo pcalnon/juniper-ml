@@ -23,6 +23,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     other 11 pin what does not change (a present heading, non-markdown targets and directories, a missing
     file, same-file anchors, the verbose OK line, the `skip` and `warn` modes, which read no sibling, and an
     ecosystem-root target).
+- **A fragment is checked against the ids GitHub gives the rendered file.** The checker kept its own heading
+  rules, and they differed from GitHub's: it folded accents (`## Café` was `#cafe`, GitHub's id is `#café`),
+  trimmed a hyphen at either end (`## 🚀 Launch` was `#launch`, GitHub's is `#-launch`), gave a repeated heading
+  no `-1`, counted a heading inside fenced code, and knew no `<a id>` or `<a name>` target. The Overtoad's rulings
+  S22-Q3 (2026-12-10) and S22-Q6 (2026-12-11, "Follow GitHub") in juniper-ml's Cursor flood-4 arc replace them with
+  GitHub's: a repeated id gets `-1`, `-2` (github-slugger's numbering); an HTML `id` or `name` is a target; a
+  heading inside fenced code, an HTML comment or block, or YAML front matter adds no id; a heading may be indented
+  up to three spaces, sit in a `>` block quote, or be underlined with `=` or `-` (in a markdown file); the marker
+  needs a space or a tab after it, so a non-breaking space no longer makes a heading; the id is the heading's
+  rendered text (markup removed), lowercased with its accents kept, with every whitespace character but the space
+  deleted and no hyphen trimmed, but the zero-width non-joiner and joiner kept (GitHub keeps them, github-slugger does
+  not). A fence closes as GitHub's does: a `>` line inside a fence opened outside a quote is code, a closing fence is
+  indented at most three spaces, and a backtick fence's first line holds no other backtick. A line ends only at a line
+  feed or a carriage return, a link label is at most 1000 bytes (cmark-gfm), and a parenthesized title holds no
+  unescaped `(`. The scan's work grows linearly with a line: the code review of this change found lines on which it
+  was quadratic (a 40 KB line took 17.6 s). A percent-encoded fragment is decoded, a `<...>` destination is the path
+  inside the brackets, and a `"title"` after a destination is not part of it. The new ids equal the ones GitHub renders
+  for 528 markdown files of the ten Juniper repositories and for juniper-ml's `docs/REFERENCE.md` as of 2026-10-18
+  (457 headings); a count over every repository's `main` on 2026-12-11 found no link that breaks and none that
+  newly passes. Where it still differs from GitHub is listed in juniper-ml's `docs/REFERENCE.md` (Heading anchors).
+  - **Tests**: `tests/test_github_heading_ids.py` (new, 81 cases, each named for one of GitHub's rules and checked
+    against GitHub's rendering, with juniper-ml#2805's letter test carried and juniper-ml#2810's three tests inverted);
+    `tests/test_heading_scan_work_bounds.py` (new, 14 cases: the scan's work at four times a line's length is at
+    most five times the work, counted in executed lines, or a line long enough that quadratic work runs for
+    minutes); `tests/test_heading_anchor_fold.py` (juniper-ml#2801's two pins inverted: `#café` and `#--warning--`);
+    `tests/test_link_destination_isspace.py` (the quoted-title pin inverted); `tests/test_destination_pattern_bounds.py`
+    (three of juniper-ml#2815's five tests, and a pin of the link scan's line split: `str.splitlines` ends a line at
+    a vertical tab, a form feed or U+2028, where GitHub keeps them in a link's destination, a difference
+    juniper-ml's `docs/REFERENCE.md` lists).
 
 ## [0.1.2] - 2026-08-30
 

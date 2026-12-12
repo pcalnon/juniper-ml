@@ -29,6 +29,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
   now names them.
 
+### Changed
+
+- **`juniper-doc-tools`: a fragment is checked against the ids GitHub gives the rendered file** (the Overtoad's
+  rulings S22-Q3 of 2026-12-10 and S22-Q6 of 2026-12-11, "Follow GitHub", in the Cursor flood-4 arc). The checker
+  folded accents, trimmed a hyphen at either end, gave a repeated heading no `-1`, counted a heading inside fenced
+  code and knew no `<a id>` or `<a name>` target; it now builds GitHub's ids (`juniper-doc-tools/CHANGELOG.md`
+  [Unreleased] lists the rules), and `docs/REFERENCE.md` § Heading anchors states them with the places it still
+  differs; its scan's work grows linearly with a line. It inverts merged juniper-ml#2801's accent and hyphen pins,
+  carries the true parts of juniper-ml#2805 and #2815 and #2810's three tests inverted, and the true sentences of the docs PRs juniper-ml#2806,
+  #2809, #2819 and #2824. A count over the `main` of all ten Juniper repositories on 2026-12-11 found no link that
+  breaks and none that newly passes.
+  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
+  only through a release, which is the Overtoad's.
+
 ### Fixed
 
 - **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.6 resolved to on 2026-12-12** (0.3.47). From
