@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Session 23: run pytest for a sub-package dir of a scratch repo with that dir first on PYTHONPATH. Usage: REPO PKGDIR PY
+
+Project: juniper-ml
+Sub-Project: ad-hoc tooling (the Cursor flood of 2026-12-04/05, flood-4 arc session 23)
+Author: Paul Calnon
+Created: 2026-12-12
+Status: ad-hoc -- written and run by session 23 from tmp/flood4/session23/tools/ (its logs and outputs stay there)
+Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
+Related: tmp/flood4/session23/STATE_S23.txt; prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-12_flood4-session23-local-main-and-d11-landed-rulings-s23-builders-next.md
+"""
+from pathlib import Path
+import os, subprocess, sys
+S = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/hidden-scribbling-toast"
+repo, pkg, py = sys.argv[1:4]
+e = dict(os.environ); e["GIT_CEILING_DIRECTORIES"] = f"{S}/tmp:{e.get('GIT_CEILING_DIRECTORIES','')}".rstrip(":")
+e["PYTHONPATH"] = os.path.join(repo, pkg) + (":" + e["PYTHONPATH"] if e.get("PYTHONPATH") else "")
+mod = pkg.replace("-", "_")
+r = subprocess.run([py, "-c", f"import {mod};print({mod}.__file__)"], capture_output=True, text=True, env=e, cwd=os.path.join(repo, pkg)); print("imports:", r.stdout.strip() or r.stderr.strip()[-200:])
+r = subprocess.run([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], capture_output=True, text=True, env=e, cwd=os.path.join(repo, pkg))
+print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-500:]); sys.exit(r.returncode)
