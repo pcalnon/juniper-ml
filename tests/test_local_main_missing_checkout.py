@@ -14,14 +14,17 @@ requests moved main with ``update-ref`` instead, which left the moved checkout's
 origin/main. ``repair`` now refuses, ahead or only behind, before any plan or backup:
 
 - a path that is not there, or not a directory: ``git worktree repair`` in the new location (or moving the directory
-  back) lets the next run reset or fast-forward there; ``git worktree prune`` is only for a deleted checkout, after
-  which main is leveled with ``update-ref``; prune of a moved one deletes its admin directory;
+  back) lets the next run reset or fast-forward there. A deleted checkout's registration goes by ``git worktree
+  remove <path>`` when nothing is at the path, or by deleting its admin directory, which the refusal names, when
+  something is; the next run levels main with ``update-ref``. Either, for a moved checkout, deletes the admin
+  directory it still uses. ``git worktree prune`` is never advised (the Overtoad's ruling S23-Q4, 2026-12-12);
 - a directory recreated at the path is not that worktree (git there fails, or walks up);
 - a level main is left alone: LEVEL returns before any of these checks, and the first line still names the holder;
 - a holder whose ``gitdir`` file is empty (the list omits it) is refused when main is only behind, too;
 - an operation in progress in a moved checkout is refused first, named by the worktree's admin dir, since the old
   path is not where it is (the session-23 code review, CL-4);
-- a locked registration, which prune skips, is named with its unlock step (the second review, R2-m1);
+- a locked registration: ``git worktree remove`` refuses it, so the refusal names ``git worktree unlock`` first;
+  deleting its admin directory needs no unlock (the second review, R2-m1, adapted to S23-Q4);
 - from git 2.54 a fetch or a merge starts automatic maintenance, which prunes exactly these registrations; the
   tool's own fetch and fast-forward must not (R2-M1). Those pins re-enable maintenance for the tool's run and skip
   on an older git, which has no such prune.
@@ -41,7 +44,8 @@ from pathlib import Path
 from tests.test_local_main_sync import GitWorld
 
 NOT_THERE = "which is not there"
-DO_NOT_PRUNE = "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository."
+NEVER_MOVED = "Never remove the registration of a worktree you moved: the moved checkout still uses that admin directory and stops being a repository."
+NO_PRUNE = "Do not use `git worktree prune`: it also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired."
 NOTHING = "Nothing was changed."
 
 
@@ -91,13 +95,16 @@ class MissingCheckoutWorld(GitWorld):
 class GoneCheckoutTests(MissingCheckoutWorld):
     """The registered directory is not there."""
 
-    def test_a_removed_worktree_that_had_main_checked_out_is_refused_until_pruned(self) -> None:
-        """From #2889. A deletion looks like a move, so the ref stays until prune drops the registration."""
+    def test_a_removed_worktree_that_had_main_checked_out_is_refused_until_its_registration_is_removed(self) -> None:
+        """From #2889, its recovery step rewritten to the Overtoad's ruling S23-Q4 (2026-12-12). A deletion looks like a
+        move, so the ref stays until the registration goes: with nothing at the path, ``git worktree remove <path>``,
+        which the refusal names; the next run levels main with ``update-ref``."""
         local, upstream = self.diverge()
         linked, _gitdir = self.linked_main()
         shutil.rmtree(linked)
-        self.assert_refused(f"main is checked out at {linked}, {NOT_THERE}.", local)
-        self.git(self.work, "worktree", "prune")
+        for proc in self.assert_refused(f"main is checked out at {linked}, {NOT_THERE}.", local):
+            self.assertIn(f"If you deleted it, `git worktree remove {linked}`, then re-run.", proc.stdout)
+        self.git(self.work, "worktree", "remove", str(linked))
         proc = self.tool("repair", "--apply", "--no-fetch")
         self.assert_tool(proc, 0)
         self.assertIn("(not checked out in any worktree)", proc.stdout)
@@ -151,18 +158,20 @@ class GoneCheckoutTests(MissingCheckoutWorld):
         self.assertEqual(self.git(moved, "status", "--short").stdout.strip(), "")
 
     def test_the_refusal_tells_the_user_not_to_prune_a_moved_worktree(self) -> None:
-        """From #2896. Prune deletes the admin directory and the moved checkout stops being a repository; the
-        refusal says so, names ``git worktree repair``, and prunes nothing itself. It also says that prune deletes any
-        other moved worktree that was not repaired or locked (measured in the session-23 fix-up)."""
+        """From #2896, its wording rewritten to the Overtoad's ruling S23-Q4 (2026-12-12). Removing a moved worktree's
+        registration deletes the admin directory it still uses, and the moved checkout stops being a repository; the
+        refusal says so, names ``git worktree repair``, and touches no registration itself. It names
+        ``git worktree remove <path>`` only for a deleted checkout, and says not to use ``git worktree prune``, which
+        also deletes the admin directory of every other unlocked worktree moved with ``mv`` and not repaired."""
         local, _upstream = self.diverge()
         linked, gitdir = self.linked_main()
         moved = self.move(linked)
-        for proc in self.assert_refused(DO_NOT_PRUNE, local):
+        for proc in self.assert_refused(NEVER_MOVED, local):
             self.assertIn("run `git worktree repair` in its new location (or move it back)", proc.stdout)
-            self.assertIn("If you deleted it, `git worktree prune`, then re-run.", proc.stdout)
-            self.assertIn("Prune also deletes the admin directory of any other worktree you moved and did not repair or lock.", proc.stdout)
+            self.assertIn(f"If you deleted it, `git worktree remove {linked}`, then re-run.", proc.stdout)
+            self.assertIn(NO_PRUNE, proc.stdout)
             self.assertNotIn("is locked", proc.stdout)
-        self.assertTrue(gitdir.is_dir(), "repair must not prune; prune would delete this admin directory")
+        self.assertTrue(gitdir.is_dir(), "repair must not remove the registration; that deletes this admin directory")
         self.assertEqual(self.git(moved, "rev-parse", "--is-inside-work-tree").stdout.strip(), "true")
         self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
         self.assertEqual(self.sha(moved, "HEAD"), local)
@@ -172,12 +181,13 @@ class GoneCheckoutTests(MissingCheckoutWorld):
         local = self.local_commit("upstream.txt", "local\n", "local only")
         upstream = self.land("upstream.txt", "upstream\n", "upstream only")
         self.git(self.work, "fetch", "-q", "origin")
-        linked, _gitdir = self.linked_main()
+        linked, gitdir = self.linked_main()
         moved = self.move(linked)
         linked.write_text("occupying the registered path\n")
         for proc in self.assert_refused(f"main is checked out at {linked}, which is not a directory.", local):
             self.assertIn(f"(checked out at {linked}, which is not a directory)", proc.stdout)
-            self.assertIn(DO_NOT_PRUNE, proc.stdout)
+            self.assertIn(f"If you deleted it, delete its registration, the directory {gitdir}, then re-run (`git worktree remove` refuses while something is at {linked}).", proc.stdout)
+            self.assertIn(NEVER_MOVED, proc.stdout)
         self.assertNotEqual(self.sha(self.work, "main"), upstream)
         self.assertEqual(linked.read_text(), "occupying the registered path\n")
         self.assertEqual((moved / "upstream.txt").read_text(), "local\n")
@@ -185,36 +195,109 @@ class GoneCheckoutTests(MissingCheckoutWorld):
         self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
 
     def test_a_locked_deleted_checkout_names_the_unlock_step(self) -> None:
-        """NEW [R2-m1]. ``git worktree prune`` skips a locked registration, so for a deleted checkout of main added with
-        ``--lock`` the prune advice alone changes nothing; the refusal names ``git worktree unlock <path>``."""
+        """NEW [R2-m1], adapted to the Overtoad's ruling S23-Q4. ``git worktree remove`` refuses a locked registration
+        (measured: "cannot remove a locked working tree", with ``--force`` too), so for a deleted checkout of main
+        added with ``--lock`` the refusal names ``git worktree unlock <path>`` first; after both steps the next run
+        levels main with ``update-ref``."""
         local, upstream = self.diverge()
         self.git(self.work, "switch", "-q", "-c", "topic")
         linked = self.root / "linked"
         self.git(self.work, "worktree", "add", "-q", "--lock", str(linked), "main")
         shutil.rmtree(linked)
-        unlock = f"Its registration is locked, so prune skips it: run `git worktree unlock {linked}` first."
+        advice = f"If you deleted it, `git worktree unlock {linked}` (its registration is locked, and `git worktree remove` refuses a locked one), then `git worktree remove {linked}`, then re-run."
         for proc in self.assert_refused(f"main is checked out at {linked}, {NOT_THERE}.", local):
-            self.assertIn(unlock, proc.stdout)
-        self.git(self.work, "worktree", "prune")
-        self.assert_refused(unlock, local)
+            self.assertIn(advice, proc.stdout)
+        refused = self.git(self.work, "worktree", "remove", str(linked), check=False)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("cannot remove a locked working tree", refused.stderr)
+        self.assert_refused(advice, local)
         self.git(self.work, "worktree", "unlock", str(linked))
-        self.git(self.work, "worktree", "prune")
+        self.git(self.work, "worktree", "remove", str(linked))
         proc = self.tool("repair", "--apply", "--no-fetch")
         self.assert_tool(proc, 0)
         self.assertIn("update-ref", proc.stdout)
         self.assertEqual(self.sha(self.work, "main"), upstream)
 
-    def test_a_locked_registration_with_a_directory_at_its_path_names_the_unlock_step(self) -> None:
-        """NEW [R2-m1]. The same lock on a deleted checkout whose path holds a new directory: the not-that-worktree
-        refusal names the unlock step too."""
-        local, _upstream = self.diverge()
+    def test_a_locked_registration_with_a_directory_at_its_path_is_cleared_by_deleting_it(self) -> None:
+        """NEW [R2-m1], adapted to the Overtoad's ruling S23-Q4. The same lock on a deleted checkout whose path holds a
+        new directory: ``git worktree remove`` refuses anything at the path, so the not-that-worktree refusal names
+        the registration's admin dir, with no unlock step (the lock goes with the admin dir). After that the next run
+        levels main with ``update-ref``, and the directory at the path is untouched."""
+        local, upstream = self.diverge()
         self.git(self.work, "switch", "-q", "-c", "topic")
         linked = self.root / "linked"
         self.git(self.work, "worktree", "add", "-q", "--lock", str(linked), "main")
+        admin = self.work / ".git" / "worktrees" / "linked"
+        self.assertTrue((admin / "locked").is_file())
         shutil.rmtree(linked)
         linked.mkdir()
+        (linked / "keep.txt").write_text("keep\n")
         for proc in self.assert_refused(f"main is registered as checked out at {linked}, but that directory is not that worktree", local):
-            self.assertIn(f"Its registration is locked, so prune skips it: run `git worktree unlock {linked}` first.", proc.stdout)
+            self.assertIn(f"Only if you deleted it, delete its registration, the directory {admin}, then re-run (`git worktree remove` refuses while something is at {linked}).", proc.stdout)
+            self.assertNotIn("git worktree unlock", proc.stdout)
+        shutil.rmtree(admin)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(sorted(p.name for p in linked.iterdir()), ["keep.txt"])
+
+    def test_no_refusal_advises_git_worktree_prune(self) -> None:
+        """NEW [S23-Q4]. The Overtoad ruled (2026-12-12) that no refusal advises ``git worktree prune``: it also
+        deletes the admin directory of every other unlocked worktree moved with ``mv``. With nothing, a file and then
+        a directory at a deleted checkout's path (the missing-path, not-a-directory and not-that-worktree refusals),
+        each refusal names prune once, in the sentence that says not to use it."""
+        local, _upstream = self.diverge()
+        linked, _gitdir = self.linked_main()
+        shutil.rmtree(linked)
+        for occupant in ("nothing", "a file", "a directory"):
+            if occupant == "a file":
+                linked.write_text("a file\n")
+            elif occupant == "a directory":
+                linked.unlink()
+                linked.mkdir()
+            with self.subTest(occupant=occupant):
+                for proc in self.assert_refused("REFUSED: main is", local):
+                    self.assertEqual(proc.stdout.count("git worktree prune"), 1, proc.stdout)
+                    self.assertIn(NO_PRUNE, proc.stdout)
+                    self.assertNotIn("prune`, then", proc.stdout)
+
+    def test_a_file_left_at_a_deleted_checkouts_path_is_cleared_by_deleting_its_registration(self) -> None:
+        """NEW [S23-Q4]. A file at a deleted checkout's path: ``git worktree remove`` refuses it (validation fails), so
+        the refusal names the registration's admin dir; deleting that, the next run levels main with ``update-ref``
+        and leaves the file alone."""
+        local, upstream = self.diverge()
+        linked, gitdir = self.linked_main()
+        shutil.rmtree(linked)
+        linked.write_text("a file\n")
+        advice = f"If you deleted it, delete its registration, the directory {gitdir}, then re-run (`git worktree remove` refuses while something is at {linked})."
+        for proc in self.assert_refused(f"main is checked out at {linked}, which is not a directory.", local):
+            self.assertIn(advice, proc.stdout)
+        self.assertNotEqual(self.git(self.work, "worktree", "remove", str(linked), check=False).returncode, 0)
+        shutil.rmtree(gitdir)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(linked.read_text(), "a file\n")
+
+    def test_a_dangling_link_at_a_deleted_checkouts_path_is_cleared_by_deleting_its_registration(self) -> None:
+        """NEW [S23-Q4]. A symlink to nothing at a deleted checkout's path reads as not there, but ``git worktree
+        remove`` refuses it (git sees the link), so the refusal names the registration's admin dir; deleting that,
+        the next run levels main with ``update-ref``."""
+        local, upstream = self.diverge()
+        linked, gitdir = self.linked_main()
+        shutil.rmtree(linked)
+        linked.symlink_to(self.root / "nowhere")
+        for proc in self.assert_refused(f"main is checked out at {linked}, {NOT_THERE}.", local):
+            self.assertIn(f"If you deleted it, delete its registration, the directory {gitdir}, then re-run (`git worktree remove` refuses while something is at {linked}).", proc.stdout)
+        self.assertNotEqual(self.git(self.work, "worktree", "remove", str(linked), check=False).returncode, 0)
+        shutil.rmtree(gitdir)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(linked.is_symlink())
 
     def test_a_symlink_to_the_moved_checkout_is_leveled_in_place(self) -> None:
         """From #2893. The registered path follows to the live checkout, so ``reset --keep`` runs there."""

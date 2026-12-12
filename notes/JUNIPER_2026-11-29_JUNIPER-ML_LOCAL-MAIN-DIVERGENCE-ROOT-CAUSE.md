@@ -122,8 +122,9 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (51 tests) r
   - a linked checkout of `main` whose `gitdir` file is missing, empty or unreadable is left out of that list, and
     `update-ref` left its index as a staged revert of `origin/main`. Refused;
   - a registered checkout whose directory was moved or deleted made `repair` exit 2 with a raw OS error. Refused,
-    with the recovery: `git worktree repair` in the new location for a move, `git worktree prune` only for a
-    deletion, never for a move (prune deletes the moved checkout's admin directory);
+    with the recovery: `git worktree repair` in the new location for a move; for a deletion, `git worktree remove
+    <path>`, or deleting the registration's admin directory when something is at the path; neither for a move,
+    and never `git worktree prune` (the Overtoad's ruling S23-Q4);
   - a registered path that exists but is no worktree (no `.git`, or an empty one) made `reset --keep` walk up and
     reset the enclosing checkout's branch. Refused;
   - a `.git` file or symlink there naming another git dir of the repository did the same. Refused;

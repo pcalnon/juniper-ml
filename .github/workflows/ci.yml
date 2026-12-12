@@ -1765,10 +1765,10 @@ jobs:
           # main holds it; an unreadable admin dir refuses on every Python. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_registry_hold.py
           # tests/test_local_main_missing_checkout.py: a registered checkout of main that was moved, deleted or
-          # replaced is refused, ahead or only behind, with the recovery (git worktree repair, move it back, prune
-          # only a deleted one, unlock a locked one); an operation in progress there is refused first, by its admin
-          # dir; a level main is left alone and the first line still names the holder; on git >= 2.54 the tool's own
-          # fetch and fast-forward prune no registration. Stdlib only.
+          # replaced is refused, ahead or only behind, with the recovery (git worktree repair, move it back; for a
+          # deleted one git worktree remove, unlocked first, or its admin dir; never prune); an operation in progress
+          # there is refused first, by its admin dir; a level main is left alone and the first line still names the
+          # holder; on git >= 2.54 the tool's own fetch and fast-forward prune no registration. Stdlib only.
           python3 -m unittest -v tests/test_local_main_missing_checkout.py
           # tests/test_local_main_repair_arms.py: pins repair's cherry-pick / revert / bisect refusals, a backup
           # branch that cannot be created (exit 2, nothing else tried) and the two only-behind arms. Stdlib only.

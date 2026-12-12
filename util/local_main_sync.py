@@ -69,10 +69,14 @@ recover:
   dir; there the work tree may be the one git reports (``core.worktree``), and the git dir and HEAD must match.
   Then an ahead main is reset there and an only-behind one fast-forwarded (``git merge --ff-only``).
 
-A moved worktree is registered again by ``git worktree repair`` run in its new location. ``git worktree prune``
-deletes the admin directory of every unlocked registration whose ``.git`` it cannot find, a moved one included,
-and that checkout stops being a repository. A deleted checkout of main is refused until its registration is
-pruned; ``repair`` then levels main with ``update-ref``.
+A moved worktree is registered again by ``git worktree repair`` run in its new location. A deleted checkout of
+main is refused until its registration is gone (the Overtoad's ruling S23-Q4): ``git worktree remove <path>``
+when nothing is at the path (``git worktree unlock <path>`` first when it is locked, since remove refuses a
+locked one), otherwise deleting its admin directory, ``<common dir>/worktrees/<id>``, which the refusal names;
+``repair`` then levels main with ``update-ref``. Either, for a moved worktree, deletes the admin directory that
+checkout still uses, and it stops being a repository. ``git worktree prune`` is never advised: it deletes the
+admin directory of every unlocked registration whose ``.git`` it cannot find, every worktree moved with ``mv``
+and not repaired included.
 
 ``guard`` installs the two hooks in ``util/git_hooks/`` into the repository's hooks directory (``core.hooksPath``
 when that is set) and sets ``branch.main.rebase=false`` and ``branch.main.mergeoptions=--ff-only``, so that ``git
@@ -418,9 +422,29 @@ def locate(git: Git) -> Where:
 
     # The operation is in that worktree, which is not at its registered path: name it by its admin dir instead.
     registered = f"the worktree registered in {holder.admin}"
-    # git worktree repair and prune act on linked worktrees only, and prune skips a locked registration.
+    # git worktree repair and remove act on linked worktrees only.
     linked = not holder.main_worktree
-    unlock = f"Its registration is locked, so prune skips it: run `git worktree unlock {path}` first. " if linked and os.path.exists(holder.admin / "locked") else ""
+
+    def recovery(moved: str, deleted: str, occupied: bool) -> str:
+        """A linked holder's recovery when its registered path is not that checkout (the Overtoad's ruling S23-Q4,
+        2026-12-12: name one registration, never prune). ``git worktree remove`` drops the registration only while
+        nothing is at the path, a dangling link included, and refuses a locked one until ``git worktree unlock``;
+        otherwise the registration is its admin dir. For a moved worktree either deletes the admin dir it still uses.
+        ``git worktree prune`` also deletes that of every other unlocked worktree moved with mv and not repaired."""
+        if not linked:
+            return ""
+        if occupied:
+            step = f"delete its registration, the directory {holder.admin}, then re-run (`git worktree remove` refuses while something is at {path})"
+        elif os.path.exists(holder.admin / "locked"):
+            step = f"`git worktree unlock {path}` (its registration is locked, and `git worktree remove` refuses a locked one), then `git worktree remove {path}`, then re-run"
+        else:
+            step = f"`git worktree remove {path}`, then re-run"
+        return (
+            f"If you moved {moved}, run `git worktree repair` in its new location (or move it back), then re-run. {deleted} {step}. "
+            "Never remove the registration of a worktree you moved: the moved checkout still uses that admin directory and stops being a repository. "
+            "Do not use `git worktree prune`: it also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired. "
+        )
+
     try:
         what = kind(path)
     except Unprovable as exc:
@@ -432,15 +456,7 @@ def locate(git: Git) -> Where:
             refusal=in_progress(registered)
             or (
                 f"REFUSED: main is checked out at {path}, which is {'not a directory' if there else 'not there'}. "
-                + (
-                    "If you moved that worktree, run `git worktree repair` in its new location (or move it back), then re-run. "
-                    "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
-                    "If you deleted it, `git worktree prune`, then re-run. "
-                    "Prune also deletes the admin directory of any other worktree you moved and did not repair or lock. "
-                    if linked
-                    else ""
-                )
-                + unlock
+                + recovery("that worktree", "If you deleted it,", there or path.is_symlink())
                 + nothing
             ),
         )
@@ -453,15 +469,7 @@ def locate(git: Git) -> Where:
             or (
                 f"REFUSED: main is registered as checked out at {path}, but that directory is not that worktree ({problem}). "
                 "A reset or merge there could move another branch, or another repository's. "
-                + (
-                    "If you moved the worktree, run `git worktree repair` in its new location (or move it back), then re-run. "
-                    "Only if you deleted it, `git worktree prune`, then re-run; never prune a worktree you moved: it deletes its admin directory. "
-                    f"Prune keeps this registration while {path} holds a `.git`, so move whatever is there aside first; "
-                    "it also deletes the admin directory of any other worktree you moved and did not repair or lock. "
-                    if linked
-                    else ""
-                )
-                + unlock
+                + recovery("the worktree", "Only if you deleted it,", True)
                 + nothing
             ),
         )

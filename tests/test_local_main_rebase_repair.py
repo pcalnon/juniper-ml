@@ -40,7 +40,8 @@ NOT_THAT = "is not that worktree"
 OMITTED = "so `git worktree list` omits it and its directory is unknown"
 UNPROVEN = "could not be ruled out"
 NOTHING = "Nothing was changed."
-PRUNE_ADVICE = "Only if you deleted it, `git worktree prune`, then re-run; never prune a worktree you moved: it deletes its admin directory."
+NEVER_MOVED = "Never remove the registration of a worktree you moved: the moved checkout still uses that admin directory and stops being a repository."
+NO_PRUNE = "Do not use `git worktree prune`: it also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired."
 
 
 class RepairWorld(GitWorld):
@@ -402,9 +403,10 @@ class NotThatWorktreeTests(RepairWorld):
     def test_a_recreated_nested_directory_does_not_reset_the_enclosing_branch(self) -> None:
         """From #2905 (also #2897, #2898, #2901). The old path is a directory again, with no ``.git``: reset there walks up.
 
-        The refusal carries #2898's prune advice as the Overtoad worded it (2026-12-11): prune only a deleted worktree;
-        and the limits measured in the session-23 fix-up: prune keeps a registration whose path holds a ``.git``, and
-        deletes any other moved worktree that was not repaired or locked.
+        The refusal carries #2898's advice as the Overtoad reworded it (S23-Q4, 2026-12-12): only for a deleted worktree,
+        delete its registration, the admin dir it names (``git worktree remove`` refuses while something is at the
+        path); never for a moved one; never ``git worktree prune``, which also deletes the admin directory of every
+        other unlocked worktree moved with ``mv`` and not repaired.
         """
         local, upstream, inside, topic = self._nested_main()
         moved = self.root / "inside-moved"
@@ -414,8 +416,10 @@ class NotThatWorktreeTests(RepairWorld):
         for proc in self.assert_refused(f"main is registered as checked out at {inside}, but that directory {NOT_THAT} (git there uses the git dir {self.work / '.git'})", local):
             self.assertIn(f"(registered as checked out at {inside}, which {NOT_THAT})", proc.stdout)
             self.assertIn("run `git worktree repair` in its new location (or move it back)", proc.stdout)
-            self.assertIn(PRUNE_ADVICE, proc.stdout)
-            self.assertIn(f"Prune keeps this registration while {inside} holds a `.git`, so move whatever is there aside first; it also deletes the admin directory of any other worktree you moved and did not repair or lock.", proc.stdout)
+            admin = self.work / ".git" / "worktrees" / inside.name
+            self.assertIn(f"Only if you deleted it, delete its registration, the directory {admin}, then re-run (`git worktree remove` refuses while something is at {inside}).", proc.stdout)
+            self.assertIn(NEVER_MOVED, proc.stdout)
+            self.assertIn(NO_PRUNE, proc.stdout)
         self._assert_topic_untouched(topic)
         self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
         self.git(moved, "worktree", "repair")
@@ -642,7 +646,8 @@ class NotThatWorktreeTests(RepairWorld):
     def test_a_separate_git_dir_main_worktree_is_refused_without_worktree_advice(self) -> None:
         """NEW [CL-7]. ``git worktree list`` places a ``--separate-git-dir`` main worktree at its git
         dir, where git cannot find the work tree. That is refused, as on main's tool; ``git worktree repair`` and
-        ``git worktree prune`` act on linked worktrees, so the refusal does not offer them."""
+        ``git worktree remove`` act on linked worktrees only, and a main worktree's admin dir is its repository, so
+        the refusal offers none of them."""
         store = self.root / "store.git"
         sep = self.root / "sep"
         self.git(self.root, "clone", "-q", f"--separate-git-dir={store}", str(self.origin), str(sep))

@@ -7,8 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`util/ad-hoc/2026-12-11_verify_juniper_ml_0_11_6_published.py`** checks the release the Overtoad's gate published
+  on 2026-12-12 (00:36Z, publish run 48831088708), in 34 checks. juniper-ml 0.11.6's `requires_dist` and its wheel's
+  `METADATA` carry `juniper-recurrence<0.10.0,>=0.9.0` and `juniper-recurrence-model<0.9.0,>=0.8.0` under
+  `extra == "recurrence"`, and PyPI's wheel and sdist carry TestPyPI's sha256. The sdist's 273 source files are
+  blob-identical to the tag `v0.11.6` (`bd15d75e`); the wheel's license file and description are that tag's `LICENSE`
+  and `README.md`, and its `Requires-Dist` is what that tag's `pyproject.toml` declares. `--resolve` dry-runs `[recurrence]` (33 packages, juniper-ml
+  itself included) and `[all]` (97) on Python 3.12, 3.13 and 3.14: each resolves juniper-recurrence 0.9.0 with
+  juniper-recurrence-model 0.8.0. `--version 0.11.5` is the control, run with 0.11.6's expectations: it fails exactly
+  the 16 floor checks and passes the other 18.
+- **`util/ad-hoc/2026-12-11_measure_juniper_ml_0_11_6_upgrade_claims.py`** measures the 0.11.6 notes' claims about
+  environments that already hold something, in two throwaway venvs with pip 26.2.1's dry-run reports; all 35
+  expectations hold. Under 0.11.6, `pip install -U "juniper-ml[recurrence]"` and `[all]` move app 0.8.1 to 0.9.0,
+  model 0.6.0 to 0.8.0 and service-core 0.7.1 to 0.7.2, and `pip install -U juniper-ml` moves none of them. Under
+  0.11.5, an environment that holds app 0.9.0 moves back to 0.8.1 with model 0.6.0, and `pip check` passes there.
+- **`util/ad-hoc/2026-12-11_parent_agents_released_paragraph_0_11_6.py`** moves the parent `Juniper/AGENTS.md`'s
+  meta-package bullet to 0.11.6 (finding B-09 of the 0.11.6 cut's review). That file is unversioned, so this script is
+  its record: four exact-text edits, each of which must match once. The paragraph's "re-probed" date stays
+  2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
+  now names them.
+
 ### Fixed
 
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.6 resolved to on 2026-12-12** (0.3.47). From
+  the cut, the extras table above it excluded the sample's recurrence 0.8.x and model 0.6.x. The sample now lists
+  recurrence 0.9.x and model 0.8.x, with canopy 0.10.x, cascor 0.14.x, ci-tools 0.10.x and data 0.18.x, as
+  `[all]==0.11.6` resolves on Python 3.12, 3.13 and 3.14.
+- **`docs/REFERENCE.md`'s compatibility paragraph no longer says that 0.7.0/0.7.1 changed no floor** (finding B-06 of
+  the 0.11.6 cut's review). 0.7.0 raised `juniper-cascor-client` from 0.6.0's `>=0.4.0` to `>=0.5.0`, so the `0.6.x`
+  row shows 0.7.x's floors. 0.7.0 also added the `recurrence` extra, and 0.7.1 (0.7.0 never reached PyPI) published
+  its first pins, which the paragraph's history left out. Checked against the tags and PyPI's `requires_dist`.
 - **`util/local_main_sync.py repair` moves `main` only where it can show where `main` is checked out.** It learned
   that from `git worktree list` and ran every git command with the caller's environment. On throwaway repositories
   that moved the wrong ref in 25 of 48 layouts (`main` under a live rebase or checkout, or another branch or
@@ -32,12 +62,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`,
     `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_IMPLICIT_WORK_TREE` and `GIT_PREFIX`.
   - **A registered checkout of `main` whose directory was moved or deleted** made `repair` exit 2 with a raw OS
-    error. It is refused, with the recovery: `git worktree repair` in the new location (or move it back), and
-    `git worktree prune` only for a deleted checkout, never a moved one; prune also deletes the admin directory of any
-    other moved worktree not repaired or locked, and keeps a registration whose path holds a `.git`; the
-    not-that-worktree refusal says both, the missing-path one the first. A locked registration, which prune skips, is
-    named with its `git worktree unlock` step. An operation in progress there is refused first, named by the
-    worktree's admin dir.
+    error. It is refused, with the recovery the Overtoad ruled on 2026-12-12 (S23-Q4): for a moved checkout,
+    `git worktree repair` in the new location (or move it back); for a deleted one, `git worktree remove <path>`
+    when nothing is at the path (`git worktree unlock <path>` first when the registration is locked, since `remove`
+    refuses a locked one), and otherwise deleting that registration's admin directory, which the refusal names;
+    neither for a moved checkout, whose admin directory either deletes. No refusal advises `git worktree prune`: it
+    also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired. An
+    operation in progress there is refused first, named by the worktree's admin dir.
   - **From git 2.54 a fetch or a merge starts automatic maintenance**, whose worktree-prune task deletes the
     registration of a checkout whose gitdir file is empty, or that was moved and whose admin index is three months
     old. On git 2.56.1 (CI's) the previous tool's own fetch (`status`, and `repair` without `--no-fetch`) and
@@ -46,8 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `status`'s first line names the holder from the same scan, instead of saying `not checked out in any worktree`
     above a refusal. The docs carry #2870's hook forms and #2871's 40-commit window.
   - **Tests.** Seven suites, CI-wired (275 in the regression list): `tests/test_local_main_rebase_repair.py`,
-    `tests/test_local_main_registry_hold.py` and `tests/test_local_main_missing_checkout.py` (the fixes; 63 of their
-    85 tests fail against the previous tool on git 2.56.1, 61 on git 2.53.0, three of them only on the
+    `tests/test_local_main_registry_hold.py` and `tests/test_local_main_missing_checkout.py` (the fixes; 66 of their
+    88 tests fail against the previous tool on git 2.56.1, 64 on git 2.53.0, three of them only on the
     first line's new wording), and
     `tests/test_local_main_repair_arms.py`,
     `tests/test_local_main_hook_edges.py`, `tests/test_local_main_guard_hook_state.py` and
@@ -56,9 +87,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     format, unreadable directories on every Python, an operation in progress in a moved checkout, a main worktree's
     refusals without `git worktree` advice, three more location variables (one a no-op pin), a bare repository and
     a stray registry file. A second review added four: git 2.54's automatic maintenance (two, which skip on an older
-    git) and a locked registration (two). The fixture in `tests/test_local_main_sync.py` turns that maintenance off
-    for its own git commands: on git 2.56.1 its fetch pruned the registrations two carried tests build.
-    Of 79 one-line mutants of the tool and both hooks, run on git 2.56.1 (CI's), 69 fail a carried
+    git) and a locked registration (two). The ruling S23-Q4 added three: no refusal advises prune, and a file or a
+    dangling link at a deleted checkout's path is cleared by deleting the registration the refusal names; the
+    removed and locked tests now run the advised step, then the tool again. The fixture in
+    `tests/test_local_main_sync.py` turns git 2.54's automatic maintenance off for its own git commands: on git 2.56.1 its fetch pruned the registrations two carried tests build.
+    Of 82 one-line mutants of the tool and both hooks, run on git 2.56.1 (CI's), 72 fail a carried
     test. The other 10 change nothing a test can see: keeping `GIT_ALTERNATE_OBJECT_DIRECTORIES`,
     `GIT_IMPLICIT_WORK_TREE` or `GIT_PREFIX` (the previous tool, which drops none, levels under each), `ref:` without
     a space (git always writes one), an older git's echo of `--show-ref-format` (git 2.53 and 2.56 know the
