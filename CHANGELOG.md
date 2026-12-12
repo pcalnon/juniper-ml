@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`util/ad-hoc/2026-12-11_verify_juniper_ml_0_11_6_published.py`** checks the release the Overtoad's gate published
+  on 2026-12-12 (00:36Z, publish run 48831088708), in 34 checks. juniper-ml 0.11.6's `requires_dist` and its wheel's
+  `METADATA` carry `juniper-recurrence<0.10.0,>=0.9.0` and `juniper-recurrence-model<0.9.0,>=0.8.0` under
+  `extra == "recurrence"`, and PyPI's wheel and sdist carry TestPyPI's sha256. The sdist's 273 source files are
+  blob-identical to the tag `v0.11.6` (`bd15d75e`); the wheel's license file and description are that tag's `LICENSE`
+  and `README.md`, and its `Requires-Dist` is what that tag's `pyproject.toml` declares. `--resolve` dry-runs `[recurrence]` (33 packages, juniper-ml
+  itself included) and `[all]` (97) on Python 3.12, 3.13 and 3.14: each resolves juniper-recurrence 0.9.0 with
+  juniper-recurrence-model 0.8.0. `--version 0.11.5` is the control, run with 0.11.6's expectations: it fails exactly
+  the 16 floor checks and passes the other 18.
+- **`util/ad-hoc/2026-12-11_measure_juniper_ml_0_11_6_upgrade_claims.py`** measures the 0.11.6 notes' claims about
+  environments that already hold something, in two throwaway venvs with pip 26.2.1's dry-run reports; all 35
+  expectations hold. Under 0.11.6, `pip install -U "juniper-ml[recurrence]"` and `[all]` move app 0.8.1 to 0.9.0,
+  model 0.6.0 to 0.8.0 and service-core 0.7.1 to 0.7.2, and `pip install -U juniper-ml` moves none of them. Under
+  0.11.5, an environment that holds app 0.9.0 moves back to 0.8.1 with model 0.6.0, and `pip check` passes there.
+- **`util/ad-hoc/2026-12-11_parent_agents_released_paragraph_0_11_6.py`** moves the parent `Juniper/AGENTS.md`'s
+  meta-package bullet to 0.11.6 (finding B-09 of the 0.11.6 cut's review). That file is unversioned, so this script is
+  its record: four exact-text edits, each of which must match once. The paragraph's "re-probed" date stays
+  2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
+  now names them.
+
+### Fixed
+
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.6 resolved to on 2026-12-12** (0.3.47). From
+  the cut, the extras table above it excluded the sample's recurrence 0.8.x and model 0.6.x. The sample now lists
+  recurrence 0.9.x and model 0.8.x, with canopy 0.10.x, cascor 0.14.x, ci-tools 0.10.x and data 0.18.x, as
+  `[all]==0.11.6` resolves on Python 3.12, 3.13 and 3.14.
+- **`docs/REFERENCE.md`'s compatibility paragraph no longer says that 0.7.0/0.7.1 changed no floor** (finding B-06 of
+  the 0.11.6 cut's review). 0.7.0 raised `juniper-cascor-client` from 0.6.0's `>=0.4.0` to `>=0.5.0`, so the `0.6.x`
+  row shows 0.7.x's floors. 0.7.0 also added the `recurrence` extra, and 0.7.1 (0.7.0 never reached PyPI) published
+  its first pins, which the paragraph's history left out. Checked against the tags and PyPI's `requires_dist`.
+
 ## [0.11.6] - 2026-12-11
 
 ### Added
