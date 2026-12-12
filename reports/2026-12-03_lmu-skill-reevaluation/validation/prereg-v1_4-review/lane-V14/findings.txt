@@ -1,0 +1,294 @@
+LANE V14 -- ONE-LANE FIDELITY REVIEW (HIGH RIGOR) OF THE PHASE-1 PRE-REGISTRATION v1.4 DRAFT
+==============================================================================================
+
+Session 8 of the LMU skill-study reevaluation arc (orchestrator d2290f3f), 2026-12-12 (UTC; started 01:22:47Z). Brief:
+tmp/reeval/briefs/PREREG_V1_4_FIDELITY.md, under tmp/reeval/briefs/COMMON_RULES.md and COMMON_RULES_S2.md to
+COMMON_RULES_S8.md. Read-only outside tmp/reeval-v1_4-review/; no git write; nothing written under /tmp or /var/tmp; no
+other session messaged; no file of the drafter (tmp/reeval/v1_4/) or the orchestrator (tmp/reeval/s8/) edited. No PES
+value, median across sources, SESOI comparison or E5 verdict was computed, and no source was graded. Disclosure: while
+reading catalog codes and session 8's probe output, single-source mapped values that the catalog and
+l1/determinability.json already list were displayed (Wolff and Echterling's, and in the probe's PR-5.4 lines Fons et
+al.'s, Kwiatkowski and Chudziak's, Wong et al.'s and Martin and Wagner's); none was used, combined or compared.
+
+REVIEWED (sha256 at the start, LOG.md; the DRAFT's is the same at the end)
+- DRAFT: tmp/reeval/v1_4/preregistration_phase1_v1_4_DRAFT.md
+  a037768221e4469d4cfc1bc53078717e43c2e3768cbea581cc9cb21a711fd80b (1,071 lines)
+- against v1.3: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b (1,058 lines; equal to the brief's)
+- the drafter's: CHANGES.md e54a73f067c8b15930d5a9b3d8bdca9736d2549056378e01631e9d65dc95b670; plan_v0_10.md
+  890f5bac1e021875679524c5bd3fa43b1511897c595190b0aa6b01999b92c5d5 (against the plan,
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.9,
+  c96f244e8146a53c977b43f8f263aa5163613671ab7a86c934c074a40a19ac27); log_row.txt
+  f283c971c3fce0723d53e3ef32216cdeb2db949649afa8f1f9fd5194a6026d05; script_constants.txt
+  a46dfd5fc1666f5b06c40eb573875906af209e0d21f1a86e8bddf556a9ae9b04; version_mentions.txt
+  df78da9081eb667aff82d27ba19b49444d1a695b4294a5faf228b28faade1205; AGENT_REPORT.txt
+  cf4d09ac37a4f7a96d660f1da8382007ba785a468852dd7675d7f03c22245f65
+- the orchestrator's editors (both present at the start): tmp/reeval/s8/edit_scripts.py
+  9c778dd51cac95f17e7f3e0d8974e3f62f7f2b0c6fac0740074c6267c7b3b07e; tmp/reeval/s8/note_pin_edits.py
+  49b7028a3514d8ed278cca47a2f1093519d235f4831065d54b7713e7e5f0c2c0
+- the rulings: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md
+  af2fe356ce3b4d42421497234d11cadebdc681814e16a89af28491bacfcd8de2 (its three rows of 2026-12-11T22:32:51Z, verbatim);
+  reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt
+  ddd307fd75fee6dfd3317cea3d3d032335d229a13cca2e381de19e8fca2c7913 and proposed_prereg_note_part5.txt beside it
+  ce04d7bd04fb42c4ae39d5a0a9ee2426914d7f93fa95e007f9d7416bcfad4f67
+- the task: item 1 (a) of "Remaining, in order" in
+  prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-11_lmu-reeval-s7-prereg-v1-3-and-l1p5-landed-rulings-logged-prereg-v1-4-and-catalog-reedit-next.md
+
+COUNTS: BLOCKER 0, MAJOR 1 (V14-1), MINOR 2 (V14-2, V14-3), NIT 5 (V14-4 to V14-8). fixes.json: 11 fixes (prereg 2,
+log_row 4, plan 2, changes 1, note_pin_edits 2; edit_scripts 0, version_mentions 0), each old occurring exactly once in
+its own target and in no other target. build_fixes.py applies them to copies here (build_fixes.out); the arc's
+applier, util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict, run per target, gives the same bytes for all five
+copies (applier/), and run with the whole fixes.json on the DRAFT it applies only the two prereg fixes (9 NOT-FOUND).
+Patched pre-registration: patched_preregistration_phase1_v1_4.md, sha256
+03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed (1,073 lines).
+
+==================================================================================================================
+ID: V14-1
+SEVERITY: MAJOR
+LOCATION: DRAFT lines 513-514 (PR-2.3, the directional hit rate; CHANGES.md C06); knock-on in log_row.txt (its R3
+  clause and its "Two reconciliations" sentence), plan_v0_10.md P05 (Part 14.9's R3 summary) and CHANGES.md.
+DEFECT: R3's text is carried without its locator "PR-2.3 (Q2): ", and on its own it does not stay in Q2's p0 route.
+  "Where the source shows neither the training data's mean sign nor its majority class, no constant forecast's hit
+  rate is p0 and the hit rate is not mapped" also reaches a hit rate on a target the source demeaned. v1.3's first
+  route maps such a hit rate without any p0 ("A reported hit rate is on a zero-mean target only if the source demeaned
+  it, or reports its constant forecast's hit rate p0 ..."). Read literally, R3 removes that route wherever the source
+  shows no training sign, and no ruling touched it. The two texts do not both hold, and CHANGES.md records "No
+  reconciliation" (ambiguity 1 only).
+EVIDENCE:
+  - R3's question asked only about p0: "When a source reports an always-up (buy-and-hold) forecast's hit rate on the
+    evaluation rows but not the training data's mean sign or majority class, is that hit rate PR-2.3's p0 (Q2)?"
+    Candidate A's reason rests on v1.3's Q2 text and its "otherwise it is not mapped". C5-6 concerns nine
+    `hit_rate_with_p0` effects with an always-up p0. The ruling's row says "(as edited)".
+  - Candidate A's text matches protocol_part5.md P5-1's Q2 sentence, "... the hit rate is not mapped (...), unless the
+    source demeaned the target (`hit_rate_zero_mean`)", without that last clause. Only its locator "(Q2)" kept it to
+    the p0 route, and the DRAFT drops the locator.
+  - The catalog maps exactly one effect through the demeaned route (metric `hit_rate_zero_mean`: we2023's
+    we-acc-median-w). Its target is "a stock's return relative to the cross-sectional median", whose "two classes are
+    equal by construction" (the catalog's kind_reason and value_text), so a reader can hold that its source shows
+    neither a mean sign nor a majority class. In RULINGS_NEEDED.txt's as-edited counts, which R3's candidate A keeps, this effect is
+    PR-5.4's only value at h 3, 5 and 10 ("one value (Wolff and Echterling), its one-sided lower bound above 0"). The
+    catalog's classes for it are 0 at h 3, 5 and 10.
+  - The session-8 default for the re-edit is "the texts applied to like entries in every part" (tmp/reeval/RUNNING_LOG.md,
+    00:37:08Z). Applied literally, R3's sentence would unmap that value and empty PR-5.4 at h 3, 5 and 10, a move no
+    ruling adopted.
+  - The drafter's own log row reads R3 the scoped way ("maps no hit rate against one"), but the text does not say it.
+FIX: Add "unless the source demeaned the target" before R3's attribution. These are the last words of P5-1's sentence,
+  which R3's text otherwise follows. They restore the locator's scope and add no rule: v1.3's route stays as it was
+  (fixes V14-1a, prereg). Record it as a reconciliation in CHANGES.md (V14-1e+V14-4+V14-8, an appended section, as
+  lane V13 did) and in the log row: R3's clause as carried (V14-1b) and a third reconciliation (V14-1c). Add the same
+  words to Part 14.9's R3 summary in plan_v0_10.md (V14-1d+V14-5).
+
+==================================================================================================================
+ID: V14-2
+SEVERITY: MINOR
+LOCATION: plan_v0_10.md, P05 (the new Part 14.9): "so line L1's catalog is re-edited to the rulings under v1.4 (C5-1 with
+  F5-14 and F5-5 undone, and R4 applied where F5-2 kept class 0)".
+DEFECT: The parenthetical gives the re-edit part 5's scope only: two review edits undone, and R4 applied to the one
+  entry F5-2 named. The rulings reach further, and Part 14.9 in the design of record would state a narrower scope.
+  - R1's text reaches eight effects of parts 3 and 4 that predict an index's (a portfolio's) return from its own past
+    and are coded market-wide only.
+  - R4's row says "like entries coded alike": the P5-J, P5-K and P5-S like effects, pgc-sp-ic-1d among them, and per
+    RULINGS_NEEDED.txt possibly parts 1 to 4's like subsets.
+  - R3's like entries outside part 5 (mo-hyb x3, jb-janbar, and others; COMMON_RULES_S8.md).
+  The brief calls a scope restriction the rulings do not contain a defect.
+EVIDENCE: COMMON_RULES_S8.md ("R1's B text reaches parts 3 and 4"; R4's every-entry values; "R3's like entries outside
+  part 5"). The log's R4 row: "like entries coded alike". The handoff's item 1 (b): "like entries alike (... state
+  which)". The running log at 00:37:08Z: "DEFAULT for the re-edit: the texts applied to like entries in every part".
+FIX: "(C5-1 with F5-14 and F5-5 undone, R4 applied where F5-2 kept class 0, and each ruling's text applied to like
+  entries in every part)", with the paragraph rewrapped (V14-2, plan).
+
+==================================================================================================================
+ID: V14-3
+SEVERITY: MINOR
+LOCATION: log_row.txt, "Read before it": the clause on session 8's read-only probes.
+DEFECT: The row lists the probes' counts at part 5's scope and R1's reach into parts 3 and 4. It leaves out the third
+  section of tmp/reeval/s8/r1_r4_scope_probe2.out, which the orchestrator wrote and read before v1.4 (COMMON_RULES_S8.md
+  summarizes it) and the drafter read in part (its LOG.md, 00:49:25Z). That section applies R4's text at every entry's
+  scope as an upper bound: all 116 effects coded us_large_cap_stocks are re-coded other_stocks. Under it no cell's state
+  or count moves (16 rows differ only in member classes), but PR-5.4 holds no value at h 1, 2, 3, 5, 10 and 63 and one
+  at h 21 and 42. PR-0.5 asks the log for "the results (if any) that had been read"; this count bears on E5's rows.
+EVIDENCE: r1_r4_scope_probe2.out, "== (iii) EVERY us_large_cap_stocks effect -> other_stocks ( 116 effects)". Its
+  PR-5.4 lines (read here with the values stripped): h 1 and 2, 2 values -> 0; h 3, 5 and 10, 1 -> 0; h 21 and 42,
+  2 -> 1; h 63, 1 -> 0. My parse of its cell rows shows 16 listed and none with a changed state or count.
+FIX: Extend the clause with "; and R4's text applied at every entry's scope as an upper bound, all 116 effects coded
+  us_large_cap_stocks re-coded other_stocks: no cell's state moves, and PR-5.4 holds no value at h 1, 2, 3, 5, 10 and 63
+  and one at h 21 and 42" (V14-3, log_row).
+
+==================================================================================================================
+ID: V14-4
+SEVERITY: NIT
+LOCATION: DRAFT lines 773-774 (PR-5.2's S2, R2; CHANGES.md C08).
+DEFECT: The reconciling words come last, ", however chosen (ruling R2 ...)", after "an estimate the input depends on".
+  There they can attach to "the input", which is not what they qualify. The log row itself places them after the
+  subject ("the membership of the cross-section a predictor is computed from, however chosen, as no estimate ...").
+EVIDENCE: DRAFT line 773; log_row.txt's R2 clause.
+FIX: "The membership of the cross-section a predictor is computed from, however chosen, is not an estimate the input
+  depends on (ruling R2 ...)." The words are the same, so the reach is the same; rewrapped within 120 columns (V14-4,
+  prereg). CHANGES.md records it (V14-1e+V14-4+V14-8).
+
+==================================================================================================================
+ID: V14-5
+SEVERITY: NIT
+LOCATION: plan_v0_10.md, P05 (Part 14.9's R2 summary): "the membership of the cross-section a predictor is computed from
+  no estimate the input depends on (R2)".
+DEFECT: The summary leaves out the reconciliation "however chosen". That reconciliation decides R2's reach against Q5's
+  sample-wide screen, and the log row names it.
+EVIDENCE: DRAFT line 773; log_row.txt ("however chosen" twice).
+FIX: "... computed from, however chosen, no estimate the input depends on (R2)", in the same rewrapped block as
+  V14-1's plan words (V14-1d+V14-5, plan).
+
+==================================================================================================================
+ID: V14-6
+SEVERITY: NIT
+LOCATION: tmp/reeval/s8/note_pin_edits.py, l2_edits(): the pair for the L2 note's header line 8, and the pair for its
+  D4.10 line 206.
+DEFECT: Both old texts start after the series' existing "and", so the L2 note would read "..., and v1.3 replaces v1.2
+  there ... (...), and v1.4 replaces v1.3 there ..." and "... before v1.2 and `8eb27283` ... before v1.3 and `44c845a9`
+  ... before v1.4". Each series would carry a doubled "and". The drafter's version_mentions.txt gives texts without the
+  slip (its old texts start at "and v1.3 replaces" and at "`d8d5e7a8` before v1.2 and"). Unlike readme_edits.py and
+  version_mentions_apply.py, which read the census, note_pin_edits.py hard-codes its own texts. It also hard-codes the
+  date 2026-12-12 three times (the v0.6 entry heading, and the L3 note's "moved to v1.4 on 2026-12-12" and "v1.3's
+  until 2026-12-12"); these are right only if the landing's UTC date is 2026-12-12.
+EVIDENCE: check_note_pins.out, the L2 note at offsets 3401 and 83350. The same check run on the patched copy
+  (build_fixes.out): each old occurs once and both series read correctly.
+FIX: Start the first old at "and v1.3 replaces" (V14-6a). Start the second at "before v1.2 and `8eb27283`", with the
+  new text "before v1.2, `8eb27283`, ... before v1.3 and `44c845a9`, ... before v1.4" (V14-6b). Both are kept inside
+  the tuples' parentheses: the implicit-concatenation check gives 0 hits, the CodeQL prescreen predicts 0 alerts, and
+  the loop-variable check reports 0. The orchestrator confirms the date at landing.
+
+==================================================================================================================
+ID: V14-7
+SEVERITY: NIT
+LOCATION: log_row.txt: "the 14 change in 14 sha256 constants, ... and two refusal texts that named v1.3".
+DEFECT: Mixed tense in one clause. v1.3's row, the model, reads "the 14 changed in".
+EVIDENCE: the log's "2026-12-11 (push)" row.
+FIX: "the 14 changed in 14 sha256 constants" (V14-7, log_row).
+
+==================================================================================================================
+ID: V14-8
+SEVERITY: NIT
+LOCATION: CHANGES.md, C08's note ("'R7' bare would read as R7 of 2026-12-11 or of 2026-12-08") and the Adaptations list
+  ("ambiguous between 2026-12-08's and 2026-12-11's labels").
+DEFECT: The rulings of 2026-12-11T22:32:51Z hold no R7 (R1 to R4 and A1 to A5), so this half of the reason does not
+  hold. The adaptation itself stands on v1.3's C11 precedent: v1.3's R7 sentence numbers no conditions, and v1.3
+  adapted Q5's "under (ii)" to "the input depends on" in the same way, which lane V13 accepted.
+EVIDENCE: RULINGS_NEEDED.txt (item list); tmp/reeval/v1_3/CHANGES.md, C11.
+FIX: Recorded in CHANGES.md's appended section (V14-1e+V14-4+V14-8); no text of v1.4 changes.
+
+==================================================================================================================
+CHECKED AND ACCEPTED (each with its evidence; no fix)
+
+1. Fidelity to the rulings (brief item 1). Each text sits in the rule it names, carries the time 2026-12-11T22:32:51Z,
+   and is labeled post hoc (PR-0.5). R1 (C04, PR-2.2's kinds), A2 (C07, after ruling S1 in PR-5.1) and A1 (C09, joined at
+   its ellipsis to S10 in PR-5.6) are verbatim but for their locators and final periods. R4 (C05, after Q6's sentence),
+   R2 (C08, after Q5's sentence) and R3 (C06, after the hit-rate item) are their candidates' texts with the
+   reconciliations and adaptations below. These R1 to R4 are told from 2026-12-08's R1 to R12 by their time stamps and
+   by C03's DERIVED clause; that clause says only what the item labels are. A3: CHANGES.md correctly does not claim
+   "already v1.3's" (v1.3 never defines a stated horizon; the reading is protocol_part5.md P5-2's, and the item needs
+   no text: "Neither bears"). A4: "already v1.3's words" holds as the item itself reads them ("they are not screened at
+   title level (v1.3 PR-5.6)"; PR-5.6's "screened at title level"). A5: each reading is traced to v1.3's words or to the
+   catalog's coding, honestly (p5-b's finer list is said to be P5-1's, not v1.3's). V13-3's error is not repeated.
+2. The reconciliations (brief item 2).
+   - R1: none needed. v1.3 already reads "a ticker's own past predicting its return"; protocol.md section 1's "a
+     stock's" yields by its own line 11 ("where it seems to differ, the pre-registration governs").
+   - R4, "class 0 is" -> "Class 0's stocks are": accepted as the smallest change that keeps v1.3's US, horizon and
+     sample conditions. Read literally, R4's text would be a second definition of class 0 without them; the question
+     concerned US large caps. It agrees with Q6's "a chosen subset is individual stocks of any universe (class 2)" and
+     with Q1's "that class's universe". It neither widens nor narrows R4's reach: a chosen subset of a large-cap
+     index's membership or of the broad universe's large-cap segment is class 2, in every part.
+   - R2, ", however chosen" (the orchestrator's question): accepted. The words do reverse Q5's reading (and
+     protocol_part5.md P5-1's "a universe screen on a sample-wide statistic") for the membership of a predictor's
+     cross-section chosen by a sample-wide screen; Q5 keeps every filter, screen or normalization of an input's values.
+     R2's materials support that reach in four ways:
+       (i) candidate B's Text is unconditional ("the membership ... is not an estimate under R7 (ii)"), and R7 (ii) is
+           the provision Q5 itself reads, so B's words already cover a screened membership;
+       (ii) B's reason is "a predictor's cross-section membership is graded nowhere", and the item asked "under R7
+            (ii) and Q5";
+       (iii) the row's stated consequence needs the words: Almeida et al.'s selection rule is "never stated", and
+             without "however chosen", Q5 with R7's "not shown is UNCLEAR" could still grade that unshown rule
+             UNCLEAR, against the row's "Almeida et al.'s S2 grades stay PASS";
+       (iv) S3 still grades the evaluated universe.
+     The reach goes past the cases the Overtoad was shown (both were memberships not shown point in time, never one
+     shown chosen on evaluation-period data), but not past B's words. So it is no added rule. V14-4 and V14-5 concern
+     only the words' order and the plan's summary.
+   - No carried text narrows a ruling to part 5's entries; the one statement of reach that does is the plan's (V14-2).
+   - Nothing else in the DRAFT contradicts R1 to R4. I grepped it for "own past", "own-ticker", "class 0", "large-cap",
+     "large cap", "p0", "cross-section", "membership", "single-ticker", "index" and "universe". PR-0.7 (5), PR-3.8's arms
+     (line 641), the kinds' floor sentence (B's known trade-off, its "Why not first") and Part 9's C3-16 stay true.
+3. Every difference accounted for (brief item 3): my_hunks.txt. My diff equals the drafter's in its changed lines. Its
+   8 token-level hunks are C01 to C09. No stray byte, no lost sentence, no British form of v1.3 converted (the two
+   rewrapped lines hold none), and no number moved. The new body lines are at most 120 columns.
+4. PR-0.7 (brief item 4): no departure missed or added. I checked plan v0.9's Part 1.2 (its E5 row; "one per signal
+   kind, cross-sectional and market-wide"; the setting-distance order), Part 6 (the screen items; "no monthly or
+   index-level result reaches the daily single-stock setting unmarked"; the stopping rule as aligned to (21) and
+   (22)), Part 10 and Part 13. Part 5 (L0) states no kinds or classes. R2's no-departure judgment holds: the plan names
+   the screen's items and has them "graded per claim: the pre-registration's PR-5.2"; R2 reads PR-5.2's S2, and S3
+   (survivorship) is unchanged. v1.2's R7 and v1.3's Q5, both readings of S2, also listed no departure.
+5. The header and Part 9 (brief item 5). The version line nests v1.3 as "pushed 2026-12-11", and its parentheses
+   balance. The sha256 line names the plan's v0.10 and adds v1.3's full sha256. The owner-rulings line adds 2026-12-11
+   and the archive. No other sentence names v1.3 as current: line 8's "(v0.5)" and line 14 are as v1.0 to v1.3 left
+   them. Part 9 is unchanged, and no ruling asks for an item.
+6. The plan's change list (brief item 6). Each of P01 to P05's old texts occurs once in v0.9, the applied file equals
+   plan_v0_10_APPLIED.md, and the inversion is exact (check_plan.out). The patched list still applies (build_fixes.out).
+   The Part numbering was checked: 1 to 13 with 5A, 14.1 to 14.8, Appendix A; Part 6 is L1 and Part 10 is L5. The new
+   status line is true on main: README.md indexes L1's parts 1 to 5 with part 5 under v1.3, the L1 note is v0.12, and
+   prisma.json says NOT MET with the coverage as a limit. The local log has #2776, #2909, #2924, #2928, #2936 (L1 part 5,
+   squash 7a0eeec5), #2912, #2774, #2785, #2787, #2923 and #2778, #2775. Part 14.9 is accurate but for V14-2 and V14-5
+   (and V14-1's R3 words).
+7. The log row (brief item 7). Every count matches l1/determinability.json review5_counts_both_ways:
+   - 24 and 20 determinable cells;
+   - eligible sources by round 68, 280, 167, 90, 68 as delivered and 68, 279, 167, 90, 68 as edited;
+   - bearing 63, 243, 138, 66, 45 as delivered and 63, 242, 138, 66, 45 as edited;
+   - 6,890 kept records never sought either way.
+   l1/prisma.json's coverage_limit_part5 gives 2,599, 48 and 847. The script counts are 14 holders, 14 + 11 + 12 + 2 =
+   39 pairs, eight scripts calling check_prereg, part4_common imported only, and part5_snapshot_build running the build
+   (which calls it at line 2076). "No PES value or E5 verdict had been computed" matches the three rows of
+   2026-12-11T22:32:51Z, and "no study cell beyond those the v1.1 row lists" matches the running log from v1.3's merge to
+   now. The probes' printed single-source values are the catalog's values that determinability.json lists and the rows
+   name as read ("its catalog"); no median was computed. Fixes: V14-1b, V14-1c, V14-3, V14-7.
+8. The script and note texts (brief item 8). edit_scripts.py has 39 pairs over 14 files, each old occurring once now
+   (check_edit_scripts.out); after them the only v1.3 or v1.2 left is the departures' history clause. Each header
+   claiming "change none of these rules" names only rules v1.4 leaves alone:
+     l0_checks          Part 6, PR-6.3, PR-0.7, PR-8.1, PR-8.2
+     l0_n8_recompute    PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12)
+     l0p_annotations    PR-8.1, PR-8.2
+     l0p_ledger         PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1
+     ld_common          Part 4, PR-8.1
+     l4_compare_common  PR-6.3, PR-6.4, PR-8.1, PR-8.2
+   v1.4 changes PR-2.2, PR-2.3, PR-5.1, PR-5.2 and PR-5.6 and adds no departure, so the two departure lists rightly keep
+   (22) last. l1_common's header names L1's rules without a version or a claim. Exactly the 14 files under util/ad-hoc
+   hold v1.3's full sha256 (holders_full_sha.txt). note_pin_edits.py: the four L2 scripts' sha256 equal its table, and
+   each old occurs once; V14-6 aside, its texts are true (the L2 v0.6 entry lists the moved lines correctly, and the L3
+   pin's "two comments" match edit_scripts.py's two). None of the session-8 editors has an implicit concatenation in a
+   list (control 2 hits).
+9. Version mentions (brief item 9). My census (census_v13.py: the 8 arc notes and the 28 .md and .txt files under
+   reports/2026-12-03_lmu-skill-reevaluation/ outside validation/, tmp/ not in scope) finds 173 hits against the
+   drafter's 166. The 7 extra hits are HISTORICAL "held v1.1's" and "bound by v1.1/v1.2" lines (L1 note 54, 81 and 112;
+   plan 1000 and 1027; README 137; log 20 and 25). The drafter's one extra (plan 1112, Appendix A's verbatim prompt) is
+   HISTORICAL. All 15 PRESENT new texts are correct in context (README 11, 18, 19, 38, 189; L1 note 171, 178; L2 note 6,
+   8, 206; L3 note 8, 9; L4 note 17, 122; plan 7 via plan_v0_10.md), README 68's extension is right, and no HISTORICAL
+   line is changed. readme_edits.py and version_mentions_apply.py read this census. The latter's section parser does
+   not apply the "made stale" section, as its docstring intends.
+10. Spelling (brief item 10; spelling_check.txt). The draft-hits helper finds 0 hits on every new line before the fixes
+    (131 lines) and after them (194 lines, the fixes' new texts and the patched copy's added lines included); the
+    control finds 5.
+
+The drafter's flagged ambiguities, disposed:
+  (1) R3's scope -> V14-1.
+  (2) R1's floor and portfolios -> accepted. The single-ticker floor is the trade-off B's "Why not first" put before
+      the Overtoad. "Whatever the instrument" reads to an index's or industry group's (a portfolio's) own past (R1's
+      question names "an industry group's"), and adding "a portfolio" would put words in the ruling.
+  (3) R2's reach -> accepted (item 2 above), with V14-4 and V14-5.
+  (4) Class 1's developed-market branch -> accepted. R4's text places a chosen subset of US large caps in class 2 by
+      its own words, and no ruling touches non-US subsets.
+  (5) Labels -> accepted. Every new citation carries its time. The bare "(rulings R1 and R5)" of 2026-12-08 follows
+      "ruling R9 of 2026-12-08T04:30:09Z", and R5 has no namesake of 2026-12-11.
+  (6) A4's "screened" -> accepted (item 1).
+  (7) R2's no-departure judgment -> accepted (item 4).
+
+Preloaded context: the memory index's arc line (S7 landed #2934, #2936 and #2940; "R1/R2/R4 REVERSE the review edits";
+v1.4 and the catalog re-edit next; the scratch in this worktree's tmp/) agrees with the brief and the files. Nothing
+in it contradicts them.
+
+VERDICT: push-with-fixes (apply fixes.json: V14-1's five parts, V14-1a to V14-1e, are needed before the push; the rest
+are recommended).
