@@ -4,7 +4,40 @@
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC); part 2 2026-12-04 (UTC); part 3 2026-12-07 (UTC); part 4 2026-12-10 (UTC); part 5 2026-12-11
 (UTC)
-**Status**: v0.12 -- PARTS 1 TO 5 of line L1's review, after part 5's result review (two lanes, F5 and C5, 2026-12-11;
+**Status**: v0.13 -- PARTS 1 TO 5 of line L1's review, its catalog re-edited to the Overtoad's rulings of
+2026-12-11T22:32:51Z under the pre-registration's v1.4, which carries them (session 8's lane E8, 2026-12-12; Validation
+record, "Re-edit to the rulings of 2026-12-11T22:32:51Z (session 8)"); v0.12's status, below, gives the catalog as part
+5's result review edited it. The rulings, every one post hoc (PR-0.5): R1 (candidate B), a ticker's own past predicting
+its return is own-ticker whatever the instrument (a stock, an index, a fund), and an index's own past is market-wide as
+well; R2 (B), the membership of the cross-section a predictor is computed from, however chosen, is not an estimate the
+input depends on; R3 (A), no constant forecast's hit rate is p0 where the source shows neither the training data's mean
+sign nor its majority class, unless it demeaned the target; R4 (B, a new coding), class 0's stocks are a
+large-capitalization index's full membership over time or the broad universe's large-capitalization segment, a chosen
+subset of them individual stocks of any universe (class 2); A1 to A5 as recommended. R1 and R2 reverse the review's C5-1
+and F5-5, R3 confirms its C5-6. Scope (the orchestrator's decision): v1.4's sentences carry no clause limiting them to
+part 5's entries and the arc codes like entries alike, so each ruling is applied to every entry it reaches in every
+part. The editor (`util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py`) changed 221 entries (276 changes, every one
+post hoc): R1 gives 54 of the review's 56 part-5 effects own-ticker beside market-wide again (the other two, sets mixing
+stocks with indexes, already held both) and, applied to like entries, codes 87 more effects on an index's, a fund's or a
+portfolio's own past own-ticker as well (five of them, coded cross-sectional only, market-wide as well) and 7 part-4
+own-ticker index or fund effects market-wide as well; R2 restores Babiak et al.'s and Almeida et al.'s S2 PASS and,
+applied to like entries, regrades six units (two PASS, one FAIL to UNCLEAR, three UNCLEAR kept on another ground the
+source shows); R3, applied to like entries, leaves nine more hit rates unmapped and records the check on five that stay
+mapped; R4 re-codes Kwiatkowski and Chudziak's median rank IC and pgc-sp-ic-1d with part 5's 19 other chosen subsets as
+individual stocks of any universe and, applied to like entries, 68 effects of parts 1 to 4, keeping 27 effects in 21
+entries class 0 (Fons et al., Wolff and Echterling and Martin and Wagner among them, each checked against its source).
+The catalog holds 754 review sources and 10 Q6 parameter sources, 240 effects mapped (249 before the re-edit); the
+verify script reports 8,175 checks, 0 FAIL, 0 UNVERIFIED and 86 SKIP. Under v1.4, PES_h,k is determinable in 24 of 24
+cells, every one at class 2 (`determinability.json`, `rulings_s8_counts_four_ways`: 24 as part 5 delivered them, 20 as
+its result review edited them, 24 with the rulings at part 5's scope, 24 with like entries in every part; the like
+entries move no cell's state and no PR-5.4 row). PR-5.4 per grid horizon: h 1 and 2, 1 eligible value (Fons et al.'s),
+no bound of the same statistic; h 3 to 10, 1 value, its one-sided lower bound above 0; h 21 and 42, 2 values from 2
+groups, no bound; h 63, 1, no bound; no (O1) bound is eligible. PR-5.6's stopping rule is NOT MET (Part 1.3), its
+accounting unchanged by the rulings: a budget stop, the coverage stated as a limit, after which L5's pre-registration
+proceeds (v1.4 PR-0.7 (22)). The scope decision and the grades the re-edit leaves open are listed for the Overtoad
+(`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`). No PES value and no E5 verdict is computed; the counts are
+determinability only.
+**v0.12's status** (2026-12-11, after part 5's result review, kept as a record): v0.12 -- PARTS 1 TO 5 of line L1's review, after part 5's result review (two lanes, F5 and C5, 2026-12-11;
 Validation record, "Result review, part 5"); v0.11's status, below, gives part 5's work as delivered. Lane F5 re-fetched
 167 of 168 sources from their identifiers alone and lane C5 re-derived every count from v1.3's text. The editor
 (`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`; every change post hoc, PR-0.5) coded an index's own past as
@@ -462,8 +495,8 @@ outside these counts (`prisma.json`, `q6_stream`).
 | Kept for full-text assessment | 45 | 132 (85 first kept in part 2). 41 were never sought, not excluded on merit: 34 of round 2's and 6 of the priority-2 searches' kept records the budget did not reach, and Andersen and Bollerslev (1998), left to the Q6 check and closed at its publisher (`kept_at_screening_never_sought`; one of the 34, Andersen, Bollerslev and Meddahi 2005, was sought by part A and not retrieved: Part 8) | 1,402 (1,167 first kept in part 3); 1,142 never sought, not excluded on merit (`kept_at_screening_never_sought`): the rounds' unread kept records (Part 1.3) | 5,399 (3,942 first kept in part 4); 4,545 never sought, not excluded on merit (`kept_at_screening_never_sought`; Part 1.3 by round), and 6 resolved in full text as the same report as a cataloged source (FT-DUP 5, FT-SUPERSEDED 1; as part 4 delivered it, 4,551 never sought: the result review's C4-5) | 8,624 (3,225 first kept in part 5); 6,890 never sought, not excluded on merit (`kept_at_screening_never_sought`; Part 1.3 by round), and 8 resolved in full text as the same report as a cataloged source |
 | Reports sought / retrieved raw / not retrieved | 62 / 56 / 6 (by fetch key) | 124 / 94 / 30 (by report). For 25 the routes tried are recorded (`not_retrieved.jsonl`): none served the report without SSRN, a login or a challenge page, except Dangl and Halling's open copy, which failed TLS verification and was not bypassed. Four failed on their one attempt (HTTP 403 twice, a read timeout, a DNS failure). One, a PhD thesis, was seen only through its repository landing page | 296 / 206 / 90 (by report); the routes tried for each in part 2's and part 3's `not_retrieved.jsonl`: SSRN only, closed publishers, logins, challenge pages, refusals (HTTP 401, 403, 404, 500), a TLS failure not bypassed, a timeout, a DNS failure | 902 / 511 / 391 (by report); the routes tried for each in parts 2 to 4's `not_retrieved.jsonl` | 1,800 / 953 / 847 (by report); the routes tried for each in parts 2 to 5's `not_retrieved.jsonl` |
 | Reports assessed in full text | 39 cataloged; 17 retrieved and not assessed | 94: 89 cataloged; 5 excluded with reasons (FT-TOPIC 5: four reviews and a copy of a seed-corpus PDF dispositioned OUT); none retrieved and left unassessed. Part 2 had excluded the thesis as FT-TYPE from its landing page (`tobek2019_landing`) and counted that page as a retrieved report; the result review counts it as it counts the four other landing pages and the slide summary, as retrieving nothing (C2-9) | 183 cataloged; 16 excluded with reasons (FT-ASSET 2, FT-NOOOS 11, FT-TOPIC 2, FT-TYPE 1); 5 reviews coded discovery only (FT-REVIEW); 2 retrieved and not assessed (2 unreadable scans) | 423 cataloged; 64 excluded with reasons (FT-ASSET 9, FT-HORIZON 9, FT-NOOOS 37, FT-REVIEW 1, FT-TOPIC 6, FT-TYPE 2); 7 reviews coded discovery only (FT-REVIEW); 17 retrieved and not assessed | 754 cataloged (755 as part 5 delivered it: the result review's F5-11 restored one FT-HORIZON); 139 excluded with reasons (FT-ASSET 16, FT-HORIZON 10, FT-NOOOS 78, FT-REVIEW 2, FT-SUPERSEDED 1, FT-TOPIC 21, FT-TYPE 11); 12 reviews coded discovery only (FT-REVIEW); 48 retrieved and not assessed |
-| Sources screened by RQ9 (PR-5.2) / passing | 10 / 3 | 41 / 12 graded per source, the reading now applied to every source (23 graded per claim; 16 under part 2's mixed grades: Parts 5 and 7) | 108 in 133 units under v1.1's per-unit reading, 36 units passing: 28 sources pass in every unit, 6 in some (as part 3 delivered it, 40 units, 31 and 6: the result review's C3-1 to C3-3 fail four units; part 2's two readings kept as records) | 347 in 386 units under v1.2's per-unit reading, 70 units passing: 60 sources pass in every unit, 7 in some (as part 4 delivered it, 74 units, 64 and 7: the result review's C4-1, F4-2, C4-4 and F4-6 fail four units) | 578 in 648 units under v1.3's per-unit reading, 113 units passing: 99 sources pass in every unit, 11 in some (as part 5 delivered it, 117 units, 102 and 11: the result review's F5-3, F5-5 and F5-6 fail five units and its F5-1 passes one) |
-| Effects cataloged / mapped by PR-2.3 | 11 / 1 | 38 / 19 | 97 / 63 values (4 computed from reported losses, ruling (h): Mandal's, Welch and Goyal's, and Wang's two, which the result review's F3-1 mapped; as part 3 delivered it, 61 values, 2 computed), and 1 (O1) lower bound counted apart | 308 / 118 values (6 computed from reported losses), and 1 (O1) lower bound(s) counted apart | 672 / 249 values (15 computed from reported losses; 258 as part 5 delivered it: the result review's C5-6 leaves nine hit rates unmapped), and 1 (O1) lower bound(s) counted apart |
+| Sources screened by RQ9 (PR-5.2) / passing | 10 / 3 | 41 / 12 graded per source, the reading now applied to every source (23 graded per claim; 16 under part 2's mixed grades: Parts 5 and 7) | 108 in 133 units under v1.1's per-unit reading, 36 units passing: 28 sources pass in every unit, 6 in some (as part 3 delivered it, 40 units, 31 and 6: the result review's C3-1 to C3-3 fail four units; part 2's two readings kept as records) | 347 in 386 units under v1.2's per-unit reading, 70 units passing: 60 sources pass in every unit, 7 in some (as part 4 delivered it, 74 units, 64 and 7: the result review's C4-1, F4-2, C4-4 and F4-6 fail four units) | 578 in 648 units under v1.4's per-unit reading after the re-edit to the rulings of 2026-12-11T22:32:51Z, 117 units passing: 102 sources pass in every unit, 11 in some (R2 restores Babiak et al.'s and Almeida et al.'s three units and passes Guo and Savickas's; as part 5's result review left it, 113 units, 99 and 11; as part 5 delivered it, 117 units, 102 and 11: the result review's F5-3, F5-5 and F5-6 fail five units and its F5-1 passes one) |
+| Effects cataloged / mapped by PR-2.3 | 11 / 1 | 38 / 19 | 97 / 63 values (4 computed from reported losses, ruling (h): Mandal's, Welch and Goyal's, and Wang's two, which the result review's F3-1 mapped; as part 3 delivered it, 61 values, 2 computed), and 1 (O1) lower bound counted apart | 308 / 118 values (6 computed from reported losses), and 1 (O1) lower bound(s) counted apart | 672 / 240 values (15 computed from reported losses; R3 of 2026-12-11T22:32:51Z, applied to like entries, leaves nine more hit rates unmapped; 249 as part 5's result review left it, its C5-6 leaving nine unmapped, and 258 as part 5 delivered it), and 1 (O1) lower bound(s) counted apart |
 
 Part 1's column gives the counts part 1 reported on 2026-12-03. With the title normalization fixed at landing
 (Validation record, "Landing edits"), one of its pairs (TFDNet) is a duplicate too, so 287 of the 1,647 records were
@@ -681,6 +714,19 @@ run in every direction, and the citers outside the keyword filters as counted (e
 Plus 8 records kept only by database searches (T2 4, T3 4), and 847 reports sought and not retrieved (Part 8) (802 of them placed in rounds 1 to 5 as the table gives them, 45 in no round). Coded E-TOPIC at title level without being read, so not screened at title level as PR-5.6 asks: P5-S's keyword rules A and B, which no protocol fixed before they ran and which changed after titles were read, coded 2,735 decisions unread; the result review re-coded 2,962 decisions on 2,673 OpenAlex records not screened (`tmp/reeval/l1/editor_p5/rescreen_review5.jsonl`; every P5-S decision on a record that carries an unread rule decision, is kept by no screen and is decided by no other process), and the build, counting a record once after its duplicate detection, finds 2,599 (round 2 543, round 3 1,935, round 4 121; C5-2; P5-S's random audit of 120 rule-B decisions re-kept 6, 5.0%, 95% interval 2.3% to 10.5%, `tmp/reeval/l1/part5/P5-S/audit_b2.txt`). Retrieved and not assessed: 48 kept records over parts 1 to 5 (21 of them part 5's, 16 of the 48 stopped for budget; one, a landing page, in no round), each leaving its round incomplete as a record never sought does (C5-5). Not started: round 6 and every later round. E-BUDGET (or E-PRIORITY) would leave its round incomplete; part 5 assigned neither code: a record it did not reach stays kept and never sought, and a retrieved report a fork did not finish is retrieved and not assessed, each leaving its round incomplete the same way. This
 is a budget stop, never the rule met: L5's pre-registration proceeds with this coverage as its limit (v1.3 PR-0.7 (22);
 the ruling of 2026-12-10T22:53:54Z).
+
+**The re-edit to the rulings of 2026-12-11T22:32:51Z (session 8, 2026-12-12; v1.4).** The rulings change kinds, S2
+grades, mappings and setting classes. An addition's bearing (one function for every source, `bears_on_e5_or_pes_v12`,
+reads whether an effect carries one of PR-2.2's three return kinds, its equity universe and its horizon) and a round's
+completeness read none of them in a way the re-edit moves (it adds return kinds to effects that carry one and moves
+effects between equity universes), so PR-5.6's accounting is unchanged: every count in the two tables above, recomputed
+on the re-edited catalog, equals the one before (`tmp/reeval/l1/editor_s8/scenarios.json`, `stopping_rule`;
+`determinability.json`, `rulings_s8_counts_four_ways`), and the rule stays NOT MET. Ruling A1 (v1.4 PR-5.6) lets a
+keyword-filtered set count toward completeness within its filters with the count of all its citers taken by a metadata
+query before its round is called complete, both times recorded and the outside count labeled an approximation: the ten
+sets whose count part 5's step 1 took now meet S10 as v1.4 words it (`prisma.json` labels those counts so), which
+completes no round, each being incomplete for other reasons; A2 to A5 confirm the readings the counts above already
+apply (the log's row of 2026-12-11T22:32:51Z).
 
 ---
 
@@ -1561,7 +1607,9 @@ in `catalogue.json`.
 Each entry: its RQs, catalog name and citation, the process that cataloged it (P5-A for step 1's re-codings under v1.3's
 S1 and S2), the round the build counts it in (v1.3's S9; where the stem recorded another, that one beside it: Part 1.3),
 whether it bears on E5 or PES under v1.3's definition (P4-5 (a) as S2, S3, S4 and S8 word it), and its screen result
-under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts are in `catalogue.json`.
+under v1.4, after the catalog's re-edit to the rulings of 2026-12-11T22:32:51Z (P3-1 with P4-4 and P5-1, PR-5.2's S2 as
+ruling R2 words it: Babiak et al. and Almeida et al. pass again and Guo and Savickas pass, the result review having
+failed the first two and part 5 the third). The claims, effects, grades and excerpts are in `catalogue.json`.
 
 - *RQ4.* `borisovna2025` Gribanova, E., Gerasimov, R. and Viktorenko, E. (2025). Application of Inverse Optimization
     Algorithms in Neural Network Models for Short-Term Stock Price Forecasting. Big Data and Cognitive Computing 9(9),
@@ -1600,7 +1648,7 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
     average versus local historical average and constraints. Journal of Business & Economic Statistics 33(3), 393-402.;
     P5-J, round 2, bears on E5 or PES; screen FAIL.
 - *RQ4, RQ5.* `oaw2148875370` Guo, H., & Savickas, R. (2006). Understanding stock return predictability. Federal Reserve
-    Bank of St. Louis Working Paper 2006-019B.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+    Bank of St. Louis Working Paper 2006-019B.; P5-J, round 2, bears on E5 or PES; screen PASS.
 - *RQ4.* `oaw2163952404` Söderlind, P. (2010). Predicting stock price movements: regressions versus economists. Applied
     Economics Letters 17(9), 869-874 (read as University of St. Gallen Discussion Paper 2007-23).; P5-J, round 2, bears on
     E5 or PES; screen FAIL.
@@ -1884,7 +1932,7 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
 - *RQ4.* `oaw4297105294` Tonkin, I., Gepp, A., Harris, G., & Vanstone, B. (2023). Adapting deep learning models between
     regional markets. Neural Computing and Applications 35(2), 1483-1492.; P5-J, round 1, bears on E5 or PES; screen FAIL.
 - *RQ4.* `oaw4297910699` Almeida, C., Freire, G., Garcia, R., & Hizmeri, R. (2026). Tail risk and asset prices in the
-    short-term. Review of Finance 30(6), 1895-1935.; P5-S, round 3, bears on E5 or PES; screen FAIL.
+    short-term. Review of Finance 30(6), 1895-1935.; P5-S, round 3, bears on E5 or PES; screen PASS.
 - *RQ4.* `oaw4307320955` Malladi, R. K. (2024). Application of Supervised Machine Learning Techniques to Forecast the
     COVID-19 U.S. Recession and Stock Market Crash. Computational Economics 63, 1021-1045.; P5-R, round 5, bears on E5 or
     PES; screen NOT SCREENED.
@@ -2326,7 +2374,7 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
     Predicting Stock Exchange Closing Prices using Machine Learning Techniques. Journal of Statistics, Computing and
     Interdisciplinary Research 7(1), 1-25.; P5-K, round 4, does not bear on E5 or PES; screen NOT SCREENED.
 - *RQ4.* `oaw7153289834` Babiak, M., Baruník, J., & Kurka, J. (2026). Skewness Dispersion and Stock Market Returns.
-    arXiv:2604.07870.; P5-J, round 2, bears on E5 or PES; screen FAIL.
+    arXiv:2604.07870.; P5-J, round 2, bears on E5 or PES; screen PASS.
 - *RQ4.* `oaw7160279148` Saha, B., Nath, S., Roy, D., Dey, A., Saha, A., Habib, D. and Ghosh, A. (2026). Building a
     Robust Stock Price Prediction Using LSTM and VECM. KSII Transactions on Internet and Information Systems 20(4).; P5-K,
     round 4, does not bear on E5 or PES; screen NOT SCREENED.
@@ -2556,7 +2604,9 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
   penalized or reduced linear models less [gkx2020: gkx-c4 for unpenalized OLS at -3.46%]. Part 1's catalog held no
   class-0 or class-1 source with a mappable, screened statistic at any grid horizon; part 2's does (next bullet).
 - **Part 2: single stocks, daily to monthly (classes 0 and 1).** Four sources report a statistic PR-2.3 maps and pass
-  the screen read per claim; graded per source, the reading now applied to every source, two pass (Mandal; Martin and
+  the screen read per claim (under the rulings of 2026-12-11T22:32:51Z, Becker and Leschinski's 1996 DJIA stocks and
+  Mandal's two named stocks are individual stocks of any universe, class 2, under R4, and Becker and Leschinski's hit
+  rates are not mapped, under R3: Part 5); graded per source, the reading now applied to every source, two pass (Mandal; Martin and
   Wagner), while Becker and Leschinski fail S1 (their trading claims use the classifier with the best test-period hit
   rate) and Wolff and Echterling fail S5 (economic claims before costs) (Part 5). On the 30 DJIA stocks of 1996, the logistic regression's out-of-sample daily sign hit rate (2004-2017) is
   51.99% against 50.86% for the always-up forecast on the same rows, the best of six classifiers (DM 2.14)
@@ -2579,7 +2629,8 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
 - **Part 2: indexes (the market-wide kind).** The out-of-sample R2 against the historical mean is small and its sign
   depends on the specification. Welch and Goyal's 15 monthly predictors have a median of -0.435%, 13 of 15 below the
   prevailing mean in Panel A [wg2008: wg-median15-m, wg-c2]. Combining forecasts reaches 1.79% a month (the best of
-  31; their median 0.11%) [nrtz2014: nrtz-pcall-m, nrtz-median31-m], the sum-of-the-parts method 1.23% (the median of
+  31; their median 0.11%) [nrtz2014: nrtz-pcall-m, nrtz-median31-m] (own-ticker as well since R1 of
+  2026-12-11T22:32:51Z, the index's technical indicators being among the predictors), the sum-of-the-parts method 1.23% (the median of
   16 variants) [fsc2011: fsc-sop-median16-m], short interest 1.94% a month and 6.54% a quarter (1990-2014) [rrz2016:
   rrz-sii-m, rrz-sii-q], partial least squares on book-to-market ratios 0.76% (the median of three 0.60%) [kp2013:
   kp-pls100-m, kp-median3-m], and a long short-term memory network 1.6% [babiak2026: babiak-lstm-r2q-m]. Graded per
@@ -2630,16 +2681,21 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
   hja-c2]; oil prices predict US stock returns out of sample, 1.3% a month, but from a seasonally adjusted series (S2
   FAIL) [ng2015oil: ng-op-r2hm-m, ng-c1]. At the daily horizon one index source passes: gradient-boosted trees on the
   CSI 300's own volatility forecasts, filtered regime probabilities and lagged returns reach a next-day Pearson
-  correlation of 0.0449, 2014-2023 (class 2 at h 1 and 2, market-wide), predictability the source finds weak and
+  correlation of 0.0449, 2014-2023 (class 2 at h 1 and 2, market-wide and, since R1 of 2026-12-11T22:32:51Z,
+  own-ticker), predictability the source finds weak and
   concentrated in low-volatility regimes [fang2026csihf: fang-xgb-ic-1d, fang-c1]. For sector ETFs, correcting the
   pooled test for cross-sector correlation turns a 22-day p of 0.0001 into 0.125 [wang2026sector: wsec-c1]; LASSO's R2
   against the historical mean, computed under P3-3 from the RMSEs Table 2 prints for it and for the historical mean on
   the same pooled rows, is -0.018% next-day and 1.82% at 22 days [wang2026sector: wang-lasso-r2zero-1d,
-  wang-lasso-r2zero-22d], and both enter the market-wide pools (class 2 at h 1, 2, 21 and 42; class 3 at h 3, 10 and 63;
+  wang-lasso-r2zero-22d], and both enter the market-wide pools and, since R1 of 2026-12-11T22:32:51Z, the own-ticker
+  pools (class 2 at h 1, 2, 21 and 42; class 3 at h 3, 10 and 63;
   part 3 had left them unmapped as R2 values against zero: the result review's F3-1). A weekly S&P 500 study reports an
   out-of-sample R2 of
   about 0.77, far beyond any index effect cataloged, around its test period's own mean (unmapped, flagged as
-  implausible) [chang2026weekly: chang-c1].
+  implausible) [chang2026weekly: chang-c1]. Since R1 of 2026-12-11T22:32:51Z the index effects above whose predictors
+  include the index's own past enter own-ticker as well as market-wide (Part 5): [chen2026lookahead:
+  chen-chrtiny-r2hm-1m, chen-med5-r2hm-1m], [oaw3003243649: lee-dnn-tech-dropout-m], [zhou2023dnn: zhou-dnn42-r2hm-m]
+  and [chang2026weekly: chang-histgb-r2test-w], beside Fang and Ślepaczuk's and Wang's.
 - **Part 3: single stocks and the cross-section (classes 0 to 2).** One new source adds an eligible class-1 value:
   Wong, Chan, Azizi and Xu's online early-stopping network, trained 1957-1974 and validated 1975-1986 once, reaches a
   mean monthly cross-sectional Pearson IC of 4.53% on all US stocks, 1987-2016, against 3.82% for their replication of
@@ -2648,7 +2704,8 @@ under v1.3 (P3-1 with P4-4 and P5-1). The claims, effects, grades and excerpts a
   predictable by Lasso-type or OLS estimators over 1992-2020, the zero forecast having the lowest squared error
   [oaw4310147724: messmer-c3]; their R2 values are against zero with no historical-mean comparison, so ruling (O1) does
   not apply and they stay unmapped [oaw4310147724: messmer-large-median8-m, messmer-all-median8-m]. The other class-0
-  and class-1 additions fail their units: on 420 large caps kept only if they survive the test period (S3), a two-layer
+  and class-1 additions, as part 3 coded them, fail their units (under R4 of 2026-12-11T22:32:51Z the first three,
+  Lai's, Jalali et al.'s and Kharitonov and Algazinov's sets, are class 2: Part 5): on 420 large caps kept only if they survive the test period (S3), a two-layer
   perceptron's average monthly R2 against each stock's training mean is 4.45% [lai2025mlp: lai-mlp2-r2hm-m, lai-c3];
   on the seven largest US stocks, unrestricted models fail to beat the historical average and the best theme reaches
   0.76% (S3: a universe chosen on its later size) [jalali2026mag7: jalali-c1, jalali-c2]; news text on 43 large caps
@@ -3110,9 +3167,11 @@ never a median), in the catalog as part 4's result review edited it (Part 5):
 
 ---
 
-### Part 5's additions, by RQ (v1.3)
+### Part 5's additions, by RQ (v1.4)
 
-Part 5's additions by research question, with every new mapped screened value whose unit passes (counts and values
+Part 5's additions by research question, with every new mapped screened value whose unit passes, under v1.4 after the
+catalog's re-edit to the rulings of 2026-12-11T22:32:51Z (part 5 listed them under v1.3; R2 adds Almeida et al.'s,
+Babiak et al.'s and Guo and Savickas's values and R4 puts Kwiatkowski and Chudziak's at class 2; counts and values
 listed, never a median; Part 5):
 
 - **RQ4** (319 sources, 239 bearing on E5 or PES): `borisovna2025`, `chuang2025news`, `kurisinkel2024`, `oaw1505940993`,
@@ -3161,32 +3220,42 @@ listed, never a median; Part 5):
     `oaw7213287274`, `oaw7214586772`, `oaw7215091786`, `oaw7220389750`, `oaw7220649994`, `oaw7221199476`, `oaw7221467319`,
     `oaw7223175298`, `oaw7223180466`, `oaw7223242562`, `oaw7223695257`, `oaw7225174542`, `oaw7225337358`, `oaw7225435293`,
     `oaw7225615170`, `oaw7239565207`, `oaw7241577656`, `oaw7241987575`, `oaw7242007994`, `oaw7242169459`, `oaw7250137013`.
-    Screened values that pass their unit: `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2 0.004300; h 10 class 3, h 21
-    class 2, h 42 class 2, h 63 class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2 -0.024000; h 10 class 3, h 21
-    class 2, h 42 class 2, h 63 class 3); `avino-dpcorr-r2hm-21d` [oaw2943261979] (R2 0.021800; h 10 class 3, h 21 class
-    2, h 42 class 2, h 63 class 3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2 0.014120; h 10 class 3, h 21 class 2, h 42
-    class 2, h 63 class 3); `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610; h 2 class 3, h 3 class 2, h 5 class 2, h
-    10 class 2); `kel06-med2-r2hm-21d` [oaw3124029809] (R2 0.085316; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class
-    3); `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
+    Screened values that pass their unit: `guo06-med2-r2hm-63d` [oaw2148875370] (R2 0.035000; h 21 class 3, h 42 class 2,
+    h 63 class 2); `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2 0.004300; h 10 class 3, h 21 class 2, h 42 class 2, h 63
+    class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2 -0.024000; h 10 class 3, h 21 class 2, h 42 class 2, h 63
+    class 3); `avino-dpcorr-r2hm-21d` [oaw2943261979] (R2 0.021800; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class
+    3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2 0.014120; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
+    `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2);
+    `kel06-med2-r2hm-21d` [oaw3124029809] (R2 0.085316; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
+    `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
     `ms25-med8-r2hm-63d` [oaw3183681204] (R2 0.010600; h 21 class 3, h 42 class 2, h 63 class 2); `ms25-med8-r2hm-126d`
     [oaw3183681204] (R2 0.019700; h 42 class 3, h 63 class 2); `ms25-med8-r2hm-252d` [oaw3183681204] (R2 0.045300; h 63
-    class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2 -0.022500; h 63 class 3); `ua22-tech-med14-r2hm-21d`
-    [oaw4308305283] (R2 0.002350; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `aapv23-med64-r2hm-1d`
-    [oaw4313479078] (R2 0.005350; h 1 class 2, h 2 class 2, h 3 class 3); `yuan-csu-r2hm-21d` [oaw4405389670] (R2
-    0.014700; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `yuan-csu-r2hm-63d` [oaw4405389670] (R2 0.030500; h
-    21 class 3, h 42 class 2, h 63 class 2); `yuan-csu-r2hm-126d` [oaw4405389670] (R2 0.015400; h 42 class 3, h 63 class
-    2); `yuan-csu-r2hm-252d` [oaw4405389670] (R2 0.066300; h 63 class 3); `kc-median8-rankic-1d` [oaw4416078683] (R2
-    0.006356; h 1 class 0, h 2 class 0, h 3 class 2); `hss23-base-med105-r2hm-21d` [oaw7113755027] (R2 -0.003000; h 10
-    class 3, h 21 class 2, h 42 class 2, h 63 class 3); `syy26-med10-r2hm-21d` [oaw7167892079] (R2 0.017300; h 10 class 3,
-    h 21 class 2, h 42 class 2, h 63 class 3); `syy26-med10-r2hm-42d` [oaw7167892079] (R2 0.031550; h 21 class 2, h 42
-    class 2, h 63 class 2); `syy26-med10-r2hm-63d` [oaw7167892079] (R2 0.050900; h 21 class 3, h 42 class 2, h 63 class
-    2); `syy26-med10-r2hm-84d` [oaw7167892079] (R2 0.090650; h 21 class 3, h 42 class 2, h 63 class 2);
-    `syy26-med10-r2hm-126d` [oaw7167892079] (R2 0.088150; h 42 class 3, h 63 class 2); `syy26-med10-r2hm-189d`
-    [oaw7167892079] (R2 0.138900; h 63 class 3); `syy26-med10-r2hm-252d` [oaw7167892079] (R2 0.080350; h 63 class 3);
-    `liu-arma-r2hm-5d` [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2);
-    `liu-med4-r2hm-20d` [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h 63 class
-    3); `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2); `cos-csi300-ric-4d`
-    [oaw7242007994] (R2 0.005231; h 1 class 2, h 2 class 2, h 3 class 2, h 5 class 2, h 10 class 2).
+    class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2 -0.022500; h 63 class 3); `alm26-lq-r2hm-1d` [oaw4297910699]
+    (R2 0.000250; h 1 class 2, h 2 class 2, h 3 class 3); `alm26-lq-r2hm-5d` [oaw4297910699] (R2 0.002050; h 2 class 3, h
+    3 class 2, h 5 class 2, h 10 class 2); `alm26-lq-r2hm-22d` [oaw4297910699] (R2 0.007290; h 10 class 3, h 21 class 2, h
+    42 class 2, h 63 class 3); `alm26-lq-r2hm-66d` [oaw4297910699] (R2 0.015650; h 21 class 3, h 42 class 2, h 63 class
+    2); `alm26-lp-r2hm-1d` [oaw4297910699] (R2 0.000220; h 1 class 2, h 2 class 2, h 3 class 3); `alm26-lp-r2hm-5d`
+    [oaw4297910699] (R2 0.000040; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2); `alm26-lp-r2hm-22d`
+    [oaw4297910699] (R2 0.004360; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `alm26-lp-r2hm-66d`
+    [oaw4297910699] (R2 0.011960; h 21 class 3, h 42 class 2, h 63 class 2); `ua22-tech-med14-r2hm-21d` [oaw4308305283]
+    (R2 0.002350; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `aapv23-med64-r2hm-1d` [oaw4313479078] (R2
+    0.005350; h 1 class 2, h 2 class 2, h 3 class 3); `yuan-csu-r2hm-21d` [oaw4405389670] (R2 0.014700; h 10 class 3, h 21
+    class 2, h 42 class 2, h 63 class 3); `yuan-csu-r2hm-63d` [oaw4405389670] (R2 0.030500; h 21 class 3, h 42 class 2, h
+    63 class 2); `yuan-csu-r2hm-126d` [oaw4405389670] (R2 0.015400; h 42 class 3, h 63 class 2); `yuan-csu-r2hm-252d`
+    [oaw4405389670] (R2 0.066300; h 63 class 3); `kc-median8-rankic-1d` [oaw4416078683] (R2 0.006356; h 1 class 2, h 2
+    class 2, h 3 class 2); `hss23-base-med105-r2hm-21d` [oaw7113755027] (R2 -0.003000; h 10 class 3, h 21 class 2, h 42
+    class 2, h 63 class 3); `babiak-sdmed10-r2hm-21d` [oaw7153289834] (R2 0.031250; h 10 class 3, h 21 class 2, h 42 class
+    2, h 63 class 3); `babiak-sdmed10-r2hm-63d` [oaw7153289834] (R2 0.062550; h 21 class 3, h 42 class 2, h 63 class 2);
+    `babiak-sdmed10-r2hm-126d` [oaw7153289834] (R2 0.071900; h 42 class 3, h 63 class 2); `syy26-med10-r2hm-21d`
+    [oaw7167892079] (R2 0.017300; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `syy26-med10-r2hm-42d`
+    [oaw7167892079] (R2 0.031550; h 21 class 2, h 42 class 2, h 63 class 2); `syy26-med10-r2hm-63d` [oaw7167892079] (R2
+    0.050900; h 21 class 3, h 42 class 2, h 63 class 2); `syy26-med10-r2hm-84d` [oaw7167892079] (R2 0.090650; h 21 class
+    3, h 42 class 2, h 63 class 2); `syy26-med10-r2hm-126d` [oaw7167892079] (R2 0.088150; h 42 class 3, h 63 class 2);
+    `syy26-med10-r2hm-189d` [oaw7167892079] (R2 0.138900; h 63 class 3); `syy26-med10-r2hm-252d` [oaw7167892079] (R2
+    0.080350; h 63 class 3); `liu-arma-r2hm-5d` [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10
+    class 2); `liu-med4-r2hm-20d` [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h
+    63 class 3); `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2);
+    `cos-csi300-ric-4d` [oaw7242007994] (R2 0.005231; h 1 class 2, h 2 class 2, h 3 class 2, h 5 class 2, h 10 class 2).
 - **RQ5** (69 sources, 69 bearing on E5 or PES): `oaw1505940993`, `oaw1562996097`, `oaw1685160399`, `oaw1930654410`,
     `oaw1990857600`, `oaw2140433784`, `oaw2143409751`, `oaw2148875370`, `oaw2193665509`, `oaw2202287205`, `oaw2342047277`,
     `oaw2590819004`, `oaw2767764109`, `oaw2768095610`, `oaw2774823108`, `oaw2791387620`, `oaw2892861093`, `oaw2907261132`,
@@ -3197,19 +3266,20 @@ listed, never a median; Part 5):
     `oaw4401918010`, `oaw4404438176`, `oaw4406030387`, `oaw4406342316`, `oaw4406384499`, `oaw4407287578`, `oaw4407667788`,
     `oaw4411841342`, `oaw4413825453`, `oaw4414809832`, `oaw4416232539`, `oaw4417332268`, `oaw7131367252`, `oaw7160552681`,
     `oaw7162025944`, `oaw7172445871`, `oaw7209521927`, `oaw7213246523`, `oaw7221467319`, `oaw7223180466`, `oaw7225337358`,
-    `oaw7241987575`, `oaw7242169459`. Screened values that pass their unit: `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2
-    0.004300; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2
-    -0.024000; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2
-    0.014120; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3); `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610;
-    h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2); `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3,
-    h 21 class 2, h 42 class 2, h 63 class 3); `ms25-med8-r2hm-63d` [oaw3183681204] (R2 0.010600; h 21 class 3, h 42 class
-    2, h 63 class 2); `ms25-med8-r2hm-126d` [oaw3183681204] (R2 0.019700; h 42 class 3, h 63 class 2);
-    `ms25-med8-r2hm-252d` [oaw3183681204] (R2 0.045300; h 63 class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2
-    -0.022500; h 63 class 3); `ua22-tech-med14-r2hm-21d` [oaw4308305283] (R2 0.002350; h 10 class 3, h 21 class 2, h 42
-    class 2, h 63 class 3); `aapv23-med64-r2hm-1d` [oaw4313479078] (R2 0.005350; h 1 class 2, h 2 class 2, h 3 class 3);
-    `liu-arma-r2hm-5d` [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2);
-    `liu-med4-r2hm-20d` [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h 63 class
-    3); `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2).
+    `oaw7241987575`, `oaw7242169459`. Screened values that pass their unit: `guo06-med2-r2hm-63d` [oaw2148875370] (R2
+    0.035000; h 21 class 3, h 42 class 2, h 63 class 2); `bm16-tech-med14-r2hm-21d` [oaw2193665509] (R2 0.004300; h 10
+    class 3, h 21 class 2, h 42 class 2, h 63 class 3); `hollstein19-med11-r2hm-21d` [oaw2768095610] (R2 -0.024000; h 10
+    class 3, h 21 class 2, h 42 class 2, h 63 class 3); `sil17-med10-r2hm-21d` [oaw3121774162] (R2 0.014120; h 10 class 3,
+    h 21 class 2, h 42 class 2, h 63 class 3); `hn22-med31-r2hm-5d` [oaw3122613348] (R2 -0.002610; h 2 class 3, h 3 class
+    2, h 5 class 2, h 10 class 2); `ms25-med8-r2hm-21d` [oaw3183681204] (R2 0.000800; h 10 class 3, h 21 class 2, h 42
+    class 2, h 63 class 3); `ms25-med8-r2hm-63d` [oaw3183681204] (R2 0.010600; h 21 class 3, h 42 class 2, h 63 class 2);
+    `ms25-med8-r2hm-126d` [oaw3183681204] (R2 0.019700; h 42 class 3, h 63 class 2); `ms25-med8-r2hm-252d` [oaw3183681204]
+    (R2 0.045300; h 63 class 3); `bai22-eq-med16-r2hm-252d` [oaw4294534113] (R2 -0.022500; h 63 class 3);
+    `ua22-tech-med14-r2hm-21d` [oaw4308305283] (R2 0.002350; h 10 class 3, h 21 class 2, h 42 class 2, h 63 class 3);
+    `aapv23-med64-r2hm-1d` [oaw4313479078] (R2 0.005350; h 1 class 2, h 2 class 2, h 3 class 3); `liu-arma-r2hm-5d`
+    [oaw7241987575] (R2 0.004900; h 2 class 3, h 3 class 2, h 5 class 2, h 10 class 2); `liu-med4-r2hm-20d`
+    [oaw7241987575] (R2 0.002000; h 5 class 3, h 10 class 2, h 21 class 2, h 42 class 3, h 63 class 3);
+    `liu-arma-r2hm-60d` [oaw7241987575] (R2 0.001000; h 21 class 3, h 42 class 2, h 63 class 2).
 - **RQ7** (1 source, 0 bearing on E5 or PES): `oaw3124617862`. None reports a mapped screened value that passes its
     unit.
 - **RQ8** (17 sources, 17 bearing on E5 or PES): `oaw2975166957`, `oaw3160222876`, `oaw4410636586`, `oaw4417009334`,
@@ -3239,11 +3309,11 @@ Setting distance is PR-2.2's class at the grid horizon(s) where the effect can e
 | Random-feature ridge (KMZ) | US market, 1926-2020, volatility-standardized | 1 month | R2 vs zero; information ratio vs market | 0.6% (Table 1; the text says 1%); 0.31 a year, before costs | class 2 at h 21, 42 (not mapped; screen FAIL) | Table 1, Panel A | "In Panel A, the out-of-sample R2 is 1% per month, with a Sharpe ratio of 0.46 with an information ratio of 0.31 versus the market." |
 | Random forest (CSV) | 29 DJIA stocks, 2001-2017, expanded predictor set (M_ALL; about equal to HAR on HAR's lags) | 1 day | MSE vs HAR | -9.9% | volatility (U3; screen FAIL) | Table 3 | "It delivers a 9.9% reduction in MSE against HAR." |
 | Frozen-memory LMU (PLMU) | psMNIST; Mackey-Glass | - | accuracy; NRMSE | 98.49% vs LMU 97.15%; 0.044 vs 0.049 | not equities | Tables 2, 3 | "LSTM LMU Hybrid Our Model 0.059 0.049 0.045 0.044" |
-| Logistic regression (Becker and Leschinski; best of 6) | 30 DJIA stocks of 1996, 2004-2017 | 1 day | sign hit rate; always-up p0 on the same rows | 51.99% against 50.86% (DM 2.14) | class 0 at h 1, 2 (mapped 0.00126; screen FAIL per source, S1; PASS per claim; v1.1 FAIL, S2 UNCLEAR after part 3's result review, C3-1; part 3: PASS, widened k 6) | Table 3 | "Among the classifiers, the logistic regression achieves the highest hitrate with 51.99 percent, followed by the generalized additive model with 51.35 percent." |
-| Five fitted models, median (Mandal) | NVIDIA and JPMorgan, 2019-2020 | 1 day | R2 against the historical mean, from reported MSEs | 0.36% (the AR(1)) | class 0 at h 1, 2 (mapped 0.0036, computed from reported MSEs, a value under ruling (h); screened PASS; v1.1 FAIL, S3 after part 3's result review, C3-2; part 3: PASS) | Table 2 | "Over 476 out-of-sample days in 2019–2020, no model beats the zero-return forecast with statistical confidence on the pooled sample" |
+| Logistic regression (Becker and Leschinski; best of 6) | 30 DJIA stocks of 1996, 2004-2017 | 1 day | sign hit rate; always-up p0 on the same rows | 51.99% against 50.86% (DM 2.14) | class 2 at h 1, 2 and 3 and not mapped since the rulings of 2026-12-11T22:32:51Z (R4: the DJIA's members of one date; R3: p0 not shown to be the training data's constant); before them class 0 at h 1, 2 (mapped 0.00126; screen FAIL per source, S1; PASS per claim; v1.1 FAIL, S2 UNCLEAR after part 3's result review, C3-1; part 3: PASS, widened k 6) | Table 3 | "Among the classifiers, the logistic regression achieves the highest hitrate with 51.99 percent, followed by the generalized additive model with 51.35 percent." |
+| Five fitted models, median (Mandal) | NVIDIA and JPMorgan, 2019-2020 | 1 day | R2 against the historical mean, from reported MSEs | 0.36% (the AR(1)) | class 2 at h 1, 2 and 3 since R4 of 2026-12-11T22:32:51Z (two named stocks); before it class 0 at h 1, 2 (mapped 0.0036, computed from reported MSEs, a value under ruling (h); screened PASS; v1.1 FAIL, S3 after part 3's result review, C3-2; part 3: PASS) | Table 2 | "Over 476 out-of-sample days in 2019–2020, no model beats the zero-return forecast with statistical confidence on the pooled sample" |
 | Nine classifiers, median (Wolff and Echterling) | historical S&P 500 constituents, 2002-2021 | 1 week | accuracy against the cross-sectional median (p0 1/2) | 50.61% (gradient boosting) | class 0 at h 3, 5, 10 (mapped 0.00037; screen FAIL per source, S5; PASS per claim; v1.1 PASS) | Table 2 | "Boosting 50.61%*** 50.74% 50.48%" (table cells) |
 | Option-implied expected return (Martin and Wagner) | S&P 500 stocks, 1996-2014 | 30 and 91 days | R2 against each stock's historical mean | 1.40%; 4.97% | class 0 at h 21, 42 and 63 (mapped; screened PASS) | Table IX | "The data is monthly and covers S&P 500 stocks from January 1996 to October 2014." |
-| News-reading model (Dehkordi et al.; pre-registered) | point-in-time S&P 500 members, January-July 2026 | after the open, 1 day | mean daily rank IC | 0.010 (t 0.82) | class 0 at h 1, 2 (mapped 0.00011; screen FAIL, S2; v1.1 FAIL, S2 UNCLEAR under ruling (i)) | Table 3 | "No model predicts the move after the open." |
+| News-reading model (Dehkordi et al.; pre-registered) | point-in-time S&P 500 members, January-July 2026 | after the open, 1 day | mean daily rank IC | 0.010 (t 0.82) | class 2 at h 1, 2 and 3 since R4 of 2026-12-11T22:32:51Z (the members whose news passed a learned filter); before it class 0 at h 1, 2 (mapped 0.00011; screen FAIL, S2; v1.1 FAIL, S2 UNCLEAR under ruling (i)) | Table 3 | "No model predicts the move after the open." |
 | Principal components of all predictors (Neely et al.; best of 31) | US equity premium, 1966-2011 | 1 month | R2 against the historical mean | 1.79% | class 2 at h 21, 42 (mapped; screen FAIL, S2) | Table 4, Panel C | "The PC-ALL forecast thus appears to be the best-to-date out-of-sample forecast of the equity risk premium." |
 | Short interest (Rapach, Ringgenberg and Zhou) | S&P 500, 1990-2014 | 1 month | R2 against the historical mean | 1.94% | class 2 at h 21, 42 (mapped; screen FAIL per source, S2 and S5; PASS per claim; v1.1 PASS) | Table 5 | "In contrast, the monthly R2OS statistic for SII is positive (1.94%) and significant according to the Clark and West (2007) statistic" |
 | Tail risk (Kelly and Jiang; part 3) | US market, 1973-2010 | 1 month; 1 year | R2 against the historical mean | 0.3%; 4.5% | class 2 at h 21, 42, class 3 at h 10, 63 (mapped; v1.1 PASS) | Section 3.2, Table 5 | "At the one month, one year, three year and five year horizons, the tail risk out-of-sample R2 is 0.3%, 4.5%, 15.7% and 20.1%, versus 0.7%, 6.1%, 16.6% and 20.9% in-sample." |
@@ -3261,31 +3331,121 @@ is in `catalogue.json` and `effects_tables.md`, and Part 3 lists the ones whose 
 
 ## 5. The catalog's effects by (h, kind, class), ready for PR-2.2
 
+**The re-edit to the rulings of 2026-12-11T22:32:51Z (session 8, 2026-12-12; the reading that binds, under v1.4).** The
+Overtoad ruled on the readings part 5's result review listed (the log's three rows of 2026-12-11T22:32:51Z,
+`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`; the candidate texts in
+`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt`), every ruling post hoc
+(PR-0.5), and the pre-registration's v1.4 carries them: R1 (candidate B) in PR-2.2, a ticker's own past predicting its
+return own-ticker whatever the instrument (a stock, an index, a fund), and an index's own past market-wide as well; R2
+(B) in PR-5.2's S2, the membership of the cross-section a predictor is computed from, however chosen, no estimate the
+input depends on; R3 (A) in PR-2.3, no constant forecast's hit rate p0 where the source shows neither the training
+data's mean sign nor its majority class, unless it demeaned the target; R4 (B) in PR-2.2, class 0's stocks a
+large-capitalization index's full membership over time or the broad universe's large-capitalization segment, a chosen
+subset of them individual stocks of any universe (class 2). R1 and R2 reverse the review's C5-1 (with F5-14) and F5-5,
+R3 confirms its C5-6, and R4 is a new coding (the review's F5-2 had kept Kwiatkowski and Chudziak at class 0). Scope
+(the orchestrator's decision): v1.4's sentences carry no clause limiting them to part 5's entries and the arc codes like
+entries alike, so each ruling is applied to every entry it reaches in every part. The editor
+(`util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py`, from the catalog as the review left it; where a record did not
+decide, two lanes read the sources: `tmp/reeval/l1/editor_s8/lanes/`) changed 221 entries. R1 gave 54 of the review's 56
+part-5 effects own-ticker beside market-wide again (26 of them own-ticker only as part 5 delivered them; the other two,
+sets mixing stocks with indexes, kept the two kinds C5-1 had given them, their reason now citing R1) and, applied to
+like entries, coded 87 more effects on an index's, a fund's or a portfolio's own past (its own lagged returns or prices,
+its own series fed to a model, or technical signals from its own prices or volume; for a median, when any specification
+it is taken over does) own-ticker as well (five of them, coded cross-sectional only, market-wide as well: Feng et al.'s
+technical ratings of 80 stocks and 21 ETFs, one set of long-short strategy portfolios and one median over 13 trading
+systems on 16 Chinese sector ETFs), and 7 part-4 own-ticker index or fund effects market-wide as well; a valuation
+ratio, sentiment, an option-implied quantity, tail risk, short interest, a macroeconomic factor, another asset's return,
+the constituents' series and a realized variance used as a risk predictor are not an index's own past. R2 restored part
+5's S2 PASS for Babiak et al. and Almeida et al. and, applied to like entries, passed Guo and Savickas's average
+idiosyncratic variance over the 100 largest stocks and one graph model's relations, and regraded four units whose
+recorded ground was a membership (one FAIL to UNCLEAR, three UNCLEAR kept on another ground the source shows). R3,
+applied to like entries, left nine more hit rates unmapped (Kharitonov and Algazinov's, Pallavi's, Mostafa et al.'s
+three, Aggarwal's two and Becker and Leschinski's two: each p0 an always-up rate, the evaluation rows' own up or
+majority share, or a majority rule whose class the source does not say it took from the training rows, none shown to be
+the training data's constant) and checked five that stay mapped (Fons et al.'s target is demeaned; Zhang's and Matsubara
+et al.'s two show the training data's majority class; the January barometer, a calendar rule with no training data, is
+left open). R4 re-coded Kwiatkowski and Chudziak's median rank IC and `pgc-sp-ic-1d` with part 5's 19 other chosen
+subsets as individual stocks of any universe and, applied to like entries, 68 effects in 61 entries of parts 1 to 4
+(named stocks, snapshots, survivors and subsets chosen by a further rule), keeping 27 effects in 21 entries class 0, a
+large-capitalization index's full membership over time or the broad universe's large-capitalization segment: Fons et
+al.'s, Wolff and Echterling's and Martin and Wagner's, the class-0 values PR-5.4 reads, each checked against its source
+with an excerpt. The counts four ways (`determinability.json`, `rulings_s8_counts_four_ways`, computed with the build's
+own functions by `util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py`): (i) as part 5 delivered the catalog,
+PES_h,k determinable in 24 of 24 cells; (ii) as its result review edited it, 20; (iii) the rulings at part 5's scope,
+24, reproducing session 8's probe; (iv) the rulings with like entries in every part, 24, every cell at class 2. From
+(ii) to (iii) own-ticker h 21, 42 and 63 move from UNDETERMINED (2, 2) to class 2 ((5, 5), (5, 5), (3, 3)), market-wide
+h 5 from UNDETERMINED (2, 2) to class 2 (3, 3) and market-wide h 3 from class 3 (6, 6) to class 2 (3, 3), as the
+candidate texts' B counts stated, and PR-5.4 at h 1 and 2 falls from two values to one (Fons et al.'s); from (iii) to
+(iv) the like entries move no cell's state and no PR-5.4 row and raise effects and groups in 14 cells (R1's in every
+own-ticker cell and, through Feng et al.'s technical ratings of stocks and ETFs, in market-wide h 3 to 21; R2's, Guo and
+Savickas's, in market-wide h 42 and 63), a 15th (market-wide h 2) listing one more class-3 effect; R3's and R4's like
+entries move nothing. Listed for the Overtoad with the
+counts under each answer (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`): the scope (only the entries the candidate texts named gives way
+(iii); every entry part 5 cataloged gives way (iii) with Haase and Neuenkirch's own-ticker and Guo and Savickas's PASS), a median over specifications only some of which take the index's own past (own-ticker h 3, 5 and 10 one effect
+fewer), an index's realized variance as its own past (own-ticker h 42 and 63 one more), a statistic pooled over stocks
+and index funds together read as not market-wide (Feng et al.'s: market-wide h 3, 5, 10 and 21 one effect fewer) and,
+before any E5 verdict, Fons et al.'s membership (read as not shown point in time, PR-5.4 would hold no value at h 1 and
+2). What part 5's additions move under v1.4 (`determinability.json`, `part5_moves`; `effects_tables.md`, "What part 5's
+additions move under v1.4"): 21 cells, each at class 2 with them (from UNDETERMINED at cross-sectional h 1 and
+market-wide h 5, from class 3 at market-wide h 3 and 10), and no PR-5.4 row (Kwiatkowski and Chudziak's value, which
+part 5 added at h 1 and 2, is class 2).
+
+**Determinability under v1.4, after the re-edit** (binds; counts only: the values listed are the values a median WOULD take, never their median; `determinability.json`, `pes_by_h_kind`):
+
+| h | kind | state | effects | groups | sources counted (counted effect, R2) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | own-ticker | class 2 | 7 | 7 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7224317465 zw-csi300-hitp0-1d (0.028192), oaw7242007994 cos-csi300-ric-4d (0.005231), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 1 | cross-sectional | class 2 | 4 | 4 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231) |
+| 1 | market-wide | class 2 | 5 | 5 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw4297910699 alm26-lq-r2hm-1d (0.000250), oaw4313479078 aapv23-med64-r2hm-1d (0.005350), oaw7224317465 zw-csi300-hitp0-1d (0.028192), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 2 | own-ticker | class 2 | 8 | 8 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7224317465 zw-csi300-hitp0-1d (0.028192), oaw7242007994 cos-csi300-ric-4d (0.005231), wang2026sector wang-lasso-r2zero-1d (-0.000177), we2023 we-acc-median-w (0.000367) |
+| 2 | cross-sectional | class 2 | 5 | 5 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 2 | market-wide | class 2 | 5 | 5 | fang2026csihf fang-xgb-ic-1d (0.002016), oaw4297910699 alm26-lq-r2hm-1d (0.000250), oaw4313479078 aapv23-med64-r2hm-1d (0.005350), oaw7224317465 zw-csi300-hitp0-1d (0.028192), wang2026sector wang-lasso-r2zero-1d (-0.000177) |
+| 3 | own-ticker | class 2 | 8 | 8 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7241987575 liu-arma-r2hm-5d (0.004900), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 3 | cross-sectional | class 2 | 6 | 6 | oaw3096607841 fons-lstm-hit-1d (0.001194), oaw4416078683 kc-median8-rankic-1d (0.006356), oaw7204746876 chen-strata-rankic-1d (0.005809), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 3 | market-wide | class 2 | 4 | 4 | oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw4297910699 alm26-lq-r2hm-5d (0.002050), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7241987575 liu-arma-r2hm-5d (0.004900) |
+| 5 | own-ticker | class 2 | 6 | 6 | lin2025chart lcc-all-rankic (0.002526), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7241987575 liu-arma-r2hm-5d (0.004900), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 5 | cross-sectional | class 2 | 4 | 4 | lin2025chart lcc-all-rankic (0.002526), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 5 | market-wide | class 2 | 4 | 4 | oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw4297910699 alm26-lq-r2hm-5d (0.002050), oaw7223374977 feng-ta-rankic-5d (-0.000018), oaw7241987575 liu-arma-r2hm-5d (0.004900) |
+| 10 | own-ticker | class 2 | 7 | 7 | lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw7223374977 feng-ta-rankic-10d (0.000396), oaw7241987575 liu-arma-r2hm-5d (0.004900), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 10 | cross-sectional | class 2 | 6 | 6 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-1m (0.014000), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7223374977 feng-ta-rankic-10d (0.000396), oaw7242007994 cos-csi300-ric-4d (0.005231), we2023 we-acc-median-w (0.000367) |
+| 10 | market-wide | class 2 | 5 | 5 | mw2019 mw-r2-rx-1m (0.014000), oaw3122613348 hn22-med31-r2hm-5d (-0.002610), oaw4297910699 alm26-lq-r2hm-5d (0.002050), oaw7223374977 feng-ta-rankic-10d (0.000396), oaw7241987575 liu-arma-r2hm-5d (0.004900) |
+| 21 | own-ticker | class 2 | 9 | 9 | chen2026lookahead chen-chrtiny-r2hm-1m (0.034500), lin2025chart lcc-all-rankic (0.002526), oaw2193665509 bm16-tech-med14-r2hm-21d (0.004300), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw4308305283 ua22-tech-med14-r2hm-21d (0.002350), oaw7223374977 feng-ta-rankic-20d (0.001054), oaw7241987575 liu-med4-r2hm-20d (0.002000), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 21 | cross-sectional | class 2 | 4 | 4 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-1m (0.014000), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7223374977 feng-ta-rankic-20d (0.001054) |
+| 21 | market-wide | class 2 | 20 | 18 | chen2026lookahead chen-chrtiny-r2hm-1m (0.034500), kj2014 kj-tail-r2-m (0.003000), martin2017 m17-svix-r2-1m (0.004200), mw2019 mw-r2-rx-1m (0.014000), oaw2768095610 hollstein19-med11-r2hm-21d (-0.024000), oaw2943261979 avino-dpcorr-r2hm-21d (0.021800), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3093968402 gao-sins-r2os-m (0.022200), oaw3121774162 sil17-med10-r2hm-21d (0.014120), oaw3124029809 kel06-med2-r2hm-21d (0.085316), oaw3183681204 ms25-med8-r2hm-21d (0.000800), oaw4297910699 alm26-lq-r2hm-22d (0.007290), oaw4405389670 yuan-csu-r2hm-21d (0.014700), oaw7113755027 hss23-base-med105-r2hm-21d (-0.003000), oaw7153289834 babiak-sdmed10-r2hm-21d (0.031250), oaw7167892079 syy26-med10-r2hm-21d (0.017300), oaw7223374977 feng-ta-rankic-20d (0.001054), oaw7241987575 liu-med4-r2hm-20d (0.002000), rrz2016 rrz-sii-m (0.019400), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 42 | own-ticker | class 2 | 8 | 8 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), lin2025chart lcc-all-rankic (0.002526), oaw2193665509 bm16-tech-med14-r2hm-21d (0.004300), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw4308305283 ua22-tech-med14-r2hm-21d (0.002350), oaw7241987575 liu-arma-r2hm-60d (0.001000), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 42 | cross-sectional | class 2 | 3 | 3 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-3m (0.049700), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 42 | market-wide | class 2 | 21 | 19 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), kj2014 kj-tail-r2-m (0.003000), martin2017 m17-svix-r2-2m (0.011100), mw2019 mw-r2-rx-3m (0.049700), oaw2148875370 guo06-med2-r2hm-63d (0.035000), oaw2768095610 hollstein19-med11-r2hm-21d (-0.024000), oaw2943261979 avino-dpcorr-r2hm-21d (0.021800), oaw3003243649 lee-dnn-tech-dropout-m (0.011100), oaw3093968402 gao-sins-r2os-m (0.022200), oaw3121774162 sil17-med10-r2hm-21d (0.014120), oaw3124029809 kel06-med2-r2hm-21d (0.085316), oaw3183681204 ms25-med8-r2hm-63d (0.010600), oaw4283784718 cx-joint-r2os-q (0.070000), oaw4297910699 alm26-lq-r2hm-66d (0.015650), oaw4405389670 yuan-csu-r2hm-63d (0.030500), oaw7113755027 hss23-base-med105-r2hm-21d (-0.003000), oaw7153289834 babiak-sdmed10-r2hm-63d (0.062550), oaw7167892079 syy26-med10-r2hm-42d (0.031550), oaw7241987575 liu-arma-r2hm-60d (0.001000), rrz2016 rrz-sii-q (0.065400), wang2026sector wang-lasso-r2zero-22d (0.018160) |
+| 63 | own-ticker | class 2 | 4 | 4 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), lin2025chart lcc-all-rankic (0.002526), oaw3015751288 wong-oes-ic-all-m (0.002052), oaw7241987575 liu-arma-r2hm-60d (0.001000) |
+| 63 | cross-sectional | class 2 | 3 | 3 | lin2025chart lcc-all-rankic (0.002526), mw2019 mw-r2-rx-3m (0.049700), oaw3015751288 wong-oes-ic-all-m (0.002052) |
+| 63 | market-wide | class 2 | 12 | 11 | chen2026lookahead chen-chrtiny-r2hm-3m (0.092600), martin2017 m17-svix-r2-3m (0.014900), mw2019 mw-r2-rx-3m (0.049700), oaw2148875370 guo06-med2-r2hm-63d (0.035000), oaw3183681204 ms25-med8-r2hm-63d (0.010600), oaw4283784718 cx-joint-r2os-q (0.070000), oaw4297910699 alm26-lq-r2hm-66d (0.015650), oaw4405389670 yuan-csu-r2hm-63d (0.030500), oaw7153289834 babiak-sdmed10-r2hm-63d (0.062550), oaw7167892079 syy26-med10-r2hm-63d (0.050900), oaw7241987575 liu-arma-r2hm-60d (0.001000), rrz2016 rrz-sii-q (0.065400) |
+
 **Part 5's result review (2026-12-11; two lanes, F5 and C5, then its editor; every change post hoc, PR-0.5).** The
-tables below carry the catalog as the review's editor edited it
+table under v1.3 below carries the catalog as the review's editor edited it, a record since the re-edit above
 (`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`); part 5's counts as delivered are kept beside as a record
 (`determinability.json`, `review5_counts_both_ways`, computed with the build's own functions by
 `util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_scenarios.py`). As delivered, PES_h,k was determinable in 24 of 24 cells;
-as edited, in 20. Two changes move a cell's state. An index's (an index fund's, an industry group's) own past is the
-market-wide kind only, as `protocol.md` section 1 defines the kinds and parts 2 to 4 coded like effects (C5-1 with
+as edited, in 20. Two changes moved a cell's state. The review coded an index's (an index fund's, an industry group's)
+own past as the market-wide kind only, as `protocol.md` section 1 defines the kinds and parts 2 to 4 coded like effects (C5-1 with
 F5-14: 56 part-5 effects; the two sets that mix stocks with indexes keep own-ticker as well): own-ticker h 21, 42 and 63
-fall to UNDETERMINED (2, 2), and h 3, 5 and 10 lose sources and stay class 2. Almeida et al.'s S2 is UNCLEAR under R7
+fell to UNDETERMINED (2, 2), and h 3, 5 and 10 lost sources and stayed class 2. Almeida et al.'s S2 was UNCLEAR under R7
 (ii) and Q5 (the tail measure pools the intraday returns of an 875-stock panel whose selection rule is not stated:
-F5-5): market-wide h 5 falls to UNDETERMINED (2, 2) and market-wide h 3 moves to class 3 (6, 6). Changes that move
+F5-5): market-wide h 5 fell to UNDETERMINED (2, 2) and market-wide h 3 moved to class 3 (6, 6). Changes that move
 listed values or counts but no state: Lee and Chun's, Babiak et al.'s and Iyke and Ho's S2 UNCLEAR (F5-3, F5-5, F5-6:
 the market-wide cells at h 10, 21, 42 and 63 lose them); CoSTER in both kinds, its value the ten-seed mean of its
 registered hypothesis (F5-7, F5-8: the cross-sectional cells at h 1 to 10 gain it); Hidaka et al.'s UK row, the source's
 headline predictor (F5-9: -0.003 listed at market-wide h 21 and 42). Ito et al.'s S3 is UNCLEAR (R8: F5-1), so its unit
 passes, but its hit rate and eight others are not mapped, their always-up p0 not shown to be the training data's
-constant (Q2: C5-6; 249 mapped values, not 258). Kwiatkowski and Chudziak's class 0 is kept under v1.3's words (F5-2:
+constant (Q2: C5-6; 249 mapped values, not 258). Kwiatkowski and Chudziak's class 0 was kept under v1.3's words (F5-2:
 the part-5 protocol's P5-1 reads a chosen subset of US large caps as individual stocks of any universe, and yields to
 v1.3 by its own precedence clause). Lane F5's F5-4 was not adopted: Avino et al.'s Table 5 note estimates the
 linearization constant recursively. Listed for the Overtoad with the counts under each answer
 (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`): C5-1's reading (its opposite makes 23 cells determinable), F5-5's (21),
 Q2's for Ito et al. (mapped against the always-up p0, Ito et al. would make own-ticker h 1 and 2 class 0 (3, 3)) and
-F5-2's (P5-1's reading leaves one value at h 1 and 2).
+F5-2's (P5-1's reading leaves one value at h 1 and 2). All four were ruled at 2026-12-11T22:32:51Z (C5-1's and F5-5's
+opposites as R1's and R2's candidate B, Q2's reading as edited as R3's candidate A, P5-1's reading as R4's candidate B),
+and the catalog is re-edited to them (above).
 
-**Part 5: v1.3's reading, the reading that binds** (the part-5 protocol, P5-1 to P5-3; `determinability.json`,
+**Part 5: v1.3's reading, the reading that bound part 5 and its result review** (a record beside v1.4's above; its counts are juniper-ml#2936's outputs, before the re-edit) (the part-5 protocol, P5-1 to P5-3; `determinability.json`,
 `pes_by_h_kind`, `step1_moves_part5` and `part5_moves`; `effects_tables.md`, "Determinability under v1.3" and "What part
 5's additions move under v1.3"). The Overtoad ruled at 2026-12-10T22:53:54Z on the readings v0.10 listed for a ruling
 (the log's rows of that time, `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`; the candidate
@@ -3331,7 +3491,7 @@ oaw7167892079, oaw7241987575); h 63, market-wide: class 2 (5, 4) without part 5'
 oaw7113755027, oaw7167892079, oaw7241987575); PR-5.4: h 1: fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d; h
 2: fons-lstm-hit-1d -> fons-lstm-hit-1d, kc-median8-rankic-1d.
 
-**Determinability under v1.3** (binds; counts only: the values listed are the values a median WOULD take, never their median; `determinability.json`, `pes_by_h_kind`):
+**Determinability under v1.3, as part 5's result review edited the catalog** (bound until the re-edit, a record beside v1.4's above; way (ii) of `rulings_s8_counts_four_ways`; counts only: the values listed are the values a median WOULD take, never their median):
 
 | h | kind | state | effects | groups | sources counted (counted effect, R2) |
 | --- | --- | --- | --- | --- | --- |
@@ -3708,7 +3868,8 @@ Every cell of the binding column that differs from part 2's per-claim column, an
   class 3 at h 3: a reading put to the Overtoad (the result review's C3-9), who adopted R9 on 2026-12-08T04:30:09Z: a source that registers several primary hypotheses and names none as its headline counts the median over them, so the cells stay UNDETERMINED. (P3-S1 had coded Fang and
   Ślepaczuk's effect own-ticker as well, which would have made the own-ticker cell at h 1 determinable at class 2 in
   part 3's catalog; an index's own past is market-wide under `protocol.md` §1, and the kinds of seven index or portfolio
-  effects of five sources were corrected at integration, after trial builds had been read: Part 9.)
+  effects of five sources were corrected at integration, after trial builds had been read: Part 9; R1 of 2026-12-11T22:32:51Z has since given all seven own-ticker beside
+  market-wide again: Part 5.)
 - **Own-ticker, h 1 to 3.** Part 2's per-claim column and part 3's delivered catalog had the own-ticker kind
   determinable at class 2 at h 2 and 3 (Becker and Leschinski, Mandal, Wolff and Echterling, each necessary). Graded as
   like sources are (C3-1, C3-2: Part 3, RQ4), Becker and Leschinski's and Mandal's units fail, and the cells hold Wolff
@@ -3783,15 +3944,39 @@ rule can produce a value.
 
 ## 6. E5: the evidence PR-5.4 needs per use case and horizon
 
+**The re-edit to the rulings of 2026-12-11T22:32:51Z (session 8; v1.4, the reading that binds).** R4's candidate B makes
+Kwiatkowski and Chudziak's median rank IC (110 S&P 500 stocks, the 10 largest of each GICS sector, the selection date
+not stated) individual stocks of any universe, class 2, so PR-5.4, which reads classes 0 and 1 only, no longer reads it:
+h 1 and 2 hold one value, Fons et al.'s. R3's candidate A keeps Ito et al.'s hit rate unmapped. Every other change, R1's
+and R2's and the like entries' in every part, moves no PR-5.4 row: Fons et al.'s (all S&P 500 constituents, about 500 a
+day over 1990 to 2018), Wolff and Echterling's (the historical constituents, the members at the end of each training
+period) and Martin and Wagner's (time-t constituents) universes are a large-capitalization index's full membership over
+time, so they stay class 0 (Fons et al.'s membership, whose point-in-time lists are not stated, is listed for the
+Overtoad: read as not shown, PR-5.4 would hold no value at h 1 and 2). Counts only: no SESOI or m_u is compared and no
+verdict is computed (PR-0.4).
+
+| h | v1.4 (binds): eligible values (class; R2) | groups | with a bound | LB above 0: unwidened; widened | (O1) bounds apart | v1.3 as the review edited it (record): eligible |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | fons-lstm-hit-1d (0; 0.001194) | 1 | 0 | 0; 0 | none | fons-lstm-hit-1d, kc-median8-rankic-1d |
+| 2 | fons-lstm-hit-1d (0; 0.001194) | 1 | 0 | 0; 0 | none | fons-lstm-hit-1d, kc-median8-rankic-1d |
+| 3 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 5 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 10 | we-acc-median-w (0; 0.000367) | 1 | 1 | 1; 1 | none | we-acc-median-w |
+| 21 | mw-r2-rx-1m (0; 0.014000), wong-oes-ic-all-m (1; 0.002052) | 2 | 0 | 0; 0 | none | wong-oes-ic-all-m, mw-r2-rx-1m |
+| 42 | mw-r2-rx-3m (0; 0.049700), wong-oes-ic-all-m (1; 0.002052) | 2 | 0 | 0; 0 | none | wong-oes-ic-all-m, mw-r2-rx-3m |
+| 63 | mw-r2-rx-3m (0; 0.049700) | 1 | 0 | 0; 0 | none | mw-r2-rx-3m |
+
 **The result review (2026-12-11) moves no PR-5.4 row.** Ito et al.'s unit now passes (S3 UNCLEAR: F5-1), but its hit
 rate is not mapped (C5-6: its always-up p0 is not shown to be the training data's constant), so PR-5.4 does not read it;
-Kwiatkowski and Chudziak's 110 S&P 500 stocks stay class 0 under v1.3's words (F5-2). Two readings listed for the
+Kwiatkowski and Chudziak's 110 S&P 500 stocks stayed class 0 under v1.3's words (F5-2; class 2 since R4, above). Two readings listed for the
 Overtoad move these rows (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`; `determinability.json`,
 `review5_counts_both_ways`): the part-5 protocol's P5-1 (a chosen subset of US large caps is individual stocks of any
 universe) leaves one value at h 1 and 2, Fons et al.'s; Ito et al.'s hit rate mapped against its always-up p0 adds a
 third value from a third group at h 1 and 2, none with a bound of the same statistic; under both readings, one value.
+Both were ruled at 2026-12-11T22:32:51Z: R4's candidate B adopts P5-1's reading (one value at h 1 and 2), R3's
+candidate A keeps Ito et al.'s hit rate unmapped (above).
 
-**Part 5, under v1.3 (the reading that binds; `determinability.json`, `pr54_by_h`).** The same counts as part 4's, in
+**Part 5, under v1.3 (the reading that bound part 5 and its result review, a record beside v1.4's above; `determinability.json`, `pr54_by_h` before the re-edit).** The same counts as part 4's, in
 the catalog as part 4's result review edited it with part 5's additions, each eligible value's R2 listed; part 4's
 as-edited eligible values beside as a record. Counts only: no SESOI or m_u is compared and no verdict is computed
 (PR-0.4). The two readings v0.10 left open for the Overtoad before any E5 verdict are v1.3's text (the ruling of
@@ -3947,14 +4132,13 @@ market-wide: UNDETERMINED (0, 0) to UNDETERMINED (2, 2); h 10 own-ticker: class 
 cross-sectional: class 2 (5, 5) to class 2 (6, 6); h 10 market-wide: class 3 (8, 7) to class 2 (3, 3); h 21 market-wide:
 class 2 (8, 7) to class 2 (17, 15); h 42 market-wide: class 2 (9, 8) to class 2 (18, 16); h 63 market-wide: class 2 (5,
 4) to class 2 (9, 8); PR-5.4 rows h 1: fons-lstm-hit-1d to fons-lstm-hit-1d, kc-median8-rankic-1d; h 2: fons-lstm-hit-1d
-to fons-lstm-hit-1d, kc-median8-rankic-1d. PR-2.2's rule now finds a class holding three effects from two independent
-groups in 20 of the 24 cells (the result review leaves four UNDETERMINED: own-ticker h 21, 42 and 63, where an index's
-own past no longer counts as own-ticker, C5-1, and market-wide h 5, where Almeida et al.'s unit now fails, F5-5), at
-class 2 except market-wide h 3 (class 3): L5's pre-registration can fix a PES value per determinable cell from this
-catalog's listed values, each from settings at class-2 or class-3 distance. PR-5.4's class-0 and class-1 evidence stays
-thin: part 5 adds one eligible value (Kwiatkowski and Chudziak's, at h 1 and 2, no bound; class 0 under v1.3's words,
-class 2 under the part-5 protocol's P5-1, a reading listed for the Overtoad), so no horizon holds two eligible values
-with bounds.
+to fons-lstm-hit-1d, kc-median8-rankic-1d. After the re-edit to the rulings of 2026-12-11T22:32:51Z (v1.4; Part 5), PR-2.2's rule finds a class holding three
+effects from two independent groups in all 24 cells (20 after the result review, before the rulings: own-ticker h 21, 42
+and 63 and market-wide h 5 were UNDETERMINED until R1 and R2 reversed C5-1 and F5-5), every one at class 2: L5's
+pre-registration can fix a PES value per cell from this catalog's listed values, each from settings at class-2 distance.
+PR-5.4's class-0 and class-1 evidence stays thin: part 5 added one eligible value (Kwiatkowski and Chudziak's, at h 1
+and 2, no bound), which R4 makes class 2, so PR-5.4 holds one value at h 1 and 2 (Fons et al.'s), and no horizon holds
+two eligible values with bounds. Under v1.4, part 5's additions move 21 cells and no PR-5.4 row (Part 5).
 
 1. **For S and the pre-registration (PR-2.3).** The most-cited single-stock evidence reports an R2 against a ZERO
    forecast (GKX), means of per-date cross-sectional R2 (StockGPT), or hit rates and returns of extreme selections
@@ -4042,7 +4226,10 @@ with bounds.
    mean with no significant gain over a zero forecast [mandal2026: mandal-c1]. Graded per source, the first fails the
    screen (S1: the source's trading claims use the classifier chosen on the test period), so PR-5.4 sees Mandal's
    effect alone, and that one only with its R2 computed from reported losses (Part 6); graded per claim, both are
-   eligible. A blinded test finds no skill after the open but fails the screen [dehkordi2026: dk-c2]. Whether this
+   eligible. Since then part 3's result review failed Mandal's unit on S3 (a hand-named set of current large caps:
+   C3-2), and under the rulings of 2026-12-11T22:32:51Z neither effect is class 0 (R4: the DJIA stocks of one date and
+   two named stocks are individual stocks of any universe) and Becker and Leschinski's hit rate is not mapped (R3), so
+   PR-5.4 reads neither (Part 6). A blinded test finds no skill after the open but fails the screen [dehkordi2026: dk-c2]. Whether this
    amounts to "well-powered nulls" is PR-5.4's to decide once the v1.1 text and SESOI_u,h and m_u exist (Part 6).
    Part 3, under v1.1 as it delivered the catalog: both class-0 effects at h 1 and 2 were eligible (Becker and
    Leschinski's lower bound clears 0 only before its widening over six classifiers). Graded as like sources are, after
@@ -4345,8 +4532,10 @@ choice that shaped the coverage Part 1.3 states as a limit.
    retrieved; P5-K cataloged 101 (78 bearing), excluded 37, left 8 not assessed and logged 218 not retrieved. Every T1a
    record of both lists is decided, and P5-K's round-4 T1 records; 203 of P5-J's T1 records and 32 of P5-K's round-3 T1
    records were not reached (most closed or SSRN-only). Of the three mapped class-0 or class-1 return effects at h 1 to
-   10 among them, one passes its unit: Kwiatkowski and Chudziak's median daily rank IC over 110 S&P 500 stocks
-   (`kc-median8-rankic-1d` [oaw4416078683]; S3 UNCLEAR), which PR-5.4 now reads at h 1 and 2. P5-S's own kept records
+   10 among them as part 5 delivered them, one passes its unit: Kwiatkowski and Chudziak's median daily rank IC over
+   110 S&P 500 stocks (`kc-median8-rankic-1d` [oaw4416078683]; S3 UNCLEAR), which PR-5.4 read at h 1 and 2 until R4 of
+   2026-12-11T22:32:51Z made it class 2, with the other two (`pgc-sp-ic-1d` and Ito et al.'s hit rate, which the result
+   review left unmapped). P5-S's own kept records
    (2,927 claimed): triage T1a 13, T1 440, T2 1,478, T3 996; 44 cataloged (18 bearing), 12 excluded, 5 not assessed, 130
    not retrieved, 2,736 not reached.
 
@@ -4387,10 +4576,10 @@ limit's triage counts only). Tool defects seen: the fetch tool's `arxiv` raises 
 
 **What remains** (L1 computes neither a PES value nor an E5 verdict):
 
-1. L5's pre-registration is next (v1.3 PR-0.7 (22) and PR-5.6's last bullet): it fixes PES_h,k from this catalog's cells
-   (v1.3, Part 9) and records SESOI_u,h and m_u, which E5's verdicts need; it proceeds whatever PR-5.6's state, with the
-   coverage reported as a limit (Part 1.3). The counts here say only where PR-2.2's rule can produce a value (20 of 24
-   cells under v1.3 after the result review; 24 as part 5 delivered them) and what PR-5.4 would see (Part 6).
+1. L5's pre-registration is next (v1.3 PR-0.7 (22) and PR-5.6's last bullet): it fixes PES_h,k from this catalog's cells as
+   the re-edit to the rulings of 2026-12-11T22:32:51Z leaves them (v1.4, Part 9, unchanged from v1.3) and records SESOI_u,h and m_u, which E5's verdicts need; it proceeds whatever PR-5.6's state, with the
+   coverage reported as a limit (Part 1.3). The counts here say only where PR-2.2's rule can produce a value (24 of 24
+   cells under v1.4 after the re-edit; 20 under v1.3 after the result review; 24 as part 5 delivered them) and what PR-5.4 would see (Part 6).
 
 2. **The Overtoad's rulings.** Every reading v0.10 listed for a ruling was ruled at 2026-12-10T22:53:54Z and is v1.3's
    text (post hoc, PR-0.5): Q1 and Q2 (adopted as candidate A) and Q3 to Q6 (confirmed) in PR-2.2, PR-2.3 and PR-5.2
@@ -4401,13 +4590,13 @@ limit's triage counts only). Tool defects seen: the fetch tool's `arxiv` raises 
    score that rescales a mean rank correlation exactly, left unmapped; a horizon given in time steps whose unit is not
    stated, read as never stated (S2); Q2's constant where the training data's sign is not printed (the source's own
    always-up baseline taken, in 9 effects of 6 entries, none passing its unit); and P5-J's readings (11) to (19) and
-   P5-K's S2 grade of a target that starts before the forecast origin, in their `SUMMARY.txt` files), none needed before a PES value or an E5 verdict as part 5 delivered them. The result review's editor lists for the Overtoad, with the counts under each answer, the readings it decided or left open that move counts (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`): C5-1's kind of an index's own past, F5-5's cross-section membership, Q2's constant for Ito et al. (p5-k, which now matters: Ito et al.'s unit passes) and P5-1's large-cap sentence (F5-2), each before L5's pre-registration fixes any PES value or before an E5 verdict, and the accounting readings (p5-a with C5-3, p5-e with C5-7, F5-11), which no longer gate L5's pre-registration.
+   P5-K's S2 grade of a target that starts before the forecast origin, in their `SUMMARY.txt` files), none needed before a PES value or an E5 verdict as part 5 delivered them. The result review's editor listed for the Overtoad, with the counts under each answer, the readings it decided or left open that move counts (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`), all ruled at 2026-12-11T22:32:51Z and carried by the pre-registration's v1.4 (R1 and R2 as candidate B, R3 as candidate A, R4 as candidate B, A1 to A5 as recommended): C5-1's kind of an index's own past, F5-5's cross-section membership, Q2's constant for Ito et al. (p5-k, which now matters: Ito et al.'s unit passes) and P5-1's large-cap sentence (F5-2), each before L5's pre-registration fixes any PES value or before an E5 verdict, and the accounting readings (p5-a with C5-3, p5-e with C5-7, F5-11), which no longer gate L5's pre-registration. The re-edit's editor lists the scope decision and the readings it applied that move counts (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`): the scope, a median over specifications only some of which take an index's own past, an index's realized variance as its own past, and a statistic pooled over stocks and index funds together, before L5's pre-registration fixes any PES value; Fons et al.'s membership before any E5 verdict.
 
 3. **Coverage, as a limit** (Part 1.3; `prisma.json`, `stopping_rule.coverage_limit_part5`): PR-5.6's rule is NOT MET:
    6,890 records kept at title level are never sought (round 1 103, round 2 1,987, round 3 2,803, round 4 1,890, round 5
    99; part 5's triage classed T1 554, T2 3,672, T3 2,594, not triaged 70), 2,599 records were coded at title level by P5-S's keyword rules without being read, so not screened (round 2 543, round 3 1,935, round 4 121: the result review's C5-2), 48 kept records were retrieved and not assessed (21 of them in part 5: C5-5), 243 seeds are not run in every direction,
    round 6 and every later round not started, and 847 reports stay not retrieved (Part 8). It is a budget stop, never
-   the rule met. On the counts after the result review, PES_h,k is determinable in 20 of 24 cells, at class 2 (portfolios, indexes, or individual stocks of any universe) except market-wide h 3 (class 3), never at class 0 or 1 (UNDETERMINED: own-ticker h 21, 42 and 63, market-wide h 5), and PR-5.4's rows hold two values from two groups at h 1
+   the rule met. On the counts after the re-edit to the rulings of 2026-12-11T22:32:51Z, PES_h,k is determinable in 24 of 24 cells, every one at class 2 (portfolios, indexes, or individual stocks of any universe), never at class 0 or 1, and PR-5.4's rows hold one value at h 1
    and 2 (no bound of the same statistic), one at h 3 to 10 (its one-sided lower bound above 0), two at h 21 and 42 and
    one at h 63 (no bound): class-0 or class-1 evidence with a bound of its statistic is what would change what PR-5.4
    sees.
@@ -4612,7 +4801,8 @@ entry, at P3-A's request; the signal kinds of seven effects of five sources whos
 portfolios, coded own-ticker as well as market-wide (P3-S1's Fang and Ślepaczuk, Qin, Wang 2026 and Manahov et al. at
 01:00:08Z; P3-S2's Upadhyay, corrected by P3-A at 00:59:54Z after P3-S2 had finished), while `protocol.md` §1 defines
 own-ticker as a stock's own past (only Fang and Ślepaczuk's moved a count: it would have made the own-ticker cell at h
-1 determinable at class 2); and Chen et al.'s per-forecast S2 reading, confirmed at 00:50:47Z (p3-f; read whole-period,
+1 determinable at class 2; R1 of 2026-12-11T22:32:51Z has since restored own-ticker beside market-wide to all seven:
+Part 5); and Chen et al.'s per-forecast S2 reading, confirmed at 00:50:47Z (p3-f; read whole-period,
 the market-wide cells would lose one effect and one group at h 10 to 63, no state changing). Each change is what
 `protocol.md` and P3-1 require, and none was chosen for the count it moved (the result review's C3-5); the defect was
 the record, which now labels them. By the result review: F3-1 and C3-1 to C3-3 (Part 5). P3-A's request for the
@@ -5233,3 +5423,46 @@ Made for the pull request that lands the pre-registration's v1.4; no grade, coun
 - The statements the rulings make stale (the status line's open readings, Part 5's, Part 6's, Part 7's and Part 9's
   items 1 and 2) describe the catalog as part 5's result review edited it, which the outputs still carry: the
   catalog's re-edit to the rulings brings them up to date in this note's next version.
+
+### Re-edit to the rulings of 2026-12-11T22:32:51Z (session 8)
+
+Lane E8 of session 8 (brief `tmp/reeval/briefs/L1_REEDIT_S8.md`; 2026-12-12, from about 02:04Z) re-edited line L1's
+catalog to the Overtoad's rulings of 2026-12-11T22:32:51Z under the pre-registration's v1.4 (sha256 03cfac65...,
+installed in the worktree while the re-edit ran, landed by juniper-ml#2946 at 2026-12-12T03:32:17Z), every change post
+hoc (PR-0.5), in every part each ruling reaches (the orchestrator's scope decision).
+`util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py` starts from the catalog as part 5's result review left it (each
+file backed up once; idempotent; every excerpt it adds located on its page in the source's extraction; no network
+request) and records each change in the entry's `rulings_s8_edits` and in
+`tmp/reeval/l1/editor_s8/rulings_edits_report.json`, which `additions_part5.json` embeds (`rulings_s8_changes`). Where
+the catalog's record did not decide, two read-only lanes read the sources (`tmp/reeval/l1/editor_s8/lanes/A/` for R1, 60
+effects; `lanes/B/` for R2, R3 and R4, 31 items); their excerpts are located by the script. The build gained only the
+embedding and two labels v1.4 makes false (`util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py`: S10's late counts under A1,
+part5_moves' docstring) and names A1 in the stopping rule's label and `rulings_s8_edits` in the catalog's reading; no
+count's computation changed.
+`util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py` computes the counts four ways with the build's own functions
+and checks them: way (i) reproduces part 5's delivered determinability.json, way (ii) the committed one
+(juniper-ml#2936), way (iii) session 8's probe and way (iv) the rebuilt one, and the stopping rule's counts recomputed
+on way (iv) equal the rebuilt prisma.json's and the committed one's. The rebuilt outputs verify: 8,175 checks, 0 FAIL, 0
+UNVERIFIED, 86 SKIP. Counts only: no PES value, no median across sources, no SESOI comparison and no E5 verdict was
+computed. This version of the note brings in line every statement it found, searching the whole note, of the review's
+C5-1, F5-5 and F5-2 edits or of a like entry's old coding as current: the status line; Part 2's and Part 3's part-5
+passages, regenerated with part 5's own generator (`tmp/reeval/l1/part5/note_v0_11_more.py`: three screens, two value
+lists and their introductions); twelve sources' class, kind or mapping statements in Part 3's RQ4 synthesis; Parts 5 and
+6; Part 7's item 2 and part-5 paragraph; and Part 9's items 1 to 3 and its part-3 history of seven effects' kinds.
+v0.12's and v0.11's status blocks, the result reviews' tables and the parts' record tables stay as records.
+
+| group | ruling | scope | entries | effects or units | what changed | what it moves (counts only) |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1-part5 | R1 (B) | part 5's review (C5-1 with F5-14) | 39 | 56 effects | C5-1 undone: own-ticker beside market-wide again for 54 (26 own-ticker only as part 5 delivered them); the two sets mixing stocks with indexes keep both kinds, their reason citing R1 | with R2-part5: own-ticker h 21, 42 and 63 UNDETERMINED to class 2; own-ticker h 3, 5 and 10 one source more each |
+| R1-like | R1 (B) | like entries, parts 2 to 5 | 76 | 94 effects | 87 on an index's, a fund's or a portfolio's own past given own-ticker as well (lane E8-A or the record's kind_reason), five of them, coded cross-sectional only, market-wide as well (Feng et al.'s three among them); 7 part-4 own-ticker index or fund effects given market-wide | effects and groups in every own-ticker cell (h 1 (4, 4) to (7, 7) ... h 63 (3, 3) to (4, 4)) and market-wide h 3, 5, 10 and 21; no state, no PR-5.4 row |
+| R2-part5 | R2 (B) | part 5's review (F5-5) | 2 | 3 units | Babiak et al.'s u1 and Almeida et al.'s u1 and u2 S2 PASS again | market-wide h 5 UNDETERMINED to class 2 (3, 3), h 3 class 3 to class 2 (3, 3), h 1, 2, 10, 21, 42 and 63 one or two sources more |
+| R2-like | R2 (B) | like entries, parts 4 and 5 | 5 | 6 units | Guo and Savickas's u1 and one graph model's u1 PASS; one FAIL to UNCLEAR; three UNCLEAR kept on another ground the source shows (lane E8-B) | Guo and Savickas in market-wide h 42 (20, 18) to (21, 19) and h 63 (11, 10) to (12, 11), listed at h 21; no state |
+| R3-like | R3 (A) | like entries, parts 2 to 5 | 9 | 14 effects | 9 hit rates unmapped (p0 not the training data's constant); 5 checked and kept, the January barometer left open (lane E8-B) | none; mapped values 249 to 240 |
+| R4-part5 | R4 (B) | part 5's entries | 22 | 22 effects | 21 re-coded other_stocks (Kwiatkowski and Chudziak's and pgc-sp-ic-1d among them); Kaczmarek and Perez kept class 0 | PR-5.4 h 1 and 2: two values to one (Fons et al.'s); no cell's state |
+| R4-like | R4 (B) | like entries, parts 1 to 4 | 81 | 94 effects | 68 effects in 61 entries re-coded other_stocks; 26 in 20 kept class 0 (Fons et al., Wolff and Echterling, Martin and Wagner checked with excerpts) | none |
+
+Recorded, not counted: the order of a rebuild (`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py` must not run
+after the re-edit without the re-edit's `--undo` first: run once out of order at 02:46Z, it re-coded four part-5 index
+effects and made four backups from the re-edit's output, which were moved aside and the catalog checked; it also
+re-records the pre-registration it runs under in its report, whose v1.3 record was restored), and the readings left
+open, listed for the Overtoad with the counts under each answer (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`).

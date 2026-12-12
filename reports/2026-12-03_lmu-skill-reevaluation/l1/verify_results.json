@@ -1,11 +1,11 @@
 {
-  "catalogue_sha256": "b7e85408dae40169fa78a18b7c8de4c331646674c87cc765d8c3357205f16a76",
+  "catalogue_sha256": "26932cab3a6ff9bd591440d66caedace7874fcbefceafc6e71a504d75bbd4bcc",
   "n_checks": 8175,
   "n_fail": 0,
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
-    "sha256": "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b",
-    "version": "v1.3"
+    "sha256": "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed",
+    "version": "v1.4"
   },
   "sources": {
     "abdl2003": {
@@ -4312,7 +4312,7 @@
         "screen v1.1 S3": "PASS: 14 words; found on page(s) [5] (plain); stated page 5",
         "screen v1.1 S4": "PASS: 25 words; found on page(s) [1] (plain); stated page 1",
         "screen v1.1 u1 S1": "PASS: 24 words; found on page(s) [5] (plain); stated page 5",
-        "screen v1.1 u1 S2": "PASS: 10 words; found on page(s) [5] (plain); stated page 5"
+        "screen v1.1 u1 S2": "PASS: 29 words; found on page(s) [6] (plain); stated page 6"
       },
       "identifiers": [
         "PASS: arxiv 1909.10660: title, first author and year match (cached response)",
@@ -4675,7 +4675,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/pdf/2006.04992: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2006.04992: title, first author and year match",
+        "PASS: arxiv 2006.04992: title, first author and year match (cached response)",
         "PASS: citation year 2020 against the identifiers' years [2020]"
       ],
       "raw": "PASS: sha256 dfdd6242c032ec09 (catalogue dfdd6242c032ec09), extraction reproduced: True"
@@ -5553,7 +5553,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2012.10215: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2012.10215: title, first author and year match",
+        "PASS: arxiv 2012.10215: title, first author and year match (cached response)",
         "SKIP: citation year 2021 against the identifiers' years [2020]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 f15e7cae7df2d4be (catalogue f15e7cae7df2d4be), extraction reproduced: True"
@@ -5766,7 +5766,7 @@
         "screen v1.1 S3": "PASS: 9 words; found on page(s) [7] (plain); stated page 7",
         "screen v1.1 S4": "PASS: 17 words; found on page(s) [21] (plain); stated page 21",
         "screen v1.1 u1 S1": "PASS: 17 words; found on page(s) [18] (plain); stated page 18",
-        "screen v1.1 u1 S2": "PASS: 9 words; found on page(s) [6] (plain); stated page 6"
+        "screen v1.1 u1 S2": "PASS: 12 words; found on page(s) [9] (plain); stated page 9"
       },
       "identifiers": [
         "PASS: doi 10.11644/kiep.eaer.2021.25.4.402: title, first author and year match (cached response)",
@@ -6137,9 +6137,9 @@
         "screen v1.1 S3": "PASS: 7 words; found on page(s) [49] (plain); stated page 49",
         "screen v1.1 S4": "PASS: 6 words; found on page(s) [20] (plain); stated page 20",
         "screen v1.1 u1 S1": "PASS: 19 words; found on page(s) [20] (plain); stated page 20",
-        "screen v1.1 u1 S2": "PASS: 19 words; found on page(s) [13] (plain); stated page 13",
+        "screen v1.1 u1 S2": "PASS: 32 words; found on page(s) [8] (plain); stated page 8",
         "screen v1.1 u2 S1": "PASS: 19 words; found on page(s) [20] (plain); stated page 20",
-        "screen v1.1 u2 S2": "PASS: 19 words; found on page(s) [13] (plain); stated page 13"
+        "screen v1.1 u2 S2": "PASS: 32 words; found on page(s) [8] (plain); stated page 8"
       },
       "identifiers": [
         "PASS: doi 10.1093/rof/rfag014: title, first author and year match (cached response)",
@@ -6976,9 +6976,9 @@
         "screen v1.1 S3": "PASS: 23 words; found on page(s) [5] (plain); stated page 5",
         "screen v1.1 S4": "PASS: 24 words; found on page(s) [2] (plain); stated page 2",
         "screen v1.1 u1 S1": "PASS: 18 words; found on page(s) [5] (plain); stated page 5",
-        "screen v1.1 u1 S2": "PASS: 8 words; found on page(s) [4] (plain); stated page 4",
+        "screen v1.1 u1 S2": "PASS: 26 words; found on page(s) [5, 6] (plain); stated page 5",
         "screen v1.1 u2 S1": "PASS: 36 words; found on page(s) [4] (plain); stated page 4",
-        "screen v1.1 u2 S2": "PASS: 8 words; found on page(s) [4] (plain); stated page 4"
+        "screen v1.1 u2 S2": "PASS: 26 words; found on page(s) [5, 6] (plain); stated page 5"
       },
       "identifiers": [
         "PASS: doi 10.1016/j.pacfin.2023.102168: title, first author and year match (cached response)",
@@ -8596,7 +8596,7 @@
         "screen v1.1 S3": "PASS: 14 words; found on page(s) [2] (plain); stated page 2",
         "screen v1.1 S4": "PASS: 6 words; found on page(s) [3] (plain); stated page 3",
         "screen v1.1 u1 S1": "PASS: 17 words; found on page(s) [3] (plain); stated page 3",
-        "screen v1.1 u1 S2": "PASS: 13 words; found on page(s) [2] (plain); stated page 2"
+        "screen v1.1 u1 S2": "PASS: 11 words; found on page(s) [3] (plain); stated page 3"
       },
       "identifiers": [
         "PASS: doi 10.2991/978-94-6463-823-3_78: title, first author and year match (cached response)",
@@ -8663,7 +8663,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2510.00960: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2510.00960: title, first author and year match",
+        "PASS: arxiv 2510.00960: title, first author and year match (cached response)",
         "PASS: citation year 2025 against the identifiers' years [2025]"
       ],
       "raw": "PASS: sha256 e18fa0408163127f (catalogue e18fa0408163127f), extraction reproduced: True"
@@ -8925,7 +8925,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2409.09684: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2409.09684: title, first author and year match",
+        "PASS: arxiv 2409.09684: title, first author and year match (cached response)",
         "PASS: citation year 2025 against the identifiers' years [2024, 2025]"
       ],
       "raw": "PASS: sha256 465053568fd01ee1 (catalogue 465053568fd01ee1), extraction reproduced: True"
@@ -9099,7 +9099,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2506.06345: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2506.06345: title, first author and year match",
+        "PASS: arxiv 2506.06345: title, first author and year match (cached response)",
         "PASS: citation year 2025 against the identifiers' years [2025]"
       ],
       "raw": "PASS: sha256 7a4092ac02a2953c (catalogue 7a4092ac02a2953c), extraction reproduced: True"
@@ -9224,7 +9224,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2505.16019: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2505.16019: title, first author and year match",
+        "PASS: arxiv 2505.16019: title, first author and year match (cached response)",
         "PASS: citation year 2025 against the identifiers' years [2025]"
       ],
       "raw": "PASS: sha256 08b049f1f009636c (catalogue 08b049f1f009636c), extraction reproduced: True"
@@ -9874,7 +9874,7 @@
         "screen v1.1 S3": "PASS: 10 words; found on page(s) [10, 19] (plain); stated page 10",
         "screen v1.1 S4": "PASS: 10 words; found on page(s) [20] (plain); stated page 20",
         "screen v1.1 u1 S1": "PASS: 15 words; found on page(s) [20, 21, 25] (plain); stated page 20",
-        "screen v1.1 u1 S2": "PASS: 31 words; found on page(s) [6] (plain); stated page 6"
+        "screen v1.1 u1 S2": "PASS: 16 words; found on page(s) [20] (plain); stated page 20"
       },
       "identifiers": [
         "PASS: arxiv 2604.07870: title, first author and year match (cached response)",
@@ -10015,7 +10015,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2605.20636: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2605.20636: title, first author and year match",
+        "PASS: arxiv 2605.20636: title, first author and year match (cached response)",
         "PASS: citation year 2026 against the identifiers' years [2026]"
       ],
       "raw": "PASS: sha256 afb415c89fb23934 (catalogue afb415c89fb23934), extraction reproduced: True"
@@ -10475,7 +10475,7 @@
       },
       "identifiers": [
         "SKIP: url https://arxiv.org/abs/2607.08500: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
-        "PASS: arxiv 2607.08500: title, first author and year match",
+        "PASS: arxiv 2607.08500: title, first author and year match (cached response)",
         "PASS: citation year 2026 against the identifiers' years [2026]"
       ],
       "raw": "PASS: sha256 a9bad6f923f415a6 (catalogue a9bad6f923f415a6), extraction reproduced: True"
@@ -12769,5 +12769,5 @@
     }
   },
   "unverified": [],
-  "utc": "2026-12-11T16:29:59Z"
+  "utc": "2026-12-12T03:00:02Z"
 }

@@ -119,6 +119,14 @@ a full-text line of the review (tmp/reeval/l1/editor_p5/fulltext_decisions_revie
 the bearing flag's and the stopping rule's labels name the version they are computed under (C5-8); additions_part5.json
 gains result_review_p5_changes (each entry's review5_edits, written by util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py).
 No function or module-level constant was removed or renamed.
+
+Revised by session 8's catalog re-edit to the Overtoad's rulings of 2026-12-11T22:32:51Z (2026-12-12, lane E8, under
+pre-registration v1.4; every change post hoc, PR-0.5): additions_part5.json gains rulings_s8_changes, each entry's
+rulings_s8_edits in any part with the editor's report (written by util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py,
+run after util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py), and the catalog's reading names that field; the label
+of a keyword-filtered set's outside-filter count taken from part 5's late all-citer queries, and the stopping rule's
+rule label, read PR-5.6 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z); part5_moves' docstring names the version
+it is computed under. No count's computation changed. No function or module-level constant was removed or renamed.
 """
 
 from __future__ import annotations
@@ -1112,6 +1120,8 @@ S10_COUNTS_FILE = ("part5", "P5-A", "s10_counts.jsonl")
 REVIEW5_RESCREEN = ("editor_p5", "rescreen_review5.jsonl")
 REVIEW5_FULLTEXT = ("editor_p5", "fulltext_decisions_review5.jsonl")
 REVIEW5_REPORT = ("editor_p5", "review5_edits_report.json")
+# Session 8's catalog re-edit to the rulings of 2026-12-11T22:32:51Z (every change post hoc, PR-0.5): its edits report.
+RULINGS_S8_REPORT = ("editor_s8", "rulings_edits_report.json")
 # The decision value the review's overlay gives a title-level decision made without reading the title.
 NOT_SCREENED = "not_screened"
 # PR-5.6's stopping rule as part 2 left it (the round table is tmp/reeval/l1/part2/C/rounds.json, copied into prisma.json).
@@ -1829,7 +1839,7 @@ def rounds_accounting_v12(cat: dict[str, Any], log: list[dict[str, Any]], stats:
                     # logged OpenAlex's count of all citers; the sets without one are listed, so the count is a lower bound.
                     "keyword_filtered_sets_without_all_citers": sorted(f"{g['work']} matching '{g['filter']}'" for g in filtered.values() if g.get("all_citers") is None),
                     "outside_filters_known_is": ("a lower bound: the sets in keyword_filtered_sets_without_all_citers logged no count of all citers (the result review of part 4, C4-6)" if not all(g.get("all_citers") is not None for g in filtered.values())
-                                                 else ("computed in part from counts taken at two times: the count of all citers of " + str(len(late_counts)) + " set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; v1.3's S10 asks for the count logged at the time of the set's query, which these sets do not meet as worded (the result review of part 5, C5-3)") if late_counts else "complete"),
+                                                 else ("computed in part from counts taken at two times: the count of all citers of " + str(len(late_counts)) + " set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not an exact count; the sets count toward completeness within their filters under S10 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z: a metadata query before the round is called complete, both times recorded, the outside count labeled an approximation; the result review of part 5, C5-3)") if late_counts else "complete"),
                     # Result review of part 5 (C5-2, C5-5): records not screened at title level, kept records retrieved and
                     # not assessed (named, budget-caused ones flagged), and reports sought and not retrieved, per round.
                     "records_coded_unread_not_screened": len(unread_n),
@@ -1855,7 +1865,7 @@ def rounds_accounting_v12(cat: dict[str, Any], log: list[dict[str, Any]], stats:
             "additions_round_check": {"part4_additions": sum(1 for s in sources.values() if s.get("part") == 4), "part5_additions": sum(1 for s in sources.values() if s.get("part") == 5), "differences": round_differences,
                                       "how": "post hoc (raised by P4-K's SUMMARY after the forks had worked): each part-4 addition is placed by P4-5 (g), in the round of the earliest round query that returned a record kept under its key (computed as for the never-sought keys; a key kept only by database searches is no round's addition), and by its stem's round (the fork's reading of P4-5 (b)) only where no kept decision carries the key; every addition whose two rounds differ is listed"},
             # Result review of part 5 (C5-8): the rule as the version this accounting is computed under words it.
-            "rule": C.PREREG_VERSION + " PR-5.6 (scoped by the Overtoad's ruling of 2026-12-08T04:30:09Z; S1 to S10 of 2026-12-10T22:53:54Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5; protocol_part5.md P5-2)",
+            "rule": C.PREREG_VERSION + " PR-5.6 (scoped by the Overtoad's ruling of 2026-12-08T04:30:09Z; S1 to S10 of 2026-12-10T22:53:54Z; A1 of 2026-12-11T22:32:51Z): two consecutive rounds, each complete or complete within its stated keyword filters, adding no eligible source bearing on E5 or PES (protocol_part4.md P4-5; protocol_part5.md P5-2)",
             # Result review of part 5 (C5-5): what belongs to no round.
             "not_in_a_round": {"kept_retrieved_not_assessed": sorted(k for k in not_assessed_all if not isinstance(key_round_all.get(k), int)), "reports_sought_not_retrieved": sum(1 for _, k in not_retrieved_all if not isinstance(key_round_all.get(k), int))},
             "rounds": out,
@@ -1931,7 +1941,7 @@ def records_part4_as_edited() -> dict[str, Any]:
 
 
 def part5_moves(cat: dict[str, Any], det: dict[str, Any]) -> tuple[dict[str, Any], str]:
-    """Part 5 (protocol_part5.md P5-6): what part 5's additions and edits move under v1.3 -- the full catalog against the
+    """Part 5 (protocol_part5.md P5-6): what part 5's additions and edits move under the version ``C.PREREG_VERSION`` names (v1.3 when part 5 ran) -- the full catalog against the
     catalog without part 5's entries (step 1's edits of existing entries included on both sides; step 1's own moves are
     step1_moves_part5) -- counts and listed values only, never a median, a PES value or a verdict."""
     base_cat = dict(cat, sources=[s for s in cat["sources"] if s.get("part") != 5])
@@ -2041,6 +2051,11 @@ def additions_part5_record(cat: dict[str, Any], acc: dict[str, Any], moves5: dic
             "result_review_p5_changes": {"note": "every change the part-5 result review's editor made (util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py), all post hoc (PR-0.5: made after the counts were read); the findings are archived in reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p5/; the counts both ways are determinability.json's review5_counts_both_ways; step1_moves above is part 5's record and still counts oaw4413866808, which the review restored to FT-HORIZON (F5-11: round 2's step-1 additions and round 3's seeds not run each one fewer)",
                                          "entries": [{"source_id": s["key"], "part": s.get("part"), "review5_edits": s["review5_edits"]} for s in cat["sources"] if s.get("review5_edits")],
                                          "editor_report": _load_json(C.L1_TMP.joinpath(*REVIEW5_REPORT)) if C.L1_TMP.joinpath(*REVIEW5_REPORT).exists() else None},
+            # Session 8's catalog re-edit to the rulings of 2026-12-11T22:32:51Z (2026-12-12): every change it made in any part,
+            # all post hoc (PR-0.5), with its report (util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py).
+            "rulings_s8_changes": {"note": "every change the catalog re-edit to the Overtoad's rulings of 2026-12-11T22:32:51Z made (session 8, lane E8, under pre-registration v1.4; util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py), all post hoc (PR-0.5: the rulings were made after counts had been read), in every part the rulings reach (like entries coded alike: the orchestrator's scope decision); the counts four ways are determinability.json's rulings_s8_counts_four_ways",
+                                   "entries": [{"source_id": s["key"], "part": s.get("part"), "rulings_s8_edits": s["rulings_s8_edits"]} for s in cat["sources"] if s.get("rulings_s8_edits")],
+                                   "editor_report": _load_json(C.L1_TMP.joinpath(*RULINGS_S8_REPORT)) if C.L1_TMP.joinpath(*RULINGS_S8_REPORT).exists() else None},
             "integration_corrections_post_hoc": {"note": "made at P5-A's integration after builds had been read (post hoc, PR-0.5), neither a rule change: (1) kind labels outside PR-2.2's kinds mapped to them (util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py --integration; each entry's part5_edits and kinds_as_cataloged); (2) the build's triage reader reads each triage file's key and class columns from its header (the coverage limit's triage counts only); (3) a seventh record S2 reaches (oaw4366732161), found after step 1's rebuild had been read (step1_moves.seventh_record)",
                                                  "kinds": _load_json(KINDS_FIX_RECORD) if KINDS_FIX_RECORD.exists() else None}}
 
@@ -2163,7 +2178,7 @@ def main() -> int:
     }
     C.OUT.mkdir(parents=True, exist_ok=True)
     outputs = {}
-    outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading=C.PREREG_VERSION + " (protocol_part4.md with protocol_part3.md): screen_v11 per unit is THE screen, its grades read under " + C.PREREG_VERSION + "; each effect's mapping is " + C.PREREG_VERSION + "'s (R3, R5), part 3's beside as mapping_part3_reading where it differs; bears_on_e5_or_pes_v12 is PR-5.6's bearing; screen_part2_per_source (superseded) and screen_per_claim are part 2's records; a part-4 entry's round is its cataloging fork's reading of P4-5 (b) (its file's round), while prisma.json's stopping_rule places every addition by P4-5 (g) and governs, the entries whose two rounds differ listed in stopping_rule.additions_round_check (the result review of part 4, C4-8); review4_edits lists each change the part-4 result review made, all post hoc; review5_edits each change the part-5 result review made, all post hoc", sources=[C.output_fields(s) for s in cat["sources"]]))
+    outputs["catalogue.json"] = C.write_json(C.OUT / "catalogue.json", dict(cat, reading=C.PREREG_VERSION + " (protocol_part4.md with protocol_part3.md): screen_v11 per unit is THE screen, its grades read under " + C.PREREG_VERSION + "; each effect's mapping is " + C.PREREG_VERSION + "'s (R3, R5), part 3's beside as mapping_part3_reading where it differs; bears_on_e5_or_pes_v12 is PR-5.6's bearing; screen_part2_per_source (superseded) and screen_per_claim are part 2's records; a part-4 entry's round is its cataloging fork's reading of P4-5 (b) (its file's round), while prisma.json's stopping_rule places every addition by P4-5 (g) and governs, the entries whose two rounds differ listed in stopping_rule.additions_round_check (the result review of part 4, C4-8); review4_edits lists each change the part-4 result review made, all post hoc; review5_edits each change the part-5 result review made, all post hoc; rulings_s8_edits each change the catalog re-edit to the rulings of 2026-12-11T22:32:51Z made (session 8), all post hoc", sources=[C.output_fields(s) for s in cat["sources"]]))
     data = "".join(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n" for e in log).encode("utf-8")
     (C.OUT / "search_log.jsonl").write_bytes(data)
     outputs["search_log.jsonl"] = C.sha256_bytes(data)
