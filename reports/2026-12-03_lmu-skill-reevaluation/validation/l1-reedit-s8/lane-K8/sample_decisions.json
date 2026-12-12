@@ -1,0 +1,617 @@
+{
+ "seeds": {
+  "index_draw": 20261212,
+  "large_cap_draw": 20261213
+ },
+ "method": "random.Random(seed).sample over the population sorted by (source id, effect id); index population = index-universe effects (us_index, index, portfolio) in the rebuilt catalog without own-ticker and without the volatility kind; large-cap population = the 116 effects coded us_large_cap_stocks as part 5's review left the catalog",
+ "decisions": 48,
+ "agree": 47,
+ "rate": 0.9792,
+ "disagreements": [
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7222072057",
+   "effect": "jb-janbar-hitp0-231d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "hit_rate_with_p0",
+   "agree": false,
+   "basis": "a calendar rule with no training data: the source shows neither the training data's mean sign nor its majority class (R3's text), so not mapped"
+  }
+ ],
+ "rows": [
+  {
+   "group": "named8",
+   "source_id": "chen2026lookahead",
+   "effect": "chen-chrtiny-r2hm-1m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "source p14: 'Each forecast uses only the return history realized by the forecast origin' (the market's own monthly returns)"
+  },
+  {
+   "group": "named8",
+   "source_id": "chen2026lookahead",
+   "effect": "chen-chrtiny-r2hm-3m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "as chen-chrtiny-r2hm-1m"
+  },
+  {
+   "group": "named8",
+   "source_id": "fang2026csihf",
+   "effect": "fang-xgb-ic-1d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "source p13: the twelve predictors include ret_lag5, ret_lag22, ret_abs_lag1 (the CSI 300's own lagged returns)"
+  },
+  {
+   "group": "named8",
+   "source_id": "oaw3003243649",
+   "effect": "lee-dnn-tech-dropout-m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "source p3: technical indicators from the S&P 500's past prices and volume"
+  },
+  {
+   "group": "named8",
+   "source_id": "oaw7222072057",
+   "effect": "jb-janbar-hitp0-231d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "the market's own January return predicts its own February-December direction"
+  },
+  {
+   "group": "named8",
+   "source_id": "oaw7224317465",
+   "effect": "zw-csi300-hitp0-1d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "unit S2 excerpt p5: cumulative returns over the previous 1, 2, 5 and 10 days (the index's own)"
+  },
+  {
+   "group": "named8",
+   "source_id": "wang2026sector",
+   "effect": "wang-lasso-r2zero-1d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "source p4: 'own lagged returns from one to five lags'"
+  },
+  {
+   "group": "named8",
+   "source_id": "wang2026sector",
+   "effect": "wang-lasso-r2zero-22d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "e8_coding": [
+    "market-wide",
+    "own-ticker"
+   ],
+   "agree": true,
+   "basis": "as wang-lasso-r2zero-1d"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw2794757410",
+   "effect": "mau-nk-dgm-hitp0-1d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "news titles only"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw2995348872",
+   "effect": "kz19-music-cumse-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "music sentiment; the out-of-sample section's model is the indicator against the sample mean (in-sample regressions add a lagged return; the OOS text read names none)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw2907261132",
+   "effect": "mcm19-med8-r2hm-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "valuation ratios and their cyclical components"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "lvn2008",
+   "effect": "lvn-median3-a",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "the dividend-price ratio"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw1505940993",
+   "effect": "schrimpf10-us-med7-r2hm-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "dividend yield, rates, spreads, macro variables; no lagged return named"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw7153289834",
+   "effect": "babiak-sdmed10-r2hm-126d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "cross-sectional skewness dispersion"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw4407287578",
+   "effect": "pham25-med43-r2hm-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "health policy uncertainty (eq. 1: R_t+1 = a + b HU_t)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw3183041490",
+   "effect": "cdk16-interval-unmapped-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "Welch-Goyal predictors and macro variables (realized variance read as a risk measure, E8's S3)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw4405389670",
+   "effect": "yuan-csu-r2hm-63d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "option-implied cross-sectional uncertainty"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw4297910699",
+   "effect": "alm26-lp-r2hm-1d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "tail risk from pooled intraday stock returns"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw4387142759",
+   "effect": "dwww23-us-med21-r2hm-21d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "100 anomaly portfolio returns and their components"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "chen2025chatgpt",
+   "effect": "chen-nrg-r2hm-m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "news (GPT good-news ratio)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "kp2013",
+   "effect": "kp-median3-m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "valuation ratios of portfolios (PLS)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw1505940993",
+   "effect": "schrimpf10-france-med7-r2hm-63d",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "as the US panel"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "oaw3041078964",
+   "effect": "rbp-models-rmse-m",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "market, style and international factor returns (other assets)"
+  },
+  {
+   "group": "index_draw",
+   "source_id": "ptv2014",
+   "effect": "ptv-constrained-median30-q",
+   "question": "R1 kinds",
+   "k8_decision": [
+    "market-wide"
+   ],
+   "e8_coding": [
+    "market-wide"
+   ],
+   "agree": true,
+   "basis": "Goyal-Welch predictors under constraints (svar read as a risk measure, E8's S3)"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "mw2019",
+   "effect": "mw-r2-mkt-1m",
+   "question": "R4 class",
+   "k8_decision": "us_large_cap_stocks",
+   "e8_coding": "us_large_cap_stocks",
+   "agree": true,
+   "basis": "source p23: time-t constituents (p35: coverage limited by option data)"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw2950493732",
+   "effect": "lee-lstm-hit-21d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "ten named S&P 500 stocks"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "xu2018stocknet",
+   "effect": "xu-hfa-acc-d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "88 stocks: top 10 by size in 8 industries plus 8 conglomerates"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw4407837473",
+   "effect": "zh-ndx-port-63d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "one NASDAQ-100 list over 2010-2019"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw4393153055",
+   "effect": "echo-mcc-1d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "S&P 500 companies with 2017 calls in one dataset"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw4416232539",
+   "effect": "lj25-dfl-unmapped-1d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "DOW30 and S&P100 universes with no membership date"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw7215082022",
+   "effect": "agg-tsla-hitp0-1d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "Tesla"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "oaw4324361235",
+   "effect": "hao23-sharpe-1d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "S&P 100 components less those listed after 2011"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "we2023",
+   "effect": "we-acc-median-w",
+   "question": "R4 class",
+   "k8_decision": "us_large_cap_stocks",
+   "e8_coding": "us_large_cap_stocks",
+   "agree": true,
+   "basis": "source p5: S&P 500 members at the end of each training period"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "tong2024ploutos",
+   "effect": "plo-acl18-acc-d",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "ACL18's 88 high-volume stocks"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "fk2018",
+   "effect": "fk-net-2010-2015",
+   "question": "R4 class",
+   "k8_decision": "us_large_cap_stocks",
+   "e8_coding": "us_large_cap_stocks",
+   "agree": true,
+   "basis": "S&P 500 constituents, point in time"
+  },
+  {
+   "group": "large_cap_draw",
+   "source_id": "botunac2025",
+   "effect": "bot-primorl-portfolio",
+   "question": "R4 class",
+   "k8_decision": "other_stocks",
+   "e8_coding": "other_stocks",
+   "agree": true,
+   "basis": "five named stocks"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "kharitonov2026news",
+   "effect": "kh-hit-combined-d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "source p7-p8: the majority rule's rows not said to be the training rows"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "pallavi2022sp500",
+   "effect": "pal-med4-hitp0-1d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "always-up 52.7% is the test period's up share"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw3096607841",
+   "effect": "fons-lstm-hit-1d",
+   "question": "R3 mapping",
+   "k8_decision": "hit_rate_with_p0",
+   "e8_coding": "hit_rate_with_p0",
+   "agree": true,
+   "basis": "target above or below the day's cross-sectional median: demeaned"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7213012948",
+   "effect": "mo-hyb-hitp0-30d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "p0 the test rows' base rate"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7213012948",
+   "effect": "mo-hyb-hitp0-90d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "as mo-hyb-hitp0-30d"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7213012948",
+   "effect": "mo-hyb-hitp0-252d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "as mo-hyb-hitp0-30d"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7215082022",
+   "effect": "agg-tsla-hitp0-1d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "base rate = the test region's majority share ('an oracle that knows test-period class balance')"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7215082022",
+   "effect": "agg-spy-hitp0-1d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "as agg-tsla-hitp0-1d"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7222072057",
+   "effect": "jb-janbar-hitp0-231d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "hit_rate_with_p0",
+   "agree": false,
+   "basis": "a calendar rule with no training data: the source shows neither the training data's mean sign nor its majority class (R3's text), so not mapped"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "oaw7224317465",
+   "effect": "zw-csi300-hitp0-1d",
+   "question": "R3 mapping",
+   "k8_decision": "hit_rate_with_p0",
+   "e8_coding": "hit_rate_with_p0",
+   "agree": true,
+   "basis": "training set 400 up, 431 down: always-down constant, p0 its test share"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "becker2018",
+   "effect": "bl-logit-hr-d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "p0 the evaluation rows' up share; the classifiers' rolling training window's majority not shown"
+  },
+  {
+   "group": "hit_rate_outside_part5",
+   "source_id": "becker2018",
+   "effect": "bl-median6-hr-d",
+   "question": "R3 mapping",
+   "k8_decision": "other_unmapped",
+   "e8_coding": "other_unmapped",
+   "agree": true,
+   "basis": "as bl-logit-hr-d"
+  }
+ ],
+ "note": "decided from v1.4's text (PR-2.2 with R1 and R4, PR-2.3 with R3) and the source or the catalog's record; counts only"
+}
