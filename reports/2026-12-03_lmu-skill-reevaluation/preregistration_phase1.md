@@ -3,14 +3,14 @@
 **Project**: juniper-ml (the reevaluation arc of juniper-recurrence's LMU equities skill study)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC)
-**Version**: v1.3 -- the Phase-1 pre-registration of record: v1.2 (v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped) and checked by a one-lane fidelity review, pushed 2026-12-10) amended by the Overtoad's rulings of 2026-12-10T22:53:54Z (items Q1 to Q6 and S1 to S10 of the candidate texts ruled on, and line L1's next step), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
-**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.9 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`, and v1.2's `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`.
+**Version**: v1.4 -- the Phase-1 pre-registration of record: v1.3 (v1.2 (v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped) and checked by a one-lane fidelity review, pushed 2026-12-10) amended by the Overtoad's rulings of 2026-12-10T22:53:54Z (items Q1 to Q6 and S1 to S10 of the candidate texts ruled on, and line L1's next step) and checked by a one-lane fidelity review, pushed 2026-12-11) amended by the Overtoad's rulings of 2026-12-11T22:32:51Z (items R1 to R4 and A1 to A5 of the candidate texts ruled on), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
+**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.10 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`, v1.2's `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`, and v1.3's `05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b`.
 **Plan of record**: `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.5), cited as
 "the plan"
 **Study**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, cited as "the study"
 **Owner rulings**: Q1 to Q3, Q6 and Q7 (the plan's Part 13). Q6 and Q7 are verbatim in
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md`.
-The rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z and 2026-12-10T22:53:54Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt` and in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` (its items Q1 to Q6 and S1 to S10, labels distinct from the plan's Part 13 questions and from PR-5.2's grades S1 to S5), with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`.
+The rulings of 2026-12-04, 2026-12-05, 2026-12-08, 2026-12-10 and 2026-12-11 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z, 2026-12-10T22:53:54Z and 2026-12-11T22:32:51Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt`, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` (its items Q1 to Q6 and S1 to S10, labels distinct from the plan's Part 13 questions and from PR-5.2's grades S1 to S5), with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`, and in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt` (its items R1 to R4 and A1 to A5, labels distinct from the rulings R1 to R12 of 2026-12-08T04:30:09Z).
 **Review record**: round 1 (lanes PS, PF and PT on v0.1),
 `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round1_record.md`; PS-n, PF-n and PT-n below are its
 findings.
@@ -423,7 +423,9 @@ as PR-2.4 says.
   - SESOI_U4: each check's tolerance. SESOI_U5,h = min(SESOI_U1,h, SESOI_U2,h).
 - **PR-2.2 PES_h,k (the plausible effect size)**, for each h of the grid and each signal kind k (own-ticker time
   series, a ticker's own past predicting its return; cross-sectional, characteristics ranking stocks against one
-  another on a date; market-wide, predictors of the market's or an index's return; a specification enters every kind
+  another on a date; market-wide, predictors of the market's or an index's return; a ticker's own past predicting its
+  return is own-ticker whatever the instrument (a stock, an index, a fund), and an index's own past is market-wide as
+  well (ruling R1 of 2026-12-11T22:32:51Z, post hoc: PR-0.5); a specification enters every kind
   its predictors belong to; each kind's floor is T1.2's single-ticker in-span arm, its pooled idiosyncratic arm and
   its pooled common arm, in that order):
   - Eligible effects: L1 catalogue entries that pass RQ9's screen (PR-5.2) and report an out-of-sample statistic on
@@ -464,6 +466,9 @@ as PR-2.4 says.
     Class 1's "all US stocks" is the broad universe itself (all listed stocks, CRSP's universe, or a broad index's
     full membership over time); a chosen subset is individual stocks of any universe (class 2), and a subset chosen on
     later data is graded by S3 as well (ruling Q6 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    Class 0's stocks are a large-capitalization index's full membership over time or the broad universe's
+    large-capitalization segment; a chosen subset of them is individual stocks of any universe (class 2;
+    ruling R4 of 2026-12-11T22:32:51Z, post hoc: PR-0.5).
   - The statistic: the median of the mapped effects in the nearest class holding at least three effects from at
     least two independent author groups (no shared author), pooling classes outward until that holds and marking PES
     with the farthest class used. Effects at or below zero enter as reported (a PES at or below 0 is reported as such,
@@ -504,7 +509,10 @@ as PR-2.4 says.
     printed share of the evaluation rows in that class is its hit rate
     (ruling Q2 of 2026-12-10T22:53:54Z, post hoc: PR-0.5); otherwise it is not mapped: on the study's
     drifting target its no-skill train-mean predictor scored 0.5261 (its C.1), which would map to R2 0.0067, forty
-    times SESOI_U2,1;
+    times SESOI_U2,1.
+    Where the source shows neither the training data's mean sign nor its majority class, no constant forecast's hit
+    rate is p0 and the hit rate is not mapped unless the source demeaned the target
+    (ruling R3 of 2026-12-11T22:32:51Z, post hoc: PR-0.5);
   - a Sharpe-ratio increment with its baseline Sharpe ratio S at the effect's horizon: the PR-2.1 identity; a
     utility (certainty-equivalent) increment only where the source states its risk aversion gamma, through
     Delta(S^2) = 2 gamma Delta(CER);
@@ -740,6 +748,8 @@ as PR-2.4 says.
   never for E5 or PES.
   A rule fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an
   out-of-sample evaluation (ruling S1 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+  A rule whose parameters the source does not state is not shown fixed before the evaluation data
+  (ruling A2 of 2026-12-11T22:32:51Z, post hoc: PR-0.5).
 - **PR-5.2 RQ9's screen.** Each effect a source reports (a return or volatility effect, skill or a null) is screened
   on its own grades, and passes when they have no
   FAIL and at most one UNCLEAR, and S1 and S2 are PASS. S1 and S5 grade the claim the counted effect rests on, S2 the
@@ -761,6 +771,8 @@ as PR-2.4 says.
     vintage used; a filter, screen or normalization estimated over the sample is an estimate the input depends on,
     except an affine rescaling that a regression with an intercept leaves without effect on its forecasts
     (ruling Q5 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    The membership of the cross-section a predictor is computed from, however chosen, is not an estimate the input
+    depends on (ruling R2 of 2026-12-11T22:32:51Z, post hoc: PR-0.5).
     Where PR-2.2 counts the median over a source's reported specifications, S2 grades every specification the median
     is taken over, and the worst grade (FAIL over UNCLEAR over PASS) is the unit's
     (ruling R1 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
@@ -855,7 +867,9 @@ as PR-2.4 says.
     title level (a first page or a most-cited subset of them does not suffice), and the citers outside the filter left
     unscreened (P3-8; line L1's note, Part 1.3).
     A keyword-filtered forward set counts toward completeness within its filters only with the count of all its citers
-    logged at the time of its query (ruling S10 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+    logged at the time of its query (ruling S10 of 2026-12-10T22:53:54Z, post hoc: PR-0.5), or by a metadata query
+    before its round is called complete, both times recorded and the outside count labeled an approximation
+    (ruling A1 of 2026-12-11T22:32:51Z, post hoc: PR-0.5);
   - Reviews and surveys: a review or survey, coded discovery only (PR-5.1, ruling (m)), never counts toward the rule,
     whether it is cataloged or coded discovery only at title level and whatever another screen coded the same record:
     it bears on E5 or PES only through the primary sources it finds, which count when they are cataloged and bear on
