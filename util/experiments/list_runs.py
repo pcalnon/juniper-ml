@@ -37,8 +37,13 @@ convention. State classification:
 A ``teardown.json`` that cannot be read as a JSON object counts as no record.
 
 ``--prune`` removes only ``down``/``stale`` runs matching ``--older-than`` — a run
-classified ``up?`` or ``not_stopped`` is never pruned, even with ``--yes``. Exit 0 always
-except misuse (2).
+classified ``up?`` or ``not_stopped`` is never pruned, even with ``--yes``. A run id that is a
+symbolic link is listed (``Path.is_dir`` follows the link) but never pruned or followed: a
+``down`` or ``stale`` one prints ``SKIP (symbolic link, not followed): <run_id>`` (an ``up?`` or
+``not_stopped`` one prints its own ``SKIP`` line), and prune goes on with the other runs;
+``--dry-run``, and a prune without ``--yes``, print that line in place of ``WOULD PRUNE``. The
+directory a link names is deleted only when it is, or lies inside, a run pruned under its own name.
+Exit 0 always except misuse (2).
 """
 
 from __future__ import annotations
@@ -163,7 +168,12 @@ def main(argv: "list[str] | None" = None) -> int:
 
     pruned: list[str] = []
     if args.prune:
-        candidates = [r for r in rows if r["state"] in ("down", "stale")]
+        eligible = [r for r in rows if r["state"] in ("down", "stale")]
+        # A symlinked run id is never handed to rmtree, which refuses a symlink and would end the whole
+        # prune there; resolving the link instead would delete the directory it names, which may sit
+        # outside the run root. It is skipped, and the other runs are still pruned.
+        skipped_links = [r for r in eligible if Path(r["path"]).is_symlink()]
+        candidates = [r for r in eligible if not Path(r["path"]).is_symlink()]
         skipped_live = [r for r in rows if r["state"] == "up?"]
         skipped_kept = [r for r in rows if r["state"] == "not_stopped"]
         if args.dry_run or not args.yes:
@@ -175,6 +185,8 @@ def main(argv: "list[str] | None" = None) -> int:
                 shutil.rmtree(r["path"], ignore_errors=False)
                 pruned.append(r["run_id"])
                 print(f"PRUNED: {r['run_id']} [{r['state']}]")
+        for r in skipped_links:
+            print(f"SKIP (symbolic link, not followed): {r['run_id']}")
         for r in skipped_live:
             print(f"SKIP (live recorded pid): {r['run_id']}")
         for r in skipped_kept:

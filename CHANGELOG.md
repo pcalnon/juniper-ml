@@ -132,6 +132,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     before 2.29), and three checks only a race could fail (the identity check's HEAD comparison, git failing to
     start in the path, and a `HEAD` link vanishing between two reads). `docs/REFERENCE.md` 0.6.103 and
     `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md` §5 follow.
+- **`util/experiments/list_runs.py --prune` skips a run id that is a symbolic link, and prunes the rest** (the
+  Overtoad's ruling S23-Q3 of 2026-12-12). `scan` lists such a link, since `Path.is_dir` follows it, so a link to a
+  `down` or `stale` run was a prune candidate, and `shutil.rmtree` refuses a symlink: `--prune --yes` stopped at the
+  link with an uncaught `OSError` (exit 1), kept every candidate after it, and printed neither its `SKIP` lines nor
+  `--json`, while `--dry-run` had listed the link as `WOULD PRUNE`. Cursor's juniper-ml#2878 pinned that stop as the
+  contract. Prune now prints `SKIP (symbolic link, not followed): <run_id>` for the link, leaves it, never follows it,
+  prunes the other candidates and exits 0; `--dry-run`, and a prune without `--yes`, print the same line.
+  Four tests in `tests/test_list_runs.py` pin it, and fail on the old prune. `docs/REFERENCE.md` 0.6.107 follows.
 
 ## [0.11.6] - 2026-12-11
 
