@@ -4,10 +4,12 @@
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC); part 2 2026-12-04 (UTC); part 3 2026-12-07 (UTC); part 4 2026-12-10 (UTC); part 5 2026-12-11
 (UTC)
-**Status**: v0.13 -- PARTS 1 TO 5 of line L1's review, its catalog re-edited to the Overtoad's rulings of
+**Status**: v0.14 -- PARTS 1 TO 5 of line L1's review, its catalog re-edited to the Overtoad's rulings of
 2026-12-11T22:32:51Z under the pre-registration's v1.4, which carries them (session 8's lane E8, 2026-12-12; Validation
-record, "Re-edit to the rulings of 2026-12-11T22:32:51Z (session 8)"); v0.12's status, below, gives the catalog as part
-5's result review edited it. The rulings, every one post hoc (PR-0.5): R1 (candidate B), a ticker's own past predicting
+record, "Re-edit to the rulings of 2026-12-11T22:32:51Z (session 8)"), and the re-edit confirmed as applied by the
+Overtoad's rulings of 2026-12-12T04:26:35Z, S1 to S4 and S9, whose texts for S2, S3 and S4 the pre-registration's v1.5
+carries (v0.14, 2026-12-13; no grade, count, source or output changed; Validation record,
+"Landing edits, 2026-12-13 (session 9)"); v0.12's status, below, gives the catalog as part 5's result review edited it. The rulings, every one post hoc (PR-0.5): R1 (candidate B), a ticker's own past predicting
 its return is own-ticker whatever the instrument (a stock, an index, a fund), and an index's own past is market-wide as
 well; R2 (B), the membership of the cross-section a predictor is computed from, however chosen, is not an estimate the
 input depends on; R3 (A), no constant forecast's hit rate is p0 where the source shows neither the training data's mean
@@ -34,8 +36,10 @@ entries move no cell's state and no PR-5.4 row). PR-5.4 per grid horizon: h 1 an
 no bound of the same statistic; h 3 to 10, 1 value, its one-sided lower bound above 0; h 21 and 42, 2 values from 2
 groups, no bound; h 63, 1, no bound; no (O1) bound is eligible. PR-5.6's stopping rule is NOT MET (Part 1.3), its
 accounting unchanged by the rulings: a budget stop, the coverage stated as a limit, after which L5's pre-registration
-proceeds (v1.4 PR-0.7 (22)). The scope decision and the grades the re-edit leaves open are listed for the Overtoad
-(`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`). No PES value and no E5 verdict is computed; the counts are
+proceeds (v1.4 PR-0.7 (22)). The scope decision and the readings the re-edit listed for the Overtoad were confirmed as applied at
+2026-12-12T04:26:35Z (the log's two rows of that time; the candidate texts archived as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`, whose limits L1 to L9 stay
+limits, needed for no count). No PES value and no E5 verdict is computed; the counts are
 determinability only.
 **v0.12's status** (2026-12-11, after part 5's result review, kept as a record): v0.12 -- PARTS 1 TO 5 of line L1's review, after part 5's result review (two lanes, F5 and C5, 2026-12-11;
 Validation record, "Result review, part 5"); v0.11's status, below, gives part 5's work as delivered. Lane F5 re-fetched
@@ -201,7 +205,7 @@ nothing here is read against them. The pre-registration's v1.1 (sha256
 2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as
 `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is
 bound by v1.1. Every output part 3 writes records v1.1's sha256 (`util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` held
-it, held v1.2's from the pull request that landed v1.2 and v1.3's from the pull request that landed v1.3, and holds v1.4's since the pull request that lands v1.4); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
+it, held v1.2's from the pull request that landed v1.2, v1.3's from the pull request that landed v1.3 and v1.4's from the pull request that landed v1.4, and holds v1.5's since the pull request that lands v1.5); `identity_check.json`, `q6_values_check.json` and `q6_values_check.md` keep the version they were computed under.
 The pre-registration's v1.2 (sha256 `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`), cited as
 "v1.2", carries the Overtoad's rulings of 2026-12-08T04:30:09Z and replaces v1.1 at that path in the pull request that
 lands it (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`); part 4 is
@@ -211,7 +215,10 @@ that path in the pull request that lands it (v1.2 is frozen as `reports/2026-12-
 is bound by v1.3. The pre-registration's v1.4 (sha256
 `03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed`), cited as "v1.4", carries the Overtoad's rulings of 2026-12-11T22:32:51Z and replaces v1.3 at
 that path in the pull request that lands it (v1.3 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_3.md`); the re-edit of
-line L1's catalog to those rulings is bound by v1.4.
+line L1's catalog to those rulings is bound by v1.4. The pre-registration's v1.5 (sha256
+`837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645`), cited as "v1.5", carries the Overtoad's rulings of 2026-12-12T04:26:35Z and replaces v1.4 at
+that path in the pull request that lands it (v1.4 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_4.md`); those rulings
+confirm line L1's catalog as re-edited, which v1.5 leaves as it is.
 **Part 3's protocol**: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md` (sha256
 `0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9`, recorded in `tmp/reeval/l1/LOG.md` at
 2026-12-07T23:05:15Z, before any part-3 grade, mapping, author group or screening code changed and before any part-3
@@ -3380,7 +3387,8 @@ candidate texts' B counts stated, and PR-5.4 at h 1 and 2 falls from two values 
 own-ticker cell and, through Feng et al.'s technical ratings of stocks and ETFs, in market-wide h 3 to 21; R2's, Guo and
 Savickas's, in market-wide h 42 and 63), a 15th (market-wide h 2) listing one more class-3 effect; R3's and R4's like
 entries move nothing. Listed for the Overtoad with the
-counts under each answer (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`): the scope (only the entries the candidate texts named gives way
+counts under each answer and confirmed as applied at 2026-12-12T04:26:35Z (the log's two rows of that time; the candidate
+texts archived as `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`), each named with what its answer not chosen would have moved: the scope (only the entries the candidate texts named gives way
 (iii); every entry part 5 cataloged gives way (iii) with Haase and Neuenkirch's own-ticker and Guo and Savickas's PASS), a median over specifications only some of which take the index's own past (own-ticker h 3, 5 and 10 one effect
 fewer), an index's realized variance as its own past (own-ticker h 42 and 63 one more), a statistic pooled over stocks
 and index funds together read as not market-wide (Feng et al.'s: market-wide h 3, 5, 10 and 21 one effect fewer) and,
@@ -3951,8 +3959,11 @@ h 1 and 2 hold one value, Fons et al.'s. R3's candidate A keeps Ito et al.'s hit
 and R2's and the like entries' in every part, moves no PR-5.4 row: Fons et al.'s (all S&P 500 constituents, about 500 a
 day over 1990 to 2018), Wolff and Echterling's (the historical constituents, the members at the end of each training
 period) and Martin and Wagner's (time-t constituents) universes are a large-capitalization index's full membership over
-time, so they stay class 0 (Fons et al.'s membership, whose point-in-time lists are not stated, is listed for the
-Overtoad: read as not shown, PR-5.4 would hold no value at h 1 and 2). Counts only: no SESOI or m_u is compared and no
+time, so they stay class 0 (Fons et al.'s membership, whose point-in-time lists are not stated, was listed for the
+Overtoad (read as not shown, PR-5.4 would hold no value at h 1 and 2) and confirmed as class 0 at 2026-12-12T04:26:35Z,
+with Martin and Wagner's option-data coverage gap (item S9 with lane K8's K8-4, the re-edit's one-lane check:
+`reports/2026-12-03_lmu-skill-reevaluation/validation/l1-reedit-s8/lane-K8/findings.txt`; the candidate texts archived as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`)). Counts only: no SESOI or m_u is compared and no
 verdict is computed (PR-0.4).
 
 | h | v1.4 (binds): eligible values (class; R2) | groups | with a bound | LB above 0: unwidened; widened | (O1) bounds apart | v1.3 as the review edited it (record): eligible |
@@ -4577,7 +4588,7 @@ limit's triage counts only). Tool defects seen: the fetch tool's `arxiv` raises 
 **What remains** (L1 computes neither a PES value nor an E5 verdict):
 
 1. L5's pre-registration is next (v1.3 PR-0.7 (22) and PR-5.6's last bullet): it fixes PES_h,k from this catalog's cells as
-   the re-edit to the rulings of 2026-12-11T22:32:51Z leaves them (v1.4, Part 9, unchanged from v1.3) and records SESOI_u,h and m_u, which E5's verdicts need; it proceeds whatever PR-5.6's state, with the
+   the re-edit to the rulings of 2026-12-11T22:32:51Z leaves them (v1.5, Part 9, unchanged from v1.3 but for C3-16's widening to a market-wide median) and records SESOI_u,h and m_u, which E5's verdicts need; it proceeds whatever PR-5.6's state, with the
    coverage reported as a limit (Part 1.3). The counts here say only where PR-2.2's rule can produce a value (24 of 24
    cells under v1.4 after the re-edit; 20 under v1.3 after the result review; 24 as part 5 delivered them) and what PR-5.4 would see (Part 6).
 
@@ -4590,7 +4601,7 @@ limit's triage counts only). Tool defects seen: the fetch tool's `arxiv` raises 
    score that rescales a mean rank correlation exactly, left unmapped; a horizon given in time steps whose unit is not
    stated, read as never stated (S2); Q2's constant where the training data's sign is not printed (the source's own
    always-up baseline taken, in 9 effects of 6 entries, none passing its unit); and P5-J's readings (11) to (19) and
-   P5-K's S2 grade of a target that starts before the forecast origin, in their `SUMMARY.txt` files), none needed before a PES value or an E5 verdict as part 5 delivered them. The result review's editor listed for the Overtoad, with the counts under each answer, the readings it decided or left open that move counts (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`), all ruled at 2026-12-11T22:32:51Z and carried by the pre-registration's v1.4 (R1 and R2 as candidate B, R3 as candidate A, R4 as candidate B, A1 to A5 as recommended): C5-1's kind of an index's own past, F5-5's cross-section membership, Q2's constant for Ito et al. (p5-k, which now matters: Ito et al.'s unit passes) and P5-1's large-cap sentence (F5-2), each before L5's pre-registration fixes any PES value or before an E5 verdict, and the accounting readings (p5-a with C5-3, p5-e with C5-7, F5-11), which no longer gate L5's pre-registration. The re-edit's editor lists the scope decision and the readings it applied that move counts (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`): the scope, a median over specifications only some of which take an index's own past, an index's realized variance as its own past, and a statistic pooled over stocks and index funds together, before L5's pre-registration fixes any PES value; Fons et al.'s membership before any E5 verdict.
+   P5-K's S2 grade of a target that starts before the forecast origin, in their `SUMMARY.txt` files), none needed before a PES value or an E5 verdict as part 5 delivered them. The result review's editor listed for the Overtoad, with the counts under each answer, the readings it decided or left open that move counts (`tmp/reeval/l1/editor_p5/RULINGS_NEEDED.txt`), all ruled at 2026-12-11T22:32:51Z and carried by the pre-registration's v1.4 (R1 and R2 as candidate B, R3 as candidate A, R4 as candidate B, A1 to A5 as recommended): C5-1's kind of an index's own past, F5-5's cross-section membership, Q2's constant for Ito et al. (p5-k, which now matters: Ito et al.'s unit passes) and P5-1's large-cap sentence (F5-2), each before L5's pre-registration fixes any PES value or before an E5 verdict, and the accounting readings (p5-a with C5-3, p5-e with C5-7, F5-11), which no longer gate L5's pre-registration. The re-edit's editor listed the scope decision and the readings it applied that move counts: the scope, a median over specifications only some of which take an index's own past, an index's realized variance used as a risk predictor (not its own past, as applied), and a statistic pooled over stocks and index funds together (market-wide as well, as applied), before L5's pre-registration fixes any PES value; Fons et al.'s membership before any E5 verdict. The Overtoad confirmed each as applied at 2026-12-12T04:26:35Z (S1 to S4, and S9 with lane K8's K8-4 on Martin and Wagner's coverage gap: the log's two rows of that time; the candidate texts archived as `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`), so the catalog does not change; the pre-registration's v1.5 carries the texts of S2, S3 and S4.
 
 3. **Coverage, as a limit** (Part 1.3; `prisma.json`, `stopping_rule.coverage_limit_part5`): PR-5.6's rule is NOT MET:
    6,890 records kept at title level are never sought (round 1 103, round 2 1,987, round 3 2,803, round 4 1,890, round 5
@@ -5465,4 +5476,23 @@ Recorded, not counted: the order of a rebuild (`util/ad-hoc/2026-12-11_lmu_reeva
 after the re-edit without the re-edit's `--undo` first: run once out of order at 02:46Z, it re-coded four part-5 index
 effects and made four backups from the re-edit's output, which were moved aside and the catalog checked; it also
 re-records the pre-registration it runs under in its report, whose v1.3 record was restored), and the readings left
-open, listed for the Overtoad with the counts under each answer (`tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt`).
+open, listed for the Overtoad with the counts under each answer and confirmed as applied at
+2026-12-12T04:26:35Z (the candidate texts archived as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`).
+
+### Landing edits, 2026-12-13 (session 9)
+
+Made for the pull request that lands the pre-registration's v1.5; no grade, count, source or output changed.
+
+- The header records v1.5: that `util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py` holds v1.5's sha256 since the pull
+  request that lands v1.5, and v1.5's sha256, the rulings it carries (2026-12-12T04:26:35Z), where it replaces v1.4
+  and where v1.4 is frozen; those rulings confirm line L1's catalog as re-edited, which v1.5 leaves as it is. Found by
+  the drafter of v1.5 (`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-review/drafter/version_mentions.txt`).
+- The status line moves to v0.14. The statements that listed the re-edit's scope and readings for the Overtoad, or
+  cited `tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt` as the open list (the status line, Part 5's and Part 6's re-edit
+  paragraphs, Part 9's item 2 and the re-edit's entry in this record), now say that the Overtoad confirmed them as
+  applied at 2026-12-12T04:26:35Z (the log's two rows of that time), the candidate texts archived as
+  `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`. Its limits L1 to L9, needed for no
+  count, stay as the note states them.
+- Part 9's item 1 cites the pre-registration's v1.5, whose Part 9 also carries C3-16's question to a market-wide median
+  (Feng et al.'s three mean cross-sectional rank ICs being market-wide by ruling S4 of 2026-12-12T04:26:35Z).
