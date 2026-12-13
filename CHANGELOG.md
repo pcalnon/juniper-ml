@@ -28,6 +28,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its record: four exact-text edits, each of which must match once. The paragraph's "re-probed" date stays
   2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
   now names them.
+- **Regression tests carried from the 2026-12-04/05 Cursor flood's test PRs (the Overtoad's ruling S22-Q1, "Hybrid",
+  2026-12-10), each mutation-checked against the code it pins.** Eight new suites, wired into `ci.yml`,
+  `main-verify.yml` and `docs/REFERENCE.md` (283 in all): `util/experiments/list_runs.py --prune --yes` leaves a
+  directory outside the run root that a symlinked run id names (#2869), leaves a run id that is not a calendar date
+  when it prunes by age (#2875), and is not stopped by a symlinked run that is not a candidate, a dangling symlink or
+  a symlink to a file (#2878); `util/experiments/run_suite.py`'s `_keep_stack_log` makes a missing `logs/` under a
+  real run directory a real directory and keeps only the transcript in it, writing nothing in the cell directory
+  (#2842); `util/env_floor_drift_check.py` folds case and an underscore in a floor and in an installed `Name` (#2860)
+  and reads `Name` and `Version` only from the `METADATA` header (#2863); `recurrence_up` takes `0.5` and `0.50` as a
+  data timeout and records them as JSON numbers, and refuses `300.5.1`, `0.5.0` and `00.5` (#2881); and the spelling
+  sweep's `verify` (#2836). In `juniper-ci-tools`: an engine pin is compared with both releases zero-padded, a short
+  pin (`==0.10`, `!=0.10`, `>0.10`) and one longer than the engine's release (`<0.10.0.0`, `>=0.10.0.0,<=0.10.0`)
+  alike (#2816), and a version at an exclusive ceiling is outside the declared range (#2851). `main-verify.yml`
+  mirrors the eight, as the Overtoad ruled for the last tests carrier (ruling 34 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). `docs/REFERENCE.md` 0.6.108 follows.
+  - **Fixed before carrying.** #2869's test read the `rmtree` refusal from `str(exc)`, which CPython 3.12, 3.13 and
+    3.14 render as `[Errno None] None: '<path>'` (`rmtree` sets the error's filename), so it failed on all three; it
+    reads `exc.args[0]` now. #2836's suite failed mypy (the attributes `setUpClass` sets are annotated now) and built
+    its git environment as a plain dict copied from `os.environ` (a `RedactedEnv` now); `verify`, which runs git with
+    the caller's environment, turned the suite red under a global `diff.noprefix` or `color.diff=always` or an
+    inherited `GIT_DIR`, so the suite now runs `verify` under its own isolated environment too. The pinned black
+    (#2860, #2863, #2881) and ruff-format (#2851) reformatted four files; #2863's `METADATA` strings are one literal
+    each and #2881's two script builders list one part per line, with the generated scripts unchanged. #2816's
+    docstring said that comparing without the zero pad, or cutting both sides to the shorter one, stays green in the
+    other suites, which fail 5 and 2 tests under those changes; it now names, comparison by comparison, which ones the
+    other suites catch when made without the pad and which ones only #2816's file catches. A fourth test, from the
+    code review, covers a pin longer than the engine's release: `<` or `>=` compared as written failed no suite before
+    it, and each fails that test now. #2881's docstring now says that `tests/test_run_suite.py` fails a dropped `0|`
+    alternative, and names two more changes both suites miss (a run of zeros for the `0`, and a not-all-zeros check
+    that wants a nonzero first digit). #2836's lines sit before `tests/test_run_tests.py`, because the end of the list
+    moved on `main`, and #2842's after #2834's `tests/test_stack_log_file_mode.py`, which landed first at the same
+    spot. The #2869 and #2878 texts hold with juniper-ml#2956's skip, and #2878's suite is
+    `tests/test_list_runs_symlink_non_candidates.py`, named for what it pins.
+  - **Not carried.** #2878's first test pinned the prune abort on a symlinked candidate (an uncaught `OSError`, the
+    later candidates kept, no `SKIP` lines and no `--json` output) as the contract; the Overtoad ruled the skip
+    instead (S23-Q3, 2026-12-12, "Skip it, keep going"), which juniper-ml#2956 landed. #2860's first two tests pinned
+    that the local floor checker keeps a dot and a doubled separator in a name, which PEP 503 folds (the PEP 503 fold
+    fails exactly those two), so that a wheel whose `Name` is `JUNIPER.DATA` reads as a soft `MISSING`.
 
 ### Changed
 
