@@ -1,0 +1,242 @@
+LANE P9 -- the pre-push check (one lane, HIGH rigor) of the pull request that lands the Phase-1 pre-registration v1.5
+Session 9, third run (orchestrator 671f83d8). Brief: tmp/reeval/briefs/S9_PREPUSH_CHECK_RUN3.md; rules COMMON_RULES.md,
+COMMON_RULES_S2.md to COMMON_RULES_S9.md, COMMON_RULES_S9_RUN2.md, COMMON_RULES_S9_RUN3.md (with its Correction).
+Specification: item 1 of "Remaining, in order" in
+prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-12_lmu-reeval-s8-prereg-v1-4-and-catalog-reedit-landed-rulings-confirmed-prereg-v1-5-and-l5-prereg-next.md.
+Every step and its UTC time: LOG.md (this directory). Scripts and outputs: c01 to c23 here; fix proofs under proof/.
+
+INPUT (tmp/reeval/s9/prepush_in/)
+- files.txt: 73 paths (25 tracked and modified, 48 new). The live files equal the frozen ones: 73 of 73 sha256 equal to
+  SHA256SUMS and to frozen/ (c01_live_vs_frozen.py). git status lists exactly these 73 paths. main/ (25 copies) equals
+  HEAD 8c014ec7's blobs (c02). pr.diff equals `git diff HEAD` byte for byte (3b5c955a...).
+
+WHAT HOLDS (each re-derived from its source; the step in LOG.md)
+1. v1.5 and its bookkeeping. The landed v1.5 (837bb5de74b4d6a6...) is the DRAFT (2a75256c...) with V15-1a and nothing
+   else: my own replay of V15-1a on the DRAFT gives 837bb5de byte for byte, as does the review's patched copy. The
+   sidecar holds 837bb5de; the frozen v1.4 equals HEAD's (03cfac65...); the frozen DRAFT is the file the review read
+   (its start and end sums). The diff against v1.4 is three hunks: header (lines 6, 7, 13), PR-2.2 (428-430 now
+   428-435), Part 9 (+4 lines); -6/+15 lines, none in PR-0.7. S2's, S3's and S4's candidate A texts
+   (validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt, 7f08de91, verified) are in PR-2.2 word for word, each labeled
+   "(ruling Sn of 2026-12-12T04:26:35Z, post hoc: PR-0.5)". Part 9 changed only in v1.1, v1.2 and v1.5 (c06).
+   The four older sha256 in the header equal the frozen copies'.
+2. The log row equals lane V15's patched draft with log_row.py's five fill-ins and its REEDIT_STATUS sentence (c17).
+   Its counts hold against l1/determinability.json, rulings_s8_counts_four_ways (counts only, values masked, c18):
+   determinable i 24, ii 20 (19 class 2, 1 class 3, 4 UNDETERMINED), iii 24, iv 24 (all class 2); PR-5.4 under iv:
+   h 1 and 2 one value (fons-lstm-hit-1d), h 3, 5, 10 one (we-acc-median-w, LB above 0), h 21 and 42 two values from two
+   groups, h 63 one; stopping rule unchanged; the six checks true. "Feng et al.'s three mean cross-sectional rank ICs
+   being the only such market-wide effects": of the 35 mapped effects carrying r2_raw_return_equivalent, 19 are
+   own-ticker and exactly 3 market-wide, feng-ta-rankic-5d, -10d and -20d (c09, c10; read-only). K8's 47 of 48 holds.
+   The twelve dated line-L1 scripts: check_prereg in ten; the 16 v1.4 lines (10 + 2 + 4) are as stated. But P9-1.
+3. The 14 scripts: 39 pairs (14 sha256, 11 version, 12 header/comment, 2 refusal), each only a version line; every
+   "none of v1.1 to v1.5 changes these rules" holds (v1.5 changes the header, PR-2.2 and Part 9 only). Repository grep
+   (tmp/ and .git/ excluded, `command grep`): no file under util/ or tests/ holds v1.4's sha256; 14 hold v1.5's.
+   Holders of v1.4's sha256 judged history: the session-8 handoff, the l1/ outputs (additions_part5.json,
+   catalogue.json, determinability.json, effects_tables.md, outputs_manifest.json, prisma.json, verify_report.txt,
+   verify_results.json: computed under v1.4, PR-8.1), validation/prereg_v1_4_record.md and prereg-v1_4-review/,
+   validation/l1-reedit-s8/lane-K8/findings.txt and prereg-v1_5-rulings/RULINGS_NEEDED.txt (prefix); in the pull
+   request, the L1 note's lines 216 and 5441, the plan's Parts 14.9 and 14.10, the README's frozen row, the log's v1.4
+   row and the v1.5 header (all correct as history). prove_checks.json proves what the record says (each script's own
+   check, accept on v1.5, refuse on the frozen v1.4; l3_v4_output_checks's comparison false); I RE-RAN it with the
+   control tree under this directory (c11): 14 of 14, and git status unchanged before and after.
+4. Every recorded sha256 recomputed: the record's 14-row script table (main via git and the live files: 14 of 14);
+   the L2 note's D4.10 rows (the four moved: ea92647d, b69c6c87, a1492e44, 38440795; "before v1.5" d6d0f3c7, 3a82c991,
+   7e9f6604, 3126d351 = main; the five others unchanged); the L3 note's lines 8 and 9 (8fc28cfc...759711,
+   3313d428...aaa55c); the sidecar; the log row; the plan's Part 14.10 (837bb5de, 03cfac65); l4/SHA256SUMS (sha256 -c
+   OK); the archive's SHA256SUMS (drafter 35 entries: 12 verified, 23 not archived, 0 bad; lane-V15 64: 18 verified,
+   46 not archived, 0 bad: the record's counts). The record's other sums: L1 note 59d03b75, L2 5d85b127, L3 23ea162f,
+   L4 06e9d17a, README 04488ab8, plan fe7ab9bf, record cc7500d1 (all live). The L0 and LD notes are untouched.
+5. l4/environments.json against main: 7 leaves differ (finished_utc, activated_utc, two pre-registration sha256, the
+   version, the script's sha256 ddf504f5 = the live l4_envs.py, the plan's fe7ab9bf = the pull request's plan); no
+   disk count moved; the freeze files are byte-identical. (--verify not re-run: it writes logs outside this directory.)
+6. The plan: main's v0.10 (97bf112b) with lane V15's patched P01 to P05 and the fill-ins (2026-12-13, 837bb5de, the
+   record's path) gives the pull request's plan (fe7ab9bf) byte for byte (c05); nothing else changed. Part 14.10 and
+   the status line hold against their sources (juniper-ml#2949 merged 2026-12-12T04:37:34Z, after the rulings asked at
+   04:21:13Z; read-only API: #2778, #2942, #2949, #2950 merged as cited).
+7. The notes: the L2 note v0.7, the L3 note's lines 8 and 9, the L4 note's binding-rules block (PR-6.3, PR-6.4,
+   PR-8.1, PR-8.2: v1.5 changes none) and Scripts paragraph, and the L1 note v0.14: each census edit (23 old/new
+   entries of lane V15's patched census) is in its live file once, old text gone (c16). But P9-2, P9-4, P9-6, P9-8.
+8. The README: the intro, the two pre-registration rows, the four new rows (the record row's counts are lane V15's;
+   "the review's one fix to it gives v1.5" is right and grammatical, V15-1a being the one fix to the DRAFT), the rulings
+   row ("v1.5 carries"), the l4/ and l2/ lines. But P9-5.
+9. The record: every count, sha256, line count (1081, 1072, 1081), date, pull-request number and finding paraphrase
+   checked; the archive (drafter/ 13, lane-V15/ 19, landing/ 13) is a byte copy of the scratch files (c12). But P9-1.
+10. Conventions: spelling draft-hits 0 on the 166 added tracked lines, 1 kept in the record (the file name `catalogue.json`), 1 kept
+   in the archive's texts (identifier), control 5; the pull request adds no markdown link (the README's 9 pre-exist,
+   no fragment); the markdown structure screen 0 -> 0 on 17 .md, no open table row; secret scanner (pre-commit's cached
+   binary, main's config) on a 73-file copy: no leaks, control 26; on the 27 .py: G-TMP and G-PATH PASS but vacuous on
+   reports/ (my hand grep of the 13 archived .py: no system-temp, home or user literal), CodeQL prescreen 0, loop
+   variables 0, implicit concatenation 0; my extra AST checks (unused import or global, constant conditional, open()
+   outside with, chmod, unnecessary lambda, Ellipsis body) find the 13 archived .py clean. No text dates v1.5's push,
+   install or landing 2026-12-12.
+
+FINDINGS
+
+ID: P9-1
+SEVERITY: MAJOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md, the new row (line 37), its "Results
+  read before it" cell, last sentence (also archived as validation/prereg-v1_5-review/landing/log_row_final.txt);
+  validation/prereg_v1_5_record.md, section 6 ("Line L5's pre-registration" bullet, lines 297-306; "Carried in Part 9"
+  bullet, lines 307-310; "Still open from v1.1's and v1.2's records" bullet, lines 325-329) and section 4 (line 180).
+DEFECT: Both describe line L5's questions as checked and still to be asked, and their subjects as open, but the
+  Overtoad answered most of them before this push. The row ends "its questions for the Overtoad checked (lane L5Q,
+  2026-12-13); the orchestrator had read the draft's report, its questions and their check when v1.5 was pushed", silent
+  on the answers the orchestrator had also read. The record says the questions "were checked by lane L5Q before they are
+  asked" and "The questions are asked after L5Q's fixes, while this pull request's checks run". It lists as "Still open"
+  whether "evaluated" (P1) means an interval or a test, whether "measured size" is line L2's figure or L5's own, and
+  PR-3.1's bootstrap: those are L5D-Q6, Q7 and Q8, all three answered. Its "Carried in Part 9 ... neither a ruling"
+  bullet leaves C3-16 (L5D-Q9) open, also answered. A reader of the log row (whose column exists to say what was known at
+  the push) or of the record's section 6 would treat answered questions as open. v1.5's own text is not affected: it was
+  fixed when installed at 12:37:03Z, before the first question (12:39:22Z), and its Part 9 rightly carries C3-16 "for L5's
+  pre-registration to fix".
+EVIDENCE: tmp/reeval/RUNNING_LOG.md: 12:39:22Z "ABOUT TO ASK ... 22 questions"; 12:54:40Z dialog 1 (L5D-Q1 to Q4);
+  13:25:06Z dialog 2 (Q5 to Q8: Q6 "A test against 1", Q7 "L5's own, synthetic beside", Q8 "Keep, show its size");
+  20:29:32Z dialog 3 (Q9 "Multiplied (Recommended)": own-ticker and market-wide medians take the value times the
+  idiosyncratic share, the value as mapped beside; Q11 to Q13); 20:44:28Z dialog 4 (Q14 to Q17); dialogs 5 and 6 still
+  to come when this check ran. tmp/reeval/l5/questions_check/patched_QUESTIONS_FOR_THE_OVERTOAD.txt: Q6 "Evaluated", Q7
+  "Measured size", Q8 PR-3.1's bootstrap, Q9 C3-16. tmp/reeval/s9c/V15_INSTALLED.txt: v1.5 installed 12:37:03Z. The row
+  is the patched draft plus REEDIT_STATUS (c17); the record was written by 13:25Z (running log), before dialogs 2 to 4.
+FIX: fixes.json P9-1a (the live row) and P9-1b (the archived row, so it stays equal to the row appended; or regenerate
+  it by re-running tmp/reeval/s9c/log_row.py with the amended last fill-in): append to the row's last cell that v1.5's
+  text was fixed at its install (12:37:03Z) before the first question (12:39:22Z), and that the Overtoad answered L5D-Q1 to
+  Q9 and Q11 to Q17 before this push (the running log's lines of 12:54:40Z, 13:25:06Z, 20:29:32Z and 20:44:28Z),
+  rulings for line L5's pre-registration (C3-16's among them, L5D-Q9), none of which changes v1.5's text or is a
+  computed SESOI or PES value. P9-1c to P9-1h, the record: section 4's description of the row's last fill-in; section
+  6's "before they are asked" -> "were asked", "The questions are asked ... run ... is computed" -> past tense plus the
+  answers; the C3-16 bullet notes L5D-Q9's answer; the "Still open" bullet's three items marked answered (L5D-Q6 to Q8)
+  and its heading "Open in v1.1's and v1.2's records". IF DIALOGS 5 AND 6 (L5D-Q18 to Q23) ARE ANSWERED BEFORE THE PUSH,
+  extend "L5D-Q1 to Q9 and Q11 to Q17" to the questions answered by then, and the list of log times, in P9-1a, P9-1b and
+  P9-1e alike.
+
+ID: P9-2
+SEVERITY: MINOR
+LOCATION: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md, Part 5's re-edit
+  paragraph (lines 3389-3396: "Listed for the Overtoad with the counts under each answer and confirmed as applied at
+  2026-12-12T04:26:35Z ...: the scope (...), ..., an index's realized variance as its own past (own-ticker h 42 and 63 one
+  more), a statistic pooled over stocks and index funds together read as not market-wide (...)") and Part 9's item 2
+  (line 4604: "the readings it applied that move counts: ..., an index's realized variance as its own past, ... The
+  Overtoad confirmed each as applied").
+DEFECT: The landing attached "confirmed as applied" to lists that name two of the readings by the answer NOT chosen. In
+  Part 5 the parentheses give each other answer's counts, so "confirmed ...: an index's realized variance as its own
+  past (own-ticker h 42 and 63 one more), a statistic pooled ... read as not market-wide" reads as the Overtoad confirming
+  S3's B and S4's B, the opposite of the rulings. In Part 9's item 2, "the readings it applied ...: an index's realized
+  variance as its own past ... The Overtoad confirmed each as applied" says the re-edit applied, and the Overtoad
+  confirmed, that a realized variance is an index's own past. S3 of 2026-12-12T04:26:35Z (candidate A) says it is not,
+  and v1.5's PR-2.2 now says so. The binding text is clear; the note's two sentences invert it.
+EVIDENCE: validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt S2 to S4 and S9: B moves "ot h 3, 5, 10 one fewer" (S2),
+  "ot h 42 (8, 8) to (9, 9), h 63 (4, 4) to (5, 5)" (S3), "mw h 3, 5, 10, 21 one fewer" (S4); "PR-5.4 at h 1 and 2 no
+  value" (S9), the counts these parentheses give. The log's row of 2026-12-12T04:26:35Z: "(S3) ... a realized variance or
+  volatility used as a risk predictor is not". v0.13 said "Listed for the Overtoad with the counts under each answer"
+  (a list of questions); the landing's insertion turned it into a list of what was confirmed.
+FIX: fixes.json P9-2a (Part 5: "...RULINGS_NEEDED.txt`), each named with what its answer not chosen would have moved:
+  the scope (only") and P9-2b (Part 9 item 2: "an index's realized variance used as a risk predictor (not its own past,
+  as applied), and a statistic pooled over stocks and index funds together (market-wide as well, as applied)").
+
+ID: P9-3
+SEVERITY: MINOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5), line 7: its sha256 is "recorded
+  outside them ... in `preregistration_phase1.sha256` ..., in this version's row of the log (Part 10), in the plan's
+  v0.11 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`)".
+DEFECT: The running log holds only the prefix of v1.5's sha256 (837bb5de, its lines of 12:26:00Z and 12:38:25Z); the
+  full value is in none of its 281 lines. v1.4's is there once (its line 247, written for session 8's P8-3, the same
+  defect one version earlier). v1.5's hashed text cannot change, so the claim must be made true outside it.
+EVIDENCE: `command grep -c` on tmp/reeval/RUNNING_LOG.md: 837bb5de74b4d6a6...ebbc05b645 0 lines; 03cfac65...239414ed 1
+  line (247: "v1.4 sha256 (full, recorded here as its header says, P8-3)"); v1.3's and v1.2's 1 each, v1.1's 2.
+FIX: (outside the pull request, no fixes.json entry) before the push, append to tmp/reeval/RUNNING_LOG.md a line holding
+  v1.5's full sha256, 837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645, as line 247 does for v1.4.
+
+ID: P9-4
+SEVERITY: MINOR
+LOCATION: the L1 note, Part 6's re-edit paragraph (line 3964: "(item S9 with lane K8's K8-4; ...") and Part 9's item 2
+  (line 4604: "S9 with lane K8's K8-4 on Martin and Wagner's coverage gap"), both added by this landing.
+DEFECT: The note cites finding K8-4 of "lane K8" but names no file for it, and lane K8 appears nowhere else in the note
+  (v0.13 has no mention of K8; the re-edit's entry in the Validation record does not name the check either). A reader
+  cannot find K8-4. Every document a note cites is named by its filename (COMMON_RULES.md).
+EVIDENCE: `grep -c K8` on main's L1 note: 0; on the pull request's: the two new lines only. K8-4 is in
+  reports/2026-12-03_lmu-skill-reevaluation/validation/l1-reedit-s8/lane-K8/findings.txt (line 127, MINOR, Martin and
+  Wagner's coverage gap).
+FIX: fixes.json P9-4 (at the first mention, Part 6, with P9-6 in the same span): "(item S9 with lane K8's K8-4, the
+  re-edit's one-lane check: `reports/2026-12-03_lmu-skill-reevaluation/validation/l1-reedit-s8/lane-K8/findings.txt`;
+  ...". The second mention, in Part 9, may stay bare after the first names the file.
+
+ID: P9-5
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/README.md, the l1/ section's list of result reviews (line 187).
+DEFECT: The README does not index validation/l1-reedit-s8/ (the catalog re-edit's editor files and lane K8's check,
+  landed by juniper-ml#2949), while the plan's v0.11 status line, written by this pull request, says L1's catalog
+  re-edit (#2949) has results on main "each indexed in" the README, and the v1.5 log row and the record cite
+  `validation/l1-reedit-s8/`. Pre-existing since #2949; the re-edit's outputs are indexed, its check is not.
+EVIDENCE: `grep -c l1-reedit-s8` on the README: 0; the directory holds SHA256SUMS, editor-E8/ (AGENT_REPORT.txt,
+  scenarios.txt, alt_scenarios.txt) and lane-K8/ (AGENT_REPORT.txt, findings.txt, fixes.json, sample.json,
+  sample_decisions.json).
+FIX: fixes.json P9-5 (one sentence after the part-5 reviews' entry). Optional: it is outside the census's list.
+
+ID: P9-6
+SEVERITY: NIT
+LOCATION: the L1 note, Part 6's re-edit paragraph, lines 3962-3966.
+DEFECT: The landing inserted Martin and Wagner's coverage gap between Fons et al.'s membership and the clause that
+  gives its other answer ("read as not shown, PR-5.4 would hold no value at h 1 and 2"), so the clause now follows
+  Martin and Wagner, whose other answer (class 2) moves h 21, 42 and 63 instead.
+EVIDENCE: RULINGS_NEEDED.txt S9: Martin and Wagner read as a chosen subset: "PR-5.4 would hold one value at h 21 and 42
+  (Wong et al.'s) and none at h 63".
+FIX: within fixes.json P9-4 (same span): the clause moves next to Fons et al. ("was listed for the Overtoad (read as not
+  shown, PR-5.4 would hold no value at h 1 and 2) and confirmed as class 0 at ...").
+
+ID: P9-7
+SEVERITY: MINOR
+LOCATION: every text that dates the landing 2026-12-13: the log row ("2026-12-13 (push)"), the record ("Dates: drafted,
+  reviewed and landed 2026-12-13"), the plan's Part 14.10 heading ("v0.11, 2026-12-13"), the L1 note's status line and
+  its "Landing edits, 2026-12-13 (session 9)" heading, the L2 note's "v0.7 (2026-12-13)", the L3 note's lines 8 and 9
+  ("moved to v1.5 on 2026-12-13", "v1.4's until 2026-12-13").
+DEFECT: Not a defect now, a condition: the push must happen on 2026-12-13 (UTC), before 23:59:59Z. The orchestrator is
+  in owner dialogs (4 of 6 answered at 20:44:28Z; dialog 3 took about 7 hours), which block the session; a push after
+  midnight UTC makes the log row's date and the record's "landed" false, and by the arc's convention the dated headings
+  follow the landing date (the brief: "The landing date is 2026-12-13").
+EVIDENCE: `date -u` at this check: 2026-12-13, after 20:30Z; tmp/reeval/RUNNING_LOG.md 20:29:32Z ("answered ~7 h after it
+  opened") and 20:44:28Z.
+FIX: push before 2026-12-14T00:00:00Z, or re-date every text listed (log row, record, plan 14.10, L1 note x3, L2 note,
+  L3 note x2; and the fill-ins in P9-1's fixes) to the push date, re-run the gates and re-snapshot.
+
+ID: P9-8
+SEVERITY: NIT
+LOCATION: the L1 note, lines 3341 ("the reading that binds, under v1.4"), 3401 ("Determinability under v1.4, after the
+  re-edit (binds; ..."), 3955 ("v1.4, the reading that binds") and 3969 (the table header "v1.4 (binds)").
+DEFECT: Present-tense "binds" labels that name v1.4. True as written (v1.5 moves no count, so the counts computed under
+  v1.4 still bind), and lane V15 (O4) kept them as v1.4's census kept "v1.3 (binds)"; but v1.4's precedent relied on a
+  catalog re-edit relabeling them, and none follows v1.5, so they stay as the only "binds" labels naming a replaced
+  version in the note's current sections.
+EVIDENCE: the census (lane V15's patched copy) classes them HISTORICAL; record section 2, O4.
+FIX: none required. If the orchestrator prefers, "v1.4 (binds)" -> "v1.4 and v1.5 (binds)" and the like, with a bullet in
+  the L1 note's landing entry; not in fixes.json.
+
+ID: P9-9
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-review/landing/readme_edits.py, docstring
+  line 7 and line 30.
+DEFECT: The docstring says the census's stale section is "parsed by tmp/reeval/s9/version_mentions_apply.py's parser";
+  the code loads tmp/reeval/s8/version_mentions_apply.py. No effect: parse() is byte-identical in the s8, s9 and s9c
+  copies, and every README entry of the census landed (c16).
+EVIDENCE: the source of parse() hashes alike (83288e9612d37310) in all three copies.
+FIX: none to the archived copy (it must stay the copy that ran); the record's section 5 may note it.
+
+OBSERVATIONS (no finding)
+- O1. The plan's header line 13, "Adjacent arc (running concurrently)", is stale (the arc closed: #2942, #2950); the
+  record's section 6 discloses it as left for a later landing; fixing it here would break the plan's change-list
+  identity (check 5).
+- O2. tmp/reeval/s9/prove_checks.json, named in the brief, does not exist: the third run's output is
+  tmp/reeval/s9c/prove_checks.json, equal to the archived landing/prove_checks.json.
+- O3. juniper-ml#2947, cited for kill_by_env, is an issue (closed 2026-12-13T11:46:51Z), not a pull request; the helper
+  was the work of the sessions on that issue (the peer's memory note reference_kill_helper_mutant_killed_the_desktop.md).
+  The record's "juniper-ml#2947's kill_by_env" is acceptable.
+- O4. The preloaded memory index (an older snapshot) says S8's prereg v1.4 and the re-edit landed and the Overtoad
+  confirmed all at 04:26Z, "prereg v1.5 (S2-S4 texts) NEXT, then L5's prereg": consistent with the brief; nothing in
+  it contradicts the files read.
+- O5. Before the push: archive this lane's files under validation/prereg-v1_5-review/prepush/ (the README's row and the
+  record's section 4 name that directory, absent from the 73 paths), fill the record's section 5, and re-run the
+  snapshot, the gates and the fix applier's --strict proof on the final tree.
+
+COUNTS: BLOCKER 0, MAJOR 1, MINOR 4, NIT 4 (9 findings); 12 fixes in fixes.json, each "old" once in its live file, no
+  two overlapping, proved on copies (proof/: c20_prove_fixes.py; the patched copies pass the structure screen and the
+  secret scanner, and the fix texts the spelling check).
+
+VERDICT: push-with-fixes. Apply P9-1a to P9-1h (extended to every dialog answered before the push), P9-2a and P9-2b,
+  P9-4; make P9-3 true in the running log; push on 2026-12-13 (UTC) or re-date (P9-7). P9-5 optional.

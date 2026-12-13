@@ -11,7 +11,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line LD: plan Part 5A; pre-registration Part 4)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5A);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.4 changes these rules);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.5 changes these rules);
          util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (activate, archive_paths)
 
 Usage: load by path (the file name has hyphens) from the other LD scripts:
@@ -42,8 +42,8 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 PREREG_REL = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
-PREREG_VERSION = "v1.4"
+PREREG_SHA256 = "837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645"
+PREREG_VERSION = "v1.5"
 OUT_DIR = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "ld"
 SCRATCH = REPO / "tmp" / "reeval" / "ld"
 RUNS_DIR = SCRATCH / "runs"  # default destination of a run without --publish
