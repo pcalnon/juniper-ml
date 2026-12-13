@@ -1,0 +1,34 @@
+Lane P7: pre-push check (one lane, HIGH rigor) of the pull request landing pre-registration v1.3 (75 paths,
+tmp/reeval/s7/prepush_in/files.txt; brief tmp/reeval/briefs/S7_PREPUSH_CHECK.md).
+
+Counts: BLOCKER 1, MAJOR 0, MINOR 3, NIT 10. Verdict: push-with-fixes (P7-1 required, the rest recommended; no fix
+touches the pre-registration, the plan or a pinned file, so nothing is re-recorded).
+
+BLOCKER
+- P7-1: the new reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-review/landing/note_pin_edits.py,
+  lines 73-75 (l2_entry), holds a list element of three adjacent string literals: CodeQL's
+  py/implicit-string-concatenation-in-list (predicted; the PR's CodeQL scans reports/), whose unresolved thread blocks
+  the merge. P7-1a joins them (output byte-identical, proven); P7-1b discloses it in prereg_v1_3_record.md.
+
+MINOR
+- P7-2: prereg_v1_3_record.md says 3 log-row fixes; lane V13 made 4 (its breakdown sums to 10 of 11).
+- P7-3: the record says every one of S1 to S10 appears in its rule; S7 carries no text.
+- P7-4: the L1 note's status line and Part 9 item 2 still present the 2026-12-10 rulings as open beside the PR's new
+  "v1.3 carries" sentence; left to part 5 by tmp/reeval/briefs/L1_PART5.md, but undisclosed.
+
+The brief's question: the plan's "Not yet run: L1's bounded part 5" holds only in the status line's own sense
+(results on main); NIT P7-5, as v1.2's P6-18, disclosed in the record rather than re-recording.
+
+Verified: v1.3 = frozen DRAFT + the review's 2 fixes, byte for byte (05304d7e...); frozen v1.2 = main's; plan v0.9 =
+v0.8 + P01 to P06 exactly (c96f244e...); all 28 script hashes, D4.10, the L3 note's line 8, l4/SHA256SUMS and the
+archive sums; my own re-proof: 14 of 14 scripts accept v1.3 and refuse v1.2; log-row counts against HEAD's
+l1/determinability.json; spelling 0 hits (control 6); links valid (39 files); 84 tables, 0 malformed; secret scan 0
+(control 26); prescreen, loop-variable check and pyflakes clean; live = frozen, 75 of 75, at 12:43:52Z.
+
+Not checked: CodeQL and Sequence Safety (they need a push); l4_envs.py --verify (it writes outside my directory);
+pre-commit (it rewrites files); whether the orchestrator reads a part-5 result before the push.
+
+Files (tmp/reeval/s7/prepush/): findings.txt, fixes.json (17 fixes over 5 files, proven on copies and through
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict, one target per file), LOG.md, AGENT_REPORT.txt, work/.
+No part-5 result read (l1/ only as HEAD's copies); one over-wide diff showed part 5's edit of a non-PR script. CPU:
+about 3 minutes, estimated.

@@ -1,0 +1,261 @@
+{
+ "generated_utc": "2026-12-12T01:21:18Z",
+ "script": {
+  "path": "tmp/reeval/v1_4/build_draft.py",
+  "sha256": "f1072fa02acc7142dd9944c5d1f6653439d437b24315b774f584a197a027e689"
+ },
+ "inputs": {
+  "v1_3": "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b",
+  "rulings_needed": "ddd307fd75fee6dfd3317cea3d3d032335d229a13cca2e381de19e8fca2c7913",
+  "proposed_prereg_note_part5": "ce04d7bd04fb42c4ae39d5a0a9ee2426914d7f93fa95e007f9d7416bcfad4f67",
+  "log": "af2fe356ce3b4d42421497234d11cadebdc681814e16a89af28491bacfcd8de2",
+  "plan_v0_9": "c96f244e8146a53c977b43f8f263aa5163613671ab7a86c934c074a40a19ac27"
+ },
+ "draft": {
+  "path": "tmp/reeval/v1_4/preregistration_phase1_v1_4_DRAFT.md",
+  "sha256": "a037768221e4469d4cfc1bc53078717e43c2e3768cbea581cc9cb21a711fd80b",
+  "lines": 1071,
+  "note": "a DRAFT: v1.4's sha256 is fixed only after the fidelity review"
+ },
+ "changes": 9,
+ "inversion_gives_v1_3": true,
+ "choice_check": {
+  "R1 and R2": true,
+  "R3 and R4": true,
+  "A1 to A5": true
+ },
+ "fidelity_self_check": {
+  "R1": [
+   {
+    "fragment": "a ticker's own past predicting its return is own-ticker whatever the instrument (a stock, an index, a fund), and an index's own past is market-wide as well",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ],
+  "R2": [
+   {
+    "fragment": "The membership of the cross-section a predictor is computed from is not an estimate",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   },
+   {
+    "fragment": "the input depends on, however chosen",
+    "kind": "reconciliation or join (CHANGES.md)",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ],
+  "R3": [
+   {
+    "fragment": "Where the source shows neither the training data's mean sign nor its majority class, no constant forecast's hit rate is p0 and the hit rate is not mapped",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ],
+  "R4": [
+   {
+    "fragment": "a large-capitalization index's full membership over time or the broad universe's large-capitalization segment; a chosen subset of them is individual stocks of any universe (class 2",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   },
+   {
+    "fragment": "Class 0's stocks are",
+    "kind": "reconciliation or join (CHANGES.md)",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ],
+  "A1": [
+   {
+    "fragment": ", or by a metadata query before its round is called complete, both times recorded and the outside count labeled an approximation",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ],
+  "A2": [
+   {
+    "fragment": "A rule whose parameters the source does not state is not shown fixed before the evaluation data",
+    "in_draft": true,
+    "in_v1_3": false,
+    "attributed": true
+   }
+  ]
+ },
+ "numbers_check": {
+  "moved": [],
+  "bookkeeping_allowed": {
+   "C02": {
+    "0.9": 1
+   }
+  },
+  "per_change": {
+   "C01": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "1": 2,
+     "1.4": 1,
+     "11": 2,
+     "12": 2,
+     "2026": 2,
+     "22": 1,
+     "32": 1,
+     "4": 1,
+     "5": 1,
+     "51": 1
+    }
+   },
+   "C02": {
+    "lost": {
+     "0.9": 1
+    },
+    "lost_unexplained": {},
+    "added": {
+     "0": 1,
+     "0.10": 1,
+     "034219266483": 1,
+     "05304": 1,
+     "1.3": 1,
+     "21810": 1,
+     "4": 1,
+     "4016": 1,
+     "471806": 1,
+     "5": 1,
+     "6": 1,
+     "69": 1,
+     "7": 1,
+     "859": 1,
+     "8620": 1,
+     "9": 1
+    }
+   },
+   "C03": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "03": 1,
+     "04": 1,
+     "08": 1,
+     "09": 1,
+     "1": 4,
+     "11": 2,
+     "12": 5,
+     "2026": 4,
+     "22": 1,
+     "30": 1,
+     "32": 1,
+     "4": 2,
+     "5": 1,
+     "51": 1
+    }
+   },
+   "C04": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "11": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "32": 1,
+     "51": 1
+    }
+   },
+   "C05": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0": 1,
+     "0.5": 1,
+     "11": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "32": 1,
+     "4": 1,
+     "51": 1
+    }
+   },
+   "C06": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0": 1,
+     "0.5": 1,
+     "11": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "3": 1,
+     "32": 1,
+     "51": 1
+    }
+   },
+   "C07": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "11": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "32": 1,
+     "51": 1
+    }
+   },
+   "C08": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "11": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "32": 1,
+     "51": 1
+    }
+   },
+   "C09": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "11": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "32": 1,
+     "51": 1
+    }
+   }
+  }
+ },
+ "long_body_lines": {
+  "new_lines_over_120": [
+   "The rulings of 2026-12-04, 2026-12-05, 2026-12-08, 2026-12-10 and 2026-12-11 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z, 2026-12-10T22:53:54Z and 2026-12-11T22:32:51Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt`, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` (its items Q1 to Q6 and S1 to S10, labels distinct from the plan's Part 13 questions and from PR-5.2's grades S1 to S5), with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`, and in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt` (its items R1 to R4 and A1 to A5, labels distinct from the rulings R1 to R12 of 2026-12-08T04:30:09Z)."
+  ],
+  "v1_3_body_lines_over_120": 61
+ },
+ "plan": {
+  "changes": 5,
+  "inversion_gives_v0_9": true,
+  "applied_sha256": "a1804454a8bc1c152b5bc40d14aae361af17ecab41c591914098eb50a51eccf6"
+ },
+ "diff_added_lines": 19,
+ "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]"
+}

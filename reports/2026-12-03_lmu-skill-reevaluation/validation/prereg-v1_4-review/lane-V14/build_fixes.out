@@ -1,0 +1,40 @@
+fixes: 11
+  V14-1a                 prereg          occurs 1, in other targets 0, overlap False: APPLIED
+  V14-4                  prereg          occurs 1, in other targets 0, overlap False: APPLIED
+  V14-1b                 log_row         occurs 1, in other targets 0, overlap False: APPLIED
+  V14-1c                 log_row         occurs 1, in other targets 0, overlap False: APPLIED
+  V14-3                  log_row         occurs 1, in other targets 0, overlap False: APPLIED
+  V14-7                  log_row         occurs 1, in other targets 0, overlap False: APPLIED
+  V14-1d+V14-5           plan            occurs 1, in other targets 0, overlap False: APPLIED
+  V14-2                  plan            occurs 1, in other targets 0, overlap False: APPLIED
+  V14-1e+V14-4+V14-8     changes         occurs 1, in other targets 0, overlap False: APPLIED
+  V14-6a                 note_pin_edits  occurs 1, in other targets 0, overlap False: APPLIED
+  V14-6b                 note_pin_edits  occurs 1, in other targets 0, overlap False: APPLIED
+inversion gives every target back: True
+  edit_scripts: no fix, no copy (unchanged 9c778dd51cac95f17e7f3e0d8974e3f62f7f2b0c6fac0740074c6267c7b3b07e)
+  version_mentions: no fix, no copy (unchanged df78da9081eb667aff82d27ba19b49444d1a695b4294a5faf228b28faade1205)
+patched_preregistration_phase1_v1_4.md sha256 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed
+patched_plan_v0_10.md sha256 8d8177a61381563de83e77335929b0def2f9e0cdc3e7ed79ccdebf9ca90d532e
+patched_log_row.txt sha256 3adf6499550a65c9aea377f4d68e12ace1b07789c68c3f229acde2e3a46373ab
+patched_CHANGES.md sha256 beec3cb87afe5a18db05ff17cf876f3a598900fdb8960877529a9665a2eab46c
+patched_note_pin_edits.py sha256 a3829467a21079aa9ac41bad045147d7cffa133e50d1fcbde7ec6c4e241bf2a8
+patched v1.4: 1073 lines; 20 added lines; body lines over 120 characters: 0
+  patched plan list P01: old occurs 1 in the plan as it stands
+  patched plan list P02: old occurs 1 in the plan as it stands
+  patched plan list P03: old occurs 1 in the plan as it stands
+  patched plan list P04: old occurs 1 in the plan as it stands
+  patched plan list P05: old occurs 1 in the plan as it stands
+patched_plan_v0_10_APPLIED.md sha256 8e1effd4aa0b0b37afd04465e91f111f90671082c9872e964886460d681a0193; plan-list prose lines over 120 (outside Why/code): [170, 254, 190, 135, 125, 121, 125, 134, 121]
+  patched note_pin_edits L2: old occurs 1: '`44c845a98b86a7ff279d89173fb42f52d7bd7c84e80212467e4f25f7914634e4`'
+  patched note_pin_edits L2: old occurs 1: '`acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07`'
+  patched note_pin_edits L2: old occurs 1: '`e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0`'
+  patched note_pin_edits L2: old occurs 1: '`99455dc0cce70cfab17a7d69bd4a9ef5d3b746ce7bcacacc7eba0103fc8815fb`'
+  patched note_pin_edits L2: old occurs 1: '**Status**: v0.5, part A after its result review:'
+  patched note_pin_edits L2: old occurs 1: "and v0.5 that they moved to its v1.3, which carries the Overtoad's rul"
+  patched note_pin_edits L2: old occurs 1: "and v1.3 replaces v1.2 there in the pull request that lands this note'"
+  patched note_pin_edits L2: old occurs 1: 'when its v1.2 landed (v0.4) and when its v1.3 landed (v0.5), as PR-0.3'
+  patched note_pin_edits L2: old occurs 1: 'before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` befo'
+    L2 result: ...es v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`), and v1.4 replaces v1.3 there in the pull request that lands this note's v0.6 (v1.3 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/pr...
+    L2 result: ...al_l2_claims.py`, `2026-12-04_lmu_reeval_l2_ocr.py` and `2026-12-04_lmu_reeval_l2_repro_check.py`, previously `6f75a1db`, `8d28b252`, `636baf7d` and `4495decd` before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2, `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 and `44c845a9`, `acd10e5a`, `e3e974a6` and `99455dc0` before v1.4 (sha256, first 8 hex), now as the table gives them, in only the lines that name or check the pre-registration's version (the s...
+  patched note_pin_edits L3: old occurs 1: '(sha256 `28e3094f...8dd619` since its pre-registration constants and t'
+  patched note_pin_edits L3: old occurs 1: "v1.2's until 2026-12-11, v1.3's since)"

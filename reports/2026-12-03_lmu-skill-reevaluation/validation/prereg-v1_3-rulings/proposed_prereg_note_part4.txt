@@ -1,0 +1,77 @@
+part 4, 2026-12-10 (P4-A; written into reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part4.md at
+2026-12-10T14:58:07Z, before any part-4 grade, build or screening change, except where an item says otherwise)
+==================================================================================================================
+Pre-registration v1.2 binds (sha256 0058f770...). Part 4 changes no rule. Where v1.2's text left a choice, the part-4
+protocol fixed it before applying it; each is listed here as a candidate clarification for a later version, with what
+it moves (counts only). None is needed before a PES value or an E5 verdict except where stated.
+ (p4-a) PR-5.6, "bearing on E5 or PES": a forecast of a future price (or price level, a high or a low over a window) of
+     an equity whose current price is known is read as a forecast of its return, whatever the loss it is scored by
+     (P4-5 (a) 4). It is the conservative reading for the stopping rule (it can only make the rule harder to meet). It
+     decides wang2024lmu (round 1; its target is the next 20 days' high and low prices), shuvo2026mamba, swamy2026frontier
+     and liang2026priceseer. Candidate text for PR-5.6: "an equity return target (a stock's, a portfolio's or an
+     index's return, its direction, or its price at a future date)".
+ (p4-b) PR-5.6 with PR-2.2: an intraday horizon converts to sessions at the market's regular session (390 minutes in
+     the US), so a quarter session (the factor-4 bound below h 1) is 97.5 minutes; hourly and one-minute return
+     forecasts do not bear (wan2026collapse, kadiyala2025mamba). Candidate text: "H in sessions, an intraday horizon
+     divided by the market's regular session length".
+ (p4-c) PR-5.6 with P3-8, "a record belongs to the round of the query that first found it": part 4 reads "found" as
+     "returned", the earliest round query by logged UTC, so a record first returned (and excluded or coded) by an
+     earlier round's query and kept only later is counted in the earlier round. It moves records into round 1 (round 1's
+     kept-never-sought count is no longer 0) and makes every never-sought key fall in exactly one round, which the
+     result review's C3-12 asked for. Candidate text for P3-8: "the round of the earliest round query that returned it".
+ (p4-d) PR-5.6 with P3-8, the seeds of a round: every eligible addition of round n is a seed of round n + 1 in both
+     directions (a review or survey backward only, P3-7), whatever its RQ, and a part-4 addition to rounds 1 to 3 adds
+     seeds to the following round. Part 3's own lists named only the seeds its forks planned (26 of round 3's), so the
+     uniform count of round 3's seeds not run is larger (the build's `seeds_not_run`). Candidate text for P3-8: "round n
+     + 1 snowballs from every source cataloged from round n's records".
+ (p4-e) PR-5.6, "complete within its stated keyword filters": a forward set's citers screened are counted as distinct
+     OpenAlex ids among its pages' decisions (pages overlap with an earlier most-cited first page; the build's duplicate
+     detection also merges a citer with its duplicates elsewhere, which would undercount). With it, Welch and Goyal's and
+     Campbell and Thompson's sets count every matching citer screened (1,622 and 1,211), and the in-filter unscreened
+     counts reproduce the result review's C3-6 exactly (476, 900, 249) before part 4's paging.
+ (p4-f) PR-2.2, ruling R4: "the same standing" is read in the build's terms (P4-1): a value, an (O1) bound or neither,
+     and a headline or not; kind separates nothing (every mapped value is of fitted kind). H is the cataloged
+     horizon_sessions. R4 moves no cell's state on part 3's catalog; it changes the counted effect at h 42 (Martin, Martin
+     and Wagner, Chen et al., Rapach, Ringgenberg and Zhou, and two ineligible sources) and h 63 (Martin), and PR-5.4's
+     counted value at h 42 (Martin and Wagner's 91-day R2).
+ (p4-g) PR-2.2, ruling R5: an odd count, or a median of R2 values against the historical mean (identity mapping), takes
+     the same value either way; R5 moves exactly three catalog values (upa-median2-ic-d, bl-median6-hr-d,
+     pal-med4-hitp0-1d), none of them a counted eligible value. A median over an even number of specifications whose
+     per-specification statistics are not recorded stops the build (P4-2).
+ (p4-h) PR-5.6, a source that reports an out-of-sample evaluation on assets whose classes it does not state: part 4 reads
+     it as not shown to bear (bulut2026: simulated return processes, and a 56-asset panel whose assets the fetched text
+     does not name), so the uniform function marks 16 of round 3's 17 additions where P3-S2's own flag marked 17.
+     Candidate text: "an equity return target shown by the source".
+ (post hoc, PR-0.5) Two implementation corrections of the build were made after part 4's first trial build had been read
+     (2026-12-10, about 15:18Z), each to match the protocol's text, which did not change: (p4-e) the first trial counted a
+     forward set's screened citers as merged records rather than as the set's pages deduplicated (P4-5 (h)), which left
+     63 and 33 of Welch and Goyal's and Campbell and Thompson's matching citers "unscreened"; and a logged forward query
+     that returned no citer was counted as an unscreened query. Neither changes a rule; both are recorded in the build's
+     header and in the L1 note's Part 1.3.
+ (p4-i, POST HOC: raised by P4-X during the work, 2026-12-10, after records had been read) PR-5.1 and P4-5 (a) 4, a fixed
+     rule: whether a trading rule or sort whose parameters were fixed before the data (a published rule, standard
+     parameters, no estimation) evaluated over a sample is its own out-of-sample evaluation. P4-5 (a) 4 lists held-out,
+     walk-forward, rolling and expanding designs and names no fixed rule. Part 4's forks read it both ways: P4-X
+     cataloged the January barometer (p4x_oaw7222072057, a rule known decades before its 2001-2025 test) as out of
+     sample, and excluded the Ichimoku rule on ten energy stocks (oaw3123613927) and a momentum-trend grid
+     (oaw7164999578) as whole-sample backtests (FT-NOOOS), leaving oaw3027969370 not assessed. Candidate text: "a rule
+     fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an
+     out-of-sample evaluation" (then the two exclusions are re-coded and cataloged); or its negation (then the barometer
+     is excluded). Either way, no PES cell or PR-5.4 row moves (none of the three has a passing class-0 or class-1
+     value).
+ (p4-j, POST HOC: raised by P4-X) the full-text code for a horizon the source never states: part 4's forks coded six
+     records FT-HORIZON (oaw7223175298, oaw7220389750, oaw7143280918, oaw4410885507, oaw4413866808, oaw4404149230), a code
+     that, like E-HORIZON, means a horizon outside every grid horizon's factor-4 tolerance. An unstated horizon is not
+     that. Candidate: catalog such a source with claims only and oos_equity_return {value true, horizons []}, which P4-5
+     (a) reads as not bearing (no horizon shown within tolerance), so the stopping rule's count does not move; PRISMA's
+     exclusions fall by six and its catalog grows by six.
+ (post hoc, PR-0.5, after the forks had reported, about 17:52Z) Two more corrections of the build, each raised by
+     P4-K's SUMMARY; neither changes a rule. (1) P4-5 (g) now places part 4's additions as it places the never-sought
+     keys: in the round of the earliest round query that returned a record kept under the addition's key, the stem's
+     round (each fork's reading of P4-5 (b), "the query that first found the record"; P4-K read it as the earliest
+     round query that kept it) being used only where no kept decision carries the key. Ten of part 4's 240 additions
+     differ, each listed in prisma.json's stopping_rule.additions_round_check (two had no stem round). Candidate text
+     for P3-8: "an addition belongs to the round of the earliest round query that returned the record it was
+     cataloged from". (2) Twelve pairs of keys under which one report was kept twice (P4-K's same-title sweep) are
+     read as one (the build's KEPT_KEY_ALIASES); round 2's kept-never-sought count falls from 1,401 to 1,392. Neither
+     moves a PES cell or a PR-5.4 row, and PR-5.6's state is NOT MET either way.

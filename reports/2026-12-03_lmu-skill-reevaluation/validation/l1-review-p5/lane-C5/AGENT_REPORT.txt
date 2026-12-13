@@ -1,0 +1,21 @@
+Lane C5, L1 part 5 result review. Files in tmp/reeval-l1-review-p5/lane-C5/: findings.txt, fixes.json (11 verified span fixes), the scripts and outputs cited. Delivered files: 17/17 sha256 OK at start and end.
+
+Counts: BLOCKER 0, MAJOR 2, MINOR 7, NIT 2.
+
+Re-derived with my own code from v1.3's text, raw coding only:
+- All 24 PES cell states, source by source, and PR-5.4's 8 rows: matched.
+- Part 4's as-edited counts; step 1 moving nothing: matched.
+- Triage classes, rule-decision counts, audit redraw, S10 arithmetic, step-1 gate: matched.
+- No PES value, cross-source median, SESOI comparison or E5 verdict anywhere.
+
+Findings:
+- C5-1 MAJOR: an index's own past (S&P 500 technical indicators, SOX ARMA) is coded own-ticker, against protocol.md section 1 ("a stock's own past") and parts 2 to 4. Read that way, own-ticker h 21, 42 and 63 are UNDETERMINED (2, 2): 21 of 24 cells, not 24.
+- C5-2 MAJOR: P5-S coded 2,735 titles E-TOPIC unread, by keyword rules fixed in no protocol and changed after titles were read. Not title screening under PR-5.6; the limit omits all 2,673 records (rounds 2 to 4: 548, 1,993, 132).
+- C5-3, C5-4 MINOR: S10 counts taken days after their queries are called "exact"; round totals count two seed works twice (round 1: 7,379, not 7,657; round 2: 31,969, not 37,098).
+- C5-5 MINOR: the limit omits 21 retrieved but unassessed reports and per-round not-retrieved counts.
+- C5-6 MINOR: nine hit rates stay mapped with an always-up p0 that Q2 excludes.
+- C5-7 MINOR: the momentum grid bears though its parameters are withheld.
+- C5-8 MINOR: build line 505 labels every bearing flag "v1.2".
+- C5-9 MINOR: the rounds-2-to-4 seeds ran from T0 while higher-priority work stayed unfinished; unstated.
+
+Verdict: yes-with-fixes (C5-1 and C5-2 before L5 uses the counts).

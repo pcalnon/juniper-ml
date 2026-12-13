@@ -2350,6 +2350,27 @@ def test_run_directories_never_collide(scratch: Path, monkeypatch: pytest.Monkey
     assert rt.last_summary(scratch / "logs") is None
 
 
+def test_a_two_digit_collision_suffix_is_newer_than_a_one_digit_one(scratch: Path) -> None:
+    """Name order ranks ``-10`` before ``-9``, so ``--failed`` would replay the older run and report nothing failed."""
+    root = scratch / "logs"
+    root.mkdir()
+    stamp = "20260102T000000Z"
+    older = "20260101T000000Z-99"
+    written = {}
+    for name, which in ((older, "yesterday"), (stamp, "base"), (f"{stamp}-2", "two"), (f"{stamp}-9", "nine"), (f"{stamp}-10", "ten")):
+        path = root / name
+        path.mkdir()
+        summary = {"which": which, "jobs": [{"status": "FAIL", "lane": "unit", "id": which, "duration_s": 1.0, "select": [which]}]}
+        (path / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+        written[which] = path
+    assert [path.name for path in rt.run_dirs(root)] == [older, stamp, f"{stamp}-2", f"{stamp}-9", f"{stamp}-10"]
+    found = rt.last_summary(root)
+    assert found is not None and found[0] == written["ten"] and found[1]["which"] == "ten"
+    (written["ten"] / "summary.json").write_text("{not json", encoding="utf-8")
+    found = rt.last_summary(root)
+    assert found is not None and found[0] == written["nine"] and found[1]["which"] == "nine"
+
+
 def test_a_checkout_that_is_a_linked_worktree_logs_under_its_primary(ml: Repo) -> None:
     needs_git()
     ml.git("init", "-q", "-b", "main")

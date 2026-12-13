@@ -7,8 +7,9 @@ Author: Paul Calnon (authored via Claude Code)
 Created: 2026-11-29
 Status: permanent utility
 Related: util/git_hooks/prepare-commit-msg and util/git_hooks/pre-rebase (the hooks ``guard`` installs);
-         tests/test_local_main_sync.py; notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md
-         (the incident this answers, and its root causes); docs/REFERENCE.md § Utility Script Reference
+         tests/test_local_main_sync.py and the other tests/test_local_main_*.py suites;
+         notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md (the incident this answers, and
+         its root causes); docs/REFERENCE.md § Utility Script Reference
 
 Why this exists
 ---------------
@@ -22,15 +23,60 @@ word, and the rebase had dropped the reverted commit as already upstream while k
 Subcommands
 -----------
 ``status`` (the default) is read-only. It fetches origin's main (``--no-fetch`` skips that) and says whether local
-main is level with origin/main, behind it (a fast-forward levels it) or holding commits of its own. It lists each
-local-only commit, shows what pushing local main would do to origin/main's files, naming the upstream commit that
-last changed each one, and reports whether the guard is installed.
+main is level with origin/main, behind it (a fast-forward levels it) or holding commits of its own. Its first line
+says where main is checked out, from the same registry scan ``repair`` uses (below); it never runs git in a
+registered directory that is not there. The DIVERGED line counts every local-only commit. The list shows at most
+``LIST_LIMIT`` (40): ``git log --max-count`` returns the newest, and the tool reverses that window so the subjects
+read oldest first. One past the cap prints ``... N older commit(s) not shown`` above the list and omits the oldest
+subjects. At exactly 40 every subject is listed and that line is absent. What landing the local commits would do
+to origin/main's files is the net of every local-only commit, so a subject the list hides still counts in it, and
+it names the upstream commit that last changed each file. It also reports whether the guard is installed.
 
 ``repair`` levels local main with origin/main. When main holds local-only commits it first keeps them on a new
 branch, ``backup/main-<UTC time>``, then runs ``git reset --keep origin/main`` in the checkout that has main
 checked out (``git update-ref`` when none has). ``--keep`` leaves untracked files and edits to files the reset does
 not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way. When main is only
 behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and changes nothing.
+
+It moves main only where it can show where main is checked out. Otherwise it refuses before any backup or plan
+and changes nothing; all but the ``could not be ruled out``, two-holder and main-worktree refusals say how to
+recover:
+
+- Every git command it runs drops GIT_DIR, GIT_WORK_TREE, GIT_COMMON_DIR, GIT_INDEX_FILE, GIT_OBJECT_DIRECTORY,
+  GIT_ALTERNATE_OBJECT_DIRECTORIES, GIT_IMPLICIT_WORK_TREE and GIT_PREFIX from its environment. ``--repo`` alone
+  names the repository, so an inherited GIT_DIR cannot aim a reset or merge at another checkout. Each also runs
+  with ``maintenance.auto=false`` and ``gc.auto=0``: from git 2.54 the automatic maintenance that a fetch or a
+  merge starts prunes worktree registrations, the very ones the refusals below say not to prune, so ``status``
+  and a dry run would not be read-only.
+- A missing origin/main (exit 2), a missing local main and a level one (both exit 0) end the run before any of the
+  checks below, so a repair with nothing to move never refuses.
+- It reads the worktree registry itself, not ``git worktree list``, which shows a worktree rebasing main as
+  detached and omits one whose gitdir file is missing, empty or unreadable. The common dir (the main worktree,
+  unless the repository is bare) and each ``worktrees/<id>`` holds main when its ``HEAD`` is a symbolic ref to
+  ``refs/heads/main`` (a ``ref:`` line, or a symlink naming ``refs/heads/main``, which ``core.preferSymlinkRefs``
+  writes and git reads as the same thing), or its ``rebase-merge/head-name`` or ``rebase-apply/head-name`` is
+  ``refs/heads/main``, exactly (``refs/heads/mainline`` is not main). A missing ``HEAD`` or ``head-name`` holds
+  nothing. One that cannot be read or decoded, or a registry that cannot be listed, refuses: absence of proof is
+  not proof. So does a repository whose refs are not stored as files (``git rev-parse --show-ref-format``),
+  because its HEAD files do not name the branch a worktree has checked out.
+- No worktree holds main: ``git update-ref``, checked against main's old value. More than one: refused.
+- One holds it. Refused, in this order: while main is being rebased there; while its gitdir file is missing,
+  empty, blank or unreadable (its directory is unknown); while a merge, cherry-pick, revert, rebase or bisect is
+  in progress there; while its registered path is not a directory (moved, deleted, or a file there); and unless
+  git, started in that directory, uses that worktree's git dir, that directory as its work tree and
+  ``refs/heads/main`` as HEAD. A reset or merge anywhere else could move another branch, or another repository's.
+  ``git worktree list`` places a main worktree whose git dir is not ``<work tree>/.git`` (a submodule's) at that git
+  dir; there the work tree may be the one git reports (``core.worktree``), and the git dir and HEAD must match.
+  Then an ahead main is reset there and an only-behind one fast-forwarded (``git merge --ff-only``).
+
+A moved worktree is registered again by ``git worktree repair`` run in its new location. A deleted checkout of
+main is refused until its registration is gone (the Overtoad's ruling S23-Q4): ``git worktree remove <path>``
+when nothing is at the path (``git worktree unlock <path>`` first when it is locked, since remove refuses a
+locked one), otherwise deleting its admin directory, ``<common dir>/worktrees/<id>``, which the refusal names;
+``repair`` then levels main with ``update-ref``. Either, for a moved worktree, deletes the admin directory that
+checkout still uses, and it stops being a repository. ``git worktree prune`` is never advised: it deletes the
+admin directory of every unlocked registration whose ``.git`` it cannot find, every worktree moved with ``mv``
+and not repaired included.
 
 ``guard`` installs the two hooks in ``util/git_hooks/`` into the repository's hooks directory (``core.hooksPath``
 when that is set) and sets ``branch.main.rebase=false`` and ``branch.main.mergeoptions=--ff-only``, so that ``git
@@ -49,6 +95,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import os
+import stat
 import subprocess
 import sys
 from collections.abc import Callable
@@ -65,6 +112,16 @@ HOOK_NAMES = ("prepare-commit-msg", "pre-rebase")
 MARKER = b"juniper-local-main-guard"
 GUARD_CONFIG = (("branch.main.rebase", "false"), ("branch.main.mergeoptions", "--ff-only"))
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG")
+REBASE_DIRS = ("rebase-merge", "rebase-apply")
+# Inherited, each of these names one repository, work tree, index or object store for every git command the tool
+# runs, so a reset or merge in the checkout that has main would act on another checkout. --repo alone names it.
+LOCATION_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_IMPLICIT_WORK_TREE", "GIT_PREFIX")
+# From git 2.54 a fetch or a merge starts automatic maintenance (`git maintenance run --auto`), whose worktree-prune
+# task deletes the registration of a worktree whose gitdir file is empty, or whose directory is gone and whose admin
+# index is older than gc.worktreePruneExpire (three months): the checkouts the refusals below say not to prune. git
+# before 2.29 (no `git maintenance`) ran `git gc --auto` from those commands instead, and gc prunes worktrees too.
+# Every command the tool runs turns both off, so its own fetch and fast-forward never prune.
+NO_AUTO_MAINTENANCE = ("-c", "maintenance.auto=false", "-c", "gc.auto=0")
 LIST_LIMIT = 40
 TOOL = "python3 util/local_main_sync.py"
 
@@ -85,13 +142,16 @@ class GitError(Exception):
 
 
 class Git:
-    """Runs git in one directory, inheriting the caller's environment (its signing, hooks and remotes)."""
+    """Runs git in one directory, inheriting the caller's environment (its signing, hooks and remotes) except the
+    variables in LOCATION_ENV, which would name a repository other than the one ``--repo`` names, and with automatic
+    maintenance off (NO_AUTO_MAINTENANCE)."""
 
     def __init__(self, cwd: Path) -> None:
         self.cwd = cwd
 
     def run(self, *args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
-        proc = subprocess.run(["git", *args], cwd=cwd or self.cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        env = {key: value for key, value in os.environ.items() if key not in LOCATION_ENV}
+        proc = subprocess.run(["git", *NO_AUTO_MAINTENANCE, *args], cwd=cwd or self.cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if check and proc.returncode != 0:
             words = (proc.stderr or proc.stdout).strip()
             raise GitError(f"`git {' '.join(args)}` failed (exit {proc.returncode}): {words}")
@@ -126,10 +186,24 @@ class FileEffect:
 
 
 @dataclass
+class Where:
+    """Where main is checked out, from one read-only scan of the worktree registry.
+
+    ``words`` is how the first line of ``status`` and ``repair`` puts it. ``refusal`` is what ``repair`` prints instead
+    of moving main (None: it may move it). ``checkout`` is the directory a reset or merge runs in, set only when there
+    is no refusal; None then means no worktree holds main, so ``update-ref`` moves it.
+    """
+
+    words: str
+    refusal: str | None = None
+    checkout: Path | None = None
+
+
+@dataclass
 class Snapshot:
     local: str | None
     remote: str | None
-    checkout: Path | None
+    where: Where
     fetched: bool
     ahead: int = 0
     behind: int = 0
@@ -138,21 +212,276 @@ class Snapshot:
     merged: bool = True  # effects come from a merge of the two (False: a plain comparison of their trees)
 
 
-def main_checkout(git: Git) -> Path | None:
-    """The worktree that has main checked out, if any (git lets only one)."""
-    path: Path | None = None
-    for line in git.out("worktree", "list", "--porcelain").splitlines():
-        if line.startswith("worktree "):
-            path = Path(line[len("worktree ") :])
-        elif line == f"branch {LOCAL_REF}":
-            return path
-    return None
+# --- where main is checked out -----------------------------------------------------------------------------------
+
+
+class Unprovable(Exception):
+    """A part of the registry could not be read, so a checkout or rebase of main could not be ruled out."""
+
+
+@dataclass
+class Holder:
+    """A worktree whose registry entry holds main: its HEAD names main, or main is being rebased there."""
+
+    admin: Path  # its own git dir: the common dir for the main worktree, <common>/worktrees/<id> for a linked one
+    main_worktree: bool
+    rebase: str | None  # "rebase-merge" or "rebase-apply" while main is being rebased there
+
+
+def read_registry_file(path: Path) -> str | None:
+    """The file's text, or None when there is no such file. Any other failure refuses: absence of proof is not proof."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeDecodeError) as exc:
+        raise Unprovable(f"{path} could not be read ({type(exc).__name__})") from exc
+
+
+def kind(path: Path) -> str | None:
+    """``"dir"``, ``"other"`` or None when nothing is there, from one ``stat`` that follows links. Any other failure
+    refuses, such as a directory that cannot be searched: Python 3.12's and 3.13's ``Path.is_dir`` raise it, 3.14's
+    reads it as False, and neither is proof."""
+    try:
+        mode = path.stat().st_mode
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except OSError as exc:
+        raise Unprovable(f"{path} could not be read ({type(exc).__name__})") from exc
+    return "dir" if stat.S_ISDIR(mode) else "other"
+
+
+def holds_main(admin: Path) -> tuple[bool, str | None]:
+    """Whether a worktree's own git dir holds main, and the rebase directory when that hold is a rebase of main.
+
+    A rebase detaches HEAD and keeps the branch it is rebasing in ``head-name``; a checkout keeps it in HEAD, which
+    git reads as ``ref:`` followed by the ref, or as the target of a symlink that names a ref under ``refs/`` (what
+    ``core.preferSymlinkRefs=true`` writes). Reading through that link gives main's commit, or nothing when main is
+    packed or the link is relative to a linked worktree's admin dir. Both must be exactly main:
+    ``refs/heads/mainline`` is another branch.
+    """
+    for name in REBASE_DIRS:
+        if kind(admin / name) == "dir":
+            named = read_registry_file(admin / name / "head-name")
+            if named is not None and named.strip() == LOCAL_REF:
+                return True, name
+    head_file = admin / "HEAD"
+    if os.path.islink(head_file):
+        try:
+            target = os.readlink(head_file)
+        except OSError as exc:
+            raise Unprovable(f"{head_file} could not be read ({type(exc).__name__})") from exc
+        if target == LOCAL_REF:
+            return True, None
+    head = read_registry_file(head_file)
+    return head is not None and head.startswith("ref:") and head[len("ref:") :].strip() == LOCAL_REF, None
+
+
+def find_holders(git: Git) -> tuple[list[Holder], Path | None]:
+    """Every worktree that holds main, read from the registry, and the main worktree's directory (None when bare).
+
+    ``git worktree list`` shows a worktree that is rebasing main as detached, and omits one whose gitdir file is
+    missing, empty or unreadable. Neither stops that worktree holding main, so this reads each one's own files.
+    """
+    # git reads extensions.refStorage from the repository's own config only, so `git config --get`, which also reads
+    # the global config, GIT_CONFIG_COUNT and GIT_CONFIG, can disagree with it either way. A git before 2.44 echoes
+    # the option back; reftable came in 2.45, so that git reads files.
+    storage = git.out("rev-parse", "--show-ref-format")
+    if storage == "--show-ref-format":
+        storage = "files"
+    if storage != "files":
+        raise Unprovable(f"this repository stores its refs as {storage} (extensions.refStorage), whose worktree HEAD files do not name the branch checked out there")
+    common = Path(git.out("rev-parse", "--path-format=absolute", "--git-common-dir"))
+    first = git.out("worktree", "list", "--porcelain").split("\n\n", 1)[0].splitlines()
+    if not first or not first[0].startswith("worktree "):
+        raise Unprovable("`git worktree list --porcelain` did not name the main worktree")
+    main_path = None if "bare" in first else Path(first[0][len("worktree ") :])
+    holders: list[Holder] = []
+    if main_path is not None:
+        held, rebase = holds_main(common)
+        if held:
+            holders.append(Holder(admin=common, main_worktree=True, rebase=rebase))
+    registry = common / "worktrees"
+    try:
+        children = sorted(registry.iterdir()) if registry.is_dir() else []
+    except OSError as exc:
+        raise Unprovable(f"the worktree registry {registry} could not be listed ({type(exc).__name__})") from exc
+    for admin in children:
+        if kind(admin) == "dir":
+            held, rebase = holds_main(admin)
+            if held:
+                holders.append(Holder(admin=admin, main_worktree=False, rebase=rebase))
+    return holders, main_path
+
+
+def registration(holder: Holder, main_path: Path | None) -> tuple[Path | None, str]:
+    """The directory a worktree is registered at, or None and what is wrong with its gitdir file.
+
+    A linked worktree's gitdir file names its ``.git``; under ``extensions.relativeWorktrees`` (git 2.48 and later)
+    that path is relative to the admin dir. Unprovable when the file exists but cannot be read or decoded.
+    """
+    if holder.main_worktree:
+        return main_path, ""
+    raw = read_registry_file(holder.admin / "gitdir")
+    if raw is None:
+        return None, "missing"
+    if not raw.strip():
+        return None, "empty" if not raw else "blank"
+    dotgit = Path(raw.strip())
+    if not dotgit.is_absolute():
+        dotgit = holder.admin / dotgit
+    return Path(os.path.normpath(dotgit)).parent, ""
+
+
+def same_file(left: str | Path, right: str | Path) -> bool:
+    try:
+        return os.path.samefile(left, right)
+    except OSError:
+        return False
+
+
+def identity_problem(git: Git, admin: Path, path: Path, at_git_dir: bool = False) -> tuple[str | None, Path | None]:
+    """(None, its work tree) when git, started in ``path``, works on the worktree whose own git dir is ``admin``; else
+    (what git there uses instead, None).
+
+    From a directory whose ``.git`` is gone or empty git walks up into an enclosing checkout; it follows a gitfile or
+    a ``.git`` symlink to any git dir; another clone answers just as readily. So the git dir must be the registered
+    one, the work tree must be this directory, and HEAD must be main. ``at_git_dir``: ``path`` is the main worktree's
+    own git dir, where ``git worktree list`` places a main worktree whose git dir is not ``<work tree>/.git`` (a
+    submodule's). There the work tree is the one git reports (``core.worktree``); the git dir and HEAD must match.
+    """
+    try:
+        proc = git.run("rev-parse", "--path-format=absolute", "--absolute-git-dir", "--show-toplevel", cwd=path, check=False)
+    except OSError as exc:
+        return f"git cannot start there: {type(exc).__name__}", None
+    lines = proc.stdout.splitlines()
+    if proc.returncode != 0 or len(lines) != 2:
+        words = (proc.stderr or proc.stdout).strip().splitlines()
+        return f"git fails there: {words[0] if words else f'exit {proc.returncode}'}", None
+    gitdir, top = lines
+    if not same_file(gitdir, admin):
+        return f"git there uses the git dir {gitdir}", None
+    if not at_git_dir and not same_file(top, path):
+        return f"git there uses the work tree {top}", None
+    head = git.run("symbolic-ref", "--quiet", "HEAD", cwd=path, check=False).stdout.strip()
+    if head != LOCAL_REF:
+        return f"HEAD there is {head or 'detached'}", None
+    return None, Path(top)
+
+
+def operations_in_progress(admin: Path) -> list[str]:
+    """The operations under way in a worktree, by the markers git keeps in its own git dir."""
+    return [name for name in IN_PROGRESS if (admin / name).exists()]
+
+
+def locate(git: Git) -> Where:
+    """Where main is checked out, and whether ``repair`` may move it. The checks run in a fixed order, so each layout
+    gets one refusal: a rebase of main, then a registration with no readable directory, then an operation in
+    progress (named by the admin dir when the registered path is wrong), then a directory that is not there, then a
+    directory that is not that worktree."""
+    nothing = "Nothing was changed."
+    try:
+        holders, main_path = find_holders(git)
+    except Unprovable as exc:
+        return Where(words=f"could not be determined: {exc}", refusal=f"REFUSED: {exc}, so a checkout or rebase of main could not be ruled out. {nothing}")
+    if not holders:
+        return Where(words="not checked out in any worktree")
+    if len(holders) > 1:
+        admins = ", ".join(str(h.admin) for h in holders)
+        return Where(words=f"held by more than one worktree: {admins}", refusal=f"REFUSED: more than one worktree holds main ({admins}). {nothing}")
+    holder = holders[0]
+    try:
+        path, state = registration(holder, main_path)
+        unreadable = None
+    except Unprovable as exc:
+        path, state, unreadable = None, "", exc
+    if holder.rebase:
+        where = path or f"the worktree registered in {holder.admin}"
+        return Where(
+            words=f"rebase of main in progress in {where} ({holder.rebase})",
+            refusal=f"REFUSED: a rebase of main is in progress in {where} ({holder.rebase}). Finish it (`git rebase --continue`) or abort it (`git rebase --abort`) there, then re-run. {nothing}",
+        )
+    if unreadable is not None:
+        return Where(words=f"checked out by the worktree registered in {holder.admin}, whose gitdir file could not be read", refusal=f"REFUSED: {unreadable}, so a checkout or rebase of main could not be ruled out. {nothing}")
+    if path is None:
+        omitted = "`git worktree list` omits it and its directory is unknown"
+        said = {"missing": ("is missing", omitted), "empty": ("is empty", omitted), "blank": ("holds only whitespace", "its directory is unknown")}[state]
+        return Where(
+            words=f"checked out by the worktree registered in {holder.admin}, whose gitdir file {said[0]}",
+            refusal=(
+                f"REFUSED: main is checked out by the worktree registered in {holder.admin}, but its gitdir file {said[0]}, so {said[1]}. "
+                "Moving main would leave that checkout's index as a staged revert of origin/main. "
+                f"Run `git worktree repair` inside that checkout (or restore {holder.admin / 'gitdir'}), then re-run. "
+                f"Do not `git worktree prune` it: that deletes its admin directory. {nothing}"
+            ),
+        )
+    busy = operations_in_progress(holder.admin)
+
+    def in_progress(where: str | Path) -> str | None:
+        return f"REFUSED: {where} has an operation in progress ({', '.join(busy)}). Finish or abort it, then re-run. {nothing}" if busy else None
+
+    # The operation is in that worktree, which is not at its registered path: name it by its admin dir instead.
+    registered = f"the worktree registered in {holder.admin}"
+    # git worktree repair and remove act on linked worktrees only.
+    linked = not holder.main_worktree
+
+    def recovery(moved: str, deleted: str, occupied: bool) -> str:
+        """A linked holder's recovery when its registered path is not that checkout (the Overtoad's ruling S23-Q4,
+        2026-12-12: name one registration, never prune). ``git worktree remove`` drops the registration only while
+        nothing is at the path, a dangling link included, and refuses a locked one until ``git worktree unlock``;
+        otherwise the registration is its admin dir. For a moved worktree either deletes the admin dir it still uses.
+        ``git worktree prune`` also deletes that of every other unlocked worktree moved with mv and not repaired."""
+        if not linked:
+            return ""
+        if occupied:
+            step = f"delete its registration, the directory {holder.admin}, then re-run (`git worktree remove` refuses while something is at {path})"
+        elif os.path.exists(holder.admin / "locked"):
+            step = f"`git worktree unlock {path}` (its registration is locked, and `git worktree remove` refuses a locked one), then `git worktree remove {path}`, then re-run"
+        else:
+            step = f"`git worktree remove {path}`, then re-run"
+        return (
+            f"If you moved {moved}, run `git worktree repair` in its new location (or move it back), then re-run. {deleted} {step}. "
+            "Never remove the registration of a worktree you moved: the moved checkout still uses that admin directory and stops being a repository. "
+            "Do not use `git worktree prune`: it also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired. "
+        )
+
+    try:
+        what = kind(path)
+    except Unprovable as exc:
+        return Where(words=f"could not be determined: {exc}", refusal=in_progress(registered) or f"REFUSED: {exc}, so a checkout or rebase of main could not be ruled out. {nothing}")
+    if what != "dir":
+        there = what is not None
+        return Where(
+            words=f"checked out at {path}, which is {'not a directory' if there else 'missing'}",
+            refusal=in_progress(registered)
+            or (
+                f"REFUSED: main is checked out at {path}, which is {'not a directory' if there else 'not there'}. "
+                + recovery("that worktree", "If you deleted it,", there or path.is_symlink())
+                + nothing
+            ),
+        )
+    at_git_dir = holder.main_worktree and same_file(path, holder.admin)
+    problem, work_tree = identity_problem(git, holder.admin, path, at_git_dir)
+    if problem:
+        return Where(
+            words=f"registered as checked out at {path}, which is not that worktree",
+            refusal=in_progress(registered)
+            or (
+                f"REFUSED: main is registered as checked out at {path}, but that directory is not that worktree ({problem}). "
+                "A reset or merge there could move another branch, or another repository's. "
+                + recovery("the worktree", "Only if you deleted it,", True)
+                + nothing
+            ),
+        )
+    shown = work_tree if at_git_dir else path
+    refusal = in_progress(shown)
+    return Where(words=f"checked out in {shown}", refusal=refusal, checkout=None if refusal else path)
 
 
 def take_snapshot(git: Git, fetch: bool) -> Snapshot:
     if fetch:
         git.run("fetch", "--quiet", REMOTE, FETCH_REFSPEC)
-    snap = Snapshot(local=git.sha(LOCAL_REF), remote=git.sha(REMOTE_REF), checkout=main_checkout(git), fetched=fetch)
+    snap = Snapshot(local=git.sha(LOCAL_REF), remote=git.sha(REMOTE_REF), where=locate(git), fetched=fetch)
     if snap.local is None or snap.remote is None:
         return snap
     span = f"{REMOTE_REF}..{LOCAL_REF}"
@@ -251,9 +580,8 @@ def guard_summary(git: Git) -> tuple[bool, str]:
 
 
 def describe_refs(snap: Snapshot) -> list[str]:
-    where = f"checked out in {snap.checkout}" if snap.checkout else "not checked out in any worktree"
     fetched = "fetched just now" if snap.fetched else "not fetched: --no-fetch"
-    return [f"local main:   {(snap.local or 'missing')[:12]}  ({where})", f"origin/main:  {(snap.remote or 'missing')[:12]}  ({fetched})"]
+    return [f"local main:   {(snap.local or 'missing')[:12]}  ({snap.where.words})", f"origin/main:  {(snap.remote or 'missing')[:12]}  ({fetched})"]
 
 
 def cmd_status(git: Git, args: argparse.Namespace) -> int:
@@ -310,11 +638,6 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
-def operations_in_progress(git: Git, checkout: Path) -> list[str]:
-    gitdir = Path(git.out("rev-parse", "--absolute-git-dir", cwd=checkout))
-    return [name for name in IN_PROGRESS if (gitdir / name).exists()]
-
-
 def backup_branch(git: Git, now: dt.datetime) -> str:
     base = f"backup/main-{now:%Y%m%dT%H%M%SZ}"
     name, n = base, 1
@@ -335,12 +658,10 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
     if snap.ahead == 0 and snap.behind == 0:
         print("LEVEL: local main is origin/main. Nothing to do.")
         return 0
-    checkout = snap.checkout
-    if checkout is not None:
-        busy = operations_in_progress(git, checkout)
-        if busy:
-            print(f"REFUSED: {checkout} has an operation in progress ({', '.join(busy)}). Finish or abort it, then re-run. Nothing was changed.")
-            return 1
+    if snap.where.refusal:
+        print(snap.where.refusal)
+        return 1
+    checkout = snap.where.checkout
     backup = backup_branch(git, dt.datetime.now(dt.UTC)) if snap.ahead else None
     plan = []
     if backup:

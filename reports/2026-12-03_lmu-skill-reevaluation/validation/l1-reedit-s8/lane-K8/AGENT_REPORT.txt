@@ -1,0 +1,14 @@
+Lane K8 (session 8): check of line L1's catalog re-edit to the rulings of 2026-12-11T22:32:51Z (lane E8, v1.4). Files in /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval-l1-reedit-check-s8/: findings.txt, fixes.json (split: fixes_note_k8.json, fixes_rulings_needed_k8.json), sample.json, sample_decisions.json, LOG.md, k8_*.py with outputs.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 5, NIT 3. VERDICT: land-with-fixes.
+
+MAJOR K8-1: RULINGS_NEEDED.txt S1 words candidate B "part 5's entries only" but gives way (iii)'s counts (only the entries the candidate texts named); B as worded keeps part 5's own like entries (Haase and Neuenkirch's own-ticker, Guo and Savickas's PASS) and differs from (iii) in 7 cells, no state; the note repeats "part 5's entries only gives way (iii)".
+MINOR: K8-2 "15 cells raise effects and groups" is 14 plus a class-3 listing; K8-3 Part 4's evidence matrix still states class 0 for Becker and Leschinski (mapped), Mandal and Dehkordi et al.; K8-4 S9 omits Martin and Wagner's stated option-data coverage gap (read as class 2: PR-5.4 h 21 and 42 one value, h 63 none); K8-5 the January barometer stays mapped though R3's text gives not mapped (no count); K8-6 R2 moved Bae and Jeong's S2 FAIL to UNCLEAR, but R2 does not reach separate input series (no count).
+NIT: hn22's stronger evidence (Model A is AR(1)), past tense in record paragraphs, the build's account.
+Fixes: 18 text fixes, proven on copies (applier --strict: 11 and 7 applied, 0 overlap).
+
+Confirmed: C5-1's 56 effects carry both kinds; Babiak and Almeida PASS citing R2; nothing else undone (backups and untouched files equal HEAD); edits script idempotent (runs into copies byte-identical to live); counts four ways recomputed independently (24, 20, 24 = probe a, 24); manifest, SHA256SUMS, verify (8,175, 0 FAIL, 0 UNVERIFIED) consistent; all 87 own-ticker gains rest on own returns, prices or technical signals; the note's tables and listed values match the outputs; gates pass.
+
+Sample agreement with E8: 47 of 48 decisions (97.9%); seeds 20261212 and 20261213.
+
+Not checked: a verify rerun; sources for 79 of the 87 gains (records and located excerpts instead); lane B's other decisions; E8's S2, S3, S4 and S9 alternative counts; the README draft; pre-commit.

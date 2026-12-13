@@ -1,0 +1,110 @@
+[
+ {
+  "id": "K8-1a",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": "part of line L1 cataloged it, or only part 5's entries, which the candidate texts were written about?",
+  "new": "part of line L1 cataloged it, or only the entries the candidate texts named (C5-1's 56 effects, F5-5's three units\nand R4's chosen subsets in part 5: way (iii))?"
+ },
+ {
+  "id": "K8-1b",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": "What it moves (way (iv), every part, against way (iii), part 5's scope): no cell's state and no PR-5.4 row; 24 of 24 cells\neither way; effects and groups rise in 15 cells:",
+  "new": "What it moves (way (iv), every entry, against way (iii), the entries the candidate texts named): no cell's state and no\nPR-5.4 row; 24 of 24 cells either way; effects and groups rise in 14 cells:"
+ },
+ {
+  "id": "K8-1c",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": " B Part 5's entries only. Why not first: like entries in parts 1 to 4 would stay coded as part 5's review read protocol.md\n   (an index's own past market-wide only, Guo and Savickas's S2 UNCLEAR on its cross-section's date, chosen subsets of large caps class\n   0), against the sentences v1.4 now carries. Text: \"PR-2.2, PR-2.3 and PR-5.2: the sentences carrying the rulings of\n   2026-12-11T22:32:51Z apply to the entries line L1's part 5 cataloged; the entries of parts 1 to 4 keep the coding their\n   parts and their result reviews gave them.\"",
+  "new": " B Only the entries the candidate texts named (way (iii)). Why not first: like entries in every part, part 5's own included\n   (38 of R1's like effects, Haase and Neuenkirch's among them, and 5 of R2's like units, Guo and Savickas's among them),\n   would stay coded as part 5's review read protocol.md (an index's own past market-wide only, Guo and Savickas's S2\n   UNCLEAR on its cross-section's date, chosen subsets of large caps class 0), against the sentences v1.4 now carries.\n   Text: \"PR-2.2, PR-2.3 and PR-5.2: the sentences carrying the rulings of 2026-12-11T22:32:51Z apply to the entries the\n   candidate texts ruled on named (C5-1's, F5-5's and R4's); every other entry keeps the coding its part and its result\n   review gave it.\" Read instead as every entry part 5 cataloged (part 5's like entries included, parts 1 to 4 as their\n   parts left them), the counts are way (iii) with Haase and Neuenkirch's own-ticker and Guo and Savickas's PASS: ot h 3\n   (7, 7), h 5 (5, 5) and h 10 (6, 6), mw h 42 (21, 19) and h 63 (12, 11), and one more class-3 effect listed at ot h 2\n   and at mw h 21; 24 of 24 cells, no state, no PR-5.4 row (computed by lane K8:\n   tmp/reeval-l1-reedit-check-s8/scope_b.json)."
+ },
+ {
+  "id": "K8-1d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "the scope (part 5's entries only gives way\n(iii))",
+  "new": "the scope (only the entries the candidate texts named gives way\n(iii); every entry part 5 cataloged gives way (iii) with Haase and Neuenkirch's own-ticker and Guo and Savickas's PASS)"
+ },
+ {
+  "id": "K8-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "(iv) the like entries move no cell's state and no PR-5.4 row and raise effects and groups in 15 cells (R1's in every\nown-ticker cell and, through Feng et al.'s technical ratings of stocks and ETFs, in market-wide h 3 to 21; R2's, Guo and\nSavickas's, in market-wide h 42 and 63); R3's and R4's like entries move nothing.",
+  "new": "(iv) the like entries move no cell's state and no PR-5.4 row and raise effects and groups in 14 cells (R1's in every\nown-ticker cell and, through Feng et al.'s technical ratings of stocks and ETFs, in market-wide h 3 to 21; R2's, Guo and\nSavickas's, in market-wide h 42 and 63), a 15th (market-wide h 2) listing one more class-3 effect; R3's and R4's like\nentries move nothing."
+ },
+ {
+  "id": "K8-3a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| class 0 at h 1, 2 (mapped 0.00126; screen FAIL per source, S1;",
+  "new": "| class 2 at h 1, 2 and 3 and not mapped since the rulings of 2026-12-11T22:32:51Z (R4: the DJIA's members of one date; R3: p0 not shown to be the training data's constant); before them class 0 at h 1, 2 (mapped 0.00126; screen FAIL per source, S1;"
+ },
+ {
+  "id": "K8-3b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| class 0 at h 1, 2 (mapped 0.0036, computed from reported MSEs",
+  "new": "| class 2 at h 1, 2 and 3 since R4 of 2026-12-11T22:32:51Z (two named stocks); before it class 0 at h 1, 2 (mapped 0.0036, computed from reported MSEs"
+ },
+ {
+  "id": "K8-3c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| class 0 at h 1, 2 (mapped 0.00011;",
+  "new": "| class 2 at h 1, 2 and 3 since R4 of 2026-12-11T22:32:51Z (the members whose news passed a learned filter); before it class 0 at h 1, 2 (mapped 0.00011;"
+ },
+ {
+  "id": "K8-4",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": " Wolff and Echterling (historical S&P 500 constituents, the members at the end of each training period) and Martin and\n Wagner (time-t constituents from Compustat's lists) state point-in-time membership; neither is open.",
+  "new": " Wolff and Echterling (historical S&P 500 constituents, the members at the end of each training period) and Martin and\n Wagner (time-t constituents from Compustat's lists) state point-in-time membership. Martin and Wagner add that their\n data have \"high but less than perfect coverage of the cross-section of index constituent firms, due to limited\n availability of option data\" (page 35): applied here as the membership (a gap in the data, not a subset they chose);\n read as a chosen subset (class 2), PR-5.4 would hold one value at h 21 and 42 (Wong et al.'s) and none at h 63, no\n cell's state moving (computed by lane K8)."
+ },
+ {
+  "id": "K8-5",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": "R3. Not mapped instead: no count moves (it is class 3 at h 63; alt_scenarios.txt, S6).",
+  "new": "R3. Not mapped instead: no count moves (it is class 3 at h 63; alt_scenarios.txt, S6). Lane K8 reads R3's text as\ndeciding it: with no training data the source shows neither the training data's mean sign nor its majority class, and\na cited share over 1927 onward, the evaluation years included, is no training data's, so the hit rate is not mapped."
+ },
+ {
+  "id": "K8-6",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": "oaw4205875928's FAIL becomes UNCLEAR (a variable selection over an unstated window). No count moves.",
+  "new": "oaw4205875928's FAIL becomes UNCLEAR (a variable selection over an unstated window). No count moves. Lane K8 reads\nR2 as not reaching oaw4205875928: its KOSPI50 stocks and the series kept for whole-period availability are separate\ninputs, not a cross-section one predictor is computed from, so Q5's sample-wide filter keeps S2 FAIL (to restore it:\ndrop its R2_LIKE entry in util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py and rebuild)."
+ },
+ {
+  "id": "K8-7",
+  "file": "tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt",
+  "old": "its unit and is mapped. A (applied): as way (iv). B: ot h 3 (8, 8) to (7, 7), h 5 (6, 6) to (5, 5), h 10 (7, 7) to (6, 6),",
+  "new": "its unit and is mapped (Haase and Neuenkirch's Model A is an MS-AR(1) in returns, page 11, so each of its 15 A-*\ncombinations holds the index's own lag in every model; the B-* combinations hold it only through B-R). A (applied): as\nway (iv). B: ot h 3 (8, 8) to (7, 7), h 5 (6, 6) to (5, 5), h 10 (7, 7) to (6, 6),"
+ },
+ {
+  "id": "K8-8a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "as edited, in 20. Two changes move a cell's state. An index's (an index fund's, an industry group's) own past is the\nmarket-wide kind only, as `protocol.md` section 1 defines the kinds",
+  "new": "as edited, in 20. Two changes moved a cell's state. The review coded an index's (an index fund's, an industry group's)\nown past as the market-wide kind only, as `protocol.md` section 1 defines the kinds"
+ },
+ {
+  "id": "K8-8b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "fall to UNDETERMINED (2, 2), and h 3, 5 and 10 lose sources and stay class 2. Almeida et al.'s S2 is UNCLEAR under R7\n",
+  "new": "fell to UNDETERMINED (2, 2), and h 3, 5 and 10 lost sources and stayed class 2. Almeida et al.'s S2 was UNCLEAR under R7\n"
+ },
+ {
+  "id": "K8-8c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "F5-5): market-wide h 5 falls to UNDETERMINED (2, 2) and market-wide h 3 moves to class 3 (6, 6).",
+  "new": "F5-5): market-wide h 5 fell to UNDETERMINED (2, 2) and market-wide h 3 moved to class 3 (6, 6)."
+ },
+ {
+  "id": "K8-8d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Kwiatkowski and Chudziak's class 0 is kept under v1.3's words (F5-2:",
+  "new": "Kwiatkowski and Chudziak's class 0 was kept under v1.3's words (F5-2:"
+ },
+ {
+  "id": "K8-8e",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Kwiatkowski and Chudziak's 110 S&P 500 stocks stay class 0 under v1.3's words (F5-2; class 2 since R4, above).",
+  "new": "Kwiatkowski and Chudziak's 110 S&P 500 stocks stayed class 0 under v1.3's words (F5-2; class 2 since R4, above)."
+ },
+ {
+  "id": "K8-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "part5_moves' docstring) and names A1 in the stopping rule's label; no count's computation changed.",
+  "new": "part5_moves' docstring) and names A1 in the stopping rule's label and `rulings_s8_edits` in the catalog's reading; no\ncount's computation changed."
+ }
+]

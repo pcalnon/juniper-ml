@@ -1,0 +1,20 @@
+[
+ {
+  "id": "C4-1-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "none -> fons-lstm-hit-1d; h 3: we-acc-median-w -> feng-ta-rankic-5d, we-acc-median-w; h 5: we-acc-median-w ->\nfeng-ta-rankic-5d, we-acc-median-w; h 10: we-acc-median-w -> feng-ta-rankic-10d, we-acc-median-w; h 21:\nwong-oes-ic-all-m, mw-r2-rx-1m -> wong-oes-ic-all-m, feng-ta-rankic-20d, mw-r2-rx-1m.\n",
+  "new": "none -> fons-lstm-hit-1d; h 3: we-acc-median-w -> feng-ta-rankic-5d, we-acc-median-w; h 5: we-acc-median-w ->\nfeng-ta-rankic-5d, we-acc-median-w; h 10: we-acc-median-w -> feng-ta-rankic-10d, we-acc-median-w; h 21:\nwong-oes-ic-all-m, mw-r2-rx-1m -> wong-oes-ic-all-m, feng-ta-rankic-20d, mw-r2-rx-1m.\n\nThree part-4 sources carry several of these moves, and the part-4 result review disputes a grade, a kind or a\nclass of each (Validation record, \"Result review, part 4\", lane C4; rewrite this paragraph from the rebuilt\ntables if the catalog is edited; counts only, no median and no verdict). Ma, Xue, Lu and Chen's Stockformer\n[oaw4390897246] is one of exactly three effects at h 1 cross-sectional and at h 2 and 3 own-ticker; its Section\n5.4 screens the input factors by their mean IC over a sub-dataset whose period (May 9 to August 2, 2023) its\nSection 6 names a test period, which P3-1 grades S1 FAIL, and with its unit failing those three cells are\nUNDETERMINED (2, 2). Fons et al.'s LSTM [oaw3096607841] and Lin et al.'s chart CNN [lin2025chart] predict from\neach stock's own past prices, which puts a specification in the own-ticker kind too (PR-2.2), as the catalog\nreads Fischer and Krauss [fk2018], whose design Fons et al. follow, and Stockformer and STRATA; read so, with\nStockformer as graded, h 1 and h 10 own-ticker are determinable at class 2 (3, 3), and with Stockformer failing,\nh 2 and 3 own-ticker stay determinable through Fons et al.'s effect. Feng et al.'s live ratings [oaw7223374977] score a universe\nof 80 US stocks and 21 exchange-traded funds whose size class is not stated, which protocol.md's class table does\nnot place in class 1; read as class 2, the h 21 cross-sectional cell is determinable at class 2 (4, 4), and\nPR-5.4 sees one value from one group at h 3, 5 and 10 and two values from two groups at h 21. With all three\nread the review's way, PES_h,k is determinable in 17 of 24 cells, but not the same 17: h 1 cross-sectional\nbecomes UNDETERMINED and h 10 own-ticker determinable (lane C4's c4_scenarios.py).\n"
+ },
+ {
+  "id": "C4-6-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "filters\" leaves aside, are known for rounds 2 to 4 (23,791 in round 2, 13,305 in round 3, 728 in round 4).",
+  "new": "filters\" leaves aside, are counted only where a query logged OpenAlex's count of all citers, which ten filtered sets\nlack (round 1's four, five of round 2's and one of round 4's): at least 23,791 in round 2, 13,305 in round 3 and\n728 in round 4, and not counted in round 1 (P4-5 (c) and P3-8 ask for all citers)."
+ },
+ {
+  "id": "C4-6-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "remain); the citers outside every filter (23,791 in round 2, 13,305 in round 3, 728 in round 4) were not, as",
+  "new": "remain); the citers outside every filter (at least 23,791 in round 2, 13,305 in round 3 and 728 in round 4; not\ncounted for round 1's four filtered sets and six others, whose all-citer counts were not logged) were not, as"
+ }
+]

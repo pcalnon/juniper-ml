@@ -1,0 +1,38 @@
+[
+ {
+  "id": "P8-1",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md",
+  "old": "  (R1's reach includes part 4's eight unmapped own-ticker index effects, which session 7's handoff had kept as coded;\n  R4's, all 116 effects coded as US large-capitalization stocks). Each edit is decided from v1.4's text and the source,\n  never from the count it moves; the counts are recorded four ways (as part 5 delivered; as its review edited; the\n  rulings at part 5's scope; the rulings in every part), and the scope goes to the Overtoad, to confirm or amend, as the\n  first item of the re-edit's own list.\n",
+  "new": "  (R1's reach includes the eight index effects of parts 3 and 4 coded market-wide only that predict an index's return\n  from its own past, which, coded alike, move no cell's state and no PR-5.4 row (the log's v1.4 row), and part 4's\n  eight unmapped own-ticker index effects, which session 7's handoff had kept as coded and which gain market-wide where\n  they lack it; R4's, all 116 effects coded as US large-capitalization stocks). Each edit is decided from v1.4's text\n  and the source, never from the count it moves; the counts are recorded four ways (as part 5 delivered; as its review\n  edited; the rulings at part 5's scope; the rulings in every part), and the scope goes to the Overtoad, to confirm or\n  amend, as the first item of the re-edit's own list.\n"
+ },
+ {
+  "id": "P8-2",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md",
+  "old": "  readings listed for the Overtoad, tied to the counts the re-edit computes. Two lines of the part-5 review's editor\n  also still call F5-2's reading open (`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`, lines 38 and 258):\n",
+  "new": "  readings listed for the Overtoad, tied to the counts the re-edit computes. That list is not exhaustive: the note's\n  other present-tense accounts of the review's edits that R1, R2 and R4 reverse (lines 18, 3266 to 3277, 3949 and 4346\n  on main, among them an index's own past \"is the market-wide kind only\") also describe the catalog as the review\n  edited it, as the note's landing entry says of the stale statements in general (the pre-push check's P8-2). Two lines\n  of the part-5 review's editor also still call F5-2's reading open\n  (`util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py`, lines 38 and 258):\n"
+ },
+ {
+  "id": "P8-4",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "none of its results had been read when v1.4 was pushed.",
+  "new": "its agent reads the entries and sources it re-codes as it works, and the orchestrator had read none of its results when v1.4 was pushed."
+ },
+ {
+  "id": "P8-9a",
+  "file": "tmp/reeval/s8/commit_body.txt",
+  "old": "v1.3's sha256 hold v1.4's (PR-0.3), each one's own check proven to\naccept v1.4 and refuse v1.3; line L4's environment record is\n",
+  "new": "v1.3's sha256 hold v1.4's (PR-0.3), each one's own check proven to\naccept v1.4 and refuse v1.3 (one, which only records the version,\nrecords the mismatch); line L4's environment record is\n"
+ },
+ {
+  "id": "P8-9b",
+  "file": "tmp/reeval/s8/commit_message_full.txt",
+  "old": "v1.3's sha256 hold v1.4's (PR-0.3), each one's own check proven to\naccept v1.4 and refuse v1.3; line L4's environment record is\n",
+  "new": "v1.3's sha256 hold v1.4's (PR-0.3), each one's own check proven to\naccept v1.4 and refuse v1.3 (one, which only records the version,\nrecords the mismatch); line L4's environment record is\n"
+ },
+ {
+  "id": "P8-10",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_4_record.md",
+  "old": "  departure to add): 14 sha256 constants and 11 version constants; 12 header and comment lines that name the version,\n",
+  "new": "  departure to add; it imports session 7's editor, `tmp/reeval/s7/edit_scripts.py`, the bytes of\n  `validation/prereg-v1_3-review/landing/edit_scripts.py`, sha256 `7c810f29...`): 14 sha256 constants and 11 version\n  constants; 12 header and comment lines that name the version,\n"
+ }
+]

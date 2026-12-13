@@ -96,12 +96,15 @@ Which hooks git 2.53.0 runs, measured on throwaway repositories:
 
 ## 5. Fixes
 
-All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) replays both halves of the incident.
+All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (51 tests) replays both halves of the incident.
 
 - **`util/local_main_sync.py status`** (read-only, the default) fetches origin's `main` and reports a diverged
-  `main`. It lists each local-only commit: `+` for a change `origin/main` lacks, `=` for one a pull request already
-  landed, `M` for a merge. It shows what landing them would do to `origin/main`'s files and names the upstream
-  commit that last changed each one. For the incident it names #2701 and #2705. The effect comes from
+  `main`. The list shows at most 40 local-only commits (`LIST_LIMIT`), the newest, oldest first: `+` for a change
+  `origin/main` lacks, `=` for one a pull request already landed, `M` for a merge. One past the cap prints
+  `... N older commit(s) not shown` above the list and omits the oldest subjects. At exactly 40 every subject is
+  listed. It shows what landing the local commits would do to `origin/main`'s files. That report is the net of
+  every local-only commit, so a subject the list hides still counts in it, and it names the upstream commit that
+  last changed each file. For the incident it names #2701 and #2705. The effect comes from
   `git merge-tree --write-tree origin/main main`, not from comparing the two trees. Once #2712 landed, a tree
   comparison on the real primary blamed the local commits for reverting #2712's `CHANGELOG.md` change, which they
   never touched.
@@ -109,6 +112,25 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   `git reset --keep origin/main` in the checkout that has `main` checked out, which keeps untracked files and
   unrelated edits, and refuses, changing nothing, when an edit or untracked file is in its way. A `main` that is
   only behind is fast-forwarded instead.
+
+  It moves `main` only where it can show where `main` is checked out, and otherwise refuses, changing nothing and,
+  for most causes, saying how to recover. The 2026-12-04/05 Cursor flood's local-main pull requests found seven ways the first
+  version got that wrong; one change carries their fixes and tests (the Overtoad's rulings S22-Q7 and S22-Q8 of
+  2026-12-11; Running every suite in `docs/REFERENCE.md` names the suites):
+  - a rebase of `main` detaches HEAD, so `git worktree list` said `main` was checked out nowhere and `update-ref`
+    moved it under the rebase. The tool now reads each worktree's own `HEAD` and `rebase-*/head-name`;
+  - a linked checkout of `main` whose `gitdir` file is missing, empty or unreadable is left out of that list, and
+    `update-ref` left its index as a staged revert of `origin/main`. Refused;
+  - a registered checkout whose directory was moved or deleted made `repair` exit 2 with a raw OS error. Refused,
+    with the recovery: `git worktree repair` in the new location for a move; for a deletion, `git worktree remove
+    <path>`, or deleting the registration's admin directory when something is at the path; neither for a move,
+    and never `git worktree prune` (the Overtoad's ruling S23-Q4);
+  - a registered path that exists but is no worktree (no `.git`, or an empty one) made `reset --keep` walk up and
+    reset the enclosing checkout's branch. Refused;
+  - a `.git` file or symlink there naming another git dir of the repository did the same. Refused;
+  - another repository at that path had its own branch reset. Refused;
+  - an inherited `GIT_DIR` aimed every command at another checkout. The tool drops it, with the other git location
+    variables.
 - **`guard --apply`** installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` into the
   hooks directory and sets `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. `pull.rebase=true`
   stays for every other branch. It refuses a hook that is not its own, or a setting that holds another value.

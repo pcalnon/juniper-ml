@@ -1,0 +1,13 @@
+Lane E8: line L1's catalog re-edited to the rulings of 2026-12-11T22:32:51Z under v1.4, all post hoc (PR-0.5). Scope (the orchestrator's decision): every part each ruling reaches; changes outside part 5's review are labeled "applied to like entries".
+
+Edits, 221 entries, 276 changes: R1 part 5, 56 effects in 39 entries (C5-1 undone); R1 like entries, 94 effects in 76 (87 gain own-ticker, 12 market-wide); R2 part 5, 3 units in 2 (Babiak, Almeida PASS); R2 like, 6 units in 5; R3 like, 14 effects in 9 (9 unmapped); R4 part 5, 22 effects (21 to class 2, Kwiatkowski and Chudziak's among them); R4 like, 94 effects in 81 (68 to class 2, 26 kept class 0).
+
+Counts four ways, cells determinable: (i) delivered 24; (ii) review-edited 20; (iii) part-5 scope 24, reproducing session 8's probe; (iv) every part 24, all class 2. (iv) differs from (iii) in 15 cells, counts only, no state, no PR-5.4 row; (iii) from (ii) in 18 cells (5 states) and PR-5.4 h 1-2 (two values to one, Fons et al.'s). Stopping rule NOT MET, unchanged.
+
+Verification: 8,175 checks, 0 FAIL, 0 UNVERIFIED, 86 SKIP; SHA256SUMS OK; scenario checks true. Gates pass: pre-commit, G-TMP, G-PATH, CodeQL prescreen 0, loop variables 0, implicit concatenation 0, pyflakes, markdown structure 0, doc links; spelling hits only quotations/identifiers; secret scan 0 in committable files (control 26).
+
+L1 note: v0.13, written after V14_MERGED.txt (03:33Z) by 36 --strict fixes (tmp/reeval/l1/editor_s8/fixes_note.json): status, Parts 1.3, 2, 3, 5, 6, 7 and 9, a validation subsection, and every statement of C5-1, F5-5, F5-2 or a like entry's old coding as current that a whole-note sweep found; v0.12's and v0.11's status blocks kept as records.
+
+Files: created util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py and util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py; changed util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py (this lane's, not v1.4's landing) and reports/2026-12-03_lmu-skill-reevaluation/l1/ catalogue.json, determinability.json, prisma.json, additions_part5.json, effects_tables.md, outputs_manifest.json, verify_report.txt, verify_results.json, SHA256SUMS, and notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md. Scratch: tmp/reeval/l1/cat/, tmp/reeval/l1/editor_s8/.
+
+For the Overtoad (tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt): before any PES value, the scope, mixed medians, realized variance and Feng et al.'s pooled set (none moves a state); before E5, Fons et al.'s membership. README draft: tmp/reeval/l1/editor_s8/README_l1_section.txt. Hazard: never re-run review5_edits.py without rulings_edits.py --undo first.

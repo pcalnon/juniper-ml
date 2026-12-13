@@ -1,0 +1,68 @@
+[
+ {
+  "id": "V13-1a",
+  "target": "prereg",
+  "old": "or its price at a future date;\n    rulings S3 and S8",
+  "new": "or its price at a future date or its high or low over a window;\n    rulings S3 and S8"
+ },
+ {
+  "id": "V13-2a",
+  "target": "prereg",
+  "old": "whatever their kind\n    (ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).",
+  "new": "whatever their kind\n    (fitted or population: PR-2.3; ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5)."
+ },
+ {
+  "id": "V13-1b",
+  "target": "log_row",
+  "old": "in the words of the candidate texts ruled on (`validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` and, for S1 to S10, part 4's texts beside it, `validation/prereg-v1_3-rulings/proposed_prereg_note_part4.txt`):",
+  "new": "in the words of the candidate texts ruled on (`validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` and, for S1 to S10, part 4's texts beside it, `validation/prereg-v1_3-rulings/proposed_prereg_note_part4.txt`), the item's own words completing a candidate text that leaves out part of the reading its item adopts (S3's high or low over a window, S6's review or survey backward only):"
+ },
+ {
+  "id": "V13-2b",
+  "target": "log_row",
+  "old": "whatever their kind (Q3)",
+  "new": "whatever their kind, fitted or population (Q3)"
+ },
+ {
+  "id": "V13-1c",
+  "target": "log_row",
+  "old": "counts its price at a future date as one (S3)",
+  "new": "counts its price at a future date, or its high or low over a window, as one (S3)"
+ },
+ {
+  "id": "V13-3a",
+  "target": "log_row",
+  "old": "carry no text, v1.2's words holding them;",
+  "new": "carry no text, the ruling giving them none (each makes the count follow `l1/protocol_part4.md`'s P4-5, which did not change: S9's recommended answer);"
+ },
+ {
+  "id": "V13-3b",
+  "target": "plan",
+  "old": "S7's reading and two of the build's corrections are v1.2's words already)",
+  "new": "S7's reading and two of the build's corrections carry no text, the ruling giving them none)"
+ },
+ {
+  "id": "V13-1d+V13-2c+V13-3c",
+  "target": "changes",
+  "old": "Numbers lost per change: {\"C02\": {\"0.8\": 1}}.",
+  "new": "Numbers lost per change: {\"C02\": {\"0.8\": 1}}.\n\n## Corrections by the fidelity review (lane V13)\n\n- **V13-1 (C12, S3)**: the item's question and p4-a's reading, both adopted, name a high or a low over a window\n  (wang2024lmu's target, which candidate A keeps bearing); p4-a's candidate text, \"its price at a future date\",\n  does not plainly cover it, so the carried text gains \"or its high or low over a window\" (the item's own words).\n- **V13-2 (C06, Q3)**: \"whatever their kind\" is PR-2.3's kind, fitted or population (the item: \"Kind separates\n  nothing either way (every mapped value is of fitted kind)\"; p4-f); R4 already compares effects at one signal\n  kind, so the attribution names PR-2.3's.\n- **V13-3 (\"Already v1.2's\", S9's key aliases; C17's note)**: v1.2 does not say that keys under which one report\n  was kept are one record (no deduplication or alias appears in v1.2, `protocol.md` or `protocol_part3.md`; only\n  `protocol_part4.md` P4-5 (g) says \"after the build's duplicate detection and key aliases\"). The aliases carry no\n  text because the ruling gives them none, S9's recommended answer reading each correction as the count following\n  the unchanged protocol, not because v1.2's words hold them. S7's reading and the no-hit query are v1.2's words."
+ },
+ {
+  "id": "V13-6",
+  "target": "version_mentions",
+  "old": "PRESENT -- the new text for each\n--------------------------------\n",
+  "new": "PRESENT -- the new text for each\n--------------------------------\n\nThe L2 note's lines 8 and 206 and the L3 note's lines 8 and 9 below are moved by tmp/reeval/s7/note_pin_edits.py,\nwhose words differ from the texts given here: the landing applies that script for them, not these entries (lane\nV13's V13-6).\n"
+ },
+ {
+  "id": "V13-4",
+  "target": "version_mentions",
+  "old": "(outside the\nbrief's classes; for the landing or part 5's note version).",
+  "new": "(outside the\nbrief's classes; for the landing, which edits this note's lines 125 and 126 anyway: once v1.3 lands, both\ncontradict its PR-5.6; lane V13's V13-4)."
+ },
+ {
+  "id": "V13-5",
+  "target": "version_mentions",
+  "old": "Pins, not version mentions (they move with the scripts' bytes; the orchestrator's note-pin step finds them by prefix):",
+  "new": "reports/2026-12-03_lmu-skill-reevaluation/README.md:34 (the row of validation/prereg-v1_3-rulings/: a\npresent-tense version statement that neither \"v1.2\" nor a prefix finds; lane V13's V13-5)\n  old: v1.3 is to carry the rulings |\n  new: v1.3 carries the rulings |\n\nPins, not version mentions (they move with the scripts' bytes; the orchestrator's note-pin step finds them by prefix):"
+ }
+]

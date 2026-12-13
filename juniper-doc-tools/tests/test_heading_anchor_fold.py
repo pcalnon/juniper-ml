@@ -1,12 +1,12 @@
-"""Regression pins: a heading anchor folds accents and drops hyphens at either end.
+"""Regression pins: a heading's id keeps an accented letter and a hyphen at either end, as GitHub's does.
 
-``_heading_to_anchor`` (juniper-ml#2735) lowercases, applies NFKD, drops characters other than words,
-spaces and hyphens, turns each space into one hyphen, then strips hyphens from either end. The
-cross-file suite's headings are ASCII with a single space and no hyphen at either end, so two edits
-stay green there: deleting the NFKD step makes ``## Café`` the anchor ``#café``, and deleting the
-final ``strip("-")`` makes ``## - Warning -`` the anchor ``#--warning--``. A link written the way
-GitHub publishes the heading (``#cafe``, ``#warning``) would then be reported broken, and the
-un-folded fragment would pass.
+GitHub does not fold a heading's letters: it renders ``## L'Hôpital's Rule`` with the id ``lhôpitals-rule`` and
+``## En-tête Valide Dans Français`` with ``en-tête-valide-dans-français`` (its rendering of markdownlint's
+link-fragment fixture). It deletes what github-slugger does not keep and trims nothing, so a heading that starts
+with an emoji has an id that starts with a hyphen. juniper-ml#2801 pinned the opposite of both: ``#cafe`` passing
+and ``#café`` reported, from the NFKD fold the checker used, and ``#warning`` passing for ``## - Warning -``, from
+its ``strip("-")``. The Overtoad's ruling S22-Q6 ("Follow GitHub", 2026-12-11) inverts them. Putting either step
+back in ``_slug`` fails these tests.
 """
 
 from __future__ import annotations
@@ -23,32 +23,32 @@ def _write(path: Path, text: str) -> Path:
     return path
 
 
-def test_an_accented_heading_matches_its_ascii_slug_only(make_repo: Callable[..., Path]) -> None:
-    """NFKD then drops the combining mark, so the link GitHub emits is ``#cafe`` and not ``#café``."""
+def test_an_accented_letter_stays_in_the_id(make_repo: Callable[..., Path]) -> None:
+    """``## Café`` is ``#café`` on GitHub. ``#cafe`` names no heading."""
     repo = make_repo()
     _write(repo / "docs" / "target.md", "# Target\n\n## Café\n")
-    md = _write(repo / "docs" / "source.md", "[ok](target.md#cafe) [raw](target.md#café)\n")
+    md = _write(repo / "docs" / "source.md", "[ok](target.md#café) [folded](target.md#cafe)\n")
 
     errors, _ = cdl.validate_file(md, repo)
 
     assert len(errors) == 1
-    assert "heading #café not found in target.md" in errors[0]
-    assert "target.md#cafe" not in errors[0]
+    assert "heading #cafe not found in target.md" in errors[0]
+    assert "target.md#café" not in errors[0]
 
 
-def test_hyphens_at_either_end_of_a_heading_are_not_part_of_the_anchor(make_repo: Callable[..., Path]) -> None:
-    """A hyphen that the slug leaves at either end is removed, and one in the middle is kept."""
+def test_a_hyphen_at_either_end_of_the_id_stays(make_repo: Callable[..., Path]) -> None:
+    """``## - Warning -`` is ``#--warning--``; a run of hyphens in the middle stays too."""
     repo = make_repo()
     _write(repo / "docs" / "target.md", "# Target\n\n## - Warning -\n\n## Left -- right\n")
     md = _write(
         repo / "docs" / "source.md",
         "\n".join(
             [
-                "[ok](target.md#warning)",
-                "[lead](target.md#-warning)",
-                "[trail](target.md#warning-)",
                 "[both](target.md#--warning--)",
                 "[kept](target.md#left----right)",
+                "[stripped](target.md#warning)",
+                "[lead](target.md#-warning)",
+                "[trail](target.md#warning-)",
                 "[collapsed](target.md#left-right)",
             ]
         )
@@ -59,9 +59,9 @@ def test_hyphens_at_either_end_of_a_heading_are_not_part_of_the_anchor(make_repo
 
     assert len(errors) == 4
     broken = "\n".join(errors)
+    assert "heading #warning not found in target.md" in broken
     assert "heading #-warning not found in target.md" in broken
     assert "heading #warning- not found in target.md" in broken
-    assert "heading #--warning-- not found in target.md" in broken
     assert "heading #left-right not found in target.md" in broken
-    assert "target.md#warning)" not in broken
-    assert "target.md#left----right" not in broken
+    assert "#--warning--" not in broken
+    assert "#left----right" not in broken

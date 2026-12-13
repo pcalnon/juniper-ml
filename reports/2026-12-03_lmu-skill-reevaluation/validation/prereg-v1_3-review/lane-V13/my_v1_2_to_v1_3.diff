@@ -1,0 +1,152 @@
+--- reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md	2026-12-10 09:53:13.787884807 -0600
++++ tmp/reeval/v1_3/preregistration_phase1_v1_3_DRAFT.md	2026-12-11 05:41:17.596411308 -0600
+@@ -3,14 +3,14 @@
+ **Project**: juniper-ml (the reevaluation arc of juniper-recurrence's LMU equities skill study)
+ **Author**: Paul Calnon
+ **Created**: 2026-12-03 (UTC)
+-**Version**: v1.2 -- the Phase-1 pre-registration of record: v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
+-**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.8 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, and v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`.
++**Version**: v1.3 -- the Phase-1 pre-registration of record: v1.2 (v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped) and checked by a one-lane fidelity review, pushed 2026-12-10) amended by the Overtoad's rulings of 2026-12-10T22:53:54Z (items Q1 to Q6 and S1 to S10 of the candidate texts ruled on, and line L1's next step), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
++**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.9 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`, and v1.2's `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`.
+ **Plan of record**: `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.5), cited as
+ "the plan"
+ **Study**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, cited as "the study"
+ **Owner rulings**: Q1 to Q3, Q6 and Q7 (the plan's Part 13). Q6 and Q7 are verbatim in
+ `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md`.
+-The rulings of 2026-12-04, 2026-12-05 and 2026-12-08 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt`.
++The rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z and 2026-12-10T22:53:54Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt` and in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` (its items Q1 to Q6 and S1 to S10, labels distinct from the plan's Part 13 questions and from PR-5.2's grades S1 to S5), with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`.
+ **Review record**: round 1 (lanes PS, PF and PT on v0.1),
+ `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round1_record.md`; PS-n, PF-n and PT-n below are its
+ findings.
+@@ -122,7 +122,11 @@
+     most conservative, or a stationary block bootstrap"; post hoc (the Overtoad's ruling of 2026-12-05T10:01:10Z);
+   - (21) snowballing stops after two consecutive rounds that add no eligible source bearing on E5 or PES, each round
+     complete or complete within its stated keyword filters (PR-5.6), where the plan's Part 6 has snowballing stop
+-    "when two rounds add no eligible source"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z).
++    "when two rounds add no eligible source"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z);
++  - (22) line L1 runs one more budgeted part after its part 4 (about 4 hours: round 5's seeds and the kept records
++    that can bear on E5 or PES first), and L5's pre-registration then proceeds whatever the stopping rule's state,
++    with the coverage reported as a limit (PR-5.6), where the plan's Part 6 has snowballing stop when that rule is
++    met; post hoc (the Overtoad's ruling of 2026-12-10T22:53:54Z).
+ 
+ ---
+ 
+@@ -431,9 +435,15 @@
+     median is taken over (rulings R1 and R5).
+     A source's median over its reported specifications is taken over the specifications' R2 values, each mapped by
+     PR-2.3 first, with its sign (ruling R5 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
++    For an odd number of specifications, or a statistic PR-2.3 maps to itself, the median's value is the same in
++    either order; an even-count median of another statistic needs each specification's value
++    (ruling Q4 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+     Among a source's effects at (h, kind) of the same standing and class, the one whose own horizon H is nearest h
+     (the smallest max(H/h, h/H)) counts; a remaining tie goes to the effect the catalog lists first
+     (ruling R4 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
++    A source's headline specification is its headline at every horizon it reports; the same standing compares a value
++    with a value, an (O1) bound with a bound, and a headline with a headline, whatever their kind
++    (ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+     A headline chosen among
+     several specifications after the source's evaluation results were seen (a primary specification the source fixed before its
+     test is not one; the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) enters PR-5.4's REFUTED condition only with its bounds widened by Bonferroni over the
+@@ -447,6 +457,13 @@
+     developed-market large capitalisation stocks) at a horizon within a factor 2; class 2, portfolios or indexes at a
+     horizon within a factor 2, or individual stocks within a factor 4; class 3, anything else that maps, at a horizon
+     within a factor 4 (beyond it an effect is catalogued, not used). Other asset classes never enter.
++    A statistic computed over a cross-section that mixes individual stocks with portfolios, funds or indexes takes the
++    farthest class any of its members would take (class 2 within a factor 2, class 3 within a factor 4); class 0 or 1
++    holds only for a cross-section shown to be individual stocks of that class's universe
++    (ruling Q1 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
++    Class 1's "all US stocks" is the broad universe itself (all listed stocks, CRSP's universe, or a broad index's
++    full membership over time); a chosen subset is individual stocks of any universe (class 2), and a subset chosen on
++    later data is graded by S3 as well (ruling Q6 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+   - The statistic: the median of the mapped effects in the nearest class holding at least three effects from at
+     least two independent author groups (no shared author), pooling classes outward until that holds and marking PES
+     with the farthest class used. Effects at or below zero enter as reported (a PES at or below 0 is reported as such,
+@@ -482,7 +499,10 @@
+   - a rank information coefficient rho_s: rho = 2 sin(pi rho_s / 6) (bivariate normal), then squared with its sign;
+   - a directional hit rate p on a zero-mean target: rho = sin(pi (p - 1/2)), then squared with its sign. A reported hit rate is on
+     a zero-mean target only if the source demeaned it, or reports its constant forecast's hit rate p0 on the same rows
+-    (then p - p0 + 1/2 is mapped, an approximation stated with the value); otherwise it is not mapped: on the study's
++    (then p - p0 + 1/2 is mapped, an approximation stated with the value), the constant being the one a no-skill model
++    fitted to the training data forecasts (the training mean's sign; for a direction target, its majority class); a
++    printed share of the evaluation rows in that class is its hit rate
++    (ruling Q2 of 2026-12-10T22:53:54Z, post hoc: PR-0.5); otherwise it is not mapped: on the study's
+     drifting target its no-skill train-mean predictor scored 0.5261 (its C.1), which would map to R2 0.0067, forty
+     times SESOI_U2,1;
+   - a Sharpe-ratio increment with its baseline Sharpe ratio S at the effect's horizon: the PR-2.1 identity; a
+@@ -718,6 +738,8 @@
+   through them (the Overtoad's ruling of 2026-12-05T10:01:10Z; post hoc: PR-0.5). Equities
+   (stocks, portfolios, indexes) bear on E5 and PES; other asset classes are catalogued for RQ3 and RQ5 to RQ8 only,
+   never for E5 or PES.
++  A rule fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an
++  out-of-sample evaluation (ruling S1 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+ - **PR-5.2 RQ9's screen.** Each effect a source reports (a return or volatility effect, skill or a null) is screened
+   on its own grades, and passes when they have no
+   FAIL and at most one UNCLEAR, and S1 and S2 are PASS. S1 and S5 grade the claim the counted effect rests on, S2 the
+@@ -735,6 +757,10 @@
+     An input is shown available at forecast time only if its time stamp precedes the forecast time and any estimate it
+     depends on (a principal component, a fitted conditional variance) uses data before the forecast date; a stated
+     one-period lag alone shows neither; not shown is UNCLEAR (ruling R7 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
++    A revised (current-vintage) value of an input is not shown available at forecast time unless the source shows the
++    vintage used; a filter, screen or normalization estimated over the sample is an estimate the input depends on,
++    except an affine rescaling that a regression with an intercept leaves without effect on its forecasts
++    (ruling Q5 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+     Where PR-2.2 counts the median over a source's reported specifications, S2 grades every specification the median
+     is taken over, and the worst grade (FAIL over UNCLEAR over PASS) is the unit's
+     (ruling R1 of 2026-12-08T04:30:09Z, post hoc: PR-0.5).
+@@ -794,8 +820,11 @@
+   add no eligible source bearing on E5 or PES, each round complete or complete within its stated keyword filters (the
+   Overtoad's ruling of 2026-12-08T04:30:09Z, which scopes the rule; post hoc: PR-0.5; PR-0.7 (21)):
+   - Bearing on E5 or PES: an eligible source bears on E5 or PES when PR-5.1 lets it bear on them, that is when it
+-    reports its own out-of-sample evaluation of forecasts of an equity return target (a stock's, a portfolio's or an
+-    index's return, or its direction) at a horizon within a factor 4 of a grid horizon (PR-2.2), whether or not PR-2.3
++    reports its own out-of-sample evaluation of forecasts of an equity return target shown by the source (a stock's, a
++    portfolio's or an index's return, its direction, or its price at a future date;
++    rulings S3 and S8 of 2026-12-10T22:53:54Z, post hoc: PR-0.5) at a horizon within a factor 4 of a grid horizon
++    (PR-2.2; H in sessions, an intraday horizon divided by the market's regular session length:
++    ruling S4 of 2026-12-10T22:53:54Z, post hoc: PR-0.5), whether or not PR-2.3
+     maps its statistic or PR-5.2's screen passes it; a source whose out-of-sample effects are all on volatility (E5
+     and PES concern return targets: PR-2.2, PR-5.4) or on another asset class does not. It is line L1's protocol's
+     rule from PR-5.1, "only equity sources (stocks, portfolios, indexes) with an out-of-sample evaluation"
+@@ -804,22 +833,38 @@
+     the rule (`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`,
+     Part 1.3; `reports/2026-12-03_lmu-skill-reevaluation/l1/prisma.json`, `stopping_rule`), does not follow this
+     definition in round 3, where it marks 5 of the round's 17 additions and leaves out return studies whose
+-    statistics PR-2.3 does not map, so every addition is flagged under this definition before its round is counted;
++    statistics PR-2.3 does not map, so every addition is flagged under this definition before its round is counted.
++    A horizon the source never states is not shown within a factor 4 of a grid horizon; the source is cataloged with
++    its claims and does not bear on E5 or PES (ruling S2 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+   - Complete: a round counts toward the rule only when it is complete or complete within its stated keyword filters.
+     It is complete when every candidate of each of its seeds (each reference and each citer; the round's seeds as line
+     L1's part-3 protocol defines them: `reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md`, P3-8) has
+     been screened at title level, and every record kept at title level has been assessed in full text (cataloged, or
+     excluded with a full-text code) or logged as not retrievable with the routes tried, no record being left
+-    budget-coded (E-PRIORITY or E-BUDGET) or kept and never sought (P3-8);
++    budget-coded (E-PRIORITY or E-BUDGET) or kept and never sought (P3-8).
++    Round n + 1 snowballs from every source cataloged from round n's records, a review or survey backward only
++    (ruling S6 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
++    A record belongs to the round of the earliest round query that returned it
++    (ruling S5 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
++    An addition belongs to the round of the earliest round query that returned the record it was cataloged from
++    (ruling S9 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
++    A record kept at title level is assessed when a full-text decision resolves it as the same report as a cataloged
++    source, with or without a file of its own (ruling S9 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+   - Complete within its stated keyword filters: a round meets the test above with each keyword-filtered forward set's
+     candidates taken to be the citers that match the filter its logged query states, every one of them screened at
+     title level (a first page or a most-cited subset of them does not suffice), and the citers outside the filter left
+-    unscreened (P3-8; line L1's note, Part 1.3);
++    unscreened (P3-8; line L1's note, Part 1.3).
++    A keyword-filtered forward set counts toward completeness within its filters only with the count of all its citers
++    logged at the time of its query (ruling S10 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+   - Reviews and surveys: a review or survey, coded discovery only (PR-5.1, ruling (m)), never counts toward the rule,
+     whether it is cataloged or coded discovery only at title level and whatever another screen coded the same record:
+     it bears on E5 or PES only through the primary sources it finds, which count when they are cataloged and bear on
+     E5 or PES themselves, and a record coded discovery only at title level is not kept for full text, so it leaves
+-    its round's completeness unchanged.
++    its round's completeness unchanged;
++  - Line L1's next step, after its part 4: one more budgeted part (about 4 hours: round 5's seeds and the kept records
++    that can bear on E5 or PES first); then L5's pre-registration proceeds whatever the rule's state, with the
++    coverage reported as a limit (the Overtoad's ruling of 2026-12-10T22:53:54Z, which amends the ruling of
++    2026-12-08T04:30:09Z that L5's pre-registration waits for the scoped snowballing; post hoc: PR-0.5; PR-0.7 (22)).
+ 
+ ---
+ 

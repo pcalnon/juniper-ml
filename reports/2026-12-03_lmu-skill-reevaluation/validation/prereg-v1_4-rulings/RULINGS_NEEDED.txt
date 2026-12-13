@@ -1,0 +1,175 @@
+RULINGS NEEDED FROM THE OVERTOAD -- line L1, part 5, after its result review (2026-12-11)
+Prepared by the part-5 editor for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the pre-registration's v1.3 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+05304d7e...) and part 5's protocol (reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part5.md, sha256 b9963105...),
+with protocol.md, protocol_part3.md and protocol_part4.md where v1.3 did not change them. The counts below are the
+catalog as part 5's result review edited it ("as edited"; the L1 note v0.12, Parts 1.3, 5 and 6; determinability.json),
+each alternative computed by util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_scenarios.py with the build's own functions
+(tmp/reeval/l1/editor_p5/scenarios.txt; determinability.json, review5_counts_both_ways). Counts only: no PES value, no
+median across sources, no SESOI comparison, no E5 verdict. Every item is post hoc (PR-0.5): decided or asked after counts
+were read. A cell reads "state (effects, groups)"; "cs" is cross-sectional, "mw" market-wide, "ot" own-ticker.
+
+As edited, for reference: PES_h,k determinable in 20 of 24 cells: cs class 2 at every h (1 (4, 4), 2 (5, 5), 3 (6, 6),
+5 (4, 4), 10 (6, 6), 21 (4, 4), 42 (3, 3), 63 (3, 3)); mw class 2 at h 1 and 2 (4, 4), 10 (3, 3), 21 (17, 15), 42 (18,
+16) and 63 (9, 8), class 3 at h 3 (6, 6), UNDETERMINED at h 5 (2, 2); ot class 2 at h 1 (4, 4), 2 (5, 5), 3 (5, 5), 5
+(3, 3) and 10 (4, 4), UNDETERMINED at h 21, 42 and 63 (2, 2). PR-5.4: h 1 and 2 two values from two groups (Fons et al.,
+Kwiatkowski and Chudziak), no bound of the same statistic; h 3, 5 and 10 one value (Wolff and Echterling), its one-sided
+lower bound above 0; h 21 and 42 two values from two groups (Wong et al., Martin and Wagner), no bound; h 63 one value; no
+(O1) bound. As part 5 delivered the catalog: 24 of 24 cells determinable (ot h 21 and 42 class 2 (5, 5), h 63 class 2
+(3, 3); mw h 3 class 2 (3, 3), h 5 class 2 (3, 3)), and PR-5.4 the same.
+
+=====================================================================================================================
+BEFORE L5'S PRE-REGISTRATION FIXES ANY PES VALUE
+=====================================================================================================================
+
+R1. C5-1 with F5-14 -- the kind of an index's own past [decided from protocol.md; confirm or amend]
+Question: When an index's (an index fund's, an industry group's) own past predicts that index's return, does the
+specification enter the own-ticker kind as well as the market-wide kind?
+What it moves: 56 part-5 effects (mapped among them: bm16-tech and ua22-tech, own-ticker only as delivered; Liu's SOX
+ARMA effects and five equity-premium medians, own-ticker and market-wide as delivered). A, as edited: ot h 21, 42 and 63
+UNDETERMINED (2, 2); ot h 3 (5, 5), h 5 (3, 3), h 10 (4, 4): 20 cells. B (part 5's coding): ot h 21 and 42 class 2
+(5, 5), h 63 class 2 (3, 3), h 3 (6, 6), h 5 (4, 4), h 10 (5, 5): 23 cells. No PR-5.4 row moves (index effects are
+class 2 or 3).
+Candidates:
+ A (recommended; as edited) Market-wide only; a set mixing individual stocks with indexes enters both kinds. Why:
+   protocol.md section 1, fixed before line L1's first search and kept by protocol_part3.md P3-9, defines own-ticker as
+   "a stock's own past predicting its return" and market-wide as "predictors of the market's or an index's return";
+   parts 2 to 4 coded like effects so (nrtz2014, oaw3003243649, bs2012, oaw4415174377); part 5's integration mapped
+   "own-index" to both kinds after builds had been read (post hoc), and its forks split.
+   Text: "PR-2.2: own-ticker time series is a stock's own past predicting its return; an index's, an index fund's or a
+   portfolio's own past predicting its return is market-wide; a set mixing stocks with indexes enters both kinds."
+ B An index's own past is also own-ticker (PR-2.2's "a ticker's own past"). Why not first: it reads "ticker" against
+   the protocol's operational definition and the catalog's practice for four parts, and would feed index-level
+   time-series effects into the kind whose floor is T1.2's single-ticker (stock) arm.
+   Text: "PR-2.2: a ticker's own past predicting its return is own-ticker whatever the instrument (a stock, an index, a
+   fund), and an index's own past is market-wide as well."
+ Part 4's eight unmapped index or fund effects coded own-ticker are left as part 4's review left them; under A they would
+ be re-coded alike (no count moves).
+
+R2. F5-5 -- a predictor estimated over a cross-section whose membership is not shown point in time [confirm or amend]
+Question: Is the membership of the cross-section a market-wide predictor is estimated over (a dispersion of stocks'
+skewness, a tail index of pooled stock returns) an estimate the input depends on under R7 (ii) and Q5, so that a
+membership not shown fixed point in time grades S2 UNCLEAR?
+What it moves: Babiak et al. (6,770 stocks with Kibot intraday prices also in CRSP, delistings not stated) and Almeida et
+al. (an unbalanced panel of 875 stocks from Refinitiv Tick History, its selection rule never stated). A, as edited (both
+S2 UNCLEAR): mw h 5 UNDETERMINED (2, 2), h 3 class 3 (6, 6), h 1 and 2 (4, 4), h 10 (3, 3), h 21 (17, 15), h 42
+(18, 16), h 63 (9, 8): 20 cells. B (both PASS, as part 5 graded them): mw h 5 class 2 (3, 3), h 3 class 2 (3, 3), h 1
+and 2 (5, 5), h 10 (4, 4), h 21 (19, 17), h 42 (20, 18), h 63 (11, 10): 21 cells. No PR-5.4 row moves.
+Candidates:
+ A (recommended; as edited) Yes. Why: R7 asks that "any estimate it depends on ... uses data before the forecast date"
+   and Q5 counts "a filter, screen or normalization estimated over the sample" as such an estimate; protocol_part5.md
+   P5-1 names "a universe screen on a sample-wide statistic" among them; a membership fixed on later data puts later
+   information into every date's estimate, and "not shown is UNCLEAR". Part 5's own fork noted that a stricter reading
+   would grade Babiak et al. UNCLEAR and left it to P5-A, which did not decide.
+   Text: "PR-5.2, S2 (R7, Q5): a predictor estimated over a cross-section of stocks depends on the cross-section's
+   membership; a membership the source does not show fixed point in time (delisted stocks included, or a rule using
+   only data before each forecast date) is not shown available at forecast time: UNCLEAR."
+ B No: a predictor's cross-section membership is graded nowhere (S3 grades the evaluated universe, an index here).
+   Text: "PR-5.2, S2: the membership of the cross-section a predictor is computed from is not an estimate under R7 (ii)."
+
+R3. C5-6 (part 5's p5-k) -- a hit rate's p0 when the training data's sign is not shown [as edited; confirm or amend]
+Question: When a source reports an always-up (buy-and-hold) forecast's hit rate on the evaluation rows but not the
+training data's mean sign or majority class, is that hit rate PR-2.3's p0 (Q2)?
+What it moves: nine part-5 hit rates (Ito et al.'s; Zhong and Hitchcock's two; Djoumbissie's; Chen's SPY; Yildiz and
+Kaya's; Zhang, Liu and Zheng's three). Eight fail their units either way. Ito et al.'s unit passes after F5-1 (S3
+UNCLEAR under R8), so it decides counts. A, as edited (not mapped): as edited above (249 mapped values). B (mapped, as
+part 5 mapped them): ot h 1 class 0 (3, 3) and h 2 class 0 (3, 3) (from class 2 (4, 4) and (5, 5)), ot h 3 (6, 6);
+PR-5.4 at h 1 and 2 three values from three groups (Fons et al., Kwiatkowski and Chudziak, Ito et al.: R2 0.000344), none
+with a bound of the same statistic. With R4's B as well: ot h 1 class 2 (5, 5), h 2 (6, 6), h 3 (6, 6), and PR-5.4 at h 1
+and 2 one value.
+Candidates:
+ A (recommended; as edited) No: not mapped. Why: v1.3's Q2 text makes p0 the hit rate of "the constant a no-skill model
+   fitted to the training data forecasts" and ends "otherwise it is not mapped"; which class's evaluation share is p0
+   depends on the training data's sign, which these sources do not show; protocol_part5.md P5-1 asks for that sign "as
+   the source shows it" (its last sentence, which reads otherwise, is internally inconsistent: C5-6).
+   Text: "PR-2.3 (Q2): where the source shows neither the training data's mean sign nor its majority class, no
+   constant forecast's hit rate is p0 and the hit rate is not mapped."
+ B Yes, where the source names the always-up forecast as its no-skill baseline. Why not first: it reads the training
+   data's sign from the baseline's choice, not from the data; for Ito et al.'s 500 stocks, ACC is per stock, and a
+   stock whose training mean was negative has an always-down constant.
+   Text: "PR-2.3 (Q2): a constant forecast the source reports as its no-skill baseline is read as the training data's
+   constant where the source does not show the training data's sign."
+ Before any E5 verdict too (it moves PR-5.4's rows at h 1 and 2).
+
+R4. F5-2 -- class 0 for a chosen subset of US large caps (protocol_part5.md P5-1's large-cap sentence) [open in the rules]
+Question: Is a chosen subset of US large-capitalization stocks (110 S&P 500 stocks, the 10 largest of each GICS sector,
+selection date not stated) class 0, "individual US large-capitalisation stocks", or individual stocks of any universe?
+What it moves: Kwiatkowski and Chudziak's median rank IC (h 1 and 2; its unit passes). A, as edited (class 0): PR-5.4 at h
+1 and 2 two values from two groups. B (P5-1's sentence, applied to part 5's entries or to every entry, which moves the
+same counts: the catalog's other class-0 values, Fons et al., Wolff and Echterling and Martin and Wagner, are
+point-in-time memberships): PR-5.4 at h 1 and 2 one value (Fons et al.); no cell's state moves (the effect stays in the
+class-2 pools of ot and cs h 1 and 2).
+Candidates:
+ A (recommended; as edited) Class 0. Why: v1.3's class 0 says "individual US large-capitalisation stocks", and Q6's "a
+   chosen subset is individual stocks of any universe" is worded for class 1's "all US stocks"; P5-1 says v1.3 governs
+   where it seems to differ, and the catalog codes like subsets class 0 (parts 1 to 4; part 5's P5-J, P5-K and P5-S
+   entries). Survivorship in such a subset is S3's matter (here UNCLEAR under R8).
+   Text: "PR-2.2: class 0 holds individual US large-capitalization stocks however the set was chosen; a set chosen on
+   later data is graded by S3."
+ B Class 2 (individual stocks of any universe), as P5-1 reads it. Why not first: it extends Q6 past its words; it is
+   the closer reading of Q6's logic (a chosen subset is farther from the setting than the universe it is drawn from).
+   Text: "PR-2.2: class 0 is a large-capitalization index's full membership over time or the broad universe's
+   large-capitalization segment; a chosen subset of them is individual stocks of any universe (class 2)."
+ Either way, code like entries alike: under A, P5-R's unmapped effects that P5-1 coded other_stocks become
+ us_large_cap_stocks; under B, the P5-J, P5-K and P5-S like effects become other_stocks (mapped among them: this one
+ and pgc-sp-ic-1d, whose unit fails). No other count moves.
+ Before any E5 verdict too.
+
+=====================================================================================================================
+BEFORE ANY E5 VERDICT
+=====================================================================================================================
+
+R3 and R4 move PR-5.4's rows at h 1 and 2 (two values as edited; three under R3's B; one under R4's B, with or without
+R3's B). R1 and R2 move no PR-5.4 row.
+
+=====================================================================================================================
+FOR THE STOPPING RULE'S ACCOUNTING ONLY (PR-5.6 is NOT MET under every answer below; it no longer gates L5's
+pre-registration: v1.3 PR-0.7 (22))
+=====================================================================================================================
+
+Their candidate texts, where part 5 wrote one, are in tmp/reeval/l1/proposed_prereg_note.txt (part 5's section), part 5's
+record, not edited here. As edited: round 1 adds 68 eligible sources (63 bearing on E5 or PES), round 2 279 (242), round
+3 167 (138), round 4 90 (66), round 5 68 (45); kept and never sought 103, 1,987, 2,803, 1,890 and 99 (6,890 with the 8
+kept only by database searches); coded at title level without being read 0, 543, 1,935, 121 and 0; retrieved and not
+assessed 3, 22, 15, 7 and 0 (48 with one in no round).
+
+A1. p5-a with C5-3 -- S10's count of all citers "logged at the time of its query"
+Question: Does a count of all citers taken by a later metadata query (part 5's ten, one to eight days after the sets' own
+queries) let a keyword-filtered set count toward completeness within its filters?
+What it moves: the outside-filter counts only, now labeled as taken at two times (rounds 1, 2 and 4: 7,379, 31,969 and
+903, each seed work once: C5-4). No round is complete for other reasons under any answer.
+Candidates: A (recommended) yes, with both times recorded and the difference labeled an approximation; text: "PR-5.6
+(S10): ... logged at the time of its query, or by a metadata query before its round is called complete, both times
+recorded and the outside count labeled an approximation." B no, as v1.3 words it: the ten sets count only when queried
+again together with their citers; text: none (v1.3 as written).
+
+A2. p5-e with C5-7 -- a fixed rule whose parameters are withheld
+Question: Is a rule whose thresholds and classifier the source withholds read as an out-of-sample evaluation under S1?
+What it moves: the momentum-trend grid (oaw7164999578). A, as edited (no: protocol_part5.md P5-2's S1 asks every
+parameter stated as fixed): round 2's bearing additions 242. B (yes, as part 5 cataloged it): 243.
+Candidates: A (recommended: not shown is not shown, as S8 reads assets); text: "PR-5.1 (S1): a rule whose parameters the
+source does not state is not shown fixed before the evaluation data." B; text: "PR-5.1 (S1): a rule the source reports
+as fixed is read as out of sample whether or not its parameters are stated."
+
+A3. F5-11 -- a recursive multistep path's horizon
+Question: Is a single-step model applied recursively over about five years of daily data a stated horizon (outside every
+grid tolerance: FT-HORIZON) or a horizon never stated (S2: cataloged with its claims, not bearing)?
+What it moves: oaw4413866808. A, as edited (stated: part 4's FT-HORIZON restored): round 2's eligible additions 279. B
+(never stated, as part 5's step 1 coded it): 280. Neither bears.
+Candidates: A (recommended: the source states the step and the path's length); B. No text needed under A
+(protocol_part5.md P5-2's S2 already counts a forecast's step in time on data of a stated frequency as stated).
+
+A4. C5-2 -- titles coded by keyword rules without being read
+No ruling is needed to count them: they are not screened at title level (v1.3 PR-5.6), re-coded so and counted in the
+limit (2,599 records after the build's duplicate detection). Using such a device in any later part would be a rule
+change (a keyword triage fixed before it runs, with a random audit, as title-level screening), not a reading of v1.3.
+
+A5. Part 5's other readings and corrections (confirm as fixed; none moves a cell or a PR-5.4 row)
+p5-b (Q6's broad universe: 19 of 40 effects keep "all US stocks"), p5-c (a cross-section whose members are not stated),
+p5-d (Q5's sample-wide filter), p5-f (a "next period" of data of unstated frequency: never stated), p5-g (step 1 before
+the forks' decisions), p5-h (an overnight return read as 0 sessions: FT-HORIZON), p5-i (a score that rescales a mean
+rank correlation exactly, left unmapped), p5-j (a horizon in time steps of unstated unit, read as never stated: round 5's
+bearing additions 45; read as days, 46), p5-l (the forks' readings in their SUMMARY.txt files), and part 5's two post hoc
+integration corrections (the triage reader's column; the kind labels outside PR-2.2's kinds, whose "own-index" mapping
+R1 supersedes).

@@ -1,0 +1,433 @@
+FINDINGS -- lane L5Q: a one-lane check of line L5's questions for the Overtoad, before they are asked
+Session 9, third run (orchestrator 671f83d8), 2026-12-13 (UTC). Brief: tmp/reeval/briefs/L5_QUESTIONS_CHECK.md.
+Plain text. Each finding: ID, SEVERITY, LOCATION, DEFECT, EVIDENCE, FIX. "QUESTIONS" is
+tmp/reeval/l5/prereg_draft/QUESTIONS_FOR_THE_OVERTOAD.txt; "the draft" is
+tmp/reeval/l5/prereg_draft/l5_preregistration_DRAFT_v0_1.md. Questions are cited as L5D-Qn.
+
+WHAT WAS CHECKED (sha256 of each file as read, 2026-12-13)
+- QUESTIONS: 7ee086a437ae760ce89987098b3f7593a7ff4677cca3e03ce86abc4e62506ea8 (L5D-Q1 to L5D-Q22)
+- the draft: 0c130b250e01c850ca1baded6ff40347b95874a484f19cc46b298f4913a6a262 (read in full, 333 lines)
+- tmp/reeval/l5/prereg_draft/BUDGET.md 1d6b2b925caf9a062c48f9502f1f7235f4fb63d866cb2e305269f0a8bc9f5122;
+  TRACEABILITY.md 0255530b8247673c90bdf1fc8da1ba38a42743288c8b68495feea27756a7ca82
+Against (each read by this lane at the cited section):
+- the plan, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.10,
+  97bf112b7639b8166078c7966b10b560e13022e51f47db94cf291f1940dcfc11 (Parts 1.2, 4.2, 4.3, 4.4, 4.8, 10, 12, 13)
+- the Phase-1 file, reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.4,
+  03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed (Parts 0, 1, 2, 3, 4.3 to 4.7, 6.4 to 6.6, 7, 9)
+- its log, reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md,
+  cd33c01ebb58e9ebf46328f736881c4a6e9a919d78ae4b60925ee4e26a5fae4a (every row's change column)
+- the v1.5 DRAFT, tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md,
+  2a75256c9bb3c39a7fa6b241b98739a2a0391e228f91d2a08b8d57812b8613d6 (Part 9, C07); not binding
+- the L2 note, notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md v0.6,
+  803a116a13e014b6059248f6aa4d445700a6ae1912ddd7abbc5e658c3560ad86 (Part 1, D4.0 to D4.9, "For the Overtoad: P1 and P2")
+- reports/2026-12-03_lmu-skill-reevaluation/l2/size_tables.md,
+  d0cf2e61c76f3feb0274db9ca764d2f96b3d921f500ec2120420695d79af2142 (Tables 1, 6, 9, 10, 11)
+- the L0 note, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md,
+  8a092c387d7c3ff7035af57bc5e3d3ab8a6ca5a3ef37d0939a584589e23927a6 (Part 4's P3, Part 6)
+- the LD note, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md,
+  87ff7043de55f69f37a7188a6bbecefe6cb6c7feca153e87182542c67ba5c618 (Parts 5.1, 6, 7, Validation record E2)
+- the L4 note, notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md,
+  4d84c96a54bd95b446da0bced6aab1f1d64162cff9be6b62de1d912f842c4600 (Part 6), and its
+  reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md (C4's factor)
+- the L1 note, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md,
+  6d0e6579a88d53a32f1e34ea7c2b36b3f194bd26407819581484c99425abbfff (C3-16)
+- the study, notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md,
+  8d0f16fc2657b4008124ca6c0634ab1c43e9989e4b2d38bd7fb8297c264c5253 (Part D's reversal sign, F.2)
+- reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt,
+  7f08de912a6b972db56a569cb89de1cb3bdaf5e59f7f73521f81dd7951a256a8 (S4, S9, limits L1 to L9)
+- section 6 of validation/prereg_v1_1_record.md (7920d590...), prereg_v1_2_record.md (2dd778b2...),
+  prereg_v1_3_record.md (48d23f3d...), prereg_v1_4_record.md (ea2220fd...)
+- session 8's handoff, prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-12_lmu-reeval-s8-prereg-v1-4-and-catalog-reedit-landed-rulings-confirmed-prereg-v1-5-and-l5-prereg-next.md
+  (e5288bb7...), item 3
+- the parallel-LMU paper, papers/Parallelizing Legendre Memory Unit Training.pdf,
+  8ecc35a70c4e4a7e5f79c2025734943c3bc0735b8fd6256235165221ba6636a2, its text extracted by pdftotext
+  into this lane's extract/parallel_lmu.txt (Tables 2 and 3)
+- the pinned model tmp/reeval/pins/model/ (where decode_weights is called), and juniper-recurrence's bench/ and app
+  read only by grep (no file there changed)
+
+COUNTS BY SEVERITY: BLOCKER 0, MAJOR 8, MINOR 13, NIT 4 (25 findings). MAJOR: L5Q-1 (Q2), L5Q-5 (Q7), L5Q-7 (Q9), L5Q-14
+  (Q16), L5Q-15 (Q14), L5Q-16 (Q15), L5Q-19 (Q21), L5Q-22 (new Q23). Fixes: fixes.json, 32 entries for QUESTIONS
+  (applied --strict: 32 APPLIED, no skip, no overlap: patched_QUESTIONS_FOR_THE_OVERTOAD.txt); draft_fixes.json,
+  24 entries for the draft (applied by nobody; a dry run, --strict, gave 24 APPLIED and no overlap:
+  dryrun_draft_after_draft_fixes.txt).
+
+=====================================================================================================================
+FINDINGS, IN QUESTION ORDER, THEN CROSS-CUTTING
+=====================================================================================================================
+
+L5Q-1  MAJOR  L5D-Q2 (Question and candidates); the draft's L5-4.2 (e)
+DEFECT: Q2 frames the choice as "fix the configuration set now, or wait for PR-4.6's re-selection", which implies the
+  re-selection may change L5's configuration set. Under the Phase-1 file it does not: the re-selection changes only
+  which rows' A.6 outcomes are reported beside E0's share, it is owed before E0's share verdict (not before T1.2), and
+  the factorial's cells are fixed. The option the documents anchor (fix now, add nothing, report a re-selected row as
+  PR-4.6 reads it) is missing, so the Overtoad would rule on a false dichotomy. The question also misstates the
+  factorial's cells ("T1.2 and the factorial use ... `returns_min` at linear ridge 1,000 and the volatility readout").
+  Candidate A's addition of a re-selected row to T1.2 and the factorial is an extension the Phase-1 file permits but
+  does not require, and A calls the execution of a rule this file fixes in advance "a logged deviation".
+EVIDENCE: PR-4.6: "The A.6 outcomes reported beside it (PR-3.3) are the carried rows' (re-selected on D if the
+  correction changes D's ranking)." PR-3.3: "A change in an A.6 confirmation outcome ... of a carried or re-selected
+  row is also reported beside the verdict and decides nothing by itself". PR-7.2: "The carried rows (a), (c) and (d)
+  (the study's G.1; (b) is (a)) and the positive-control row (`ret_range`, `current`, linear/gcv, target |y|)". The
+  log's row "2026-12-03 (LD's landing)": "Line LD deferred PR-4.6's re-selection of the carried rows over the study's
+  302 configurations to Phase 2, before E0's share verdict, which waits for T1.2's floors in any case." The LD note,
+  Part 6: "Rows (c) and (d) are fixed by A.6's definitions; only (a) and (b) are chosen by rank, so only a configuration
+  that overtakes (a) would change a carried row"; its Validation record, E2: "The A.6 outcomes PR-4.6 governs are those
+  reported beside E0's share, so deferring the re-selection to before that verdict keeps PR-4.6's order." What permits
+  A: PR-3.1 ("enters the factorial if L5's pre-registration adds it") and PR-3.2 ("L5's pre-registration adds to T1.2
+  every configuration whose share is to be judged"). Premises that hold: about 2 CPU hours (the LD note: "about 2,400
+  cross-validations, about 2 CPU-hours"); the SEC cache re-extracted first (session 8's handoff, item 3); row (a)
+  ahead by 1.34e-5 in lane R's re-run of D's top 8 (the LD note, Part 6).
+FIX: fixes.json L5Q-1 recasts the Question and gives three candidates: A as drafted (Text: L5-4.2 (e) as printed),
+  B fix now and add nothing (PR-4.6 as written), C the former B (push after the re-selection). draft_fixes.json L5Q-1:
+  L5-4.2 (e) states PR-4.6's own role and calls the addition the rule's execution, logged, not a deviation.
+
+L5Q-2  MINOR  L5D-Q4 (Question's "What it moves"; A's and B's Why)
+DEFECT: (a) "the largest single item in BUDGET.md after block A" is false: block G is the largest T1.2 block at both
+  counts, and block A the smallest of the large ones. (b) A's Why, "(E4's presence at h > 1 is then read on C and the
+  pooled design only)": PR-2.4 reads E4's presence per dataset on the study's own configurations as it ran them, which
+  the pooled design does not run (its inputs must be scale-free), so under A it is given on C only. (c) A leaves U5 at
+  h > 1 on D NOT MEASURABLE (floor unmeasured), which PR-1.3's U5 row covers (it lists D), and the question does not
+  say so. (d) B's Why, "for development cells no verdict reads": under B those cells give E4's per-dataset presence
+  and U5's measurability at h > 1 on D.
+EVIDENCE: BUDGET.md section 2 (upper / lower CPU hours): A 38.7 / 22.7, D 106.8 / 62.6, G 139.8 / 82.0, P 102.9 / 60.3;
+  section 5: "The largest single blocks are T1.2's G (h > 1), D (d 32 on the reference memory) and P". PR-2.4: "on each
+  dataset the lowest floor among the study's own configurations as it ran them (its carried rows on return targets,
+  the positive control on volatility targets) decides, the verdict given per dataset". PR-1.3's U5 row: "every target
+  and h above, on D, C1 to C3, C4 and the pooled design". The plan's pooled-design paragraph: "its inputs are
+  scale-free". Verified true: 283 against 140 CPU hours (BUDGET.md: "block G is 283.4 CPU hours at U, 2.03 times
+  candidate A's").
+FIX: fixes.json L5Q-2 (two fixes: What it moves; A and B, rewrapped).
+
+L5Q-3  MINOR  L5D-Q5 (Question; A)
+DEFECT: Q5 is two questions. Its second, how D4.8 item 2's "as U1's is" is read, changes no rule: L5-1.8 states the
+  behavior itself ("the verdict is reported on the ruled route with that configuration's measured size beside it"),
+  and session 8's handoff flags the phrase only as "inexact since P1". A ruling spent on it rules on wording. A's
+  label "Line L2's recommendation" also covers two things D4.8 item 2 does not state: the fixed order of routes (the
+  draft's) and the exemption of U1's and U2's routes (which follows from PR-1.3, not from line L2).
+EVIDENCE: D4.8 item 2: "Recommended: a comparison whose configuration fails the calibration at the ruled route is
+  tried on the other admitted routes (PR-1.2e) and reported on one that passes there; where none passes, the failure
+  is listed and the verdict is reported with that configuration's measured size beside it, as U1's is (Part D4.3)";
+  it orders nothing and gives the routes' sizes as "information for L5's fallback, not a ruling". Session 8's handoff,
+  item 2: "(item 2's 'as U1's is' is inexact since P1)". Near-true premise: "which passed its size check" (D4.7: "61
+  of 64 cells SIZE-OK by DR-1").
+FIX: fixes.json L5Q-3: the Question keeps the fallback only; A relabeled; the reading of "as U1's is" stays in L5-1.8
+  as the draft's statement, needing no ruling.
+
+L5Q-4  MINOR  L5D-Q6 (title, Question, B's Why)
+DEFECT: (a) "The ruling on P1 has the ratio ... 'evaluated and displayed at every horizon'": those are PR-1.3's words
+  (v1.1 on), carrying the orchestrator's reading of the Overtoad's note, not the ruling's words. The Overtoad, asked
+  what "evaluated" means, is interpreting a reading of his own note that he "may correct", and should see his words.
+  (b) B's Why, "a test of a quantity line L2 already measured above 1 at h >= 10 (1.11 to 1.73)": line L2's ratio was
+  measured on its synthetic designs (run A's records), not on L5's configurations, and it lies above 1 at every
+  horizon (1.02 to 1.06 at h 1 to 5). (c) Timing: B's argument rests on line L2's results; the label omits it.
+EVIDENCE: the log's row of 2026-12-05T10:01:10Z (P1): the note, verbatim, "let's keep, evaluate, and display both of
+  these. error differences over longer horizons is a signal i'm interested in evaluating.", then "Read by the
+  orchestrator as: ... the ratio of the two statistics' standard errors is evaluated and displayed at every horizon".
+  The L2 note's "The answers": "That reading is the orchestrator's, told to the Overtoad, who may correct it." PR-1.3's
+  U1 metric: "1.02 to 1.06 at h 1 to 5, 1.11 at h 10, 1.22 at h 21, 1.42 to 1.46 at h 42 and 1.65 to 1.73 at h 63".
+  The L2 note's P1 option 2: "measured on run A's raw records by the fidelity check of 2026-12-05".
+FIX: fixes.json L5Q-4 (two fixes: the title with the Question; B's Why). The draft's text for A: L5Q-12.
+
+L5Q-5  MAJOR  L5D-Q7 (candidate A, its Why and Text); the draft's L5-1.5 (a), (b), L5-1.7, L5-4.6
+DEFECT: A's "L5's own, from L5-1.7's calibration on each configuration's centered series" cannot measure the two
+  sizes the display exists for. L5-1.7 centers the route's per-date series by its sample mean and block-bootstraps it,
+  which measures whether the route's standard error handles the series' dependence. The distortion of v1.0's U1
+  statistic is a mean term under the null (its demeaning couples block returns to positions set from earlier in-fold
+  returns), which centering removes by construction; the method-level test's distortion comes from an estimation
+  penalty drawn once per fold, which a resample of one realized series holds fixed. So A would display, beside both,
+  a size near nominal whatever the real distortion. A's premise ("PR-3.8 already requires the calibration on L5's own
+  configurations") is true of the routes' calibration, not of these two quantities. The instrument in the draft that
+  samples those nulls is T1.2's null arm (L5-4.5: the returns block-bootstrapped within folds, the model re-fitted,
+  every test of L5-4.6 scored), which scores neither displayed statistic as drafted.
+EVIDENCE: L5-1.7: "its own per-date series (the loss differential, block return or contrast the route tests) is
+  centered by its sample mean, and R = 1,000 stationary block bootstrap resamples of the centered series are drawn".
+  The L2 note's D4.3: "The cause is the statistic, not the t test or the blocks. Demeaning each ticker's block returns
+  by the eval block's own mean couples them to the positions ... so the book's mean demeaned return carries a term
+  invisible to the t test's standard error". D4.2: "Centered by its fold-position expectation, the differential's mean
+  carries the per-fold estimation penalty sum (p - m)^2, a right-skewed random effect drawn once per fold". Line L2's
+  figures for the two displays are null rejection rates over re-fitted no-skill forecasts (size_tables.md Table 10,
+  option 1: 0.063 to 0.288 by the L2 note's D4.3; Table 11, b = 1: 0.069 to 0.124); on the forecast-level null, a mean-zero series like L5-1.7's centered resamples, the
+  same b = 1 route holds 0.049 to 0.063 (D4.2; Table 1c), the figure L5-1.7's calibration would approach.
+FIX: fixes.json L5Q-5 rewrites A: L5's own size is the displayed test's rejection rate over T1.2's null arm on that
+  configuration and dataset (L5-4.5), which then also scores v1.0's U1 statistic and the method-level test, with line
+  L2's figure beside it; where no null arm runs, line L2's figure alone, so marked. B unchanged. draft_fixes.json
+  L5Q-5: L5-1.5 (a) and (b) print A; L5-4.6 adds the two statistics to what the null arm scores. For the review round:
+  the method-level statistic in the null arm needs its fold-position expectation, estimated over the arm's
+  repetitions, as line L2's calibration run estimated it.
+
+L5Q-6  MINOR  L5D-Q8 (Question; candidate B)
+DEFECT: B is not answerable from the dialog: it has the Overtoad name "a route" for the share intervals
+  ("the share intervals on a route the Overtoad names"; Text "[the Overtoad's route]") while offering none, and line
+  L2 found no admitted alternative sized for the share contrasts. B can amend what can be named (U3's threshold) and
+  leave the shares as A does. Also, the Question calls the bootstrap "oversized ... 0.056 (h 1) to 0.101 at U3's
+  boundary", but line L2 found it SIZE-OK at h 1 there (0.056) and oversized only at h 2 to 63.
+EVIDENCE: D4.6: "the bootstrap machinery's size on a return differential is SIZE-OK at no horizon on any of the
+  three series"; size_tables.md Table 6, "R2 at L_A (beside)": 0.042, 0.051, 0.052, 0.043, 0.044, 0.038, 0.047,
+  0.046 (0.038 to 0.052). D4.8 item 14: "at U3's boundary it is SIZE-OK at h 1 (0.056) but reaches 0.060 to 0.101 at
+  h 2 to 63". Q8's other premises hold: Table 1's R3 column 0.080 (h 1) to 0.152 (h 63); Table 6's "R3 with the true
+  floor" 0.056 (h 1), 0.060 to 0.101 (h 2 to 63).
+FIX: fixes.json L5Q-6 (two fixes: the Question's figures; B).
+
+L5Q-7  MAJOR  L5D-Q9 (title, Question, candidates, What it moves); the draft's L5-2.3, L5-2.6, L5-4.3; BUDGET.md
+DEFECT: Q9 asks only about the own-ticker median. Line L1's catalog as confirmed at 2026-12-12T04:26:35Z puts Feng
+  et al.'s three mean cross-sectional rank ICs (feng-ta-rankic-5d, -10d, -20d; class 2), whose mapped R2 is that of
+  the cross-sectionally demeaned target (PR-2.3), in market-wide cells as well as own-ticker ones (S4 of
+  2026-12-12T04:26:35Z), at h 3, 5, 10 and 21 (class-3 entries at h 2, 42 and 63). The market-wide median there meets
+  the same choice, unruled. v1.5's DRAFT records the widening as a carry item (C07), but the choice exists whether or
+  not the fidelity review keeps C07, since S4 and the catalog place the effects. Left as it is, the values lane would
+  meet an unruled choice in market-wide cells, against the sequencing rule (every question before any PES value).
+  Knock-ons: L5-2.6 and L5-2.3's note name own-ticker cells only; L5-4.3's "at most six" value levels per (cell,
+  structure) become at most seven (SESOI_U1,h, SESOI_U2,h, three PES kinds, two second readings), and BUDGET.md's
+  upper count (19 non-zero levels) becomes 20.
+EVIDENCE: RULINGS_NEEDED.txt, S4: "What it moves: only Feng et al.'s three effects are counted (feng-ta-rankic-5d,
+  -10d, -20d; class 2). A (applied): as way (iv). B: mw h 3 (4, 4) to (3, 3), h 5 (4, 4) to (3, 3), h 10 (5, 5) to
+  (4, 4), h 21 (20, 18) to (19, 17), and mw h 2, 42 and 63 list one class-3 effect fewer"; its A's Text: "PR-2.2: a
+  statistic pooled over individual stocks and index funds, each member's own past its predictor, enters own-ticker
+  and market-wide." The log's last row: S4 confirmed ("Market-wide as well (Recommended)": COMMON_RULES_S9.md). v1.5
+  DRAFT, Part 9: "Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a market-wide
+  median, which holds such effects, Feng et al.'s three mean cross-sectional rank ICs (ruling S4 of
+  2026-12-12T04:26:35Z, post hoc: PR-0.5)." PR-2.3: a mean of per-date cross-sectional ICs maps "as the R2 of the
+  cross-sectionally demeaned target ..., multiplied by the target's idiosyncratic share of variance ... before it meets
+  a raw-return SESOI"; PR-2.2: "each kind's floor is T1.2's single-ticker in-span arm, its pooled idiosyncratic arm and
+  its pooled common arm, in that order". Q9's premises that hold: Wong et al.'s and Wolff and Echterling's among them
+  (the Phase-1 file's Part 9; the L1 note on C3-16); "about 0.56 at the pooled design's mean pairwise correlation 0.44"
+  (PR-2.3).
+FIX: fixes.json L5Q-7 widens Q9 so that it rests on S4 and the catalog, not on C07's wording; draft_fixes.json L5Q-7
+  widens L5-2.6, L5-2.3's note and L5-4.3 (BUDGET.md's count: noted for its next recomputation).
+
+L5Q-8  MINOR  L5D-Q10 (whole question): settled within the draft's own frame; drop
+DEFECT: Q10 asks whether NF_h and q are computed by the values lane before the push (A) or q is entered after it by a
+  new version (B). PR-2.1 groups q with the SESOI values "recorded in L5's pre-registration before any T1.2 result is
+  read", stating that q "depends on the baselines and the proxy's measured noise floor alone"; the draft's L5-0.3 (a)
+  puts every value in the reviewed, pushed text for that reason ("a file changed after its review is not the
+  reviewed file"). B would make q the only value entered after the review round, against the draft's own rule, for no
+  documented reason (its own Why not first: "a planned amendment where none is needed"). What remains is the values
+  lane's scope, an orchestration matter.
+EVIDENCE: PR-2.1 (quoted); the draft's L5-0.3 (a) (quoted); Q10's B.
+FIX: drop Q10 (fixes.json L5Q-8 replaces its block by a one-line record); L5-2.4 (b) keeps candidate A's text as its
+  statement, and L5-12.1 loses its {OPEN: Q10} marker (draft_fixes.json L5Q-8, two fixes).
+
+L5Q-9  MINOR  L5D-Q11 (What it moves; the bundle; A's aggregation)
+DEFECT: "What it moves: L5-7.1, L5-9.5" omits L5-1.6 (E7's alpha) and L5-1.13 (E7's margin), both marked {OPEN: Q11}.
+  Seven parameters are one choice; a partial change needs the dialog's free text. A's aggregation is one-sided: it
+  says when E7's presence is SUPPORTED across datasets ("on at least two of C1 to C3 at one look-back") but not when it
+  is REFUTED or NOT MEASURABLE across them (Q's power of at least 0.8 on every confirmation set, or on two?), which
+  L5-9.5 (a) states per dataset only; the review round should close it (not changed here: the candidate's meaning is
+  the drafter's). A's Text is not printed (L5Q-12); its timing label omits line L2 (L5Q-13). Premises that hold: the
+  plan's E7 row's drift of 0.3 and its example ("for example `returns_min`'s reversal", which is `returns_min` at
+  linear/1000's per-fold IC: the study's Part D); size_tables.md Table 9 checks one-ticker designs at h 1, 2, 3 and 5
+  with "a reversal predictor, the window-end day's return" (D4.6).
+FIX: fixes.json L5Q-9 (What it moves; the label); the aggregation gap left to the review round.
+
+L5Q-10  MINOR  L5D-Q12 (B; A's Why; What it moves)
+DEFECT: (a) B's "(i) 10% of K1's published 0.0487 (0.0049)": 0.0487 is neither K1's nor published; it is the fix
+  branch's single unseeded run of K0's code, and the paper prints 0.049. (b) A's Why, "the smallest difference the
+  literature itself treats as meaningful between LMU variants": the gaps are published, but no source in the
+  repository calls them the smallest meaningful difference. (c) What it moves omits L5-1.1 (d) and L5-1.13 (both
+  marked {OPEN: Q12}).
+EVIDENCE: the plan's T2.1 row: "K1's forward LMU within a stated factor of 0.0487, a single unseeded run of K0's
+  code, not K1's"; L5-6.2 likewise. The paper (papers/Parallelizing Legendre Memory Unit Training.pdf, text in this
+  lane's extract/parallel_lmu.txt): Table 2, psMNIST accuracy "LMU 97.15 ... Our Model 98.49"; Table 3, Mackey-Glass
+  NRMSE "LSTM 0.059, LMU 0.049, Hybrid 0.045, Our Model 0.044": so A's (i) 0.005 and (iv) 1.34 points hold.
+FIX: fixes.json L5Q-10 (two fixes: What it moves; A's Why with B).
+
+L5Q-11  MINOR  L5D-Q13 (A's Text; What it moves)
+DEFECT: A's Why extends the margin to volatility targets ("on volatility targets, theta's change by the same rule"),
+  but A's Text ("L5-9.3 (a): the margin is max(0.005, 0.1 |as-run value|) (PR-6.5 (c))") does not, and PR-6.5 (c)
+  defines the margin for cv_r2 and pooled R2 only, while L5-9.3 (a)'s evidence includes T3.2's alignment contrast and
+  volatility statistics. What it moves omits L5-1.13 ({OPEN: Q13}). The draft prints no text at L5-9.3 (a) (L5Q-12).
+EVIDENCE: PR-6.5 (c): "a cell's cv_r2, or a 12-dataset mean, moves by more than max(0.005, 0.1 |cv_r2 as run|);
+  pooled R2 against the train mean likewise".
+FIX: fixes.json L5Q-11; draft_fixes.json L5Q-12 prints the text.
+
+L5Q-12  MINOR  cross-cutting: the draft does not print candidate A's Text for L5D-Q6, Q7, Q11 and Q13
+DEFECT: The draft's header says the text printed at each {OPEN: Qn} is candidate A's. For four questions whose A gives
+  a quoted Text, the draft prints none: L5-1.5 (b) ("is evaluated and displayed at every horizon (L5-12.3 (a),
+  {OPEN: Q6})"), L5-1.5 (a) and (b) ("with its measured size (..., {OPEN: Q7})"), L5-9.5 ("{OPEN: Q11} fixes the
+  pre-registered predictor, ... the rules are these:", with no values) and L5-9.3 (a) ("beyond the margin of {OPEN:
+  Q13}"). The review round would read a draft that does not carry the recommended candidates. Every other A's Text
+  matches what the draft prints at the rule it names (checked for Q1 to Q5, Q8 to Q10, Q12, Q14 to Q22), except
+  Q15's at L5-7.3 and L5-7.5 (L5Q-16) and Q21's missing figure (L5Q-19).
+FIX: draft_fixes.json L5Q-12 (L5-1.5 (b) for Q6, L5-9.5 for Q11, L5-9.3 (a) for Q13); Q7's text is printed by L5Q-5's fixes.
+
+L5Q-13  MINOR  cross-cutting: timing labels
+DEFECT: The labels are honest about L5 (no L5 result exists) and none needs a value in view, but the header omits the
+  study's own results, and seven labels omit results their candidates' reasons rest on: L5D-Q3 (the study's F.2,
+  A's Why), Q6 (line L2's measured ratio, B's Why), Q7 (line L2's sizes, the premise), Q11 (line L2's Table 9, "h 1
+  decides"), Q17 (the study's oracle power, A's Why), Q18 and Q20 (LD's rulings, A's Why). Q16's (line L4): L5Q-14.
+  Q17's A also reasons from PR-1.3's illustrative SESOI magnitudes, not from computed values (no value is in view).
+EVIDENCE: Q3 A: "its F.2 on theta's plateau"; Q6 B: "line L2 already measured"; Q7: "Line L2's synthetic figures";
+  Q11 A: "line L2 size-checked h 1 to 5 only"; Q17 A: "the study's oracle needs R2 0.006 to 0.025"; Q18 A:
+  "megacap5 2015-2022's three columns are EXCLUDED"; Q20 A: "every column USABLE: no LD correction".
+FIX: fixes.json L5Q-13 (the header; the titles of Q3, Q17 and Q18). The titles of Q6, Q7, Q11, Q16 and Q20 are fixed inside
+  L5Q-4, L5Q-5, L5Q-9, L5Q-14 and L5Q-20.
+
+L5Q-14  MAJOR  L5D-Q16 (A's Why; title)
+DEFECT: "1.25 is the arc's ratified calibration factor for this task family (the L4 note's Part 6)" is false: no
+  ruling, and no rule of the Phase-1 file, fixes it. It is line L4's own decision rule for C4's calibration, written
+  before its comparisons ran. Told it is ratified, the Overtoad may treat A as settled. The label also omits that A
+  follows line L4's C4 result (K1 reproduced Figure 3 at ratios 0.99999 to 1.00002 against that factor; P4 failed
+  at 0.70). The question also has no Question line (L5Q-20).
+EVIDENCE: reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md ("written before any comparison
+  ran"): "PASS iff all eight ratios K1 / Figure 3 lie within [1/1.25, 1.25]". The L4 note, Part 6: "ratios between
+  0.99999 and 1.00002, against the rule's factor of 1.25"; "(ratio 0.70), so the stated prediction P4 (agreement
+  within a factor 1.25 at every such delay) fails at that one point". The plan's C4 row: "within a stated factor".
+  The Phase-1 file's only 1.25 is E6's ratio (PR-3.6); the log has no 1.25.
+FIX: fixes.json L5Q-14 (Why, label, Question line).
+
+L5Q-15  MAJOR  L5D-Q14 (Question missing; candidate B); the draft's L5-4.8
+DEFECT: Candidate B (a delta-method interval) contradicts the Phase-1 file and the plan, which fix a bootstrap
+  interval; L5 cannot change them (L5-0.2), so B is not a real alternative. And D4.8 item 6 asks a coverage check of
+  any method other than line L2's, which B omits ("no coverage check is proposed"). What is open is the bootstrap's
+  resampling scheme. The fitted model and the shrunk oracle are scored on the same draws, so a paired resampling is
+  the real alternative to line L2's independent one. The question has no Question line.
+EVIDENCE: PR-3.6: "SUPPORTED when the fitted model's 80%-power R2 is at least 2 times the shrunk oracle's with the
+  bootstrap interval excluding 2". PR-2.4: "exceeds SESOI_u,h with its bootstrap interval above it". The plan's T1.2
+  row: "a probit in sqrt(R2) ... giving the R2 at 50% and 80% power with a bootstrap interval"; its E6 row: "its
+  bootstrap interval excluding 2". D4.6 (D4-R6): "Recommended (not ruled): resample T1.2's repetitions within each
+  level independently for the fitted model and the shrunk oracle, refit both probits, and take the B 2,000
+  percentile interval"; D4.8 item 6: "E6's interval method (D4-R6's recommendation, or another, with its coverage
+  check)". L5-4.6 (f): "on the same draw, the full oracle ... and the shrunk oracle".
+FIX: fixes.json L5Q-15 recasts Q14 (Question added; B replaced by paired resampling with the same coverage check).
+
+L5Q-16  MAJOR  L5D-Q15 (candidate labels); the draft's L5-7.3, L5-7.5
+DEFECT: A is labeled "Line L2's recommendation", but line L2 recommended the U2 route of each horizon, which at h 1
+  is Bartlett weights at 2 lags with fixed-b critical values alone; A's h-1 lag set {2 fixed-b, 7, 15} is the draft's
+  (L5-1.5 (e)). B, "the U2 route alone at every horizon", is line L2's recommendation as written. The labels could
+  sway the answer. The draft is inconsistent at h 1: L5-7.3 and L5-7.5 print "on the U2 route of its horizon" (line
+  L2's words) while L5-1.5 (e) prints the lag set. B's Why not first is fair (the plan's Part 10 lag rule, "several
+  lags with the verdict at the most conservative, or a stationary block bootstrap", outside U2's verdicts). The
+  question has no Question line.
+EVIDENCE: D4.6 (D4-R6): "Recommended: each as a Diebold-Mariano-type test on its own per-date loss differential (one
+  minus the rank IC's per-date contribution; the 0-1 loss against the majority class), on the U2 route of its
+  horizon, with PR-3.8's calibration on its own differential". PR-1.3's U2 threshold: "tested by Bartlett weights at
+  2h lags with fixed-b critical values at h 1 and by PR-1.2e's non-overlapping samples at h 2 to 63".
+FIX: fixes.json L5Q-16 (relabels; Question line); draft_fixes.json L5Q-16 (L5-7.3 and L5-7.5 point at L5-1.5 (e)).
+
+L5Q-17  MINOR  L5D-Q17 (B's Why)
+DEFECT: "Why not first: cost (BUDGET.md) for a foreseeable outcome": BUDGET.md has no figure for T1.2 on C4's
+  partitions. (Timing: L5Q-13.)
+EVIDENCE: BUDGET.md sections 2 to 5 (no C4 entry).
+FIX: fixes.json L5Q-17.
+
+L5Q-18  NIT  L5D-Q19 (A's Why, B); the draft's L5-7.9 (d)
+DEFECT: "(PR-1.3, PR-1.4)": the Phase-1 file has no rule PR-1.4; the passage is its Part 1.4, as PR-1.3 itself cites
+  it ("(Part 1.4)"). The question has no Question line (L5Q-20). Premises hold (PR-1.3's U2 threshold quotes both
+  routes, 2021-12-29 and 2023-12-27, and the re-reading of megacap5's and sector5's C4 partitions).
+FIX: fixes.json L5Q-18; draft_fixes.json L5Q-18.
+
+L5Q-19  MAJOR  L5D-Q21 (Question missing; A; What it moves); the draft's L5-10.5, L5-6.7, L5-10.4 (1)
+DEFECT: The cap is never stated. A says "The cap is BUDGET.md's total for this design", but BUDGET.md gives a range
+  (about 337 to 763 CPU hours) and leaves five items unmeasured, among them C5 (ii), which the plan calls "possibly
+  larger than T1.2". The Overtoad cannot rule on a cap he is not shown, and a range is not a cap. The cut rule names
+  only T1.2's blocks G, B, F and E; if the cap still binds after they are cut (T1.3 alone reaches 174.5 CPU hours at
+  the upper count), the rule is silent. The plan's Part 4.8 asks that C5 (ii)'s configurations be timed and the
+  budget written "before Phase 2 is scheduled", while the draft times them after the push (L5-6.7, L5-10.4 (1)), so
+  the cap would be set without that figure. The question has no Question line.
+EVIDENCE: BUDGET.md section 5: "Measured or extrapolated items: about 337 to 763 CPU hours (...); 84 to 191 hours of
+  wall time at four processes. Not included: T1.4, C5 (ii), T2.2, the tree arms and K1's float64 factor, each
+  unmeasured." BUDGET.md section 3: "T1.3: 15.3 to 174.5 CPU hours". The plan's Part 4.8: "C5 (ii) adds its own:
+  possibly larger than T1.2, so one epoch of each configuration is timed and the budget written down before Phase 2
+  is scheduled". L5-10.5: "a cap of the CPU total BUDGET.md states for this design".
+FIX: fixes.json L5Q-19 states the figures and gives three candidates: A, the upper total, 763 CPU hours, with each
+  unmeasured item added at its timing probe's projection (the draft's intent, with a number); B, a lower cap, the
+  Overtoad's figure; C, the epoch and cross-validation timing probes first (the plan's Part 4.8), the cap set with
+  them in view. draft_fixes.json L5Q-19 prints A's number and closes the rule beyond T1.2's blocks (proposed: the
+  Overtoad is asked before any further run).
+
+L5Q-20  NIT  cross-cutting: six questions have no Question line (L5D-Q14, Q15, Q16, Q19, Q20, Q21)
+DEFECT: The dialog form needs a question that stands alone; these give only a title. L5D-Q13 and Q11 have one.
+FIX: fixes.json adds a Question line to each (inside L5Q-14, L5Q-15, L5Q-16, L5Q-18, L5Q-19 and L5Q-20 for Q20).
+
+L5Q-21  MINOR  point 6 of the brief: the proposed departures (the draft's L5-0.6)
+DEFECT AND JUDGMENT: (1) No heavy-run announcements: needs no ruling. The plan ties the announcement to CPU shared
+  with the adjacent arc ("heavy runs go one at a time, announced to the adjacent session, whose tests and harness
+  sweeps share the CPU": Part 10, Method; Part 12's "CPU contention with the adjacent arc's tests and its in-process
+  harness sweeps | capped thread counts; heavy runs one at a time, announced to that session"). That arc has closed
+  (juniper-ml#2942 and #2950: COMMON_RULES_S9.md), and L5-1.2 keeps the other two guards. The Phase-1 file's own
+  departures (1) to (17) were made by its text and review round, not by separate rulings (PR-0.4; PR-0.7), so a
+  departure forced by fact can stand in the reviewed text. (2) G1's N2: L5D-Q1 asks it; ready. But L5-0.6 says "No
+  other departure is proposed" and omits two of the same footing: (a) L5-11.5 sends findings bearing on R1 to R4 to
+  the orchestrator ("never to another session"), where the plan's Part 4.3 has this arc report them "to that session
+  first" and Part 12's guard reads "findings sent to that session first"; (b) L5-6.7 and L5-10.4 (1) time the
+  training configurations after the push, where the plan's Part 4.8 asks for them "before Phase 2 is scheduled"
+  (L5Q-19). The no-stacks hold of Part 4.3 lasts "until that session lifts it": with that session gone, only the
+  Overtoad can lift it; the draft keeps it (correct).
+FIX: draft_fixes.json L5Q-21 adds (a) to L5-0.6 (1) and (b) as L5-0.6 (3), unless Q21's C is chosen.
+
+L5Q-22  MAJOR  coverage (point 5): a value-defining choice the draft settles without a question: p_h at h > 1
+DEFECT: L5-2.2 (a) operationalizes PR-2.1's p_h (proposed) as "the injected signal itself, its sign read at each
+  scored block's first row". PR-2.1 defines p_h by "the sign of the oracle forecast of the structure the verdict is
+  judged on", and at h > 1 the oracle forecast of a block's target y_h is the sum of the injected signal over the
+  block's h rows, whose sign can differ from the first row's; at h 1 the two coincide. The choice sets SESOI_U1,h (and
+  SESOI_U5,h where U1's is the smaller) at h 2 to 63, and T1.2's value levels there. Under L5-0.7 the review round
+  reads the draft only after the values lane has computed these values, so a correction then would be made with the
+  values in view, against the sequencing rule. It must be ruled now.
+EVIDENCE: PR-2.1 (quoted); L5-2.2 (a) (quoted); L5-0.7's order ((1) questions, (2) values lane, (3) values printed,
+  (4) review round). PR-1.3's illustration: "SESOI_U5,h is U2's at h 1 and U1's from h 2".
+FIX: a new question, L5D-Q23 (fixes.json L5Q-22, appended after Q22; A the block sum's sign, B the draft's reading);
+  draft_fixes.json L5Q-22 marks L5-2.2 (a) {OPEN: Q23}.
+
+L5Q-23  MINOR  coverage (point 5): candidate questions left for the review round or the orchestrator
+Each is "(proposed)" in the draft or deferred by it, reviewable before any value is in view; listed so the
+orchestrator can add any of them to this round. (b) and (c) choose among documented alternatives, which the draft's
+own header sends to questions.
+  (a) L5-8.6: a known-outcome FAIL declared only at Bonferroni's level over the benchmark's cells (80 for T1.1), which
+      decides E1's presence through PR-6.4 ("one of L5's regression checks (T1.1, T1.4) fails its pre-registered
+      tolerance"). A: Bonferroni over the benchmark's cells, as drafted. B: each cell at one-sided alpha 0.05,
+      unadjusted (PR-6.4's "one of ... fails").
+  (b) L5-7.1 (iii): the short-term reversal predictor's look-back. A: 5 sessions (Lehmann's weekly horizon), as
+      drafted. B: 21 sessions (Jegadeesh's monthly horizon). The plan's T3.3 row names both published settings.
+  (c) L5-7.2: which LMU input set decides U3's verdicts in T3.2. A: `absret` (HAR's information set), `ret_range`
+      beside, as drafted. B: `ret_range` (the study's positive control: PR-7.2's positive-control row, PR-2.4's
+      volatility configuration), `absret` beside. Whether "beside" gives `ret_range` its own U3 verdict and Holm
+      family under L5D-Q22 is unstated.
+  (d) L5-12.3 (k): the class of a chosen subset of non-US developed-market large-capitalization stocks, deferred to a
+      count by the values lane. The orchestrator could take that count now (counts only) and, if any effect depends on
+      the reading, ask it in this round rather than mid-lane.
+
+L5Q-24  NIT  the draft's L5-8.4 (arithmetic)
+DEFECT: E5's refuting family is counted "eleven"; the members it lists are T3.1's four, T3.3's two, and T3.4's (i)
+  with and without the last day, (ii), (iii) linear and trees, (iv) linear and trees: 4 + 2 + 2 + 1 + 2 + 2 = 13
+  (this lane's count), as BUDGET.md's "E5's 10 non-tree predictors" plus three tree arms also gives.
+FIX: draft_fixes.json L5Q-24.
+
+L5Q-25  NIT  the draft's L5-1.3 (b) and L5-7.9 (b) (citation)
+DEFECT: They cite "the LD note's Part 5" for the inputs that read none of the affected columns; the statement is in
+  the LD note's Part 7 (under H3: "`returns`, `returns_min`, `ret_range`, `absret` and `absret_range` read none of them
+  and are untouched"). Part 5 is the recomputations.
+FIX: draft_fixes.json L5Q-25.
+
+=====================================================================================================================
+CLOSING LIST
+=====================================================================================================================
+- READY AS THEY ARE: L5D-Q1, L5D-Q22.
+- READY WITH A FORM FIX ONLY (a timing label, a Question line, a citation or a What-it-moves list; no premise or
+  candidate changed): L5D-Q3, L5D-Q11 (its aggregation gap is left to the review round: L5Q-9), L5D-Q18, L5D-Q19,
+  L5D-Q20.
+- NEEDING A FIX OF A PREMISE OR A CANDIDATE (applied in the patched file): L5D-Q2 (recast; a document-anchored
+  candidate added), L5D-Q4, L5D-Q5 (its second question removed), L5D-Q6, L5D-Q7 (candidate A's measurement
+  replaced), L5D-Q8, L5D-Q9 (widened to market-wide medians), L5D-Q12, L5D-Q13, L5D-Q14 (candidate B replaced),
+  L5D-Q15 (relabeled), L5D-Q16, L5D-Q17, L5D-Q21 (the cap stated; a third candidate).
+- TO DROP: L5D-Q10 (L5Q-8; the patched file keeps a one-line record, and its candidate A stands as the draft's text).
+- NEW: L5D-Q23, p_h at h > 1 (L5Q-22), appended to the patched file. Candidates not added, for the orchestrator or the
+  review round: L5Q-23 (a) to (d).
+- BUNDLES: L5D-Q11, Q12, Q16 and Q21 each put several parameters in one choice; a partial change needs the dialog's
+  free text.
+- ORDER OF ASKING: the patched file's order (DIALOG.txt, 22 forms); Q23 can go with Q9 (both set values the values lane
+  computes first).
+
+NOT VERIFIED, AND WHY
+- That no L5 run calls the model's decode_weights was checked by grep in the pinned model (tmp/reeval/pins/model/: defined
+  in units/lmu_varstep.py, called nowhere) and in juniper-recurrence's current bench/ and app (no call); the bench copy
+  T1.4 runs at June's commits (d527ca36, c5b8527a) was not read: reading it needs git outside this worktree.
+- That PR-4.6's re-selection needs the SEC cache re-extracted first: taken from session 8's handoff (item 3), not
+  re-derived.
+- BUDGET.md's figures were copied, not recomputed (the brief forbids timing probes; its arithmetic is the drafter's).
+- L5-12.3 (k)'s count of effects whose class depends on the non-US chosen-subset reading: not taken (grading the
+  catalog is out of this lane's scope).
+- Line L2's sizes were read from the L2 note and size_tables.md, not from its simulation records.
+- The paper figures Q12 cites (Tables 2 and 3) were verified in the repository's PDF; the plan's 92.65% (T2.2, in no
+  question) was not.
+- The harness preloads a memory index: it says L5's pre-registration follows v1.5 after the rulings of
+  2026-12-12T04:26:35Z, which agrees with the brief; nothing in it was used as evidence.

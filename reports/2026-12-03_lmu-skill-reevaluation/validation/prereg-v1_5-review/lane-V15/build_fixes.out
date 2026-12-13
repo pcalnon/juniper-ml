@@ -1,0 +1,9 @@
+lane V15 build_fixes.py: 11 fixes from fixes.json (sha256 493d29a8caa0730c3dbc3cb482451dc50a325dedb4e6da782a1047a66c8fb1bf)
+837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645  patched_preregistration_phase1_v1_5.md  (1 fix to tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md)
+b1beb5fbc9ea4f324dff9c96b9f9c8e6701abdbc0ad993dc45f9fb4f6cf4b1f5  patched_plan_v0_11.md  (2 fixes to tmp/reeval/v1_5/plan_v0_11.md)
+b83dc0cbe3ab308fc4208e69346682a58de17a12d41fa803c4d84959ae105e1a  patched_log_row.txt  (3 fixes to tmp/reeval/v1_5/log_row.txt)
+1480567c7808d7733e755615cbc7f2f252b61ce0bd87e9b6b74b639e53c6ef69  patched_CHANGES.md  (3 fixes to tmp/reeval/v1_5/CHANGES.md)
+85f6c27ac14fc83b5895b568988f5890414a96d98416715a30cc476cac7ba4bd  patched_version_mentions.txt  (1 fix to tmp/reeval/v1_5/version_mentions.txt)
+9cd1ea98e153129ec1bff4fccf13df63ceaa75c4c4f481a54dbf4bc244cc0223  patched_edit_scripts.py  (1 fix to tmp/reeval/s9/edit_scripts.py)
+be9365b4c0b5d7a1af1d087fee05c221c6620b05ba7db99d96de2a4c3c275009  my_v1_4_to_patched.diff
+no copy (no fix): patched_script_constants.txt, patched_note_pin_edits.py, patched_readme_edits.py, patched_log_row.py

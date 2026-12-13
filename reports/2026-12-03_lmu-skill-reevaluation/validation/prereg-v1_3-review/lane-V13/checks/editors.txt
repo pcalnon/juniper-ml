@@ -1,0 +1,73 @@
+== edit_scripts.edits(fake sha, deps='PR-0.7 (22)'): 14 files
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py: NEW (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py: NEW (v1.3: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.3 changes these rules);
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py: NEW (v1.3; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py: NEW #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: NEW (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: NEW #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (
+  util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py: NEW also checks the Phase-1 pre-registration's sha256 (v1.3; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py: NEW #: The Phase-1 pre-registration (v1.3; V4 was drawn against v1.0). V4 checks and records it
+  util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py: NEW (v1.3, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py: NEW the pre-registration's sha256 differs from v1.3's: refusing
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py: NEW preregistration_phase1.md (v1.3; written against v1.0);
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py: NEW the pre-registration's sha256 differs from v1.3's: refusing
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py: NEW #: The Phase-1 pre-registration this script records (v1.3; written against v1.0:
+  util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py: NEW PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py: NEW PREREG_VERSION = "v1.3"
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py: NEW preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+== edit_scripts.edits(fake sha, deps=''): 14 files
+  util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR
+  util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py: still names v1.2: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+== note_pin_edits L2: JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md
+  occurrences 1: '`8eb27283ce8fcb22f12a313c8ba0fe0cc6370b40e24976a7c5187b4763a745db`'
+    NEW: `be217f1fd06547ecda3add7b3f1a873ed409fbd194c4a7290e3cf5f7cd5e786d`
+  occurrences 1: '`570f2fea3f0988368a6d4f3328a811c6dcafecc11849401656541eaf42330342`'
+    NEW: `80b4ebd607c6f7a019dd6cc674d54e1a520897764f2e9a4132be6968c9d85e41`
+  occurrences 1: '`4d19e54829ba4a30e7ec25d0c0263845d71388dbea38a6d19daae630f97b0c64`'
+    NEW: `6b5a6e64698e26153f90edbce34efb4c5e5d6bad68a75ab8ad8445090d0f9b44`
+  occurrences 1: '`6485e4c8ed405082e2206e0fe82438f0ed22dd686a33aef5845d57f958a4a600`'
+    NEW: `010f9d52a463d81aa6f01d1d3779abda679a49bdf48eef1cacb99149777c9eb8`
+  occurrences 1: '**Status**: v0.4, part A after its result review:'
+    NEW: **Status**: v0.5, part A after its result review:
+  occurrences 1: "v0.4 records that the same four scripts moved to the pre-registration's v1.2, which carries the Over"
+    NEW: v0.4 records that the same four scripts moved to the pre-registration's v1.2, which carries the Overtoad's rulings of 2026-12-08 (Part D4.10; the Validation record's v0.4 entry), and v0.5 that they moved to its v1.3, which carries the Overtoad's rulings of 2026-12-10 (Part D4.10; the Validation record's v0.5 entry).
+  occurrences 1: "and v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `rep"
+    NEW: v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), and v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`);
+  occurrences 1: "Four changed again when the pre-registration's v1.1 landed (this note's v0.3), and again when its v1"
+    NEW: Four changed again when the pre-registration's v1.1 landed (this note's v0.3), when its v1.2 landed (v0.4) and when its v1.3 landed (v0.5), as PR-0.3 requires:
+  occurrences 1: 'before v1.1 and `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 (sha256, first 8 hex)'
+    NEW: before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)
+  ends with newline: True; tail: "\n### v0.5 (2026-12-11)\n\nMade for the pull request that lands the pre-registration's v1.3; no number, source, route or ruling of D4 changed.\n\n- D4.10: the four scripts move to v1.3 (PR-0.3), in the lines that name the version (the sha256 constant and, where present, the version constant, the refusal message and the common module's header reference); their sha256 before the move are given, and the outputs keep the sha256 they recorded (v1.0's), as computed.\n- The header says where v1.3 replaces v1.2 and where v1.2 is frozen.\n"
+== note_pin_edits L3: JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md
+  occurrences 1: '(sha256 `3f11fa9b...d69146` since its pre-registration constants, the two comments that name the ver'
+    NEW: (sha256 `e81f2603...004d97` since its pre-registration constants and the two comments that name the version moved to v1.3 on 2026-12-11; `3f11fa9b...d69146` from 2026-12-10, when they, the pre-registration check's docstring and its refusal text moved to v1.2; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1;
+  occurrences 1: "(v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's since)"
+    NEW: (v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's until 2026-12-11, v1.3's since)
+== l2 pairs with --part9-amended would add: ("the pre-registration's Part 9, as v1.1 and v1.2 amend it)", "the pre-registration's Part 9, as v1.1 to v1.3 amend it)")

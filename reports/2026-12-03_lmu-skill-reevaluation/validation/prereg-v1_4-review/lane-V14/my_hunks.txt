@@ -1,0 +1,84 @@
+LANE V14 -- EVERY HUNK OF THE v1.4 DRAFT AGAINST v1.3, AND WHAT EACH MAPS TO
+==========================================================================
+
+v1.3: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  sha256 05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b (1,058 lines)
+DRAFT: tmp/reeval/v1_4/preregistration_phase1_v1_4_DRAFT.md
+  sha256 a037768221e4469d4cfc1bc53078717e43c2e3768cbea581cc9cb21a711fd80b (1,071 lines), unchanged by this review
+Patched: tmp/reeval-v1_4-review/patched_preregistration_phase1_v1_4.md
+  sha256 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed (1,073 lines)
+
+How made: my own `diff -u` (my_v1_3_to_draft.diff) equals the drafter's v1_3_to_v1_4_DRAFT.diff line for line in its
+changed lines (6 removed, 19 added; 1,058 - 6 + 19 = 1,071); word_hunks.py (output word_hunks.out) lists every
+inserted, deleted or replaced token per hunk, so no byte outside the hunks below differs. The drafter's build also
+proves the inversion (build_report.json: inversion_gives_v1_3). The two hunks that hold v1.3 lines rewrapped (426
+and 858) hold no British form; no number of v1.3 moves (the only number an old span loses is the plan's v0.9, which
+becomes v0.10).
+
+Hunk 1 -- v1.3 lines 6-7 -> DRAFT 6-7 (replace): the version line and the sha256 line.
+  tokens: "v1.3" -> "v1.4"; "v1.3 (" inserted, nesting v1.3's description as v1.3 nested v1.2's; ") and checked by a
+  one-lane fidelity review, pushed 2026-12-11) amended by the Overtoad's rulings of 2026-12-11T22:32:51Z (items R1 to
+  R4 and A1 to A5 of the candidate texts ruled on" inserted; "v0.9" -> "v0.10"; "and " deleted before v1.2's sha256;
+  ", and v1.3's `05304d7e...`" appended (the full 64-hex sha256 in the file).
+  maps to: C01 and C02, version bookkeeping (the brief's item 4). Checked: parentheses balance; v1.3 was pushed on
+  2026-12-11 (the log's "2026-12-11 (push)" row; juniper-ml#2934, squash 811fa5d7); the sha256 equals live v1.3's;
+  v1.4's own sha256 is said to be recorded beside the file, in its log row, in the plan's v0.10 and the running log.
+
+Hunk 2 -- v1.3 line 13 -> DRAFT 13 (replace): the owner-rulings line.
+  tokens: the dates gain 2026-12-11; the candidate-text times gain 2026-12-11T22:32:51Z; ", and in
+  `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt` (its items R1 to R4 and
+  A1 to A5, labels distinct from the rulings R1 to R12 of 2026-12-08T04:30:09Z)" appended; two "and" become commas.
+  maps to: C03 (bookkeeping), with the one DERIVED clause "labels distinct from the rulings R1 to R12 of
+  2026-12-08T04:30:09Z" (v1.3's style; it says only what the item labels are). proposed_prereg_note_part5.txt is not
+  named: v1.4 carries none of its words (A1's text is RULINGS_NEEDED.txt's candidate A).
+
+Hunk 3 -- v1.3 line 426 -> DRAFT 426-428 (replace, insertion inside the line, rewrapped).
+  tokens inserted: "ticker's own past predicting its return is own-ticker whatever the instrument (a stock, an index,
+  a fund), and an index's own past is market-wide as well (ruling R1 of 2026-12-11T22:32:51Z, post hoc: PR-0.5); a "
+  (the line's "a specification enters every kind" keeps its own "a").
+  maps to: C04, R1 of 2026-12-11T22:32:51Z, candidate B's Text verbatim but for the locator "PR-2.2: " and its final
+  period (now the attribution). No reconciliation needed: v1.3 already says "a ticker's own past".
+
+Hunk 4 -- insertion after v1.3 line 466 -> DRAFT 469-471.
+  inserted: "Class 0's stocks are a large-capitalization index's full membership over time or the broad universe's
+  large-capitalization segment; a chosen subset of them is individual stocks of any universe (class 2; ruling R4 of
+  2026-12-11T22:32:51Z, post hoc: PR-0.5)."
+  maps to: C05, R4 of 2026-12-11T22:32:51Z, candidate B's Text with the reconciliation "class 0 is" -> "Class 0's stocks
+  are" (accepted: findings.txt, CHECKED AND ACCEPTED) and "(class 2)" sharing the attribution's parenthesis.
+
+Hunk 5 -- v1.3 line 507 -> DRAFT 512-514 (replace).
+  tokens: "times SESOI_U2,1;" -> "times SESOI_U2,1." followed by "Where the source shows neither the training data's
+  mean sign nor its majority class, no constant forecast's hit rate is p0 and the hit rate is not mapped (ruling R3 of
+  2026-12-11T22:32:51Z, post hoc: PR-0.5);" (the item's ";" moves to the new sentence's end).
+  maps to: C06, R3 of 2026-12-11T22:32:51Z, candidate A's Text but for the locator "PR-2.3 (Q2): ". DEFECT V14-1 (the
+  locator's scope is lost; v1.3's demeaned-target route is reached); patched hunk P1 below.
+
+Hunk 6 -- insertion after v1.3 line 742 -> DRAFT 750-751.
+  inserted: "A rule whose parameters the source does not state is not shown fixed before the evaluation data (ruling A2
+  of 2026-12-11T22:32:51Z, post hoc: PR-0.5)."
+  maps to: C07, A2 of 2026-12-11T22:32:51Z, candidate A's text verbatim but for the locator "PR-5.1 (S1): ".
+
+Hunk 7 -- insertion after v1.3 line 763 -> DRAFT 773-774.
+  inserted: "The membership of the cross-section a predictor is computed from is not an estimate the input depends on,
+  however chosen (ruling R2 of 2026-12-11T22:32:51Z, post hoc: PR-0.5)."
+  maps to: C08, R2 of 2026-12-11T22:32:51Z, candidate B's Text with the adaptation "under R7 (ii)" -> "the input depends
+  on" (v1.3's accepted C11 precedent) and the reconciliation ", however chosen" (accepted). NIT V14-4 (word order);
+  patched hunk P2 below.
+
+Hunk 8 -- v1.3 line 858 -> DRAFT 869-871 (replace, insertion inside the line, rewrapped).
+  inserted after S10's attribution: ", or by a metadata query before its round is called complete, both times recorded
+  and the outside count labeled an approximation (ruling A1 of 2026-12-11T22:32:51Z, post hoc: PR-0.5)".
+  maps to: C09, A1 of 2026-12-11T22:32:51Z, candidate A's text joined at its ellipsis to v1.3's S10 sentence.
+
+Not changed (checked): PR-0.7 (no departure: findings.txt); Part 9 (C3-16 and T1.1's item stay true); every other
+version mention (lines 8, 14, 35, 43, 51, 53, 177, 203, 209, 213, 261, 296, 301, 323, 1017, 1046, 1054 and 1070 name
+v0.1, v0.5, v1.0, v1.1 or v1.2 as history or as v1.0 to v1.3 left them); the bare "(rulings R1 and R5)" of
+2026-12-08 in PR-2.2 (R5 has no namesake of 2026-12-11 and the sentence names "ruling R9 of 2026-12-08T04:30:09Z").
+
+THE PATCHED COPY AGAINST THE DRAFT (fixes.json's two prereg fixes; my_v1_3_to_patched.diff is v1.3 -> patched)
+--------------------------------------------------------------------------------------------------------------
+
+P1 -- DRAFT line 514 -> patched 514-515 (V14-1a): "unless the source demeaned the target" inserted before R3's
+  attribution, which moves to its own line.
+P2 -- DRAFT lines 773-774 -> patched 774-775 (V14-4): ", however chosen," moved to follow the subject; rewrapped.
+No other byte differs (build_fixes.py: inversion exact; the arc's applier --strict gives the same bytes).

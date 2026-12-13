@@ -1,0 +1,16 @@
+lane V15: tmp/reeval/s9/edit_scripts.py's pairs and the drafter's script_edits.json, applied to in-memory copies of the 14 scripts with one placeholder sha256 for v1.5
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py | v1.4 left: False
+SAME util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py | v1.4 left: False
+14 of 14 scripts identical under both; 39 editor pairs, 39 drafter pairs

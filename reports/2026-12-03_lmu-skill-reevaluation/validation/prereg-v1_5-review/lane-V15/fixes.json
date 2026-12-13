@@ -1,0 +1,68 @@
+[
+ {
+  "id": "V15-1a",
+  "target": "prereg",
+  "old": "C3-16's question also concerns a market-wide median, which holds\nsuch effects, Feng et al.'s three mean cross-sectional rank ICs\n(ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5).",
+  "new": "C3-16's question also concerns a market-wide median holding such an\neffect, Feng et al.'s three mean cross-sectional rank ICs being market-wide\n(ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5)."
+ },
+ {
+  "id": "V15-5",
+  "target": "plan",
+  "old": "line L1's catalog had been re-edited to the rulings of 2026-12-11T22:32:51Z and checked by one lane (landed by\njuniper-ml#2949), with the candidate texts whose words it carries",
+  "new": "line L1's catalog had been re-edited to the rulings of 2026-12-11T22:32:51Z and checked by one lane (landed\nafterwards by juniper-ml#2949), with the candidate texts whose words it carries"
+ },
+ {
+  "id": "V15-1b",
+  "target": "plan",
+  "old": "Its Part 9 widens the carry item C3-16 to a market-wide median, which holds Feng et al.'s three mean cross-sectional\nrank ICs by S4. The scripts that held v1.4's sha256 hold v1.5's from the same pull request.",
+  "new": "Its Part 9 widens the carry item C3-16 to a market-wide median holding an effect whose mapped R2 is that of the\ncross-sectionally demeaned target, Feng et al.'s three mean cross-sectional rank ICs being market-wide by S4. The\nscripts that held v1.4's sha256 hold v1.5's from the same pull request."
+ },
+ {
+  "id": "V15-3",
+  "target": "log_row",
+  "old": "C3-16's question (which value a median takes for",
+  "new": "C3-16's question (which value an own-ticker median takes for"
+ },
+ {
+  "id": "V15-1c",
+  "target": "log_row",
+  "old": "also concerns a market-wide median, which holds Feng et al.'s three mean cross-sectional rank ICs, the only such market-wide effects in line L1's catalog.",
+  "new": "also concerns a market-wide median holding such an effect, Feng et al.'s three mean cross-sectional rank ICs being the only such market-wide effects in line L1's catalog."
+ },
+ {
+  "id": "V15-2",
+  "target": "log_row",
+  "old": "PES_h,k determinable in 24 of 24 cells as part 5 delivered the catalog, 20 as its result review edited it, 24 with the rulings at part 5's scope and 24 with like entries in every part, every one at class 2;",
+  "new": "PES_h,k determinable in 24 of 24 cells with like entries in every part, every one at class 2 (24 as part 5 delivered the catalog, 20 as its result review edited it, 24 with the rulings at part 5's scope);"
+ },
+ {
+  "id": "V15-1d",
+  "target": "version_mentions",
+  "old": "(Feng et al.'s three mean cross-sectional rank ICs, which enter it by ruling S4 of 2026-12-12T04:26:35Z).",
+  "new": "(Feng et al.'s three mean cross-sectional rank ICs being market-wide by ruling S4 of 2026-12-12T04:26:35Z)."
+ },
+ {
+  "id": "V15-1e",
+  "target": "changes",
+  "old": "Parts 6 and 11). Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a market-wide median, which holds such effects, Feng et al.'s three mean cross-sectional rank ICs (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5). --- ## 10. |",
+  "new": "Parts 6 and 11). Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a market-wide median holding such an effect, Feng et al.'s three mean cross-sectional rank ICs being market-wide (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5). --- ## 10. |"
+ },
+ {
+  "id": "V15-1f",
+  "target": "changes",
+  "old": "1. **C07** (Part 9): \"Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a market-wide median, which holds such effects, Feng et al.'s three mean cross-sectional rank ICs (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5).\"",
+  "new": "1. **C07** (Part 9): \"Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a market-wide median holding such an effect, Feng et al.'s three mean cross-sectional rank ICs being market-wide (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5).\" (in lane V15's words, its V15-1: the DRAFT's \"which holds such effects\" read as if one median held all three)"
+ },
+ {
+  "id": "V15-1g",
+  "target": "changes",
+  "old": "by C07 to the market-wide median, which S4 makes hold Feng et al.'s three.",
+  "new": "by C07 to a market-wide median holding such an effect, S4 making Feng et al.'s three market-wide."
+ },
+ {
+  "id": "V15-4",
+  "target": "edit_scripts",
+  "old": "Part 4, Part 6 -- while v1.5 changes PR-2.2 only, besides its header).",
+  "new": "Part 4, Part 6 -- while v1.5 changes PR-2.2 and adds one sentence to Part 9, besides its header)."
+ }
+]

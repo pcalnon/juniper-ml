@@ -1,0 +1,25 @@
+Lane F4: L1 part 4 result review, re-fetch from identifiers only (2026-12-10, 18:04Z to 18:31Z; about 27 minutes)
+
+Counts: 0 BLOCKER, 4 MAJOR, 3 MINOR, 5 NIT (findings.txt). fixes.json has 5 span fixes. Each "old" span occurs once and no two overlap. They edit four of the line's cat files and the build script, so a rebuild is needed after applying them. Before starting, the 18 delivered files matched tmp/reeval/s6/l1p4_delivered.sha256.
+
+Re-derived: 54 sources.
+- Set 1: the 15 counted part-4 sources.
+- Set 2: the 9 sources R4 or R5 moved.
+- Set 3: 30 drawn by random.Random(20261210).sample from a pool of 225.
+
+53 were re-fetched by routes derived from their identifiers. Every identifier resolved exactly. All 531 excerpts occur after normalization alone. 52 files are byte-identical to the catalog's copy. Every R4 pick, R5 median, the R3 value and 15 mappings recomputed exactly by two paths (recompute.json). The line's build functions, loaded read-only, reproduce determinability.json exactly; scenarios.json shows what each finding moves.
+
+Main findings:
+- F4-1: zw-csi300's p0 is the always-up share (0.4917). Up days are the minority in training and test, so the right p0 is the train-mean always-down forecast (0.5083). R2 goes from 0.0480 to 0.0282.
+- F4-2: Liu's S2 PASS rests on a one-period lag alone, which R7 grades UNCLEAR. It leaves the 10, 21 and 42 market-wide pools.
+- F4-3: Feng is class 1, but its 80 stocks are unnamed and unsized, and 21 ETFs sit in the scored universe. PR-5.4 at h 3, 5 and 10 drops to one value. Cell 21|cross-sectional moves from class 1 to class 2.
+- F4-4: Chue-Xu's quarterly effect is flagged non-headline. 63|market-wide goes from (4, 3) to (5, 4).
+- MINOR: Scholz's S2 fails R7 (ii); so may Cakmakli's (a reading); APR's DOI names another author list than the paper quoted.
+
+Not reached: lin2025chart. Its only listed route (inatgi.net) failed TLS on 8 attempts, so its value 0.048 is unchecked.
+
+No PES value or E5 verdict appears in the files this lane read. Lane C4 checks this in full.
+
+Preloaded context said nothing about part 4's sources or values.
+
+Verdict: yes-with-fixes.

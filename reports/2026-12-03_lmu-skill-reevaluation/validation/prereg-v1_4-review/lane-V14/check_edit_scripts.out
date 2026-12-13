@@ -1,0 +1,96 @@
+=== util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+      NEW: (v1.4: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+  RESIDUE line 12: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR
+=== util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: (v1.3: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.3 changes these rules);
+      NEW: (v1.4: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.4 changes these rules);
+=== util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: (v1.3; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+      NEW: (v1.4; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.4 changes these rules);
+  [1] OLD: #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+      NEW: #: The Phase-1 pre-registration this script checks (v1.4; written against v1.0; PR-0.3, PR-8.1).
+=== util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+      NEW: (v1.4: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+  [1] OLD: #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+      NEW: #: The Phase-1 pre-registration this script checks (v1.4; written against v1.0; PR-0.3, PR-8.1).
+  RESIDUE line 14: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR-0.7 (
+=== util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+=== util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: also checks the Phase-1 pre-registration's sha256 (v1.3; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+      NEW: also checks the Phase-1 pre-registration's sha256 (v1.4; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+  [1] OLD: #: The Phase-1 pre-registration (v1.3; V4 was drawn against v1.0). V4 checks and records it
+      NEW: #: The Phase-1 pre-registration (v1.4; V4 was drawn against v1.0). V4 checks and records it
+=== util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: (v1.3, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+      NEW: (v1.4, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.4 changes these rules);
+=== util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: the pre-registration's sha256 differs from v1.3's: refusing
+      NEW: the pre-registration's sha256 differs from v1.4's: refusing
+=== util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: preregistration_phase1.md (v1.3; written against v1.0);
+      NEW: preregistration_phase1.md (v1.4; written against v1.0);
+=== util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: the pre-registration's sha256 differs from v1.3's: refusing
+      NEW: the pre-registration's sha256 differs from v1.4's: refusing
+=== util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+=== util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: #: The Phase-1 pre-registration this script records (v1.3; written against v1.0:
+      NEW: #: The Phase-1 pre-registration this script records (v1.4; written against v1.0:
+=== util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+=== util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py
+  [1] OLD: PREREG_SHA256 = "05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b"
+      NEW: PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  [1] OLD: PREREG_VERSION = "v1.3"
+      NEW: PREREG_VERSION = "v1.4"
+  [1] OLD: preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+      NEW: preregistration_phase1.md (v1.4: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and none of v1.2 to v1.4 changes these rules);
+  RESIDUE line 14: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and none of v1.2 to v1.4 changes these rules);
+pairs: 39; files: 14

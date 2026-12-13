@@ -1878,11 +1878,18 @@ def jobs_for_changes(names: list[str], lanes: dict[str, Lane], checkout: Path) -
     return picks
 
 
+def _run_dir_key(name: str) -> tuple[str, int]:
+    """``STAMP``, then ``STAMP-2``, then ``STAMP-10``. String order puts ``-10`` before ``-2``."""
+    stamp, separator, suffix = name.partition("-")
+    return stamp, int(suffix) if separator else 0
+
+
 def run_dirs(log_root: Path) -> list[Path]:
     try:
-        return sorted(path for path in log_root.iterdir() if path.is_dir() and STAMP_RE.fullmatch(path.name) and (path / "summary.json").is_file())
+        found = [path for path in log_root.iterdir() if path.is_dir() and STAMP_RE.fullmatch(path.name) and (path / "summary.json").is_file()]
     except OSError:
         return []
+    return sorted(found, key=lambda path: _run_dir_key(path.name))
 
 
 def last_summary(log_root: Path) -> tuple[Path, dict] | None:

@@ -1,0 +1,218 @@
+LANE C5 -- result review of line L1, part 5 (fidelity to pre-registration v1.3, coverage and selection, the stopping
+rule and its limit statement, step 1's changes, the counts). Reviewer: lane C5 (blind; refute, do not confirm).
+Written 2026-12-11 (UTC). Plain text (the harness refuses a subagent's findings .md).
+
+DELIVERED FILES: `sha256sum -c tmp/reeval/s7/l1p5_delivered.sha256` gave 17/17 OK at the start (15:25:12Z;
+sha256_check_start.txt) and 17/17 OK at the end (sha256_check_end.txt): no delivered file moved while I worked.
+PRELOADED MEMORY INDEX on part 5: only that the LMU reevaluation arc's next steps were "prereg v1.3 NEXT, then BOUNDED L1
+part 5, then L5", with the arc's scratch in this worktree's tmp/. Nothing in it about part 5's results; nothing that
+contradicts the briefs or the files. I used none of it.
+
+WHAT I RE-DERIVED (own code from v1.3's text, in this directory; the line's build never imported)
+- The 24 PES cells and PR-5.4's 8 rows (cells_c5.py: classes, mapping, screen and pooling from the RAW coding only;
+  the build's classes, mapping and screen fields never read). Under the reading "headline, else the nearest horizon, then
+  catalog order; the source enters at the nearest class whose counted effect is eligible", it reproduces the line's
+  counted effect in all 24 cells, source by source (diff_counted.py prints nothing), so 24 of 24 determinable at class 2
+  as the line reports, and PR-5.4's rows exactly (h 1 and 2: Fons et al. and Kwiatkowski and Chudziak, two groups, no
+  bound; h 3 to 10: Wolff and Echterling, its bound; h 21 and 42: Martin and Wagner and Wong et al.; h 63: Martin and
+  Wagner; no (O1) bound eligible). States are robust to my sensitivity readings (US large-cap pre-2005 class 1 or 2;
+  author groups by ORCID or full name, or by family name; the kinds before or after the post hoc kinds correction).
+  MATCHED, except the kind reading in C5-1.
+- Part 4's counts as edited, on main's catalog: 17 of 24, every cell's numbers as RULINGS_NEEDED.txt states them; step 1's
+  rebuild moves no cell and no PR-5.4 row (step1cmp.py). MATCHED (so Q6, S1 and S2 moved no count, as the ruling expected).
+- The limit's triage classes per round (triage_cnt.py, from the four forks' triage files): MATCHED, confirming the post hoc
+  triage-reader correction.
+- P5-S's keyword-rule decisions (unread_rule.py): 2,735 unread decisions on 2,682 records, as the line counts; the random
+  audit's sample redrawn exactly from its stated frame and seed (redraw.py). MATCHED; but see C5-2.
+- The ten S10 counts' arithmetic per set: MATCHED; the round totals double count two seed works (C5-4).
+- The step-1 gate (gate.py): no fork decision or entry dated before STEP1_DONE (12:36:50Z). MATCHED.
+- Nothing computed that L1 must not compute: no PES value, no median across sources, no SESOI comparison and no E5
+  verdict in the note's added lines (note_added_lines.txt) or the outputs; values are listed per cell, never a median.
+
+SEVERITY COUNTS: BLOCKER 0, MAJOR 2, MINOR 7, NIT 2.
+
+C5-1
+SEVERITY: MAJOR
+LOCATION: catalogue.json entries oaw2193665509 (effect bm16-tech-med14-r2hm-21d), oaw4308305283 (ua22-tech-med14-r2hm-21d),
+  oaw7241987575 (liu-arma-r2hm-5d, liu-med4-r2hm-20d, liu-arma-r2hm-60d), all cataloged by P5-J; determinability.json
+  pes_by_h_kind "21|own-ticker", "42|own-ticker", "63|own-ticker"; additions_part5.json part5_moves; the note's count of
+  "24 of 24" determinable cells wherever it is stated.
+DEFECT: Part 5 codes an INDEX's own past (the S&P 500's technical indicators in two sources; the PHLX Semiconductor
+  Index's own ARMA and smoothing forecasts in Liu) as the own-ticker kind (bm16-tech and ua22-tech own-ticker ONLY, not
+  even market-wide; Liu own-ticker and market-wide). Line L1's own protocol.md, section 1, in force for part 5
+  (protocol_part5.md's header: "protocol.md (part 1) ... stay in force where v1.3 did not change them"), defines the kind
+  as "own-ticker time series (a stock's own past predicting its return)" and "market-wide (predictors of the market's or
+  an index's return)", and parts 2 to 4 applied exactly that to the same predictor types: part 2's nrtz2014 (14 technical
+  indicators of the index: market-wide), part 3's oaw3003243649 lee-dnn-tech ("the index's own technical signals
+  predicting the index's return: ... PR-2.2's market-wide"), part 4's bs2012 ("an index's own past is market-wide,
+  protocol.md section 1") and oaw4415174377 ("protocol.md section 1: an index's own past is market-wide"). Neither
+  v1.3, protocol_part5.md nor CONVENTIONS_P5.txt fixes another reading; part 4's eight index or fund effects coded
+  own-ticker were all unmapped, so this is the first part in which the reading decides a count, and the line neither
+  states it as a reading nor labels it. The integration correction's mapping "own-index to own-ticker and market-wide"
+  (kinds_fix.json, post hoc) adopts the same reading for 13 more effects (all unmapped; no count moves through them).
+EVIDENCE: tmp/reeval-l1-review-p5/lane-C5/cells_c5.py (my own derivation from v1.3's text and the raw coding; its
+  "headline_first" reading reproduces the line's counted effect in all 24 cells, source by source: diff_counted.py prints
+  nothing); ot_index.py with ot_index_counterfactual.txt: with an index's own past read market-wide only (protocol.md
+  section 1), own-ticker h 21, 42 and 63 are UNDETERMINED (2, 2) (the line: class 2 (5, 5), (5, 5), (3, 3)); every other
+  cell's state is unchanged (own-ticker h 10 falls to (4, 4), still class 2): 21 of 24 cells determinable, not 24.
+  tech_prec.py lists the precedent entries quoted above with their kind reasons.
+FIX: Re-code the index-target effects part 5 coded own-ticker (bm16-tech, ua22-tech and Liu's three among the mapped;
+  the 25 own-ticker-only and 17 own-ticker-plus-market-wide index or fund effects of part 5 in all, and the kinds fix's
+  "own-index" rule) to market-wide only, as protocol.md section 1 reads them, rebuild, and report own-ticker h 21, 42 and 63
+  UNDETERMINED (2, 2) (21 of 24 determinable). If the line holds that an index's own past is own-ticker, that is a new
+  reading of PR-2.2 decided after counts were read: label it post hoc, report every cell both ways, and list it for the
+  Overtoad beside Q5's kinds item (proposed_prereg_note.txt, part 5 section); it cannot silently replace protocol.md's.
+
+C5-2
+SEVERITY: MAJOR
+LOCATION: tmp/reeval/l1/part5/P5-S/ (view2.py, autodec.py, NOTES.txt, rule_decisions.tsv); prisma.json
+  stopping_rule.coverage_limit_part5 and stopping_rule.rounds (unscreened_queries 0 in every round); the note's Part 1.3
+  limit statement and Part 9 items 3 and 5.
+DEFECT: P5-S coded titles E-TOPIC WITHOUT READING THEM by keyword rules (a title with none of a list of "read terms" was
+  auto-coded; in view2.py such titles are shown at 24 characters, not the 45 its docstring says). (a) Not fixed before it
+  ran: no rule A or rule B is in protocol_part5.md (view2.py's docstring cites "protocol_part5.md P5-4", which fixes only
+  a forward set's query filter), CONVENTIONS_P5.txt ("every candidate screened at title level") or LOG.md before use; the
+  first LOG line naming a rule is 13:13:03Z, after the fact. Rule A's terms survive only inside view2.py's post-widening
+  state (view.py of 12:29:37Z has no rule). Rule B NARROWED rule A at about 12:43Z to 12:50Z (NOTES.txt and the code
+  disagree on the time), after rule-A sets had been viewed, and was WIDENED at 13:15Z after a targeted audit had read 90
+  of its titles and re-kept 31: both changes made after results were seen, neither labeled post hoc anywhere. (b) Not
+  admissible as screening: v1.3 PR-5.6 calls a round complete only when every candidate "has been screened at title
+  level", and the only keyword device it admits is a forward set's logged query filter, with the citers outside it "left
+  unscreened" and counted; PR-5.1 fixes eligibility before searching. A title coded unread is not screened, and the rules
+  were applied to backward sets too, where PR-5.6 admits no keyword filter at all. (c) The limit does not count them:
+  prisma.json's coverage_limit_part5 and the rounds report every query screened (unscreened 0), and the note mentions the
+  rule decisions only as "a selection risk" and a "process defect" (Part 9), not in the limit statement the ruling of
+  2026-12-10T22:53:54Z requires.
+EVIDENCE: unread_rule.py with unread_rule.json: 2,735 unread rule decisions on 2,682 records; none kept in any screen, 9
+  decided in another process's screen, so 2,673 records rest ONLY on an unread keyword code: round 2 548, round 3 1,993,
+  round 4 132. redraw.py reproduces the random audit's 120-decision sample exactly (seed 20261211, frame 2,416): its 6
+  misses (5.0%, Wilson 2.3% to 10.5%) project about 115 (53 to 241) kept records among the 2,296 unread rule-B decisions;
+  rule A's 439 were never sampled. LOG.md lines 369 to 411 (tmp/reeval/l1/LOG.md), NOTES.txt, view2.py, view.py.
+FIX: Count the 2,673 records in the limit statement by round as "coded at title level without being read (not screened:
+  PR-5.6)", with the audit's projected misses, in prisma.json (coverage_limit_part5 and each round) and in the note's Part
+  1.3 and Part 9 (fixes.json C5-2a, C5-2b give the note's text); label rules A and B and both changes post hoc in
+  additions_part5.json and the note; record that their rounds are not complete, nor complete within their filters, on
+  this ground too. If the line wants the device for a later part, it is a rule change for the Overtoad
+  (proposed_prereg_note.txt), never a reading.
+
+C5-3
+SEVERITY: MINOR
+LOCATION: protocol_part5.md P5-2 (S10) and P5-7; proposed_prereg_note.txt p5-a; the note's Part 1.3 ("each now exact";
+  both tables' "(exact)"); prisma.json outside_filters_counted_is / outside_filters_known_is "complete".
+DEFECT: v1.3's adopted text is "with the count of all its citers logged at the time of its query"; the ten counts were
+  taken on 2026-12-11 (12:26:34Z to 12:26:43Z), one to eight days after the sets' own queries (2026-12-03T17:57:13Z to
+  2026-12-10T16:22:37Z). P5-2 reads RULINGS_NEEDED.txt's candidate-A rationale ("logged before the round is called
+  complete") over the text the Overtoad adopted, and p5-a itself proposes new text to cover it, which shows v1.3's words
+  do not. Nothing moves (no round is complete for other reasons), but the note and prisma.json call the resulting
+  outside-filter counts "exact" / "complete", while the per-set records rightly say "computed from counts taken at two
+  times": a difference of counts taken days apart is an approximation.
+EVIDENCE: s10.py (each set's matching_filter_utc against its s10 utc); P5-2's own words "labeled 'computed from counts
+  taken at two times'".
+FIX: Say the ten sets do not meet v1.3's S10 as worded (or list the reading for the Overtoad as p5-a does, labeled as a
+  reading against the adopted text), and replace "exact" by "counts taken at two times" for rounds 1, 2 and 4 (fixes.json
+  C5-3a, C5-3b, C5-3c, with C5-4's corrected totals); in the build, label those rounds' outside counts the same way.
+
+C5-4
+SEVERITY: MINOR
+LOCATION: prisma.json stopping_rule.rounds (outside_filters_known) and coverage_limit_part5.rounds
+  (outside_filters_counted), rounds 1 and 2; the note's Part 1.3 (both tables and the step-1 sentence) and Part 9.
+DEFECT: The round totals of "citers outside the filters" sum per-set counts, so a seed work with two keyword-filtered sets
+  is counted twice: the LMU paper (W2970783931, 305 citers in all) contributes 258 + 199 = 457 outside citers, and S4
+  (W3209374680, 5,148 citers) 4,956 + 4,913 = 9,869, each more than all its citers. The double count is new in part 5
+  (S10's counts filled both works' sets).
+EVIDENCE: outside_union.py with outside_union.txt: counting each work once (all citers less the union of its sets'
+  screened ids: 126 and 408), round 1 is 7,379 (not 7,657) and round 2 31,969 (not 37,098; 30,132 not 35,261 at step 1);
+  rounds 3 to 5 have no work with two sets and match.
+FIX: Count each seed work once in the build (all citers less the union of its filtered sets' screened ids) and rebuild;
+  fixes.json C5-3a, C5-4a to C5-4d give the note's numbers.
+
+C5-5
+SEVERITY: MINOR
+LOCATION: prisma.json stopping_rule.coverage_limit_part5; the note's Part 1.3 limit paragraph and Part 9 item 3;
+  protocol_part5.md P5-7.
+DEFECT: The limit omits records PR-5.6 counts against completeness: 21 part-5 reports retrieved and NOT assessed (latest
+  full-text decision not_assessed; none is in any round's kept_never_sought_keys, and the limit has no category for
+  them), several stopped for budget ("not assessed in P5-S's budget", "read in part, budget"), which contradicts the
+  limit's sentence that part 5 assigned no budget code and left every unreached record kept and never sought. P5-7 also
+  asks for the reports sought and not retrieved PER ROUND; prisma.json gives one global 847.
+EVIDENCE: notassessed.py (21 not_assessed records, 0 in any never-sought list; 432 part-5 not-retrieved records).
+FIX: Add per round the reports retrieved and not assessed (with the budget-caused ones named) and the reports sought and
+  not retrieved, in the build's coverage_limit_part5 and the note (fixes.json C5-2a, C5-2b add the 21 to the text).
+
+C5-6
+SEVERITY: MINOR
+LOCATION: catalogue.json effects ito21-tc-hit-1d (oaw3175739105), zh-ens-hitp0-w and zh-idx-hitp0-w (oaw3194570300),
+  djo-sp-hitp0-21d (oaw4287589027), chs-spy-hitp0-1d (oaw7204606549), yk-sel-hitp0-w (oaw7241577656) and the three
+  zha21-facnn-*-hit-1d (oaw3145838940); protocol_part5.md P5-1 (Q2); proposed_prereg_note.txt p5-k.
+DEFECT: v1.3 PR-2.3 (Q2) maps a hit rate with p0 only as the hit rate of the constant a no-skill model fitted to the
+  TRAINING data forecasts, "otherwise it is not mapped". These nine effects take an always-up p0 whose training majority
+  the source does not show (their p0_basis says so), the three zha21 ones the whole data set's share rather than the
+  evaluation rows'. The line flagged them post hoc (p5-k) but left them mapped, so the catalog's 258 mapped values include
+  nine v1.3 does not map. P5-1's Q2 bullet is itself inconsistent ("only with p0 = the training constant" against "Where
+  the source shows neither ... nor the evaluation rows' class shares, the hit rate is not mapped"), so two readers can
+  apply it two ways, as the forks did. No count moves: every unit fails.
+EVIDENCE: q2.py (11 part-5 hit_rate_with_p0 effects; only oaw2794757410's two show the training majority).
+FIX: Re-code the nine as other_unmapped (unmapped_reason "p0 not derivable (Q2)"), rebuild (258 mapped values become 249),
+  and note P5-1's inconsistency in the Validation record.
+
+C5-7
+SEVERITY: MINOR
+LOCATION: catalogue.json oaw7164999578 (the momentum-trend grid; oos_equity_return value true, bears true, round 2);
+  proposed_prereg_note.txt p5-e; protocol_part5.md P5-2 (S1) and P5-3 item 1.
+DEFECT: P5-2's S1 rule reads a source as out of sample only "when the rule's form and every parameter are stated as fixed
+  before the evaluation data". The grid's own S1 grade says its thresholds, entry rule and regime classifier are WITHHELD,
+  "not shown fixed before the evaluation data", yet the entry is coded as its own out-of-sample evaluation and bears. The
+  choice (p5-e) was made at step 1 after reading the source, not in the protocol, and is not labeled post hoc; "not
+  shown is not shown" (S8, p4-h) reads it the other way.
+EVIDENCE: step1_entries.py output (S1 UNCLEAR reason; bears True).
+FIX: Code its oos_equity_return value false ("S1: parameters withheld, not shown fixed before the data"), so round 2's
+  bearing additions fall from 243 to 242, or label p5-e post hoc and report the round-2 count both ways.
+
+C5-8
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py line 505; catalogue.json bears_on_e5_or_pes_v12.rule (all 765
+  entries); prisma.json stopping_rule.rule.
+DEFECT: The bearing flag of every entry (332 of them part 5's) is computed under v1.3 (S2, S3, S4 and S8 decide it:
+  yan2025hstmamba no longer bears through S2), but its label is the literal "v1.2 PR-5.6; protocol_part4.md P4-5 (a)".
+  Line 505 is outside the brief's 12 listed labels (lines 547 to 1867, all of which now say v1.3), but the brief's rule
+  ("labels that name v1.2 as the version an output is computed under ... must say v1.3") covers it. NIT beside it: the
+  current stopping_rule's "rule" reads "v1.2 PR-5.6 (the Overtoad's ruling of 2026-12-08T04:30:09Z) ..." while its summary
+  says v1.3 (script_constants.txt classed it HISTORICAL).
+EVIDENCE: bear_label.py (765 of 765 entries carry the v1.2 literal); build line 505.
+FIX: fixes.json C5-8a (C.PREREG_VERSION, as the other labels use; no field renamed); optionally relabel stopping_rule.rule
+  "v1.3 PR-5.6 (scoped by the ruling of 2026-12-08T04:30:09Z; S1 to S10 of 2026-12-10T22:53:54Z)".
+
+C5-9
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l1/part5/CONVENTIONS_P5.txt (OWNERSHIP: P5-S "priority 3" from T0); the note's Part 9.
+DEFECT: The ruling (2026-12-10T22:53:54Z) and the brief put round 5's seeds and the kept records that can bear on E5 or
+  PES FIRST. P5-A gave one of its four forks (P5-S) the seeds of rounds 2 to 4 (the brief's item 3) from T0, in parallel.
+  At the budget's end item 3 was finished (184 seeds) while items 1 and 2 were not: 73 round-5 seeds not run, and 203
+  (P5-J) plus 32 (P5-K) T1 records not reached; P5-R also spent turns on item 4 (NBER, lin2025chart) while round-5
+  seeds stayed unrun. A defensible allocation, but a selection choice that shaped the coverage, and the note does not state it.
+EVIDENCE: CONVENTIONS_P5.txt; LOG.md lines 362, 398, 423, 445 to 453; prisma.json round 5 seeds_not_run 73.
+FIX: State the allocation in the note's Part 9 and Part 1.3 limit (which fork took which item from when, and what of
+  items 1 and 2 it left), so L5's reader can weigh the coverage.
+
+C5-10
+SEVERITY: NIT
+LOCATION: additions_part5.json q6_us_all_stocks.reading (copied from tmp/reeval/l1/part5/P5-A/q6_us_all_stocks.json).
+DEFECT: "The reading of each line was fixed at 2026-12-11T12:40Z, before step 1's rebuild was run": the record is dated
+  12:33:53Z (its utc and file time), the edits script says "about 12:32Z", and step 1's rebuilds ran at 12:36:10Z and
+  12:39:46Z, so "12:40Z" is after both.
+EVIDENCE: file times (UTC) of q6_us_all_stocks.json, build_step1.out, build_step1_v2.out; the edits script's line 30.
+FIX: Correct the time to "about 12:32Z (the record's utc 12:33:53Z)" in the record that feeds the build, and rebuild.
+
+C5-11
+SEVERITY: NIT
+LOCATION: the note's Part 9 item 3 ("audits re-kept 31 of 90 and 37 of 176 rule-A decisions"); LOG.md 13:20:08Z.
+DEFECT: The two targeted audits read mostly RULE-B decisions (rule_decisions.tsv: of the decisions still in force, audit1
+  marks 40 rule B and 6 rule A, audit2 109 rule B and 8 rule A; NOTES.txt calls the first "rule-B audit").
+EVIDENCE: rule_decisions.tsv read_in column (unread_rule.json "rule_decisions").
+FIX: fixes.json C5-11a.
+
+POST HOC CORRECTIONS THE LINE LABELS (each checked): the seventh S2 record (oaw4366732161: S2's words fit; moves round 2's
+additions by one and round 3's seeds by one; no cell): stands. The 43-effect kinds correction: moves no cell's state
+(my derivation both ways), but its "own-index to own-ticker" mapping is C5-1's reading. The triage-reader fix: confirmed
+exact (triage_cnt.py). p5-h (overnight H = 0), p5-i (affine-rescaled rank correlation left unmapped), p5-j (unstated step
+unit): readings, labeled, none moves a count. p5-k: C5-6. p5-e: C5-7 (not labeled post hoc).

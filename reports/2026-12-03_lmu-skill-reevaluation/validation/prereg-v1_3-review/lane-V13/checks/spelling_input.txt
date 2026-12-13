@@ -1,0 +1,167 @@
+**Version**: v1.3 -- the Phase-1 pre-registration of record: v1.2 (v1.1 (v1.0, after review round 1 (three lanes) and a second look (two lanes), pushed 2026-12-03, amended by the Overtoad's rulings of 2026-12-04T01:35:00Z, 07:21:04Z and 2026-12-05T10:01:10Z and checked by a one-lane fidelity review, pushed 2026-12-07) amended by the Overtoad's rulings of 2026-12-08T04:30:09Z (R1 to R12, and PR-5.6's stopping rule scoped) and checked by a one-lane fidelity review, pushed 2026-12-10) amended by the Overtoad's rulings of 2026-12-10T22:53:54Z (items Q1 to Q6 and S1 to S10 of the candidate texts ruled on, and line L1's next step), verbatim in the log (Part 10), and checked by a one-lane fidelity review; it binds from its push (PR-0.3, PR-0.5). PR-1.3's Q6 table is ratified (PR-0.4), with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions (U1's metric, U2's and U3's thresholds) amended at 2026-12-05T10:01:10Z. Each change made after a result had been read is labeled post hoc where it is made (PR-0.5).
+**sha256**: of these bytes, recorded outside them as v1.0's was (PR-0.3): in `preregistration_phase1.sha256` beside this file, in this version's row of the log (Part 10), in the plan's v0.9 and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). v1.0's sha256 was `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, v1.1's `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`, and v1.2's `0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`.
+The rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10 that this version carries are verbatim in the log, `preregistration_phase1_log.md` (Part 10), and the candidate texts ruled on at 2026-12-08T04:30:09Z and 2026-12-10T22:53:54Z, whose words it carries, in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_2-rulings/RULINGS_NEEDED.txt` and in `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` (its items Q1 to Q6 and S1 to S10, labels distinct from the plan's Part 13 questions and from PR-5.2's grades S1 to S5), with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`.
+    "when two rounds add no eligible source"; post hoc (the Overtoad's ruling of 2026-12-08T04:30:09Z);
+  - (22) line L1 runs one more budgeted part after its part 4 (about 4 hours: round 5's seeds and the kept records
+    that can bear on E5 or PES first), and L5's pre-registration then proceeds whatever the stopping rule's state,
+    with the coverage reported as a limit (PR-5.6), where the plan's Part 6 has snowballing stop when that rule is
+    met; post hoc (the Overtoad's ruling of 2026-12-10T22:53:54Z).
+    For an odd number of specifications, or a statistic PR-2.3 maps to itself, the median's value is the same in
+    either order; an even-count median of another statistic needs each specification's value
+    (ruling Q4 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    A source's headline specification is its headline at every horizon it reports; the same standing compares a value
+    with a value, an (O1) bound with a bound, and a headline with a headline, whatever their kind
+    (ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    A statistic computed over a cross-section that mixes individual stocks with portfolios, funds or indexes takes the
+    farthest class any of its members would take (class 2 within a factor 2, class 3 within a factor 4); class 0 or 1
+    holds only for a cross-section shown to be individual stocks of that class's universe
+    (ruling Q1 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    Class 1's "all US stocks" is the broad universe itself (all listed stocks, CRSP's universe, or a broad index's
+    full membership over time); a chosen subset is individual stocks of any universe (class 2), and a subset chosen on
+    later data is graded by S3 as well (ruling Q6 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    (then p - p0 + 1/2 is mapped, an approximation stated with the value), the constant being the one a no-skill model
+    fitted to the training data forecasts (the training mean's sign; for a direction target, its majority class); a
+    printed share of the evaluation rows in that class is its hit rate
+    (ruling Q2 of 2026-12-10T22:53:54Z, post hoc: PR-0.5); otherwise it is not mapped: on the study's
+  A rule fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an
+  out-of-sample evaluation (ruling S1 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    A revised (current-vintage) value of an input is not shown available at forecast time unless the source shows the
+    vintage used; a filter, screen or normalization estimated over the sample is an estimate the input depends on,
+    except an affine rescaling that a regression with an intercept leaves without effect on its forecasts
+    (ruling Q5 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    reports its own out-of-sample evaluation of forecasts of an equity return target shown by the source (a stock's, a
+    portfolio's or an index's return, its direction, or its price at a future date;
+    rulings S3 and S8 of 2026-12-10T22:53:54Z, post hoc: PR-0.5) at a horizon within a factor 4 of a grid horizon
+    (PR-2.2; H in sessions, an intraday horizon divided by the market's regular session length:
+    ruling S4 of 2026-12-10T22:53:54Z, post hoc: PR-0.5), whether or not PR-2.3
+    statistics PR-2.3 does not map, so every addition is flagged under this definition before its round is counted.
+    A horizon the source never states is not shown within a factor 4 of a grid horizon; the source is cataloged with
+    its claims and does not bear on E5 or PES (ruling S2 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+    budget-coded (E-PRIORITY or E-BUDGET) or kept and never sought (P3-8).
+    Round n + 1 snowballs from every source cataloged from round n's records, a review or survey backward only
+    (ruling S6 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    A record belongs to the round of the earliest round query that returned it
+    (ruling S5 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    An addition belongs to the round of the earliest round query that returned the record it was cataloged from
+    (ruling S9 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).
+    A record kept at title level is assessed when a full-text decision resolves it as the same report as a cataloged
+    source, with or without a file of its own (ruling S9 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+    unscreened (P3-8; line L1's note, Part 1.3).
+    A keyword-filtered forward set counts toward completeness within its filters only with the count of all its citers
+    logged at the time of its query (ruling S10 of 2026-12-10T22:53:54Z, post hoc: PR-0.5);
+    its round's completeness unchanged;
+  - Line L1's next step, after its part 4: one more budgeted part (about 4 hours: round 5's seeds and the kept records
+    that can bear on E5 or PES first); then L5's pre-registration proceeds whatever the rule's state, with the
+    coverage reported as a limit (the Overtoad's ruling of 2026-12-10T22:53:54Z, which amends the ruling of
+    2026-12-08T04:30:09Z that L5's pre-registration waits for the scoped snowballing; post hoc: PR-0.5; PR-0.7 (22)).
+
+**Status**: v0.9 -- the design of record
+its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6), its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7) and its v1.3, which carries the Overtoad's rulings of 2026-12-10, recorded (Part 14.8).
+L1's parts 1 to 4 (Part 6; #2776, #2909, #2924, #2928)
+Not yet run: LD's re-selection under the pre-registration's PR-4.6, L1's bounded part 5, L2's part B,
+keyword filters (the pre-registration's PR-5.6 and PR-0.7 (21)); line L1 runs one more budgeted part after its part 4
+(about 4 hours: round 5's seeds and the kept records that can bear on E5 or PES first), and L5's pre-registration then
+proceeds whatever the rule's state, with the coverage reported as a limit (the pre-registration's PR-5.6 and
+PR-0.7 (22)). The evidence matrix has a setting-distance column, so no monthly or index-level result
+that held v1.1's sha256 hold v1.2's from the same pull request.
+
+### 14.8 The Phase-1 pre-registration v1.3 (v0.9, {DATE})
+
+`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.3, sha256 `{V1_3_SHA256}`, after a one-lane
+fidelity review (`{V1_3_RECORD}`), replaces v1.2 (sha256
+`0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7`, Part 14.7), frozen as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`. It carries the Overtoad's rulings of
+2026-12-10T22:53:54Z logged in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`, asked after
+line L1's part 4 and its result review with the candidate texts whose words it carries
+(`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt`, its items Q1 to Q6 and
+S1 to S10, with part 4's texts for S1 to S10 beside it in `proposed_prereg_note_part4.txt`): before any PES value, a
+statistic over a cross-section that mixes individual stocks with portfolios, funds or indexes placed in the farthest
+class any of its members would take (Q1) and a hit rate's p0 taken from the constant a no-skill model fitted to the
+training data forecasts (Q2); line L1's part-4 review readings confirmed (a source's headline specification its
+headline at every horizon it reports, with R4's same standing stated, Q3; R5 needing each specification's value only
+for an even-count median of a statistic not mapped to itself, Q4; revised values and sample-wide filters under R7, Q5;
+class 1's "all US stocks" the broad universe itself, Q6); the stopping rule's accounting (S1 to S10: a rule fixed
+before the evaluation data an out-of-sample evaluation; a horizon never stated not shown within a factor 4; a future
+price a return target; an intraday horizon in sessions; a record's round, a round's seeds and an addition's round;
+assets not named not shown to bear; a record resolved in full text as a cataloged report assessed; a keyword-filtered
+set's count of all its citers logged; S7's reading and two of the build's corrections are v1.2's words already); and
+line L1's next step, one more budgeted part, after which L5's pre-registration proceeds whatever the stopping rule's
+state, with the coverage reported as a limit (it amends the ruling of 2026-12-08T04:30:09Z that L5's pre-registration
+waits for the scoped snowballing, whose sequencing Part 14.7 records). Each is labeled post hoc where its PR-0.5
+requires; none moves a number. It adds one departure from this plan, twenty-two in all (its PR-0.7 (22)): line L1's
+next step, where Part 6 had snowballing stop when its stopping rule is met (Part 6 now says so). Its PR-0.7 (1) to
+(17) stay aligned by reference only, as Part 14.6 records; (18) to (22) are aligned in the body. Its Part 9 is
+unchanged. The scripts that held v1.2's sha256 hold v1.3's from the same pull request.
+
+---
+
+## Appendix A
+| {DATE} (push) | v1.3 | **v1.3 pushed** as a signed commit after a one-lane fidelity review (`{V1_3_RECORD}`, its files in `{V1_3_REVIEW_DIR}`); sha256 `{V1_3_SHA256}`, which replaces v1.2's in `preregistration_phase1.sha256` (v1.2's stays in this log's v1.2 row; v1.2 is frozen as `validation/frozen/prereg_v1_2.md`). It carries every ruling of 2026-12-10T22:53:54Z (PR-0.5), each in the rule it names, in the words of the candidate texts ruled on (`validation/prereg-v1_3-rulings/RULINGS_NEEDED.txt` and, for S1 to S10, part 4's texts beside it, `validation/prereg-v1_3-rulings/proposed_prereg_note_part4.txt`): PR-2.2 places a statistic computed over a cross-section that mixes individual stocks with portfolios, funds or indexes in the farthest class any of its members would take (Q1), makes a source's headline specification its headline at every horizon it reports, R4's same standing comparing a value with a value, an (O1) bound with a bound and a headline with a headline, whatever their kind (Q3), needs each specification's value only for an even-count median of a statistic PR-2.3 does not map to itself (Q4) and keeps class 1's "all US stocks" for the broad universe itself (Q6); PR-2.3 takes a hit rate's p0 from the constant a no-skill model fitted to the training data forecasts, a printed share of the evaluation rows in that class being its hit rate (Q2); PR-5.2's S2 reads a revised (current-vintage) value as not shown available without the vintage used, and a filter, screen or normalization estimated over the sample as an estimate the input depends on, an affine rescaling that a regression with an intercept leaves without effect excepted (Q5: R7's clarification; the review's regrades stand as applications of v1.2's words); PR-5.1 makes a rule fixed before the evaluation data, with no parameter estimated or chosen on them, an out-of-sample evaluation (S1); PR-5.6's bearing needs an equity return target shown by the source (S8), counts its price at a future date as one (S3), takes an intraday horizon in sessions (S4) and lets no source whose horizon is never stated bear (S2); its completeness snowballs round n + 1 from every source cataloged from round n's records, a review or survey backward only (S6), places a record in the round of the earliest round query that returned it (S5) and an addition in that of the record it was cataloged from (S9), assesses a record that a full-text decision resolves as the same report as a cataloged source (S9, the review's C4-5) and counts a keyword-filtered forward set toward completeness within its filters only with its count of all citers logged (S10); S7's reading and two of the build's corrections (twelve key pairs of one report read as one, a logged query with no hit not unscreened) carry no text, v1.2's words holding them; and line L1's next step: one more budgeted part (about 4 hours: round 5's seeds and the kept records that can bear on E5 or PES first), after which L5's pre-registration proceeds whatever the stopping rule's state, with the coverage reported as a limit, amending the ruling of 2026-12-08T04:30:09Z that L5's pre-registration waits for the scoped snowballing (no candidate text covers it: its words are its row's). PR-0.7 gains (22). Part 9 is unchanged (its carry item C3-16 stays true: Fons et al.'s and Lin et al.'s own-ticker values, now in those pools, are among those it covers, and no cell's state moves through it). No number moves. Each is labeled post hoc where PR-0.5 requires. The scripts that held v1.2's sha256 ({N_SCRIPTS}, re-grepped at landing) hold v1.3's from the same pull request (PR-0.3), and each one's own check accepts v1.3 and refuses v1.2, but one, which records the pre-registration without enforcing it, records the mismatch (`{V1_3_REVIEW_DIR}landing/prove_checks.json`); part 4's five scripts of 2026-12-10 hold no sha256: four check it through `util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py`'s `check_prereg`, and the fifth, the library `util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_common.py`, is imported only by scripts that do; the outputs they wrote before it keep the sha256 they recorded, as computed (PR-8.1). | Read before it: everything the v1.2 row lists; line L1's part 4 (juniper-ml#2928), its catalog and its counts as delivered and as edited by its result review (`l1/determinability.json`, `review4_counts_both_ways`: PES determinable in 17 of 24 cells either way, a different 17; the stopping rule NOT MET either way, rounds 1 to 4 adding 60, 172, 104 and 5 eligible sources, 57, 144, 102 and 4 of them bearing on E5 or PES, with 4,545 kept records never sought as edited and 4,551 as delivered), the review's findings (lanes F4 and C4, `validation/l1-review-p4/`) and the scenarios behind each candidate (counts, and single-source values: Zhang's R2 under each p0, 0.028192 as edited and 0.047989 as delivered, and the +0.0027 a no-skill always-down forecast would map to; whether Feng et al.'s and Wolff and Echterling's one-sided lower bounds lie above 0 (Feng et al.'s t of 1.2 gives one that does not, Wolff and Echterling's does); and, again, R5's three medians in both orders; no median across sources and no SESOI comparison). No PES value or E5 verdict had been computed, and no study cell beyond those the v1.1 row lists. {PART5_STATUS} |
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ (v1.3: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ (v1.3: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.3 changes these rules);
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ (v1.3; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+ #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ (v1.3: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.3 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+ #: The Phase-1 pre-registration this script checks (v1.3; written against v1.0; PR-0.3, PR-8.1).
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ also checks the Phase-1 pre-registration's sha256 (v1.3; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+ #: The Phase-1 pre-registration (v1.3; V4 was drawn against v1.0). V4 checks and records it
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ (v1.3, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.3 changes these rules);
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ the pre-registration's sha256 differs from v1.3's: refusing
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ preregistration_phase1.md (v1.3; written against v1.0);
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ the pre-registration's sha256 differs from v1.3's: refusing
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ #: The Phase-1 pre-registration this script records (v1.3; written against v1.0:
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ PREREG_SHA256 = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ PREREG_VERSION = "v1.3"
+ preregistration_phase1.md (v1.3: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and neither v1.2 nor v1.3 changes these rules);
+: `be217f1fd06547ecda3add7b3f1a873ed409fbd194c4a7290e3cf5f7cd5e786d`
+: `80b4ebd607c6f7a019dd6cc674d54e1a520897764f2e9a4132be6968c9d85e41`
+: `6b5a6e64698e26153f90edbce34efb4c5e5d6bad68a75ab8ad8445090d0f9b44`
+: `010f9d52a463d81aa6f01d1d3779abda679a49bdf48eef1cacb99149777c9eb8`
+: **Status**: v0.5, part A after its result review:
+: v0.4 records that the same four scripts moved to the pre-registration's v1.2, which carries the Overtoad's rulings of 2026-12-08 (Part D4.10; the Validation record's v0.4 entry), and v0.5 that they moved to its v1.3, which carries the Overtoad's rulings of 2026-12-10 (Part D4.10; the Validation record's v0.5 entry).
+: v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), and v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`);
+: Four changed again when the pre-registration's v1.1 landed (this note's v0.3), when its v1.2 landed (v0.4) and when its v1.3 landed (v0.5), as PR-0.3 requires:
+: before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)
+  ends with newline: True; tail: "\n### v0.5 (2026-12-11)\n\nMade for the pull request that lands the pre-registration's v1.3; no number, source, route or ruling of D4 changed.\n\n- D4.10: the four scripts move to v1.3 (PR-0.3), in the lines that name the version (the sha256 constant and, where present, the version constant, the refusal message and the common module's header reference); their sha256 before the move are given, and the outputs keep the sha256 they recorded (v1.0's), as computed.\n- The header says where v1.3 replaces v1.2 and where v1.2 is frozen.\n"
+: (sha256 `e81f2603...004d97` since its pre-registration constants and the two comments that name the version moved to v1.3 on 2026-12-11; `3f11fa9b...d69146` from 2026-12-10, when they, the pre-registration check's docstring and its refusal text moved to v1.2; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1;
+: (v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's until 2026-12-11, v1.3's since)
+the pre-registration is at v1.3.
+| `preregistration_phase1.md` | v1.3 (sha256 prefix `{V1_3_PREFIX}`), which carries the Overtoad's rulings of 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-10:
+| `preregistration_phase1.sha256` | Its sha256 (v1.3's), the constant every arc script checks:
+landed it and v1.2's from the pull request that landed v1.2, and hold v1.3's from the pull request that lands v1.3).
+it, held v1.2's from the pull request that landed v1.2, and holds v1.3's since the pull request that lands v1.3)
+bound by v1.2, and every output part 4 writes records v1.2's sha256. The pre-registration's v1.3 (sha256 `{V1_3_SHA256}`), cited as "v1.3", carries the Overtoad's rulings of 2026-12-10T22:53:54Z and replaces v1.2 at that path in the pull request that lands it (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`); line L1's part 5 is bound by v1.3. 
+and v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), and v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`)
+again when its v1.2 landed (v0.4) and again when its v1.3 landed (v0.5), as PR-0.3 requires:
+before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)
+(sha256 `{L3_VIZ_SHA256_V13}` since its pre-registration constants and the two comments that name the version moved to v1.3 on {DATE}; `3f11fa9b...d69146` from 2026-12-10, when they, the pre-registration check's docstring and its refusal text moved to v1.2; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1;
+(v1.0's until 2026-12-07, v1.1's until 2026-12-10, v1.2's until {DATE}, v1.3's since)
+frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`); v1.3, which changes none of them either, replaces v1.2 there in the pull request that lands v1.3 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`). **Decision rules**
+v1.1's when the comparisons ran,   v1.2's from the pull request that landed v1.2 and v1.3's since the pull request that lands v1.3,
+see plan_v0_9.md (P01, P02)
+), under its v1.2 on 2026-12-10 in the same way (`validation/prereg_v1_2_record.md`) and under its v1.3 on {DATE} in the same way (`{V1_3_RECORD}`).
+L5's pre-registration no longer waits for PR-5.6's scoped rule, which is NOT MET: after one more budgeted    part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the ruling of    2026-12-10T22:53:54Z, which amends that of 2026-12-08T04:30:09Z: v1.3's PR-5.6 and PR-0.7 (22)).
+L5's pre-registration no longer waits for it: after one    more budgeted part of line L1 it proceeds whatever the rule's state, with the coverage reported as a limit (the    ruling of 2026-12-10T22:53:54Z).

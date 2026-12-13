@@ -1,0 +1,14 @@
+[
+ {
+  "id": "V13-1a",
+  "target": "prereg",
+  "old": "or its price at a future date;\n    rulings S3 and S8",
+  "new": "or its price at a future date or its high or low over a window;\n    rulings S3 and S8"
+ },
+ {
+  "id": "V13-2a",
+  "target": "prereg",
+  "old": "whatever their kind\n    (ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5).",
+  "new": "whatever their kind\n    (fitted or population: PR-2.3; ruling Q3 of 2026-12-10T22:53:54Z, post hoc: PR-0.5)."
+ }
+]

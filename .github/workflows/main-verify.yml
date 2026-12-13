@@ -419,6 +419,8 @@ jobs:
           python3 -m unittest -v tests/test_duplicati_scheduled_backup.py
           python3 -m unittest -v tests/test_editable_install_drift_check.py
           python3 -m unittest -v tests/test_env_floor_drift_check.py
+          python3 -m unittest -v tests/test_env_floor_name_fold.py
+          python3 -m unittest -v tests/test_env_floor_metadata_header.py
           python3 -m unittest -v tests/test_env_drift_check.py
           python3 -m unittest -v tests/test_env_drift_check_drift.py
           python3 -m unittest -v tests/test_release_train_registry.py
@@ -498,6 +500,12 @@ jobs:
           python3 -m unittest -v tests/test_claude_agent_guard_sign_edges.py
           python3 -m unittest -v tests/test_configure_commit_signing.py
           python3 -m unittest -v tests/test_cascor_eval_zero_and_enabled.py
+          python3 -m unittest -v tests/test_stack_log_missing_logs_dir.py
+          python3 -m unittest -v tests/test_list_runs_symlink_non_candidates.py
+          python3 -m unittest -v tests/test_list_runs_symlink_target.py
+          python3 -m unittest -v tests/test_list_runs_missing_timestamp.py
+          python3 -m unittest -v tests/test_recurrence_data_timeout_fraction.py
+          python3 -m unittest -v tests/test_spelling_sweep_verify.py
 
       - name: Run bash regression tests
         if: steps.changes.outputs.run == 'true'

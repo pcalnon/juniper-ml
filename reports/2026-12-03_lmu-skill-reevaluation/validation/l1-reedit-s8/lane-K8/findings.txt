@@ -1,0 +1,193 @@
+FINDINGS -- lane K8 (session 8, orchestrator d2290f3f): one-lane HIGH-rigor check of line L1's catalog re-edit to the
+Overtoad's rulings of 2026-12-11T22:32:51Z (lane E8, under pre-registration v1.4). Checked 2026-12-12, 03:37Z to 04:20Z
+(UTC, `date -u`), worktree HEAD 818773d4 (v1.4 on main since juniper-ml#2946). Brief: tmp/reeval/briefs/L1_REEDIT_CHECK_S8.md;
+rules: tmp/reeval/briefs/COMMON_RULES.md and COMMON_RULES_S2.md to COMMON_RULES_S8.md; E8's brief
+tmp/reeval/briefs/L1_REEDIT_S8.md and report tmp/reeval/l1/editor_s8/AGENT_REPORT.txt. Counts only: no median across
+sources, no PES value, no SESOI comparison, no E5 verdict. "R1" to "R4" below are the rulings of 2026-12-11T22:32:51Z.
+
+BINDING TEXTS (sha256): reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.4 03cfac6505d317ad...
+(= the brief's); its log reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md 9fe679c9d4b45392... (the
+three rows of 2026-12-11T22:32:51Z); reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt
+ddd307fd75fee6df....
+
+FILES UNDER CHECK (sha256 at start; unchanged at the end: tmp/reeval-l1-reedit-check-s8/inputs_at_start.sha256):
+util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py 2a3b524c5f167c02; util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py
+9d0ff1d75b4fdbd2; util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py 3177106e2d6594c8; reports/2026-12-03_lmu-skill-reevaluation/l1/
+catalogue.json 26932cab3a6ff9bd, determinability.json a3bf3f5d1f58cfeb, prisma.json 0c4f50326930feb3, additions_part5.json
+5d2c961addbf5c95, effects_tables.md 719f3ab0ee90f3d5, outputs_manifest.json 9ba7b41b98733eea, verify_report.txt
+80a742d79447f215, verify_results.json 3d52664fa9a7d925, SHA256SUMS d94c7bb8a3433a82;
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md c18dd7d7047d22f4;
+tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt dc8937e5b9eba4fd; rulings_edits_report.json a07c158e16983ff7; fixes_note.json
+1971a6f4e146ec9e; tmp/reeval/s8/r1_scope_probe.json b840b3997f23c5bc; tmp/reeval/l1/editor_p5/review5_edits_report.json
+ac8395a15b4d1f3a.
+
+WHAT WAS CHECKED, AND WITH WHAT (scripts and outputs in this directory; every script read-only outside it)
+1. Reversals (k8_census.py -> census.json; k8_outputs_diff.py -> outputs_diff.json). All 56 effects C5-1 re-coded (39 stems)
+   now carry own-ticker and market-wide (28 own-ticker only as delivered; 54 lacked own-ticker before the re-edit, the two
+   mixed sets caporale-overreact-us-1d and wsz-idx-price-1d already held both). Babiak et al.'s u1 and Almeida et al.'s u1
+   and u2 S2 are PASS, each reason citing R2. Between E8's 221 backups and the current cat files only E8's fields differ
+   (kinds, kind_reason, metric, unmapped_reason, universe_type, S2 and their *_rulings_s8 record fields, rulings_s8_edits);
+   E8's 221 backups equal HEAD's committed catalogue.json on every raw field, and the 543 cat files E8 did not touch equal
+   it too, so no other review edit was undone (C5-6, F5-1, F5-3, F5-6 to F5-13, C5-2, C5-7, C5-10 stand; F5-2's class is
+   replaced by R4's new coding as ruled). review5_edits_report.json equals HEAD's embedded copy; the review's 64 backups are
+   untouched since 2026-12-11T16:19Z. No effect carries a duplicate kind. bears_on_e5_or_pes_v12 differs from HEAD only in
+   its rule label (v1.3 -> v1.4).
+2. R4. kc-median8-rankic-1d and pgc-sp-ic-1d are other_stocks. 116 effects were us_large_cap_stocks as the review left
+   them: 27 kept (22 MEMBERSHIP, 5 SEGMENT), 89 re-coded; every kept and re-coded universe checked against the catalog's
+   recorded universe (R4_DECISIONS); every MAPPED kept one read in its source (k8_grep.py, `python -I -B`): Fons et al. p2
+   ("all constituent stocks of the S&P500 index ... approximately 500 stocks per day"; the counted effect is the full
+   dataset, not the largest-50 one), Wolff and Echterling p5 (members at the end of each training period), Martin and
+   Wagner p19 and p23 (time-t constituents; p35 states coverage limited by option data: K8-4), Nasdaq-100 rice-ndx-ic-5d p7
+   (date-specific membership), fp-comb63-rankic-21d p5 (1,000 largest each June). Borderline re-coded universes read:
+   oaw3194570300 (518 current and former members over 20 years: not the full membership) and legrice2026 (about 300
+   constituents). E8's excerpts for the three PR-5.4 class-0 sources are located on their recorded pages (2, 5, 23).
+   Upward direction scanned: no other_stocks or us_all_stocks effect is a large-capitalization index's full membership
+   that R4 would make class 0 with a count moving.
+3. Like entries (sample.json, sample_decisions.json; seeds 20261212 and 20261213, random.Random(seed).sample over the
+   populations sorted by source and effect id). The 8 R1 effects COMMON_RULES_S8.md names; 16 of the 198 index-universe
+   return effects E8 left without own-ticker; 12 of the 116 large-cap effects; all 12 hit_rate_with_p0 effects outside part
+   5. Decided from v1.4's text and the source or record, then compared: 47 of 48 decisions agree with E8 (97.9%); the one
+   disagreement is K8-5. Beyond the sample: all 87 like-entry effects that gained own-ticker were read (kind_reason and E8's
+   basis; sources for Chen et al. p14, Fang and Slepaczuk p13, Lee p3, Wang p4, Liu p1, Upadhyay p3 and Haase and
+   Neuenkirch p11): every one predicts an index's, a fund's or a portfolio's return from that instrument's own returns,
+   prices or technical signals in its specification (or in a specification of its median); none rests on a valuation
+   ratio, sentiment, an option-implied quantity, tail risk, short interest or a macro series alone. The contested readings
+   are E8's own open items: medians where only some specifications take the own past (S2, 12 effects), portfolios that are
+   neither an index nor a fund (L9, 5 entries) and Feng et al.'s market-wide (S4). A keyword scan of the 198 index effects
+   without own-ticker (47 hits; sources read for Hidaka et al. eq. 1, Scholz's counted {l, sp} model, Gruener and Finke's
+   OOS eq. 3, Siliverstovs eq. 1, Bae and Jeong's inputs, Kaczmarek and Rutkowska) found no missed own-past effect. Lane A's
+   60 decisions match E8's R1 lists. The six R2-like units were read against their S2_before_rulings_s8 reasons (K8-6).
+4. Edits script (k8_idempotency.py -> idempotency.json): run, with its module paths redirected to copies under idem/
+   (never tmp/reeval/l1/cat/), as --undo, run, run, --undo, run: run 1 reproduces the live cat (764 files), draft (752) and
+   E8's report byte for byte; run 2 equals run 1; undo then run equals run 1; backups unchanged; the live cat's digest
+   unchanged. Prior values: R1-part5 checks kinds_before_review5 against the delivered kinds, R2-part5 checks (UNCLEAR,
+   PASS), R3 checks the metric, R2-like checks UNCLEAR or FAIL, R4 requires a decision for every us_large_cap entry;
+   R1-like checks the universe and that both kinds are not already held (it records, not asserts, the prior kinds).
+   Every excerpt it adds is located by _locate (the run stops otherwise; re-located in my runs). Every change carries its
+   ruling, post_hoc true and the post hoc rule text ("applied to like entries" outside the review's edits). The build
+   loses no function or module-level constant (AST: removed none, added RULINGS_S8_REPORT); review5_edits.py and
+   review5_scenarios.py are unchanged.
+5. Counts four ways (k8_counts.py -> counts_check.json; independent path: the delivered, HEAD and rebuilt catalogue.json
+   through the build's determinability_v12, and (iii) built by this lane's own code from HEAD's catalog): (i) 24 =
+   part 5's delivered determinability.json, (ii) 20 = HEAD's, (iv) 24 = the rebuilt one, each row equal to E8's; (iii) 24,
+   equal to session 8's probe scenario a and to E8's (iii) whether R4 re-codes only Kwiatkowski and Chudziak and
+   pgc-sp-ic-1d or all 21 part-5 subsets. (iv) against (iii): 15 cells differ, no state, no PR-5.4 row (K8-2 on how many
+   raise counts); (iii) against (ii): 18 cells (5 states) and PR-5.4 h 1 and 2. review5_counts_both_ways is carried
+   verbatim. outputs_manifest.json records determinability.json's sha256 (a3bf3f5d...) and every other output's; SHA256SUMS
+   checks 19 OK; verify_results.json: 8,175 checks, 0 FAIL, 0 UNVERIFIED, 86 SKIP, on catalogue.json sha256 26932cab... (the
+   current one). The verify script reads claims', effects' and screen grades' excerpts, not the new effect-level evidence
+   fields; those are located by the edits script, which stops on an absent excerpt (observation, not a finding).
+6. The L1 note v0.13: the 36 fixes in fixes_note.json replayed on HEAD's note reproduce the live note byte for byte;
+   v0.12's and v0.11's status blocks are verbatim records; the status line's counts (221 entries, 276 changes, 54 of 56,
+   87, 7, six R2 units, 9 and 5, 21 and 68 re-coded, 27 kept in 21 entries, 754 + 10 sources, 240 mapped, 578 sources in
+   648 units with 117 passing, 102 and 11) and Part 5's 24-row determinability table, Part 6's PR-5.4 table and the 54
+   listed part-5 values with their classes all equal the rebuilt outputs (scripted). Remaining defects: K8-1, K8-2, K8-3,
+   K8-8, K8-9.
+7. RULINGS_NEEDED.txt (tmp/reeval/l1/editor_s8/): S2, S3, S4 and S9 carry counts under each answer, and nothing in it
+   contradicts v1.4; the scope item does not state candidate B's counts exactly (K8-1), Martin and Wagner's stated coverage
+   gap is not disclosed (K8-4), and two no-count items read the texts differently from this lane (K8-5, K8-6).
+8. Gates on E8's three scripts: G-TMP PASS, G-PATH PASS, CodeQL prescreen 0, loop variables 0, implicit concatenation 0;
+   the reports/ outputs and the note hold no /tmp, /var/tmp or home-directory literal (grepped by hand: G-TMP and G-PATH
+   are vacuous there); spelling draft-hits on the 19,550 added lines: 15 hits, all code, identifiers or verbatim
+   quotations. pre-commit was not run (its hooks can rewrite tracked files).
+
+FINDINGS
+
+K8-1 | MAJOR | tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt, S1 (question, "What it moves", candidate B); the note's Part 5,
+"the scope (part 5's entries only gives way (iii))"
+DEFECT: The scope item asks "every part, or only part 5's entries", and candidate B's text applies the rulings "to the
+entries line L1's part 5 cataloged", but the counts it gives for B are way (iii), which applies them only to the entries the
+candidate texts named (C5-1's 56 effects, F5-5's three units, R4's part-5 subsets). Part 5's own like entries (38 of R1's
+like effects, Haase and Neuenkirch's among them; 5 of R2's like units, Guo and Savickas's among them) are in B's text and
+not in way (iii). B's rationale also names Guo and Savickas's S2 as a parts-1-to-4 like entry; it is part 5's (p5j).
+EVIDENCE: k8_scope_b.py -> scope_b.json: B as worded (way iv with every like change outside part 5 reverted) differs from
+way (iii) in 7 cells: ot h 3 (6, 6) -> (7, 7), h 5 (4, 4) -> (5, 5), h 10 (5, 5) -> (6, 6), mw h 42 (20, 18) -> (21, 19), h 63
+(11, 10) -> (12, 11), one more class-3 listing at ot h 2 and mw h 21; 24 of 24 cells, no state, no PR-5.4 row. The brief's
+item 7 asks the scope item to state both scopes' counts exactly.
+FIX: fixes.json K8-1a to K8-1d: B becomes "only the entries the candidate texts named (way (iii))", with its rationale
+corrected and the counts of the "every entry part 5 cataloged" reading stated beside it; the note's phrase follows.
+
+K8-2 | MINOR | the note's Part 5 re-edit paragraph ("raise effects and groups in 15 cells"); RULINGS_NEEDED.txt S1 ("effects
+and groups rise in 15 cells:")
+DEFECT: Of the 15 cells that differ between ways (iii) and (iv), 14 raise effects and groups; the 15th, market-wide h 2,
+keeps (5, 5) and only lists one more class-3 effect. Both texts list the 14 and then the 15th apart, so "15" contradicts
+their own lists.
+EVIDENCE: counts_check.json, iv_vs_iii: 2|market-wide (5, 5) -> (5, 5).
+FIX: fixes.json K8-2 and K8-1b ("14 cells", the 15th named as a class-3 listing).
+
+K8-3 | MINOR | the note's Part 4, evidence matrix, the rows of Becker and Leschinski, Mandal, and Dehkordi et al.
+DEFECT: The matrix states each row's setting class as current. Three rows still read "class 0 at h 1, 2" (Becker and
+Leschinski's also "mapped 0.00126") though R4 re-coded all three other_stocks and R3 left Becker and Leschinski's hit rate
+unmapped. E8's validation subsection says the whole-note sweep brought in line every like entry's old coding stated as
+current; these three were missed (Part 3's synthesis and Part 7 were updated for Becker and Mandal).
+EVIDENCE: catalogue.json: bl-logit-hr-d, mandal-r2hm-pooled-d, dk-layafin-ic-id other_stocks, classes h 1, 2 and 3 at 2;
+bl-logit-hr-d other_unmapped. Note lines 3312, 3313, 3316.
+FIX: fixes.json K8-3a to K8-3c (the current class first, the old one kept as "before").
+
+K8-4 | MINOR | RULINGS_NEEDED.txt S9, last paragraph ("neither is open")
+DEFECT: Martin and Wagner's universe is stated as point-in-time membership with no caveat, but the source says its data
+have "high but less than perfect coverage of the cross-section of index constituent firms, due to limited availability of
+option data" (page 35). This lane reads a gap in data as no chosen subset, so class 0 stands (E8's coding is kept), but the
+Overtoad is told the question is closed without the fact, and its alternative moves PR-5.4 rows.
+EVIDENCE: k8_grep.py on mw2019 p35; read as class 2, PR-5.4 holds one value at h 21 and 42 (Wong et al.'s) and none at
+h 63, no cell's state moving (k8_mw_variant.py -> mw_variant.json, the build's own functions).
+FIX: fixes.json K8-4 (the caveat and its counts beside Fons et al.'s item).
+
+K8-5 | MINOR | jb-janbar-hitp0-231d (oaw7222072057): util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py R3_KEEP;
+RULINGS_NEEDED.txt L1
+DEFECT: The January barometer is kept mapped (p0 0.76, always-up on the evaluation years), "left open". v1.4 PR-2.3 (R3):
+"Where the source shows neither the training data's mean sign nor its majority class, no constant forecast's hit rate is
+p0 and the hit rate is not mapped unless the source demeaned the target." A calendar rule has no training data, so the
+source shows neither; the cited share since 1927 includes the evaluation years. The text decides it: not mapped. E8 kept
+the coding as undecidable, which its brief allows, and listed it; no count moves (class 3 at h 63).
+EVIDENCE: sample_decisions.json (the one disagreement); E8's alt_scenarios.txt S6 (no count moves).
+FIX: either move the entry from R3_KEEP to R3_LIKE (basis: no training data) and rebuild (no count moves), or keep it
+listed; fixes.json K8-5 states this lane's reading in L1.
+
+K8-6 | MINOR | Bae and Jeong, oaw4205875928 u1: rulings_edits.py R2_LIKE; RULINGS_NEEDED.txt L7
+DEFECT: R2 moved S2 from FAIL to UNCLEAR, reading the series kept for whole-period availability and the KOSPI50 stocks of
+2020 as "the membership of the cross-section the inputs are drawn from". R2 (v1.4 PR-5.2) concerns "the membership of the
+cross-section a predictor is computed from" (the ruling's cases: a dispersion of stocks' skewness, a tail index of pooled
+returns). Here each stock series is a separate input; no predictor is computed from that cross-section, so Q5's
+sample-wide filter, which the part-5 grade applied ("shown"), keeps S2 FAIL. No count moves (unit fails; effect unmapped).
+EVIDENCE: S2_before_rulings_s8 reason; source p7, Table 1 (KOSPI50 codes as individual "volume and price" inputs).
+FIX: drop the p5r_oaw4205875928 entry from R2_LIKE and rebuild (no count moves), or keep and list the reach question:
+fixes.json K8-6 states it in L7.
+
+K8-7 | NIT | Haase and Neuenkirch, hn22-med31-r2hm-5d: kind_evidence_rulings_s8; RULINGS_NEEDED.txt S2
+DEFECT: The own-ticker evidence cites lagged returns as a transition predictor (A-R- models). The direct evidence is
+stronger: Model A is an MS-AR(1) in returns ("rt = µSt + φSt rt−1 + βSt yt−1 + ut", page 11), so all 15 A-* combinations
+hold the index's own lag in every model; B-* combinations hold it only through B-R. The coding stands either way.
+FIX: fixes.json K8-7 adds the fact to S2 (optional).
+
+K8-8 | NIT | the note's Part 5, "Part 5's result review" paragraph; Part 6, "The result review (2026-12-11) moves no PR-5.4 row"
+DEFECT: Paragraphs now framed as records keep present-tense statements of C5-1's, F5-5's and F5-2's edits ("own past is the
+market-wide kind only", "Almeida et al.'s S2 is UNCLEAR", "class 0 is kept", "stay class 0"). The framing ("a record since
+the re-edit above", "class 2 since R4") makes them records, so this is wording only.
+FIX: fixes.json K8-8a to K8-8e (past tense).
+
+K8-9 | NIT | the note's Validation record, "Re-edit to the rulings of 2026-12-11T22:32:51Z (session 8)"
+DEFECT: "The build gained only the embedding and two labels ... and names A1 in the stopping rule's label" omits the
+catalog's reading label, which now names rulings_s8_edits (git diff of the build).
+FIX: fixes.json K8-9.
+
+COUNTS: BLOCKER 0, MAJOR 1, MINOR 5, NIT 3 (9 findings).
+
+FIXES: fixes.json (18 text fixes: 11 on the note, 7 on tmp/reeval/l1/editor_s8/RULINGS_NEEDED.txt; one target each, split
+copies fixes_note_k8.json and fixes_rulings_needed_k8.json for the arc's applier). Proven on copies: k8_make_fixes.py (each
+old exactly once in the live file, no overlaps, each new present after applying: fixes_proof.json) and
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict on each target (APPLIED 11 and 7, OVERLAP 0; outputs identical
+to the proof copies under fixproof/). No fix changes a catalog value; K8-5's and K8-6's catalog alternatives need the edits
+script and a rebuild (no count moves) and are the orchestrator's choice.
+
+SAMPLE AGREEMENT WITH E8: 47 of 48 decisions (97.9%).
+
+VERDICT: land-with-fixes (K8-1 before the Overtoad is asked the scope; K8-2, K8-3 and K8-4 before landing; the NITs at the
+orchestrator's choice).
+
+NOT CHECKED: the verify run was not repeated (its network lookups; its report and results were read); sources were read
+for a sample of the 87 own-ticker gains (8) and the rest rest on the catalog's kind_reason and E8's located excerpts; lane
+B's 31 decisions outside this lane's sample; the unmapped kept and re-coded large-cap universes against sources (records
+only, but for the ones named in item 2); the alternatives in E8's alt_scenarios.txt other than the scope and Martin and
+Wagner's (S2, S3, S4, S9 as stated by E8); README_l1_section.txt (outside this brief); pre-commit. The harness's preloaded
+memory index (an older snapshot) says nothing that contradicts the brief.

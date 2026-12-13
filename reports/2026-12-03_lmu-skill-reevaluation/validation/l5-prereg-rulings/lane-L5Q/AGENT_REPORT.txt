@@ -1,0 +1,32 @@
+AGENT REPORT -- lane L5Q, line L5's 22 questions checked before they are asked (session 9, third run, 2026-12-13)
+
+Checked QUESTIONS_FOR_THE_OVERTOAD.txt (7ee086a4...) and l5_preregistration_DRAFT_v0_1.md (0c130b25...) against the
+plan v0.10, Phase-1 v1.4 and its log, the L2, L0, LD, L4 and L1 notes, the study, size_tables.md, RULINGS_NEEDED.txt,
+the four records' section 6, BUDGET.md, the v1.5 DRAFT's C07 and the parallel-LMU paper's PDF.
+
+Counts: BLOCKER 0, MAJOR 8, MINOR 13, NIT 4.
+
+MAJOR:
+- L5Q-1 (Q2): the re-selection changes only what PR-4.6 reports beside E0's share; PR-7.2 fixes the factorial's
+  cells. Recast with the missing option (add nothing).
+- L5Q-5 (Q7): A's L5-1.7 calibration (mean-centered resampling) cannot see v1.0's U1 bias or the method-level
+  distortion; A now uses T1.2's null arm.
+- L5Q-7 (Q9): widened to market-wide medians (Feng et al.'s three, placed by S4 and the catalog, whatever C07 becomes);
+  L5-4.3 then allows seven levels.
+- L5Q-14 (Q16): the "ratified" 1.25 is line L4's own decision rule.
+- L5Q-15 (Q14): B (delta method) contradicted PR-3.6's and PR-2.4's bootstrap; now independent against paired
+  resampling.
+- L5Q-16 (Q15): A was labeled line L2's recommendation; B is.
+- L5Q-19 (Q21): no cap figure (BUDGET.md: 337 to 763 CPU hours, five items unmeasured); A now 763 hours, C probes first.
+- L5Q-22: p_h at h > 1 sets SESOI values yet was unasked; new Q23.
+
+Questions: ready Q1, Q22; form fixes only Q3, Q11, Q18, Q19, Q20; fixed Q2, Q4 to Q9, Q12 to Q17, Q21; dropped Q10
+(PR-2.1 with L5-0.3 (a)); added Q23. Departure (1) needs no ruling; L5-0.6 omits L5-11.5's twin and the Part 4.8
+timing (draft fixes).
+
+Files in tmp/reeval/l5/questions_check/: findings.txt; fixes.json (32, all APPLIED with --strict, no overlap);
+patched_QUESTIONS_FOR_THE_OVERTOAD.txt, sha256 46018c6386783fcef54091a3f61889691870df029144a2798d144c1dc22a0f0d;
+draft_fixes.json (24, dry run clean, applied to nothing); DIALOG.txt (22 forms, limits checked); LOG.md; SHA256SUMS.
+
+Not verified: June's bench copy for decode_weights calls (needs git outside the worktree); the re-selection's need of the
+SEC cache (the handoff's word); BUDGET.md's arithmetic; L5-12.3 (k)'s count (catalog grading).

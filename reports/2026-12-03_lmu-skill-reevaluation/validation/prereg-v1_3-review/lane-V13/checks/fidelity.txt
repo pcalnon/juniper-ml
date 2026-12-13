@@ -1,0 +1,47 @@
+Q1: candidate="a statistic computed over a cross-section that mixes individual stocks with portfolios, funds or indexes takes the farthest class any of its members would take (class 2 within a factor 2, class 3 within a factor 4); class 0 or 1 holds only for a cross-section shown to be individual stocks of that class's universe"
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+Q2: candidate=", the constant being the one a no-skill model fitted to the training data forecasts (the training mean's sign; for a direction target, its majority class); a printed share of the evaluation rows in that class is its hit rate"
+    in DRAFT: True (form 0; count 1); already in v1.2: False
+Q3: candidate="a source's headline specification is its headline at every horizon it reports; the same standing compares a value with a value, an (O1) bound with a bound, and a headline with a headline, whatever their kind"
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+Q4: candidate="for an odd number of specifications, or a statistic PR-2.3 maps to itself, the median's value is the same in either order; an even-count median of another statistic needs each specification's value"
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+Q5: candidate='a revised (current-vintage) value of an input is not shown available at forecast time unless the source shows the vintage used; a filter, screen or normalization estimated over the sample is an estimate under (ii), except an affine rescaling that a regression with an intercept leaves without effect on its forecasts'
+    in DRAFT: True (form 3; count 1); already in v1.2: False
+Q6: candidate="class 1's 'all US stocks' is the broad universe itself (all listed stocks, CRSP's universe, or a broad index's full membership over time); a chosen subset is individual stocks of any universe (class 2), and a subset chosen on later data is graded by S3 as well"
+    in DRAFT: True (form 3; count 1); already in v1.2: False
+S1: candidate='a rule fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an out-of-sample evaluation'
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+S2: candidate='a horizon the source never states is not shown within a factor 4 of a grid horizon; the source is cataloged with its claims and does not bear on E5 or PES'
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+S3: candidate="a stock's, a portfolio's or an index's return, its direction, or its price at a future date"
+    in DRAFT: True (form 0; count 1); already in v1.2: False
+S4: candidate="H in sessions, an intraday horizon divided by the market's regular session length"
+    in DRAFT: True (form 0; count 1); already in v1.2: False
+S5: candidate='the round of the earliest round query that returned it'
+    in DRAFT: True (form 0; count 1); already in v1.2: False
+S6: candidate="round n + 1 snowballs from every source cataloged from round n's records"
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+S8: candidate='an equity return target shown by the source'
+    in DRAFT: True (form 0; count 1); already in v1.2: False
+S9g: candidate='an addition belongs to the round of the earliest round query that returned the record it was cataloged from'
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+S9c45: candidate='a record kept at title level is assessed when a full-text decision resolves it as the same report as a cataloged source, with or without a file of its own'
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+S10: candidate='a keyword-filtered forward set counts toward completeness within its filters only with the count of all its citers logged at the time of its query'
+    in DRAFT: True (form 1; count 1); already in v1.2: False
+attribution: ruling(s) Q1: 1
+attribution: ruling(s) Q2: 1
+attribution: ruling(s) Q3: 1
+attribution: ruling(s) Q4: 1
+attribution: ruling(s) Q5: 1
+attribution: ruling(s) Q6: 1
+attribution: ruling(s) S1: 1
+attribution: ruling(s) S10: 1
+attribution: ruling(s) S2: 1
+attribution: ruling(s) S3 and S8: 1
+attribution: ruling(s) S4: 1
+attribution: ruling(s) S5: 1
+attribution: ruling(s) S6: 1
+attribution: ruling(s) S9: 2
+'post hoc' near each 2026-12-10T22:53:54Z: 15 of 19

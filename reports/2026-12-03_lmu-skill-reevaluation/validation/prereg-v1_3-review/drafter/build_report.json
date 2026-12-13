@@ -1,0 +1,493 @@
+{
+ "generated_utc": "2026-12-11T11:41:17Z",
+ "script": {
+  "path": "tmp/reeval/v1_3/build_draft.py",
+  "sha256": "78d95db2afc1d281515dfa25555dfca06a2067da1ea2e0bd20c34437d35994f7"
+ },
+ "inputs": {
+  "v1_2": "0058f7707d827d9c2897017e100d0f00a71f18707eb19877bc15fc1926800fb7",
+  "rulings_needed": "db50143d09a4a875ee00379e6d297755fda209a9dafe1708856532585d7050fb",
+  "proposed_prereg_note_part4": "38b85429dddbb080963b8916f3c924624ced8c8665c1b1a5b312855f62ef21d8",
+  "log": "25dd7f5ab1b43fe360bc0a3bfed5c1bef8c84bbf4eae468e3987f60bcc0ef853",
+  "plan_v0_8": "ff7c41743253941959476507f27be2aec1dcc202aafc9bd65edc777aefcdfc33"
+ },
+ "draft": {
+  "path": "tmp/reeval/v1_3/preregistration_phase1_v1_3_DRAFT.md",
+  "sha256": "1e26f3b054a2f397ff74753afb93a0d0b3e718becd0cc3ccd6b0bcd24ed8e74e",
+  "lines": 1058,
+  "note": "a DRAFT: v1.3's sha256 is fixed only after the fidelity review"
+ },
+ "changes": 19,
+ "inversion_gives_v1_2": true,
+ "fidelity_self_check": {
+  "Q1": [
+   {
+    "fragment": "A statistic computed over a cross-section that mixes individual stocks with portfolios, funds or indexes takes the farthest class any of its members would take (class 2 within a factor 2, class 3 within a factor 4); class 0 or 1 holds only for a cross-section shown to be individual stocks of that class's universe",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "Q2": [
+   {
+    "fragment": ", the constant being the one a no-skill model fitted to the training data forecasts (the training mean's sign; for a direction target, its majority class); a printed share of the evaluation rows in that class is its hit rate",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "Q3": [
+   {
+    "fragment": "A source's headline specification is its headline at every horizon it reports; the same standing compares a value with a value, an (O1) bound with a bound, and a headline with a headline, whatever their kind",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "Q4": [
+   {
+    "fragment": "For an odd number of specifications, or a statistic PR-2.3 maps to itself, the median's value is the same in either order; an even-count median of another statistic needs each specification's value",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "Q5": [
+   {
+    "fragment": "A revised (current-vintage) value of an input is not shown available at forecast time unless the source shows the vintage used; a filter, screen or normalization estimated over the sample is an estimate",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   },
+   {
+    "fragment": "except an affine rescaling that a regression with an intercept leaves without effect on its forecasts",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "Q6": [
+   {
+    "fragment": "Class 1's \"all US stocks\" is the broad universe itself (all listed stocks, CRSP's universe, or a broad index's full membership over time); a chosen subset is individual stocks of any universe (class 2), and a subset chosen on later data is graded by S3 as well",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S2": [
+   {
+    "fragment": "A horizon the source never states is not shown within a factor 4 of a grid horizon; the source is cataloged with its claims and does not bear on E5 or PES",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S10": [
+   {
+    "fragment": "A keyword-filtered forward set counts toward completeness within its filters only with the count of all its citers logged at the time of its query",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S3": [
+   {
+    "fragment": "a stock's, a portfolio's or an index's return, its direction, or its price at a future date",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S4": [
+   {
+    "fragment": "H in sessions, an intraday horizon divided by the market's regular session length",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S5": [
+   {
+    "fragment": "the round of the earliest round query that returned it",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S6": [
+   {
+    "fragment": "ound n + 1 snowballs from every source cataloged from round n's records",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S8": [
+   {
+    "fragment": "an equity return target shown by the source",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S1": [
+   {
+    "fragment": "A rule fixed before the evaluation data, with no parameter estimated or chosen on them, evaluated on them, is an out-of-sample evaluation",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "S9": [
+   {
+    "fragment": "An addition belongs to the round of the earliest round query that returned the record it was cataloged from",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   },
+   {
+    "fragment": "A record kept at title level is assessed when a full-text decision resolves it as the same report as a cataloged source, with or without a file of its own",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ],
+  "NEXT": [
+   {
+    "fragment": "one more budgeted part (about 4 hours: round 5's seeds and the kept records that can bear on E5 or PES first); then L5's pre-registration proceeds whatever the rule's state, with the coverage reported as a limit",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   },
+   {
+    "fragment": "which amends the ruling of 2026-12-08T04:30:09Z that L5's pre-registration waits for the scoped snowballing",
+    "in_draft": true,
+    "in_v1_2": false,
+    "attributed": true
+   }
+  ]
+ },
+ "numbers_check": {
+  "moved": [],
+  "bookkeeping_allowed": {
+   "C02": {
+    "0.8": 1
+   }
+  },
+  "per_change": {
+   "C01": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "1": 3,
+     "1.3": 1,
+     "10": 3,
+     "12": 2,
+     "2026": 2,
+     "22": 1,
+     "53": 1,
+     "54": 1,
+     "6": 1
+    }
+   },
+   "C02": {
+    "lost": {
+     "0.8": 1
+    },
+    "lost_unexplained": {},
+    "added": {
+     "0": 1,
+     "0.9": 1,
+     "00": 1,
+     "0058": 1,
+     "1.2": 1,
+     "100": 1,
+     "15": 1,
+     "18707": 1,
+     "1926800": 1,
+     "19877": 1,
+     "2897017": 1,
+     "7": 1,
+     "71": 1,
+     "7707": 1,
+     "827": 1,
+     "9": 1
+    }
+   },
+   "C03": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "03": 1,
+     "1": 5,
+     "10": 4,
+     "12": 3,
+     "13": 1,
+     "2026": 3,
+     "22": 1,
+     "3": 1,
+     "4": 2,
+     "5": 1,
+     "5.2": 1,
+     "53": 1,
+     "54": 1,
+     "6": 1
+    }
+   },
+   "C04": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "1": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 2,
+     "4": 2,
+     "5": 3,
+     "5.6": 1,
+     "53": 1,
+     "54": 1,
+     "6": 1
+    }
+   },
+   "C05": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2.3": 1,
+     "2026": 1,
+     "22": 1,
+     "4": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C06": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "3": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C07": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0": 1,
+     "0.5": 1,
+     "1": 2,
+     "10": 1,
+     "12": 1,
+     "2": 2,
+     "2026": 1,
+     "22": 1,
+     "3": 1,
+     "4": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C08": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "10": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "3": 1,
+     "53": 1,
+     "54": 1,
+     "6": 1
+    }
+   },
+   "C09": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C10": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C11": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "5": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C12": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 2,
+     "10": 2,
+     "12": 2,
+     "2026": 2,
+     "22": 2,
+     "3": 1,
+     "4": 1,
+     "53": 2,
+     "54": 2,
+     "8": 1
+    }
+   },
+   "C13": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2": 1,
+     "2026": 1,
+     "22": 1,
+     "4": 1,
+     "5": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C14": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "1": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1,
+     "6": 1
+    }
+   },
+   "C15": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "5": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C16": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1,
+     "9": 1
+    }
+   },
+   "C17": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 1,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1,
+     "9": 1
+    }
+   },
+   "C18": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "10": 2,
+     "12": 1,
+     "2026": 1,
+     "22": 1,
+     "53": 1,
+     "54": 1
+    }
+   },
+   "C19": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "0.7": 1,
+     "04": 1,
+     "08": 1,
+     "09": 1,
+     "1": 1,
+     "10": 1,
+     "12": 2,
+     "2026": 2,
+     "22": 2,
+     "30": 1,
+     "4": 2,
+     "5": 4,
+     "53": 1,
+     "54": 1
+    }
+   }
+  }
+ },
+ "plan": {
+  "changes": 6,
+  "inversion_gives_v0_8": true,
+  "applied_sha256": "c8c316ce9db17e5325b716d7d6c0e830175b0fd680f7ce044f6df86c42bee608"
+ },
+ "diff_added_lines": 56,
+ "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]"
+}

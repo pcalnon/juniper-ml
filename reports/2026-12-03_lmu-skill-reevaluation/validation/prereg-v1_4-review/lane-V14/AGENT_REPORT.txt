@@ -1,0 +1,22 @@
+Lane V14 reviewed tmp/reeval/v1_4/preregistration_phase1_v1_4_DRAFT.md (unchanged) against v1.3 (preregistration_phase1.md). Verdict: push-with-fixes.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 2, NIT 5.
+
+MAJOR V14-1: R3's text in PR-2.3 lost its locator "(Q2)". Read alone, it also reaches a hit rate on a target the source demeaned, which v1.3 maps without p0, and would unmap the catalog's one such effect, Wolff and Echterling's: PR-5.4's only value at h 3, 5 and 10. Fix: add "unless the source demeaned the target" (protocol_part5.md P5-1's words), recorded as a reconciliation in CHANGES.md, log_row.txt and plan_v0_10.md's Part 14.9.
+
+MINOR:
+- V14-2: Part 14.9 limits the catalog re-edit to part 5's entries; the rulings reach like entries in every part.
+- V14-3: log_row.txt omits probe 2's R4 every-entry upper bound, read before v1.4 (PR-5.4 then empty at h 1 to 10 and 63).
+
+NITs: V14-4 "however chosen" placement; V14-5 Part 14.9's R2 summary; V14-6 note_pin_edits.py's doubled "and" (twice); V14-7 log-row tense; V14-8 a wrong reason in CHANGES.md.
+
+Accepted:
+- R1, A1 and A2 are verbatim; R4's "Class 0's stocks are" is the smallest workable reconciliation.
+- R2's "however chosen" does reverse Q5 for a predictor cross-section chosen by a sample-wide screen; candidate B's unconditional text, its "graded nowhere" reason and the log row's consequence for Almeida et al. support that reach.
+- The A3 to A5 claims hold; no PR-0.7 departure; the header, Part 9, 39 script pairs, 15 PRESENT version texts and the log row's counts check out; spelling 0 hits.
+
+Fixes: fixes.json holds 11, each old once in its own target and absent elsewhere; the arc's applier gives identical bytes. Patched copy: tmp/reeval-v1_4-review/patched_preregistration_phase1_v1_4.md, sha256 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed.
+
+Files (tmp/reeval-v1_4-review/): findings.txt, fixes.json, build_fixes.py with its output, the patched copies, my_hunks.txt, spelling_check.txt, LOG.md, SHA256SUMS.
+
+No PES value, median or verdict computed; single-source catalog values appeared on screen while I read codes (disclosed in findings.txt).

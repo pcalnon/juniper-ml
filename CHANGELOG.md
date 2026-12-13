@@ -9,6 +9,192 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Operator documentation from eleven Cursor flood-4 docs pull requests, every sentence re-derived against `main`**
+  (juniper-ml#2794, #2796, #2833, #2837, #2839, #2844, #2848, #2856, #2857, #2859 and #2876, with #2849's text as
+  #2844 carried it; the Overtoad's ruling S22-Q1). `docs/REFERENCE.md` 0.6.109 gains "A juniper-ci-tools pin the
+  preflight withholds", "What a workflow variable becomes", "Shared checker keeps the lowest copy", "A non-canonical
+  name is still that distribution", "The relay start time", "A queue id with no task is dropped" and "A plain-text TSV
+  is invisible to spelling verify"; `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.78),
+  `docs/DOCUMENTATION_OVERVIEW.md` (0.2.59) and `juniper-ci-tools/README.md` follow. It corrects `main` where it was
+  wrong or silent: F-CANOPY-037 is closed (the ledger's 2026-09-05 close; triage prints `FIXED`), not open; the run
+  lister's state table gains `not_stopped`; and the suite driver's operator section gives the launcher transcript's
+  `0600` mode and its symlink rules. Where a pull request had gone stale (juniper-ml#2956 replaced the symlinked-prune
+  abort #2876 described, and #2792, #2843, #2845, #2846, #2847, #2854, #2855 and #2958 landed tests the pull requests
+  do not name) or was wrong, the text says what `main` does.
+- **`util/ad-hoc/2026-12-11_verify_juniper_ml_0_11_6_published.py`** checks the release the Overtoad's gate published
+  on 2026-12-12 (00:36Z, publish run 48831088708), in 34 checks. juniper-ml 0.11.6's `requires_dist` and its wheel's
+  `METADATA` carry `juniper-recurrence<0.10.0,>=0.9.0` and `juniper-recurrence-model<0.9.0,>=0.8.0` under
+  `extra == "recurrence"`, and PyPI's wheel and sdist carry TestPyPI's sha256. The sdist's 273 source files are
+  blob-identical to the tag `v0.11.6` (`bd15d75e`); the wheel's license file and description are that tag's `LICENSE`
+  and `README.md`, and its `Requires-Dist` is what that tag's `pyproject.toml` declares. `--resolve` dry-runs `[recurrence]` (33 packages, juniper-ml
+  itself included) and `[all]` (97) on Python 3.12, 3.13 and 3.14: each resolves juniper-recurrence 0.9.0 with
+  juniper-recurrence-model 0.8.0. `--version 0.11.5` is the control, run with 0.11.6's expectations: it fails exactly
+  the 16 floor checks and passes the other 18.
+- **`util/ad-hoc/2026-12-11_measure_juniper_ml_0_11_6_upgrade_claims.py`** measures the 0.11.6 notes' claims about
+  environments that already hold something, in two throwaway venvs with pip 26.2.1's dry-run reports; all 35
+  expectations hold. Under 0.11.6, `pip install -U "juniper-ml[recurrence]"` and `[all]` move app 0.8.1 to 0.9.0,
+  model 0.6.0 to 0.8.0 and service-core 0.7.1 to 0.7.2, and `pip install -U juniper-ml` moves none of them. Under
+  0.11.5, an environment that holds app 0.9.0 moves back to 0.8.1 with model 0.6.0, and `pip check` passes there.
+- **`util/ad-hoc/2026-12-11_parent_agents_released_paragraph_0_11_6.py`** moves the parent `Juniper/AGENTS.md`'s
+  meta-package bullet to 0.11.6 (finding B-09 of the 0.11.6 cut's review). That file is unversioned, so this script is
+  its record: four exact-text edits, each of which must match once. The paragraph's "re-probed" date stays
+  2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
+  now names them.
+- **Regression tests carried from the 2026-12-04/05 Cursor flood's test PRs (the Overtoad's ruling S22-Q1, "Hybrid",
+  2026-12-10), each mutation-checked against the code it pins.** Eight new suites, wired into `ci.yml`,
+  `main-verify.yml` and `docs/REFERENCE.md` (283 in all): `util/experiments/list_runs.py --prune --yes` leaves a
+  directory outside the run root that a symlinked run id names (#2869), leaves a run id that is not a calendar date
+  when it prunes by age (#2875), and is not stopped by a symlinked run that is not a candidate, a dangling symlink or
+  a symlink to a file (#2878); `util/experiments/run_suite.py`'s `_keep_stack_log` makes a missing `logs/` under a
+  real run directory a real directory and keeps only the transcript in it, writing nothing in the cell directory
+  (#2842); `util/env_floor_drift_check.py` folds case and an underscore in a floor and in an installed `Name` (#2860)
+  and reads `Name` and `Version` only from the `METADATA` header (#2863); `recurrence_up` takes `0.5` and `0.50` as a
+  data timeout and records them as JSON numbers, and refuses `300.5.1`, `0.5.0` and `00.5` (#2881); and the spelling
+  sweep's `verify` (#2836). In `juniper-ci-tools`: an engine pin is compared with both releases zero-padded, a short
+  pin (`==0.10`, `!=0.10`, `>0.10`) and one longer than the engine's release (`<0.10.0.0`, `>=0.10.0.0,<=0.10.0`)
+  alike (#2816), and a version at an exclusive ceiling is outside the declared range (#2851). `main-verify.yml`
+  mirrors the eight, as the Overtoad ruled for the last tests carrier (ruling 34 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). `docs/REFERENCE.md` 0.6.108 follows.
+  - **Fixed before carrying.** #2869's test read the `rmtree` refusal from `str(exc)`, which CPython 3.12, 3.13 and
+    3.14 render as `[Errno None] None: '<path>'` (`rmtree` sets the error's filename), so it failed on all three; it
+    reads `exc.args[0]` now. #2836's suite failed mypy (the attributes `setUpClass` sets are annotated now) and built
+    its git environment as a plain dict copied from `os.environ` (a `RedactedEnv` now); `verify`, which runs git with
+    the caller's environment, turned the suite red under a global `diff.noprefix` or `color.diff=always` or an
+    inherited `GIT_DIR`, so the suite now runs `verify` under its own isolated environment too. The pinned black
+    (#2860, #2863, #2881) and ruff-format (#2851) reformatted four files; #2863's `METADATA` strings are one literal
+    each and #2881's two script builders list one part per line, with the generated scripts unchanged. #2816's
+    docstring said that comparing without the zero pad, or cutting both sides to the shorter one, stays green in the
+    other suites, which fail 5 and 2 tests under those changes; it now names, comparison by comparison, which ones the
+    other suites catch when made without the pad and which ones only #2816's file catches. A fourth test, from the
+    code review, covers a pin longer than the engine's release: `<` or `>=` compared as written failed no suite before
+    it, and each fails that test now. #2881's docstring now says that `tests/test_run_suite.py` fails a dropped `0|`
+    alternative, and names two more changes both suites miss (a run of zeros for the `0`, and a not-all-zeros check
+    that wants a nonzero first digit). #2836's lines sit before `tests/test_run_tests.py`, because the end of the list
+    moved on `main`, and #2842's after #2834's `tests/test_stack_log_file_mode.py`, which landed first at the same
+    spot. The #2869 and #2878 texts hold with juniper-ml#2956's skip, and #2878's suite is
+    `tests/test_list_runs_symlink_non_candidates.py`, named for what it pins.
+  - **Not carried.** #2878's first test pinned the prune abort on a symlinked candidate (an uncaught `OSError`, the
+    later candidates kept, no `SKIP` lines and no `--json` output) as the contract; the Overtoad ruled the skip
+    instead (S23-Q3, 2026-12-12, "Skip it, keep going"), which juniper-ml#2956 landed. #2860's first two tests pinned
+    that the local floor checker keeps a dot and a doubled separator in a name, which PEP 503 folds (the PEP 503 fold
+    fails exactly those two), so that a wheel whose `Name` is `JUNIPER.DATA` reads as a soft `MISSING`.
+
+### Changed
+
+- **`juniper-doc-tools`: a fragment is checked against the ids GitHub gives the rendered file** (the Overtoad's
+  rulings S22-Q3 of 2026-12-10 and S22-Q6 of 2026-12-11, "Follow GitHub", in the Cursor flood-4 arc). The checker
+  folded accents, trimmed a hyphen at either end, gave a repeated heading no `-1`, counted a heading inside fenced
+  code and knew no `<a id>` or `<a name>` target; it now builds GitHub's ids (`juniper-doc-tools/CHANGELOG.md`
+  [Unreleased] lists the rules), and `docs/REFERENCE.md` § Heading anchors states them with the places it still
+  differs; its scan's work grows linearly with a line. It inverts merged juniper-ml#2801's accent and hyphen pins,
+  carries the true parts of juniper-ml#2805 and #2815 and #2810's three tests inverted, and the true sentences of the docs PRs juniper-ml#2806,
+  #2809, #2819 and #2824. A count over the `main` of all ten Juniper repositories on 2026-12-11 found no link that
+  breaks and none that newly passes.
+  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
+  only through a release, which is the Overtoad's.
+
+### Fixed
+
+- **`tests/test_experiment_stack_script.py` no longer leaves directories and processes behind** (juniper-ml#2947).
+  `TestHealthGateLiveness` left nine temporary directories per run in `TMPDIR`, the primary checkout's `tmp/`, which
+  nothing ages; each test's directory is now removed whatever its outcome. `TestDoUpFailClosedTeardown` left three
+  `sleep 60` stub processes running for up to a minute: the teardown under test kills each stub's bash, and the stub's
+  reparented child escaped `force_kill`. The launcher now runs as the leader of its own process group, and a new
+  `tests/process_cleanup.py` helper, `kill_group`, kills what is left of that group at cleanup; `TestKillGroup` pins it.
+  `util/ad-hoc/2026-12-12_stack_test_leak_census.py` counted 9 directories and 3 processes on `main` and none with the
+  fix, and `util/ad-hoc/2026-12-13_kill_group_mutation_check.py` kills 8 of 8 mutants, each applied to a copy of the
+  tree. The first draft scanned every process for an environment entry; mutation-testing it on 2026-12-12 SIGKILLed
+  every process the user owned, twice. So `kill_group` signals only the group it is handed, and the values it must
+  refuse are tested through a check that signals nothing. REFERENCE 0.6.106.
+- **`docs/REFERENCE.md` gives the recurrence service's `default_ridge` as `gcv`, as it has been since juniper-recurrence
+  0.7.0 (2026-10-19)** (juniper-ml#2943). It said the code default was 0.0 and that the E-H suite's base file,
+  juniper-recurrence's `conf/experiments/irregular-sine-rff.yaml`, sets `default_ridge: 0.0`; the file has set `gcv`
+  since juniper-recurrence `5fb7dbf` (2026-10-18). The precedence it describes still holds (the copied YAML's
+  `service:` block, then the environment, then the class default). The October measurements under the old default (the
+  E-H replay pair, the E-H listener pitfall, the troubleshooting row, the dataset-id section's bare-body pitfall, and the
+  crossval instruments' two recorded runs and recorded pair) stay as history, each now stating the app version it ran
+  on. REFERENCE 0.6.105.
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.6 resolved to on 2026-12-12** (0.3.47). From
+  the cut, the extras table above it excluded the sample's recurrence 0.8.x and model 0.6.x. The sample now lists
+  recurrence 0.9.x and model 0.8.x, with canopy 0.10.x, cascor 0.14.x, ci-tools 0.10.x and data 0.18.x, as
+  `[all]==0.11.6` resolves on Python 3.12, 3.13 and 3.14.
+- **`docs/REFERENCE.md`'s compatibility paragraph no longer says that 0.7.0/0.7.1 changed no floor** (finding B-06 of
+  the 0.11.6 cut's review). 0.7.0 raised `juniper-cascor-client` from 0.6.0's `>=0.4.0` to `>=0.5.0`, so the `0.6.x`
+  row shows 0.7.x's floors. 0.7.0 also added the `recurrence` extra, and 0.7.1 (0.7.0 never reached PyPI) published
+  its first pins, which the paragraph's history left out. Checked against the tags and PyPI's `requires_dist`.
+- **`util/local_main_sync.py repair` moves `main` only where it can show where `main` is checked out.** It learned
+  that from `git worktree list` and ran every git command with the caller's environment. On throwaway repositories
+  that moved the wrong ref in 25 of 48 layouts (`main` under a live rebase or checkout, or another branch or
+  repository's), and exited 2 with a raw OS error in 6 more. The local-main cluster of the 2026-12-04/05
+  Cursor flood (40 pull requests) is carried here in one change, by the Overtoad's rulings S22-Q7 and S22-Q8 of
+  2026-12-11; each refusal now changes nothing, and all but the `could not be ruled out`, two-holder and main-worktree
+  ones say how to recover.
+  - **A rebase of `main`** detaches HEAD, so the list said `main` was checked out nowhere and `update-ref` moved it
+    under the running rebase; `git rebase --continue` then could not lock `main`. **A linked checkout of `main` the
+    list omits** (its `gitdir` file missing, empty or unreadable) got the same `update-ref`, which left its index as
+    a staged revert of `origin/main`. `repair` now reads the worktree registry itself, every admin dir's `HEAD` (a `ref:` line, or a symlink
+    naming the ref, as git reads it) and `rebase-*/head-name`, and refuses both. A `HEAD`, `head-name`, admin dir or registry it cannot read refuses too, on every Python, as do two
+    worktrees holding `main` and a reftable repository (`git rev-parse --show-ref-format`), whose HEAD files do not
+    name the branch.
+  - **A registered path that is not that worktree** (its `.git` gone or empty, a gitfile or symlink naming the
+    primary's git dir, another clone, a `core.worktree` elsewhere) made `reset --keep` or `merge --ff-only` move the
+    enclosing checkout's branch or another repository's. `repair` now checks that git, started there, uses that
+    worktree's git dir, that directory as its work tree and `main` as HEAD. A submodule's main worktree, which
+    `git worktree list` places at its git dir, is reset from there, where git finds its work tree (`core.worktree`).
+  - **An inherited `GIT_DIR`** fast-forwarded the primary's branch instead of `main`. Every git command now drops
+    `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`,
+    `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_IMPLICIT_WORK_TREE` and `GIT_PREFIX`.
+  - **A registered checkout of `main` whose directory was moved or deleted** made `repair` exit 2 with a raw OS
+    error. It is refused, with the recovery the Overtoad ruled on 2026-12-12 (S23-Q4): for a moved checkout,
+    `git worktree repair` in the new location (or move it back); for a deleted one, `git worktree remove <path>`
+    when nothing is at the path (`git worktree unlock <path>` first when the registration is locked, since `remove`
+    refuses a locked one), and otherwise deleting that registration's admin directory, which the refusal names;
+    neither for a moved checkout, whose admin directory either deletes. No refusal advises `git worktree prune`: it
+    also deletes the admin directory of every other unlocked worktree moved with `mv` and not repaired. An
+    operation in progress there is refused first, named by the worktree's admin dir.
+  - **From git 2.54 a fetch or a merge starts automatic maintenance**, whose worktree-prune task deletes the
+    registration of a checkout whose gitdir file is empty, or that was moved and whose admin index is three months
+    old. On git 2.56.1 (CI's) the previous tool's own fetch (`status`, and `repair` without `--no-fetch`) and
+    fast-forward did exactly that, to the checkouts the refusals say not to prune. Every git command the tool runs now
+    carries `-c maintenance.auto=false -c gc.auto=0` (`git gc --auto` was the trigger before git 2.29).
+  - `status`'s first line names the holder from the same scan, instead of saying `not checked out in any worktree`
+    above a refusal. The docs carry #2870's hook forms and #2871's 40-commit window.
+  - **Tests.** Seven suites, CI-wired (275 in the regression list): `tests/test_local_main_rebase_repair.py`,
+    `tests/test_local_main_registry_hold.py` and `tests/test_local_main_missing_checkout.py` (the fixes; 66 of their
+    88 tests fail against the previous tool on git 2.56.1, 64 on git 2.53.0, three of them only on the
+    first line's new wording), and
+    `tests/test_local_main_repair_arms.py`,
+    `tests/test_local_main_hook_edges.py`, `tests/test_local_main_guard_hook_state.py` and
+    `tests/test_local_main_status_report.py` (22 pins of behavior that was already right). A code review and a
+    claims review of the first version added 17 of these tests: a `HEAD` symlink naming `main`, a submodule, the ref
+    format, unreadable directories on every Python, an operation in progress in a moved checkout, a main worktree's
+    refusals without `git worktree` advice, three more location variables (one a no-op pin), a bare repository and
+    a stray registry file. A second review added four: git 2.54's automatic maintenance (two, which skip on an older
+    git) and a locked registration (two). The ruling S23-Q4 added three: no refusal advises prune, and a file or a
+    dangling link at a deleted checkout's path is cleared by deleting the registration the refusal names; the
+    removed and locked tests now run the advised step, then the tool again. The fixture in
+    `tests/test_local_main_sync.py` turns git 2.54's automatic maintenance off for its own git commands: on git 2.56.1 its fetch pruned the registrations two carried tests build.
+    Of 82 one-line mutants of the tool and both hooks, run on git 2.56.1 (CI's), 72 fail a carried
+    test. The other 10 change nothing a test can see: keeping `GIT_ALTERNATE_OBJECT_DIRECTORIES`,
+    `GIT_IMPLICIT_WORK_TREE` or `GIT_PREFIX` (the previous tool, which drops none, levels under each), `ref:` without
+    a space (git always writes one), an older git's echo of `--show-ref-format` (git 2.53 and 2.56 know the
+    option), either maintenance setting alone (each keeps the registrations on git 2.56.1; `gc.auto=0` is for a git
+    before 2.29), and three checks only a race could fail (the identity check's HEAD comparison, git failing to
+    start in the path, and a `HEAD` link vanishing between two reads). `docs/REFERENCE.md` 0.6.103 and
+    `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md` §5 follow.
+- **`util/experiments/list_runs.py --prune` skips a run id that is a symbolic link, and prunes the rest** (the
+  Overtoad's ruling S23-Q3 of 2026-12-12). `scan` lists such a link, since `Path.is_dir` follows it, so a link to a
+  `down` or `stale` run was a prune candidate, and `shutil.rmtree` refuses a symlink: `--prune --yes` stopped at the
+  link with an uncaught `OSError` (exit 1), kept every candidate after it, and printed neither its `SKIP` lines nor
+  `--json`, while `--dry-run` had listed the link as `WOULD PRUNE`. Cursor's juniper-ml#2878 pinned that stop as the
+  contract. Prune now prints `SKIP (symbolic link, not followed): <run_id>` for the link, leaves it, never follows it,
+  prunes the other candidates and exits 0; `--dry-run`, and a prune without `--yes`, print the same line.
+  Four tests in `tests/test_list_runs.py` pin it, and fail on the old prune. `docs/REFERENCE.md` 0.6.107 follows.
+
+## [0.11.6] - 2026-12-11
+
+### Added
+
 - **The experiment runner takes a recurrence `train.alignment` key, and stops a run whose service ignored it**
   (juniper-recurrence#247, R3b). `util/experiments/run_experiment.py` adds `alignment` to `TRAIN_KEYS_RECURRENCE`
   and to `_SAVE_MODEL_FLAG_MAP` (`--alignment`), so it reaches `POST /v1/train`, `POST /v1/crossval` and the
@@ -47,8 +233,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`juniper_ci_tools.run_tests`, the shared engine, and `util/run_tests.py` as a thin spec over it.** The Overtoad
   ruled option A of `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-EXTRACTION-PROPOSAL.md` on
-  2026-11-26: the engine moves into juniper-ci-tools (`juniper-ci-tools/CHANGELOG.md`, Unreleased), and each repo
-  keeps a `util/run_tests.py` that declares a `RepoSpec`.
+  2026-11-26: the engine moves into juniper-ci-tools (`juniper-ci-tools/CHANGELOG.md`, 0.10.0; on PyPI since
+  2026-11-29), and each repo keeps a `util/run_tests.py` that declares a `RepoSpec`.
   - juniper-ml's spec: ci.yml's two regression steps as `step_lane`s, the six `ci-<pkg>.yml` test jobs as
     `job_lanes` named by their workflow with `juniper-<pkg>/` as their directory, ci-observability.yml's sentry-sdk
     3.x check kept, and `--force-drift` as an `EnvFlag`. The script loads the engine from this checkout's
@@ -62,7 +248,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     suite moved to `juniper-ci-tools/tests/test_run_tests.py`.
 
 - **`util/run_tests.py` runs any subset of juniper-ml's tests locally, with the commands CI runs.** There was no local
-  wrapper: ci.yml's regression step is a hand-maintained list of 261 `python3 -m unittest` commands under `bash -e`,
+  wrapper: ci.yml's regression step was a hand-maintained list of 261 `python3 -m unittest` commands under `bash -e`,
   each in-repo package has its own pytest workflow, and at least ten one-off runners in `util/ad-hoc/` re-ran those
   lists by hand.
   - It reads the lists from the workflows on every run:
@@ -97,8 +283,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - docs/REFERENCE.md § Test Suite Reference, "Running tests locally", records all five; it is the operator
       documentation (docs version 0.6.81).
   - `tests/test_run_tests.py` is wired into ci.yml (263 suites). It checks that the real workflows parse the way CI runs
-    them, and drives the script end to end on a fake checkout. Mutation-checked: eight deliberate breaks of the runner
-    each fail their test.
+    them, and drove the script end to end on a fake checkout until that suite moved to
+    `juniper-ci-tools/tests/test_run_tests.py` (above). Mutation-checked: eight deliberate breaks of the runner each
+    failed their test.
   - `tests/test_release_train_registry.py`'s `pyproject.toml` walk now skips every `tmp/` directory, with a negative
     control.
     - Section 11 of `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md` listed it as owed
@@ -171,7 +358,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     absorbs the AC-4 driver's self-test, which lived in a gitignored `tmp/`; the regression job now
     installs `cryptography` for it. `util/ad-hoc/2026-11-11_phase_d_tools_mutation_check.py` seeds
     208 defects into the two tools, the wrapper and the deploy script; the suites kill all of them.
-  - `docs/REFERENCE.md` and `AGENTS.md` record the three suites (242 in all) and the two tools.
+  - `docs/REFERENCE.md` records the three suites (242 in all) and the two tools.
 
 - **The fork-drift gate's ninth guard, `retry-after-rounds-up`, and defect-register row `APD-ECO-016`, filed
   already fixed (2026-11-15).** The three forks' `RateLimiter` truncated the seconds until a window resets, so a
@@ -224,11 +411,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `revert`, `cherry-pick` and `commit-tree`, and now says which do: juniper-ml#2554's
     `tests/test_claude_agent_guard_git_sign_abbrev.py` names the long option, and this suite the short `-S`. #2512's
     `ERROR` row in `docs/REFERENCE.md` now says how `screen_coverage` counts it.
-  - **ci.yml's `host-tooling-macos` job runs every agent-guard suite**, by the Overtoad's ruling of 2026-11-12 (the next
-    update of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` adds it to its section 8).
+  - **ci.yml's `host-tooling-macos` job runs every agent-guard suite**, by the Overtoad's ruling of 2026-11-12
+    (ruling 24 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
     `HOST_TOOLING_SUITES` gains the eight that ran in the Linux step alone: `tests/test_claude_agent_guard_brace_cap.py`
     (juniper-ml#2517), juniper-ml#2554's `tests/test_claude_agent_guard_git_sign_abbrev.py` and
-    `tests/test_claude_agent_guard_push_signed_abbrev.py`, and the five carried here; 20 suites in all.
+    `tests/test_claude_agent_guard_push_signed_abbrev.py`, and the five carried here; 20 suites in all (21 with
+    `tests/test_host_state_gate_boundaries.py`, below).
     `tests/test_ci_host_tooling_macos.py` pins the list and, new, compares it with the
     `tests/test_claude_agent_guard*.py` files on disk, so a later guard suite cannot be left to the Linux step. None of
     the eight starts a shell, git or GnuPG (an exec census under `strace`), and each passes under CPython 3.9, the
@@ -298,6 +486,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[recurrence]` now floors `juniper-recurrence>=0.9.0,<0.10.0` and `juniper-recurrence-model>=0.8.0,<0.9.0`**
+  (the Overtoad's ruling of 2026-12-09: "0.11.6, raise floors"). 0.11.4 and 0.11.5 pinned
+  `juniper-recurrence>=0.8.1,<0.9.0` and `juniper-recurrence-model>=0.6.0,<0.7.0`. `[all]` names `[recurrence]`, so it
+  takes the same pins. The client pin, `juniper-recurrence-client>=0.3.0,<0.4.0`, stays.
+  - **Why.** 0.11.5's caps keep out juniper-recurrence 0.9.0 (PyPI 2026-12-08) and juniper-recurrence-model 0.7.0
+    and 0.8.0 (PyPI 2026-12-04 and 2026-12-07). Under them, `pip install -U "juniper-ml[recurrence]"` (or `[all]`)
+    moves an environment that holds app 0.9.0 back to 0.8.1, with model 0.6.0. 0.9.0 requires
+    `juniper-recurrence-model>=0.8.0,<0.9.0`, so the two pins move together.
+  - **What the move brings** is in the three releases' notes
+    (`notes/releases/RELEASE_NOTES_juniper-recurrence_v0.9.0.md`,
+    `notes/releases/RELEASE_NOTES_juniper-recurrence-model_v0.8.0.md` and
+    `notes/releases/RELEASE_NOTES_juniper-recurrence-model_v0.7.0.md`). Among them: an opt-in `alignment` input on
+    `POST /v1/train`, `POST /v1/crossval` and the `train` CLI, reported in every `diagnostics` block
+    (juniper-recurrence#247); the intercept-only fit a readout returns when GCV selects the null model
+    (juniper-recurrence#246); and the guard that holds a memory column that is constant over the training rows (its
+    spread at most 1e-8 of its feature's scale) at its train mean, in every readout rung that standardizes
+    (juniper-recurrence#245). A request that omits `alignment` keeps the drive every earlier release used, but its
+    fit can still differ from 0.8.1's through those two. The client, 0.3.1, cannot send `alignment` yet
+    (juniper-recurrence#267).
+  - **Who it reaches.** A fresh install of the extra resolves app 0.9.0 with model 0.8.0, and
+    `pip install -U "juniper-ml[recurrence]"` (or `[all]`) moves an environment that holds older releases to them. A
+    floor under an extra reaches only an install that names the extra: pip does not record which extras were
+    installed, so `pip install -U juniper-ml` alone leaves the recurrence packages where they are, and `pip check`
+    does not check a requirement under an extra (measured with pip 26.2.1 and 26.3). App 0.9.0 also floors
+    `juniper-service-core>=0.7.2,<0.8.0` where 0.8.1 floored `>=0.7.1`: `[tools]`, and so `[all]`, has floored 0.7.2
+    since 0.11.5, and a `[recurrence]`-only environment that holds service-core 0.7.1 now moves to 0.7.2 as well.
+  - **Rolling back** to 0.11.5's range: a model snapshot saved with `alignment="current"` restores under app 0.8.1
+    without an error, as a `"previous"` model whose predictions differ (model 0.6.0's loader ignores the key). Do not
+    restore such a snapshot after rolling back (juniper-deploy#290's entry records the same caveat for its image pin).
+  - **Pre-flighted against real PyPI** on 2026-12-11 with `util/ad-hoc/2026-10-18_preflight_extras_against_pypi.py`:
+    `[recurrence]` resolves in 32 packages and `[all]` in 96 on Python 3.12, 3.13 and 3.14, with recurrence 0.9.0,
+    model 0.8.0 and client 0.3.1.
+  - Applied on `release/juniper-ml-v0.11.6` by `util/ad-hoc/2026-12-11_juniper_ml_0_11_6_cut_cochanges.py`, which
+    asserts each site's exact text: `pyproject.toml`, the exact-string contract in `tests/test_pyproject_extras.py`,
+    the four extras tables (`AGENTS.md`, `README.md`, `docs/QUICK_START.md` and `docs/REFERENCE.md`), README's
+    Ecosystem Compatibility table (re-rendered: the wider pin widens its column), and two passages of
+    `docs/REFERENCE.md`: the compatibility paragraph and the note on the 0.8.0 crossval fault. In `CHANGELOG.md` it
+    also adds this entry and rewords 17 passages of other entries of this release to what holds on the release day.
+
 - **`conf/python_versions.yaml`'s juniper-ml recipe runs `util/run_tests.py regression`.**
   - It ran `util/ad-hoc/2026-11-15_run_ci_regression_list_locally.py`, which ran the `python3 -m unittest` commands of
     ci.yml's `Run Python regression tests` step one at a time.
@@ -338,8 +565,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Backup Phase D: the watchdog can accept the warning classes the Overtoad names (Q6's other half, ruled
   2026-11-23).** A `Warning` run whose every warning is of an accepted class reads `OK WARNINGS_ACCEPTED`, which the
   acceptance probe's AC-5 counts as it counts `OK OK`; any other warning still alerts and ends the streak. The list,
-  `ACCEPTED_WARNING_CLASSES` in `util/ad-hoc/yamaguchi_watchdog.py`, is empty until the Overtoad reads the warnings and
-  names classes, so until then every `Warning` run still alerts.
+  `ACCEPTED_WARNING_CLASSES` in `util/ad-hoc/yamaguchi_watchdog.py`, was empty until the Overtoad read the warnings and
+  named a class (the Firefox-profile class, accepted on 2026-11-24, above); until then every `Warning` run alerted.
   - A warning is classified by its `[Warning-<tag>]` tag with the acceptance probe's own rule, never by its text (the
     recovery plan's finding 35), and a class may carry a path scope under the backup Source's home. A run with an
     untagged warning, a warning the result counts but does not list, or an error is never accepted.
@@ -413,14 +640,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     juniper-canopy (juniper-canopy#856), with its sub-items R54-Q2 and R54-Q3. Sessions 19 to 21's merge approvals are
     recorded unnumbered.
   - "Still open" on 2026-12-03 adds R54-Q3, the juniper-doc-tools release, the heading rules the cross-file check
-    inherits and ruling 53's two follow-ups; the juniper-service-core release now also carries rulings 50, 52 and 53's
+    inherits and ruling 53's two follow-ups; the next juniper-service-core release also carries rulings 50, 52 and 53's
     fixes, and ruling 7's run has still not happened. §6 adds the traps sessions 19 to 21 met, §7 their helpers and §9
     their pull requests and this update's; §5's tables are unchanged.
 - **The Cursor flood-4 disposition record closes the carriers' last follow-up.**
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` still listed one docs-carrier link as
   open (juniper-ml#2681).
   - §8: "Still open", re-checked on 2026-11-27, drops it: the follow-up was two links, #2424's and #2432's, and both
-    are back (above, under Fixed). The other five items stand. Session 18's merge approval is recorded unnumbered.
+    are back (below, under Fixed). The other five items stand. Session 18's merge approval is recorded unnumbered.
   - §9 names juniper-ml#2681 with its merge commit, and this update's PR; §7's handoffs run to session 17's, and the
     header and §0 follow.
 - **The Cursor flood-4 disposition record lands ruling 49: juniper-canopy#846, its helpers and the gap the Overtoad
@@ -456,7 +683,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md` asks.
   - Rulings 1–14's later outcomes: §4's four open rows now read fixed (juniper-ml#2531, #2534 and #2554, juniper-data#530),
     ruling 10's seven Gitleaks ports and ruling 11's four fixes are named, rounds 2 and 3 are closed (all 50 drafts),
-    and no Cursor pull request has been opened in any of the nine repositories since 2026-11-08 00:51Z.
+    and, as of 2026-11-24, no Cursor pull request had been opened in any of the nine repositories since
+    2026-11-08 00:51Z.
   - Ruling 48's paragraph check landed as juniper-ml#2631, and the first Dependabot pull request after each of ruling
     10's ports was read from its scan log. "Still open" lists what is left on 2026-11-24: the 2026-11-12 rulings'
     follow-ups (two service-core PRs; five lockfile-print ports and a canopy docs line, built and in validation; two
@@ -561,7 +789,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both hooks.
 
 - **Two `notes/` links into another file's heading reach a heading again** (the Overtoad's ruling 51 of 2026-11-30,
-  "Links, then the checker (Recommended)", in the Cursor flood-4 arc; its record is
+  "Links, then the checker", in the Cursor flood-4 arc; its record is
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` §8). `juniper-check-doc-links` checks a link into
   another file for the file's existence only, so neither was caught.
   - `notes/JUNIPER_2026-05-01_JUNIPER-ECOSYSTEM_PHASE-6E-SPRINT-B-DESIGN.md` linked the Phase 6E design's
@@ -575,10 +803,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     1,061 such links across the nine Juniper repositories (it printed 1,146, reading each AGENTS.md a second
     time through its CLAUDE.md symlink), 4 of them broken: these two, and one each in juniper-canopy
     (juniper-canopy#849) and juniper-data-client (juniper-data-client#276). The ruling's juniper-doc-tools change, which
-    makes the checker test such anchors, follows these.
+    makes the checker test such anchors, followed these (juniper-ml#2735, under Changed).
 
 - **Two Test Suite Reference sentences in `docs/REFERENCE.md` (0.6.88) regain the links juniper-ml#2517 dropped**,
-  the last follow-up of the Cursor flood-4 carriers. #2517 (0.11.5, below) carried #2424's and #2432's sentences
+  the last follow-up of the Cursor flood-4 carriers. #2517 (in 0.11.5) carried #2424's and #2432's sentences
   "each without its link to a section only the docs carrier adds", and no later change restored them.
   - `tests/test_run_suite.py`'s, from #2432, on when `aggregate` falls back to the recorded `metrics`, links
     `#an-empty-statsjson-is-not-a-missing-file` again: the docs carrier, juniper-ml#2519, carried that section.
@@ -682,9 +910,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     and a failed PyPI build would have read as `RELEASED`. `select_publish_run` now drops any run whose workflow
     is not named `... to PyPI`. Among finished runs, the one whose latest attempt started last wins, since a
     re-run keeps its run id.
-  - **A failed build filed no issue.** 13 of the 18 publishers have a separate `Build and Validate` job: canopy's,
+  - **A failed build filed no issue.** 13 of the 18 publishers had a separate `Build and Validate` job: canopy's,
     juniper-ml's 7, recurrence's 3, and cascor's protocol and model publishers. juniper-cascor#763 gave cascor's
-    main publisher one too, and its ports give the last 4 one. A failed build skips the TestPyPI job, so the run
+    main publisher one too, and its ports gave the last 4 one. A failed build skips the TestPyPI job, so the run
     read as `HALT_PUBLISH`, a note with no issue. `classify_publish_run` now returns `HALT_BUILD`, and
     `execute_ceremony` files a `build-failed` dedup issue for it. The `testpypi-verify-failed` issue keeps its
     reason key. Its text, and the `HALT_PUBLISH` note, now claim only what the classifier knows.
@@ -816,8 +1044,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   TestPyPI upload passed under `skip-existing` while TestPyPI kept the first build, and PyPI took the second. PyPI
   serves that wheel as `1dc8e01e…`, TestPyPI as `ade363e8…`.
   - **juniper-cascor's template, copied verbatim.** The steps marked `One-artifact publish template` and the whole
-    `republish` job are byte-identical to juniper-cascor's `publish.yml` at `675884888f5a`. They read only the workflow
-    `env` values `PUBLISH_PACKAGE` and `PUBLISH_DIST_DIR`, a step's `INDEX_URL`, and the runner's own variables.
+    `republish` job were byte-identical to juniper-cascor's `publish.yml` at `675884888f5a` when this change landed;
+    the sweep (the next entry) moved them to juniper-cascor#777's merge, `f5ed3017`. They read only the workflow `env`
+    values `PUBLISH_PACKAGE` and `PUBLISH_DIST_DIR` (and, since the sweep, `PUBLISH_TAG_PREFIX`), a step's
+    `INDEX_URL`, and the runner's own variables.
   - **Build once, and reuse it on a re-run.** `Build and Validate` keeps its build, check and tag-assertion steps,
     then records `SHA256SUMS` and uploads it with the dist directory as one artifact, `<package>-dist` (the
     meta-package's was `dist`, which nothing else reads), kept 90 days instead of 7: longer than the `pypi` gate's
@@ -838,7 +1068,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     JSON and the release run's `SHA256SUMS`, and builds nothing (since the sweep, the next entry, only once the tag's
     newest release run passed its TestPyPI jobs); (2) if that fails, within 30 days of the release run,
     "Re-run failed jobs" on it, never "Re-run all jobs"; (3) otherwise, a new patch version. Rungs 1 and 2 apply only
-    when the release run's TestPyPI job, install check included, succeeded or failed only for a transient index lag; a
+    when the release run's TestPyPI upload and install check succeeded or failed only for a transient index lag; a
     real install-check failure means a broken package, which ships fixed as a new patch version and never through
     rung 1. A dispatch without the input still re-fires the whole publish from the tag; it builds again, so it works
     only while TestPyPI does not hold the version yet.
@@ -920,9 +1150,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `notes/JUNIPER_2026-06-18_JUNIPER-ECOSYSTEM_PYPI-PUBLISH-PROCEDURE.md` (§11.8's amendment of 2026-11-26).
 
 - **The agent guard also reads each Bash command as bash 5.3 builds its words, and quoted text no longer counts
-  against the brace cap (`util/claude_agent_guard.py` 1.4.0)** (the Overtoad's rulings 16 and 18 (2026-11-09; the
-  record's next update adds them to its section 8), the Overtoad's ruling of 2026-11-12 and the Overtoad's ruling of
-  2026-11-15).
+  against the brace cap (`util/claude_agent_guard.py` 1.4.0)** (the Overtoad's rulings 16 and 18 (2026-11-09; in
+  section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), the Overtoad's ruling of
+  2026-11-12 and the Overtoad's ruling of 2026-11-15).
   - **A second reading.** 1.3.0 brace-expanded each word after quote removal, so it could not tell `\}` from `}`,
     counted quoted lists against `MAX_BRACE_ALTERNATIVES`, read a substitution's body as brace syntax and never
     expanded an option word. Each command is now also read as bash 5.3 reads it: the parser's end for `${...}` (its

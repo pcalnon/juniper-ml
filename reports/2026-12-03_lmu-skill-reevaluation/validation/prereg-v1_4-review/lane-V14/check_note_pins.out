@@ -1,0 +1,88 @@
+2026-12-04_lmu_reeval_l2_common.py: now 44c845a98b86a7ff279d89173fb42f52d7bd7c84e80212467e4f25f7914634e4; table 44c845a98b86a7ff279d89173fb42f52d7bd7c84e80212467e4f25f7914634e4; equal True
+2026-12-04_lmu_reeval_l2_claims.py: now acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07; table acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07; equal True
+2026-12-04_lmu_reeval_l2_ocr.py: now e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0; table e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0; equal True
+2026-12-04_lmu_reeval_l2_repro_check.py: now 99455dc0cce70cfab17a7d69bd4a9ef5d3b746ce7bcacacc7eba0103fc8815fb; table 99455dc0cce70cfab17a7d69bd4a9ef5d3b746ce7bcacacc7eba0103fc8815fb; equal True
+2026-12-03_lmu_reeval_l3_topology_viz.py: now 28e3094f51491bd164023caf93e93fbb01d01f112ef80e197074077ca18dd619; table (L3); equal False
+=== L2: JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md
+  [1] at offset 84285
+    BEFORE: ...R-8.1).
+
+| script | role | sha256 |
+| --- | --- | --- |
+| `2026-12-04_lmu_reeval_l2_common.py` (edited) | paths, the rate-limited fetcher (generic User-Agent; plain HTTP only for a source whose bytes are pinned by sha256), text extraction and normalization, the writers, the pre-registration check | [[`44c845a98b86a7ff279d89173fb42f52d7bd7c84e80212467e4f25f7914634e4`]] |
+| `2026-12-04_lmu_reeval_l2_sources.py` (edited) | the source list; fetch; identifier resolution (Crossref, OpenAlex for one author list); excerpt and title-page verification | `9965127a25a35510f6b...
+    NEW   : [[`44c845a98b86a7ff279d89173fb42f52d7bd7c84e80212467e4f25f7914634e4`]]
+
+  [1] at offset 84707
+    BEFORE: ...e source list; fetch; identifier resolution (Crossref, OpenAlex for one author list); excerpt and title-page verification | `9965127a25a35510f6b338b71a7a1337627d01d5d75e164c5d0d45dbb7ee3763` |
+| `2026-12-04_lmu_reeval_l2_claims.py` (edited) | the 76 excerpts, and the 9 line-L1 claims cited by key | [[`acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07`]] |
+| `2026-12-04_lmu_reeval_l2_ocr.py` | optical character recognition of the three scans, in the isolated environment | `e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0` |
+| `2026-12...
+    NEW   : [[`acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07`]]
+
+  [1] at offset 84894
+    BEFORE: ...63` |
+| `2026-12-04_lmu_reeval_l2_claims.py` (edited) | the 76 excerpts, and the 9 line-L1 claims cited by key | `acd10e5af944f381fe4bf6af242f8621cdaa0f984760eb5d71c2673695e15a07` |
+| `2026-12-04_lmu_reeval_l2_ocr.py` | optical character recognition of the three scans, in the isolated environment | [[`e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0`]] |
+| `2026-12-04_lmu_reeval_l2_stats.py` | the statistics: long-run variances, fixed-b values, the stationary bootstrap and its block length, the model confidence set, the noise floor and its estimato...
+    NEW   : [[`e3e974a6542ed8e81b997dde375bf8554d3b6919b49316bca2af6d71325263c0`]]
+
+  [1] at offset 85846
+    BEFORE: ...026-12-04_lmu_reeval_l2_crosscheck.py` | the machinery recomputed by independent implementations (parts `env` and `venv`) | `88577cab793375e944079ca8d4c109f4d5e526b050f329904cb09f41e4756596` |
+| `2026-12-04_lmu_reeval_l2_repro_check.py` (edited) | the scripts as they stand against the stored runs | [[`99455dc0cce70cfab17a7d69bd4a9ef5d3b746ce7bcacacc7eba0103fc8815fb`]] |
+| `2026-12-04_lmu_reeval_l2_rulings.py` (edited) | `d4_rulings.json` (mode `build`), `size_tables.md` (`tables`), `SHA256SUMS` and `outputs_manifest.json` (`sha256sums`) | `e814c263e437806066ff2f9c...
+    NEW   : [[`99455dc0cce70cfab17a7d69bd4a9ef5d3b746ce7bcacacc7eba0103fc8815fb`]]
+
+  [1] at offset 261
+    BEFORE: ...# juniper-recurrence: LMU Equities Skill Study -- Best Practices and Gap Analysis (Reevaluation Line L2)
+
+**Project**: juniper-ml (LMU skill-study reevaluation arc, line L2: best practices and gap analysis)
+**Author**: Paul Calnon
+**Created**: 2026-12-04 (UTC)
+[[**Status**: v0.5, part A after its result review:]] the D4 rulings (metrics and tests) that L5's pre-registration waits for, each with verified sources and a seeded size check, revised after the two-lane result review of 2026-12-05 (the Validation rec...
+    NEW   : [[**Status**: v0.6, part A after its result review:]]
+
+  [1] at offset 1288
+    BEFORE: ...istration's v1.1, which carries the rulings (Part D4.10; the Validation record's "For the Overtoad" and its v0.3 entry). v0.4 records that the same four scripts moved to the pre-registration's v1.2, which carries the Overtoad's rulings of 2026-12-08 (Part D4.10; the Validation record's v0.4 entry), [[and v0.5 that they moved to its v1.3, which carries the Overtoad's rulings of 2026-12-10 (Part D4.10; the Validation record's v0.5 entry).]] Part B (D1 to D3, D5 to D8, the gap analysis and the recomputations) is a later run; its sections are headed stubs.
+**Specification**: Part 7 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL...
+    NEW   : [[v0.5 that they moved to its v1.3, which carries the Overtoad's rulings of 2026-12-10 (Part D4.10; the Validation record's v0.5 entry), and v0.6 that they moved to its v1.4, which carries the Overtoad's rulings of 2026-12-11 (Part D4.10; the Validation record's v0.6 entry).]]
+
+  [1] at offset 3401
+    BEFORE: ...hat lands this note's v0.3 (v1.0 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`), v1.2 replaces v1.1 there in the pull request that lands this note's v0.4 (v1.1 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_1.md`), and [[v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`);]] "the pre-registration" and its rule numbers without "v1.1" mean v1.0, as this line read it.
+**Study under reevaluation**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, ci...
+    NEW   : [[v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_2.md`), and v1.4 replaces v1.3 there in the pull request that lands this note's v0.6 (v1.3 is frozen as `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_3.md`);]]
+
+  [1] at offset 82972
+    BEFORE: ... unused-loop-variable check and the repository's pre-commit hooks). The sha256 are the scripts' after the result review; the review's pass edited six of them (marked), and the Validation record lists what each edit does. Four changed again when the pre-registration's v1.1 landed (this note's v0.3), [[when its v1.2 landed (v0.4) and when its v1.3 landed (v0.5), as PR-0.3 requires:]] `2026-12-04_lmu_reeval_l2_common.py`, `2026-12-04_lmu_reeval_l2_claims.py`, `2026-12-04_lmu_reeval_l2_ocr.py` and `2026-12-04_lmu_reeval_l2_repro_check.py`, previously `6f75a1db`, `8d28b252`, `636baf...
+    NEW   : [[when its v1.2 landed (v0.4), when its v1.3 landed (v0.5) and when its v1.4 landed (v0.6), as PR-0.3 requires:]]
+
+  [1] at offset 83350
+    BEFORE: ...s: `2026-12-04_lmu_reeval_l2_common.py`, `2026-12-04_lmu_reeval_l2_claims.py`, `2026-12-04_lmu_reeval_l2_ocr.py` and `2026-12-04_lmu_reeval_l2_repro_check.py`, previously `6f75a1db`, `8d28b252`, `636baf7d` and `4495decd` before v1.1, `a8862406`, `09d2f684`, `12b2cd2c` and `d8d5e7a8` before v1.2 and [[`8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)]], now as the table gives them, in only the lines that name or check the pre-registration's version (the sha256 constant and, where present, the version constant, the refusal message, the common module...
+    NEW   : [[`8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 and `44c845a9`, `acd10e5a`, `e3e974a6` and `99455dc0` before v1.4 (sha256, first 8 hex)]]
+
+=== L3: JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md
+  [1] at offset 706
+    BEFORE: ... the version its result review passed (LOW rigor, one lane; section 3).
+**Specification**: Part 8 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.5, sha256 `7a63ae75...790e59`).
+**Script and evidence**: `util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py` [[(sha256 `28e3094f...8dd619` since its pre-registration constants and the two comments that name the version moved to v1.3 on 2026-12-11;]] `3f11fa9b...d69146` from 2026-12-10, when they, the pre-registration check's docstring and its refusal text moved to v1.2; `08c9c04a...e27080` from 2026-12-07, when they moved to v1.1; `ea07ec3f...cd...
+    NEW   : [[(sha256 `28e3094f...8dd619` since its pre-registration constants and the two comments that name the version moved to v1.4 on 2026-12-12; `28e3094f...8dd619` from 2026-12-11, when they moved to v1.3;]]
+
+  [1] at offset 2103
+    BEFORE: ...-reevaluation/infra/pins_manifest.json`; one BLAS thread) and the specification's sha256. Line L3 is not gated by `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, except V4: since 2026-12-04 `figures` checks that file's sha256 (v1.0's until 2026-12-07, v1.1's until 2026-12-10, [[v1.2's until 2026-12-11, v1.3's since)]] whenever it draws V4, a full run included, and refuses on a mismatch before drawing any figure.
+
+---
+
+## 1. Tool survey
+
+**Sources.** Every version, date and license was re-read on 2026-12-03 from 14...
+    NEW   : [[v1.2's until 2026-12-11, v1.3's until 2026-12-12, v1.4's since)]]
+
+L2 entry (no --part9-amended):
+
+### v0.6 (2026-12-12)
+
+Made for the pull request that lands the pre-registration's v1.4; no number, source, route or ruling of D4 changed.
+
+- D4.10: the four scripts move to v1.4 (PR-0.3), in the lines that name the version (the sha256 constant and, where present, the version constant, the refusal message and the common module's header reference); their sha256 before the move are given, and the outputs keep the sha256 they recorded (v1.0's), as computed.
+- The header says where v1.4 replaces v1.3 and where v1.3 is frozen.
+

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "V14-1a",
+  "target": "prereg",
+  "old": "no constant forecast's hit\n    rate is p0 and the hit rate is not mapped (ruling R3 of 2026-12-11T22:32:51Z, post hoc: PR-0.5);",
+  "new": "no constant forecast's hit\n    rate is p0 and the hit rate is not mapped unless the source demeaned the target\n    (ruling R3 of 2026-12-11T22:32:51Z, post hoc: PR-0.5);"
+ },
+ {
+  "id": "V14-4",
+  "target": "prereg",
+  "old": "    The membership of the cross-section a predictor is computed from is not an estimate the input depends on, however\n    chosen (ruling R2 of 2026-12-11T22:32:51Z, post hoc: PR-0.5).",
+  "new": "    The membership of the cross-section a predictor is computed from, however chosen, is not an estimate the input\n    depends on (ruling R2 of 2026-12-11T22:32:51Z, post hoc: PR-0.5)."
+ },
+ {
+  "id": "V14-1b",
+  "target": "log_row",
+  "old": "PR-2.3 takes no constant forecast's hit rate as p0, and maps no hit rate against one, where the source shows neither the training data's mean sign nor its majority class (R3);",
+  "new": "PR-2.3 takes no constant forecast's hit rate as p0 where the source shows neither the training data's mean sign nor its majority class, and then maps the hit rate only if the source demeaned the target (R3);"
+ },
+ {
+  "id": "V14-1c",
+  "target": "log_row",
+  "old": "Two reconciliations make the carried texts and v1.3's hold together: R4's \"class 0 is\" reads \"Class 0's stocks are\" (class 0 keeps v1.3's US, horizon and sample conditions), and R2's sentence adds \"however chosen\" beside Q5's filter, screen or normalization estimated over the sample.",
+  "new": "Three reconciliations make the carried texts and v1.3's hold together: R4's \"class 0 is\" reads \"Class 0's stocks are\" (class 0 keeps v1.3's US, horizon and sample conditions), R2's sentence adds \"however chosen\" beside Q5's filter, screen or normalization estimated over the sample, and R3's adds \"unless the source demeaned the target\" (v1.3's route for a hit rate on a target the source demeaned kept: the fidelity review's V14-1)."
+ },
+ {
+  "id": "V14-3",
+  "target": "log_row",
+  "old": "R1's text reaching eight index effects of parts 3 and 4 coded market-wide only, which, coded alike, move no cell's state and no PR-5.4 row).",
+  "new": "R1's text reaching eight index effects of parts 3 and 4 coded market-wide only, which, coded alike, move no cell's state and no PR-5.4 row; and R4's text applied at every entry's scope as an upper bound, all 116 effects coded us_large_cap_stocks re-coded other_stocks: no cell's state moves, and PR-5.4 holds no value at h 1, 2, 3, 5, 10 and 63 and one at h 21 and 42)."
+ },
+ {
+  "id": "V14-7",
+  "target": "log_row",
+  "old": "the 14 change in 14 sha256 constants",
+  "new": "the 14 changed in 14 sha256 constants"
+ },
+ {
+  "id": "V14-1d+V14-5",
+  "target": "plan",
+  "old": "past predicting its return own-ticker whatever the instrument, an index's own past market-wide as well (R1), and the\nmembership of the cross-section a predictor is computed from no estimate the input depends on (R2); before any E5\nverdict too, a hit rate not mapped where the source shows neither the training data's mean sign nor its majority class\n(R3), and class 0's stocks a large-capitalization index's full membership over time or the broad universe's\nlarge-capitalization segment, a chosen subset of them individual stocks of any universe (R4); and the stopping rule's\n",
+  "new": "past predicting its return own-ticker whatever the instrument, an index's own past market-wide as well (R1), and the\nmembership of the cross-section a predictor is computed from, however chosen, no estimate the input depends on (R2);\nbefore any E5 verdict too, a hit rate not mapped where the source shows neither the training data's mean sign nor its\nmajority class unless the source demeaned the target (R3), and class 0's stocks a large-capitalization index's full\nmembership over time or the broad universe's large-capitalization segment, a chosen subset of them individual stocks of\nany universe (R4); and the stopping rule's\n"
+ },
+ {
+  "id": "V14-2",
+  "target": "plan",
+  "old": "result review's edits, so line L1's catalog is re-edited to the rulings under v1.4 (C5-1 with F5-14 and F5-5 undone,\nand R4 applied where F5-2 kept class 0). Each is labeled post hoc where its PR-0.5 requires; none moves a number. It\nadds no departure from this plan (twenty-two in all, as Part 14.8 records). Its Part 9 is unchanged. The scripts that\nheld v1.3's sha256 hold v1.4's from the same pull request.\n",
+  "new": "result review's edits, so line L1's catalog is re-edited to the rulings under v1.4 (C5-1 with F5-14 and F5-5 undone, R4\napplied where F5-2 kept class 0, and each ruling's text applied to like entries in every part). Each is labeled post hoc\nwhere its PR-0.5 requires; none moves a number. It adds no departure from this plan (twenty-two in all, as Part 14.8\nrecords). Its Part 9 is unchanged. The scripts that held v1.3's sha256 hold v1.4's from the same pull request.\n"
+ },
+ {
+  "id": "V14-1e+V14-4+V14-8",
+  "target": "changes",
+  "old": "Numbers lost per change: {\"C02\": {\"0.9\": 1}}.",
+  "new": "Numbers lost per change: {\"C02\": {\"0.9\": 1}}.\n\n## Corrections by the fidelity review (lane V14)\n\n- **V14-1 (C06, R3; a reconciliation)**: with its locator \"PR-2.3 (Q2): \" dropped, R3's text reads alone as reaching\n  every hit rate whose source shows neither the training data's mean sign nor its majority class, a hit rate on a\n  target the source demeaned included, which v1.3's first route maps without any p0 (\"only if the source demeaned\n  it\"). R3's question asked about p0 only, and its candidate A keeps the catalog \"as edited\", where the one effect\n  mapped through that route (Wolff and Echterling's, on a stock's return relative to the weekly cross-sectional\n  median) is PR-5.4's only value at h 3, 5 and 10. The carried text gains \"unless the source demeaned the target\",\n  the last words of protocol_part5.md P5-1's Q2 sentence, which R3's text otherwise follows: it restores the\n  locator's scope and adds no rule. Ambiguity 1 above is resolved by it; the log row and the plan's Part 14.9 say so.\n- **V14-4 (C08, R2)**: \"however chosen\" now follows the subject it qualifies (\"The membership of the cross-section a\n  predictor is computed from, however chosen, is not an estimate the input depends on\"), so that it cannot attach to\n  \"the input\"; its words and its reach are unchanged (the log row already places it so).\n- **V14-8 (C08's note and the Adaptations list)**: \"'R7' bare would read as R7 of 2026-12-11\" does not hold, since the\n  rulings of 2026-12-11T22:32:51Z hold no R7; the adaptation stands on v1.3's C11 precedent alone (v1.3's R7 sentence\n  numbers no conditions)."
+ },
+ {
+  "id": "V14-6a",
+  "target": "note_pin_edits",
+  "old": "        (f\"v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as \"",
+  "new": "        (f\"and v1.3 replaces v1.2 there in the pull request that lands this note's v0.5 (v1.2 is frozen as \""
+ },
+ {
+  "id": "V14-6b",
+  "target": "note_pin_edits",
+  "old": "        (\"`8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)\",\n         \"`8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 and `44c845a9`, `acd10e5a`, `e3e974a6` and \"\n         \"`99455dc0` before v1.4 (sha256, first 8 hex)\"),",
+  "new": "        (\"before v1.2 and `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 (sha256, first 8 hex)\",\n         \"before v1.2, `8eb27283`, `570f2fea`, `4d19e548` and `6485e4c8` before v1.3 and `44c845a9`, `acd10e5a`, \"\n         \"`e3e974a6` and `99455dc0` before v1.4 (sha256, first 8 hex)\"),"
+ }
+]

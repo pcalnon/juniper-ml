@@ -388,6 +388,16 @@ jobs:
           # floors. Structural gate only (ubuntu CI has no conda env); a real-env
           # scan is a documented manual-verify step. util/ is not pre-commit-gated.
           python3 -m unittest -v tests/test_env_floor_drift_check.py
+          # tests/test_env_floor_name_fold.py: normalize lowercases a name and turns each _ into -, on the
+          # floor and on the installed Name: Juniper_Data is juniper-data, 0.1.0 is BELOW_FLOOR (exit 1) and
+          # 0.9.0 is OK. The floor suite writes every name in lowercase and folds no underscore in a floor, so
+          # dropping the lowercase, or parse_floor's fold, stays green there.
+          python3 -m unittest -v tests/test_env_floor_name_fold.py
+          # tests/test_env_floor_metadata_header.py: Name and Version are read only
+          # until the first blank line of METADATA. A Version or Name in the
+          # description must not reclassify the install. The existing floor suite
+          # writes that body as the word "body", so it stays green if the stop goes.
+          python3 -m unittest -v tests/test_env_floor_metadata_header.py
           # tests/test_env_drift_check.py: dogfoods the SHARED juniper-ci-tools
           # env-floor-drift console script (juniper-env-drift-check, plan §10.1) end
           # to end against synthetic site-packages + pyproject + requirements.lock
@@ -1118,6 +1128,16 @@ jobs:
           # Documented in AGENTS.md but never wired into this job until R-6 -- so the stall_seconds
           # passthrough the P4 suites now depend on was itself ungated.
           python3 -m unittest -v tests/test_run_suite.py
+          # tests/test_stack_log_file_mode.py: the launcher transcript _keep_stack_log
+          # creates is mode 0600 (juniper-ml#2764, CodeQL py/overly-permissive-file).
+          # The location suite never reads the mode, and the check forces umask 0 so a
+          # wider create cannot hide behind the process mask.
+          python3 -m unittest -v tests/test_stack_log_file_mode.py
+          # tests/test_stack_log_missing_logs_dir.py: _keep_stack_log on a real run dir that has no logs/ yet makes
+          # logs/ a real directory (not a link), writes only logs/stack_up.log and leaves the cell dir empty.
+          # test_stack_log_file_mode.py also fails a deleted mkdir; a logs/ made as a link to the cell dir, or with
+          # mode 0o300, stays green there and in test_run_suite.py.
+          python3 -m unittest -v tests/test_stack_log_missing_logs_dir.py
           # tests/test_per_run_timeout_boundary.py: juniper-ml#2210's ceiling is strict.
           # A per_run_timeout_seconds equal to a cell's worst-case budget is refused
           # (`>` not `>=`), because at equality the subprocess kill still lands before
@@ -1127,6 +1147,12 @@ jobs:
           # safety-gated run lister/pruner -- state classification, --older-than, and the prune
           # safety gates, over synthetic RUN_ROOT fixtures. Also previously unwired.
           python3 -m unittest -v tests/test_list_runs.py
+          # tests/test_list_runs_symlink_non_candidates.py: a symlinked run id that prune never hands
+          # to rmtree does not stop `--prune --yes`. A not_stopped link is skipped (its SKIP line,
+          # exit 0) and a later down run is still removed; a dangling symlink and a symlink to a
+          # file are not rows. The happy-path suite plants no dangling symlink and no symlink to
+          # a file, so a scan that takes any symlink stays green there.
+          python3 -m unittest -v tests/test_list_runs_symlink_non_candidates.py
           # tests/test_snapshot_index.py: hermetic tests for util/snapshot_index.py, the design
           # §6.2 snapshot index/query -- bytes-attr decode, append-only rescan, the
           # deferred-vs-present --limit counting, the D-C provenance filters, and the AST
@@ -1272,6 +1298,12 @@ jobs:
           python3 -m unittest -v tests/test_run_suite_gate_metrics.py
           # tests/test_list_runs_classify_guards.py: The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
           python3 -m unittest -v tests/test_list_runs_classify_guards.py
+          # tests/test_list_runs_null_not_stopped.py: A JSON null not_stopped is empty, so the run is down and --prune deletes it even when a recorded pid is live. .get(key, []) leaves null as None, the pid path then calls the run up?, and the missing-key and empty-list arms stay green.
+          python3 -m unittest -v tests/test_list_runs_null_not_stopped.py
+          # tests/test_list_runs_symlink_target.py: `--prune --yes` must not delete a directory outside the run root that a symlinked run id names. The classify-guards suite plants only real directories, so deleting what the link resolves to stays green there, and that removes a directory outside the run root.
+          python3 -m unittest -v tests/test_list_runs_symlink_target.py
+          # tests/test_list_runs_missing_timestamp.py: a run id that matches the launcher pattern but is not a calendar date has no created_utc, so --older-than --prune --yes leaves it. 29 February 2024 is a real old run and is removed. The happy-path suite plants only valid dates.
+          python3 -m unittest -v tests/test_list_runs_missing_timestamp.py
           # tests/test_register_close_protocol.py: The defect-register operator pair that #1648/#1717 cannot see: the close protocol itself, distinct from the open-set reader and the status crosscheck.
           python3 -m unittest -v tests/test_register_close_protocol.py
           # tests/test_stats_summary_render.py: `summary.md` scrape-honesty line collection: which lines the renderer must emit, the conditional class-distribution line, the reason sub-bullet, and `present`/`written` key precedence.
@@ -1457,6 +1489,10 @@ jobs:
           # same port on another host, is set aside; the model probe is `python -c` from / with no -s. No live
           # services.
           python3 -m unittest -v tests/test_recurrence_launch_record_edges.py
+          # tests/test_recurrence_data_timeout_fraction.py: the data-timeout bounds tests/test_experiment_stack_script.py's
+          # 300.5 / 0 / 1e3 cases do not pin. 0.5 and 0.50 are announced and recorded as JSON numbers. 300.5.1, 0.5.0 and
+          # 00.5 are refused before serve is announced. Extracted recurrence_up on a dry run; no live services.
+          python3 -m unittest -v tests/test_recurrence_data_timeout_fraction.py
           # tests/test_save_model_recorded_cli_contract.py: the W1.9 recorded save_model re-run (the path a real
           # --up takes, not the PATH fallback). Pins that the probe and the train process both see the run's
           # JUNIPER_DATA_URL and an empty LD_LIBRARY_PATH, that numeric zero hyperparameters are forwarded and None
@@ -1721,6 +1757,11 @@ jobs:
           # installs exactly the requirements of this job's "Install test dependencies" step. Negative controls for each
           # violating shape. PyYAML only.
           python3 -m unittest -v tests/test_python_version_matrix_drift.py
+          # tests/test_spelling_sweep_verify.py: util/ad-hoc/2026-11-28_british_spelling_sweep.py verify, on a
+          # throwaway repository. A mapped respelling in *.md, *.markdown and *.txt is explained, and only against
+          # the commit the diff names; a .tsv edit is outside the pathspec; wrong case, a changed digit and a deleted
+          # word are unexplained; a --pinned file stays unexplained when its edit is a mapped respelling. Stdlib only; git.
+          python3 -m unittest -v tests/test_spelling_sweep_verify.py
           # tests/test_run_tests.py: util/run_tests.py, the local test runner, which reads this step, the bash step
           # below and every ci-<pkg>.yml test job on each run. Against the real workflows it pins that every suite
           # invoked here is a job in this order, that each other command of both steps is a job, and that each
@@ -1743,6 +1784,40 @@ jobs:
           # does not report LEVEL. The ahead/behind counts stay 0 when take_snapshot returns early, so the
           # level arm would otherwise claim the mirror is healthy. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_missing_ref.py
+          # tests/test_local_main_rebase_repair.py: repair moves main only in the checkout that really has it. A
+          # rebase of main (primary, linked, removed, recreated, relative links, an inherited GIT_DIR) is refused; a
+          # registered path that is not that worktree (no .git, an empty .git, a gitfile or symlink to another git
+          # dir, another clone, a work tree elsewhere, a bare git dir) is refused instead of resetting the enclosing
+          # or another repository's branch, and a submodule's main worktree is reset from its git dir; inherited
+          # GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE / GIT_COMMON_DIR / GIT_OBJECT_DIRECTORY are dropped. Carried
+          # from the 2026-12-04/05 Cursor flood's fix pull requests. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_rebase_repair.py
+          # tests/test_local_main_registry_hold.py: the registry scan. A worktree whose gitdir file is
+          # missing, empty, unreadable or blank still holds main through its HEAD or rebase head-name; a HEAD,
+          # head-name or registry that cannot be read refuses; a missing one holds nothing; mainline is not main;
+          # two holders and a reftable repository (git's own --show-ref-format) are refused; a symlinked HEAD naming
+          # main holds it; an unreadable admin dir refuses on every Python. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_registry_hold.py
+          # tests/test_local_main_missing_checkout.py: a registered checkout of main that was moved, deleted or
+          # replaced is refused, ahead or only behind, with the recovery (git worktree repair, move it back; for a
+          # deleted one git worktree remove, unlocked first, or its admin dir; never prune); an operation in progress
+          # there is refused first, by its admin dir; a level main is left alone and the first line still names the
+          # holder; on git >= 2.54 the tool's own fetch and fast-forward prune no registration. Stdlib only.
+          python3 -m unittest -v tests/test_local_main_missing_checkout.py
+          # tests/test_local_main_repair_arms.py: pins repair's cherry-pick / revert / bisect refusals, a backup
+          # branch that cannot be created (exit 2, nothing else tried) and the two only-behind arms. Stdlib only.
+          python3 -m unittest -v tests/test_local_main_repair_arms.py
+          # tests/test_local_main_hook_edges.py: pins the pre-rebase hook's $2, its refs/heads/ strip and its
+          # uncountable refusal, and that only the exact string 1 bypasses either hook. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_hook_edges.py
+          # tests/test_local_main_guard_hook_state.py: pins guard's hook forms: a directory or a symlink at a hook
+          # name is foreign (install refused, --remove leaves it), a copy that lost its execute bit is stale and
+          # rewritten. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_guard_hook_state.py
+          # tests/test_local_main_status_report.py: pins status's report: a rename is a delete and an add, a binary
+          # keeps git's '-' counts, the 40-commit window (newest, oldest first, older ones counted), and a failed
+          # fetch exits 2 instead of reporting a stale LEVEL. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_status_report.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests

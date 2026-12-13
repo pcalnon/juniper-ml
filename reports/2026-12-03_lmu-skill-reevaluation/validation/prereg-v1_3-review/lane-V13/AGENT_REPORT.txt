@@ -1,0 +1,14 @@
+Lane V13, fidelity review (HIGH rigor) of pre-registration v1.3's DRAFT, tmp/reeval/v1_3/preregistration_phase1_v1_3_DRAFT.md (sha256 1e26f3b0..., unchanged by the review), against v1.2, reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (0058f770...).
+
+Counts: BLOCKER 0, MAJOR 0, MINOR 4, NIT 3. Verdict: push-with-fixes. No BLOCKER or MAJOR.
+
+MINOR:
+- V13-1: S3's carried text ("its price at a future date") does not plainly cover a window's high or low, which the item's question and p4-a's adopted reading include (wang2024lmu bears under A); the text gains "or its high or low over a window".
+- V13-2: Q3's "whatever their kind" is PR-2.3's fitted or population kind, not PR-2.2's signal kind; its attribution now says so.
+- V13-3: "v1.2's words hold" S9's key aliases is false (no deduplication in v1.2 or protocol_part3.md, only protocol_part4.md P4-5 (g)); no text is right because the ruling gives none. log_row.txt and plan_v0_9.md corrected.
+- V13-4: the L1 note's two "L5's pre-registration waits" sentences contradict v1.3 once it lands; the landing applies version_mentions.txt's replacements.
+NIT: V13-5, README line 34's "v1.3 is to carry"; V13-6, version_mentions.txt and note_pin_edits.py both move four L2 and L3 note lines; V13-7, note_pin_edits.py hard-codes 2026-12-11.
+
+Flagged items: Q6's "chosen subset" leaves class 0 alone; the labels are fine (time stamps); S4 in PR-5.6 only is right; the ruling names no reporter for the coverage limit (C19 verbatim; Part 9 unchanged); S6's clause holds beside "each reference and each citer"; departure (22) is needed (the plan stops L1 only when the rule is met and gives L1 no budget). Confirmed independently: no v1.2 sentence made L5 wait for PR-5.6, and C19 is the log row's words verbatim. Fidelity, hunks (9: my_hunks.txt), numbers, plan spans, the editors' pairs, the census, the log row's counts and spelling (0 hits; control 5) pass.
+
+Patched copy: tmp/reeval-v1_3-review/patched_preregistration_phase1_v1_3.md, sha256 05304d7e9b6e471806c21810c4016af0f034219266483d5d8620d4faf69c859b (the arc's applier agrees). In tmp/reeval-v1_3-review/: findings.txt, fixes.json (11 fixes), build_fixes.py, my_hunks.txt, spelling_check.txt, SHA256SUMS. No PES value, median, SESOI comparison or E5 verdict computed; no tracked file edited; no git write.

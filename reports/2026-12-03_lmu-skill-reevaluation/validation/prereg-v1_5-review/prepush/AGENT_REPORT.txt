@@ -1,0 +1,34 @@
+Lane P9 (session 9, third run): pre-push check of the 73-path pull request that lands pre-registration v1.5.
+Files: tmp/reeval/s9/prepush/findings.txt, fixes.json (12 fixes, each "old" once in its live file, no overlaps, proved
+on copies under proof/), LOG.md.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 4, NIT 4. Verdict: push-with-fixes.
+
+Holds, re-derived: live = frozen for 73 of 73; v1.5 (837bb5de) = DRAFT 2a75256c + V15-1a byte for byte; sidecar, frozen
+v1.4 and DRAFT right; S2/S3/S4 candidate A texts word for word in PR-2.2; plan v0.11 = main v0.10 + patched P01-P05 with
+fill-ins (fe7ab9bf); 39 script pairs; 14 of 14 scripts accept v1.5 and refuse v1.4 (re-run independently); every
+recorded sha256 recomputed (record table, L2 D4.10, L3 lines 8-9, l4/, archive SHA256SUMS); l4/environments.json 7
+allowed leaves; 23 census edits in place; the log row's counts and "only three market-wide" verified read-only (no
+value); spelling, structure screen, secret scanner (0, control 26), CodeQL prescreen, loop variables, implicit
+concatenation clean.
+
+MAJOR:
+- P9-1: the log row's "Read before it" and the record's section 6 present line L5's questions as checked and still to
+  be asked, and L5D-Q6 to Q9's subjects ("evaluated", "measured size", PR-3.1's bootstrap, C3-16) as open; the Overtoad
+  answered L5D-Q1 to Q9 and Q11 to Q17 before the push (running log 12:54:40Z to 20:44:28Z). Fixes P9-1a to P9-1h;
+  extend them to dialogs 5 and 6 if answered before the push.
+
+MINOR:
+- P9-2: the L1 note's Part 5 paragraph and Part 9 item 2 attach "confirmed as applied" to readings named by their
+  not-chosen answer (realized variance as own past; pooled statistic not market-wide). Fixes P9-2a, P9-2b.
+- P9-3: v1.5's header says its sha256 is in the running log; only the prefix is (P8-3 again). Add a running-log line.
+- P9-4: the L1 note cites "lane K8's K8-4" with no file. Fix P9-4.
+- P9-7: 2026-12-13 dates the landing in about ten places: push before 2026-12-14T00:00Z or re-date.
+
+NIT: P9-5 the README omits validation/l1-reedit-s8/ (pre-existing); P9-6 a misplaced clause in the L1 note's Part 6
+(inside P9-4's fix); P9-8 "v1.4 (binds)" labels, true as written; P9-9 the archived readme_edits.py docstring names
+s9's parser, the code loads s8's (identical).
+
+Could not check: l4_envs.py --verify (it writes logs outside my directory); answer times beyond the running log;
+dialogs 5 and 6 (pending). Not re-run: pre-commit (it can rewrite files), the doc-link checker (no link added),
+Sequence Safety (constants only).

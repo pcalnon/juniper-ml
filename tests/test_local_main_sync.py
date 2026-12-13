@@ -11,8 +11,11 @@ On 2026-11-29 juniper-ml's local main held two commits that origin/main lacked, 
 that pull requests had landed (notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md). This suite
 replays both halves of that on throwaway repositories, then pins the three answers:
 
-- ``status`` says whether local main is level, behind or diverged, lists each local-only commit, and names the
-  upstream commit that each file change would undo; a level or behind-only main exits 0, a diverged one 1;
+- ``status`` says whether local main is level, behind or diverged, lists at most 40 local-only commits (the
+  newest, oldest first; older subjects are a count above the list, a window that
+  tests/test_local_main_status_report.py pins), and names the upstream commit that each file change would undo.
+  That file report is the net of every local-only commit, so a hidden subject still counts in it. A level or
+  behind-only main exits 0, a diverged one 1;
 - ``repair`` keeps local-only commits on a backup branch and levels main (``reset --keep``, a fast-forward, or
   ``update-ref`` when main is not checked out), keeping untracked files and unrelated edits; without ``--apply``,
   when git refuses, or while an operation is in progress, it changes nothing;
@@ -66,7 +69,9 @@ class GitWorld(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_") and key != "JUNIPER_ALLOW_COMMIT_ON_MAIN"}
-        self.env.update({"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CEILING_DIRECTORIES": str(self.root.parent), "GIT_TERMINAL_PROMPT": "0", "HOME": str(self.root), "LC_ALL": "C"})
+        # maintenance.auto=false: from git 2.54 (CI runs 2.56.1) a fetch or merge starts auto-maintenance, whose
+        # worktree-prune task deletes a registration with an empty or missing gitdir file, which several cases build.
+        self.env.update({"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CEILING_DIRECTORIES": str(self.root.parent), "GIT_TERMINAL_PROMPT": "0", "HOME": str(self.root), "LC_ALL": "C", "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "maintenance.auto", "GIT_CONFIG_VALUE_0": "false"})
         self.origin, self.seed, self.work = self.root / "origin.git", self.root / "seed", self.root / "work"
         self.git(self.root, "init", "-q", "--bare", "-b", "main", str(self.origin))
         self.git(self.root, "clone", "-q", str(self.origin), str(self.seed))
@@ -123,8 +128,9 @@ class GitWorld(unittest.TestCase):
         ahead, behind = self.git(self.work, "rev-list", "--left-right", "--count", "main...origin/main").stdout.split()
         return int(ahead), int(behind)
 
-    def tool(self, *args: str, repo: Path | None = None) -> subprocess.CompletedProcess:
-        return subprocess.run([sys.executable, str(TOOL), "--repo", str(repo or self.work), *args], cwd=self.root, env=self.env, capture_output=True, text=True)
+    def tool(self, *args: str, repo: Path | None = None, extra: dict | None = None) -> subprocess.CompletedProcess:
+        """Run the tool on ``repo`` (work by default); ``extra`` adds variables, such as an inherited GIT_DIR."""
+        return subprocess.run([sys.executable, str(TOOL), "--repo", str(repo or self.work), *args], cwd=self.root, env=dict(self.env, **(extra or {})), capture_output=True, text=True)
 
     def backups(self) -> list[str]:
         return self.git(self.work, "for-each-ref", "--format=%(refname:short) %(objectname)", "refs/heads/backup/").stdout.split("\n")[:-1]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "F5-1",
+  "file": "tmp/reeval/l1/cat/p5j_oaw3175739105.json",
+  "old": "\"S3\": {\n      \"grade\": \"FAIL\",\n      \"reason\": \"the stocks are those listed in the S&P 500 at the end of the sample, applied back to 2000: survivors (R8)\",",
+  "new": "\"S3\": {\n      \"grade\": \"UNCLEAR\",\n      \"reason\": \"R8: a set of the 500 S&P 500 stocks of a vendor's free feed (Dukascopy), its members not named and the date of the snapshot not stated (the source does not say the end of the sample), so survivorship is not shown handled: UNCLEAR, as for kc-median8-rankic-1d (the result review of part 5, lane F5, F5-1; post hoc, PR-0.5)\","
+ },
+ {
+  "id": "F5-3",
+  "file": "tmp/reeval/l1/cat/p5j_oaw7144361936.json",
+  "old": "\"S2\": {\n          \"grade\": \"PASS\",\n          \"reason\": \"CPI and industrial production enter with two-month publication lags; valuation ratios use lagged dividends and earnings; technical indicators use past prices (R7 (i))\",",
+  "new": "\"S2\": {\n          \"grade\": \"UNCLEAR\",\n          \"reason\": \"Q5 and R7, worst grade over the 32 (R1): IPGR is computed from the industrial production index, a revised series, taken at its current vintage (the data availability statement gives the access date, 11 February 2025) with no vintage shown; EP uses lagged earnings and BM aggregate book value, neither with a release time shown (a stated lag alone shows neither); the two-month lag addresses publication, not revision. As bm16-econ, ua22-macro, bf16-med14 and mpvv19 are graded (the result review of part 5, lane F5, F5-3; post hoc, PR-0.5)\","
+ },
+ {
+  "id": "F5-4",
+  "file": "tmp/reeval/l1/cat/p5j_oaw2943261979.json",
+  "old": "\"S2\": {\n          \"grade\": \"PASS\",\n          \"reason\": \"the option-implied dividend growth and the dividend-price ratio are observed at the forecast date (index options and the index's own dividends), and the correction's parameters are estimated recursively (Q5: estimates use data before each forecast)\",",
+  "new": "\"S2\": {\n          \"grade\": \"UNCLEAR\",\n          \"reason\": \"R7 (ii) and Q5: dp_corr weights dp, implied growth and the dividend risk premium by coefficients built from the linearization constant, which the source computes 'using the whole sample period' (rho-bar = 0.98, page 19 of the accepted manuscript); footnote 7's recursive re-estimation is attached to delta1 and phi0 to phi2, and a recursive rho-bar is not shown; a whole-sample rho-bar is not an affine rescaling of the predictor (the result review of part 5, lane F5, F5-4; post hoc, PR-0.5)\","
+ },
+ {
+  "id": "F5-5a",
+  "file": "tmp/reeval/l1/cat/p5j_oaw7153289834.json",
+  "old": "\"S2\": {\n          \"grade\": \"PASS\",\n          \"reason\": \"the predictor is computed from intraday returns of the last week of each month, before the forecast (R7's time stamp), with the regression estimated on earlier months only. Noted, not graded: whether the 6,770-stock sample includes stocks delisted before 2022 is not stated, which bears on the predictor's cross-section, not on its time stamps (a stricter reading would grade UNCLEAR, which fails the unit: listed for P5-A)\",",
+  "new": "\"S2\": {\n          \"grade\": \"UNCLEAR\",\n          \"reason\": \"R7 (ii) and Q5: the skewness dispersion is an estimate over the cross-section of 6,770 stocks with Kibot intraday prices that are also in CRSP; whether delisted stocks are included is not stated, so the cross-section the input depends on is not shown to use data before each forecast date (a sample-wide screen is an estimate the input depends on) (the result review of part 5, lane F5, F5-5; post hoc, PR-0.5)\","
+ },
+ {
+  "id": "F5-6",
+  "file": "tmp/reeval/l1/cat/p5j_oaw3046587362.json",
+  "old": "\"S2\": {\n          \"grade\": \"PASS\",\n          \"reason\": \"lagged commodity returns from commodity prices, market observations before the forecast (R7 (i))\",",
+  "new": "\"S2\": {\n          \"grade\": \"UNCLEAR\",\n          \"reason\": \"R7: Eq. (1) is ER_t = alpha + beta CR_t-1 + delta dCR_t + e_t, whose first difference dCR_t contains the same-period commodity return, and the out-of-sample R2 compares 'Eq. (1)' with the historical average; that dCR_t is left out of the forecasts is not shown (the result review of part 5, lane F5, F5-6; post hoc, PR-0.5)\","
+ },
+ {
+  "id": "F5-7",
+  "file": "tmp/reeval/l1/cat/p5k_oaw7242007994.json",
+  "old": "\"kinds\": [\n        \"own-ticker\"\n      ],\n      \"kind_reason\": \"each stock's own Alpha158 features and market features rank its forward return across stocks: own-ticker (PR-2.2)\",",
+  "new": "\"kinds\": [\n        \"own-ticker\",\n        \"cross-sectional\"\n      ],\n      \"kind_reason\": \"each stock's own Alpha158 features and market features rank its forward return across stocks (RankIC): own-ticker and cross-sectional, as the catalog codes like sources (kc-median8-rankic-1d; part 4's review, C4-2) (the result review of part 5, lane F5, F5-7; post hoc, PR-0.5)\","
+ }
+]

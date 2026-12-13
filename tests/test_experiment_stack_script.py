@@ -66,6 +66,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -75,7 +76,7 @@ import time
 import unittest
 from pathlib import Path
 
-from tests.process_cleanup import force_kill, is_running
+from tests.process_cleanup import force_kill, group_kill_refusal, is_running, kill_group, proc_stat
 from tests.recurrence_env_fakes import (
     CUDA_BINDINGS_LINE,
     IMPORT_ERROR_LINE,
@@ -621,6 +622,16 @@ class TestHealthGateLiveness(unittest.TestCase):
     #: Instant ``sleep`` keeps the arms fast; ``elapsed`` still advances by 2 per loop.
     _SLEEP_STUB = "#!/usr/bin/env bash\nexit 0\n"
 
+    def _tmpdir(self) -> Path:
+        """A temporary directory removed when the test ends, whatever its outcome (juniper-ml#2947).
+
+        Bare ``tempfile.mkdtemp()`` leaked nine directories per run of this class, and a local
+        ``TMPDIR`` is the primary checkout's ``tmp/``, which nothing ages.
+        """
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return Path(tmp)
+
     def _harness(self, *, timeout: int, pattern: str, log_dir: Path) -> str:
         pattern_arg = f' "{pattern}"' if pattern else ""
         return f"""
@@ -646,8 +657,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         pattern: str,
         timeout: int = 20,
     ) -> "tuple[subprocess.CompletedProcess[str], Path]":
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         stub_bin = root / "path-stubs"
         stub_bin.mkdir(parents=True, exist_ok=True)
         log_dir = root / "logs"
@@ -674,8 +684,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         return "#!/usr/bin/env bash\n" f'echo poll >>"{root}/curl.count"\n' "exit 1\n"
 
     def test_dead_process_fails_fast_instead_of_burning_the_timeout(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         result, gate_root = self._run_gate(
             curl_body=self._counting_curl(root),
             pgrep_body="#!/usr/bin/env bash\nexit 1\n",  # nothing matches: the leg is gone
@@ -693,8 +702,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertTrue((gate_root / "logs").is_dir())
 
     def test_single_transient_miss_does_not_declare_death(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         # pgrep misses on odd calls, hits on even: never two in a row.
         pgrep_body = "#!/usr/bin/env bash\n" f'n=$(cat "{root}/pgrep.n" 2>/dev/null || echo 0)\n' "n=$((n+1))\n" f'echo "$n" >"{root}/pgrep.n"\n' "if (( n % 2 == 1 )); then exit 1; fi\n" "exit 0\n"
         # curl fails 4 times then succeeds: the gate must survive to see it.
@@ -705,8 +713,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertNotIn("process is gone", result.stdout)
 
     def test_slow_boot_with_live_process_still_becomes_healthy(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         curl_body = "#!/usr/bin/env bash\n" f'n=$(cat "{root}/curl.n" 2>/dev/null || echo 0)\n' "n=$((n+1))\n" f'echo "$n" >"{root}/curl.n"\n' "if (( n <= 6 )); then exit 1; fi\n" "exit 0\n"
         result, _ = self._run_gate(
             curl_body=curl_body,
@@ -718,8 +725,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertNotIn("process is gone", result.stdout)
 
     def test_no_pattern_keeps_timeout_only_behaviour_and_never_probes(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         pgrep_body = "#!/usr/bin/env bash\n" f'echo called >>"{root}/pgrep.calls"\n' "exit 1\n"
         result, _ = self._run_gate(curl_body="#!/usr/bin/env bash\nexit 1\n", pgrep_body=pgrep_body, pattern="", timeout=6)
         self.assertIn("STATUS=1", result.stdout, msg=result.stdout + result.stderr)
@@ -2404,6 +2410,76 @@ class TestListenerOwnership(unittest.TestCase):
         self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists(), "the relay itself is gone, so its pidfile goes")
         self.assertEqual(self._teardown_record()["not_stopped"], [])
 
+    def _spawn_with_comm(self, comm: bytes) -> int:
+        """A detached sleeper whose ``/proc`` comm is ``comm``, run from this run's directory.
+
+        ``exec`` would replace the comm with the new program's name, so the process stays the
+        interpreter and sleeps. A comm with a space and a ``)`` is what makes ``/proc/PID/stat``
+        ambiguous: the command name is field 2, and it is wrapped in parentheses.
+        """
+        script = "import ctypes, os, time\npid = os.fork()\nif pid:\n    print(pid, flush=True)\n    os._exit(0)\nos.setsid()\nlibc = ctypes.CDLL('libc.so.6', use_errno=True)\n" f"if libc.prctl(15, {comm!r}, 0, 0, 0) != 0:\n    os._exit(1)\n" "null = os.open(os.devnull, os.O_RDWR)\nfor fd in (0, 1, 2):\n    os.dup2(null, fd)\ntime.sleep(120)\n"
+        result = subprocess.run([sys.executable, "-I", "-S", "-c", script], capture_output=True, text=True, cwd=str(self.run_dir), env={"PATH": "/usr/bin:/bin"}, timeout=SCRIPT_TIMEOUT_SECONDS)
+        if result.returncode != 0:
+            raise AssertionError(f"could not spawn a named stand-in: {result.stderr}")
+        pid = int(result.stdout.strip())
+        self.addCleanup(force_kill, pid)
+        deadline = time.monotonic() + 5
+        needle = b"(" + comm + b")"
+        while time.monotonic() < deadline:
+            try:
+                if needle in Path(f"/proc/{pid}/stat").read_bytes():
+                    return pid
+            except OSError:
+                break
+            time.sleep(0.02)
+        raise AssertionError(f"stand-in {pid} never took comm {comm!r}")
+
+    @staticmethod
+    def _starttime_after_last_paren(pid: int) -> str:
+        """Clock-tick start time: field 22, counted after the command name's closing parenthesis."""
+        stat = Path(f"/proc/{pid}/stat").read_text()
+        return stat.rsplit(")", 1)[1].split()[19]
+
+    def test_a_parenthesis_in_the_command_name_does_not_hide_a_reused_relay_pid(self) -> None:
+        """``proc_starttime`` counts after the last ``)``. ``a b) c`` has an earlier one, and a space.
+
+        The first ``)`` and a split of the whole line each read a different number. An empty reading
+        skips the reuse guard, and this process's cwd is the run dir, so ``kill_verified_pid`` would
+        then stop it. The recorded start is 1, which is neither of those wrong readings nor the real
+        start time, so only the real one refuses the kill and is the time the log names.
+        """
+        pid = self._spawn_with_comm(b"a b) c")
+        stat = Path(f"/proc/{pid}/stat").read_text()
+        real = self._starttime_after_last_paren(pid)
+        self.assertNotEqual(real, "1", "the recorded stand-in start must not be the process's real start time")
+        self.assertNotEqual(stat.split(") ", 1)[1].split()[19], real, "the first ')' must not be the command name's closer, or this test pins nothing")
+        self.assertNotEqual(stat.split()[21], real, "a whole-line split must not land on field 22, or this test pins nothing")
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{pid}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text("1\n")
+        out = self._down().stdout
+        self.assertTrue(is_running(pid), f"a reused pid whose command name holds a parenthesis must not be killed\n{out}")
+        self.assertIn(f"relay/juniper-data: pid {pid} started after the relay did (start time {real}, not 1)", out)
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists(), "the relay itself is gone, so its pidfile goes")
+        self.assertEqual(self._teardown_record()["not_stopped"], [])
+
+    def test_a_relay_whose_command_name_holds_a_parenthesis_is_stopped_at_its_real_start_time(self) -> None:
+        """The same command name, recorded at the real start time, is the relay and is stopped.
+
+        A reading from the first ``)`` or from a whole-line split differs from that recorded time, so
+        the reuse guard would spare the relay.
+        """
+        pid = self._spawn_with_comm(b"a b) c")
+        real = self._starttime_after_last_paren(pid)
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{pid}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text(f"{real}\n")
+        out = self._down().stdout
+        self.assertTrue(self._gone(pid), f"the relay must be stopped when the recorded start time is the real one\n{out}")
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.start").exists())
+
     def test_a_relay_with_its_recorded_start_time_is_stopped(self) -> None:
         relay = self._stand_in(cwd=self.run_dir)
         started = Path(f"/proc/{relay}/stat").read_text().rsplit(")", 1)[1].split()[19]
@@ -2673,6 +2749,26 @@ class TestActivateCondaOrList(unittest.TestCase):
             self.assertIn("conda activate", result.stdout + result.stderr)
 
 
+def _run_own_group(case: unittest.TestCase, argv: "list[str]", *, env: "dict[str, str]", timeout: float) -> "subprocess.CompletedProcess[str]":
+    """``subprocess.run(argv, capture_output=True, text=True)``, with the launcher leading a new process group.
+
+    The launcher calls no ``setsid``, so every service it ``nohup``s joins that group and stays in it
+    when the teardown under test kills the service's bash: the stubs' own ``sleep 60``, reparented,
+    which ``force_kill`` can no longer follow and which outlived each run of
+    ``TestDoUpFailClosedTeardown`` (juniper-ml#2947). The ``kill_group`` cleanup reaches all of them,
+    whatever the test's outcome, and nothing outside the group: the runner's own group is another one.
+    """
+    proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
+    case.addCleanup(kill_group, proc.pid)
+    try:
+        stdout, stderr = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        raise
+    return subprocess.CompletedProcess(argv, proc.returncode, stdout, stderr)
+
+
 class TestDoUpFailClosedTeardown(unittest.TestCase):
     """``do_up`` must tear a partial run back down when health fails under OR-list.
 
@@ -2733,10 +2829,9 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
                 }
             )
 
-            result = subprocess.run(
+            result = _run_own_group(
+                self,
                 ["/bin/bash", str(SCRIPT_PATH), "--up", "--cascor"],
-                capture_output=True,
-                text=True,
                 env=env,
                 timeout=DO_UP_PARTIAL_TIMEOUT_SECONDS,
             )
@@ -2845,10 +2940,9 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
                 }
             )
 
-            result = subprocess.run(
+            result = _run_own_group(
+                self,
                 ["/bin/bash", str(SCRIPT_PATH), "--up", "--cascor", "--grafana-bridge"],
-                capture_output=True,
-                text=True,
                 env=env,
                 timeout=DO_UP_PARTIAL_TIMEOUT_SECONDS,
             )
@@ -2878,6 +2972,77 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
             finally:
                 for child_pid in child_pids:
                     force_kill(child_pid)
+
+
+class TestKillGroup(unittest.TestCase):
+    """``kill_group`` reaches a reparented process through the group its launcher led (juniper-ml#2947).
+
+    The shape is the one ``TestDoUpFailClosedTeardown`` left behind: a bash that has exited with its
+    ``sleep 60`` still running, so no parent link names the sleep any more -- but the process group
+    the bash led still does.
+
+    Only groups these tests make are ever handed to ``kill_group``. The values it must refuse go to
+    ``group_kill_refusal``, which signals nothing: a refusal test that handed ``kill_group`` itself
+    ``0`` or the runner's group would, the day the check regressed, SIGKILL its own runner. The one
+    refused value ``kill_group`` is handed is a negative id, which ``killpg`` rejects (``EINVAL``)
+    without signaling anything, whatever the check does.
+    """
+
+    def _orphan_group(self) -> "tuple[int, int]":
+        """Start a bash leading a new group that backgrounds ``sleep 60`` and exits; return (group, sleep pid)."""
+        result = subprocess.run(
+            # The sleep's own output goes to /dev/null, or it would hold the pipe open for a minute.
+            ["/bin/bash", "-c", 'sleep 60 >/dev/null 2>&1 & echo "$$ $!"'],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=SCRIPT_TIMEOUT_SECONDS,
+            check=True,
+            start_new_session=True,
+        )
+        group, sleep_pid = (int(field) for field in result.stdout.split())
+        # The safety net is force_kill, by pid: if kill_group regresses, the sleep still goes.
+        self.addCleanup(force_kill, sleep_pid)
+        self.assertTrue(is_running(sleep_pid), "the sleep must outlive its bash, as the stubs' did")
+        info = proc_stat(sleep_pid)
+        self.assertIsNotNone(info)
+        self.assertEqual(info[2], group, "the sleep must keep the group its bash led")
+        return group, sleep_pid
+
+    def test_kills_a_reparented_process_through_its_group(self) -> None:
+        group, sleep_pid = self._orphan_group()
+        kill_group(group)
+        self.assertFalse(is_running(sleep_pid), "kill_group must wait until the group is gone")
+
+    def test_leaves_every_other_group_alone(self) -> None:
+        group, target = self._orphan_group()
+        _other, survivor = self._orphan_group()
+        kill_group(group)
+        self.assertFalse(is_running(target))
+        self.assertTrue(is_running(survivor), f"pid {survivor} is in another group and must be left alone")
+
+    def test_a_group_already_gone_is_a_no_op(self) -> None:
+        group, sleep_pid = self._orphan_group()
+        kill_group(group)
+        kill_group(group)
+        self.assertFalse(is_running(sleep_pid))
+
+    def test_a_group_a_test_made_passes_the_check(self) -> None:
+        group, _sleep_pid = self._orphan_group()
+        self.assertIsNone(group_kill_refusal(group))
+
+    def test_the_check_refuses_every_group_not_a_test_made(self) -> None:
+        # The check alone: nothing here reaches os.killpg.
+        for pgid in (0, 1, -1, -4242, True, "123", None):
+            with self.subTest(pgid=pgid):
+                self.assertIsNotNone(group_kill_refusal(pgid))  # type: ignore[arg-type]
+        self.assertIsNotNone(group_kill_refusal(os.getpgrp()), "the runner's own group")
+        self.assertIsNotNone(group_kill_refusal(os.getpgid(os.getppid())), "the runner's parent's group")
+
+    def test_kill_group_refuses_before_signaling(self) -> None:
+        with self.assertRaises(ValueError):
+            kill_group(-4242)
 
 
 class _LiveUpHarness(unittest.TestCase):

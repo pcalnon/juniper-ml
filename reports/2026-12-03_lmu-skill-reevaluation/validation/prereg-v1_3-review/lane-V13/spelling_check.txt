@@ -1,0 +1,29 @@
+American-spelling check (COMMON_RULES_S4.md), lane V13, run 2026-12-11T12:12:56Z:
+python3 -B util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py tmp/reeval/venvs/codespell/lib/python3.14/site-packages/codespell_lib/data/dictionary_en-GB_to_en-US.txt FILE
+checks/spelling_input.txt (built by spelling_input.py): every new line of the landing texts -- the DRAFT's 56 added lines, plan_v0_9.md's New blocks, the log row, the 14 scripts' and the L2/L3 notes' new texts (from checks/editors.txt) and version_mentions.txt's new texts (167 lines).
+
+== checks/spelling_control.txt
+L1 catalogue [prose] convert: prose
+L1 behaviour [prose] convert: prose
+L1 analyse [prose] convert: prose
+L1 labelled [prose] convert: prose
+L1 colour [prose] convert: prose
+hits: 5 {'convert': 5, 'keep': 0, 'undecided': 0}
+exit 1
+== checks/spelling_input.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== findings.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== AGENT_REPORT.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== my_hunks.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== checks/fixes_new_texts.txt
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+
+Reading: the control (four British forms and one more) has 5 hits, so the check is not vacuous; every other file has none to convert and none undecided.

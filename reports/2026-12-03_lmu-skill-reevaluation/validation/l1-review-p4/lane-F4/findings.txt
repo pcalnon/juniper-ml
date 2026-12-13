@@ -1,0 +1,252 @@
+Lane F4 (L1 part 4 result review): raw re-fetch from identifiers alone. Findings.
+Reviewer lens: v1.2's PR-5.6 claim discipline (pre-registration v1.2, sha256 0058f770...0fb7, checked).
+Delivered files checked against tmp/reeval/s6/l1p4_delivered.sha256 before the review: 18 of 18 OK (delivered_check.txt).
+Evidence files (this lane): out/refetch_set12.jsonl, out/refetch_set3.jsonl, out/followup.jsonl, refetch_summary.json,
+raw/<source id>/ (re-fetched bytes, Crossref/arXiv/OpenAlex responses, pdftotext extractions), recompute.json,
+scenarios.json (counterfactual determinability computed by the line's own build functions, loaded read-only; its
+baseline reproduces the delivered determinability.json's pes_by_h_kind and pr54_by_h exactly), sets.json.
+
+==================================================================================================================
+ID: F4-1
+SEVERITY: MAJOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json, source oaw7224317465 (Zhang 2026, CSI 300),
+  effect zw-csi300-hitp0-1d (p0, p0_basis, mapping); its cat file tmp/reeval/l1/cat/p4x_oaw7224317465.json line 109-110.
+  Counted in determinability.json cells 1|market-wide, 2|market-wide (class 2, 3 effects, 3 groups) and 3|market-wide
+  (class 3, 3, 3); in both of the first two it is one of the three effects that make the cell determinable.
+DEFECT: PR-2.3 maps a hit rate p against "its constant forecast's hit rate p0 on the same rows" (p - p0 + 1/2), the
+  constant forecast being the no-skill train-mean predictor (PR-2.3 cites the study's train-mean predictor, C.1, as the
+  case the correction exists for). The catalog takes p0 = 0.4917, the ALWAYS-UP forecast's hit rate, although up days
+  are the minority class in both the training set (400 of 831, 48.13%) and the test set (119 of 242, 49.17%) and the
+  training period's cumulative return is -26.92%: the train-mean constant forecast here is always-DOWN, hitting 123 of
+  242 = 0.5083. With p0 below 1/2 the correction ADDS skill: a no-skill always-down forecast would map to
+  p' = 0.5083 - 0.4917 + 0.5 = 0.5166, R2 +0.0027. The counted model is close to that constant (it predicts up on only
+  27.69% of days; down recall 78.05%), so most of the credited excess is the down bias. The source itself reports no
+  constant forecast's hit rate (its baselines are random guessing, 50%, and yesterday's direction, 0.5041); p0 is built
+  from the printed class shares, so the minority-class choice is the line's.
+  It is the only hit_rate_with_p0 effect in the catalog with p0 < 0.5 (a scan of all 12 such effects).
+EVIDENCE: re-fetched https://journals.zeuspress.org/index.php/FER/article/download/1613/1548 (OpenAlex-listed publisher
+  PDF for DOI 10.70267/fer.v3n5.137151), sha256 50729e870436c2bbb0933920655346d26f8a82f30e71c132c16186f951849063 (equals
+  the catalog's). Page 6: "There are 400 up days (48.13%) and 431 down days (51.87%) in the training set, and 119 up days
+  (49.17%) and 123 down days (50.83%) in the test set." Page 1: "the weak market environment in the training period,
+  with a cumulative return of -26.92%, is an important cause of the bearish bias"; "the predicted proportion of up days
+  is only 27.69%". Mapping recomputed twice (recompute.json; path A closed form, path B bisection on the inverse):
+  catalog p0 0.4917 -> R2 0.047988564783 (both paths; equals the catalog); p0 = 123/242 -> R2 0.028228865180 (both
+  paths). scenarios.json, scenario zw_p0_always_down: cells 1, 2 and 3|market-wide keep their state; the value listed
+  for oaw7224317465 moves from 0.047989 to 0.028229 in each.
+FIX: in tmp/reeval/l1/cat/p4x_oaw7224317465.json set p0 to 123/242 (0.5082644628099173) with the basis "the train-mean
+  (always-down) constant forecast's hit rate on the same 242 test days: down days are the majority in training (431 of
+  831) and test (123 of 242), training cumulative return -26.92% (page 1, page 6); the always-up share 0.4917 would credit
+  the down bias as skill", label the choice post hoc in additions_part4.json, rebuild (fixes.json F4-1). Alternative
+  the line may prefer: not mapped (the source reports no constant forecast's hit rate), which would return cells
+  1|market-wide and 2|market-wide to UNDETERMINED (2, 2) and 3|market-wide to UNDETERMINED; decide and record it.
+
+==================================================================================================================
+ID: F4-2
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw4403341513 (Liu 2024, EPU and 16 industries), unit u1 S2 (PASS); cat file
+  tmp/reeval/l1/cat/p4k_oaw4403341513.json lines 72-77. Effect liu-epu-median16-m (R2 0.129795) is counted in the class-2
+  pools of 21|market-wide and 42|market-wide and the class-3 pool of 10|market-wide, and listed at 63|market-wide.
+DEFECT: S2 is PASS on the reason "R7: the monthly EPU index of month p+1 forecasts the return of month p+2", which is a
+  stated one-period lag alone. v1.2's PR-5.2 (ruling R7) and protocol_part4.md P4-4 (R7) say exactly that a stated
+  one-period lag alone shows neither condition and that not shown is UNCLEAR. The source states no release timing; its
+  predictor is the THREE-COMPONENT EPU index (EPU1: news, forecaster disagreement, tax-code expiration), whose survey and
+  CBO components are not observed within the month, and the S2 excerpt ("The out-of-sample evaluation period ranges from
+  January 2009 to December 2023.") shows nothing about timing. The line itself grades the same situation UNCLEAR
+  elsewhere (oaw2999404547, Dai and Zhou: "R7: the 14 Welch-Goyal predictors (including inflation and earnings) enter
+  without a stated release lag"). With S2 UNCLEAR the unit fails PR-5.2 (S1 and S2 must be PASS).
+EVIDENCE: re-fetched https://wepub.org/index.php/TEBMR/article/download/3868/4229 (OpenAlex-listed publisher PDF for DOI
+  10.62051/0bqtnf10), sha256 f7c2c7c4d7d53057c5fa052439995e0707b4859669db24bb61555adc686572e9 (equals the catalog's).
+  Page 3: "This paper records the Three Component EPU Index as EPU1, which is used in the benchmark model"; page 6:
+  "EPU_p+1 is the EPU index in month p+1. r_p+2 is the stock return forecast based on ... EPU_p+1"; no publication or
+  release statement anywhere (searched: lag, publish, release, available). The 16 values and their median were
+  recomputed and are right (recompute.json: 0.129795 both paths). scenarios.json, scenario liu_s2_unclear:
+  10|market-wide class 3 (10, 9) -> (9, 8); 21|market-wide class 2 (10, 9) -> (9, 8); 42|market-wide class 2 (11, 10)
+  -> (10, 9); 63|market-wide unchanged (4, 3); the listed value 0.129795 leaves the three pools. No state changes.
+FIX: S2 UNCLEAR with the reason "R7: a one-period lag alone (EPU_p+1 for r_p+2) shows neither; no release timing is
+  stated for the three-component index" (fixes.json F4-2), rebuild; label post hoc.
+
+==================================================================================================================
+ID: F4-3
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw7223374977 (Feng et al. 2026), effects feng-ta-rankic-5d, -10d, -20d:
+  universe_type "us_all_stocks" (class 1 at r <= 2); cat file tmp/reeval/l1/cat/p4f_oaw7223374977.json lines 134, 167,
+  200. These are the only part-4 values in PR-5.4's rows at h 3, 5, 10 and 21 (determinability.json pr54_by_h).
+DEFECT: class 1 is "individual stocks of a broader universe (all US stocks, or developed-market large capitalisation
+  stocks)" (PR-2.2; protocol.md section 1). The source's universe is a fixed set of "80 US stocks and 21 exchange-traded
+  funds (ETFs)"; it neither names nor sizes the 80 stocks (no ticker or size statement anywhere in the text; the
+  catalog's own universe field says "the stocks' size class is not stated"), so neither a broad universe (class 1) nor
+  US large capitalization (class 0) is shown. In addition the Technical Analyst "rates each symbol" and scores "the
+  whole universe each morning", and the rank IC is taken over "scored symbols", so the cross-section may include the
+  ETFs (not decisive: 7,843 ratings over 102 days, about 77 a day, fits the 80 stocks better than 101 symbols). What the
+  text supports is class 2 (individual stocks of any universe at r <= 4), or class 3 if the ETFs are in the
+  cross-section. If the line can show, with an excerpt, that the scored symbols are the 80 stocks and that they are US
+  large caps, class 0 holds and nothing below moves.
+EVIDENCE: re-fetched https://arxiv.org/pdf/2610.30557 (arXiv id 2610.30557, resolved by the arXiv API: title, first
+  author Feng, 2026 exact), sha256 cb39c9fbc8cdc59037cd371ab6f3571548de242c292f369af009320dd8424892 (equals the
+  catalog's). Page 3: "daily price, sector and valuation data for a universe of 80 US stocks and 21 exchange-traded funds
+  (ETFs)"; page 4: "The Technical Analyst rates each symbol on a five-level scale"; page 10: "half of the cost is the
+  Technical Analyst scoring the whole universe each morning"; page 11: "The rank IC is the daily Spearman correlation
+  between a signal and the market-adjusted forward return, on days with at least eight scored symbols." The values
+  (-0.004, 0.019, 0.031) and their mappings are right (recompute.json). scenarios.json, scenarios feng_other_stocks and
+  feng_portfolio: PR-5.4 h 3, 5 and 10 go from two eligible values in two groups to one value in one group (only
+  we2023's we-acc-median-w remains); h 21 from three values to two; cell 21|cross-sectional changes STATE from class 1
+  (3, 3) to class 2 (4, 4). Read as portfolio-like (feng_portfolio), 2|cross-sectional (5, 5) -> (4, 4) and
+  42|cross-sectional and 63|cross-sectional (4, 4) -> (3, 3) as well.
+FIX: set universe_type by protocol.md section 1 with an excerpt for the mixed 80-stock-and-21-ETF cross-section (class 2
+  or 3, never 0 or 1 without a showing that the scored symbols are individual stocks of a broad universe), rebuild, and
+  correct the note's PR-5.4 sentences and AGENT_REPORT_P4.txt's "h 3, 5, 10, two values" (they become one value each).
+  Not expressible as a unique span (three identical lines): an instruction for the line.
+
+==================================================================================================================
+ID: F4-4
+SEVERITY: MAJOR
+LOCATION: catalogue.json, source oaw4283784718 (Chue and Xu), effect cx-joint-r2os-q: "headline": false,
+  "headline_reason": "a second horizon of the same model"; cat file tmp/reeval/l1/cat/p4k_oaw4283784718.json line 152-153.
+  Cell 63|market-wide.
+DEFECT: P4-1 makes the headline flag half of R4's "standing", and an effect of better standing counts even at a farther
+  class. The quarterly effect is the source's headline joint model at another horizon, which the introduction reports
+  in the same sentence as the annual one ("The OOS R2s are 7%, 20%, and 29%, respectively, in one-quarter-, one-year-,
+  and two-year-ahead forecasts."). Everywhere else the line flags each horizon of a headline model headline: true
+  (martin2017 m17-svix-r2-2m and -3m, rrz2016 rrz-sii-q, mw2019 mw-r2-rx-3m, chen2026lookahead chen-chrtiny-r2hm-3m).
+  The flag here makes R4's nearest-horizon tie-break moot: at h 63 the annual effect (r 4, class 3, outside the
+  class-2 pool) counts instead of the quarterly one (r 1, class 2).
+EVIDENCE: re-fetched the OpenAlex-listed PolyU copy (DOI 10.1016/j.jbankfin.2022.106597), sha256
+  ebbf5d302f561f208ed06b11a138d42e7939e9182398fc6c4fe16d38fe93c19c (equals the catalog's); the sentence above on pages
+  1 and 5; page 14: "In the quarterly analysis, we impose a four-month gap for quarterly accounting variables to become
+  publicly available" (so the quarterly effect's S2 PASS holds). scenarios.json, scenario cx_q_headline: 63|market-wide
+  class 2 (4, 3) -> class 2 (5, 4), cx-joint-r2os-q (0.07, class 2) counted in place of cx-joint-r2os-y (class 3).
+FIX: headline true for cx-joint-r2os-q with the reason "the joint model, the source's headline, at one quarter (the
+  introduction reports the three horizons together)" (fixes.json F4-4), rebuild; label post hoc.
+
+==================================================================================================================
+ID: F4-5
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw4289521096 (Scholz 2022), unit u1 S2 PASS; cat file
+  tmp/reeval/l1/cat/p4k_oaw4289521096.json lines 72-77. Effect sch-np-top-r2oos-y, listed at 63|market-wide (class 3).
+DEFECT: S2 PASS on "R7: every predictor enters lagged one year", R7's "one-period lag alone shows neither" case. The
+  counted value, 15.5%, is Table 2's row 27, the nonparametric {l, sp} model (the long rate and the term spread
+  sp = l - r). Condition (i) could be argued from observation time (year t-1 market rates), which the reason does not
+  do; condition (ii) fails as the source describes its data: the short rate r inside sp is, for 1872-1957,
+  "instrumented ... with corresponding predicted values" of a regression of the 6-month T-bill rate (available "only
+  ... from 1958 onwards") on the commercial-paper rate, so it can only be fitted on 1958 onward, data inside the
+  1963-2022 evaluation period, and the 1872-1962 fit every forecast uses depends on it. S2 is not PASS (FAIL under (ii),
+  at least UNCLEAR) -> the unit fails. (The other top models add earnings and inflation from "a revised and updated"
+  annual series, which the line grades UNCLEAR for Dai and Zhou, oaw2999404547.)
+EVIDENCE: re-fetched the OpenAlex-listed Springer open-access PDF (DOI 10.1007/s10479-022-04880-4), sha256
+  d98740b70313cf4902a6614595b7fe62e9a419c7a7461dc6a7f9638c0c5b19d4 (equals the catalog's). Page 12, Table 2 row "27.
+  l, sp 0.073 0.155 0.066 0.070" (nonparametric R_V^2, R2oos; linear R_V^2, R2oos); page 8: "This new series is only
+  available from 1958 onwards. Therefore, we regressed the Treasury-bill rate on the original commercial paper rate from
+  Shiller's data and instrumented the riskfree rate from 1872 to 1957 with corresponding predicted values."; page 5:
+  "the term spread s_t-1 = l_t-1 - r_t-1". scenarios.json, scenario scholz_s2_unclear: no count moves (class 3 at h 63,
+  outside the class-2 pool); the source leaves the listing.
+FIX: S2 not PASS with that reason (fixes.json F4-5 writes UNCLEAR; the line may grade FAIL under (ii)), rebuild.
+
+==================================================================================================================
+ID: F4-6
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw2107094664 (Cakmakli and van Dijk 2010), unit u1 S2 PASS (R7). Effect ckd-fa-r2os-m
+  (R2 -0.10) in the pools of 10, 21 and 42|market-wide.
+DEFECT: R7 (ii) requires that any estimate an input depends on (a filter included) uses only data before the forecast
+  date. The source replaces outliers defined against "the median value of the sample" (whole-sample median and
+  interquartile ranges) before its moving-window factor estimation, and its macro panel is a revised (not real-time)
+  Stock-Watson panel; the one-month release lag shows (i) only. Not shown (ii) -> UNCLEAR. A reading, stated as such.
+EVIDENCE: re-fetched https://papers.tinbergen.nl/10115.pdf (OpenAlex/RePEc location of DOI 10.2139/ssrn.1713687), sha256
+  f390628d1453eee43cb0a39866c3cc80b0bc9eb087955f7292c889cfdcdd57fe (equals the catalog's). Page 15: "Outliers are defined
+  as the observations that deviate from the median value of the sample by more than six interquantile ranges ... To avoid
+  any look-ahead bias, the macroeconomic variables are lagged by one month." scenarios.json, scenario ckd_s2_unclear:
+  10|market-wide (10, 9) -> (9, 8); 21|market-wide (10, 9) -> (9, 8); 42|market-wide (11, 10) -> (10, 9); no state.
+FIX: the line decides (ii) for the whole-sample outlier screen and records the reading; if not shown, S2 UNCLEAR.
+
+==================================================================================================================
+ID: F4-7
+SEVERITY: MINOR
+LOCATION: catalogue.json, source oaw3212540499: its only identifier is DOI 10.1093/rfs/hhaf110 (The Review of Financial
+  Studies, first author Antolin-Diaz, 2026), while every excerpt and the counted effect apr-restricted-r2os-y come from
+  FEDEA Documento de Trabajo 2021/14 by Petrella, Hernandez-Pizarro and Rubio-Ramirez (first author Petrella, 2021).
+DEFECT: the identifier check (title, first author, year) passes against a document other than the one quoted; the
+  fetched document has no identifier of its own in the entry, and its author list differs (Antolin-Diaz is on the
+  article only, Hernandez-Pizarro on the working paper only), which PR-5.3's independence check needs. The values
+  (Table 4, h = 1, restricted prior 5%) are the working paper's; the article's may differ.
+EVIDENCE: re-fetched https://documentos.fedea.net/pubs/dt/2021/dt2021-14.pdf via the DOI's OpenAlex RePEc location,
+  sha256 8f3b866676cda0e19e648b43aae847bdc4162caebbebf80c58dd1617d37924df (equals the catalog's); page 1: "Dividend Momentum
+  and Stock Return Predictability: A Bayesian Approach / Ivan Petrella ... Helena Hernandez-Pizarro ... Juan F.
+  Rubio-Ramirez ... Noviembre 2021"; page 48 Table 4 "h=1 ... Restricted 5%" (matches the catalog).
+FIX: add an identifier of type url for the working paper (value the FEDEA URL, title as printed, first_author Petrella,
+  year 2021, role "fetched version"), mark the DOI "published version: not fetched", and check PR-5.3 against both
+  author lists (an instruction for tmp/reeval/l1/cat/p4k_oaw3212540499.json).
+
+==================================================================================================================
+ID: F4-8
+SEVERITY: NIT
+LOCATION: catalogue.json, effects pal-med4-hitp0-1d (pallavi2022sp500), upa-median2-ic-d (upadhyay2026), bl-median6-hr-d
+  (becker2018): mapping.rho; util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py map_effect_v12.
+DEFECT: under R5 the mapping keeps base's "rho" (the median-then-map reading's: rho^2 equals mapping_part3_reading.r2,
+  e.g. pallavi rho -0.084565, rho^2 0.0071512, while mapping.r2 is -0.0071582), so the record shows a rho that is not
+  behind its r2.
+EVIDENCE: the three entries' mapping blocks; map_effect_v12 does dict(base, r2=r5["r2"], ...). The R5 values themselves
+  recompute exactly (recompute.json: -0.007158235235, 0.006807591103, 1.4409513925e-05, both paths).
+FIX: fixes.json F4-8 (adds a rho_note under R5); no value moves.
+
+==================================================================================================================
+ID: F4-9
+SEVERITY: NIT
+LOCATION: catalogue.json, source pallavi2022sp500, identifier DOI 10.62970/ijirct.v8.i2.2610021: "first_author": "-".
+DEFECT: the identifier's first author is recorded as "-" (Crossref's record has "-"), so the first-author check is vacuous;
+  the paper's author (the citation's "Pallavi, T. S.") is not checked. Part 3's entry; noted because R5 moved its value.
+EVIDENCE: out/refetch_set12.jsonl (Crossref first author "-"); re-fetched PDF sha256 709d18bd...b8e equals the catalog's.
+FIX: record the author as printed on the PDF beside Crossref's "-" (identifier role note), so the check compares a name.
+
+==================================================================================================================
+ID: F4-10
+SEVERITY: NIT
+LOCATION: catalogue.json, source oaw3121403382 (Jank), provenance_v12.download_stamp "Jank, Stephan Working Paper".
+DEFECT: the EconStor cover's stamp is "This Version is available at: https://hdl.handle.net/10419/66661" (the form the
+  line records for clegg's EconStor copy); the recorded text is the cover's author line. Also: this lane's re-fetch of
+  the same URL has a different sha256 (1938e64b...2a8 against the catalog's b847d811...) while all 6 excerpts occur
+  exactly; EconStor serves regenerated bytes, so the stored sha256 cannot be reproduced from the route.
+EVIDENCE: out/refetch_set12.jsonl; raw/oaw3121403382/text_default.txt page 1.
+FIX: record the "This Version is available at" line as the stamp and note that the route's bytes are not stable.
+
+==================================================================================================================
+ID: F4-11
+SEVERITY: NIT
+LOCATION: catalogue.json, provenance_v12.route of 23 of the 240 part-4 entries (e.g. "preprint server" 5,
+  "publisher open access (CC BY-SA 4.0)" 2, "publisher open-access PDF" 2, "repository (the published version)" 2,
+  "open repository", "institutional repository", "publisher (ACL Anthology, open access)").
+DEFECT: protocol_part4.md P4-6 fixes the route vocabulary (publisher, publisher open access, arXiv, working-paper series,
+  repository, OpenAlex-listed location, RePEc-listed location, author's own page); 23 values fall outside it, so a
+  second reader cannot count entries by route. Every route this lane re-derived from the identifiers is admitted (an
+  arXiv PDF or an OpenAlex location of the DOI) and every record carries all seven fields.
+EVIDENCE: a scan of every provenance_v12 record (217 in the vocabulary, 23 outside).
+FIX: map each to P4-6's term and move the qualifier to "basis" (e.g. "preprint server" -> "arXiv" or "repository").
+
+==================================================================================================================
+ID: F4-12
+SEVERITY: NIT
+LOCATION: catalogue.json, source oaw3093968402 (Gao, Gu and Koedijk), unit u1 S2 (PASS), reason "a survey index SENTIX
+  publishes as it collects it (not revised)", excerpt "The SENTIX started releasing a list of sentiment indices ... in
+  February 2001."
+DEFECT: the reason's publication claim is not in the source and the excerpt shows no timing. The grade holds on what the
+  source does say: the monthly SINS is "the average of weekly sentiment levels within a given month" (page 7), so every
+  value is observed within month t, before month t+1's return (R7 (i) by observation time), and the full-sample
+  standardization leaves a recursive OLS forecast with an intercept unchanged (S1's note), so (ii) holds in effect.
+EVIDENCE: re-fetched Utrecht copy, sha256 657da0d4... (equals the catalog's); page 7 as quoted.
+FIX: replace the S2 reason and excerpt with the weekly-average sentence and the observation-time argument.
+
+==================================================================================================================
+Checked and found right (no finding): identifiers of 53 re-fetched sources resolve exactly (title, first author, year;
+the 3 title mismatches are Crossref/arXiv "&amp;" entities); every excerpt of all 53 (531 excerpts: set 1 106, set 2 127, sample 298) occurs after
+NFKC/whitespace normalization only (no dehyphenation or looser match needed); 52 of 53 re-fetched files are byte-identical
+to the catalog's raw_sha256; every route was found from the identifier (arXiv, or an OpenAlex location of the DOI; bk2010
+after one HTTP 500 retry; oaw3093968402 via the OpenAlex-listed Utrecht handle page), except ptv2014 and gwz2024 (part 3
+entries reviewed by part 3's lane F3: the identifiers list no file route; fetched from the catalog's recorded URLs,
+byte-identical). All R4 moves are right (nearest own horizon; values in the sources: mw2019 Table IX 4.97, martin2017
+Table II 1.11 and 1.49, chen2026lookahead Table 2 9.26, rrz2016 Table 5 6.54, ptv2014 median of Table 3 Panel A's 30
+constrained values 0.68, gwz2024 median of Table 3 Panel B's five 0.07); all R5 medians and the R3 value
+(oaw7242853076: 1 - 1.0084/1.0005 = -0.0078961; Table 1's R2 uses the test-period mean as the common denominator) recompute
+exactly by two paths. Download stamps recorded for set 1 and the sample all occur in the texts.
+NOT REACHED: lin2025chart (counted at 5, 10, 21, 42, 63|cross-sectional): its only route, the OpenAlex-listed publisher
+PDF at inatgi.net (Crossref's link and resource URLs name the same host), failed TLS (curl error 35) on 8 attempts
+between 18:08Z and 18:30Z, over IPv6 and IPv4, with verification unchanged (one bare IPv4 probe of the URL returned 200
+once, at about 18:17Z); no other admitted route is listed. Its identifier resolves (Crossref: title, Lin, 2025), but its
+excerpts, its rank IC 0.048 and its grades are unchecked by this lane.

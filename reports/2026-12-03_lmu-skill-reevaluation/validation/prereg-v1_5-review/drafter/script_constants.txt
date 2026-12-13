@@ -1,0 +1,298 @@
+Scripts that hold or name the Phase-1 pre-registration v1.4, and the text each must carry for v1.5 (PR-0.3: "every
+script's constant moves to it in the same pull request")
+====================================================================================================================
+
+Written by the v1.5 drafter, lane D5's third run (brief tmp/reeval/briefs/PREREG_V1_5_DRAFT.md), by
+tmp/reeval/v1_5/script_constants.py at 2026-12-13T11:51:18Z. Read-only survey of the worktree at main 1740b5c1; no script was
+edited. Each old text below occurs exactly once in its script (the surveyor stops otherwise), so the landing's edit
+script (tmp/reeval/s9/edit_scripts.py) can apply the pairs as they stand; script_edits.json holds the same pairs as
+data. Every line of a part-A script that names v1.0 to v1.4 is covered by a pair, and after the pairs no line names
+v1.4 and none names v1.3 but the departures clause "v1.3 adds PR-0.7 (22)", true as history (the surveyor stops
+otherwise).
+
+Search: every util/ad-hoc/*.py (2576 files, 61 of them *lmu_reeval*), util/*.py, tests/*.py and scripts/* for v1.4's full sha256:
+14 hold it, the 14 that held v1.3's (v1.4's landing moved them); no script holds only a prefix of it.
+Part 4's five 2026-12-10 scripts, part 5's five 2026-12-11 line-L1 scripts and the re-edit's two 2026-12-12 scripts hold
+none: ten of the twelve (part4_edits, part4_tools, review4_edits, review4_scenarios, part5_edits, part5_tools,
+review5_edits, review5_scenarios, rulings_edits, rulings_scenarios) call util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py's
+check_prereg, the library part4_common calls none and is imported by the build and the tools, and part5_snapshot_build
+runs the build in process (which calls it), so l1_common's constant moves their check.
+
+v1.4 sha256: 03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed
+v1.5 sha256: {V1_5_SHA256} (not known until v1.5's bytes are final: fill in at landing)
+
+Kinds: MUST = a value the refusal check or an output depends on (the constant, the version); header = a docstring or
+comment line that names the version the script checks (editorial: it changes no behavior); refusal = a message that
+names v1.4 literally. Counts: MUST 25, header 12, refusal 2 (39 pairs: 14 sha256 and
+11 version constants).
+
+The header lines keep v1.4's landing pattern ("written against v1.0; v1.1 to v1.4 change none of these rules"), widened
+to v1.5: v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure, so the L0, LD, L2, L3 and L4 header
+claims ("change none of these rules") hold for the rules each names, and the two that list the departures (l0_checks,
+l0p_ledger) keep "v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22)" as their last item. If the fidelity review adds a
+departure (23), those two gain "and v1.5 adds PR-0.7 (23)" (and their "v1.2 adds PR-0.7 (21) and" becomes "v1.2 adds
+PR-0.7 (21),"). l1_common's header names L1's rules without a version, and v1.5 changes PR-2.2, which line L1 reads: its
+constants move and nothing else.
+
+Cross-check with the landing's editor (tmp/reeval/s9/edit_scripts.py, sha256 08fe4fc7d4f80863..., loaded
+read-only with a dummy sha256): the same 14 files: yes; pairs: theirs 39, mine 39;
+every pair of mine is theirs applied to the same line (their olds are session 8's new texts, some a fragment of the
+line): yes.
+
+PART A -- the 14 scripts that hold v1.4's sha256
+--------------------------------------------------
+
+ 1. util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py
+    sha256 now: 8d9198e1360fcf930f76cffba81e9c027579bfd05ca0373b667d5c067f842f32
+    header   line 12    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5: Part 6, PR-6.3 gates; PR-0.7; PR-8.1, PR-8.2; written against v1.0; v1.1 to v1.5 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     script 2 (l0_n8_recompute) refuses when this module's PREREG_SHA256 differs from its own (its line 94): move both in the same edit. v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of Part 6, PR-6.3, PR-0.7, PR-8.1 or PR-8.2, so the departures clause keeps (22) as the last; if the fidelity review adds a departure (23), it gains "and v1.5 adds PR-0.7 (23)" (tmp/reeval/s9/edit_scripts.py's DEPS argument).
+
+ 2. util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py
+    sha256 now: ea3b590e8edc7d894a21c0cce8009193e31bac9643b60e460dd210e48c808c59
+    header   line 12    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.4 changes these rules);
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and none of v1.1 to v1.5 changes these rules);
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 53    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     its refusal texts read the constants (lines 87, 94). v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of PR-6.5, PR-3.9, PR-4.4 or PR-0.7 (12).
+
+ 3. util/ad-hoc/2026-12-03_lmu_reeval_l0p_annotations.py
+    sha256 now: c19672a083eb3a3d9642ad98b277d10e0200a5959ef0885d2a48dc04c7ad5317
+    header   line 14    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.4 changes these rules);
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5; PR-8.1, PR-8.2; written against v1.0, and none of v1.1 to v1.5 changes these rules);
+    header   line 67    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.4; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.5; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 69    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 70    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of PR-8.1 or PR-8.2.
+
+ 4. util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py
+    sha256 now: c43c129be3714cb97f966e30522be2e59901f9271d9c4fad14eee22259727f36
+    header   line 14    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.4 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5: PR-6.1, PR-6.2, PR-6.4, PR-0.7, PR-8.1; written against v1.0; v1.1 to v1.5 change none of these rules, but v1.1 adds PR-0.7 (18) to (20), v1.2 adds PR-0.7 (21) and v1.3 adds PR-0.7 (22));
+    header   line 66    comment above the constants
+             old: #: The Phase-1 pre-registration this script checks (v1.4; written against v1.0; PR-0.3, PR-8.1).
+             new: #: The Phase-1 pre-registration this script checks (v1.5; written against v1.0; PR-0.3, PR-8.1).
+    MUST     line 68    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 69    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of PR-6.1, PR-6.2, PR-6.4, PR-0.7 or PR-8.1; the departures clause keeps (22) as the last.
+
+ 5. util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py
+    sha256 now: 226b40092e4217c7d84f6a5417d05d6cb76d3cb7180bfe4f385cbd2af0cd0515
+    MUST     line 42    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 43    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     its check_prereg is what the twelve dated line-L1 scripts rely on (ten call it; part 4's library is imported only by scripts that do; part 5's snapshot builder runs the build, which calls it at its line 2091): moving these two constants moves their check. Its header names L1's rules without a version.
+
+ 6. util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py
+    sha256 now: 3313d42829297a837b6172acf7efeac4010fe38592e87e1e03c785bb57aaa55c
+    header   line 66    module docstring (the pre-registration check)
+             old: also checks the Phase-1 pre-registration's sha256 (v1.4; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+             new: also checks the Phase-1 pre-registration's sha256 (v1.5; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
+    header   line 1515  comment above the constants
+             old: #: The Phase-1 pre-registration (v1.4; V4 was drawn against v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+             new: #: The Phase-1 pre-registration (v1.5; V4 was drawn against v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+    MUST     line 1517  the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    MUST     line 1518  the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    note     the L3 note pins this script's sha256 (its status, lines 8 and 9): the landing's note-pin editor moves it (tmp/reeval/s9/note_pin_edits.py, l3_edits). V4 was drawn against v1.0; v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure.
+
+ 7. util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
+    sha256 now: 33e716209f8a8b2ae4af172fc1b240fb4a225b0bd229ca3e6af572bc1eabda32
+    header   line 14    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.4 changes these rules);
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5, Part 4, PR-8.1; written against v1.0, and none of v1.1 to v1.5 changes these rules);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of Part 4 or PR-8.1.
+
+ 8. util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py
+    sha256 now: 3a82c991eebebd4bae067799a360449d8e3170ca1dca2bbe57106fe2ea8b2cf0
+    MUST     line 137   the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    refusal  line 147   the pre-registration check's refusal message
+             old: sys.exit("the pre-registration's sha256 differs from v1.4's: refusing")
+             new: sys.exit("the pre-registration's sha256 differs from v1.5's: refusing")
+    note     no version constant; the refusal text names the version. The L2 note pins its sha256 (D4.10's table): the note-pin editor moves it.
+
+ 9. util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py
+    sha256 now: d6d0f3c759cd916c7470615aace3ec82b71b995d4ab93c500967a6db7f179ea5
+    header   line 13    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4; written against v1.0);
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5; written against v1.0);
+    MUST     line 45    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 46    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     the L2 note pins its sha256 (D4.10's table): the note-pin editor moves it. Its header names no rule.
+
+10. util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py
+    sha256 now: 7e9f6604d531950c6dc67be519465e1560108abf4b9fd20fd2516c619232d296
+    MUST     line 36    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    refusal  line 90    the pre-registration check's refusal message
+             old: raise SystemExit("the pre-registration's sha256 differs from v1.4's: refusing")
+             new: raise SystemExit("the pre-registration's sha256 differs from v1.5's: refusing")
+    note     no version constant; the refusal text names the version. The L2 note pins its sha256 (D4.10's table).
+
+11. util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py
+    sha256 now: 3126d351cfb3207da88f28f0d203cfb1ea92a261f5317e8aa08c25d11fe20b0d
+    MUST     line 52    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    note     no version constant and no version in its refusal text (it prints the sha256). The L2 note pins its sha256 (D4.10's table).
+
+12. util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py
+    sha256 now: 6f012f3691b487def6fb307349637565580a1f23fd67fea2edecc21f2a939e85
+    header   line 52    comment above the constants
+             old: #: The Phase-1 pre-registration this script records (v1.4; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+             new: #: The Phase-1 pre-registration this script records (v1.5; written against v1.0: COMMON_RULES.md; the review's L3V4R-9). Recorded, not
+    MUST     line 55    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    MUST     line 56    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    note     the one script that records the pre-registration without enforcing it ("matches": actual == PREREG_SHA256, its line 134): its own check records the mismatch, as at v1.4's landing.
+
+13. util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py
+    sha256 now: f45b19b3eda8e0aa8aeb5c5b787b503aeec7a88a2b023ee1b7c86f8cea87a5d1
+    MUST     line 80    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 81    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     its refusal text reads PREREG_VERSION (its line 147). Its record, reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json, is re-recorded last by the orchestrator only (COMMON_RULES_S6.md: PYTHONDONTWRITEBYTECODE=1 ... -I -B ... --build record), as at v1.4's landing.
+
+14. util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py
+    sha256 now: 22c976dfc63b559c6ff9b9c4181af1d51095c6b3622730a4861fe6a7b02e4c39
+    header   line 14    module docstring, Binding line
+             old: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.4: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and none of v1.2 to v1.4 changes these rules);
+             new: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5: PR-6.3, PR-6.4, PR-8.1, PR-8.2; written against v1.1, and none of v1.2 to v1.5 changes these rules);
+    MUST     line 47    the sha256 constant
+             old: PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+             new: PREREG_SHA256 = "{V1_5_SHA256}"
+    MUST     line 48    the version constant
+             old: PREREG_VERSION = "v1.4"
+             new: PREREG_VERSION = "v1.5"
+    note     its refusal text reads PREREG_VERSION (its line 114). v1.5 changes PR-2.2 (S2, S3 and S4's texts), Part 9 (one DERIVED carry sentence) and the header only, and adds no PR-0.7 departure: none of PR-6.3, PR-6.4, PR-8.1 or PR-8.2. The L4 note's Scripts paragraph says which version its scripts hold (version_mentions.txt).
+
+PART B -- the dated line-L1 scripts (parts 4 and 5 and the catalog re-edit) and the L1 build: every line naming v1.4
+------------------------------------------------------------------------------------------------------------------
+
+Criterion. HISTORICAL: true as written after v1.5 -- provenance of the re-edit's scripts, a record of what the re-edit
+did under v1.4, a ruling's text labeled with the version that first carried it (v1.5 carries R1 to R4's texts
+unchanged), a label of an output computed under v1.4 (PR-8.1), or an archive path. PRESENT: false after v1.5. The
+build labels its outputs through C.PREREG_VERSION (part 5's C5-8), so those move with l1_common's constant. Searched
+forms: v1.4, v1-4, v1_4, V1_4, V14 and v1.4's sha256 or its prefix 03cfac65 (P8's and session 8's lesson: the
+hyphenated and underscored forms escape a v1.4 search).
+Counts: 16 HISTORICAL, 0 PRESENT.
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_common.py (sha256 now 6f404b17cc531d679f4ac20eb3c1b71d5191016e3b5f50bdbb4f4c34c8db3b61): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_edits.py (sha256 now bdff8abad070cc5e65178c663c2c3732fb4f7f22271b51ac7816bf0bbcd7a4f2): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_part4_tools.py (sha256 now 581dd270db2b9566414279d80b4bb4bc6faf20a45624e308c46ea83f1378d155): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_edits.py (sha256 now 73b0c975b69cfd6dedbd5c7e06884b3ab9b14ac9cccf2ba3f247a55869e6f02d): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-10_lmu_reeval_l1_review4_scenarios.py (sha256 now cab36580df99668ae23f3c473698ca39cf8f80c2cfc6d019a3aff4cc2946355b): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_edits.py (sha256 now 238328bb5ebc9f7ec9e2bc42670dbbdf7537cf782d0ab257c35d6ab5cc3e5a37): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_snapshot_build.py (sha256 now 0e693745b4f86f5443eb5e60a10d7b740b224c15ceff5f71c48488a87650d111): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-11_lmu_reeval_l1_part5_tools.py (sha256 now bf4ec5f5509cc2a5c9764b4b6c021d8c3db8a5cf9a1080337a1fedb8d3ff835f): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py (sha256 now 8a0245fe746d0194fafa0a75e2b3e44c72c1c859bd68b7080027d779cfd65bb0): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_scenarios.py (sha256 now 00a9120dbfbf4c1489781dd44f353b37adf7831f09ea62d4d4aa36682a85a19f): 0 lines naming v1.4, 0 PRESENT
+
+util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py (sha256 now 2a3b524c5f167c02826d468a64936c30ffba0e5897ec68fc8ed1c69ffd8694ca): 10 lines naming v1.4, 0 PRESENT
+  line 3     HISTORICAL Line L1's catalog re-edited to the Overtoad's rulings of 2026-12-11T22:32:51Z (R1 to R4), under pre-registration v1.4,
+             why: the re-edit script's docstring: it ran under v1.4 (2026-12-12), a record
+  line 10    HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1: pre-registration v1.4, PR-2.2, PR-2.3 and
+             why: the script's status line: the version it ran under, a record
+  line 17    HISTORICAL reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_4-rulings/RULINGS_NEEDED.txt (the candidate texts
+             why: the path of the candidate texts ruled on at 2026-12-11T22:32:51Z (an archive directory's name, not the version checked)
+  line 34    HISTORICAL Scope (the orchestrator's decision, stated in every output): v1.4's texts bind the whole catalog and the arc codes like
+             why: the re-edit's scope as decided in session 8: true as provenance (the decision was the orchestrator's; the Overtoad confirmed it at 2026-12-12T04:26:35Z, ruling S1, with no text); "v1.4's texts" are the texts of 2026-12-11T22:32:51Z, which v1.5 carries unchanged
+  line 105   HISTORICAL RULINGS_FILE = C.REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "validation" / "prereg-v1_4-rulings" / "RULINGS_NEEDED.txt"
+             why: the path of the candidate texts ruled on at 2026-12-11T22:32:51Z (an archive directory's name, not the version checked)
+  line 112   HISTORICAL SCOPE = ("v1.4's texts bind the whole catalog and the arc codes like entries alike, so each ruling of 2026-12-11T22:32:51Z is applied "
+             why: an output label (determinability.json's rulings_s8_counts_four_ways.scope): as the docstring's scope line; the outputs keep it as computed under v1.4 (PR-8.1)
+  line 152   HISTORICAL R1_TEXT = (f"ruling R1 of {WHEN} (v1.4 PR-2.2): a ticker's own past predicting its return is own-ticker whatever the instrument (a stock, an "
+             why: a ruling's text labeled with the version that carries it (v1.4 PR-2.2): true after v1.5, which carries it unchanged
+  line 317   HISTORICAL R2_TEXT = (f"ruling R2 of {WHEN} (v1.4 PR-5.2): the membership of the cross-section a predictor is computed from, however chosen, is not an "
+             why: as R1_TEXT (v1.4 PR-5.2)
+  line 399   HISTORICAL R3_TEXT = (f"ruling R3 of {WHEN} (v1.4 PR-2.3): where the source shows neither the training data's mean sign nor its majority class, no "
+             why: as R1_TEXT (v1.4 PR-2.3)
+  line 458   HISTORICAL R4_TEXT = (f"ruling R4 of {WHEN} (v1.4 PR-2.2): class 0's stocks are a large-capitalization index's full membership over time or the "
+             why: as R1_TEXT (v1.4 PR-2.2)
+
+util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_scenarios.py (sha256 now 9d0ff1d75b4fdbd2e58691328b827b46442a17069968bd012660e1029bacaa6a): 2 lines naming v1.4, 0 PRESENT
+  line 11    HISTORICAL Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1: pre-registration v1.4, PR-2.2, PR-5.3, PR-5.4
+             why: the script's status line: the version it ran under, a record
+  line 192   HISTORICAL "label": ("the counts four ways (session 8's catalog re-edit to the Overtoad's rulings of 2026-12-11T22:32:51Z, under pre-registration v1.4): "
+             why: an output label: the counts computed under v1.4, a record (PR-8.1); v1.5 moves no count
+
+util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py (sha256 now 3177106e2d6594c81a6d83f1475a0aa7e1c70f6c437eb7a23423afe952741995): 4 lines naming v1.4, 0 PRESENT
+  line 124   HISTORICAL pre-registration v1.4; every change post hoc, PR-0.5): additions_part5.json gains rulings_s8_changes, each entry's
+             why: an output note: the re-edit's changes made under v1.4, a record
+  line 128   HISTORICAL rule label, read PR-5.6 as v1.4 words it (ruling A1 of 2026-12-11T22:32:51Z); part5_moves' docstring names the version
+             why: the build's revision history: v1.4's PR-5.6 wording (A1), which v1.5 keeps unchanged
+  line 1842  HISTORICAL else ("computed in part from counts taken at two times: the count of all citers of " + str(len(late_counts)) + " set(s) comes from part 5's metadata query, days after the set's own query, so the difference is an approximation, not [...]
+             why: an output label: PR-5.6 as v1.4 words it (A1), which v1.5 leaves unchanged, so a rebuild under v1.5 would still write a true label (and record v1.5 through C.PREREG_VERSION)
+  line 2056  HISTORICAL "rulings_s8_changes": {"note": "every change the catalog re-edit to the Overtoad's rulings of 2026-12-11T22:32:51Z made (session 8, lane E8, under pre-registration v1.4; util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py), all  [...]
+             why: an output note: the re-edit's changes made under v1.4, a record
+
+Not lines naming v1.4, but saying a reading is listed for the Overtoad (P8-2's class), in the re-edit's scripts:
+------------------------------------------------------------------------------------------------------------
+
+  util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py:409: "majority class is not shown for these rows (the reading that maps against 0.5003 instead is listed for the Overtoad; no count "
+             disposition: RULINGS_NEEDED.txt's limit L2 (Becker and Leschinski's p0 against 0.5003): a limit "needed for no count", not ruled at 2026-12-12T04:26:35Z, so "listed for the Overtoad" stays true; kept as it is
+  util/ad-hoc/2026-12-12_lmu_reeval_l1_rulings_edits.py:423: "p4x_oaw7222072057": [("jb-janbar-hitp0-231d", "mapped kept, left open (listed for the Overtoad)", "a fixed calendar rule has no training data; the only earlier sign the source shows is cited (always- [...]
+             disposition: RULINGS_NEEDED.txt's limit L1 (the January barometer, left open under R3): a limit "needed for no count", not ruled at 2026-12-12T04:26:35Z; kept as it is
+
+None of them concerns the scope or the readings S1 to S4 or S9 that the Overtoad confirmed at 2026-12-12T04:26:35Z, so no
+script line is made stale by those rulings (the re-edit's docstring and SCOPE label call the scope "the orchestrator's
+decision", true as provenance: Part B). The part-5 review editor's two lines that called F5-2's reading open
+(util/ad-hoc/2026-12-11_lmu_reeval_l1_review5_edits.py, lines 38 and 258) stay the review's record, as v1.4's record says.
