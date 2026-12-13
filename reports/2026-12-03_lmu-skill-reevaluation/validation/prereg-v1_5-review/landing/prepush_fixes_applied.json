@@ -1,0 +1,74 @@
+[
+ {
+  "id": "P9-1a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "and none of them holds an L5 result or a computed SESOI or PES value. |",
+  "new": "and none of them holds an L5 result or a computed SESOI or PES value. v1.5's text was fixed when it was installed (2026-12-13T12:37:03Z), before the Overtoad was first asked line L5's questions (12:39:36Z); the Overtoad answered all 22 of them (L5D-Q1 to Q9 and Q11 to Q23, in six dialogs answered at 12:54:27Z, 13:24:57Z, 20:29:18Z, 20:44:23Z, 20:52:17Z and 21:01:34Z: the arc's running log, `tmp/reeval/RUNNING_LOG.md`, its line of 2026-12-13T21:02:16Z) before this push: rulings for line L5's pre-registration (C3-16's among them, L5D-Q9), none of which changes v1.5's text or is a computed SESOI or PES value. |"
+ },
+ {
+  "id": "P9-1b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-review/landing/log_row_final.txt",
+  "old": "and none of them holds an L5 result or a computed SESOI or PES value. |",
+  "new": "and none of them holds an L5 result or a computed SESOI or PES value. v1.5's text was fixed when it was installed (2026-12-13T12:37:03Z), before the Overtoad was first asked line L5's questions (12:39:36Z); the Overtoad answered all 22 of them (L5D-Q1 to Q9 and Q11 to Q23, in six dialogs answered at 12:54:27Z, 13:24:57Z, 20:29:18Z, 20:44:23Z, 20:52:17Z and 21:01:34Z: the arc's running log, `tmp/reeval/RUNNING_LOG.md`, its line of 2026-12-13T21:02:16Z) before this push: rulings for line L5's pre-registration (C3-16's among them, L5D-Q9), none of which changes v1.5's text or is a computed SESOI or PES value. |"
+ },
+ {
+  "id": "P9-1c",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "drafted under v1.4 before the push, and on its questions' check) and no other change",
+  "new": "drafted under v1.4 before the push, on its questions' check and on the Overtoad's answers to them before the push) and no other change"
+ },
+ {
+  "id": "P9-1d",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "were checked by lane L5Q before they\n  are asked (",
+  "new": "were checked by lane L5Q before they\n  were asked ("
+ },
+ {
+  "id": "P9-1e",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "The questions are asked after L5Q's fixes, while this\n  pull request's checks run (`tmp/reeval/RUNNING_LOG.md` at 2026-12-13T11:55:29Z), and before any SESOI or PES value is\n  computed;",
+  "new": "The questions were asked after L5Q's fixes, from 2026-12-13T12:39:36Z, while this\n  pull request's checks ran (`tmp/reeval/RUNNING_LOG.md` at 2026-12-13T11:55:29Z), and before any SESOI or PES value was\n  computed; the Overtoad answered all 22 (L5D-Q1 to Q9 and Q11 to Q23) before this pull request was pushed (the\n  same log at 2026-12-13T21:02:16Z: six dialogs answered from 12:54:27Z to 21:01:34Z), rulings for line L5's\n  pre-registration that change no text of v1.5;"
+ },
+ {
+  "id": "P9-1f",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "an effect (Feng et al.'s three mean cross-sectional rank ICs being market-wide by ruling S4 of\n  2026-12-12T04:26:35Z); and T1.1's read",
+  "new": "an effect (Feng et al.'s three mean cross-sectional rank ICs being market-wide by ruling S4 of\n  2026-12-12T04:26:35Z), which the Overtoad answered for line L5's pre-registration before this push (L5D-Q9,\n  \"Multiplied (Recommended)\": an own-ticker or market-wide median takes the value multiplied by the target's\n  idiosyncratic share, the value as mapped reported beside; `tmp/reeval/RUNNING_LOG.md` at 2026-12-13T20:29:32Z);\n  and T1.1's read"
+ },
+ {
+  "id": "P9-1g",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "(these three are now lane L5D's questions Q6, Q7 and Q8,\n  as lane L5Q revised them)",
+  "new": "(these three were lane L5D's questions Q6, Q7 and Q8,\n  as lane L5Q revised them, which the Overtoad answered before this push for line L5's pre-registration to carry:\n  `tmp/reeval/RUNNING_LOG.md` at 2026-12-13T13:25:06Z)"
+ },
+ {
+  "id": "P9-1h",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_5_record.md",
+  "old": "- **Still open from v1.1's and v1.2's records** (",
+  "new": "- **Open in v1.1's and v1.2's records** ("
+ },
+ {
+  "id": "P9-2a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "texts archived as `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`): the scope (only",
+  "new": "texts archived as `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`), each named with what its answer not chosen would have moved: the scope (only"
+ },
+ {
+  "id": "P9-2b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "an index's realized variance as its own past, and a statistic pooled over stocks and index funds together, before L5's pre-registration fixes any PES value",
+  "new": "an index's realized variance used as a risk predictor (not its own past, as applied), and a statistic pooled over stocks and index funds together (market-wide as well, as applied), before L5's pre-registration fixes any PES value"
+ },
+ {
+  "id": "P9-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "was listed for the\nOvertoad and confirmed as class 0 at 2026-12-12T04:26:35Z, with Martin and Wagner's option-data coverage gap (item\nS9 with lane K8's K8-4; the candidate texts archived as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`): read as not shown,\nPR-5.4 would hold no value at h 1 and 2).",
+  "new": "was listed for the\nOvertoad (read as not shown, PR-5.4 would hold no value at h 1 and 2) and confirmed as class 0 at 2026-12-12T04:26:35Z,\nwith Martin and Wagner's option-data coverage gap (item S9 with lane K8's K8-4, the re-edit's one-lane check:\n`reports/2026-12-03_lmu-skill-reevaluation/validation/l1-reedit-s8/lane-K8/findings.txt`; the candidate texts archived as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt`))."
+ },
+ {
+  "id": "P9-5",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "`validation/l1-review-p5/` (part 5: each lane's findings, text fixes and report, with a `SHA256SUMS`).\n\n## `l2/`",
+  "new": "`validation/l1-review-p5/` (part 5: each lane's findings, text fixes and report, with a `SHA256SUMS`). The catalog's re-edit\nto the rulings of 2026-12-11T22:32:51Z has its editor's report and scenarios (`editor-E8/`) and its one-lane check\n(`lane-K8/`: findings, fixes and the sampled decisions) in `validation/l1-reedit-s8/`, with a `SHA256SUMS`.\n\n## `l2/`"
+ }
+]

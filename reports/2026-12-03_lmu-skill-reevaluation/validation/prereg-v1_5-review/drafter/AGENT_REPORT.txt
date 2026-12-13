@@ -1,0 +1,15 @@
+Lane D5, third run: pre-registration v1.5 DRAFT in tmp/reeval/v1_5/ (preregistration_phase1_v1_5_DRAFT.md 2a75256c, build_draft.py, v1_4_to_v1_5_DRAFT.diff, build_report.json, CHANGES.md, plan_v0_11.md, plan_v0_11_APPLIED.md, log_row.txt, script_constants.txt, version_mentions.txt, new_text.txt, spelling_check.txt, SHA256SUMS). Inputs, frozen = live: v1.4 03cfac65, log cd33c01e, RULINGS_NEEDED.txt 7f08de91, plan v0.10 97bf112b.
+
+Changes (7): header 3 (C01-C03); PR-2.2 3: S3 after R1 (C04), S2 after "a specification enters every kind its predictors belong to" (C05), S4 before the floors (C06); Part 9 1 (C07, DERIVED from S4). S1 and S9: no text, already v1.4's words.
+Adaptations: locators, final periods dropped; lower case mid-list; v1.4 lines 428-430 rewrapped as three adjacent spans; C03's list join.
+Reconciliations: none. S4's "enters" excludes no kind (cross-sectional kept); S3 leaves realized-variance predictors market-wide.
+DERIVED: C07 (C3-16's question also for a market-wide median: Feng et al.'s three rank ICs, the only such market-wide effects); C03's label clause. PR-0.7: no departure.
+Ambiguities: S3 names an index only; S2's median versus combinations; PR-2.3's "(kind k cross-sectional)"; C07 itself; S-label collisions; S4's "index funds"; protocol_part5.md's narrower class 0.
+Plan (5): status P01-P04 (v0.11, v1.5, #2949 and the L1 note v0.14, "Not yet run" trimmed), P05 Part 14.10.
+PRESENT mentions: 16 of 127 (README 5, L1 note 3, L2 note 3, L3 note 2, L4 note 2, plan 1), plus L2 line 145 by consequence of C07 (note_pin_edits --part9-amended); README 73 extended. Stale: 5, all in the L1 note (37, 3382, 3954, 4593, 5467), plus its v0.14 line; limits kept.
+Scripts: 14 holders, 39 pairs (equal to tmp/reeval/s9/edit_scripts.py's); part B 16 lines, all HISTORICAL.
+Checks: inversion exact; choice 6/6; fidelity 3/3; no number moved; spelling 0 hits (control 4); landing appliers replayed in memory: clean; implicit-concatenation 0 (40 joins made explicit), prescreen 0, loop-variable 0, path literals none.
+
+Differences from the first run's notes: C07 is a separate sentence, not an in-place widening; the rewrap spans lines 428-430; L2 line 145 and README 73 added; 127 mentions, not 128; L4's omission entry starts at line 19.
+
+For the orchestrator: L5D's C3-16 question should cover the market-wide median; tmp/reeval/s9/l1_note_landing_entry.py still holds session 8's text; L1 note line 657 and l0/checks_summary.md line 6 are stale (older events).

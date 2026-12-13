@@ -1,0 +1,39 @@
+Lane V15 (session 9, third run): HIGH-rigor fidelity review of the v1.5 DRAFT
+(tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md, 2a75256c..., unchanged) against v1.4 (03cfac65...).
+
+Counts: BLOCKER 0, MAJOR 0, MINOR 2, NIT 3; 11 fixes (fixes.json), 1 of them to the DRAFT.
+Verdict: push-with-fixes. No BLOCKER or MAJOR.
+
+Holds:
+- S2's, S3's and S4's candidate A texts are in PR-2.2 word for word, each labeled "ruling Sn of
+  2026-12-12T04:26:35Z, post hoc: PR-0.5". S1 and S9 need no text.
+- v1.5's words give every entry RULINGS_NEEDED.txt names its catalog kinds, and no count moves.
+- All 15 word-level changes are mapped, and there is no departure.
+- The landing's parsers, replayed in memory on the patched copies, apply cleanly.
+
+MINOR:
+- V15-1: C07's "a market-wide median, which holds such effects, Feng et al.'s three" overstates (and plan 14.10,
+  the log row, the L1 note's landing entry and CHANGES.md repeat it). No median holds more than one of them.
+- V15-2: the log row's "every one at class 2" is false for way (ii), which has one class-3 cell.
+
+NIT:
+- V15-3: the log row drops "own-ticker" from C3-16's question.
+- V15-4: edit_scripts.py's docstring omits the Part 9 change.
+- V15-5: plan 14.10 implies #2949 landed before the rulings.
+
+Patched copies (tmp/reeval-v1_5-review/):
+- patched_preregistration_phase1_v1_5.md 837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645
+- patched_plan_v0_11.md b1beb5fbc9ea4f324dff9c96b9f9c8e6701abdbc0ad993dc45f9fb4f6cf4b1f5
+- patched_log_row.txt b83dc0cbe3ab308fc4208e69346682a58de17a12d41fa803c4d84959ae105e1a
+- patched_CHANGES.md 1480567c7808d7733e755615cbc7f2f252b61ce0bd87e9b6b74b639e53c6ef69
+- patched_version_mentions.txt 85f6c27ac14fc83b5895b568988f5890414a96d98416715a30cc476cac7ba4bd
+- patched_edit_scripts.py 9cd1ea98e153129ec1bff4fccf13df63ceaa75c4c4f481a54dbf4bc244cc0223 (docstring only)
+There is no copy for script_constants, note_pin_edits, readme_edits or log_row_py.
+
+C07 versus S4 of 2026-12-12T04:26:35Z: right in substance, overstated in its words. S4 implies only that C3-16's
+question (the value as mapped, or times the idiosyncratic share) also arises in market-wide medians. Feng et al.'s
+three mean cross-sectional rank ICs are the only market-wide effects with such an R2 (3 of 35). Each cell takes one
+of them at most: at class 2 at h 3, 5, 10 and 21. C07 adds no alternative. Widen L5's Q9 to V15-1's words.
+
+For the orchestrator: archive_review.py still lists the s9 editors, names the drafter "lane D3", and omits three of
+the patched copies.

@@ -1,0 +1,13 @@
+lane V15: tmp/reeval/s9c/note_pin_edits.py (df7788c89088c861...), simulated on in-memory copies of the L2 and L3 notes, 2026-12-13T12:23:39Z
+the five script sha256 it hard-codes equal the scripts' now:
+d6d0f3c759cd916c7470615aace3ec82b71b995d4ab93c500967a6db7f179ea5  util/ad-hoc/2026-12-04_lmu_reeval_l2_common.py
+3a82c991eebebd4bae067799a360449d8e3170ca1dca2bbe57106fe2ea8b2cf0  util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py
+7e9f6604d531950c6dc67be519465e1560108abf4b9fd20fd2516c619232d296  util/ad-hoc/2026-12-04_lmu_reeval_l2_ocr.py
+3126d351cfb3207da88f28f0d203cfb1ea92a261f5317e8aa08c25d11fe20b0d  util/ad-hoc/2026-12-04_lmu_reeval_l2_repro_check.py
+3313d42829297a837b6172acf7efeac4010fe38592e87e1e03c785bb57aaa55c  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py
+with --part9-amended, DATE 2026-12-13 (sim_note_pins.diff): every pair found once; L2 status v0.7, header v1.5 clause, D4.8 pointer 'as v1.1, v1.2 and v1.5 amend it', D4.10 history + table rows, v0.7 entry with the D4.8 line; L3 sha256 pin and provenance dates use DATE
+22
+without --part9-amended (sim_note_pins_nopart9.diff): every pair found once (the D4.8 lines absent)
+20
+part9 False date 2026-12-13 -> sim_note_pins_nopart9.diff | placeholders: {'2026-12-04_lmu_reeval_l2_common.py': '1c64ae43', '2026-12-04_lmu_reeval_l2_claims.py': '4ae8913f', '2026-12-04_lmu_reeval_l2_ocr.py': 'd43ca676', '2026-12-04_lmu_reeval_l2_repro_check.py': '21a79cd6'} 2026-12-03_lmu_reeval_l3_topology_viz.py c57fe64b
+the date argument refuses 2026-12-12 and earlier (regex 2026-12-(1[3-9]|2\d|3[01]))

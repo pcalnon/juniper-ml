@@ -134,7 +134,7 @@ L1_CLAIMS_CITED: dict[str, list[str]] = {
     "nagel2025": ["nagel-c1", "nagel-c2", "nagel-c3"],
 }
 
-PREREG_SHA256 = "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed"
+PREREG_SHA256 = "837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645"
 
 
 if __name__ == "__main__":
@@ -144,5 +144,5 @@ if __name__ == "__main__":
 
     _prereg = Path(__file__).resolve().parents[2] / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
     if hashlib.sha256(_prereg.read_bytes()).hexdigest() != PREREG_SHA256:
-        sys.exit("the pre-registration's sha256 differs from v1.4's: refusing")
+        sys.exit("the pre-registration's sha256 differs from v1.5's: refusing")
     print(f"{sum(len(v) for v in CLAIMS.values())} claims over {len(CLAIMS)} sources; {sum(len(v) for v in L1_CLAIMS_CITED.values())} L1 claims cited by key")
