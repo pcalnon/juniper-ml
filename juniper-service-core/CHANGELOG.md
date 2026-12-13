@@ -27,6 +27,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     guarantee assumes every `broadcast()` runs on the manager's event loop (another thread must
     use `broadcast_from_thread`) and that each socket is promoted once.
 
+- **`PendingTask.fast_reclaims` and `WorkerCoordinator.release_refused_result`** (R53-F1; the Overtoad's rulings
+  S23-Q1 and S24-Q1). New public API on two exported classes, so it ships in the 0.8.0 minor with the rest.
+  `fast_reclaims: int = 0` is a new last field, with that default, on the `PendingTask` dataclass: the times the
+  task was freed and requeued after a refused result in its round. Every task a round submits starts at 0. A
+  `PendingTask` constructed without it is unaffected, but `dataclasses.asdict` and `astuple`, positional matching
+  (`__match_args__`) and equality now include it, so two otherwise equal tasks differ once one has been reclaimed.
+  `release_refused_result(worker_id, task_id)` frees the worker and requeues its task after a refused result that
+  names the task the worker holds, capped at `_MAX_FAST_RECLAIMS` (1) per task per round, and returns the number
+  of tasks requeued (0 when the result names no task or another task, or the task's one reclaim this round is
+  spent). The behavior is R53-F1's entry under Changed.
+
 ### Changed
 
 - **`create_app` switches FastAPI's native telemetry off.** FastAPI 0.142 added OpenTelemetry
@@ -107,6 +118,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     the handshake reads as `0`), and `test_replay_since_returns_exactly_the_tail_after_every_cut_point` now
     expects the two cursors past the newest seq to raise. Against the code before this change, that test, 20 of
     the 23 (the other three are controls) and 131 of the 240 table cases fail.
+
+- **A worker result refused for its attachments frees its worker and requeues its task when it names that task,
+  once per task per round** (R53-F1: the Overtoad's rulings S23-Q1, 2026-12-12, "Keyed + one retry", and S24-Q1,
+  2026-12-13, "Wait, like an unknown id", on the first follow-up of ruling 53 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). Two refusals left the task with its
+  worker until the reassignment sweep (`task_reassignment_timeout`, 120 s by default), so the dispatch after the
+  refusal sent nothing (juniper-ml#2788 pinned that): more than `_MAX_ATTACHMENTS` names, and attachments over
+  `_MAX_TOTAL_BINARY_SIZE`. Each now calls `release_refused_result`. When the result names the task the worker
+  holds, the worker is freed (`tasks_failed` increments) and the task goes to the tail of the queue, so that
+  dispatch hands the worker the next task.
+  - **Keyed.** A refused result that names another task (a late copy of a task the round boundary dropped, a task the
+    sweep took back, another worker's, a finished one) frees nothing. Freeing unconditionally, as the oversize-frame
+    abort does, took back the worker's current task on such a late copy: the worker, which already had that
+    `task_assign`, computed it twice, and with another task queued its genuine result was refused (measured through
+    the `/ws/workers` handler).
+    A refused result that names no task frees nothing either (ruling S24-Q1): it cannot be told from such a late
+    copy, and freeing on it took back the current task the same way (measured after a round end and after a sweep).
+  - **A missing or unknown `task_id` still waits.** `submit_result` does not call the release: a `task_result` with
+    no `task_id` (absent or `null`), or with a `task_id` of no task, is rejected without freeing
+    (`Result for unknown task`), as before, and juniper-ml#2788's pin of that stays as it was. Freeing on an unknown
+    id fails seven existing tests (round-boundary, busy-refusal and unknown-id ones, and
+    `tests/test_t2_worker_coordinator.py`'s unknown-and-duplicate test), for the same reason.
+  - **Capped.** One such reclaim per task per round (`PendingTask.fast_reclaims`, `_MAX_FAST_RECLAIMS` = 1). A second
+    refusal of the same task leaves it with its worker until the sweep, as before. Without the cap a result that is
+    refused every time went back to the same worker after each refusal for as long as the round lasted (200
+    re-dispatches in 200 refused results through the `/ws/workers` handler; the cap allows 1).
+  - **Unchanged.** The per-frame oversize abort, the text-for-bytes abort and a `parse_result` of `None` keep their
+    unconditional requeue, with no key and no cap: no ruling covers them, and a result refused there every time is
+    re-dispatched after each refusal. A duplicate result never frees (`tests/test_duplicate_result_keeps_the_next_task.py`).
+    No Juniper consumer imports the worker pool (juniper-cascor runs its own fork), so no consumer is affected.
+  - **Tests**: `tests/test_refused_result_frees_the_worker.py` (4 cases) replaces two of #2788's three pins of the
+    hold with their inverse (too many names and an over-budget sum, each naming the held task) and pins a next
+    round's own reclaim and frames ignored after a refusal. `tests/test_refused_result_keeps_the_task.py` (30 cases,
+    rewritten) keeps #2788's third pin as it was (no `task_id`, and an unknown one) and adds a result with no
+    `task_id` refused twice and then swept, an attachment refusal that names no task, a falsy `task_id`, a refused
+    result naming a late copy, a finished task and a garbled id, a second refusal waiting for the sweep, another
+    worker's task, and the release called with no id, a falsy id or an unhashable one.
+    `tests/test_release_holds_the_coordinator_lock.py` gains `test_a_refused_results_release_runs_inside_one_section`:
+    the key check, the cap, the count and the release run in one section of the coordinator lock. One-line mutants
+    of the key check, the cap, the count, its per-round reset, the lock and both stream calls are each killed by
+    them. Carried with them: `tests/test_failed_result_frees_the_worker.py` (juniper-ml#2820) and
+    `tests/test_numeric_success_is_a_result.py` (juniper-ml#2825), their docstrings corrected.
 
 ### Fixed
 
@@ -565,13 +618,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Unchanged.** `websocket/worker_stream.py`: the heartbeat's idle guard stays, and the dispatch after a
     result now gets `None` for a worker the registry has busy; juniper-cascor's stream has the same two
     dispatch points. A worker released while it still computes can still be handed one task of the next round
-    before it finishes the dropped one, as under juniper-cascor. A result the stream refuses before it reaches
+    before it finishes the dropped one, as under juniper-cascor. A result the stream refused before it reached
     the coordinator, for naming more than `_MAX_ATTACHMENTS` attachments or for attachments adding up to more
-    than `_MAX_TOTAL_BINARY_SIZE` bytes, does not free the worker, so that dispatch now sends it nothing: the
-    worker and its task wait for the reassignment sweep (`task_reassignment_timeout`, 120 s by default), where
-    before it was handed a second task. So does a result `submit_result` cannot match to the task the worker holds
-    (one with no `task_id`, for instance: `Result for unknown task`). juniper-cascor's manifest-size refusal behaves
-    the same; it has no aggregate-size check.
+    than `_MAX_TOTAL_BINARY_SIZE` bytes, did not free the worker, so that dispatch sent it nothing: the worker and
+    its task waited for the reassignment sweep (`task_reassignment_timeout`, 120 s by default), where before it was
+    handed a second task. R53-F1 (under Changed) now frees the worker in those two cases when the result names
+    the task the worker holds, once per task per round. A result `submit_result` cannot match to the task the
+    worker holds (one with no `task_id`, for instance: `Result for unknown task`) still does not free it, and
+    neither does a refused result that names no task. juniper-cascor's manifest-size refusal does not free the
+    worker; it has no aggregate-size check.
   - **Tests**: `tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests). Four follow
     juniper-cascor's own (the busy refusal, an unknown worker refused without consuming a task, a worker
     that finished its task taking the next, and `cancel_round()` freeing its worker), two pin the release

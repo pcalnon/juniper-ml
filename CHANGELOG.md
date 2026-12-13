@@ -93,6 +93,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
   only through a release, which is the Overtoad's.
 
+- **`docs/REFERENCE.md` follows juniper-service-core's R53-F1 change** (the Overtoad's rulings S23-Q1 and
+  S24-Q1): a worker result refused for its attachments frees the worker and requeues its task when it names the
+  task the worker holds, once per task per round; one that names no task or another task waits for the
+  reassignment sweep, as a result with no `task_id` or an unknown one does. The `/ws/workers` frame table,
+  § Shared Service-Core Contracts, the One task per worker bullet and the row for two `task_assign` frames say so,
+  a troubleshooting row is added, and a new section, "A refused result that names the held task frees its worker
+  once per task per round", carries the detail and the paths it leaves unchanged (the per-frame oversize and
+  text-for-bytes aborts, a parse failure). It also carries juniper-ml#2822's section on an accepted failure and
+  juniper-ml#2827's on an empty round, re-derived against the change, and corrects the three sentences of
+  juniper-ml#2859's section "A queue id with no task is dropped" (landed in juniper-ml#2961) that the change makes
+  false. Reference version 0.6.110.
+
 ### Fixed
 
 - **`tests/test_experiment_stack_script.py` no longer leaves directories and processes behind** (juniper-ml#2947).
