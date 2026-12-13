@@ -26,6 +26,21 @@ one in ``tests/test_juniper_plant_all.py``) are handed nothing but ``setsid`` le
 Enforced by ``tests/test_isolated_stack_script.py`` ``TestForceKill``, which launches each shape
 a real call site hands over; ``util/ad-hoc/2026-09-23_force_kill_mutation_check.py`` kills 5/5
 mutants against it.
+
+``kill_group`` reaches what ``force_kill`` cannot: a process already reparented, such as a stub's
+own ``sleep 60`` after the teardown under test killed the stub (juniper-ml#2947). A launcher started
+with ``start_new_session=True`` leads a new process group, and everything it starts without
+``setsid`` stays in that group however it is reparented, so ``os.killpg`` on the launcher's pid
+reaches exactly those processes. Enforced by ``tests/test_experiment_stack_script.py``
+``TestKillGroup``.
+
+**Never clean up by scanning every process for a marker.** The first draft for #2947,
+``kill_by_env``, SIGKILLed every process of this user whose environment held one entry. A
+mutation run of it disabled its malformed-entry guard while a test handed it ``""``; an
+``environ`` file ends in a NUL, so its last item is empty and that entry matched EVERY process.
+On 2026-12-12 it twice killed the whole desktop session and every Claude Code session on the host.
+The helpers here signal only a pid or a group the caller names, and the values ``kill_group`` must
+refuse are tested through ``group_kill_refusal``, which signals nothing.
 """
 
 from __future__ import annotations
@@ -117,5 +132,76 @@ def force_kill(pid: int) -> None:
             pass
     for _ in range(40):
         if not any(is_running(victim) for victim in victims):
+            return
+        time.sleep(0.05)
+
+
+def ancestor_groups() -> "set[int]":
+    """The process group of this process and of each of its ancestors, up to (not including) pid 1."""
+    groups: "set[int]" = set()
+    seen: "set[int]" = set()
+    current = os.getpid()
+    while current > 1 and current not in seen:
+        seen.add(current)
+        info = proc_stat(current)
+        if info is None:
+            break
+        _state, ppid, pgrp = info
+        groups.add(pgrp)
+        current = ppid
+    return groups
+
+
+def group_kill_refusal(pgid: int) -> "str | None":
+    """Why ``kill_group`` must not signal ``pgid``, or ``None`` when it may.
+
+    A pure check, which signals nothing. That is the point: a test can hand it every value that must
+    never reach ``os.killpg`` -- ``0`` (which ``killpg`` reads as the CALLER's own group), ``1``, a
+    negative id, this process's group or any ancestor's (the runner, its shell, the terminal) --
+    and a regression in it fails that test without killing anything.
+    """
+    if isinstance(pgid, bool) or not isinstance(pgid, int):
+        return f"not a process group id: {pgid!r}"
+    if pgid <= 1:
+        return f"{pgid} names no group a test made (0 is the caller's own group)"
+    if pgid in ancestor_groups():
+        return f"{pgid} is the process group of this process or of one of its ancestors"
+    return None
+
+
+def group_members(pgid: int) -> "list[int]":
+    """The pids still running (not zombies) whose process group is ``pgid``. Read-only."""
+    members = []
+    for entry in Path("/proc").iterdir():
+        if entry.name.isdigit():
+            info = proc_stat(int(entry.name))
+            if info is not None and info[2] == pgid and info[0] not in ("Z", "X"):
+                members.append(int(entry.name))
+    return sorted(members)
+
+
+def kill_group(pgid: int) -> None:
+    """SIGKILL the process group ``pgid``, then wait (bounded) until none of its members runs.
+
+    For a launcher started with ``start_new_session=True``: its pid names the group it leads, and
+    every process it starts without ``setsid`` stays in that group after its parent dies -- the
+    reparented stub children ``force_kill`` cannot follow (juniper-ml#2947). Two properties make it
+    exact. ``os.killpg`` delivers to that group's members and to nothing else, and Linux keeps a
+    group's id reserved while any member lives, so the id cannot name another group until this one
+    is gone (and pids are handed out in sequence, so it is not reused seconds later either).
+
+    The kill is the one ``os.killpg`` call: the member scan only decides when to stop waiting, so no
+    mistake in it can widen what is killed. A ``pgid`` that ``group_kill_refusal`` names raises
+    ``ValueError`` before anything is signaled. A group already gone is a no-op.
+    """
+    reason = group_kill_refusal(pgid)
+    if reason is not None:
+        raise ValueError(f"kill_group refuses {pgid!r}: {reason}")
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except ProcessLookupError:
+        return
+    for _ in range(40):
+        if not group_members(pgid):
             return
         time.sleep(0.05)
