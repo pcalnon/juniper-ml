@@ -45,6 +45,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`tests/test_experiment_stack_script.py` no longer leaves directories and processes behind** (juniper-ml#2947).
+  `TestHealthGateLiveness` left nine temporary directories per run in `TMPDIR`, the primary checkout's `tmp/`, which
+  nothing ages; each test's directory is now removed whatever its outcome. `TestDoUpFailClosedTeardown` left three
+  `sleep 60` stub processes running for up to a minute: the teardown under test kills each stub's bash, and the stub's
+  reparented child escaped `force_kill`. The launcher now runs as the leader of its own process group, and a new
+  `tests/process_cleanup.py` helper, `kill_group`, kills what is left of that group at cleanup; `TestKillGroup` pins it.
+  `util/ad-hoc/2026-12-12_stack_test_leak_census.py` counted 9 directories and 3 processes on `main` and none with the
+  fix, and `util/ad-hoc/2026-12-13_kill_group_mutation_check.py` kills 8 of 8 mutants, each applied to a copy of the
+  tree. The first draft scanned every process for an environment entry; mutation-testing it on 2026-12-12 SIGKILLed
+  every process the user owned, twice. So `kill_group` signals only the group it is handed, and the values it must
+  refuse are tested through a check that signals nothing. REFERENCE 0.6.106.
 - **`docs/REFERENCE.md` gives the recurrence service's `default_ridge` as `gcv`, as it has been since juniper-recurrence
   0.7.0 (2026-10-19)** (juniper-ml#2943). It said the code default was 0.0 and that the E-H suite's base file,
   juniper-recurrence's `conf/experiments/irregular-sine-rff.yaml`, sets `default_ridge: 0.0`; the file has set `gcv`

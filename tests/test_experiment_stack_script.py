@@ -66,6 +66,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -75,7 +76,7 @@ import time
 import unittest
 from pathlib import Path
 
-from tests.process_cleanup import force_kill, is_running
+from tests.process_cleanup import force_kill, group_kill_refusal, is_running, kill_group, proc_stat
 from tests.recurrence_env_fakes import (
     CUDA_BINDINGS_LINE,
     IMPORT_ERROR_LINE,
@@ -621,6 +622,16 @@ class TestHealthGateLiveness(unittest.TestCase):
     #: Instant ``sleep`` keeps the arms fast; ``elapsed`` still advances by 2 per loop.
     _SLEEP_STUB = "#!/usr/bin/env bash\nexit 0\n"
 
+    def _tmpdir(self) -> Path:
+        """A temporary directory removed when the test ends, whatever its outcome (juniper-ml#2947).
+
+        Bare ``tempfile.mkdtemp()`` leaked nine directories per run of this class, and a local
+        ``TMPDIR`` is the primary checkout's ``tmp/``, which nothing ages.
+        """
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return Path(tmp)
+
     def _harness(self, *, timeout: int, pattern: str, log_dir: Path) -> str:
         pattern_arg = f' "{pattern}"' if pattern else ""
         return f"""
@@ -646,8 +657,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         pattern: str,
         timeout: int = 20,
     ) -> "tuple[subprocess.CompletedProcess[str], Path]":
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         stub_bin = root / "path-stubs"
         stub_bin.mkdir(parents=True, exist_ok=True)
         log_dir = root / "logs"
@@ -674,8 +684,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         return "#!/usr/bin/env bash\n" f'echo poll >>"{root}/curl.count"\n' "exit 1\n"
 
     def test_dead_process_fails_fast_instead_of_burning_the_timeout(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         result, gate_root = self._run_gate(
             curl_body=self._counting_curl(root),
             pgrep_body="#!/usr/bin/env bash\nexit 1\n",  # nothing matches: the leg is gone
@@ -693,8 +702,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertTrue((gate_root / "logs").is_dir())
 
     def test_single_transient_miss_does_not_declare_death(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         # pgrep misses on odd calls, hits on even: never two in a row.
         pgrep_body = "#!/usr/bin/env bash\n" f'n=$(cat "{root}/pgrep.n" 2>/dev/null || echo 0)\n' "n=$((n+1))\n" f'echo "$n" >"{root}/pgrep.n"\n' "if (( n % 2 == 1 )); then exit 1; fi\n" "exit 0\n"
         # curl fails 4 times then succeeds: the gate must survive to see it.
@@ -705,8 +713,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertNotIn("process is gone", result.stdout)
 
     def test_slow_boot_with_live_process_still_becomes_healthy(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         curl_body = "#!/usr/bin/env bash\n" f'n=$(cat "{root}/curl.n" 2>/dev/null || echo 0)\n' "n=$((n+1))\n" f'echo "$n" >"{root}/curl.n"\n' "if (( n <= 6 )); then exit 1; fi\n" "exit 0\n"
         result, _ = self._run_gate(
             curl_body=curl_body,
@@ -718,8 +725,7 @@ class TestHealthGateLiveness(unittest.TestCase):
         self.assertNotIn("process is gone", result.stdout)
 
     def test_no_pattern_keeps_timeout_only_behaviour_and_never_probes(self) -> None:
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
+        root = self._tmpdir()
         pgrep_body = "#!/usr/bin/env bash\n" f'echo called >>"{root}/pgrep.calls"\n' "exit 1\n"
         result, _ = self._run_gate(curl_body="#!/usr/bin/env bash\nexit 1\n", pgrep_body=pgrep_body, pattern="", timeout=6)
         self.assertIn("STATUS=1", result.stdout, msg=result.stdout + result.stderr)
@@ -2743,6 +2749,26 @@ class TestActivateCondaOrList(unittest.TestCase):
             self.assertIn("conda activate", result.stdout + result.stderr)
 
 
+def _run_own_group(case: unittest.TestCase, argv: "list[str]", *, env: "dict[str, str]", timeout: float) -> "subprocess.CompletedProcess[str]":
+    """``subprocess.run(argv, capture_output=True, text=True)``, with the launcher leading a new process group.
+
+    The launcher calls no ``setsid``, so every service it ``nohup``s joins that group and stays in it
+    when the teardown under test kills the service's bash: the stubs' own ``sleep 60``, reparented,
+    which ``force_kill`` can no longer follow and which outlived each run of
+    ``TestDoUpFailClosedTeardown`` (juniper-ml#2947). The ``kill_group`` cleanup reaches all of them,
+    whatever the test's outcome, and nothing outside the group: the runner's own group is another one.
+    """
+    proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
+    case.addCleanup(kill_group, proc.pid)
+    try:
+        stdout, stderr = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        raise
+    return subprocess.CompletedProcess(argv, proc.returncode, stdout, stderr)
+
+
 class TestDoUpFailClosedTeardown(unittest.TestCase):
     """``do_up`` must tear a partial run back down when health fails under OR-list.
 
@@ -2803,10 +2829,9 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
                 }
             )
 
-            result = subprocess.run(
+            result = _run_own_group(
+                self,
                 ["/bin/bash", str(SCRIPT_PATH), "--up", "--cascor"],
-                capture_output=True,
-                text=True,
                 env=env,
                 timeout=DO_UP_PARTIAL_TIMEOUT_SECONDS,
             )
@@ -2915,10 +2940,9 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
                 }
             )
 
-            result = subprocess.run(
+            result = _run_own_group(
+                self,
                 ["/bin/bash", str(SCRIPT_PATH), "--up", "--cascor", "--grafana-bridge"],
-                capture_output=True,
-                text=True,
                 env=env,
                 timeout=DO_UP_PARTIAL_TIMEOUT_SECONDS,
             )
@@ -2948,6 +2972,77 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
             finally:
                 for child_pid in child_pids:
                     force_kill(child_pid)
+
+
+class TestKillGroup(unittest.TestCase):
+    """``kill_group`` reaches a reparented process through the group its launcher led (juniper-ml#2947).
+
+    The shape is the one ``TestDoUpFailClosedTeardown`` left behind: a bash that has exited with its
+    ``sleep 60`` still running, so no parent link names the sleep any more -- but the process group
+    the bash led still does.
+
+    Only groups these tests make are ever handed to ``kill_group``. The values it must refuse go to
+    ``group_kill_refusal``, which signals nothing: a refusal test that handed ``kill_group`` itself
+    ``0`` or the runner's group would, the day the check regressed, SIGKILL its own runner. The one
+    refused value ``kill_group`` is handed is a negative id, which ``killpg`` rejects (``EINVAL``)
+    without signaling anything, whatever the check does.
+    """
+
+    def _orphan_group(self) -> "tuple[int, int]":
+        """Start a bash leading a new group that backgrounds ``sleep 60`` and exits; return (group, sleep pid)."""
+        result = subprocess.run(
+            # The sleep's own output goes to /dev/null, or it would hold the pipe open for a minute.
+            ["/bin/bash", "-c", 'sleep 60 >/dev/null 2>&1 & echo "$$ $!"'],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=SCRIPT_TIMEOUT_SECONDS,
+            check=True,
+            start_new_session=True,
+        )
+        group, sleep_pid = (int(field) for field in result.stdout.split())
+        # The safety net is force_kill, by pid: if kill_group regresses, the sleep still goes.
+        self.addCleanup(force_kill, sleep_pid)
+        self.assertTrue(is_running(sleep_pid), "the sleep must outlive its bash, as the stubs' did")
+        info = proc_stat(sleep_pid)
+        self.assertIsNotNone(info)
+        self.assertEqual(info[2], group, "the sleep must keep the group its bash led")
+        return group, sleep_pid
+
+    def test_kills_a_reparented_process_through_its_group(self) -> None:
+        group, sleep_pid = self._orphan_group()
+        kill_group(group)
+        self.assertFalse(is_running(sleep_pid), "kill_group must wait until the group is gone")
+
+    def test_leaves_every_other_group_alone(self) -> None:
+        group, target = self._orphan_group()
+        _other, survivor = self._orphan_group()
+        kill_group(group)
+        self.assertFalse(is_running(target))
+        self.assertTrue(is_running(survivor), f"pid {survivor} is in another group and must be left alone")
+
+    def test_a_group_already_gone_is_a_no_op(self) -> None:
+        group, sleep_pid = self._orphan_group()
+        kill_group(group)
+        kill_group(group)
+        self.assertFalse(is_running(sleep_pid))
+
+    def test_a_group_a_test_made_passes_the_check(self) -> None:
+        group, _sleep_pid = self._orphan_group()
+        self.assertIsNone(group_kill_refusal(group))
+
+    def test_the_check_refuses_every_group_not_a_test_made(self) -> None:
+        # The check alone: nothing here reaches os.killpg.
+        for pgid in (0, 1, -1, -4242, True, "123", None):
+            with self.subTest(pgid=pgid):
+                self.assertIsNotNone(group_kill_refusal(pgid))  # type: ignore[arg-type]
+        self.assertIsNotNone(group_kill_refusal(os.getpgrp()), "the runner's own group")
+        self.assertIsNotNone(group_kill_refusal(os.getpgid(os.getppid())), "the runner's parent's group")
+
+    def test_kill_group_refuses_before_signaling(self) -> None:
+        with self.assertRaises(ValueError):
+            kill_group(-4242)
 
 
 class _LiveUpHarness(unittest.TestCase):

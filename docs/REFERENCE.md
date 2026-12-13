@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.105
+**Version:** 0.6.106
 **Status:** Active
-**Last Updated:** 2026-12-12
+**Last Updated:** 2026-12-13
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -4100,6 +4100,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   recipes env-set by env-set (incl. the APD-DATA-018 pin that `data_up` does **not** set `JUNIPER_DATA_IMPORT_DIR` / `CSV_IMPORT_MAX_BYTES` / `CSV_IMPORT_ALLOW_TRUNCATION` — operators export them; the child inherits), the **F-6** listener-pid rule (no `$!` in any `*_up`; `record_listener_pid` runs after `wait_for_health`; teardown verifies uid + cmdline),
   §7.3 suffix-based `_monitoring$` gateway discovery + the exact socat relay line, the §7.2 target file rendered and parsed as JSON (four labels), and the operator-safety
   invariants (no `JuniperProject.pid`, no canopy, no repo `.env` write, no operator port).
+  - Cleanup (juniper-ml#2947): every test directory is removed whatever the outcome, and `TestDoUpFailClosedTeardown` runs the launcher as the leader of its own process group (`_run_own_group`), so `kill_group` (`tests/process_cleanup.py`) reaches the stubs' `sleep 60` children the teardown under test reparents. `TestKillGroup` pins the helper. Never clean up by scanning every process for a marker: the first draft did, and a mutant of it SIGKILLed every process of the user (the module docstring has the account).
   - Behavioral arms are hermetic: `JUNIPER_EXP_{RUN,LOCK}_ROOT` / `_DEPLOY_DIR` / `_CONDA_DIR` redirect every path into a tempdir and `ss`/`curl`/`docker`/`socat` are PATH
     stubs -- `--dry-run --up` prints all three launch classes with allocated ports expanded while leaving run root/lock root/targets dir non-existent; `allocate_port`
     skips locked and bound ports and fails loudly on an exhausted range; `--down` kills a self-spawned detached child through the **pidfile** path (the stubbed `ss` reports
@@ -10222,6 +10223,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.103 | 2026-12-12 | The local-main carrier (the 40 pull requests of the 2026-12-04/05 Cursor flood's local-main cluster, in one change; the Overtoad's rulings S22-Q7 and S22-Q8 of 2026-12-11 and S23-Q4 of 2026-12-12). § Utility Script Reference's `util/local_main_sync.py` entry: `repair` drops the git location variables, reads the worktree registry instead of `git worktree list` (a `HEAD` symlink naming `main` included; the ref format from `git rev-parse --show-ref-format`; a submodule's main worktree from its git dir), and refuses a rebase of `main`, a holder whose directory is unknown, missing or not that worktree, two holders and a reftable repository, most with a recovery (for a deleted checkout `git worktree remove <path>`, or deleting the registration's admin directory when something is at the path; neither for a moved worktree; never `git worktree prune`); `status`'s first line names the holder; the 40-commit window (#2871) and the guard's hook forms (#2870). Phase 7 of the worktree cleanup says never to prune or remove a moved worktree (#2892, #2894). The Test Suite Reference gains the seven carried suites, and Running every suite lists them: 275, where the count line had said 266 while the list held 268. |
 | 0.6.104 | 2026-12-12 | [Heading anchors](#heading-anchors) follows GitHub's ids (the Overtoad's rulings S22-Q3 and S22-Q6, "Follow GitHub"; the doc-link checker change of `juniper-doc-tools/CHANGELOG.md` [Unreleased]): a repeated heading is `-1`, `-2`; an HTML `id` or `name` is a target; a heading in fenced code, an HTML comment or block, or YAML front matter adds no id; a heading may be indented three spaces, quoted, or underlined (setext); the marker needs a space or a tab; the id is the rendered text, lowercased with its accents kept, every whitespace character but the space deleted, and no hyphen trimmed; a percent-encoded fragment is decoded, a `<...>` destination unwrapped and a title dropped; a fence closes as GitHub's does (a `>` line inside a fence opened outside a quote is code, a closing fence is indented at most three spaces, a backtick fence's first line holds no other backtick), the zero-width joiner and non-joiner stay in an id, a line ends only at a line feed or a carriage return, a link label is at most 1000 bytes, an HTML comment ends where GitHub ends it (a comment block on a line holding `-->`, a comment in a line at its first `-->` or `--!>`), and the scan's work grows linearly with a line. Gains the true parts of juniper-ml#2806, #2809, #2819 and #2824 (Link destinations, Relative images, Anchors into scanned `.rst` and `.txt` files) and a list of where the checker still differs from GitHub; #2813's rules were GitHub's opposite. |
 | 0.6.105 | 2026-12-12 | The recurrence `default_ridge` is `gcv` from app 0.7.0 (juniper-ml#2943): [What an omitted model field becomes](#what-an-omitted-model-field-becomes)'s linear-rung row gave the code default as 0.0, and [E-H suite](#e-h-suite) said the base file sets `default_ridge: 0.0` (`gcv` since juniper-recurrence `5fb7dbf`). The October measurements under the old default stay, each with the app version stated: the replay pair, the E-H listener pitfall, the troubleshooting row, the bare-body pitfall of [Equities Dataset Id Does Not Pin Array Content](#equities-dataset-id-does-not-pin-array-content), and [Recurrence Equities Crossval Instruments](#recurrence-equities-crossval-instruments)' recorded runs and recorded pair. |
+| 0.6.106 | 2026-12-13 | `tests/test_experiment_stack_script.py`'s entry gains its cleanup (juniper-ml#2947): the launcher runs as the leader of its own process group, and `kill_group` in `tests/process_cleanup.py` kills what the teardown under test leaves of it. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10805,6 +10807,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-12
-**Version:** 0.6.105
+**Last Updated:** 2026-12-13
+**Version:** 0.6.106
 **Maintainer:** Paul Calnon
