@@ -1,0 +1,316 @@
+QUESTIONS FOR THE OVERTOAD -- line L5's pre-registration, draft v0.1 (lane L5D, session 9, third run, 2026-12-13)
+Prepared by lane L5D, the drafter, for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the Phase-1 pre-registration v1.4 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 03cfac65...), the plan v0.10 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md,
+sha256 97bf112b...), the L2 note v0.6 (notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md,
+its D4 rulings). The draft these questions belong to: tmp/reeval/l5/prereg_draft/l5_preregistration_DRAFT_v0_1.md, which
+prints each candidate A's text where it marks "{OPEN: Qn}"; TRACEABILITY.md beside it maps every requirement to a rule.
+
+Timing (session 9's decision of 2026-12-12T15:40:23Z): every question below is put to the Overtoad before any SESOI or PES
+value is computed, and each can be answered without any value in view. None reads an L5 result (no L5 run exists). Each is
+post hoc only relative to other lines' results, which it names (PR-0.5's label applies to those): line L0's grades, line
+LD's rulings, line L2's synthetic size checks, line L1's counts (never its values), line L4's comparisons.
+These Q1 to Q22 are this draft's labels: neither the plan's Part 13 questions Q1 to Q7 nor the rulings Q1 to Q6 of
+2026-12-10T22:53:54Z. Cite each as "L5D-Qn" outside this file.
+
+=====================================================================================================================
+GATES AND THE CONFIGURATION SET
+=====================================================================================================================
+
+Q1. Gate G1's "N2 passes" [asked before any value or result is read; post hoc relative to line L0's results]
+Question: The plan's gate G1 requires "N1, N2 and N5 pass". N2 did not pass: the model's float decode_weights(0.0) is not
+exactly the theta' = 0 decoder from d 5 (P3, DEFECT, LOW; "no study prediction uses the decoder": the L0 note, its Part 4
+row P3 and its Part 6 table), while N2's other legs hold. Does G1 open for L5's runs, none of which uses the model's
+decode_weights?
+What it moves: whether any L5 run may start; L5-0.6 (2), L5-10.1 (a), L5-3.3.
+Candidates:
+ A (recommended) Read G1's N2 condition as met for every run that does not use the model's decode_weights, a numbered
+   departure from the plan. Why: the defect sits in a function no L5 benchmark calls (T1.1's analytic decoder is computed
+   from equation (3) in extended precision, independently of the model), the gate's purpose is that "a benchmark on a
+   wrong memory measures nothing" (the plan's Part 4.2), and N2's memory-relevant legs pass. Text: L5-0.6 (2) as the
+   draft prints it.
+ B G1 stays closed until a corrected decode_weights passes N2 (a juniper-recurrence fix, filed under the plan's Q3) or
+   the Overtoad waives the condition by name. Why not first: it blocks every benchmark for a defect none of them touches.
+   Text: "L5-0.6 (2): struck. L5-10.1 (a): G1 opens only when N2 passes for the model as run, or by the Overtoad's
+   waiver, logged."
+
+Q2. The configuration set, and line LD's PR-4.6 re-selection [before any value or result; post hoc relative to LD's
+rulings]
+Question: T1.2 and the factorial use the study's carried rows (a), (c), (d), `returns_min` at linear ridge 1,000 and the
+volatility readout. PR-4.6's re-selection of the carried rows on LD's ruled columns (about 2 CPU hours, owed since LD's
+landing, after the orchestrator's re-extraction of the SEC cache, whose trust ended 2026-12-10T13:14:52Z) has not run.
+Does L5 fix its configuration set now, or wait for the re-selection?
+What it moves: L5-4.2 (e), L5-10.2, L5-10.3; whether this pre-registration can be pushed before LD's run.
+Candidates:
+ A (recommended) Fix the set now; the re-selection runs before any T1.2 run on LD's ruled columns, and a row it ranks first
+   that is not in the set is added to T1.2 and the factorial before any of their results is read, as a logged deviation
+   that is not post hoc. Why: lane R's bounded re-run of D's top 8 found the order unchanged (row (a) ahead by 1.34e-5:
+   the LD note), so an addition is unlikely, and no L5 result is read before it. Text: L5-4.2 (e) as printed.
+ B The pre-registration is not pushed until the re-selection has run and its row(s) are entered. Why not first: it
+   serializes L5 behind the SEC re-extraction for an outcome that only adds a configuration. Text: "L5-4.2 (e): this
+   file is pushed after line LD's PR-4.6 re-selection; its first-ranked row is a configuration of (a) to (c)."
+
+Q3. U1's declared look-back [before any value or result]
+Question: PR-1.3 has U1's claim read "at the look-back L5's pre-registration declares (both look-backs enter the family if
+both are tried)". Which?
+What it moves: L5-7.8, L5-8.2; U1's Holm family size (8 or 16 per configuration).
+Candidates:
+ A (recommended) Both look-backs, both in the family (16 members per configuration). Why: declaring one would be a choice
+   no document anchors, and the study's evidence that might favor one (its F.2 on theta's plateau) is a volatility result
+   on the same data. Text: L5-7.8 as printed.
+ B Look-back 64 alone (8 members). Why not first: more power per claim, but a choice of look-back made after the study's
+   results were read. Text: "L5-7.8: U1's declared look-back is 64; look-back 32 is reported beside and enters no family."
+
+Q4. Which configurations are re-fitted at horizons 2 to 63 (T3.5, the use-case verdicts at h > 1, T1.2's block G)
+[before any value or result]
+Question: PR-1.3's use cases run at every horizon, and every absence claim at h needs T1.2's floor at h. Which LMU
+configurations and datasets does L5 re-fit to y_h at h 2 to 63?
+What it moves: L5-4.7 G, L5-7.5, L5-9.4 (a); the largest single item in BUDGET.md after block A.
+Candidates:
+ A (recommended) Block A's five configurations on the eight confirmation datasets, and the pooled design's
+   configurations (Q18), in-span structure only; D's datasets are not re-fitted at h > 1 (E4's presence at h > 1 is then
+   read on C and the pooled design only). Why: the replication rule reads C1 to C3, the pooled design separates E4 from
+   E5, and D at h > 1 would add selection without confirmation. Text: L5-4.7 G as printed.
+ B Every block-A configuration on all twenty datasets at every h. Why not first: about twice block G's cost (283
+   against 140 CPU hours at the upper count: BUDGET.md) for development cells no verdict reads. Text: "L5-4.7 G: block A's configurations x the twenty datasets x
+   the in-span structure, at h 2 to 63."
+
+=====================================================================================================================
+TESTS, ROUTES AND THEIR SIZES
+=====================================================================================================================
+
+Q5. The fallback when a route fails L5's calibration (the L2 note's D4.8 item 2) [before any value or result; post hoc
+relative to line L2's size checks]
+Question: When a comparison's route fails PR-3.8's calibration on L5's own configuration, what does L5 do? And how is D4.8
+item 2's "as U1's is" read, now that P1 is ruled (U1's verdict uses the amended statistic, which passed its size check)?
+What it moves: L5-1.8; every verdict whose route fails a calibration.
+Candidates:
+ A (recommended) Line L2's recommendation: for routes this file chooses, try PR-1.2e's other admitted routes in a fixed
+   order (R1; fixed-b at b near 0.5; at b = 1; PR-3.1's bootstrap) and report on the first that passes, a logged
+   deviation; where none passes, report the verdict on the ruled route with the measured size beside it; for U1's and
+   U2's verdicts (routes fixed by PR-1.3) never switch, report the size beside. "As U1's is" reads "as PR-1.3 displays
+   v1.0's U1 statistic beside U1's verdict with its measured size". Text: L5-1.8 as printed.
+ B Never switch any route: every verdict stays on its ruled route with its measured size beside it. Why not first: it
+   keeps a route the calibration shows to be wrong where an admitted one passes. Text: "L5-1.8: a route that fails its
+   calibration is kept; the verdict is reported with its measured size beside it, and the other admitted routes'
+   outcomes beside that."
+
+Q6. "Evaluated": the ratio of the two U1 statistics' standard errors (P1; the four records' section 6) [before any value
+or result]
+Question: The ruling on P1 has the ratio of the amended statistic's standard error to v1.0's "evaluated and displayed at
+every horizon". Does "evaluated" mean an interval or a test?
+What it moves: L5-1.5 (b); what is displayed beside U1's verdict. Decides nothing either way.
+Candidates:
+ A (recommended) An interval: the ratio with its 95% stationary-bootstrap percentile interval (PR-3.1's b, B 2,000) at
+   every horizon, deciding nothing. Why: the note asks to "evaluate and display" a signal of interest ("error
+   differences over longer horizons"), which an interval shows without adding a decision. Text: "L5-1.5 (b): the ratio
+   is evaluated as a 95% stationary-bootstrap interval (b by PR-3.1, B 2,000) and displayed at every horizon; it decides
+   nothing."
+ B A test: a one-sided test of the ratio against 1 at alpha 0.05 at every horizon, reported, deciding nothing. Why not
+   first: a test of a quantity line L2 already measured above 1 at h >= 10 (1.11 to 1.73) adds little. Text: "L5-1.5
+   (b): the ratio is tested against 1 (one-sided, alpha 0.05, stationary bootstrap) at every horizon and displayed; it
+   decides nothing."
+
+Q7. "Measured size": line L2's synthetic figure or L5's own (finding V11-1) [before any value or result]
+Question: Beside U1's verdict (v1.0's statistic) and every U2 verdict (the method-level test), PR-1.3 displays a
+"measured size". Line L2's synthetic figures (Tables 10 and 11 of l2/size_tables.md), or a size L5 measures on its own
+configurations?
+What it moves: L5-1.5 (a), (b); what is displayed. Decides nothing.
+Candidates:
+ A (recommended) L5's own, from L5-1.7's calibration on each configuration's centered series, with line L2's synthetic
+   figure displayed beside it. Why: PR-3.8 already requires the calibration on L5's own configurations, which can be more
+   persistent or heavier-tailed than line L2's designs (the L2 note's D4.9). Text: "L5-1.5: each measured size displayed
+   beside a verdict is L5's own, from L5-1.7 on that configuration, with line L2's synthetic figure beside it."
+ B Line L2's synthetic figure alone. Why not first: it is not a property of the configuration the verdict is about.
+   Text: "L5-1.5: the measured size displayed is line L2's (Tables 10 and 11 of l2/size_tables.md)."
+
+Q8. PR-3.1's bootstrap (the L2 note's D4.8 item 14: "it needs a later ruling") [before any value or result; post hoc
+relative to line L2's size checks]
+Question: PR-3.1's stationary bootstrap gives every share's interval and decides U3's threshold, yet line L2 measured it
+oversized: 0.080 (h 1) to 0.152 (h 63) on U2's forecast-level series, and 0.056 (h 1) to 0.101 at U3's boundary. L5 cannot
+change a Phase-1 rule. Keep it, with its own measured size beside every verdict it decides, or amend the Phase-1 file?
+What it moves: L5-1.16; every share verdict and every U3 verdict.
+Candidates:
+ A (recommended) Keep PR-3.1 as written; each interval it gives carries its measured size from L5's calibration on that
+   cell (at b and 2b), and a verdict whose bootstrap fails that calibration is reported with its size beside it and named
+   size-distorted wherever S cites it. Why: no admitted alternative has been sized for the share contrasts, and a post hoc
+   change of the share machinery before any L5 result is still a change made after line L2's sizes were read. Text:
+   L5-1.16 as printed.
+ B Amend the Phase-1 file (a new version, post hoc) before L5's push: U3's threshold on Bartlett weights at L_A with
+   fixed-b critical values (0.038 to 0.052 at U3's boundary: the L2 note's D4.3), and the share intervals on a route the
+   Overtoad names. Why not first: it reopens the Phase-1 file and needs its own size check for the share contrasts.
+   Text: "PR-3.1 and PR-1.3 (U3), amended in v1.x: [the Overtoad's route]."
+
+=====================================================================================================================
+THE VALUES (no value is computed before these are ruled)
+=====================================================================================================================
+
+Q9. C3-16: which value an own-ticker PES takes for an effect whose mapped R2 is the cross-sectionally demeaned target's
+[before any value or result; post hoc relative to line L1's counts only]
+Question: For such an effect (Wong et al.'s and Wolff and Echterling's among them), does the own-ticker median take the
+value as mapped, or that value multiplied by the target's idiosyncratic share (PR-2.3's multiplier)? The values lane
+computes both; both enter T1.2's levels where positive, so the ruling changes no run.
+What it moves: L5-2.6; which reading is PES and which is reported beside it.
+Candidates:
+ A (recommended) Multiplied. Why: the own-ticker kind's floor is T1.2's single-ticker arm on raw returns (PR-2.2), and
+   PR-2.3 multiplies a cross-sectionally demeaned R2 by the idiosyncratic share before it meets a raw-return SESOI; the
+   same unit for the same comparison. Text: L5-2.6 as printed.
+ B As mapped. Why not first: it sets an R2 of a demeaned target beside a raw-return floor. Text: "L5-2.6: the own-ticker
+   median takes the value as mapped; the multiplied reading is reported beside it."
+
+Q10. When NF_h and q (U3's noise floor and scale) are computed [before any value or result]
+Question: PR-2.1 records SESOI values, U3's q among them, "before any T1.2 result is read", and NF_h's values before any U3
+result. q needs HAR's and GARCH(1,1)'s forecasts on the study's eval rows (baselines, not a model under test). Does the
+values lane compute NF_h and q before the push, or does L5's first U3 script compute them after it, by a new version?
+What it moves: L5-2.4; the values lane's scope and environment (arch).
+Candidates:
+ A (recommended) The values lane computes both before the push. Why: it meets PR-2.1's timing literally, and the
+   baselines' fits read no model under test. Text: L5-2.4 (b) as printed.
+ B NF_h by the values lane; q by L5's first U3 script after the push, entered by a new version of this file before any
+   T1.2 or U3 result is read. Why not first: a planned amendment where none is needed. Text: "L5-2.4 (b): q is computed
+   after the push, before any T1.2 or U3 result, and entered by a new version (L5-0.4)."
+
+=====================================================================================================================
+THE PARAMETERS OF E2, E3, E6 AND E7 (PR-3.8 leaves them to L5)
+=====================================================================================================================
+
+Q11. E7: the predictor, alpha, drift size, horizons, aggregation, the rolling window's length and the share's margin
+[before any value or result]
+Question: Fix E7's parameters (the plan's E7 row; the L2 note's D4.8 item 5).
+What it moves: L5-7.1, L5-9.5.
+Candidates:
+ A (recommended) Predictor: the one-session lagged own return (T3.1's AR(1) regressor; line L2's Table 9 stand-in).
+   alpha 0.05. Drift: 0.3 in the standardized coefficient (the plan's design-review probe). Horizon h 1 decides, h 2 to
+   63 reported beside (line L2 size-checked h 1 to 5 only). Aggregation: SUPPORTED on at least two of C1 to C3 at one
+   look-back (the study's replication rule), each dataset's verdict reported. Rolling window: fold 0's training length,
+   so that fold 0 is identical under both windows. Share margin: m_u (U2 at h). Why: each value has a documented anchor
+   and none needs a result. Text: "L5-9.5: E7's predictor is the one-session lagged own return; alpha 0.05; drift 0.3
+   standardized; h 1 decides; replicated on two of C1 to C3 at one look-back; the rolling window has fold 0's training
+   length; the share's margin is m_u at SESOI_U2,h."
+ B As A, with `returns_min`'s linear-ridge-1,000 forecast as the predictor (the plan's own example). Why not first: a
+   fitted forecast's per-fold slope mixes the drift E7 asks about with the expanding fit's estimation noise. Text: as A,
+   the predictor replaced.
+
+Q12. E2: the margins and tolerances, and K1's precision [before any value or result]
+Question: Fix (i) e_E2, T2.1's margin; (ii) E2's share margin on the volatility target; (iii) C5's rung (3) convergence
+tolerance and the K1 identity check's tolerance; (iv) T2.2's margin; (v) K1's training dtype.
+What it moves: L5-6.1 (b), L5-6.3, L5-6.4, L5-6.5, L5-6.6.
+Candidates:
+ A (recommended) (i) 0.005 NRMSE (the parallel-LMU paper's Table 3 gap between the trained LMU, 0.049, and the
+   frozen-memory layer, 0.044); (ii) m_U3 = delta_3 q (PR-2.1's volatility margin); (iii) rung (3)'s ridge objective
+   within 1e-6 relative of (2)'s optimum and its predictions within 1e-4 relative; the identity check within 1e-6
+   relative in float64; (iv) 1.34 percentage points (98.49% against 97.15%, the parallel-LMU paper); (v) float32 for
+   training (the paper's regime), float64 for the identity check. Why: each margin is a published architecture gap on the
+   same task, the smallest difference the literature itself treats as meaningful between LMU variants. Text: as printed
+   at L5-6.1 to L5-6.6.
+ B (i) 10% of K1's published 0.0487 (0.0049); (iv) 1 percentage point; (v) float64 throughout (line L4's build), the rest
+   as A. Why not first: (i) is nearly A's; float64 training departs from the published regime and is slower. Text: as A
+   with these values.
+
+Q13. E3's presence margin [before any value or result]
+Question: The plan's E3 row needs a margin for "moves an A.6 outcome or cv_r2 beyond its margin".
+What it moves: L5-9.3 (a).
+Candidates:
+ A (recommended) PR-6.5 (c)'s margin, max(0.005, 0.1 |statistic as run|), the arc's ratified "material change" for a
+   cv_r2 or pooled R2 (on volatility targets, theta's change by the same rule). Why: already ratified for the same
+   statistics in the same arc. Text: "L5-9.3 (a): the margin is max(0.005, 0.1 |as-run value|) (PR-6.5 (c))."
+ B m_u of the cell (U2 at h on returns; m_U3 on volatility). Why not first: on volatility targets m_U3 is tied to U3's
+   baselines rather than to the contrast E3 asks about. Text: "L5-9.3 (a): the margin is the cell's m_u."
+
+Q14. The interval of a floor, of E4's comparison and of E6's ratio (the L2 note's D4.8 item 6) [before any value or
+result]
+What it moves: L5-4.8, L5-9.4 (a), L5-9.6 (a).
+Candidates:
+ A (recommended) Line L2's recommendation: resample T1.2's repetitions within each level, independently for the fitted
+   model and the shrunk oracle, refit both probits, B 2,000 percentile interval; coverage checked on synthetic power
+   curves with true ratios 2 and 1.25 before any T1.2 result. Text: L5-4.8 as printed.
+ B A delta-method interval from the probits' fitted covariance. Why not first: the ratio of two 80% points is far from
+   normal at the study's floors; no coverage check is proposed. Text: "L5-4.8: delta-method intervals from each probit's
+   covariance."
+
+Q15. T3.3's and T3.5's statistics, and the lag set for L5's other per-date tests (the L2 note's D4.8 item 7) [before any
+value or result]
+What it moves: L5-1.5 (e), L5-7.3, L5-7.5.
+Candidates:
+ A (recommended) Line L2's recommendation: each a Diebold-Mariano-type test on its own per-date loss differential (one
+   minus the rank IC's per-date contribution; the 0-1 loss against the majority class) on the U2 route of its horizon,
+   with L5's calibration on its own differential; at h 1 the verdict at the most conservative of Bartlett 2 lags with
+   fixed-b critical values, lag 7 and lag 15 (the plan's "several lags" option). Text: L5-1.5 (e), L5-7.3 and L5-7.5 as
+   printed.
+ B The U2 route alone at every horizon (no lag set at h 1). Why not first: it departs from the plan's Part 10 lag-rule
+   options at h 1 for tests PR-1.3 does not govern, a numbered departure L5-0.6 would need. Text: "L5-1.5 (e): every
+   other test takes U2's route at its horizon (a departure from the plan's Part 10, L5-0.6 (3))."
+
+Q16. Known-outcome tolerances: T1.1's factor, T1.4's tolerance, K1's reproduction factor (T2.1) [before any value or
+result]
+What it moves: L5-3.4, L5-5.7, L5-6.2; E1's presence through PR-6.4.
+Candidates:
+ A (recommended) T1.1: 1.25 (C4's factor). T1.4: relative 1e-6 for closed-form readouts, 5% for Adam-trained ones. K1:
+   within a factor 1.25 of 0.0487 (and of the recall values). Why: 1.25 is the arc's ratified calibration factor for this
+   task family (the L4 note's Part 6), and T1.4's split follows what is deterministic. Text: as printed.
+ B T1.1: 1.10; T1.4: 1% for every row; K1: 1.5 (one unseeded run of K0's code is a weak reference). Why not first: tighter
+   T1.1 and T1.4 risk declaring E1 present on a pipeline difference. Text: as A with these values.
+
+=====================================================================================================================
+DESIGN SCOPE AND BUDGET
+=====================================================================================================================
+
+Q17. C4's held-out partitions in T1.2 [before any value or result]
+Question: T1.2 runs on the twenty datasets' cross-validation folds. Run it on C4's twelve 176-date held-out partitions too?
+What it moves: L5-4.1; U5's verdict on C4.
+Candidates:
+ A (recommended) No: U5 on C4 is reported NOT MEASURABLE (floor unmeasured; PR-1.3's U5 row), and no other verdict reads a
+   floor there. Why: a 176-date partition's floor is far above every SESOI (the study's oracle needs R2 0.006 to 0.025 on
+   about 1,265 dates), so the run would only confirm NOT MEASURABLE. Text: L5-4.1 as printed.
+ B Yes, the in-span structure for block A's configurations. Why not first: cost (BUDGET.md) for a foreseeable outcome.
+   Text: "L5-4.1: T1.2 also runs on C4's partitions (in span, block A's configurations)."
+
+Q18. The pooled design's LMU configurations [before any value or result]
+Question: Its inputs must be scale-free (the plan). Which LMU configurations run there (T1.2's block P, E4's share)?
+What it moves: L5-4.2 (d), L5-7.9 (b), L5-9.4 (b).
+Candidates:
+ A (recommended) `returns_min` at linear ridge 1,000 and the volatility readout on returns: both scale-free and reading
+   none of LD's affected columns. Why: no column surgery across the pool (megacap5 2015-2022's three columns are
+   EXCLUDED). Text: L5-7.9 (b) as printed.
+ B A, plus the carried rows' readouts on `logrel` with total_shares, market_cap and days_since_report dropped for all
+   twenty tickers. Why not first: a new input set defined for this pool alone. Text: "L5-7.9 (b): ... plus rows (a), (c)
+   and (d)'s readouts on `logrel` without those three columns."
+
+Q19. The pooled design's replication route (PR-1.3: declared in L5's pre-registration before any pooled result) [before
+any value or result]
+What it moves: L5-7.9 (d); every claim developed on the pooled design.
+Candidates:
+ A (recommended) Route (ii): both C3 universes over C3's rows after 2023-12-27, the only rows new to every D dataset (the
+   study's A.4). Why: route (i) holds megacap5's and sector5's C4 partitions, which the study read for its carried rows,
+   a re-reading (PR-1.3, PR-1.4). Text: L5-7.9 (d) as printed.
+ B Route (i): the members' held-out test partitions ending 2021-12-29, read once. Why not first: partly a second reading.
+   Text: "L5-7.9 (d): route (i), the pooled design's members' held-out test partitions, read once."
+
+Q20. C5 (ii)'s study dataset and targets [before any value or result]
+What it moves: L5-6.4 (b), L5-6.5 (E2's share).
+Candidates:
+ A (recommended) sector5 2015-2022 at look-back 64 (every column USABLE: no LD correction), on y and |y|. Text: as
+   printed.
+ B aapl 2015-2022 at look-back 64 (lane D-B's probe dataset; one ticker, cheaper; columns CORRECTED). Text: "L5-6.4 (b):
+   aapl 2015-2022, look-back 64, on LD's corrected columns, targets y and |y|."
+
+Q21. The CPU cap, the order of cuts and T2.1's seed cap [before any value or result]
+What it moves: L5-10.5, L5-6.1 (e); which blocks run if the budget binds.
+Candidates:
+ A (recommended) The cap is BUDGET.md's total for this design; blocks are cut whole from the end of L5-4.7's order (G, B,
+   F, E) before any of their results is read; A, C, D and P are never cut; T2.1's seeds stop at 10. Text: L5-10.5 as
+   printed.
+ B A lower cap, the Overtoad's figure, with the same cut order. Text: "L5-10.5: the cap is [N] CPU hours."
+
+Q22. The use-case Holm families (the L2 note's D4.8 item 1) [before any value or result]
+Question: Is a Holm family one configuration's claims (over horizons and look-backs, as PR-1.3 states U1's), or one use
+case's claims across every configuration?
+What it moves: L5-8.2; every U1, U2 and U3 claim of skill.
+Candidates:
+ A (recommended) One family per (model, configuration, use case), over the grid's horizons at each tried look-back; the
+   number of configurations claimed reported beside every claim. Why: PR-1.3's own wording for U1 and U3, extended to U2.
+   Text: L5-8.2 as printed.
+ B One family per use case across every pre-registered configuration, horizon and look-back. Why not first: stricter
+   than PR-1.3's wording; with block A's five configurations it holds up to 80 members. Text: "L5-8.2: one Holm family
+   per use case, holding every pre-registered (configuration, horizon, look-back)."
