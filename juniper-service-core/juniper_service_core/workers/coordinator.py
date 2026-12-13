@@ -58,6 +58,13 @@ logger = logging.getLogger("juniper_service_core.workers.coordinator")
 #: Small enough to be responsive, large enough to be cheap. (cascor ISSUE-319 defect #3.)
 _RESULT_COLLECTION_POLL_INTERVAL = 1.0
 
+#: How many times one task may be freed and requeued in a round after a refused result
+#: (:meth:`WorkerCoordinator.release_refused_result`). A result that is refused every time -- one that
+#: always declares too many attachments, say -- would otherwise go back to the same worker the moment
+#: it is refused, for as long as the round lasts. Past the cap the worker keeps the task until the
+#: reassignment sweep frees it, as every such refusal did before (R53-F1, ruling S23-Q1).
+_MAX_FAST_RECLAIMS = 1
+
 
 @dataclass
 class PendingTask:
@@ -66,6 +73,11 @@ class PendingTask:
     ``payload`` is opaque: the coordinator never inspects it. The injected
     :meth:`WorkerTaskProtocol.build_assignment` knows how to wire-encode it -- cascor packs the
     candidate config + shared training tensors here, a JSON-only worker packs a plain dict.
+
+    ``fast_reclaims`` counts the times this task was freed and requeued after a refused result
+    (:meth:`WorkerCoordinator.release_refused_result`). Every task a round submits starts at 0, so the
+    count is per task per round. Once it reaches ``_MAX_FAST_RECLAIMS`` (1), a refused result leaves
+    the task with its worker until the reassignment sweep.
     """
 
     task_id: str
@@ -74,6 +86,7 @@ class PendingTask:
     assigned_worker_id: str | None = None
     dispatched_at: float = field(default_factory=time.time)
     completed: bool = False
+    fast_reclaims: int = 0
 
 
 @dataclass
@@ -311,6 +324,9 @@ class WorkerCoordinator:
           is still connected, so ``free_worker=True`` clears ``active_task_id`` and the
           handler's post-result ``_try_dispatch_task`` can redispatch.
 
+        :meth:`release_refused_result` runs the same locked body for a refused result, after its key
+        check and its once-per-round cap.
+
         Idempotent: a second call after the assignment is already cleared is a no-op and
         does not duplicate the unassigned queue entry.
 
@@ -333,6 +349,54 @@ class WorkerCoordinator:
         if free_worker:
             self._registry.complete_task(worker_id, success=False)
         return requeued
+
+    def release_refused_result(self, worker_id: str, task_id: Any) -> int:
+        """Free ``worker_id`` and requeue its task after its result was refused, once per task per round.
+
+        The ``/ws/workers`` stream calls this when it refuses a ``task_result`` before :meth:`submit_result`
+        (more than ``_MAX_ATTACHMENTS`` names, or attachments over the total size budget). ``task_id`` is
+        the id the refused result names, ``None`` when it names none. The release is keyed on it:
+
+        * It names the task this worker holds: the worker is freed (``complete_task(..., success=False)``)
+          and the task goes to the tail of the queue, so the dispatch that follows can hand the worker the
+          next task.
+        * It names no task, or any other task -- a late copy of a task the round boundary dropped, a task
+          the reassignment sweep took back, another worker's task, a finished one -- or the worker holds
+          nothing: nothing changes. Freeing there would take back the task the worker holds now, whose
+          ``task_assign`` it already has: it would compute that task twice, and its genuine result for it
+          could be refused. A result that names no task cannot be told from such a late copy, so it waits
+          for the sweep, as an unknown id does (ruling S24-Q1).
+        * The task was freed this way once already this round (``PendingTask.fast_reclaims`` has
+          reached ``_MAX_FAST_RECLAIMS``): nothing changes, and the worker keeps the task until the
+          reassignment sweep (``task_reassignment_timeout``). A result that is refused every time is
+          retried once at once, then at the sweep's pace.
+
+        A worker left on its task this way is freed by the sweep, a new round or :meth:`cancel_round`,
+        whichever comes first. :meth:`submit_result` does not call this: a result it cannot match to a
+        task (no ``task_id``, or an id of no task) is rejected, and the worker keeps its task. The per-frame
+        oversize and text-for-bytes aborts keep their unconditional :meth:`release_worker_tasks`, and a
+        result :meth:`WorkerTaskProtocol.parse_result` rejects keeps its own requeue in
+        :meth:`submit_result`; neither is keyed or capped.
+
+        Returns:
+            The number of tasks requeued (0 when nothing changed).
+        """
+        with self._lock:
+            return self._release_refused_result_locked(worker_id, task_id)
+
+    def _release_refused_result_locked(self, worker_id: str, task_id: Any) -> int:
+        held = [task for task in self._pending_tasks.values() if task.assigned_worker_id == worker_id and not task.completed]
+        # Compare by equality, never by hashing: ``task_id`` is whatever the worker sent. ``None`` (no id)
+        # equals no task's id, so a result that names none frees nothing (ruling S24-Q1).
+        if not any(task.task_id == task_id for task in held):
+            logger.info("Refused result from worker %s names no task it holds -- nothing is released", worker_id)
+            return 0
+        if any(task.fast_reclaims >= _MAX_FAST_RECLAIMS for task in held):
+            logger.warning("Task %s refused again from worker %s -- it stays assigned until the reassignment sweep", held[0].task_id, worker_id)
+            return 0
+        for task in held:
+            task.fast_reclaims += 1
+        return self._release_worker_tasks_locked(worker_id, free_worker=True)
 
     def submit_tasks(self, round_id: str, payloads: list[Any]) -> list[str]:
         """Submit a batch of opaque task payloads for the current round.
@@ -429,6 +493,12 @@ class WorkerCoordinator:
         Generic envelope handling (``task_id`` lookup, duplicate detection, round bookkeeping) is
         done here; the cascade-specific validation + result construction is delegated to
         :meth:`WorkerTaskProtocol.parse_result`.
+
+        A result that names no ``task_id`` (absent or ``null``), or a ``task_id`` that matches no task --
+        a garbled id, or a late copy of a task the round boundary dropped, which looks the same -- is
+        rejected without freeing the worker: freeing there would take back the task the worker holds
+        now. The worker keeps it until the reassignment sweep, a new round or :meth:`cancel_round`
+        frees it (R53-F1, ruling S24-Q1).
         """
         task_id = msg.get("task_id")
 

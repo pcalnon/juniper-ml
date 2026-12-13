@@ -1,23 +1,27 @@
-"""A refused result leaves the worker holding its task, and the dispatch after it sends nothing.
+"""A refused result that does not name the task its worker holds leaves that task where it is.
 
-juniper-ml#2773 (flood-4 ruling 53) made ``get_next_assignment`` refuse a worker the registry
-already has busy. Three refusals return without ``release_worker_tasks``, so that dispatch sends
-nothing and the task stays assigned until the reassignment sweep (120 s by default):
+juniper-ml#2773 (flood-4 ruling 53) made ``get_next_assignment`` refuse a worker the registry has busy,
+so a refused result that leaves the worker on its task is followed by a dispatch that sends nothing.
+R53-F1 (rulings S23-Q1 and S24-Q1) frees the worker and requeues its task when the stream refuses its
+result (more than ``_MAX_ATTACHMENTS`` names, or attachments over ``_MAX_TOTAL_BINARY_SIZE``), but only
+when the result names the task the worker holds, and only once per task per round
+(``tests/test_refused_result_frees_the_worker.py``). These refusals still leave the task with its
+worker until the reassignment sweep (120 s by default):
 
-* more than ``_MAX_ATTACHMENTS`` names, before any binary frame is read;
-* attachments whose lengths sum to more than ``_MAX_TOTAL_BINARY_SIZE``;
-* a result ``submit_result`` cannot match to a task (no ``task_id``, or a ``task_id`` of no task).
+* a result ``submit_result`` cannot match to a task: no ``task_id`` (absent or ``null``), or a
+  ``task_id`` of no task (``Result for unknown task``). juniper-ml#2788 pinned both, and its pin is
+  unchanged;
+* a result the stream refuses that names no task: no ``task_id``, or a falsy one (``""``, ``0``,
+  ``false``). Ruling S24-Q1: such a result cannot be told from a late copy, so it waits for the sweep,
+  as an unknown id does;
+* a refused result that names another task (a late copy, a task this round already finished, a garbled
+  id) while the worker holds its current one: freeing there would take back the task the worker already
+  has, so it would compute that task twice, and its genuine result for it could be refused;
+* a second refusal of the same task in one round: past ``_MAX_FAST_RECLAIMS`` the worker keeps it until
+  the sweep, so a result that is refused every time is not handed straight back again and again.
 
-``tests/test_worker_stream_edges.py`` and ``tests/test_attachment_budget_exact.py`` call
-``_handle_task_result`` on its own. They pin the error text and that nothing is submitted. They
-never run the handler's following ``_try_dispatch_task``, and they never assert that the worker
-still holds the task. A second task is waiting here, so copying the oversize-frame reclaim
-(``release_worker_tasks(..., free_worker=True)``, which those suites require when one frame is too
-large or a text frame arrives where bytes were expected) onto either return would hand that task
-over and still pass them. Freeing the worker when the result matches no task would do the same.
-
-The snapshot runs on the receive after that dispatch, before the handler's ``finally`` requeues
-the task because the socket closed.
+The snapshots run on the receive after each refusal's dispatch, before the handler's ``finally``
+requeues the task because the socket closed.
 """
 
 from __future__ import annotations
@@ -33,6 +37,16 @@ from fastapi import WebSocketDisconnect
 from juniper_service_core.websocket import attach_worker_pool, worker_stream_handler
 from juniper_service_core.websocket import worker_stream as worker_stream_module
 from juniper_service_core.workers import ParsedResult, WorkerCoordinator, WorkerRegistry
+
+TOO_MANY = [f"t{i}" for i in range(worker_stream_module._MAX_ATTACHMENTS + 1)]
+REFUSAL_ERRORS = {"too_many": "Too many binary attachments", "over_budget": "Binary attachments exceed total size limit"}
+
+
+@pytest.fixture(autouse=True)
+def _small_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each frame fits a per-frame cap of 100 bytes; two 6-byte frames cross a total budget of 10."""
+    monkeypatch.setattr(worker_stream_module, "_MAX_BINARY_SIZE", 100)
+    monkeypatch.setattr(worker_stream_module, "_MAX_TOTAL_BINARY_SIZE", 10)
 
 
 class _AttachmentProtocol:
@@ -51,9 +65,10 @@ class _AttachmentProtocol:
 
 
 class _ScriptedSocket:
-    """Frames in order. A callable runs when the handler next receives, then the script continues.
+    """Frames in order. A callable step runs when the handler next receives.
 
-    The callable is the observation point between the post-result dispatch and the disconnect.
+    It returns the frame to deliver, or ``None`` to go on to the next step. The end of the script is a
+    disconnect.
     """
 
     def __init__(self, app: SimpleNamespace, script: list) -> None:
@@ -79,8 +94,9 @@ class _ScriptedSocket:
         while self._script:
             step = self._script.popleft()
             if callable(step):
-                step()
-                continue
+                step = step()
+                if step is None:
+                    continue
             return step
         raise WebSocketDisconnect(1000)
 
@@ -92,8 +108,7 @@ class _ScriptedSocket:
     async def receive(self) -> dict:
         kind, payload = self._pop()
         if kind == "text":
-            text = payload if isinstance(payload, str) else json.dumps(payload)
-            return {"text": text}
+            return {"text": payload if isinstance(payload, str) else json.dumps(payload)}
         return {"bytes": payload}
 
 
@@ -144,43 +159,62 @@ def _assert_still_holds_the_first_task(sent: list[dict], seen: dict, first: str,
     assert seen["completed_count"] == 0
 
 
-@pytest.mark.asyncio
-async def test_too_many_attachments_keeps_the_task_and_sends_nothing_more() -> None:
-    """A declaration past the shipped ``_MAX_ATTACHMENTS`` is refused, and the sibling stays queued."""
-    names = [f"t{i}" for i in range(worker_stream_module._MAX_ATTACHMENTS + 1)]
+class _Pool:
+    """One registry and coordinator, a first round, and snapshots taken between frames."""
 
-    def after_register(first: str) -> list:
-        return [("text", {"type": "task_result", "task_id": first, "attachments": names})]
+    def __init__(self, payloads: list) -> None:
+        self.registry = WorkerRegistry()
+        self.coord = WorkerCoordinator(self.registry, _AttachmentProtocol())
+        self.ids = self.coord.submit_tasks("round-1", payloads)
+        self.app = SimpleNamespace(state=SimpleNamespace())
+        attach_worker_pool(self.app, registry=self.registry, coordinator=self.coord)
+        self.seen: list[dict] = []
 
-    sent, seen, first, second = await _drive(after_register)
+    def snapshot(self) -> None:
+        (worker,) = self.registry.get_all_workers()
+        self.seen.append(
+            {
+                "active": worker.active_task_id,
+                "failed": worker.tasks_failed,
+                "completed": worker.tasks_completed,
+                "queued": list(self.coord._unassigned_tasks),
+                "assignees": {tid: task.assigned_worker_id for tid, task in self.coord._pending_tasks.items()},
+                "fast_reclaims": {tid: task.fast_reclaims for tid, task in self.coord._pending_tasks.items()},
+                "worker_id": worker.worker_id,
+            }
+        )
 
-    assert any(message.get("error") == "Too many binary attachments" for message in sent)
-    assert not any(message.get("type") == "result_ack" for message in sent)
-    _assert_still_holds_the_first_task(sent, seen, first, second)
+    async def run(self, script: list) -> list[dict]:
+        socket = _ScriptedSocket(self.app, [_REGISTER, *script])
+        await worker_stream_handler(socket)
+        return socket.sent
 
 
-@pytest.mark.asyncio
-async def test_an_over_budget_sum_keeps_the_task_and_sends_nothing_more(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Each frame fits the per-frame cap. The sum return leaves the task assigned.
+def _refused(kind: str, task_id) -> list:
+    """The frames of a result the stream refuses. ``task_id`` may be a callable, read when the frame is received."""
 
-    That return does not call ``release_worker_tasks``. The per-frame cap stays above either
-    frame, so the oversize path, which does free the worker, is not what fires here.
-    """
-    monkeypatch.setattr(worker_stream_module, "_MAX_BINARY_SIZE", 100)
-    monkeypatch.setattr(worker_stream_module, "_MAX_TOTAL_BINARY_SIZE", 10)
+    def envelope():
+        tid = task_id() if callable(task_id) else task_id
+        return ("text", {"type": "task_result", "task_id": tid, "attachments": TOO_MANY if kind == "too_many" else ["a", "b"]})
 
-    def after_register(first: str) -> list:
-        return [
-            ("text", {"type": "task_result", "task_id": first, "attachments": ["a", "b"]}),
-            ("bytes", b"aaaaaa"),
-            ("bytes", b"bbbbbb"),
-        ]
+    frames: list = [envelope]
+    if kind == "over_budget":
+        frames += [("bytes", b"aaaaaa"), ("bytes", b"bbbbbb")]
+    return frames
 
-    sent, seen, first, second = await _drive(after_register)
 
-    assert any(message.get("error") == "Binary attachments exceed total size limit" for message in sent)
-    assert not any(message.get("type") == "result_ack" for message in sent)
-    _assert_still_holds_the_first_task(sent, seen, first, second)
+def _assigned(sent: list[dict]) -> list[str]:
+    return [message["task_id"] for message in sent if message.get("type") == "task_assign"]
+
+
+def _assert_still_holds(sent: list[dict], pool: _Pool, *, holding: str, queued: list[str], assigned: list[str], failed: int, completed: int) -> None:
+    (seen,) = pool.seen
+    assert _assigned(sent) == assigned
+    assert seen["active"] == holding
+    assert seen["queued"] == queued
+    assert seen["assignees"][holding] == seen["worker_id"]
+    assert (seen["failed"], seen["completed"]) == (failed, completed)
+    assert all(count == 0 for count in seen["fast_reclaims"].values())
 
 
 @pytest.mark.asyncio
@@ -207,3 +241,180 @@ async def test_an_unmatched_result_keeps_the_task_and_sends_nothing_more(result:
     acknowledgements = [message for message in sent if message.get("type") == "result_ack"]
     assert acknowledgements == [{"type": "result_ack", "task_id": acked_task_id, "status": "rejected"}]
     _assert_still_holds_the_first_task(sent, seen, first, second)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "result",
+    [{"type": "task_result", "result": "no-id"}, {"type": "task_result", "task_id": None, "result": "null-id"}],
+    ids=["absent", "null"],
+)
+async def test_a_result_with_no_task_id_keeps_the_task_until_the_sweep(result: dict) -> None:
+    """Ruling S24-Q1: a result that names no task frees nothing, however often it comes; the sweep frees the worker.
+
+    It spends no fast reclaim, so the queued sibling stays queued. The reassignment sweep then frees the
+    worker and requeues its task behind the sibling, and the next idle heartbeat hands over the sibling.
+    """
+    pool = _Pool([{"n": 0}, {"n": 1}])
+    first, second = pool.ids
+
+    def sweep() -> None:
+        pool.coord._pending_tasks[first].dispatched_at -= 1000
+        pool.coord._check_task_timeouts()
+
+    sent = await pool.run(
+        [
+            ("text", result),  # refused: the worker keeps its task
+            ("text", result),  # and again: there is still nothing to reclaim
+            ("text", {"type": "heartbeat"}),  # still busy, so the heartbeat dispatches nothing
+            pool.snapshot,
+            sweep,  # the reassignment sweep frees it, as before R53-F1
+            ("text", {"type": "heartbeat"}),  # idle again: the head of the queue goes out
+            pool.snapshot,
+        ]
+    )
+
+    kept, swept = pool.seen
+    assert [message for message in sent if message.get("type") == "result_ack"] == [{"type": "result_ack", "task_id": None, "status": "rejected"}] * 2
+    assert (kept["active"], kept["queued"], kept["fast_reclaims"]) == (first, [second], {first: 0, second: 0})
+    assert (kept["failed"], kept["completed"]) == (0, 0)
+    assert (swept["active"], swept["queued"], swept["failed"]) == (second, [first], 1)
+    assert _assigned(sent) == [first, second]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["too_many", "over_budget"])
+async def test_an_attachment_refusal_naming_no_task_id_keeps_the_task(kind: str) -> None:
+    """Ruling S24-Q1: refused for its attachments while it names no ``task_id``, a result frees nothing."""
+    pool = _Pool([{"n": 0}, {"n": 1}])
+    first, second = pool.ids
+    script: list = [("text", {"type": "task_result", "attachments": TOO_MANY if kind == "too_many" else ["a", "b"]})]
+    if kind == "over_budget":
+        script += [("bytes", b"aaaaaa"), ("bytes", b"bbbbbb")]
+
+    sent = await pool.run([*script, pool.snapshot])
+
+    assert [message.get("error") for message in sent if message.get("type") == "error"] == [REFUSAL_ERRORS[kind]]
+    assert not any(message.get("type") == "result_ack" for message in sent)
+    _assert_still_holds(sent, pool, holding=first, queued=[second], assigned=[first], failed=0, completed=0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["plain", "too_many", "over_budget"])
+@pytest.mark.parametrize("value", ["", 0, False], ids=["empty", "zero", "false"])
+async def test_a_falsy_task_id_names_no_task_and_keeps_it(kind: str, value: object) -> None:
+    """``""``, ``0`` and ``false`` name no task, like a garbled id: the worker keeps its task."""
+    pool = _Pool([{"n": 0}, {"n": 1}])
+    first, second = pool.ids
+    script = [("text", {"type": "task_result", "task_id": value, "result": "falsy"})] if kind == "plain" else _refused(kind, value)
+
+    sent = await pool.run([*script, pool.snapshot])
+
+    _assert_still_holds(sent, pool, holding=first, queued=[second], assigned=[first], failed=0, completed=0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["too_many", "over_budget"])
+@pytest.mark.parametrize("named", ["late_copy", "finished", "garbled"])
+async def test_a_refused_result_naming_a_task_the_worker_does_not_hold_keeps_its_task(kind: str, named: str) -> None:
+    """The release is keyed on the id the result names, so the worker's current task is not taken back.
+
+    ``late_copy``: the round boundary freed the worker, its heartbeat took a task of the new round, and
+    then its result for the dropped task arrived. ``finished``: the result names a task this round
+    already accepted. ``garbled``: an id of no task.
+    """
+    if named == "late_copy":
+        pool = _Pool([{"n": 0}])
+        (first,) = pool.ids
+        later: dict[str, list[str]] = {}
+
+        def next_round() -> None:
+            later["ids"] = pool.coord.submit_tasks("round-2", [{"n": 10}, {"n": 11}])
+
+        sent = await pool.run([next_round, ("text", {"type": "heartbeat"}), *_refused(kind, first), pool.snapshot])
+        new_first, new_second = later["ids"]
+        _assert_still_holds(sent, pool, holding=new_first, queued=[new_second], assigned=[first, new_first], failed=1, completed=0)
+    elif named == "finished":
+        pool = _Pool([{"n": 0}, {"n": 1}, {"n": 2}])
+        first, second, third = pool.ids
+        sent = await pool.run([("text", {"type": "task_result", "task_id": first, "attachments": []}), *_refused(kind, first), pool.snapshot])
+        _assert_still_holds(sent, pool, holding=second, queued=[third], assigned=[first, second], failed=0, completed=1)
+    else:
+        pool = _Pool([{"n": 0}, {"n": 1}])
+        first, second = pool.ids
+        sent = await pool.run([*_refused(kind, "not-a-task"), pool.snapshot])
+        _assert_still_holds(sent, pool, holding=first, queued=[second], assigned=[first], failed=0, completed=0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["too_many", "over_budget"])
+async def test_a_second_refusal_of_the_same_task_keeps_it_until_the_sweep(kind: str) -> None:
+    """One reclaim per task per round. The second refusal leaves the task with its worker until the sweep."""
+    pool = _Pool([{"n": 0}])
+    (first,) = pool.ids
+
+    def sweep() -> None:
+        pool.coord._pending_tasks[first].dispatched_at -= 1000
+        pool.coord._check_task_timeouts()
+
+    sent = await pool.run(
+        [
+            *_refused(kind, first),  # the reclaim: requeued and handed straight back
+            *_refused(kind, first),  # the second refusal: kept
+            ("text", {"type": "heartbeat"}),  # still busy, so the heartbeat dispatches nothing
+            pool.snapshot,
+            sweep,  # the reassignment sweep frees it, as every refusal did before R53-F1
+            ("text", {"type": "heartbeat"}),  # idle again: the task goes out once more
+            pool.snapshot,
+        ]
+    )
+
+    kept, swept = pool.seen
+    assert (kept["active"], kept["queued"], kept["fast_reclaims"]) == (first, [], {first: 1})
+    assert (kept["failed"], kept["completed"]) == (1, 0)
+    assert (swept["active"], swept["failed"]) == (first, 2)
+    assert _assigned(sent) == [first, first, first]
+
+
+def test_a_refused_result_naming_another_workers_task_frees_nothing() -> None:
+    """Called for one worker with another worker's task, the release changes nothing. Its own task: one requeue."""
+    registry = WorkerRegistry()
+    registry.register("w1", {})
+    registry.register("w2", {})
+    coord = WorkerCoordinator(registry, _AttachmentProtocol())
+    first, second = coord.submit_tasks("round-1", [{"n": 0}, {"n": 1}])
+    assert coord.get_next_assignment("w1") is not None
+    assert coord.get_next_assignment("w2") is not None
+
+    assert coord.release_refused_result("w1", second) == 0
+    w1 = registry.get("w1")
+    assert w1 is not None and w1.active_task_id == first
+    assert coord._pending_tasks[second].assigned_worker_id == "w2"
+    assert coord._unassigned_tasks == []
+
+    assert coord.release_refused_result("w1", first) == 1
+    assert w1.active_task_id is None
+    assert coord._unassigned_tasks == [first]
+
+
+@pytest.mark.parametrize("named", [None, "", 0, False, ["x"], {"task_id": "x"}], ids=["none", "empty", "zero", "false", "list", "dict"])
+def test_the_release_needs_the_id_of_the_task_the_worker_holds(named: object) -> None:
+    """No id, a falsy one or an unhashable one names no task: nothing is released. The held task's own id frees.
+
+    The id is compared by equality, never hashed, so a list or a dict changes nothing and raises nothing.
+    """
+    registry = WorkerRegistry()
+    registry.register("w1", {})
+    coord = WorkerCoordinator(registry, _AttachmentProtocol())
+    first, second = coord.submit_tasks("round-1", [{"n": 0}, {"n": 1}])
+    assert coord.get_next_assignment("w1") is not None
+
+    assert coord.release_refused_result("w1", named) == 0
+    w1 = registry.get("w1")
+    assert w1 is not None and (w1.active_task_id, w1.tasks_failed) == (first, 0)
+    assert coord._unassigned_tasks == [second]
+    assert coord._pending_tasks[first].fast_reclaims == 0
+
+    assert coord.release_refused_result("w1", first) == 1
+    assert (w1.active_task_id, w1.tasks_failed) == (None, 1)
+    assert coord._unassigned_tasks == [second, first]

@@ -340,10 +340,15 @@ async def _handle_task_result(websocket: WebSocket, worker_id: str, msg: dict[st
 
     # Cardinality first, before any receive: the attachment list is worker-influenced, so an
     # over-long declaration must be refused outright rather than allowed to hold the handler in a
-    # binary-receive loop it can keep feeding.
+    # binary-receive loop it can keep feeding. Frames the worker still sends after it reach
+    # ``_message_loop`` as stray binary frames and are ignored there.
     if len(attachment_names) > _MAX_ATTACHMENTS:
         logger.error("Result from worker %s declares %d attachments (max %d) -- rejected", worker_id, len(attachment_names), _MAX_ATTACHMENTS)
         await websocket.send_json(_error_frame("Too many binary attachments", details=f"{len(attachment_names)} > {_MAX_ATTACHMENTS}"))
+        # Free the worker and requeue the task when the result names the one it holds, once per task
+        # per round, so the post-result dispatch can reassign. A result naming no task, or another
+        # one, leaves the worker on its task until the reassignment sweep.
+        coordinator.release_refused_result(worker_id, msg.get("task_id"))
         return
 
     frames: dict[str, bytes] = {}
@@ -369,6 +374,8 @@ async def _handle_task_result(websocket: WebSocket, worker_id: str, msg: dict[st
         if total_bytes > _MAX_TOTAL_BINARY_SIZE:
             logger.error("Attachments from worker %s exceed the total budget at %s (%d > %d bytes) -- rejected", worker_id, name, total_bytes, _MAX_TOTAL_BINARY_SIZE)
             await websocket.send_json(_error_frame("Binary attachments exceed total size limit"))
+            # The same keyed, once-per-round release; the frames still to come arrive as strays.
+            coordinator.release_refused_result(worker_id, msg.get("task_id"))
             return
         frames[name] = raw_bytes
 

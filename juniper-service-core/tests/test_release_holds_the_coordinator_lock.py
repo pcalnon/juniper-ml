@@ -15,6 +15,9 @@ The probe records the generation it sees at each abandonment. A call that stayed
 open when the method started sees the generation from before the call, and the method itself advances
 the generation by one. Moving the call past the block, or into a later ``with self._lock``, advances
 the generation first.
+
+``release_refused_result`` (R53-F1) is pinned the same way: its key check, its cap, the count and the release
+run in the one section the call opens.
 """
 
 from __future__ import annotations
@@ -124,3 +127,23 @@ def test_submit_tasks_releases_prior_holders_inside_the_section_that_drops_the_r
     assert list(coord._pending_tasks) == new_ids
     assert coord._unassigned_tasks == new_ids
     assert coord._current_round_id == "round-new"
+
+
+def test_a_refused_results_release_runs_inside_one_section() -> None:
+    """``release_refused_result`` checks its key and cap, counts the reclaim, requeues and frees in one section.
+
+    Without the lock, or with the key check and the release in two sections, a concurrent sweep or new round
+    can change the worker's task between the check and the release. One thread cannot show that race, so the
+    generation lock does: the release must run in the one section the call opens.
+    """
+    coord, registry, lock = _coordinator("w1")
+    first, second = coord.submit_tasks("round-1", [{"n": 0}, {"n": 1}])
+    assert _assign(coord, "w1") == first
+    registry.armed = True
+    generation_before = lock.generation
+
+    assert coord.release_refused_result("w1", first) == 1
+
+    _assert_released_in_the_open_section(registry, lock, generation_before, ("w1",))
+    assert coord._unassigned_tasks == [second, first]
+    assert coord._pending_tasks[first].fast_reclaims == 1
