@@ -1,0 +1,183 @@
+LANE V15 -- one-lane fidelity review (HIGH rigor) of the Phase-1 pre-registration's v1.5 DRAFT
+Session 9, third run (orchestrator 671f83d8). Brief: tmp/reeval/briefs/PREREG_V1_5_FIDELITY.md with
+tmp/reeval/briefs/PREREG_V1_5_FIDELITY_RUN3.md; rules COMMON_RULES.md, COMMON_RULES_S2.md to COMMON_RULES_S9.md,
+COMMON_RULES_S9_RUN2.md, COMMON_RULES_S9_RUN3.md (with its Correction). Written as the review went (LOG.md).
+
+REVIEWED (sha256 at the start, sha256_at_start.txt; every one unchanged at the end, sha256_at_end.txt)
+- the DRAFT: tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md
+  2a75256c9bb3c39a7fa6b241b98739a2a0391e228f91d2a08b8d57812b8613d6
+- against v1.4: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+  03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed
+- the drafter's deliverables (tmp/reeval/v1_5/): CHANGES.md 146f84b3a0fa106c..., plan_v0_11.md a2f7abf26c4234c6...,
+  plan_v0_11_APPLIED.md 799d0d0e12aa9aa2..., log_row.txt 1535588902b96ad0..., script_constants.txt 7623597972c369d6...,
+  version_mentions.txt 8f2fe989f08291e7..., new_text.txt 35ee900aeff2190f..., spelling_check.txt f47d8b8bf237298c...,
+  build_report.json 848deb97bad9e428..., v1_4_to_v1_5_DRAFT.diff 455c0962e2a10c71..., AGENT_REPORT.txt 3ccef239a6f6f31a...
+- the orchestrator's editors as the landing runs them: tmp/reeval/s9/edit_scripts.py 08fe4fc7d4f80863...,
+  tmp/reeval/s9c/note_pin_edits.py df7788c89088c861... (with --part9-amended), tmp/reeval/s9c/readme_edits.py
+  c0d8e9f4c261f295..., tmp/reeval/s9c/log_row.py 9a4bf6032e518e56...; read to judge them: tmp/reeval/s9/
+  version_mentions_apply.py, apply_plan_v0_11.py, install_v15.py, archive_review.py
+- the rulings: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md cd33c01e... (the two rows of
+  2026-12-12T04:26:35Z), reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt
+  7f08de912a6b972d... (S1 to S4 and S9 with K8-4; limits L1 to L9)
+- the plan v0.10: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md 97bf112b7639b816...
+- line L1's catalog as re-edited, read-only (ids, kinds, metrics, classes; no value printed):
+  reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json 26932cab..., l1/determinability.json a3bf3f5d...
+
+COUNTS BY SEVERITY: BLOCKER 0, MAJOR 0, MINOR 2, NIT 3 (5 findings; 11 fixes in fixes.json)
+
+WHAT HOLDS (each re-derived from its source; the checks behind each are in LOG.md and the .out files named)
+1. Fidelity. S2's, S3's and S4's candidate A texts are in PR-2.2 word for word, only the locator "PR-2.2: " and the
+   final period dropped, each labeled "(ruling Sn of 2026-12-12T04:26:35Z, post hoc: PR-0.5)" (wordiff_v1_4_draft.out).
+   S1 and S9 need no text and v1.4's words say what each confirms: no v1.5 sentence limits a ruling of
+   2026-12-11T22:32:51Z to part 5's entries (a grep of the DRAFT), and R4's class-0 sentence has no point-in-time
+   condition and moves only "a chosen subset" to class 2. C03's label clause is the brief's words.
+2. Routes. The PR-2.2 hunk is pure insertion: no v1.4 word lost (wordiff_v1_4_draft.out). Against the catalog as
+   re-edited, v1.5's words give every entry RULINGS_NEEDED.txt names its current kinds (probe_cat_named.out): S2's
+   twelve (hn22-med31-r2hm-5d the only one passing and mapped: market-wide and own-ticker), S3's
+   guo06-med2-r2hm-63d (market-wide only), S4's feng-ta-rankic-5d, -10d and -20d (cross-sectional, own-ticker and
+   market-wide: S4's "enters" carries no "only", and the cross-sectional definition and "a specification enters every
+   kind its predictors belong to" stand beside it). R5's map-then-median, Q4's even-count sentence, "one effect per
+   source per (h, k)", PR-5.2's grade-S2 sentence (every specification the median is taken over, worst grade), Q1's
+   farthest class and R4's class 0 are untouched and agree with the carried texts. No count moves.
+3. Hunks. Three hunks, every one accounted for (my_hunks.txt): header C01 to C03, PR-2.2 C04 to C06 (v1.4 lines 428
+   to 430 rewrapped, no word lost), Part 9 C07. No British form converted, no number moved; the four older sha256 in
+   the header equal the frozen copies' (validation/frozen/prereg_v1_0.md to prereg_v1_3.md).
+4. PR-0.7. The plan v0.10 states no rule on which kind a literature effect enters (Parts 1.2 and 10 name two kinds;
+   PR-0.7 (5) is the pre-registration's own third kind): no departure, none missed.
+5. Header. The version line nests v1.4 as v1.4 nested v1.3 (parentheses balance; v1.4 pushed 2026-12-12,
+   juniper-ml#2946); the sha256 line names the plan's v0.11 and v1.4's sha256 after v1.3's; the owner-rulings line
+   names the 2026-12-12 rulings and RULINGS_NEEDED.txt with labels told apart. No other sentence names v1.4 as current.
+6. Plan. P01 to P05 each occur once in v0.10, P05 included (span_count.py, span_count_p05.py; check_plan.out); the
+   applied copy is v0.10 plus them only; Parts 14.1 to 14.9 then 14.10; no other plan sentence is left false by
+   juniper-ml#2949 or by the rulings (my sweep, stale_sweep_v15.out: Part 6 and the rest hold).
+7. Log row: every count and claim checked against its file (14/11/12/2 by simulation; twelve dated L1 scripts, ten
+   referencing check_prereg; K8's 47 of 48; the stopping rule unchanged) but V15-1, V15-2 and V15-3.
+8. Editors. edit_scripts.py's 39 pairs and the drafter's script_edits.json give byte-identical results on all 14
+   scripts with no v1.4 residue (check_edit_scripts.out); every header it writes names only rules v1.5 leaves
+   unchanged, so each "none of v1.1 to v1.5 changes these rules" holds. note_pin_edits.py (s9c) finds every pair once
+   and its texts, the --part9-amended D4.8 pointer and v0.7 entry included, read true in place
+   (sim_note_pins.diff; check_note_pins.out); the five script sha256 it hard-codes are the scripts' now. readme_edits.py
+   and log_row.py (s9c) parse and fill correctly (sim_landing_drafter.out).
+9. Census. My own census (census_v14.out; census_compare.out) agrees with the drafter's on every PRESENT mention;
+   the stale statements made false by the rulings are the five the drafter lists, all in the L1 note (37, 3382, 3954,
+   4593, 5467), each new text true in place; the limits L1 to L9 stay limits; the v0.14 status line and the landing
+   entry are right but for V15-1's words in the entry's third bullet. Every text that dates v1.5's push or landing
+   uses {DATE} or the DATE argument.
+10. Spelling: 0 hits on every new line (spelling_check.txt; the control is caught).
+
+FINDINGS
+
+V15-1
+SEVERITY: MINOR
+LOCATION: DRAFT Part 9, the new sentence (CHANGES.md's C07; DRAFT lines 1072 to 1074); its echoes in plan_v0_11.md
+  (P05, Part 14.10's next-to-last sentence), log_row.txt (the row's Part 9 clause), version_mentions.txt (the L1
+  note's landing entry, third bullet) and CHANGES.md (row C07's new text, DERIVED item 1, the Part 9 paragraph).
+DEFECT: "C3-16's question also concerns a market-wide median, which holds such effects, Feng et al.'s three mean
+  cross-sectional rank ICs" says a market-wide median holds Feng et al.'s three effects. PR-2.2 counts one effect per
+  source per (h, k), the nearest horizon at the same standing and class (ruling R4 of 2026-12-08T04:30:09Z), so no
+  market-wide median holds more than one of them, and only the class-2 medians at h 3, 5, 10 and 21 hold one
+  (feng-ta-rankic-5d at h 3 and 5, -10d at h 10, -20d at h 21); at h 2, 42 and 63 the effect is class 3, outside the
+  class-2 median. The echoes repeat it ("which holds Feng et al.'s three", "which enter it", "which S4 makes hold Feng
+  et al.'s three"). L5's question on C3-16 is to be widened to match this sentence (the run-3 addendum), so its words
+  should not invite three effects of one source into one median.
+EVIDENCE: probe_cat_named.out: classes feng-ta-rankic-5d {h2: 3, h3: 2, h5: 2, h10: 2}, -10d {h3: 3, h5: 2, h10: 2,
+  h21: 3}, -20d {h5: 3, h10: 2, h21: 2, h42: 3, h63: 3}, each PASS and mapped; determinability.json
+  rulings_s8_counts_four_ways rows.iv: every market-wide cell at class 2; RULINGS_NEEDED.txt S4: candidate B moves mw
+  h 3, 5, 10 and 21 by one effect each and lists one class-3 effect fewer at h 2, 42 and 63 (one effect a cell);
+  v1.4 and the DRAFT PR-2.2: "One effect per source per (h, k)".
+FIX: fixes.json V15-1a to V15-1g (the same words in every copy): DRAFT "...also concerns a market-wide median holding
+  such an effect, Feng et al.'s three mean cross-sectional rank ICs being market-wide (ruling S4 of
+  2026-12-12T04:26:35Z, post hoc: PR-0.5)." (rewrapped within 118 columns); plan Part 14.10 "...widens the carry item
+  C3-16 to a market-wide median holding an effect whose mapped R2 is that of the cross-sectionally demeaned target,
+  Feng et al.'s three mean cross-sectional rank ICs being market-wide by S4."; log row "...also concerns a market-wide
+  median holding such an effect, Feng et al.'s three mean cross-sectional rank ICs being the only such market-wide
+  effects in line L1's catalog."; the L1 note's landing entry "(Feng et al.'s three mean cross-sectional rank ICs being
+  market-wide by ruling S4 of 2026-12-12T04:26:35Z)"; CHANGES.md's three places likewise.
+
+V15-2
+SEVERITY: MINOR
+LOCATION: log_row.txt, the row's "Read before it" cell (the counts four ways).
+DEFECT: "PES_h,k determinable in 24 of 24 cells as part 5 delivered the catalog, 20 as its result review edited it,
+  24 with the rulings at part 5's scope and 24 with like entries in every part, every one at class 2" puts "every one
+  at class 2" after all four counts; read across them it is false for way (ii), whose 20 determinable cells are 19 at
+  class 2 and 1 at class 3. The rows of 2026-12-12T04:26:35Z and the L1 note's status give it to the catalog as
+  re-edited (way (iv)) alone.
+EVIDENCE: determinability.json rulings_s8_counts_four_ways.rows (read-only count, LOG step 6): i 24 at class 2; ii 19
+  at class 2, 1 at class 3, 4 UNDETERMINED; iii 24 at class 2; iv 24 at class 2. The L1 note's status (its lines 29 to
+  31): "Under v1.4, PES_h,k is determinable in 24 of 24 cells, every one at class 2 (... 24 as part 5 delivered them,
+  20 as its result review edited them, ...)".
+FIX: fixes.json V15-2: "PES_h,k determinable in 24 of 24 cells with like entries in every part, every one at class 2
+  (24 as part 5 delivered the catalog, 20 as its result review edited it, 24 with the rulings at part 5's scope);".
+
+V15-3
+SEVERITY: NIT
+LOCATION: log_row.txt, the row's Part 9 clause.
+DEFECT: "C3-16's question (which value a median takes for an effect whose mapped R2 is ...)" drops "own-ticker" from
+  the question v1.2's carry item asks, so the paraphrase widens C3-16 before the row says it "also concerns a
+  market-wide median".
+EVIDENCE: v1.4 and the DRAFT, Part 9: "which value an own-ticker median takes for an effect whose mapped R2 is that of
+  the cross-sectionally demeaned target".
+FIX: fixes.json V15-3: "C3-16's question (which value an own-ticker median takes for".
+
+V15-4
+SEVERITY: NIT
+LOCATION: tmp/reeval/s9/edit_scripts.py, its docstring (archived by the landing as landing/edit_scripts.py).
+DEFECT: "while v1.5 changes PR-2.2 only, besides its header": v1.5 also adds a sentence to Part 9 (C07). The editor's
+  behavior is right (no header it writes names Part 9 or PR-2.2), but the archived docstring states a false premise.
+EVIDENCE: my_v1_4_to_v1_5.diff, its third hunk (Part 9); sim_edit_scripts.diff (the 12 header and comment lines name
+  only PR-0.7, PR-3.9, PR-4.4, PR-6.x, PR-8.x, Part 4 and Part 6).
+FIX: fixes.json V15-4: "while v1.5 changes PR-2.2 and adds one sentence to Part 9, besides its header)". Behavior
+  unchanged (docstring only); patched_edit_scripts.py runs as the original does.
+
+V15-5
+SEVERITY: NIT
+LOCATION: plan_v0_11.md, P05 (Part 14.10, its second sentence).
+DEFECT: "asked after line L1's catalog had been re-edited to the rulings of 2026-12-11T22:32:51Z and checked by one
+  lane (landed by juniper-ml#2949)" reads as if the re-edit had landed before the rulings were asked; they were asked
+  at 04:21:13Z and answered at 04:26:35Z, and juniper-ml#2949 merged at 04:37:34Z.
+EVIDENCE: the log's rows of 2026-12-12T04:26:35Z ("Asked at 04:21:13Z"); tmp/reeval/RUNNING_LOG.md line 256
+  ("MERGED juniper-ml#2949 ... at 2026-12-12T04:37:34Z"); the brief (#2949 merged 2026-12-12T04:37:34Z).
+FIX: fixes.json V15-5: "(landed afterwards by juniper-ml#2949)" (rewrapped).
+
+ANSWER: DOES C07 STATE EXACTLY WHAT S4 OF 2026-12-12T04:26:35Z IMPLIES FOR C3-16 (NO MORE)?
+In substance yes; in its words no (V15-1). S4's text puts a statistic pooled over individual stocks and index funds,
+each member's own past its predictor, into market-wide as well as own-ticker. In line L1's catalog as re-edited the
+only market-wide effects whose mapped R2 is that of the cross-sectionally demeaned target are Feng et al.'s three mean
+cross-sectional rank ICs (feng-ta-rankic-5d, -10d, -20d, all PASS: 3 of the 35 mapped effects carrying
+r2_raw_return_equivalent; 19 of the 35 are own-ticker; probe_cat_cs.out). So C3-16's question (the value as mapped,
+or multiplied by the target's idiosyncratic share) now also arises in a market-wide median: at h 3, 5, 10 and 21,
+where one of the three is class 2 (one a cell); at h 2, 42 and 63 it is class 3, outside the class-2 median. Their
+own-ticker kind predates S4 (R1's re-edit; S4's own text: "Own-ticker stays either way") and C3-16's "among them"
+already covers it; S2's medians and S3's Guo and Savickas are R2s against the historical mean and add nothing. C07
+adds no alternative and decides nothing. As written it overstates one thing: no market-wide median holds all three.
+The widening that matches S4 exactly is: C3-16's question also concerns a market-wide median holding such an effect,
+Feng et al.'s three mean cross-sectional rank ICs being the only such market-wide effects in the catalog (V15-1's
+words). One more reason to keep C07: PR-2.3 maps a mean of per-date cross-sectional ICs "as the R2 of the
+cross-sectionally demeaned target (kind k cross-sectional)"; read restrictively that parenthetical would unmap Feng
+et al.'s values in market-wide cells, against S4 as applied. C07 records that the market-wide median holds such
+effects, so the reading the catalog applies (the parenthetical names the target's kind, as v1.4's own-ticker cells
+already require) is on the page.
+
+OBSERVATIONS (no fix in this lane's targets)
+- O1. tmp/reeval/s9/version_mentions_apply.py's docstring says the stale-statement section "is NOT applied here"; its
+  SECTIONS applies it, which is what v1.5 needs. On the orchestrator's list (RUNNING_LOG line 269).
+- O2. tmp/reeval/s9/archive_review.py archives the s9 copies of note_pin_edits.py, readme_edits.py and log_row.py (the
+  landing runs the s9c copies) and l1_note_landing_entry.py (not used); it calls the drafter "lane D3" (lane D5); its
+  lane-V15 list is not OPTIONAL. On the orchestrator's list (RUNNING_LOG line 269) but for the lane's name. This lane
+  wrote every file that list names.
+- O3. My census finds two historical lines the drafter's does not list: the plan's line 1060 (Part 14.9's
+  prereg_v1_4_record.md) and the README's line 74 (inside its line-73 entry). No PRESENT mention is missed.
+- O4. Kept as earlier reviews kept them: the L1 note's "v1.4 (binds)" headers (lines 3393, 3958) as HISTORICAL, as
+  v1.4's census classed "v1.3 (binds)"; the header's "Plan of record ... (v0.5)".
+- O5. The preloaded memory index says v1.4 and the re-edit landed and the Overtoad confirmed all at 04:26Z, v1.5
+  next: consistent with the brief; nothing in it contradicts the files read.
+
+VERDICT: push-with-fixes. Apply fixes.json (11 fixes; 1 to the DRAFT). build_fixes.py wrote the patched copies:
+  patched_preregistration_phase1_v1_5.md 837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645
+  patched_plan_v0_11.md                  b1beb5fbc9ea4f324dff9c96b9f9c8e6701abdbc0ad993dc45f9fb4f6cf4b1f5
+  patched_log_row.txt                    b83dc0cbe3ab308fc4208e69346682a58de17a12d41fa803c4d84959ae105e1a
+  patched_CHANGES.md                     1480567c7808d7733e755615cbc7f2f252b61ce0bd87e9b6b74b639e53c6ef69
+  patched_version_mentions.txt           85f6c27ac14fc83b5895b568988f5890414a96d98416715a30cc476cac7ba4bd
+  patched_edit_scripts.py                9cd1ea98e153129ec1bff4fccf13df63ceaa75c4c4f481a54dbf4bc244cc0223
+  No copy for script_constants, note_pin_edits, readme_edits or log_row_py (no fix). For readme_edits.py's arguments:
+  REVIEW_SUMMARY "0 BLOCKER, 0 MAJOR, 2 MINOR, 3 NIT; 11 fixes", N_PREREG_FIXES 1 (if the pre-push check adds none).

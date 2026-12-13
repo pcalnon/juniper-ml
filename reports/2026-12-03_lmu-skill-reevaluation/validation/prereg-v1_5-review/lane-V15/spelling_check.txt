@@ -1,0 +1,27 @@
+American-spelling check (COMMON_RULES_S4.md), lane V15, run 2026-12-13T12:23:05Z
+command: python3 -B util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py tmp/reeval/venvs/codespell/lib/python3.14/site-packages/codespell_lib/data/dictionary_en-GB_to_en-US.txt FILE
+== control: spelling_control.txt (five British forms; the check must find them)
+L1 behaviour [prose] convert: prose
+L1 catalogue [prose] convert: prose
+L1 analysed [prose] convert: prose
+L1 colour [prose] convert: prose
+L1 recognised [prose] convert: prose
+hits: 5 {'convert': 5, 'keep': 0, 'undecided': 0}
+exit 1
+== new_text_fixes.txt (sha256 93652f26e18a5d80dbd71d031f734886799aa6549ee8d04775651bc24bbf2986)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== new_text_patched.txt (sha256 47fb992a5bcb82cad1949af55b4a508abc7e991ac376551ce5b7f8b67556a262)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== new_text_drafter.txt (sha256 b431d1aded8bdffd90207a88b48948fa229b363f6911afa4589f29febf1f6e61)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+== findings.txt (sha256 2b9162cdc9a0a2ff2b69ce224ab6034b490a6df6296ff58e301a1d9a65afc37a)
+L24 catalogue [identifier] keep: excluded: identifier
+hits: 1 {'convert': 0, 'keep': 1, 'undecided': 0}
+exit 0
+== my_hunks.txt (sha256 462f013a8666e6147f2c834e05b0f26df02690fc817db3b5b91c33638284faed)
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+exit 0
+Reading: new_text_fixes.txt holds every fix's new text; new_text_patched.txt every new line the landing writes from the patched copies and the editors (collect_new_text.py); new_text_drafter.txt the same from the unpatched files. A hit in findings.txt or my_hunks.txt inside a quotation of v1.4 would be a quotation, not new text.

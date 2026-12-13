@@ -1,0 +1,206 @@
+{
+ "generated_utc": "2026-12-13T11:51:19Z",
+ "script": {
+  "path": "tmp/reeval/v1_5/build_draft.py",
+  "sha256": "9b601dbe81e903a66d99a63c22ef09095089c81a5d3b386df1a95e30e0b517a9"
+ },
+ "inputs": {
+  "v1_4": "03cfac6505d317ad080b85c3726694509e43f56f7d5bafd4e8f21ff0239414ed",
+  "rulings_needed": "7f08de912a6b972db56a569cb89de1cb3bdaf5e59f7f73521f81dd7951a256a8",
+  "log": "cd33c01ebb58e9ebf46328f736881c4a6e9a919d78ae4b60925ee4e26a5fae4a",
+  "plan_v0_10": "97bf112b7639b8166078c7966b10b560e13022e51f47db94cf291f1940dcfc11"
+ },
+ "draft": {
+  "path": "tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md",
+  "sha256": "2a75256c9bb3c39a7fa6b241b98739a2a0391e228f91d2a08b8d57812b8613d6",
+  "lines": 1081,
+  "note": "a DRAFT: v1.5's sha256 is fixed only after the fidelity review"
+ },
+ "changes": 7,
+ "inversion_gives_v1_4": true,
+ "choice_check": {
+  "S1": true,
+  "S2 and S3": true,
+  "S4": true,
+  "S9": true,
+  "S1 no text": true,
+  "S2 to S4 in v1.5, S9 none": true
+ },
+ "fidelity_self_check": {
+  "S2": {
+   "words": "a median over a source's specifications enters every kind any of them belongs to",
+   "in_draft": true,
+   "in_v1_4": false,
+   "attributed_with_time": true,
+   "whole_with_attribution": true
+  },
+  "S3": {
+   "words": "an index's own past is its own lagged returns or prices, or signals computed from its own prices or volume; a realized variance or volatility used as a risk predictor is not",
+   "in_draft": true,
+   "in_v1_4": false,
+   "attributed_with_time": true,
+   "whole_with_attribution": true
+  },
+  "S4": {
+   "words": "a statistic pooled over individual stocks and index funds, each member's own past its predictor, enters own-ticker and market-wide",
+   "in_draft": true,
+   "in_v1_4": false,
+   "attributed_with_time": true,
+   "whole_with_attribution": true
+  }
+ },
+ "pr_2_2_order_r1_s3_spec_s2_s4_floors": true,
+ "part9_derived_sentence": {
+  "in_draft": true,
+  "count": 1,
+  "before_part_10": true,
+  "after_carried_by_v1_2": true
+ },
+ "numbers_check": {
+  "moved": [],
+  "bookkeeping_allowed": {
+   "C01": {},
+   "C02": {
+    "0.10": 1
+   }
+  },
+  "per_change": {
+   "C01": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "04": 1,
+     "1": 1,
+     "1.5": 1,
+     "12": 4,
+     "2": 1,
+     "2026": 2,
+     "26": 1,
+     "35": 1,
+     "4": 1,
+     "9": 1
+    }
+   },
+   "C02": {
+    "lost": {
+     "0.10": 1
+    },
+    "lost_unexplained": {},
+    "added": {
+     "0.11": 1,
+     "0239414": 1,
+     "03": 1,
+     "080": 1,
+     "1.4": 1,
+     "21": 1,
+     "317": 1,
+     "3726694509": 1,
+     "4": 1,
+     "43": 1,
+     "5": 1,
+     "56": 1,
+     "6505": 1,
+     "7": 1,
+     "8": 1,
+     "85": 1
+    }
+   },
+   "C03": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "03": 1,
+     "04": 1,
+     "1": 4,
+     "10": 2,
+     "12": 6,
+     "2026": 4,
+     "22": 1,
+     "26": 1,
+     "35": 1,
+     "4": 1,
+     "5": 2,
+     "5.2": 1,
+     "53": 1,
+     "54": 1,
+     "9": 1
+    }
+   },
+   "C04": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "04": 1,
+     "12": 2,
+     "2026": 1,
+     "26": 1,
+     "3": 1,
+     "35": 1
+    }
+   },
+   "C05": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "04": 1,
+     "12": 2,
+     "2": 1,
+     "2026": 1,
+     "26": 1,
+     "35": 1
+    }
+   },
+   "C06": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "04": 1,
+     "12": 2,
+     "2026": 1,
+     "26": 1,
+     "35": 1,
+     "4": 1
+    }
+   },
+   "C07": {
+    "lost": {},
+    "lost_unexplained": {},
+    "added": {
+     "0.5": 1,
+     "04": 1,
+     "1.5": 1,
+     "12": 2,
+     "16": 1,
+     "2026": 1,
+     "26": 1,
+     "3": 1,
+     "35": 1,
+     "4": 1
+    }
+   }
+  }
+ },
+ "long_body_lines": {
+  "new_lines_over_120": [],
+  "longest_new_body_line": 118
+ },
+ "diff_added_lines": 15,
+ "diff_removed_lines": 6,
+ "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+ "plan": {
+  "changes": 5,
+  "inversion_gives_v0_10": true,
+  "applied_sha256": "799d0d0e12aa9aa2e5bf78e5057af43d97bc6db82715bcdcdbf4363352ab5085",
+  "parsed_back_by_the_landing_regexes": true
+ },
+ "new_text": {
+  "path": "tmp/reeval/v1_5/new_text.txt",
+  "draft_added_lines": 15,
+  "sha256": "35ee900aeff2190f78522155909a2aa194baee04f02534c7ae78f2e4babcb369"
+ },
+ "log_row_sha256": "1535588902b96ad026830d959e0222696c88cadf15e54278ccc2b5df548bf2d6",
+ "changes_md_sha256": "146f84b3a0fa106cf0dd52816aab29528000e2fd36dc2511c7ea3bdb410fbf52"
+}

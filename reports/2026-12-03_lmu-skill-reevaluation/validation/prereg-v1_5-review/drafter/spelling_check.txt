@@ -1,0 +1,26 @@
+American-spelling check (COMMON_RULES_S4.md), run 2026-12-13T11:53:07Z:
+python3 -B util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py tmp/reeval/venvs/codespell/lib/python3.14/site-packages/codespell_lib/data/dictionary_en-GB_to_en-US.txt FILE
+control (tmp/reeval/v1_5/analysis/spelling_control.txt, four British forms): exit 1, hits: 4 {'convert': 4, 'keep': 0, 'undecided': 0}: the check is not vacuous.
+GATED tmp/reeval/v1_5/new_text.txt (sha256 35ee900aeff2190f78522155909a2aa194baee04f02534c7ae78f2e4babcb369): exit 0
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+GATED tmp/reeval/v1_5/AGENT_REPORT.txt (sha256 3ccef239a6f6f31a90871c27afc90b2ad6efbb3e1a10129a34940e6a28c53627): exit 0
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+INFO tmp/reeval/v1_5/CHANGES.md (sha256 146f84b3a0fa106cf0dd52816aab29528000e2fd36dc2511c7ea3bdb410fbf52): exit 1
+L41 catalogue [code] keep: excluded: code
+L63 realised [quoted] keep: UNDECIDED: inside quotation marks; keep a verbatim quotation of code, a paper or a GitHub title, con
+L66 catalogue [identifier] keep: excluded: identifier
+L179 realised [quoted] keep: UNDECIDED: inside quotation marks; keep a verbatim quotation of code, a paper or a GitHub title, con
+hits: 4 {'convert': 0, 'keep': 2, 'undecided': 2}
+INFO tmp/reeval/v1_5/plan_v0_11.md (sha256 a2f7abf26c4234c62d7819d94c3ae913ed267c86c9db48d04881649a09682021): exit 0
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+INFO tmp/reeval/v1_5/log_row.txt (sha256 1535588902b96ad026830d959e0222696c88cadf15e54278ccc2b5df548bf2d6): exit 0
+L21 catalogue [identifier] keep: excluded: identifier
+hits: 1 {'convert': 0, 'keep': 1, 'undecided': 0}
+INFO tmp/reeval/v1_5/script_constants.txt (sha256 7623597972c369d6acf27bc46341a4769d620ff924f779e7a1ec38431584ec25): exit 0
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+INFO tmp/reeval/v1_5/version_mentions.txt (sha256 8f2fe989f08291e79c18ce38bc6eabf8663fbce6a2d8e053031ad069c1e2870f): exit 0
+hits: 0 {'convert': 0, 'keep': 0, 'undecided': 0}
+Reading: the gated files hold only new text (every new or changed line, and this lane's report); the INFO files also
+quote existing text verbatim (v1.4's British forms, a script's existing strings, the identifier catalogue.json), which
+COMMON_RULES_S2.md keeps, so their hits are listed, not gated. A 'keep' hit is the helper's exclusion of an
+identifier. The gate passes when nothing is to convert or undecided. PASS

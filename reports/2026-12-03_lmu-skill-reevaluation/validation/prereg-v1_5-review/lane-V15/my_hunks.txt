@@ -1,0 +1,55 @@
+LANE V15 -- every difference between v1.4 and the v1.5 DRAFT, and what each maps to
+v1.4: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (03cfac6505d317ad...)
+DRAFT: tmp/reeval/v1_5/preregistration_phase1_v1_5_DRAFT.md (2a75256c9bb3c39a...)
+Line diff: my_v1_4_to_v1_5.diff (diff -u, 3 hunks; the same hunks as the drafter's v1_4_to_v1_5_DRAFT.diff, which uses
+one line of context). Word diff: wordiff_v1_4_draft.out (wordiff.py; whitespace-normalized tokens, difflib with
+autojunk off): 15 operations, every one mapped below. No other byte differs: v1.4 has 1072 lines, the DRAFT 1081
+(+5 in PR-2.2, +4 in Part 9).
+
+HUNK 1 (@@ -3,14 +3,14 @@): the header, lines 6, 7 and 13 -- version bookkeeping (brief item 5)
+  op 1  words 25-26   "v1.4" -> "v1.5"                                   C01, the version line
+  op 2  words 32-33   "v1.3" -> "v1.4 (v1.3"                             C01: v1.4 nested as v1.4 nested v1.3
+  op 3  words 148-149 "on)," -> "on) and checked by a one-lane fidelity review, pushed 2026-12-12) amended by the
+                      Overtoad's rulings of 2026-12-12T04:26:35Z (items S2 to S4 of the candidate texts ruled on, and
+                      items S1 and S9 confirmed with no text),"         C01: v1.4's clause closed as v1.4 closed
+                      v1.3's ("... and checked by a one-lane fidelity review, pushed 2026-12-11)"); v1.4 pushed
+                      2026-12-12 (the log's "2026-12-12 (push)" row; juniper-ml#2946); parentheses balance
+                      (depth 0, never below)
+  op 4  words 243-244 "v0.10" -> "v0.11"                                 C02: v1.5's sha256 in the plan's v0.11
+  op 5  word 259      insert "v1.3's `05304d7e...`,"                     C02 (with op 6: v1.4's sha256 appended
+  op 6  words 260-262 "v1.3's `05304d7e...`." -> "v1.4's `03cfac65...`."  after v1.3's; every hash equals its frozen
+                                                                         copy or the live v1.4)
+  op 7  words 302-303 "2026-12-10" -> "2026-12-10, 2026-12-11"           C03: the rulings' dates gain 2026-12-12
+  op 8  words 304-305 "2026-12-11" -> "2026-12-12"                       C03
+  op 9  words 325-326 "2026-12-10T22:53:54Z" -> "2026-12-10T22:53:54Z, 2026-12-11T22:32:51Z"   C03: the candidate texts' times
+  op 10 words 327-328 "2026-12-11T22:32:51Z," -> "2026-12-12T04:26:35Z,"                        C03
+  op 11 words 372-373 delete "and"                                       C03: list join (v1.4's last member's
+                                                                         "and in" becomes "in")
+  op 12 words 393-394 "2026-12-08T04:30:09Z)." -> "2026-12-08T04:30:09Z), and in
+                      `reports/.../validation/prereg-v1_5-rulings/RULINGS_NEEDED.txt` (its items S1 to S4 and S9,
+                      labels distinct from the items S1 to S10 of 2026-12-10T22:53:54Z and from PR-5.2's grades S1 to
+                      S5)."                                              C03: the new member; its label clause is
+                                                                         DERIVED, in the brief's words
+
+HUNK 2 (@@ -425,9 +425,14 @@): PR-2.2, the signal kinds' parenthesis -- the three rulings carried
+  op 13 word 7371     insert S3's candidate A text + "(ruling S3 of 2026-12-12T04:26:35Z, post hoc: PR-0.5);"   C04
+  op 14 word 7380     insert S2's candidate A text + its attribution, then S4's candidate A text + its attribution   C05, C06
+                      v1.4's lines 428 to 430 rewrapped around them (no v1.4 word lost or moved: the word diff shows
+                      insertions only); the texts equal RULINGS_NEEDED.txt's candidate A of S2, S3 and S4 but for the
+                      locator "PR-2.2: " and the final period
+
+HUNK 3 (@@ -1064,6 +1069,10 @@): Part 9, after the v1.2 carry paragraph -- the DERIVED sentence
+  op 15 word 17606    insert "Widened by v1.5, as a carry item and not a ruling: C3-16's question also concerns a
+                      market-wide median, which holds such effects, Feng et al.'s three mean cross-sectional rank ICs
+                      (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5)."   C07 (DERIVED from S4); its words are
+                                                                         V15-1's finding
+
+THE PATCHED COPY (patched_preregistration_phase1_v1_5.md; my_v1_4_to_patched.diff; wordiff_v1_4_patched.out)
+  The same 15 operations; op 15's text is V15-1a's: "Widened by v1.5, as a carry item and not a ruling: C3-16's
+  question also concerns a market-wide median holding such an effect, Feng et al.'s three mean cross-sectional rank
+  ICs being market-wide (ruling S4 of 2026-12-12T04:26:35Z, post hoc: PR-0.5)." Against the DRAFT it differs in
+  lines 1072 and 1073 only (118 and 75 columns).
+
+MAPPED: 15 of 15 operations -- bookkeeping 12 (C01 to C03), rulings 2 (C04 to C06), DERIVED 1 (C07). Unmapped: none.
+No British form converted (the word diff touches no v1.4 word outside the bookkeeping); no number moved (the carried
+texts hold no digit; the numbers the header adds are the ruling's time, the versions and v1.4's sha256).

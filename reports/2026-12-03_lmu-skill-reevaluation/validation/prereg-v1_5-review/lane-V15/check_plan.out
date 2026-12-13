@@ -1,0 +1,26 @@
+lane V15: the plan's change list against plan v0.10, with tmp/reeval/s9/apply_plan_v0_11.py's own SECTION and BLOCK parsers
+plan v0.10 sha256 97bf112b7639b8166078c7966b10b560e13022e51f47db94cf291f1940dcfc11 (expected 97bf112b7639b8166078c7966b10b560e13022e51f47db94cf291f1940dcfc11)
+  plan_v0_11.md P01: old occurs 1 time(s)
+  plan_v0_11.md P02: old occurs 1 time(s)
+  plan_v0_11.md P03: old occurs 1 time(s)
+  plan_v0_11.md P04: old occurs 1 time(s)
+  plan_v0_11.md P05: old occurs 1 time(s)
+  sections ['P01', 'P02', 'P03', 'P04', 'P05'] == EXPECTED
+drafter's plan_v0_11_APPLIED.md == v0.10 + P01..P05 (fill-ins unfilled): True
+  patched_plan_v0_11.md P01: old occurs 1 time(s)
+  patched_plan_v0_11.md P02: old occurs 1 time(s)
+  patched_plan_v0_11.md P03: old occurs 1 time(s)
+  patched_plan_v0_11.md P04: old occurs 1 time(s)
+  patched_plan_v0_11.md P05: old occurs 1 time(s)
+  sections ['P01', 'P02', 'P03', 'P04', 'P05'] == EXPECTED
+patched list applied, against the drafter's applied text: 9 changed lines (V15-5 and V15-1b only):
+    -line L1's catalog had been re-edited to the rulings of 2026-12-11T22:32:51Z and checked by one lane (landed by
+    -juniper-ml#2949), with the candidate texts whose words it carries
+    +line L1's catalog had been re-edited to the rulings of 2026-12-11T22:32:51Z and checked by one lane (landed
+    +afterwards by juniper-ml#2949), with the candidate texts whose words it carries
+    -Its Part 9 widens the carry item C3-16 to a market-wide median, which holds Feng et al.'s three mean cross-sectional
+    -rank ICs by S4. The scripts that held v1.4's sha256 hold v1.5's from the same pull request.
+    +Its Part 9 widens the carry item C3-16 to a market-wide median holding an effect whose mapped R2 is that of the
+    +cross-sectionally demeaned target, Feng et al.'s three mean cross-sectional rank ICs being market-wide by S4. The
+    +scripts that held v1.4's sha256 hold v1.5's from the same pull request.
+Part numbering after P05: 14.1 to 14.10 then Appendix A: ['### 14.9 The Phase-1 pre-registration v1.4 (v0.10, 2026-12-12)', '### 14.10 The Phase-1 pre-registration v1.5 (v0.11, {DATE})']
