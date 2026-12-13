@@ -153,5 +153,104 @@ class CliTest(unittest.TestCase):
             self.assertIn("No experiment runs", out)
 
 
+class SymlinkCandidateTest(unittest.TestCase):
+    """A symlinked run id that is a prune candidate is skipped, and prune goes on (ruling S23-Q3, juniper-ml#2878).
+
+    ``scan`` lists the link (``Path.is_dir`` follows it) and ``classify`` reads the run the link names, so a link to a
+    ``down`` or ``stale`` run is a candidate. ``shutil.rmtree`` refuses a symlink: before the skip, the prune ended at the
+    link with an uncaught ``OSError`` (exit 1), kept every candidate after it and printed neither its ``SKIP`` lines nor
+    ``--json``. Prune now prints ``SKIP (symbolic link, not followed): <run_id>``, leaves the link and the directory it
+    names, and prunes the other candidates; ``--dry-run`` and a prune without ``--yes`` print the same line in place of
+    ``WOULD PRUNE``.
+    """
+
+    LINK_ID = "20200101T000001Z-bbbb"
+    SKIP_LINE = "SKIP (symbolic link, not followed): 20200101T000001Z-bbbb"
+
+    def _plant(self, base: Path, *, link_target_torn_down: bool) -> "tuple[Path, Path, Path, list[Path]]":
+        """A run root holding a real down run, the link (sorting second), a real down run and a stale run."""
+        root = base / "runs"
+        root.mkdir()
+        outside = _mk_run(base, "outside-run", torn_down=link_target_torn_down)
+        evidence = outside / "evidence.txt"
+        evidence.write_text("keep")
+        link = root / self.LINK_ID
+        link.symlink_to(outside, target_is_directory=True)
+        real = [
+            _mk_run(root, "20200101T000000Z-aaaa", torn_down=True),
+            _mk_run(root, "20200101T000002Z-cccc", torn_down=True),
+            _mk_run(root, "20200101T000003Z-dddd"),
+        ]
+        return root, link, evidence, real
+
+    def _run(self, *argv: str) -> str:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = list_runs.main(list(argv))
+        self.assertEqual(rc, 0)
+        return buf.getvalue()
+
+    def _assert_link_untouched(self, link: Path, evidence: Path) -> None:
+        self.assertTrue(link.is_symlink(), "the link itself must be left")
+        self.assertEqual(evidence.read_text(), "keep", "the directory the link names must be left")
+        self.assertFalse(evidence.parent.is_symlink())
+
+    def test_prune_yes_skips_a_symlinked_down_run_and_prunes_every_other_candidate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=True)
+            self.assertEqual({r["run_id"]: r["state"] for r in list_runs.scan(root)}[self.LINK_ID], "down")
+            out = self._run("--run-root", str(root), "--prune", "--older-than", "1", "--yes")
+            self.assertIn(self.SKIP_LINE, out)
+            self.assertNotIn(f"PRUNED: {self.LINK_ID}", out)
+            for run in real:
+                self.assertFalse(run.exists(), f"{run.name} sorts around the link and must still be pruned")
+                self.assertIn(f"PRUNED: {run.name}", out)
+            self._assert_link_untouched(link, evidence)
+
+    def test_prune_json_still_prints_and_does_not_count_the_link_as_pruned(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=False)
+            out = self._run("--run-root", str(root), "--prune", "--older-than", "1", "--yes", "--json")
+            start = out.index("{\n")  # the SKIP and PRUNED lines come first, then the JSON document
+            payload = json.loads(out[start:])
+            self.assertEqual(payload["pruned"], [run.name for run in real])
+            states = {r["run_id"]: r["state"] for r in payload["runs"]}
+            self.assertEqual(states[self.LINK_ID], "stale", "a link to a stale run is a candidate too")
+            self.assertIn(self.SKIP_LINE, out)
+            self._assert_link_untouched(link, evidence)
+
+    def test_a_preview_names_the_link_as_skipped_not_as_would_prune(self) -> None:
+        for extra, note in ((("--yes", "--dry-run"), "--dry-run"), ((), "missing --yes")):
+            with self.subTest(note=note), tempfile.TemporaryDirectory() as tmp:
+                root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=True)
+                out = self._run("--run-root", str(root), "--prune", "--older-than", "1", *extra)
+                self.assertIn(self.SKIP_LINE, out)
+                self.assertNotIn(f"WOULD PRUNE ({note}): {self.LINK_ID}", out)
+                for run in real:
+                    self.assertIn(f"WOULD PRUNE ({note}): {run.name}", out)
+                    self.assertTrue(run.exists())
+                self._assert_link_untouched(link, evidence)
+
+    def test_a_second_link_naming_a_run_in_the_root_is_skipped_too(self) -> None:
+        """Every symlinked candidate is set aside, wherever it points, so a second link cannot end the prune.
+
+        The second link names ``aaaa``, a run inside the root that is a candidate under its own name; what prune does
+        with that run is not pinned here.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=True)
+            inner_id = "20200101T000004Z-eeee"
+            inner = root / inner_id
+            inner.symlink_to(real[0].name, target_is_directory=True)
+            out = self._run("--run-root", str(root), "--prune", "--older-than", "1", "--yes")
+            self.assertIn(self.SKIP_LINE, out)
+            self.assertIn(f"SKIP (symbolic link, not followed): {inner_id}", out)
+            self.assertNotIn(f"PRUNED: {inner_id}", out)
+            self.assertTrue(inner.is_symlink(), "the second link itself must be left")
+            for run in real[1:]:
+                self.assertFalse(run.exists(), f"{run.name} must still be pruned")
+            self._assert_link_untouched(link, evidence)
+
+
 if __name__ == "__main__":
     unittest.main()
