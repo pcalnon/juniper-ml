@@ -137,6 +137,64 @@ wheel, or a `--check-lock` lock pin, below a floor), `2` (usage error — no
 not-installed floor is a soft note unless `--strict` is given. Every floor (OK
 and drifted alike) is listed — no silent truncation.
 
+### Which installed copy is compared
+
+The same `juniper-*` distribution can show up more than once: two
+`site-packages` directories, an editable install beside a wheel, or a leftover
+`dist-info` from a failed upgrade. The check keeps the **lowest** version.
+Import finds the first copy on the path, not the newest, so reporting the
+highest could hide the copy that loads (the 2026-06-26 incident class). Path
+order does not change which version is kept.
+
+Ordering is PEP 440 (`packaging.version.Version`), not a string compare:
+
+| Versions | Result |
+|---|---|
+| `0.9.0` and `0.10.0` | `0.9.0` is lower. A string compare says `0.10.0` is lower, so a `>=0.10.0` floor would read OK while `0.9.0` is still installed. |
+| `0.10` and `0.10.0`; `1.0` and `1.0.0` | The same release; neither is lower, and the copy seen first is kept. A string compare treats the shorter form as older. |
+| `1.0.0a1` and `1.0.0` | The pre-release is lower, in either path order, so a `>=1.0.0` floor stays `BELOW_FLOOR` while both are installed. A string compare says `"1.0.0" < "1.0.0a1"`, keeps the final, and would read OK. |
+| `1.0.0` and `1.0.0.post1` | The post-release is higher, so `1.0.0` stays the lowest, in either path order, and a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while the final is installed. A string compare orders this pair the same way; preferring the longer string would keep the post-release and read OK. |
+| Either string is not a PEP 440 version | Both sides fall back to a string compare. The two are never compared across types. |
+
+A compare that kept only the leading numeric release would treat `1.0.0a1`,
+`1.0.0` and `1.0.0.post1` as one version and keep the first copy seen. This
+checker does not do that.
+
+`util/env_floor_drift_check.py` in juniper-ml is a different checker. It keeps
+the **highest** copy. A `BELOW_FLOOR` from this command, while a newer copy of
+the same distribution is also installed, means the older copy is still present.
+
+### A non-canonical name is still that distribution
+
+`parse_floors`, `parse_lock_pins` and `installed_juniper_versions` each fold
+the distribution name with `packaging.utils.canonicalize_name` (PEP 503) before
+the `juniper-` prefix check and before the compare. A run of `-`, `_` or `.`
+becomes a single `-`, and the name is lowercased. The report shows the folded
+name.
+
+`Juniper_Data`, `JUNIPER.DATA` and `juniper-data` are one project.
+`Juniper.Cascor` is `juniper-cascor`.
+
+| Written as | Verdict |
+|---|---|
+| Floor `Juniper_Data>=0.5.0`, lock pin `juniper-data==0.1.0` | Lock `BELOW_FLOOR` on `juniper-data`; the pin is found. |
+| Lock pin `JUNIPER.DATA==0.1.0`, floor `juniper-data>=0.5.0` | Lock `BELOW_FLOOR`: the folded pin is `juniper-data==0.1.0`. |
+| Installed `Name: Juniper_Data` at `0.1.0`, floor `juniper-data>=0.5.0` | `BELOW_FLOOR`: the package is installed, so the row is not `MISSING`. |
+| Floor `Juniper_Service_Core>=0.7.0`, lock `juniper-service-core==0.7.2` | Lock `OK`. |
+| Lock `JUNIPER.CASCOR==0.9.0`, floor `juniper-cascor>=0.5.0` | Lock `OK`. |
+| Installed `Name: Juniper.Observability` at `0.4.2`, floor `juniper-observability>=0.4.0` | `OK`. |
+
+`MISSING` and lock `ABSENT` are soft unless `--strict`, and the command then
+exits 0. That is why the fold matters: a pin or an installed `Name` that did not
+fold to the floor's name would be `ABSENT` or `MISSING`, and a below-floor copy
+would read as a clean run.
+
+`util/env_floor_drift_check.py` folds less. Its `normalize` lowercases and
+replaces each `_` with `-`. A `.` stays, so `JUNIPER.DATA` becomes
+`juniper.data` and is not a `juniper-*` name for that script. A run of
+separators is not collapsed, so `Juniper__Data` becomes `juniper--data`, which
+does not match `juniper-data`.
+
 ## Per-file coverage gate (`juniper-coverage-gap-map`)
 
 Parse a `coverage json` (coverage.py / pytest-cov `--cov-report=json`) and map
