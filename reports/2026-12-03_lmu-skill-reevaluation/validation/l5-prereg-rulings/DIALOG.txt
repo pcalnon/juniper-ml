@@ -1,0 +1,187 @@
+DIALOG FORMS -- line L5's questions for the Overtoad, in the order of patched_QUESTIONS_FOR_THE_OVERTOAD.txt
+Lane L5Q, session 9 third run, 2026-12-13 (UTC). Plain text, one field per line.
+Each form summarizes one question of patched_QUESTIONS_FOR_THE_OVERTOAD.txt (beside this file); the candidate texts
+there stay the record, and each option here keeps its candidate's meaning (option 1 is candidate A, option 2 B, option 3
+C). L5D-Q10 is not asked (finding L5Q-8), so it has no form. L5D-Q23 was added by this check (finding L5Q-22).
+Limits checked by check_dialog.py: header at most 12 characters; question at most two sentences; two to four options;
+label at most 6 words, the first ending "(Recommended)"; description at most 45 words.
+
+=== L5D-Q1
+Header: G1 decoder
+Question: L5's benchmark gate requires the decoder check to pass, and that check failed only because the model's float decoder at zero delay is inexact from order 5, a function no L5 benchmark calls. Should the gate open for L5's runs anyway?
+Option 1 label: Open the gate (Recommended)
+Option 1 description: Treat the decoder condition as met for every run that does not use the model's decoder, recorded as a numbered departure from the plan; L5's benchmarks may start once the gate's other conditions hold.
+Option 2 label: Keep it closed
+Option 2 description: The gate stays closed until a corrected decoder passes the check, or until you waive the condition by name later; no L5 benchmark starts before then.
+
+=== L5D-Q2
+Header: Re-selection
+Question: A pending re-run of the study's model selection on the corrected data may rank a new configuration first, which under the Phase-1 rules only changes what is reported beside the data-defect verdict. If it does, should L5 also add that configuration to its detection-floor runs and to the factorial?
+Option 1 label: Fix now, add it (Recommended)
+Option 1 description: Freeze the configuration set now; the re-selection runs before any floor run on corrected data, and a newly top-ranked configuration joins the floor runs and the factorial before any of their results is read, logged, not post hoc.
+Option 2 label: Fix now, report only
+Option 2 description: Freeze the set now; a newly top-ranked configuration is only reported beside the data-defect verdict, as the Phase-1 rules read it, and joins neither the floor runs nor the factorial.
+Option 3 label: Wait for the re-selection
+Option 3 description: Do not push L5's pre-registration until the re-selection has run and its top configuration is entered, which puts L5 behind the re-extraction of the data cache.
+
+=== L5D-Q3
+Header: Look-back
+Question: The trading use case's claims are judged at the look-back L5 declares, and both look-backs enter its multiple-testing family if both are tried. Which look-back or look-backs should L5 declare?
+Option 1 label: Both look-backs (Recommended)
+Option 1 description: Test claims at look-backs 32 and 64, both in one Holm family per configuration (sixteen members: eight horizons at each), so no look-back is chosen after the study's results were read.
+Option 2 label: Look-back 64 only
+Option 2 description: Declare look-back 64, eight members per family and more power per claim; look-back 32 is reported beside and enters no family. The choice follows the study's results.
+
+=== L5D-Q4
+Header: Horizons > 1
+Question: Results at horizons of 2 to 63 sessions need the model re-fitted and its detection floor measured at each horizon, the largest single block in the budget (140 CPU hours at the upper count). Which configurations and datasets get that?
+Option 1 label: Confirmation sets, pooled (Recommended)
+Option 1 description: The five main configurations on the eight confirmation datasets plus the pooled design's configurations; the twelve development datasets are not re-fitted, so their per-dataset power verdicts beyond one day are not given and the evaluation's fitness there is not measurable.
+Option 2 label: All twenty datasets
+Option 2 description: The five main configurations on all twenty datasets at every horizon, about twice the cost (283 against 140 CPU hours), adding development cells that only per-dataset power and fitness verdicts read.
+
+=== L5D-Q5
+Header: Fallback
+Question: When a test's inference route fails its size calibration on L5's own data, what does L5 do? Under either option the routes the Phase-1 file fixes for the trading and research-claim verdicts are never switched.
+Option 1 label: Try routes in order (Recommended)
+Option 1 description: For routes L5 chooses, try the other admitted routes in a fixed order and report on the first that passes, logged; if none passes, report on the original route with its measured size beside it.
+Option 2 label: Never switch routes
+Option 2 description: Every verdict stays on its original route, reported with its measured size and the other admitted routes' outcomes beside it.
+
+=== L5D-Q6
+Header: SE ratio
+Question: Ruling on the trading test's two statistics, you wrote "let's keep, evaluate, and display both of these", which the pre-registration reads as the ratio of their standard errors being evaluated and displayed at every horizon. Should "evaluated" mean an interval or a test?
+Option 1 label: An interval (Recommended)
+Option 1 description: Show the ratio with its 95% stationary-bootstrap interval at every horizon; it decides nothing.
+Option 2 label: A test against 1
+Option 2 description: Test the ratio against 1 (one-sided, alpha 0.05) at every horizon and display the result; it decides nothing.
+
+=== L5D-Q7
+Header: Shown size
+Question: Beside the trading verdict (its original statistic) and each research-claim verdict (the method-level test), a "measured size" is displayed. Should it be the best-practices line's synthetic figure, or a size L5 measures on the configuration itself?
+Option 1 label: L5's own, synthetic beside (Recommended)
+Option 1 description: Show each test's rejection rate in L5's null runs (returns resampled, model re-fitted, no signal) on that configuration and dataset, with the synthetic figure beside it; where no null run exists, the synthetic figure alone, marked.
+Option 2 label: Synthetic figure only
+Option 2 description: Show the best-practices line's synthetic figures (its size tables 10 and 11), which are not measured on the configuration the verdict is about.
+
+=== L5D-Q8
+Header: Bootstrap
+Question: The Phase-1 bootstrap that gives every share interval and decides the risk-forecast verdict was measured oversized (0.080 to 0.152 at nominal 0.05 on the research-claim series; at the risk boundary 0.056 at one day, within tolerance, then up to 0.101). Keep it with its measured size shown, or amend the Phase-1 file?
+Option 1 label: Keep, show its size (Recommended)
+Option 1 description: Keep the bootstrap as written; every interval carries its size measured on that cell, and a verdict whose bootstrap fails that check is shown with its size and named size-distorted.
+Option 2 label: Amend for risk verdicts
+Option 2 description: A new Phase-1 version before L5's push moves the risk-forecast test to Bartlett weights with fixed-b critical values (sized 0.038 to 0.052); share intervals stay on the bootstrap with their size shown.
+
+=== L5D-Q9
+Header: C3-16 value
+Question: Some literature effects are measured on cross-sectionally demeaned returns yet count toward the own-ticker and, by your S4 ruling of 2026-12-12, the market-wide plausible effect sizes. Should those medians use each such value as mapped, or multiplied by the idiosyncratic share of return variance (about 0.56)?
+Option 1 label: Multiplied (Recommended)
+Option 1 description: Use the multiplied value, so each value meets its raw-return floor in the same unit; the as-mapped value is reported beside it. Both values enter the injected levels, so no run changes.
+Option 2 label: As mapped
+Option 2 description: Use the value as mapped and report the multiplied one beside it; this sets a demeaned-target R2 against a raw-return floor. Both values enter the injected levels, so no run changes.
+
+=== L5D-Q11
+Header: Drift test
+Question: The non-stationarity checks need fixed parameters: the predictor, alpha, the drift size, the deciding horizon, the aggregation across datasets, the rolling window's length and the rolling-window comparison's margin. Which set?
+Option 1 label: Lagged-return set (Recommended)
+Option 1 description: Predictor the one-session lagged own return; alpha 0.05; drift 0.3 standardized; horizon 1 decides; replicated on two of three confirmation sets; rolling window of the first fold's length; margin the research-claim margin at each horizon.
+Option 2 label: Same, model-forecast predictor
+Option 2 description: As the first set, but the predictor is the log-returns-alone model's ridge-1,000 forecast (the plan's example), whose per-fold slope also carries the expanding fit's estimation noise.
+
+=== L5D-Q12
+Header: Capacity
+Question: The checks of the architecture's capacity need fixed margins, tolerances and a training precision for the trained reference LMU. Which set?
+Option 1 label: Paper gaps, float32 (Recommended)
+Option 1 description: Margins 0.005 NRMSE and 1.34 accuracy points (the parallel-LMU paper's gaps between two LMU variants); the volatility share margin 0.02 q; the solver within 1e-6 (objective) and 1e-4 (predictions), the identity check within 1e-6; float32 training, float64 identity check.
+Option 2 label: Round margins, float64
+Option 2 description: Margin 0.0049 NRMSE (10% of 0.0487, one unseeded run of the reference code) and 1 accuracy point; float64 training throughout, slower and off the published regime; the rest as the first set.
+
+=== L5D-Q13
+Header: Input margin
+Question: Whether a representation or information-set change moves the study's result beyond chance needs a margin. Which margin?
+Option 1 label: Material-change rule (Recommended)
+Option 1 description: max(0.005, 0.1 times the as-run value) on cv_r2 and pooled R2, the Phase-1 file's ratified material-change rule, carried by the same rule to the volatility statistic.
+Option 2 label: The cell's own margin
+Option 2 description: Use the cell's margin from the detection-floor runs (the research-claim margin on returns, the risk margin on volatility), which on volatility is tied to the risk baselines.
+
+=== L5D-Q14
+Header: Interval
+Question: The intervals of a detection floor, of the evaluation-power comparison and of the estimation-variance ratio are bootstrap intervals, and the fitted model and the shrunk oracle are scored on the same simulated draws. Should the bootstrap resample the two independently or in pairs?
+Option 1 label: Independently (Recommended)
+Option 1 description: The best-practices line's recommendation: resample each arm's repetitions independently, refit both power curves, take 2,000-draw percentile intervals, and first check coverage on synthetic curves with true ratios 2 and 1.25.
+Option 2 label: In pairs
+Option 2 description: Resample each draw's pair together, refit both curves, same intervals and coverage check; a departure from the recommendation whose gain is unknown until the check runs.
+
+=== L5D-Q15
+Header: Lag set
+Question: For the reversal and reframed-target tests, the best-practices line recommended the research-claim test's route at each horizon, a single route at one day. At one day, use that single route, or the plan's set of several lags with the most conservative verdict?
+Option 1 label: Lag set at one day (Recommended)
+Option 1 description: At one day, take the most conservative of Bartlett 2 lags (fixed-b), lag 7 and lag 15; at longer horizons, the non-overlapping-blocks route; each test calibrated on its own data.
+Option 2 label: Single route, as recommended
+Option 2 description: Use the research-claim route alone at every horizon, the recommendation as written; at one day this is a single lag, a numbered departure from the plan's lag rule.
+
+=== L5D-Q16
+Header: Tolerances
+Question: A known-outcome check that fails its tolerance supports an implementation defect. Which tolerances should delay reconstruction, June's regression check and the reference LMU's reproduction use?
+Option 1 label: Factor 1.25, 1e-6/5% (Recommended)
+Option 1 description: Delay reconstruction within a factor 1.25 (the comparison line's own calibration factor, not a ruling); June's metrics within 1e-6 relative for closed-form readouts, 5% for Adam-trained ones; the reference LMU within a factor 1.25 of 0.0487.
+Option 2 label: Tighter, looser reference
+Option 2 description: Factor 1.10; 1% for every June row; the reference LMU within a factor 1.5 of 0.0487. Tighter factors risk declaring a defect on a pipeline difference.
+
+=== L5D-Q17
+Header: Held-out C4
+Question: The detection floors are measured on the twenty datasets' cross-validation folds. Should they also be measured on the twelve 176-date held-out partitions?
+Option 1 label: No (Recommended)
+Option 1 description: Report the evaluation's fitness on the held-out partitions as not measurable (floor unmeasured); no other verdict reads a floor there, and on 176 dates the floor would lie far above every threshold.
+Option 2 label: Yes, in-span structure
+Option 2 description: Measure the floor there for the five main configurations with the in-span signal; its cost is not estimated, for an outcome the study's oracle power already foreshadows.
+
+=== L5D-Q18
+Header: Pooled cfgs
+Question: The pooled 20-ticker design needs scale-free inputs. Which model configurations run on it?
+Option 1 label: Two scale-free configs (Recommended)
+Option 1 description: The log-returns-alone inputs at linear ridge 1,000 and the volatility readout on returns: both scale-free and reading none of the defective columns, so no column is dropped across the pool.
+Option 2 label: Add carried rows, columns dropped
+Option 2 description: Also run the three carried rows on log-relative inputs with total_shares, market_cap and days_since_report dropped for all twenty tickers, a new input set defined for this pool alone.
+
+=== L5D-Q19
+Header: Pool route
+Question: A claim found on the pooled design must be replicated by a route declared now, before any pooled result is read. Which route?
+Option 1 label: Late confirmation rows (Recommended)
+Option 1 description: Both 2019-2026 confirmation universes over their rows after 2023-12-27, the only rows no development dataset contains.
+Option 2 label: Held-out partitions
+Option 2 description: The pooled members' held-out test partitions ending 2021-12-29, read once; two of them the study already read for its chosen rows, so this is partly a second reading.
+
+=== L5D-Q20
+Header: Ablation set
+Question: The architecture ablation's study-data task, on which the capacity share verdict is judged, runs on one development dataset. Which dataset and targets?
+Option 1 label: sector5 2015-2022 (Recommended)
+Option 1 description: sector5 2015-2022 at look-back 64, whose every column is clean (no data correction), on the return and absolute-return targets.
+Option 2 label: aapl 2015-2022
+Option 2 description: aapl 2015-2022 at look-back 64 (one ticker, cheaper; the earlier probe's dataset) on corrected columns, with the same targets.
+
+=== L5D-Q21
+Header: CPU cap
+Question: The budget estimates 337 to 763 CPU hours for what it can measure and leaves five items unmeasured, one possibly larger than the floor runs. What cap binds L5's runs, and what is cut if it is reached?
+Option 1 label: 763 h plus probes (Recommended)
+Option 1 description: Cap at 763 CPU hours plus each unmeasured item's timing-probe projection; past it, whole blocks are cut in a fixed order (longer horizons first) before any of their results is read; core blocks are never cut; the Mackey-Glass training seeds stop at 10.
+Option 2 label: Your lower figure
+Option 2 description: A cap you name (the lower estimate is 337 CPU hours), with the same cut order; below the design's own estimate it cuts blocks before any probe shows the need.
+Option 3 label: Probe first, cap later
+Option 3 description: Run the timing probes before the push, reading no result, as the plan asks before scheduling; then set the cap with every item measured, at the cost of another question round.
+
+=== L5D-Q22
+Header: Holm family
+Question: Should a multiple-testing (Holm) family hold one configuration's claims across horizons and look-backs, or one use case's claims across every configuration?
+Option 1 label: Per configuration (Recommended)
+Option 1 description: One family per model, configuration and use case, over the horizons at each tried look-back, as the pre-registration words the trading and risk families; the number of configurations claimed is reported beside each claim.
+Option 2 label: Per use case
+Option 2 description: One family per use case holding every configuration, horizon and look-back: stricter, with up to 80 members for the five main configurations.
+
+=== L5D-Q23
+Header: Sign changes
+Question: The trading threshold uses how often the oracle forecast's sign changes between consecutive h-day blocks, and beyond one day the draft counts the signal's sign on each block's first day, while the oracle forecast of an h-day return is the signal summed over the block. Which sign should be counted for horizons 2 to 63?
+Option 1 label: Block's summed signal (Recommended)
+Option 1 description: Count sign changes of the signal summed over each block, the oracle forecast of the h-day return the trading position bets on; identical to the draft's reading at one day.
+Option 2 label: First day's signal
+Option 2 description: Count sign changes of the signal on each block's first day, where the position is set (the draft's reading): a one-day signal rather than the h-day forecast.
