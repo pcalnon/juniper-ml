@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Operator documentation from eleven Cursor flood-4 docs pull requests, every sentence re-derived against `main`**
+  (juniper-ml#2794, #2796, #2833, #2837, #2839, #2844, #2848, #2856, #2857, #2859 and #2876, with #2849's text as
+  #2844 carried it; the Overtoad's ruling S22-Q1). `docs/REFERENCE.md` 0.6.109 gains "A juniper-ci-tools pin the
+  preflight withholds", "What a workflow variable becomes", "Shared checker keeps the lowest copy", "A non-canonical
+  name is still that distribution", "The relay start time", "A queue id with no task is dropped" and "A plain-text TSV
+  is invisible to spelling verify"; `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.78),
+  `docs/DOCUMENTATION_OVERVIEW.md` (0.2.59) and `juniper-ci-tools/README.md` follow. It corrects `main` where it was
+  wrong or silent: F-CANOPY-037 is closed (the ledger's 2026-09-05 close; triage prints `FIXED`), not open; the run
+  lister's state table gains `not_stopped`; and the suite driver's operator section gives the launcher transcript's
+  `0600` mode and its symlink rules. Where a pull request had gone stale (juniper-ml#2956 replaced the symlinked-prune
+  abort #2876 described, and #2792, #2843, #2845, #2846, #2847, #2854, #2855 and #2958 landed tests the pull requests
+  do not name) or was wrong, the text says what `main` does.
 - **`util/ad-hoc/2026-12-11_verify_juniper_ml_0_11_6_published.py`** checks the release the Overtoad's gate published
   on 2026-12-12 (00:36Z, publish run 48831088708), in 34 checks. juniper-ml 0.11.6's `requires_dist` and its wheel's
   `METADATA` carry `juniper-recurrence<0.10.0,>=0.9.0` and `juniper-recurrence-model<0.9.0,>=0.8.0` under

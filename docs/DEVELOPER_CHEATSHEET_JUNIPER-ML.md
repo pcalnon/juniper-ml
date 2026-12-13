@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.77
-**Date**: 2026-11-30
+**Version**: 1.0.78
+**Date**: 2026-12-13
 **Project**: juniper-ml
 
 ---
@@ -66,7 +66,8 @@
 | `python util/experiments/compare_baseline.py --baseline TAG --suite SUITE_DIR` | Split-compare a suite to a Q-8 baseline (exit 0 PASS/WAIVED, 1 FAIL, 2 REFUSED) |
 | `util/experiment_stack.bash --down RUN_ID`             | Tear down a run (pidfile-first; keeps `artifacts/`) |
 | `python util/experiments/list_runs.py`                 | List experiment `RUN_DIR`s (directory-truth; default `~/.local/state/juniper-experiments`) |
-| `python util/experiments/list_runs.py --prune --older-than 7 --dry-run` | Preview prune of `down`/`stale` runs older than 7 days (never deletes) |
+| `python util/experiments/list_runs.py --json --state not_stopped` | List runs whose teardown left a process running. `--prune` never deletes this state |
+| `python util/experiments/list_runs.py --prune --older-than 7 --dry-run` | Preview prune of `down`/`stale` runs older than 7 days (never deletes; never a `not_stopped` or `up?` run, nor a symlinked run id) |
 | `/opt/miniforge3/envs/JuniperCascor1/bin/python util/ad-hoc/2026-10-04_recurrence_equities_cv_matrix.py replay --data-url URL --recurrence-url URL --out-dir DIR` | W0.8 HTTP replay of the E-H crossval body and a no-model-keys control on a per-run stack (URLs from that run's `ports.json`). Exit 0 is not HTTP 200 |
 | `python3 -m unittest -v tests/test_list_runs.py`       | Lister/pruner state + `--prune` safety pins |
 | `LD_LIBRARY_PATH= /opt/miniforge3/envs/JuniperCanopy1/bin/python util/ad-hoc/e2e_seg17_topology_driver.py --step probe` | Score Topology-tab rows against isolated `:8051` (`STEPS` names only) |
@@ -614,7 +615,7 @@ an awaited `httpx.AsyncClient`. Do **not** reintroduce a module-global expressio
 health endpoints X7 is defined by. Both scans read `main.py` only; the metrics relay is a named miss.
 Hardcoded canopy path. Full contract: [REFERENCE — X7 Off-Loop Census](REFERENCE.md#x7-off-loop-census).
 
-**Topology step order / W-id facts (#1695):** `--step` is order-preserving on one page. `topo` fills the raw-topology store, so a later `topostate` scores M-18 `INDETERMINATE` — harness artifact. Re-drive `--step topostate` alone. `W4-01..17` / `W1-12..14` **are** matrix §4 steps (17 and 19 numbered steps) — F-E2E-007 claimed they never existed and was withdrawn; F-037 stays OPEN on its undriven `ws-cascade-add-buffer` growth trigger. Triage takes the first severity token in the header. [REFERENCE](REFERENCE.md#canopy-e2e-topology-step-order-and-blast-radius-ids).
+**Topology step order / W-id facts (#1695):** `--step` is order-preserving on one page. `topo` fills the raw-topology store, so a later `topostate` scores M-18 `INDETERMINATE` — harness artifact. Re-drive `--step topostate` alone. `W4-01..17` / `W1-12..14` **are** matrix §4 steps (17 and 19 numbered steps) — F-E2E-007 claimed they never existed and was withdrawn. F-037 is closed: the 2026-09-05 growth probe drove `ws-cascade-add-buffer`, and triage prints `FIXED`. Triage takes the first severity token in the header. [REFERENCE](REFERENCE.md#canopy-e2e-topology-step-order-and-blast-radius-ids).
 
 **Memory-budget slack (planning):** `headroom` from `memory_budget_check.py` is `ceiling - chars` and is **not**
 a CI failure when it sits below planning slack. `measure-growth` prints `median` / nearest-rank `p90` / `max`
@@ -767,7 +768,9 @@ Tip: orphaned cascor workers outside `JuniperProject.pid` need `KILL_WORKERS=1 u
 Tip: never set `HEALTH_CHECK_INTERVAL=0` to "poll faster" — that busy-loops forever (`sleep 0` never advances elapsed).
 Post-[#782](https://github.com/pcalnon/juniper-ml/pull/782), invalid/zero intervals log a WARNING and clamp to `1s`. Prefer the default `2`.
 
-Tip: `python util/env_floor_drift_check.py --repo-root PATH [--env NAME|--site-packages DIR]` — precedence is `--site-packages` then `--env` then `ecosystem.yaml` `used_by`; exit `2` means resolution failed (not a floor finding). Multi-site keeps the **highest** installed version. Coverage: [#796](https://github.com/pcalnon/juniper-ml/pull/796) / [#802](https://github.com/pcalnon/juniper-ml/pull/802). Full contract: [REFERENCE — Environment Floor Drift](REFERENCE.md#environment-floor-drift-check).
+Tip: `python util/env_floor_drift_check.py --repo-root PATH [--env NAME|--site-packages DIR]` — precedence is `--site-packages` then `--env` then `ecosystem.yaml` `used_by`; exit `2` means resolution failed (not a floor finding). Multi-site keeps the **highest** installed version. The shared `juniper-env-drift-check` keeps the **lowest** copy instead (PEP 440: `0.9.0` is below `0.10.0`; a string compare hides it). Coverage: [#796](https://github.com/pcalnon/juniper-ml/pull/796) / [#802](https://github.com/pcalnon/juniper-ml/pull/802). Full contract: [REFERENCE — Environment Floor Drift](REFERENCE.md#environment-floor-drift-check) ([lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy)).
+
+Tip: `juniper-env-drift-check` treats `Juniper_Data`, `JUNIPER.DATA` and `juniper-data` as one distribution (PEP 503) in the floor, the lock pin and the installed `Name`, so a `0.1.0` copy under any of those spellings against `juniper-data>=0.5.0` is `BELOW_FLOOR`. `util/env_floor_drift_check.py` does not fold `.`. See [REFERENCE — A non-canonical name](REFERENCE.md#a-non-canonical-name-is-still-that-distribution).
 
 Tip: malformed input in that YAML or in `pyproject.toml` (`conda_envs` as a list, non-UTF-8 bytes, an unquoted `NO:` key, `project` as an array) is the same exit 2, not a traceback (juniper-ml#2001). A bad extra does not drop floors declared in `dependencies`. See [Malformed operator input](REFERENCE.md#malformed-operator-input).
 
@@ -886,6 +889,8 @@ Tip: a `/ws/control` or `/ws/workers` text frame of exactly **65536** characters
 
 Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not canceled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
 
+Tip: a queue id with no pending task is dropped. `get_next_assignment` returns `None` for that call and does not assign the task behind it; the next idle dispatch does. Putting the unknown id back, as a busy refusal puts a real task back, would stall the queue. A busy refusal logs at DEBUG; this return does not. See [REFERENCE — a queue id with no task](REFERENCE.md#a-queue-id-with-no-task-is-dropped).
+
 Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalized (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
 
 Tip: `predict_merge --pr` **hard-fails** (exit `2`) when `gh` exits nonzero or returns non-JSON, while `--batch` soft-`ERROR`s that row and keeps going. A deleted `.py` stays in `true_delta` for the symbol screen but is filtered out of the pre-commit battery, so a pure-deletion PR can be gate-clean and still `DAMAGED-FIX-FIRST`.
@@ -951,7 +956,8 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Finding triage exit 0 with open P0/P1 | Always exits 0. Read the totals block. |
 | One green topology paint "closes" F-037 | Need 11 sessions. Census exit 0 with `painted==0` is a measured miss, not a harness fail. `scope=invalid` means train first. [F-CANOPY-037](REFERENCE.md#f-canopy-037-render-census). |
 | `list_runs.py` empty but runs exist | Default `--run-root` ignores `JUNIPER_EXP_RUN_ROOT`; pass `--run-root`. Non-convention names are invisible. |
-| `WOULD PRUNE` / nothing deleted | Need `--prune --yes` without `--dry-run`. `up?` is never pruned (`SKIP (live recorded pid)`). |
+| `WOULD PRUNE` / nothing deleted | Need `--prune --yes` without `--dry-run`. `up?` is never pruned (`SKIP (live recorded pid)`). `not_stopped` is never pruned (`SKIP (its teardown left a process running)`), including when `--state not_stopped` is the filter. |
+| `SKIP (symbolic link, not followed)` after `--prune` | The run id is a symlink to a `down` or `stale` run. Prune never deletes or follows a link, and still prunes the other runs; remove the link by hand if that run should go. [Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy). |
 | `topo` PASS, depth label still `"0 of 40"` | Expected on `main` — M-06's `OR` can pass on the stats bar; M-07 never asserts the label. See [REFERENCE](REFERENCE.md#canopy-e2e-topology-driver). |
 | `topoevents` M-12 FAIL, `plotly_click_events=0` | Expected on `main` — empty-space click is unreachable. Do not `gd.emit`. |
 | `topo` FAIL, depth label still `"0 of 40"` | Expected until F-CANOPY-042 lands in the product — M-06 now requires **both** halves; M-07 requires `"all"`. See [REFERENCE](REFERENCE.md#canopy-e2e-topology-driver). |
@@ -962,6 +968,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Dataset driver import dies with `_PyObject_NextNotImplemented` | Prefix `LD_LIBRARY_PATH=`. Not a Playwright failure. |
 | Experiment `--up` misuse / exit `2` | Need one action + `--cascor` and/or `--recurrence`. |
 | Experiment health timeout | Check `$RUN_DIR/logs/`; default wait is `90s` (cold recurrence). Set `JUNIPER_EXP_PROJECT_DIR` in worktrees. |
+| Suite `stack_up_log` is `null`, `stack_up.log` is not in `$RUN_DIR/logs/`, or another account cannot read it | Created mode `0600`, owner-only. A symlinked run dir or `logs/` writes `stack_up-<run_id>.log` in the cell dir; a symlink at the log file, or a `logs/` that is not a directory, leaves `stack_up_log` `null` (stderr says why) and does not change the cell outcome. [REFERENCE — Paths, resume, and outputs](REFERENCE.md#paths-resume-and-outputs). |
 | Default `equities` create hangs / 30 s client timeout | The data service's `JUNIPER_DATA_EQUITIES_MAX_SYMBOLS` was raised, so an omitted `symbols` fans out over all 503 S&P names again (~34 min). Set `dataset.params.symbols`. At the default ceiling (14) the same request is refused at once with a 422, unless truncation is allowed. `max_symbols` only lowers the cap, and an over-cap list is refused or, with `allow_truncation`, cut and annotated — never sliced silently (juniper-data#354). See [REFERENCE — Equities Symbol Cap](REFERENCE.md#equities-symbol-cap). |
 | Experiment `bring-up failed` / partial stack | `do_up` already ran `teardown_run` — read `teardown.json` + logs; confirm lockdirs gone before retry. |
 | Suite report only useful number is `wall_seconds` | Pre-#1643 artifact — re-run on current `run_suite`; `wall_seconds` is de-ratified (~5% Grafana-bridge move). |
@@ -971,7 +978,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | csv_import `FileNotFoundError` on `--up` | `JUNIPER_DATA_IMPORT_DIR` default is `/data/imports`. Export a real on-host directory; `file_path` is relative to it. |
 | Experiment `pidfile path refused` | Pid-reuse refuse → kill-by-port on the recorded port only; WARNING means inspect `ss` before reuse (open #923). |
 | Experiment `… is NOT this run's` | Another run or process holds the port (a launcher with another lock root, or one from before the juniper-ml#2752 fix); teardown kills only processes whose cwd or run-scoped launch variables name this `RUN_DIR`. If this run's `--up` failed on it, the run's own server may still be running with no socket, and teardown cannot see it: look for processes whose cwd or launch variables name the `RUN_DIR` (juniper-ml#2763). |
-| Experiment `--down` exits 1, `NOT stopped` | A pidfile's process outlived teardown (its kill was refused, or it survived SIGKILL); the pidfile is kept and `teardown.json` lists it under `not_stopped`. |
+| Experiment `--down` exits 1, `NOT stopped` | A pidfile's process outlived teardown (its kill was refused, or it survived SIGKILL); the pidfile is kept and `teardown.json` lists it under `not_stopped`. `list_runs.py` classifies the run `not_stopped` and will not prune it. Stop the process, then `--down` again until that list is empty. |
 | In-use probe reports every tree `IN USE` | That was the first-run failure mode — the probe's own argv. WEAK cmdline must not set the exit code; only cwd/open-fd is STRONG. |
 | In-use probe `CAUTION` / `review` | A process names the path in argv but is not sitting in the tree. Glance; do not treat as `REFUSE`. |
 | In-use probe exit 2 | No worktree arguments — it printed usage. The cwd-only liveness probe exits 0 on the same misuse. |
@@ -1249,7 +1256,7 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 - [Recurrence Upstream Error Text](REFERENCE.md#recurrence-upstream-error-text) -- a 502 `detail` can contain a rejected data API key; the driver copies it into the run record
 - [One caller per recurrence service](REFERENCE.md#one-caller-per-recurrence-service) -- one `train_lock` and one model per service; a busy train is a `409` (exit 4)
 - [Suite Report Gate Inputs](REFERENCE.md#suite-report-gate-inputs) -- `run_suite` P2 1.4: both gate inputs in `aggregate.csv` / `REPORT.md`; `--compare-baseline` reporting only
-- [Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) -- `list_runs.py` directory-truth scan; `--prune` ≠ `--down`
+- [Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) -- `list_runs.py` directory-truth scan; `--prune` ≠ `--down`; `not_stopped` is listed and never pruned; a symlinked run id is skipped, never followed
 - [Suite Driver](REFERENCE.md#suite-driver) -- `run_suite.py` expansion, resume, cascor parallel floor, Grafana env toggle
 - [Recurrence Degraded Outcome and Headline Metrics](REFERENCE.md#recurrence-degraded-outcome-and-headline-metrics) -- `degraded` is not a success (exit 1); `train_r2` / `cv_r2` from nested `stats.recurrence`; cascor accuracy columns empty
 - [Experiment Stats Summary](REFERENCE.md#experiment-stats-summary-ss83) -- `stats.json` / `summary.md` read-path; de-ratified wall; scrape_confirmed tri-state
@@ -1276,6 +1283,8 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 - [Replay speed, range, and a paused completion](REFERENCE.md#replay-speed-range-and-a-paused-completion) -- shared replay clamps speed to [-10, 10]; below 0.1 the index stays; a fit that returns while paused settles COMPLETED (unreleased; 0.7.2 and earlier stay wedged, PAUSED and then STARTED after a resume, until stop or reset); a start while a stopped run's fit is still running is a 409 (unreleased; 0.7.2 and earlier run it beside that fit)
 - [Conda Env Torch Shadow](REFERENCE.md#conda-env-torch-shadow-diagnostic-p-5) -- exit **2** is P-5 free-threaded; exit **4** is May-7 wheel layout
 - [Environment Floor Drift — Malformed Input](REFERENCE.md#malformed-operator-input) -- a truthy non-mapping exits 2 with a reason; a bad extra does not drop `dependencies` floors
+- [Environment Floor Drift — lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy) -- `juniper-env-drift-check` keeps the lowest installed copy (PEP 440): `1.0.0a1` stays below `1.0.0`, `1.0.0.post1` above it; `util/env_floor_drift_check.py` keeps the highest
+- [Environment Floor Drift — non-canonical name](REFERENCE.md#a-non-canonical-name-is-still-that-distribution) -- `Juniper_Data`, `JUNIPER.DATA` and `juniper-data` are one distribution for `juniper-env-drift-check`; the local script does not fold `.`
 - [MEMORY.md Index Check](REFERENCE.md#memorymd-index-check) -- local `MEMORY.md` gate; hook-not-line; CI cannot see `~/.claude`
 - [Canopy E2E Topology Driver](REFERENCE.md#canopy-e2e-topology-driver) -- `e2e_seg17_topology_driver.py`; `STEPS` is the authority; M-06/M-07/M-12 can PASS the easier half
 - [Juniper Project-Tree Backup](REFERENCE.md#juniper-project-tree-backup) -- per-repo `.tbz2.gpg` (restore `-xjf`); not the Duplicati `$HOME` lane
@@ -1300,6 +1309,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-11-30
-**Version:** 1.0.77
+**Last Updated:** 2026-12-13
+**Version:** 1.0.78
 **Maintainer:** Paul Calnon

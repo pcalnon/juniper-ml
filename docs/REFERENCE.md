@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.108
+**Version:** 0.6.109
 **Status:** Active
 **Last Updated:** 2026-12-13
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -91,6 +91,7 @@
 - [Required-Context Ruleset Writer](#required-context-ruleset-writer)
 - [Ruleset Scope Guard](#ruleset-scope-guard)
 - [Sibling Packages](#sibling-packages)
+- [A plain-text TSV is invisible to spelling verify](#a-plain-text-tsv-is-invisible-to-spelling-verify)
 - [Version History](#version-history)
 - [Build and Release](#build-and-release)
 - [Flood-Remediation CI Gates](#flood-remediation-ci-gates)
@@ -1604,9 +1605,39 @@ python util/env_floor_drift_check.py --repo-root .
 
 #### Multi-site / multi-interpreter versions
 
-When an env (or repeated `--site-packages`) yields several `site-packages` dirs, `installed_juniper_versions` keeps the **highest** version across them. A later lower wheel must not clobber an earlier higher one (false `BELOW_FLOOR`). Underscore dist names normalize to kebab-case; malformed / unreadable `METADATA` and non-`juniper-*` dists are skipped.
+When an env (or repeated `--site-packages`) yields several `site-packages` dirs, `installed_juniper_versions` keeps the **highest** version across them. A later lower wheel must not clobber an earlier higher one (false `BELOW_FLOOR`).
+
+`normalize` lowercases a name and turns each `_` into `-`. A `.` stays, so `JUNIPER.DATA` is not a `juniper-*` name here, and a run of separators is not collapsed (`Juniper__Data` is `juniper--data`). `tests/test_env_floor_name_fold.py` (juniper-ml#2958) pins the lowercase and the `_` fold, in a floor and in an installed `Name`. Malformed / unreadable `METADATA` and non-`juniper-*` dists are skipped. The shared checker folds `.` as well; see [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution).
 
 Coverage: juniper-ml#796 (`ResolveSiteDirsTest` — precedence + exit-2 reasons) and #802 (`InstalledVersionsTest` — highest-across-dirs / malformed skip), both merged 2026-07-27. Structural CI gate: `tests/test_env_floor_drift_check.py` (synthetic dist-info only; real-env scan is host-manual). `MalformedOperatorInputGuardTest` in that file pins the degrade-to-exit-2 cases below.
+
+#### Shared checker keeps the lowest copy
+
+`juniper-env-drift-check` (`juniper-ci-tools`, `juniper_ci_tools.env_drift_check.installed_juniper_versions`) is a different tool. It keeps the **lowest** installed copy of a `juniper-*` distribution, in either path order. Import loads the first copy on the path, not the newest, so a higher copy must not hide a lower one (the 2026-06-26 incident class).
+
+Ordering is PEP 440 (`packaging.version.Version`). `0.9.0` is below `0.10.0`; a string compare says the opposite, and a `>=0.10.0` floor would then read OK while `0.9.0` is installed. `0.10` and `0.10.0` are the same release, as are `1.0` and `1.0.0`. An unparseable operand falls back to a string compare on both sides. Same-width pairs (`0.4.0` below `0.4.1`), which `juniper-ci-tools/tests/test_env_drift_check.py` (`VersionLtTest`, `InstalledVersionsTest`) pins, do not catch a string compare. `juniper-ci-tools/tests/test_version_lt_multidigit.py` (juniper-ml#2843) does: it pins `0.9.0` below `0.10.0`, `0.10` equal to `0.10.0`, `1.0` equal to `1.0.0` and `1.0.0a1` below `1.0.0`; that `0.9.0` is the copy kept beside `0.10.0`, in either path order; and that a `>=0.10.0` floor then reports `BELOW_FLOOR`. `juniper-ci-tools/tests/test_unparseable_version_fallback.py` (juniper-ml#2847) pins the string fallback on both sides.
+
+A pre-release stays the copy the floor sees. `1.0.0a1` beside `1.0.0` keeps `1.0.0a1` in either path order, so a `>=1.0.0` floor stays `BELOW_FLOOR`. A string compare says `"1.0.0" < "1.0.0a1"`, keeps the final, and would read OK.
+
+A post-release is the other direction. `1.0.0.post1` is above `1.0.0`, so the final stays the lowest, and a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed. A string compare orders that pair the same way (`"1.0.0" < "1.0.0.post1"`); preferring the longer string would keep the post-release and read OK. `juniper-ci-tools/tests/test_prerelease_stays_the_lowest_copy.py` (juniper-ml#2846) pins this pair and the pre-release pair: the lower copy is kept in either path order, and the floor reads `BELOW_FLOOR`.
+
+A compare that kept only the leading numeric release would treat `1.0.0a1`, `1.0.0` and `1.0.0.post1` as equal and keep whichever copy it saw first. `util/env_floor_drift_check.py` keeps the highest copy, so none of this applies to it.
+
+Operator detail: [juniper-ci-tools README — Which installed copy is compared](../juniper-ci-tools/README.md#which-installed-copy-is-compared).
+
+#### A non-canonical name is still that distribution
+
+`juniper-env-drift-check` folds each name with `packaging.utils.canonicalize_name` (PEP 503) in three places, before the `juniper-` prefix check and before the compare: the floor (`parse_floors`, from the requirement string), the lock pin (`parse_lock_pins`), and the installed distribution (`installed_juniper_versions`, from `METADATA` `Name`). A run of `-`, `_` or `.` becomes one `-`, and the name is lowercased. The report shows the folded name.
+
+`Juniper_Data`, `JUNIPER.DATA` and `juniper-data` are one project. A floor `Juniper_Data>=0.5.0` against a lock pin `juniper-data==0.1.0` is lock `BELOW_FLOOR`. A lock pin `JUNIPER.DATA==0.1.0` against `juniper-data>=0.5.0` is lock `BELOW_FLOOR`. An installed `Name: Juniper_Data` at `0.1.0` against that floor is `BELOW_FLOOR`, not `MISSING`.
+
+The same folds accept a copy that meets the floor. `Juniper_Service_Core>=0.7.0` with lock `juniper-service-core==0.7.2` is lock `OK`. `JUNIPER.CASCOR==0.9.0` against `juniper-cascor>=0.5.0` is lock `OK`. An installed `Name: Juniper.Observability` at `0.4.2` against `juniper-observability>=0.4.0` is `OK`. `juniper-ci-tools/tests/test_lock_pin_canonical_name.py` (juniper-ml#2854) pins these three and the three `BELOW_FLOOR` spellings above.
+
+`MISSING` and lock `ABSENT` stay soft unless `--strict`, and the command then exits 0. That is why the fold matters: a pin or an installed `Name` that did not fold to the floor's name would be `ABSENT` or `MISSING`, and a below-floor copy would read as a clean run.
+
+`util/env_floor_drift_check.py` folds less ([Multi-site / multi-interpreter versions](#multi-site--multi-interpreter-versions)), so it ignores a floor or a wheel written `JUNIPER.DATA`.
+
+Operator detail: [juniper-ci-tools README — A non-canonical name is still that distribution](../juniper-ci-tools/README.md#a-non-canonical-name-is-still-that-distribution).
 
 #### Malformed operator input
 
@@ -1651,8 +1682,13 @@ Troubleshooting:
 | Exit `2`: `no conda env maps to '…' in ecosystem.yaml` | Target `[project].name` has no `used_by` entry — pass `--env` / `--site-packages`, or add the mapping. Or the file degraded to an empty map: `conda_envs` is a list, the document is a list, the bytes are not UTF-8, PyYAML is missing, the YAML does not parse, or the env's key is an unquoted `NO` / a number. See [Malformed operator input](#malformed-operator-input). |
 | Exit `2`: `no juniper-* version floors declared`, and `dependencies` looks set | `dependencies` is not a list of requirement strings, `project` is not a table, or `pyproject.toml` does not parse. A bad extra alone does not do this when `dependencies` itself declares a juniper `>=` floor. |
 | Extras missing from the report; `dependencies` floors still enforced | Expected when `optional-dependencies` is not a table of lists. Fix the extra; the `dependencies` floors are still the requirement. |
-| Unexpected `BELOW_FLOOR` after a partial upgrade | Multi-interpreter env may still have an older site-packages tree — the tool reports the **highest** installed version; upgrade every tree or remove the stale one. |
-| `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. |
+| Unexpected `BELOW_FLOOR` after a partial upgrade (`util/env_floor_drift_check.py`) | Multi-interpreter env may still have an older site-packages tree — this script reports the **highest** installed version; upgrade every tree or remove the stale one. |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` while a newer copy is also installed | Expected. The shared checker keeps the **lowest** copy, by PEP 440, so `0.9.0` is not hidden by `0.10.0`. Remove or upgrade the older copy. See [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy). |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0` floor while `1.0.0` is installed | A pre-release copy (`1.0.0a1`) is also installed, and the shared checker keeps it, in either path order. Remove or upgrade the pre-release. |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0.post1` floor while `1.0.0.post1` is installed | The final `1.0.0` is also installed and is the lower copy. Remove or upgrade the final. |
+| The report names `juniper-data` when the floor is `Juniper_Data`, the lock pin is `JUNIPER.DATA`, or the dist-info `Name` is `Juniper_Data` | Expected for `juniper-env-drift-check`: PEP 503 folds case, `_` and `.` to one name before the compare. See [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution). |
+| `util/env_floor_drift_check.py` ignores a floor or a wheel written `JUNIPER.DATA` | Its `normalize` leaves `.` in place, so `juniper.data` does not start with `juniper-`. Write the name with hyphens, or run `juniper-env-drift-check`, which folds the dot. |
+| `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. On `util/env_floor_drift_check.py`, a dist-info `Name` written `JUNIPER.DATA` (a `.` where `juniper-` needs its hyphen) is skipped as not `juniper-*` (the row above). |
 | Floor / editable green, `import torch` still fails | Those checkers never import torch. Classify the ABI/`_C` layout with [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5). |
 
 ---
@@ -3573,8 +3609,67 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
   - Measured on the Linux workstation on 2026-11-23, in `JuniperCascor1`: without it, four of the six packages imported from releases in site-packages and two from the **primary** checkout's editable installs. A plain `python -m pytest` in a worktree tested other code.
   - The coverage data and the JSON report go to the run directory, because `coverage.json` is not gitignored.
 - **It installs nothing.** The preflight checks each lane's requirements against the interpreter and prints the `pip install` command for what is missing. For the `unittest` lane they are ci.yml's `Install test dependencies`; for a package lane, its `pyproject.toml` dependencies plus the extras its workflow installs (an extra that names the package itself pulls in the extras it names). A `pip install -r FILE` adds the file's requirement lines. A missing requirement is a warning, not a refusal: a suite that needs it fails or skips, and the summary counts the skips. Two kinds are never asked of the interpreter nor put in the install command, and each is a warning too: one that still names a variable only CI knows (`unchecked`), and a juniper-ci-tools range that could downgrade or remove the running engine (`pinned`). The line says where to move the workflow's pin, or, for a `!=` hole around the engine, to install a newer release the range admits. A juniper-ci-tools range above the engine is checked and offered like any other requirement, since installing it upgrades the engine.
+  The bounds that produce that note are [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds).
 - **Past failures.** CI's step runs under `bash -e` and stops at the first failing suite; here every selected job runs and every failure is reported. `-x` restores stop-at-first-failure.
 - **Parallel runs re-run failures alone.** With `-j` above 1, each job that failed or timed out is run again, alone, once the others are done. One that passes then is `RERUN-PASS`: listed in the summary, and the run still exits 0. It means interference from a concurrent job, or a flaky test, and CI runs one suite at a time.
+
+#### A juniper-ci-tools pin the preflight withholds
+
+`_engine_pin_note` in `juniper-ci-tools/juniper_ci_tools/run_tests.py` decides whether the preflight may offer a workflow pin of `juniper-ci-tools`, this engine's own distribution.
+The first release with `run_tests` is 0.10.0 (`_FIRST_ENGINE_RELEASE`).
+A plain release is compared zero-padded, so `0.10` and `0.10.0` are the same release.
+A specifier the check cannot read (a pre-release, a local version, `===`, a `.*` after an operator other than `==` or `!=`, or `~=` with no dot) is left unjudged, and so is an engine version it cannot read (`unknown`, `0.10.1.dev0`): the note is empty, and the pin is checked and offered like any other requirement.
+A marker after `;` does not change the range.
+
+The note is empty, and the pin may be installed, when the running release is inside the range, or when every release the range admits is newer.
+Installing that newer-only range upgrades the engine.
+Any other readable pin of this distribution is `pinned`, as the preflight bullet above says.
+
+An inclusive bound includes the release it names.
+While the engine is 0.10.0, these may be installed: `juniper-ci-tools<=0.10.0`, `<=0.10`, `>=0.10.0,<=0.10.0`, `~=0.10.0,<=0.10.0`, and `==0.10.0`.
+`>0.10.0,<=0.10.0` admits no release.
+Its note is `a range that excludes this engine (0.10.0)`, and it says to move the pin to `juniper-ci-tools>=0.10.0,<0.11.0`.
+
+`a range with no run_tests engine` means the range stops below 0.10.0, the first release with the engine: a `<` at or below 0.10.0 (`<0.10.0`, `<0.10`, `<0.9.0`), a `<=` below 0.10.0, an exact `==` below 0.10.0, or a prefix below `0.10` (`==0.9.*`, `~=0.9.0`).
+A `<=` bound equal to 0.10.0 still admits 0.10.0, which has the engine.
+While the engine is 0.10.1, `<=0.10.0` and `<=0.10` produce `a range that excludes this engine (0.10.1)`.
+`<0.10.0` and `<0.10` produce `a range with no run_tests engine (this engine is 0.10.1)`.
+Both say to move the pin to the running engine's minor range, `juniper-ci-tools>=0.10.0,<0.11.0`.
+
+A compatible release drops its last component.
+`~=0.11.0` means at least 0.11.0 and the `0.11` prefix, so it admits 0.11.2 and may be installed while the engine is 0.11.2.
+`==0.11.*` is that same prefix.
+While the engine is 0.10.1, `~=0.10.0` may be installed, because 0.10.1 is inside that minor.
+`~=0.10.0` and `==0.10.*` stop before 0.11.
+On an 0.11.2 engine both produce `a range that excludes this engine (0.11.2)`, and the note says to move the pin to `juniper-ci-tools>=0.11.0,<0.12.0`.
+Installing either would put 0.10.x in place of the 0.11 engine.
+`~=0.10` drops the minor instead, so its prefix is `0.*`.
+It admits 0.11.2 and may be installed while the engine is 0.11.2.
+
+A range that admits an older release and a newer one, and excludes the engine (a `!=` hole), stays `pinned`.
+Its note says to install a newer release the range admits, and leaves the workflow pin where it is.
+
+`test_a_requirement_the_engine_neither_checks_nor_offers` in `juniper-ci-tools/tests/test_run_tests.py` pins the wide ranges.
+`juniper-ci-tools/tests/test_engine_pin_operator_bounds.py` (juniper-ml#2792) pins the inclusive bound, the `<=` bound at 0.10.0, and the compatible-release prefix.
+`juniper-ci-tools/tests/test_engine_pin_zero_pad.py` (juniper-ml#2958) pins the zero padding on both sides of a compare: `==0.10` is `==0.10.0`, `!=0.10` excludes 0.10.0 alone, `>0.10` does not include 0.10.0, and `<0.10.0.0` excludes 0.10.0 while `>=0.10.0.0` admits it.
+
+#### What a workflow variable becomes
+
+`expand` (`juniper-ci-tools/juniper_ci_tools/run_tests.py`) writes a workflow `env:` value into a command line before the engine splits the line and runs the words with no shell. It replaces `$NAME`, `${NAME}` and `${{ env.NAME }}` when the rules below allow that value. A `$` that remains in a command the engine runs is refused by name with exit 2 ([Statuses and exit codes](#statuses-and-exit-codes)).
+
+Unquoted, the value is substituted only when every character is in the plain-word class `A-Za-z0-9._,:/@%+=-` (`_SAFE_VALUE`). The class includes `=`, `.`, `/` and `-`. `pip install $PIN` with `PIN=numpy==2.0` becomes the one argument `numpy==2.0`. `pip install $SRC` with `SRC=juniper-ci-tools/tests` becomes the one argument `juniper-ci-tools/tests`.
+
+A `*` is outside the class, so `pip install $GLOB` and `pip install ${GLOB}` with `GLOB=pkg*` stay as written. A space, `<` and `>` are outside it too: `pip install $CMP` with `CMP=juniper-ci-tools>=0.9.0,<0.11.0` stays `pip install $CMP`.
+
+Inside double quotes the value is substituted unless it contains `"`, `\`, `$`, a backtick or a newline (`_DOUBLE_QUOTE_UNSAFE`). `pip install "$GLOB"` becomes the argument `pkg*`. `pip install "$CMP"` becomes the argument `juniper-ci-tools>=0.9.0,<0.11.0`. The engine starts no shell, so those characters are the argument and a `*` matches nothing in the workspace.
+
+An empty string is a known value, and it is substituted. `x $EMPTY y` and `x ${EMPTY} y` become the two words `x` and `y`. A value only CI knows is stored as `None` (a secret, the matrix, a step output). A name the map does not hold is the same case. `x $UNKNOWN y` and `x $MISSING y` stay as written, and the run exits 2.
+
+The unbraced form reads the whole name of letters, digits and underscores (`_SHELL_VAR`). `$FLOORx` is the variable `FLOORx`. With only `FLOOR` set, `x $FLOORx` stays as written and exits 2. `${FLOOR}x` is the value of `FLOOR` plus the character `x`, so `FLOOR=80` becomes the argument `80x`.
+
+`${{ env.NAME }}` is substituted inside single quotes too, since CI replaces it before bash reads the line, but only under the unquoted rule: `x '${{ env.FLOOR }}'` with `FLOOR=80` becomes the argument `80`, and `x '${{ env.CMP }}'` stays as written. A single-quoted `$NAME` is left as written. `pytest '$FLOOR'` still holds a `$` after the quotes are removed, so the engine refuses it.
+
+`juniper-ci-tools/tests/test_expand_safe_word.py` (juniper-ml#2845) pins the plain-word class, a glob unquoted and inside double quotes, the empty value, a value only CI knows, `$FLOORx` and `${FLOOR}x`. `juniper-ci-tools/tests/test_run_tests.py` pins a digit (`FLOOR=80` in `$FLOOR`, `${FLOOR}` and `${{ env.FLOOR }}`), a value with a space, a value only CI knows, and a pin that contains `<` and `>` (substituted only inside double quotes, the shape of canopy's `CI_TOOLS_PIN`).
 
 #### Statuses and exit codes
 
@@ -3590,7 +3685,7 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
 
 Exit **0** every selected job passed (`RERUN-PASS` included) / **1** a failure or timeout / **2** usage or configuration: an unknown selector, a workflow line it cannot run without a shell / **3** nothing failed, but a job was `UNAVAILABLE` / **5** no test ran: `-k`, or a narrowed selection, matched nothing anywhere (the verdict says which) / **130** interrupted.
 
-A workflow command that needs a shell (an operator such as `&&` or `|`, a `$VARIABLE` the workflow does not set, `cd`, `FOO=1 cmd`) is refused by name with exit 2. The engine runs CI's commands without a shell, so such a change has to be written in a shape it reads, or teach `juniper-ci-tools/juniper_ci_tools/run_tests.py` the new shape in the same PR (other repos then need the next juniper-ci-tools release). `tests/test_run_tests.py` fails in the PR that makes it.
+A workflow command that needs a shell (an operator such as `&&` or `|`, a `$VARIABLE` that [What a workflow variable becomes](#what-a-workflow-variable-becomes) leaves in place, `cd`, `FOO=1 cmd`) is refused by name with exit 2. The engine runs CI's commands without a shell, so such a change has to be written in a shape it reads, or teach `juniper-ci-tools/juniper_ci_tools/run_tests.py` the new shape in the same PR (other repos then need the next juniper-ci-tools release). `tests/test_run_tests.py` fails in the PR that makes it.
 
 #### Output and records
 
@@ -4203,7 +4298,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
 - `tests/test_run_suite_acceptance.py` -- W5.4 (F-D3 / F-SCI4): the suite `acceptance:` facility and the R5 band on the E-H row. The schema (a list of `{metric, min, max, mode}` bands on the suite or on an `include` row; every malformed shape refuses the suite at load, before a launch); the comparator over the W0.4 headline keys with inclusive bounds and `0.0` a value; R6's outcomes -- `cv_r2 = -18081` is `failed` under `gate` (exit 1) and `flagged` under `report` (exit 0), an absent metric follows the mode and is not `degraded`, a degraded cell keeps its outcome with the bands recorded; row scoping (the irregular-sine control's `cv_r2 0.975` fails `+0.5` only under a suite-level band); `flagged` is complete for `--resume` and the exit code; the `acceptance` column is LAST in `aggregate.csv` and the REPORT table, with a `## Acceptance bands` section; bands do not enter the cell id; the shipped E-H suite carries `cv_r2 in [-1.0, 0.5]` and `cv_r2_std <= 0.5`, both `gate`, on the equities row only. Hermetic (stub launcher + driver through the `JUNIPER_SUITE_*` seams).
   APD-ML-002 (`CascorBandMetricsTest` / `NonFiniteBandValueTest` / `CascorSuiteLoopAcceptanceTest`): `ACCEPTANCE_METRICS` is stated literally and as the union of the column tables plus the pending names (none since juniper-ml#2064, which gave `test_accuracy` its column); `final_accuracy` is refused with its reason (exit 2 through `main`); a `test_accuracy` band no longer warns, and a pending name still warns once before any launch; a cascor `val_accuracy` band gives `pass` / `fail`, never `absent`, end to end through a stub driver writing stats with the real writer; NaN and ±inf fail `min`, `max` and two-sided bands, and a huge int does not overflow.
   juniper-ml#2064, end to end: a `test_accuracy` gate band passes a cell whose final evaluation scored `test` and reads `absent` (so fails) on one whose final block scored `validation`, although that block's accuracy would pass; on cells with no final evaluation it reads `absent`.
-- `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
+- `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification and prune guards the happy-path suite never reaches. A `teardown.json` whose `not_stopped` is a non-empty list, a string or an object is `not_stopped`, and `--prune --yes` prints `SKIP (its teardown left a process running)` and leaves the directory; an empty list is `down`, and so is a record with no `not_stopped` field, which is pruned even when a recorded pid is still alive. An unreadable record, or one that is not an object (`{not-json`, `[1, 2]`), counts as none, so a live recorded pid keeps the run `up?`. `--state up` matches only `up?`, `--state down` and `--state stale` do not include each other, `--state not_stopped` matches only a survivor, and `--state not_stopped --prune --yes` removes neither the survivor nor the `down` run the filter left out. It also pins the pid guards (a recycled pid, an empty or missing `.cmdline`, a junk pidfile beside a live one) and the scan guards (a corrupt `ports.json`, nested cell manifests).
 - `tests/test_list_runs_null_not_stopped.py` -- A JSON `null` `not_stopped` is an empty teardown record: the run is `down` and `--prune --yes` deletes it even when a recorded pid is live. `.get("not_stopped", [])` leaves `null` as `None`, so that pid classifies the run `up?` and prune skips it, while the missing-key and empty-list arms stay green.
 - `tests/test_list_runs_symlink_target.py` -- `--prune --yes` must not delete a directory outside the run root that a symlinked run id names. A real `down` run that sorts first is still removed. Deleting what the link resolves to removes a directory outside the run root; the classify-guards suite plants only real directories, so that change stays green there.
 - `tests/test_list_runs_missing_timestamp.py` -- A run id that matches the launcher pattern but is not a calendar date has no `created_utc`, so `--older-than --prune --yes` leaves it. 29 February 2024 is a real old run and is removed. The happy-path suite plants only valid dates, so treating a missing timestamp as old enough stays green there.
@@ -4439,7 +4534,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - Live `--fix` actions (juniper-ml#802 coverage): `run_fix` marks `FIXED` on successful `pip install -e <canonical> --no-deps --force-reinstall`; `OSError` / `CalledProcessError` become `action=ERROR` (stderr truncated to 500 chars) without aborting later plan items; after a non-dry run, `main` re-scans so exit `1` still reflects remaining orphans. Operator surface: `docs/REFERENCE.md` Editable Install Drift Check + cheatsheet tip.
 - `util/env_floor_drift_check.py` -- Floor-drift checker (gap I-2): reads each installed `juniper-*` version from its `*.dist-info/METADATA` and compares to the target repo's `pyproject.toml` floors -> `OK` / `BELOW_FLOOR` / `MISSING` -- the below-floor plain-wheel case the pins/editable checkers miss. Env selection is data-driven (`--site-packages`/`--env`/`ecosystem.yaml`); exit 1 on `BELOW_FLOOR` (`--strict` also `MISSING`); `--json`; structural CI gate. Tests: `tests/test_env_floor_drift_check.py`.
   - `resolve_site_dirs` precedence: `--site-packages` → `--env` → `ecosystem.yaml` `used_by` for `[project].name`; unresolved paths exit 2 with the reason string (never invent an env name). A truthy non-mapping in either hand-authored file degrades the same way (`_mapping`); it does not traceback. Operator surface: [Environment Floor Drift Check](#environment-floor-drift-check) ([Malformed operator input](#malformed-operator-input)).
-  - Multi-site / multi-interpreter: `installed_juniper_versions` keeps the **highest** version across site-packages dirs; malformed / unreadable `METADATA` and non-`juniper-*` are skipped. Coverage: #796 / #802, both merged 2026-07-27.
+  - Multi-site / multi-interpreter: `installed_juniper_versions` keeps the **highest** version across site-packages dirs; malformed / unreadable `METADATA` and non-`juniper-*` are skipped. Coverage: #796 / #802, both merged 2026-07-27. The shared `juniper-env-drift-check` keeps the **lowest** copy (PEP 440); see [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy).
 - `util/check_conda_env_torch.bash` -- Classifies a conda env's `import torch` / `torch._C` layout (P-5). Exit 0 healthy / 1 missing env / 2 free-threaded shadow / 3 other import fail / 4 namespace-package `_C` (May-7 regular-3.14 wheel class, or imported `_C` has no `__file__`). Does **not** rebuild. `JUNIPER_CONDA_DIR` default `/opt/miniforge3`. Tests: `tests/test_check_conda_env_torch.py`. Operator surface: [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5).
 - `util/release_train/` -- PyPI release-train tooling (release-train plan §12). `registry.yaml`: the data-driven 18-package / 8-repo registry (§4.1). `detect.py`: the per-package "needs a PyPI deploy?" engine (§4.2/4.3, Phase 1, report-only) -- PyPI truth vs declared version, tag-matched diff base, `gh compare` (`--local-git` fallback past the 300-file cap), and a substantive-hunk SHIP filter discounting the notes-rename comment/docstring/link class; report-only, exit 0/1/2.
   - SHIP / SemVer edges: whitespace + pure comment deletion discounted; pure code deletion ships; `local_git_compare` A/D/R/**C** of a `.py` module is inherently substantive (no blob compare); Keep-a-Changelog `Security` → patch, `Changed`/`feat!`/`BREAKING CHANGE` → minor pre-1.0. Operator tables: release-train operator runbook §3.1.
@@ -4615,7 +4710,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     - Each step runs in its own process group, which is killed on a timeout (900 s by default), Ctrl-C or SIGTERM, and when the step leaves processes behind.
     - The children get the D-Bus guard against desktop alerts, no `DISPLAY`, `PYTHONPATH` or `PYTHONHOME`, and a `TMPDIR` that is never the system temp directory.
     - Package lanes run with `PYTHONPATH` naming this checkout's editable directories; the preflight refuses one that would import from elsewhere. Their coverage files go to the run directory.
-  - **What it installs.** Nothing. The preflight prints the `pip install` command for whatever is missing.
+  - **What it installs.** Nothing. The preflight prints the `pip install` command for whatever is missing. A withheld `juniper-ci-tools` pin is [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds).
   - **What it writes.** Each step's log, `summary.json` and `summary.txt` under `<primary checkout>/tmp/run-tests/<checkout name>/<UTC stamp>/`, never pruned.
   - **Exit codes.** 0 passed, 1 failed, 2 usage, 3 unavailable, 5 no test ran, 130 interrupted.
   - **Measured** on 2026-11-23: 269 jobs in 5m32s at `-j 8` on the Linux workstation; the five local-only failures and their causes are in [Running tests locally](#running-tests-locally).
@@ -4719,10 +4814,11 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     path at or under it: data `JUNIPER_DATA_STORAGE_PATH`, cascor `JUNIPER_CASCOR_SNAPSHOTS_DIR` / `JUNIPER_CASCOR_LOG_DIR` (cascor runs from `CASCOR_SRC_DIR`), recurrence
     `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`. No other variable counts (bash exports `OLDPWD` after a `cd`), and a value counts only when it is absolute with no `.` or `..` segment. Paths compare as
     spelled and physically, and `--down` / `--status` refuse a run id that is not a plain name (a trailing `/` is dropped) or is a symlink in the run root; `--all-mine` skips symlinked entries. A relay is
-    also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
+    also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The reading is field 22 of `/proc/<pid>/stat`, counted after the command name's last `)` ([The relay start time](#the-relay-start-time)). The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
     `20261202T013550Z-6ce6`'s pidfile named `...-bbce`'s server. A foreign process is logged (`is NOT this run's`) and left alive, and a port that answers health with no
     listener of ours fails the leg. When the process a pidfile names outlives teardown (its kill was refused, or it survived SIGKILL), teardown keeps the pidfile, lists the
-    service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`. The exception is a service pid that now runs another
+    service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`.
+    `list_runs.py` classifies that run `not_stopped` and will not prune it ([Run lister / pruner](#run-lister--pruner-list_runspy)). The exception is a service pid that now runs another
     cmdline and carries no identity of the run: it was reused, the recorded process is gone, and the service counts as stopped. Teardown finds processes only through
     pidfiles and the recorded ports' listeners, so a server of the run's own that holds no listening socket and was never recorded is not stopped, and `teardown.json`
     still lists its service under `services_stopped` (as it lists one that never launched): run `...-6ce6`'s own juniper-data outlived its teardown that way. juniper-ml#2763
@@ -4818,7 +4914,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - Refuses failed / unmeasured / broken work invariant / `validation_warnings`. `--accept-warnings` is recorded.
   - juniper-ml#1613 also refuses mixed workloads and stores `workload_fingerprint`. Never called from `run_suite.py` / `run_experiment.py`.
   - Tests: `tests/test_make_baseline.py`. Operator surface: [Perf-lane metrics and baselines](#perf-lane-metrics-and-baselines).
-- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`). States `down` / `up?` / `stale`; `--prune` deletes only `down`/`stale` and only with `--yes` (never under `--dry-run`; never `up?`; never a symlinked run id; a `down` or `stale` one is reported as `SKIP (symbolic link, not followed)`). Distinct from `--down`, which keeps `artifacts/`. Tests: `tests/test_list_runs.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
+- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`). States `down` / `not_stopped` / `up?` / `stale`: a truthy `teardown.json` field `not_stopped` is `not_stopped`, and an empty or absent one is `down` even when a recorded pid is live. `--prune` deletes only `down`/`stale` and only with `--yes` (never under `--dry-run`; never `up?` or `not_stopped`; never a symlinked run id; a `down` or `stale` one is reported as `SKIP (symbolic link, not followed)`), and `--state not_stopped` lists survivors and, with `--prune`, deletes nothing. Distinct from `--down`, which keeps `artifacts/`. Tests: `tests/test_list_runs.py`, `tests/test_list_runs_classify_guards.py`, `tests/test_list_runs_null_not_stopped.py`, `tests/test_list_runs_missing_timestamp.py`, `tests/test_list_runs_symlink_target.py`, `tests/test_list_runs_symlink_non_candidates.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
 - `util/snapshot_index.py` -- Read-only archive index + query (design §6.2). `--scan` is append-only over `root/*.h5`; `--verify` opts into cascor's own verifier; `dataset_id` is a query-time join on `JUNIPER_EXP_RUN_ROOT`. No `--prune`. Tests: `tests/test_snapshot_index.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_classify.py` -- Staged two-axis classifier over the index (handoff §2.4). `--stage load` uses cascor's loader; `--stage train` is unimplemented and refuses without a scratch `JUNIPER_CASCOR_SNAPSHOTS_DIR`; `--write` refuses `--sample`. Tests: `tests/test_snapshot_classify.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_backfill.py` -- Consolidates index + classification + attribution into one labeled record (handoff §3.4). Population claims stay in their own bucket; run identity is never invented. Tests: `tests/test_snapshot_backfill.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
@@ -5490,6 +5586,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
 - **A round's worker release stays inside the coordinator lock** — `submit_tasks` and `cancel_round` name each worker still holding an unfinished task, drop that round's maps, and call `complete_task(..., success=False)` before the same `with self._lock` ends.
   `complete_task` clears `active_task_id` with no check that it is the abandoned task, and the timeout sweep cannot see a task that has left the maps, so a release after the block leaves the worker busy and `get_next_assignment` refuses them until that later call.
   Operator surface: [A task assigned for exactly the reassignment timeout stays assigned](#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
+- **A queue id with no task is dropped** — `get_next_assignment` pops the head of `_unassigned_tasks` and looks it up in `_pending_tasks`. A missing entry stays popped: that call returns `None`, assigns nothing, and logs nothing, and the task behind it goes out on a later idle dispatch. Putting that id back, as a busy refusal puts a real task back, would make every later call return `None`. Operator surface: [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped).
 - **Replay speed and a paused completion** — `ReplaySession` clamps speed to `[-10, 10]`, and a magnitude below `0.1` leaves the index where it is. A `fit` that returns while the lifecycle is `PAUSED` settles `COMPLETED`: `_train_thread_target` releases the pause with `RESUME` before `mark_completed`, which accepts only `STARTED`. Drop that step and the machine stays `PAUSED` with no thread behind it; a resume then leaves it `STARTED`, and every start with data is refused (409) until stop or reset. `start_training` refuses a start while the previous training thread is alive with the stop pending, before it touches anything: drop that check and the start clears the stop, so the stopped run's `fit` runs on beside the new run on the same model, its events land in the new run's monitor, and the release above wakes it if it is waiting at the shared pause gate. The check is made under the manager lock and does not read the machine's status: made before the lock is taken, it misses a stop that lands while the start waits for the lock; limited to `STOPPED`, it lets a start from `RESUME_READY` run beside the stopped `fit` when a service subclass's own load enters that state. The same check (one private helper, `_refuse_while_a_stopped_fit_runs`) refuses every snapshot load and `attach_model` before they touch anything: drop it there and that `fit`'s thread settles over what was loaded (`monitor.status` `stopped`, or `failed` with an `error`, and an in-flight event folded into the loaded history). A load ends any replay session once the snapshot has loaded, so a session exists only while the machine reads `REPLAYING`: drop that and the session outlives its state, and its `stop` resets a run started after the load without setting the stop, so a second `fit` starts beside it. `stop_replay()` resets and relabels only from `REPLAYING`. Every settle branch is also guarded by `self._thread is threading.current_thread()`, a second line of defense: without it, a stale thread would settle the newer run when its `fit` ends (with the release above, it would resume a newer paused run and complete it mid-`fit`). Unreleased; first in the juniper-service-core release after 0.7.2 (0.7.2 and earlier have the wedge, the race, the stop-then-load race and the leftover replay session). Operator surface: [Replay speed, range, and a paused completion](#replay-speed-range-and-a-paused-completion).
 - **A text frame of 65536 characters is delivered** — `/ws/control` and `/ws/workers` compare `len` of the decoded string with `65536` using `>`. Equality is a normal message.
   One more character is over: control acks `Message too large` and closes **1009** without reading another frame and without spending a rate-limit token; worker registration closes **4005**; the worker message loop sends the error and keeps the socket. `/ws/training` does not measure text length.
@@ -5849,6 +5946,29 @@ If the pidfile path refuses (wrong uid, or cmdline no longer matches — the pid
 
 Both paths, `bridge_down`'s relays, and `record_listener_pid` accept a process only when `pid_is_this_runs` proves it belongs to the run: a cwd that is `$RUN_DIR`, or a run-scoped launch variable (`JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR`, `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`) naming a path at or under it (see the run-ownership rule in the Experiment Stack summary above). Two runs handed one port record byte-identical cmdlines, so when one run's pidfile named its neighbor's server (main recorded the first listener `ss` named), a cmdline match could not tell the two apart (juniper-ml#2752). A foreign process is logged as `is NOT this run's` and left alive. A pidfile whose process outlives teardown (a refused kill, or a survivor of SIGKILL; a reused pid excepted) is kept, appears under `not_stopped` in `teardown.json`, and makes `--down` exit 1.
 
+#### The relay start time
+
+`relay_up` writes `proc_starttime`'s reading to `relays/<svc>.start` right after it records the pid. The value is field 22 of `/proc/<pid>/stat`, the start time in clock ticks since boot. `exec` keeps that field, so a reading taken while the process is still `nohup` is the reading `socat` has afterward. The cmdline file beside it is evidence only: the early read often holds `nohup`'s line, or is empty mid-exec, and `bridge_down` calls `kill_verified_pid` with an empty recorded cmdline.
+
+The command name is field 2. The kernel wraps it in parentheses, and the name may contain spaces and `)`. `proc_starttime` in `util/experiment_stack.bash` accepts a pid of decimal digits whose stat line contains `) `, strips through the last `) ` (`${stat##*) }`), and prints index 19 of what remains, which is field 22. A non-decimal pid, a line with no `) ` (an unreadable `/proc/<pid>/stat` reads as empty), or a remainder with no index 19 prints nothing.
+
+`bridge_down` compares the file with a fresh reading only when both strings are non-empty. Different strings take the reused-pid path: the log is `relay/<svc>: pid <N> started after the relay did (start time <live>, not <recorded>) — the relay is gone and its pid was reused; not stopping it`, the process is left running, and the pidfile, the cmdline file and the `.start` file are removed. The relay is not listed under `not_stopped`.
+
+A relay with no `.start` file (one from before juniper-ml#2764, the fix for juniper-ml#2752) skips the comparison and is judged by run identity alone. Equal strings, and an empty live reading, take the relay path: `kill_verified_pid` runs with no cmdline comparison, and stops the process only when it is alive, owned by this user, and `pid_is_this_runs` places it in the run (its cwd is `$RUN_DIR`, or a run-scoped launch variable names a path under it). A refusal keeps the pidfile, logs `relay/<svc>: NOT stopped — kept <pidfile>`, and lists `relay/<svc>` under `not_stopped`.
+
+`relay_up` and `bridge_down` call the same function, so a command name for which every split agrees would hide a parser that splits elsewhere. These four lines, measured on Linux, are the constraint. `0` is that line's `itrealvalue` (field 21). `1` is that line's `num_threads` (field 20) on a one-thread process.
+
+| Command name | Stat text | Last `) `, index 19 | First `) `, index 19 | Whole line, index 21 |
+| --- | --- | --- | --- | --- |
+| `python3` | `(python3)` | start time | same start time | same start time |
+| `a b` | `(a b)` | start time | same start time | `0` |
+| `a)b` | `(a)b)` | start time | same start time | same start time |
+| `a b) c` | `(a b) c)` | start time | `0` | `1` |
+
+`a)b` has a `)` with no space after it, so a split on `) ` still ends at the wrapper, and all three readings are the start time. `a b` has a space and no extra `) `: the first and last `) ` both return the start time, and a whole-line split reads `0`. `a b) c` has a space and a `) `: the three readings are three numbers. `socat` and `sleep` have the `python3` shape, so any of the three splits reads their real start time.
+
+A shifted parser would fail both ways. Writing and reading the same shifted field gives equal strings, which take the relay path, so a later process whose shifted reading is also `0` would match the file and could be stopped. A file holding the real start time and a shifted live reading give different strings, which take the reused-pid path, so the relay would be left running and its pidfile removed. `tests/test_experiment_stack_script.py` pins `a b) c` both ways: a reused pid with that command name is left running, and a relay with that name, recorded at its real start time, is stopped.
+
 #### Partial-failure teardown (`do_up` → `teardown_run`)
 
 `do_up` writes `ports.json` **before** any `*_up` launch, so a half-started run is still teardown-able. Launch order is data → cascor → recurrence; the first failing leg sets `failed=1` and skips later services.
@@ -6102,31 +6222,39 @@ There is **no `--force`**. Overwriting a tag in place is the one operation reten
 | Target directory already exists | Supersede by name |
 ### Run lister / pruner (`list_runs.py`)
 
-`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`; `--prune --yes` deletes the whole directory.
+`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`; `--prune --yes` deletes the whole directory of a `down` or `stale` run, and never an `up?` run, a `not_stopped` run (juniper-ml#2764) or a symlinked run id.
 
 ```bash
 python util/experiments/list_runs.py
 python util/experiments/list_runs.py --json --state down
+python util/experiments/list_runs.py --json --state not_stopped
 python util/experiments/list_runs.py --older-than 7 --state stale
 python util/experiments/list_runs.py --prune --older-than 7 --dry-run
-python util/experiments/list_runs.py --prune --older-than 7 --yes   # destructive
+python util/experiments/list_runs.py --prune --older-than 7 --yes   # destructive; skips not_stopped, up? and a symlinked run id
 ```
 
 `--run-root` defaults to `~/.local/state/juniper-experiments`. Unlike the launcher and `run_suite.py`, this tool **does not** read `JUNIPER_EXP_RUN_ROOT` — pass `--run-root "$JUNIPER_EXP_RUN_ROOT"` when you overrode the default.
 
-A directory is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>` (the launcher's `RUN_ID`). Everything else — `suites/`, `index.jsonl`, soak probe dirs, ad-hoc folders — is ignored.
+A child is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>` (the launcher's `RUN_ID`) and `Path.is_dir` is true for it, which it is for a symlink to a directory; that row's `path` is the link. Everything else — `suites/`, `index.jsonl`, soak probe dirs, ad-hoc folders, a dangling symlink, a symlink to a file — is ignored. The launcher refuses a symlinked run id by name: `--down` and `--status` exit 2 with `ERROR: '<id>' is a symlink in the run root, not a run dir; give the run id it points to`, and `--all-mine` logs `Skipping <id>: a symlink, not a run dir`.
+
+Classification reads `teardown.json` first. The launcher writes `not_stopped` there as a JSON array naming each pidfile process that outlived `--down` (`juniper-data`, `juniper-cascor`, `juniper-recurrence`, or `relay/<svc>`), and every `--down` rewrites the whole file. The lister does not require an array: a missing, `null` or empty value (`[]`, `""`, `{}`, `0`, `false`) is `down`, and any other value (a non-empty array, string or object, a nonzero number, `true`) is `not_stopped`. A string or an object records a survivor as a list does; reading past it to the pidfiles would classify a live matching pid as `up?` and a dead one as `stale`, and `--prune` may delete `stale`.
 
 | State | Meaning |
 |-------|---------|
-| `down` | `teardown.json` present (checked first) |
-| `up?` | no teardown, and at least one `*.pid` whose pid is alive **and** still running the sibling `*.cmdline` (F-6, read-only here) |
-| `stale` | no teardown and no live recorded pid (crash, reap, or dead pidfile) |
+| `not_stopped` | `teardown.json` is a JSON object and `not_stopped` is truthy. The launcher kept that process's pidfile. |
+| `down` | `teardown.json` is a JSON object and `not_stopped` is missing, `null` or empty. A live `*.pid` does not change this, so the run is still a prune candidate. |
+| `up?` | no usable teardown record, and at least one `*.pid` whose pid is alive **and** still running the sibling `*.cmdline` (F-6, read-only here) |
+| `stale` | no usable teardown record and no live recorded pid (crash, reap, dead pidfile, or a pid now running something else) |
 
-`--state up` matches the tentative `up?` label. A malformed pidfile or missing `.cmdline` is skipped; if none qualify, the run is `stale`. A dead pid with a recorded cmdline is `stale` (pinned).
+A `teardown.json` that is not a JSON object (unreadable, invalid JSON, or a bare array, string, number or `null`) counts as no record, and the pidfiles decide.
 
-`--prune` removes only `down` / `stale` rows that also match `--older-than` (when given). `up?` always prints `SKIP (live recorded pid)` and is never removed, even with `--yes`. A run id that is a symbolic link is listed with the state the run it names gives, and is never pruned or followed: a `down` or `stale` one prints `SKIP (symbolic link, not followed)` (an `up?` or `not_stopped` one prints its own `SKIP` line), the link is left, and the other runs are still pruned. The directory a link names is deleted only when it is, or lies inside, a run that is pruned under its own name. `--prune` without `--yes`, or any `--dry-run`, prints `WOULD PRUNE` (for a symlinked run id, its `SKIP` line) and deletes nothing. `main()` returns `0` on every successful invocation; argparse misuse is exit `2`.
+`--state` is `up`, `down`, `not_stopped`, `stale` or `all` (the default). `--state up` matches the tentative `up?` label; it is the only choice that is renamed, so `--state not_stopped` lists survivors alone and is not an alias of `down`. A malformed pidfile or missing `.cmdline` is skipped; if none qualify, the run is `stale`. A dead pid with a recorded cmdline is `stale` (pinned).
 
-`--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing.
+`--prune` removes only `down` / `stale` rows that remain after `--state` and `--older-than` (when given). `up?` always prints `SKIP (live recorded pid)`, and `not_stopped` always prints `SKIP (its teardown left a process running)`; neither is removed, even with `--yes`. A run id that is a symbolic link is listed with the state the run it names gives, and is never pruned or followed: a `down` or `stale` one prints `SKIP (symbolic link, not followed)` (an `up?` or `not_stopped` one prints its own `SKIP` line), the link is left, and the other runs are still pruned. The directory a link names is deleted only when it is, or lies inside, a run that is pruned under its own name. `--prune` without `--yes`, or any `--dry-run`, prints `WOULD PRUNE` (for a symlinked run id, its `SKIP` line) and deletes nothing. `main()` returns `0` on every successful invocation; argparse misuse is exit `2`.
+
+`--state not_stopped --prune --yes` therefore removes nothing: each survivor is skipped, and every `down` or `stale` run the filter left out stays on disk. Stop the leftover process, re-run `--down` until `not_stopped` is empty (the run is then `down`), and prune with `--state down`.
+
+`--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing. With `--prune`, the `WOULD PRUNE` / `PRUNED` / `SKIP` lines come before that object.
 
 Coverage: `tests/test_list_runs.py`, `tests/test_list_runs_classify_guards.py`, `tests/test_list_runs_null_not_stopped.py`, `tests/test_list_runs_missing_timestamp.py`, `tests/test_list_runs_symlink_target.py` and `tests/test_list_runs_symlink_non_candidates.py` (hermetic `RUN_ROOT` fixtures; no live launcher state). A run id that matches the pattern but is not a calendar date (`20260229T000000Z`) has no `created_utc`, so `--older-than` leaves that directory; `20240229T000000Z` (29 February 2024) is pruned.
 ### Suite driver
@@ -6220,7 +6348,9 @@ Default run root is `$JUNIPER_EXP_RUN_ROOT` (falls back to `~/.local/state/junip
 Each cell writes:
 
 - `$SUITE_DIR/cells/<cell_id>/experiment.yaml` — materialized, driver-validated YAML
-- `$RUN_DIR/logs/stack_up.log` and `stack_down.log` — the launcher's whole `--up` / `--down` output (argv, exit code, stdout, stderr), kept on success and failure alike (juniper-ml#2752). An `--up` that failed before its run dir existed, or named no run, leaves `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id or UTC time>.log` instead. The row records the paths as `stack_up_log` and, when `--down` ran, `stack_down_log` (`null` when the write failed; that never changes the cell's outcome).
+- `$RUN_DIR/logs/stack_up.log` and `stack_down.log` — the launcher's whole `--up` / `--down` output (argv, exit code, stdout, stderr), kept on success and failure alike (juniper-ml#2752). `_keep_stack_log` creates the file mode `0600` (juniper-ml#2764, CodeQL `py/overly-permissive-file`): the process umask can clear bits and cannot add any, so group and other get no permission. The `logs/` directory gets `mkdir`'s default mode, `0777` less the umask, whether the launcher's `mkdir -p` made it or `_keep_stack_log` did. `tests/test_stack_log_file_mode.py` pins the `0600` mode, and `tests/test_stack_log_missing_logs_dir.py` that `_keep_stack_log` makes a missing `logs/` a real directory and keeps the file there.
+  An `--up` that failed before its run dir existed, or named no run, or whose run dir or `logs/` is a symlink, leaves `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id or UTC time>.log` instead; `--down` follows the same rule (`stack_down-<run_id or UTC time>.log`).
+  The file is opened with `O_NOFOLLOW`, so a symlink at the log path is refused, and stderr prints `[suite] warning: could not keep the launcher's --<action> output at <path>: <error>`. The row records the paths as `stack_up_log` and, when `--down` ran, `stack_down_log` (`null` when the write failed; that never changes the cell's outcome).
 - `$SUITE_DIR/registry.jsonl` — append-only per-cell row (lock-safe under parallel)
 - `$JUNIPER_EXP_RUN_ROOT/index.jsonl` — `{suite_id, cell_id, run_id, outcome, run_dir}` (the suite's own index, not a directory-truth listing)
 - `$SUITE_DIR/suite_manifest.json`, `aggregate.csv`, `REPORT.md`
@@ -6267,16 +6397,18 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 |---------|-------------|
 | Misuse exit `2` on `--up` | Need exactly one action and at least one of `--cascor` / `--recurrence`. |
 | Health timeout mid-`--up` | Inspect `$RUN_DIR/logs/`; cold recurrence often needs the default `90s` — raise `JUNIPER_EXP_HEALTH_TIMEOUT` only after fixing the service. Partial bring-up should already have called `teardown_run` (see above). |
+| `stack_up_log` (or `stack_down_log`) is `null` | The write failed, and stderr says why: `[suite] warning: could not keep the launcher's --<action> output at <path>: <error>`. A symlink at the log path is refused (`O_NOFOLLOW`), and a `logs/` that is not a directory cannot hold the file. The cell's outcome does not change. See [Paths, resume, and outputs](#paths-resume-and-outputs). |
+| `stack_up.log` is not in `$RUN_DIR/logs/`, or another account cannot read it | A run dir or `logs/` that is a symlink sends the transcript to `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id>.log`, as does an `--up` that failed before its run dir existed or named no run (`stack_up-<run_id or UTC time>.log`). The file is created mode `0600`, readable by its owner only. |
 | `bring-up failed — tearing the partial run back down` | Expected on a failed `*_up` leg — `do_up` auto-tears down. Check `$RUN_DIR/logs/` + `teardown.json`; confirm port locks released under `JUNIPER_EXP_LOCK_ROOT` before retrying. |
 | `ENV PREFLIGHT REFUSED: <n> finding(s)` on the recurrence leg | The env `serve` would run from is stale (W0.2; the F-E1 shape). Read the `FINDING:` lines in stdout or `$RUN_DIR/logs/launch.log` and repair the env (plan W0.1). `--skip-env-preflight` / `JUNIPER_EXP_SKIP_ENV_PREFLIGHT=1` serves anyway, loudly — expect `/v1/crossval` to 422. |
 | Worktree can't find cascor `src/` | Set `JUNIPER_EXP_PROJECT_DIR` to the real ecosystem root. |
 | Teardown killed the wrong process / left orphans | Pre-F-6 `$!` class — confirm pidfiles came from `record_listener_pid` (post-health `ss`), not shell `$!`. |
 | Log says `pidfile path refused — falling back to the recorded port` | Pid reuse / cmdline mismatch refused the pidfile kill; port fallback should still stop **this run's** listener. If WARNING persists, inspect `ss -tlnpH "sport = :<port>"` before reuse. |
 | Log says `… is NOT this run's` or `no listener on it is this run's` | Another run or process holds this run's port; the launcher records and kills only processes whose cwd or run-scoped launch variables name this run's `RUN_DIR` (juniper-ml#2752), so it left that one alive. Find its owner with `readlink /proc/<N>/cwd` and `tr '\0' '\n' </proc/<N>/environ \| grep juniper-experiments` (the filter matters: process environments here hold API tokens). Two experiment runs on one port usually means a lock root that is not shared (e.g. `XDG_RUNTIME_DIR` unset in one caller), or a launcher from before juniper-ml#2752's fix. When `no listener on it is this run's` failed this run's `--up`, the run's own server may still be running with no socket, which teardown cannot see: find it the same way, by a cwd or launch variable naming this `RUN_DIR`, and stop it by hand (juniper-ml#2763). |
-| `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. |
+| `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. `list_runs.py --state not_stopped` lists the run, and `--prune` will not delete it. |
 | `port <N>: its lock is held by run <id> … left in place` | Teardown found another run's `owner` file in that port's lockdir, so it did not free a port a live run holds. Expected on a repeated `--down` or `--all-mine`. `teardown.json` lists the port under `ports_kept`. |
 | `port <N>: … left in place` saying the lockdir is a symlink or not a directory, holds another entry, or has an `owner` that is not a regular file or names no run; or `could not remove …` | Teardown would not, or could not, remove that lock: it cannot prove the lock is this run's, or the `rmdir` failed. Nothing was deleted through a symlink. The port is under `ports_kept`, and every launcher skips it until the lockdir is gone: check that no run holds the port (`ss -tlnp 'sport = :<N>'`), then remove the lockdir by hand. |
-| `relay/<svc>: pid <N> started after the relay did … not stopping it` | The relay died before teardown and its pid now belongs to another process (its start time differs from the one `relay_up` recorded in `relays/<svc>.start`). Nothing to do: the relay is gone, and the process using its pid was left alone. |
+| `relay/<svc>: pid <N> started after the relay did … not stopping it` | The relay died before teardown and its pid now belongs to another process (its start time differs from the one `relay_up` recorded in `relays/<svc>.start`). Nothing to do: the relay is gone, and the process using its pid was left alone. Its pidfile, cmdline and `.start` files were removed. The start time is read after the command name's last `)`, so a name with a space or a `)` cannot shift it ([The relay start time](#the-relay-start-time)). |
 | `--up` says `cannot take the <svc> port lock … (create_lockdir exit N)` | The lock primitive failed, not the range: `127` = no `python3` on `PATH`; `2` = the lock root is missing or unwritable, the owner file could not be written, or the C library has no `renameat2` (stderr says why). Exit 3 means "held" and only moves on to the next port. |
 | `--status` says UNSCRAPED | Expected without `--grafana-bridge`; opt in only when `socat` + deploy `prometheus/targets/` are available. |
 | Driver exit `2` on YAML | Unknown block/key, missing `experiment.seed`, or rule-6 infra key — see stderr. |
@@ -6287,8 +6419,9 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | `--down` deleted results | `--down` must keep `artifacts/`. If results are gone, you either pointed at the wrong `RUN_ROOT` or ran `list_runs.py --prune --yes` (that path deletes the whole `RUN_DIR`). |
 | `list_runs.py` shows `No experiment runs` but the stack wrote a RUN_DIR | Default `--run-root` ignores `JUNIPER_EXP_RUN_ROOT`. Pass `--run-root` to the overridden root. Non-convention names (soak probes, `suites/`) are invisible by design. |
 | `WOULD PRUNE (missing --yes)` / `--dry-run` | Expected — nothing was removed. Destructive prune needs `--prune --yes` without `--dry-run`. |
-| `SKIP (live recorded pid)` after `--prune --yes` | The run classified `up?` (F-6 pid+cmdline still match). `--down` it first; do not delete a live listener by hand from this tool. |
+| `SKIP (live recorded pid)` after `--prune --yes` | The run classified `up?` (F-6 pid+cmdline still match). `--down` it first; do not delete a live listener by hand from this tool. A torn-down run whose `not_stopped` is empty is `down`, not `up?`, and this skip does not apply. |
 | `SKIP (symbolic link, not followed)` after `--prune` | The run id is a symbolic link to a `down` or `stale` run. Prune never deletes or follows a link; remove it by hand if that run should go. |
+| `SKIP (its teardown left a process running)` | The run is `not_stopped`. `--prune` will not delete it, including `--state not_stopped --prune --yes`, which also leaves every `down` or `stale` run that filter did not list. Stop the process named in `teardown.json`, re-run `--down` until `not_stopped` is empty, then prune `--state down`. |
 | `--up` exited `0` but a listener remains / the next `--up` starves | OR-list false-green class — confirm the `\|\| return 1` pins (`rg -n 'wait_for_health.*\|\| return 1' util/experiment_stack.bash`). Run `--down <RUN_ID>`, then clear any stale `$JUNIPER_EXP_LOCK_ROOT/<port>.lock`. |
 | `grafana bridge failed — tearing the run back down` | Expected when `--grafana-bridge` cannot preflight `socat` / `docker`, relay, or write the target file after the services are healthy — the run is already torn down. Install the tools or omit the flag. |
 | Port range exhausted after a failed `--config` | Staging aborted after `allocate_port` and before `ports.json`, so `--down` cannot release the lockdirs (open #979). Clear `*.lock` under `JUNIPER_EXP_LOCK_ROOT` only once no live listener holds the port. |
@@ -6968,7 +7101,7 @@ When `outputs.suite_dir` is set, that path is the suite dir and `--resume` is on
 
 `--reaggregate SUITE_DIR` is **not** a resume. It re-renders `aggregate.csv` + `REPORT.md` from what the suite dir already holds and launches nothing, where `--resume` re-runs every cell that is not complete -- on the run corpus of 2026-10-26, 29 of the 116 cascor suites have such a cell. Its exit code follows the table above.
 
-Each executed cell appends `SUITE_DIR/registry.jsonl` and `$JUNIPER_EXP_RUN_ROOT/index.jsonl`. `list_runs.py` does **not** read that index — it scans `RUN_DIR` names.
+Each executed cell appends `SUITE_DIR/registry.jsonl` and `$JUNIPER_EXP_RUN_ROOT/index.jsonl`. `list_runs.py` does **not** read that index — it scans `RUN_DIR` names. Each `--up` and `--down` also keeps its full transcript; where that file lands, its `0600` mode, and that a symlink is not followed are in [Paths, resume, and outputs](#paths-resume-and-outputs).
 
 ### Grafana bridge and snapshot provenance
 
@@ -8250,11 +8383,13 @@ Ad-hoc inventory: [`util/ad-hoc/README.md`](../util/ad-hoc/README.md) § X7 off-
 
 ## Canopy E2E Topology Step Order and Blast-Radius IDs
 
-Operator contract for re-driving the canopy topology block without treating a harness artifact as a regression, and without re-deriving a claim about the walkthrough IDs that has already been refuted once. Triggered by [juniper-ml#1695](https://github.com/pcalnon/juniper-ml/pull/1695), which filed **F-E2E-007** and then **withdrew it the same day** after an independent-consensus review; F-CANOPY-037 remains **OPEN**.
+Operator contract for re-driving the canopy topology block without treating a harness artifact as a regression, and without re-deriving a claim about the walkthrough IDs that has already been refuted once. Triggered by [juniper-ml#1695](https://github.com/pcalnon/juniper-ml/pull/1695), which filed **F-E2E-007** and then **withdrew it the same day** after an independent-consensus review. That withdrawal does not close F-CANOPY-037; the ledger closed the finding on 2026-09-05, and triage prints it **FIXED** (below).
 
 Distinct from the F-037 **render census** ([F-CANOPY-037 Render Census](#f-canopy-037-render-census)), the topology **scorer predicates** ([Canopy E2E Topology Driver](#canopy-e2e-topology-driver)), and finding-triage **dispositions** ([Canopy E2E Finding Triage](#canopy-e2e-finding-triage), including `WITHDRAWN`).
 
-Verified against `origin/main` `d69c9a73`: `util/ad-hoc/e2e_seg17_topology_driver.py`, `util/ad-hoc/e2e_finding_triage.py`, `reports/e2e/*/statuses.tsv`, and [`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md`](../notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md). F-CANOPY-037 is **OPEN** on main and stays open — #1695 no longer closes it. Do not copy that PR's earlier pass counts: the single combined drive scored 15 PASS / 1 INDETERMINATE, with the 16th PASS coming from a separate control run.
+Verified against `origin/main` `d69c9a73`: `util/ad-hoc/e2e_seg17_topology_driver.py`, `util/ad-hoc/e2e_finding_triage.py`, `reports/e2e/*/statuses.tsv`, and [`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md`](../notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md). #1695 does not close F-CANOPY-037. Do not copy that PR's earlier pass counts: the single combined drive scored 15 PASS / 1 INDETERMINATE, with the 16th PASS coming from a separate control run.
+
+F-CANOPY-037's close, checked against `origin/main` `f23bba47`: `python3 util/ad-hoc/e2e_finding_triage.py` prints `FIXED  P0/P1  F-CANOPY-037`. The finding's header in [`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`](../notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md) carries `mechanism FIXED canopy#531` before the nested `**CLOSED 2026-09-05**`. The header regex stops at that inner `**`, so the disposition parser sees `FIXED` and never sees `CLOSED`, which is not a disposition token anyway (`tests/test_e2e_finding_triage_nested_bold.py`).
 
 ### `topostate` first, or alone
 
@@ -8319,12 +8454,33 @@ defects, so do not trust them un-checked:
 | `M-TOPOLOGY-18 / W4-15` | W4-15 is the modebar camera export = **M-TOPOLOGY-14**; M-18 has no W4 step |
 | `M-TOPOLOGY-08 / W1-14` | **Structurally false** — W1-14 compares the *top status bar* against the topology counts; `counts()` never reads the top bar, and the two surfaces are *designed* to diverge under the depth filter |
 
-**F-CANOPY-037 stays OPEN.** Its fix was an `Input` → `State` demotion, so cascade growth now reaches
-the rebuild through exactly one Input, `ws-cascade-add-buffer`. The 2026-09-04 re-drive produced **zero
-cascade adds** on a `COMPLETED` 40/40 fixture, so the trigger the fix created is undriven. Step coverage
-is 9 of 20, not "most". M-TOPOLOGY-11 (select-mode drag) and M-TOPOLOGY-16 (cascade add) stay BLOCKED —
-the latter on a fixture the arc *deliberately* saturated on 2026-09-02 to preserve the 2/40/2/944
-baseline, which is a reversible decision rather than an independent cause.
+**F-CANOPY-037 is closed.** Its fix was an `Input` → `State` demotion, so cascade growth reaches the
+rebuild through exactly one Input, `ws-cascade-add-buffer`. The 2026-09-04 re-drive produced **zero
+cascade adds** on a `COMPLETED` 40/40 fixture, so that day's disposition left the trigger undriven and the
+finding open; that re-drive's step coverage was 9 of 20, not "most". On 2026-09-05
+`util/ad-hoc/2026-09-05_f037_growth_trigger_probe.py` drove the trigger against canopy `94220f0`, twice,
+by raising `max_hidden_units` and restarting training with a browser attached. It does not inject the
+buffer with `setProps`; it watches a real growth run.
+
+| Run | Transcript | Server growth | Buffer | DOM hidden count |
+|-----|------------|---------------|--------|------------------|
+| 1 | `reports/e2e-canopy-2026-09-02/transcripts/2026-09-05_f037_growth_1.txt` | 40 → 44 at t=18.4 s | not polled | 44 at t=44.4 s |
+| 2 | `reports/e2e-canopy-2026-09-02/transcripts/2026-09-05_f037_growth_2.txt` | 44 → 48 at t=17.6 s | `gen` 0 → 6, `events=1`, at t=17.6 s | 48 at t=70.8 s; end `2 / 48 / 2 / 1324` |
+
+Run 2's rebuild wrote `network-visualizer-graph.figure` at t=65.3 s. The lag from server growth to the
+DOM count is the F-CANOPY-004 latency question; what F-CANOPY-037 recorded was absence (0 rebuild POSTs
+in 9 of 11 sessions). Residuals in the ledger: two growth events, run 1 did not poll the buffer, a
+4-unit jump at the 5 s poll can cover several adds, and the DOM lag (26 s and 53 s) is recorded, not
+scored against a budget. Run 2 ends with `buffer_writes: 0`: that counter
+counts `/_dash-update-component` responses, and the buffer is written by a clientside callback
+(`dashboard_manager.py` at the canopy revision the ledger cites), which sends none. The shared fixture is
+now hidden 48 and `2/48/2/1324`; rows that quote `2/40/2/944` were measured on the old fixture.
+
+In [`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md`](../notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md),
+M-TOPOLOGY-16's status cell is **PASS**, and the cell says the 2026-09-08 PASS covers the ACTIVE half only
+(fade-on-select not driven). M-TOPOLOGY-11's status cell is **BLOCKED** (box / lasso select). The
+matrix's earlier "Still BLOCKED (2)" note names both rows; the -16 bullet under it is marked superseded
+on 2026-09-05, and the status cells are the current rows.
 
 > **The durable tell, worth more than the facts above.** A non-existence claim that has to *spell* the
 > identifier in order to deny it has already refuted itself. The literal token `W1-13` had never appeared
@@ -8347,6 +8503,7 @@ python3 util/ad-hoc/e2e_finding_triage.py --open-only   # still prints full tota
 |---------|-------------|
 | M-TOPOLOGY-18 `INDETERMINATE` after a combined `--step` | An earlier step visited Weight Matrix. Re-drive `--step topostate` alone. |
 | "The `W4-*` IDs don't exist" | They do — matrix §4, 17 numbered steps. F-E2E-007 made this claim and was withdrawn. Grep `### W4`, not `W4-09`. |
+| "F-CANOPY-037 is still OPEN" | That is the 2026-09-04 disposition. The 2026-09-05 growth probe drove `ws-cascade-add-buffer`, the ledger closed the finding, and triage prints `FIXED`. |
 | Triage invents a P0/P1 from a bookkeeping note | First severity token in the header won. Rewrite the prose; keep one priority in the parenthetical. |
 | Triage prints `WITHDR`, or a withdrawn finding still looks open | `WITHDRAWN` in the last 170 characters prints `WITHDR` and leaves the open counts. The same word earlier in a long header does nothing. `FIXED` / `HEALED` in that tail wins, then `ACCEPTED`. |
 | Driver docstring lists `W4-*` / `W1-12..14` as matrix rows | **Correct — leave it.** They are matrix §4 steps. `STEPS` is what is *implemented*; the docstring is what is *specified*. |
@@ -9922,6 +10079,8 @@ A second sweep while the task is already unassigned does nothing more. `assigned
 
 The sweep does not push `task_assign`. The stream dispatches on connect, after a result, and on a heartbeat only when `idle` (`active_task_id is None`). After a matching timeout the worker is idle, so its next heartbeat can be given the requeued task, including the same one, while the process may still be computing the copy it already has. Another idle worker can be handed it first. Dispatch pops the head of `_unassigned_tasks`, so tasks queued ahead of it go out before it. The original worker keeps the failure count.
 
+A head id that is not in `_pending_tasks` names no task: the call that pops it returns `None` without assigning anything, and the next idle dispatch takes the task behind it ([A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped)).
+
 A result that arrives after the sweep is rejected while the task is still queued (`Result for unassigned task`), or once another worker holds it (`assigned to <id>`; `Duplicate result` once that worker's result is in). If the same worker was handed it again, the coordinator cannot tell the copies apart: the first result to arrive is accepted and, while the round lasts, the other is a `Duplicate result`. The next real dispatch writes a fresh `dispatched_at`. Time spent on the queue does not carry into that clock.
 
 A new round's `submit_tasks` drops the previous round's tasks, finished or not, and releases each worker that still held an unfinished one (`complete_task(..., success=False)`), so a copy that arrives after the next round starts is `Result for unknown task`; a task of another round that somehow lingered is refused too (`Result for stale-round task`). The release does not cancel the worker's compute: the released worker is idle, so its next heartbeat can hand it a task of the new round while it still computes the abandoned one. The dispatch that follows the abandoned task's refused result hands it nothing more: `get_next_assignment` asks the registry first, refuses a worker it has busy, and leaves the task at the head of the queue for the next idle worker. The worker holds one task of the new round, as under juniper-cascor, whose `get_next_assignment` has refused a busy worker since its 0.6.0. `cancel_round()` releases the workers that hold its round's unfinished tasks the same way, so a worker whose round was canceled is handed work of the next one. Before those two (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), `get_next_assignment` ignored `assign_task`'s `False`, so that dispatch handed the worker a second task of the new round, which the registry did not track, and `cancel_round()` left each worker that held an unfinished one of its tasks busy for a task nothing tracked (juniper-cascor's `cancel_round()` has released them since its 0.8.0). Before the round-boundary clear (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 50 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), `submit_tasks` kept every finished task in `_pending_tasks` and every undispatched one on `_unassigned_tasks`: such a copy was accepted and counted toward the new round, and an abandoned round's undispatched tasks went out first in the next one and counted toward it, unless `cancel_round()` ran in between. juniper-cascor's own coordinator has refused such a copy, and dropped such tasks, since its 0.8.0.
@@ -9937,6 +10096,26 @@ This is not the heartbeat clock. `WorkerRegistration.is_alive` is `(now - last_h
 `test_task_timeout_reassigns` backdates a dispatch by 10 seconds against a 1 second timeout and asserts the requeue, `tasks_failed == 1`, and idle. It does not pin equality; `juniper-service-core/tests/test_task_reassignment_timeout_boundary.py` pins equality, a zero timeout, one second over, and a completed task. `test_parse_none_requeue_does_not_let_timeout_steal_newer_assignment` pins the orphan guard (a timed-out sticky assignment must not clear a newer `active_task_id`). `juniper-service-core/tests/test_coordinator_round_boundary.py` pins the round boundary: the previous round's tasks dropped, each holder released and an idle worker left alone, a late copy and a lingering task refused, and a pending count that stays the current round's. `juniper-service-core/tests/test_coordinator_busy_refusal_and_cancel_release.py` pins the busy-worker refusal (the refused task keeps its place at the head of the queue, and nothing is built for it), the refusal of a worker that leaves between the registry check and the assignment, and `cancel_round()`'s release (every holder, counted in `tasks_failed`; idle workers and finished tasks left alone), and drives the real `/ws/workers` handler on a scripted socket through a round boundary and through a `cancel_round()`: after each, a worker still computing the dropped task is handed one task of the next round.
 
 `test_coordinator_round_boundary.py` and `test_coordinator_busy_refusal_and_cancel_release.py` assert that each holder is idle, with `tasks_failed == 1`, after the call returns. They do not pin that `complete_task` ran inside the `with self._lock` that dropped the round. On one thread nothing else runs in a gap after the block, and the worker is idle by the time the assertion looks.
+
+#### A queue id with no task is dropped
+
+`WorkerCoordinator.get_next_assignment` (`juniper_service_core/workers/coordinator.py`) pops the head of `_unassigned_tasks` and looks that id up in `_pending_tasks`.
+
+Every append in that file uses an id that is already a key of `_pending_tasks`: `submit_tasks`, `submit_result` when `parse_result` returns `None`, `_release_worker_tasks_locked` (a disconnect, a mid-result transport abort, and the stale-worker sweep), and `_check_task_timeouts`. `submit_tasks` and `cancel_round` clear both maps in the same `with self._lock`. A head id missing from `_pending_tasks` is therefore inconsistent state.
+
+That call has already popped the id. It does not put the id back and does not call `assign_task`; it assigns nothing, logs nothing, and returns `None`. The task that was behind it stays on the queue, its `assigned_worker_id` and `dispatched_at` as they were. An idle worker stays idle, and a worker that already holds a task keeps that task.
+
+`websocket/worker_stream.py`'s `_try_dispatch_task` calls `get_next_assignment` once. Its call sites are connect, the dispatch after every `task_result` (including one the coordinator refused, while the sender is still busy), and a heartbeat only when `WorkerRegistration.idle` is true. One call drops at most one missing id and sends no `task_assign`; the task behind it goes out on the next call for a worker the registry has idle.
+
+When `WorkerRegistry.get` has no row for the worker, the call returns `None` before the pop, so a missing id stays at the head. An empty queue returns `None` the same way, before any pop.
+
+The other `None` is a real task the registry will not take: `assign_task` returns false when the worker is busy or unknown. The id goes back at index 0, `dispatched_at` is left alone, and a DEBUG line names the task and the worker (`Refusing assignment of task %s to worker %s (busy or unregistered)`). Putting a missing id back the same way would make every later call pop that id, put it back, and return `None`, so the task behind it would never go out.
+
+The missing-id return comes before `assign_task`, so a busy worker's call (the dispatch after a refused result, say) drops a missing id at the head, sends nothing, and leaves the sender's current task in place. A loop that skipped the missing id and assigned the next task without `assign_task` would hand that task to a worker that already holds one.
+
+`has_pending_tasks` is `len(_unassigned_tasks) > 0`. After the only missing id is dropped and nothing else is queued, it is false.
+
+`juniper-service-core/tests/test_orphan_queue_id_is_dropped.py` (juniper-ml#2855) pins both halves: the missing id is dropped and the task behind it is assigned on the next call, its dispatch stamp untouched until then, and a busy worker does not take that task. `test_get_next_assignment_none_when_task_missing_from_pending` in `juniper-service-core/tests/test_workers_coverage.py` checks one such call (it returns `None` and the worker stays idle), which putting the id back leaves green. `test_coordinator_busy_refusal_and_cancel_release.py` pins the other `None`: a real task put back at the head.
 
 #### `/ws/workers` contracts
 
@@ -9954,6 +10133,7 @@ The handshake runs **Origin → auth → per-source rate limit → accept → re
 - **Registration shape.** After accept, registration requires a pattern-valid string `worker_id` and a dict `capabilities`; a non-object frame or a shape failure closes **4008** with no `registration_ack` (distinct from the malformed-JSON close). The client-supplied id is display-only — the server assigns `worker-{uuid12}`.
 - **Result ownership.** `WorkerCoordinator.submit_result` rejects wrong-worker / unassigned / stale-round results before the protocol parse.
 - **One task per worker.** `WorkerCoordinator.get_next_assignment` asks the registry first and refuses a worker it has busy: nothing is assigned, and the task stays at the head of the queue. A new round's `submit_tasks` and `cancel_round()` release each worker that held an unfinished task of the round they drop, so none stays busy for a task nothing tracks. A result the stream refuses before it reaches the coordinator (more than `_MAX_ATTACHMENTS` attachments, or attachments adding up to more than `_MAX_TOTAL_BINARY_SIZE` bytes), or one `submit_result` cannot match to the task the worker holds (one with no `task_id`, for instance), does not free the worker: it is handed nothing more until the reassignment sweep (`task_reassignment_timeout`, 120 s by default) frees it, unless a new round or `cancel_round()` releases it first.
+- **A missing queue id is not put back.** A head id that is not in `_pending_tasks` has already been popped when `get_next_assignment` returns `None`: it is not inserted at index 0, and the task behind it is not assigned in that call. [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped).
 - **That release shares the coordinator lock.** The holders are named, the round's maps are dropped, and `complete_task(..., success=False)` returns before the same `with self._lock` ends. After the maps are gone the timeout sweep cannot free the worker, and `get_next_assignment` refuses one that is still busy.
 - **Binary frame cap.** Attachments over `_MAX_BINARY_SIZE` (100 MiB) get `Binary frame too large` before `submit_result`. A frame of exactly that many bytes passes the per-frame check; the result is submitted only if all its attachments together stay within 100 MiB. Stock uvicorn closes the connection with **1009** earlier, at `ws_max_size` (default 16 MiB). See [A WebSocket text frame that fills 65536 characters is delivered](#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 - **Unknown lifecycle frames.** `build_frame_sink` maps unknown or missing frame types onto the generic `event` envelope rather than dropping or raising.
@@ -9981,6 +10161,7 @@ Control receives rejects malformed/non-object JSON with close **1003** rather th
 | Worker JSON says `Message too large` and the socket stays up | That is the message loop. Registration is the close: **4005** `Message too large`, error text `Registration message too large`. |
 | A huge worker binary never returns `Binary frame too large` | Stock uvicorn closes the connection with **1009** at `ws_max_size` (default 16 MiB) before the handler sees the frame; the reason depends on the WebSocket implementation (empty under the legacy `websockets` one) and is never `Message too large`. The server then deregisters the worker and requeues its task. |
 | A task is still assigned at exactly `task_reassignment_timeout` | Expected. The sweep uses `>` and runs only every `health_check_interval` (default 10 s) after `start_monitor()`. A warning that prints `120.0s` is already over; equality does not log. See [A task assigned for exactly the reassignment timeout stays assigned](#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned). |
+| An idle worker is not handed the task behind an unknown queue id | That call already dropped the id and returned `None`. The next connect, idle heartbeat or result dispatch sends the task. If the unknown id is still at the head, something put it back: every call then returns `None` and the task never goes out. A busy refusal of a real task puts that task back and logs at DEBUG; the missing-id return logs nothing. [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped). |
 | A worker stays busy after `cancel_round()` or a new round's `submit_tasks`, and the next assignment is refused | The maps for that round are already gone, so the timeout sweep cannot see the task, and `assign_task` refuses a worker whose `active_task_id` is still set. `complete_task(..., success=False)` has to return inside the same `with self._lock` that dropped the maps. An assertion that the worker is idle after the call returns does not catch a release that ran later. |
 | The same worker receives another `task_assign` after a timeout warning | The sweep counted `tasks_failed` and marked the worker idle. It did not cancel the in-flight compute. The next idle heartbeat can hand it the same task, and so can the dispatch that follows its late result; that late result was rejected as `Result for unassigned task`, so the new copy is then the only one. On the heartbeat path, whichever copy's result arrives first is accepted and, within the round, the other is a `Duplicate result`; a copy that arrives after the next round starts is refused (`Result for unknown task`), since the new round dropped the old round's tasks. |
 | Worker TLS "enabled" but presents no chain | Half-config — `TLSConfig` raises `ValueError` when only one of `cert_file` / `key_file` is set; supply both. |
@@ -10168,6 +10349,70 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 
 ---
 
+## A plain-text TSV is invisible to spelling verify
+
+The British-to-American sweep is `util/ad-hoc/2026-11-28_british_spelling_sweep.py`; its module docstring records the Overtoad's rulings of 2026-12-04 and the holes still open. `verify` proves a working-tree diff against a base is mapped respellings only. The diff it reads is `git diff --word-diff=porcelain --word-diff-regex=[A-Za-z0-9_#-]+` with the pathspec `*.md`, `*.markdown`, `*.txt`. A `.tsv` is outside that pathspec, so a clean `verify` says nothing about `reports/e2e/<run>/statuses.tsv`.
+
+The comparison is the working tree against `--base` (default `HEAD`). On a clean checkout of a commit that already contains the respellings, that diff is empty and `verify` exits 0. Pass the commit the sweep started from. The column check below has the same default. `tests/test_spelling_sweep_verify.py` (juniper-ml#2958) pins the pathspec and this default: a `.tsv` edit is not reported, and a committed respelling reports nothing against `HEAD` and is explained against the commit before it.
+
+### Naming a TSV with `--plain-text`
+
+`scan` reads, and `apply` converts, the tracked `*.md` and `*.markdown` files plus every path `--plain-text` names. `tracked_plain_texts` accepts a tracked regular file (`100644` or `100755`) outside any `tmp/` directory; it does not look at the suffix, and the option's help says a text file of any type (`.txt`, `.tsv`, `.md.in`).
+
+Each named file is split into lines and laid out by `layout_of`, as a Markdown document is. Rows that are not blank and open no block (`paragraph_end` stops at a table row, which starts with `|` per `TABLE_ROW_RE`, a fence, a heading, a break or a list item) stay one paragraph, so an inline span can cross a line end between rows, and a double quote that opens on one row can close on a later one. The sweep's decisions file records four such words in `reports/e2e/20260811T010700Z/statuses.tsv`: two `behaviour`, one `portalled` and one `labelled`. The last sits outside the UI string's own quotes; only the cross-row pairing marked it quoted. Decision rows settle all four.
+
+The tool records an open hole that had no instance in any area after the follow-up's two reviews: a lone backtick in a `--plain-text` TSV can pair across rows the same way and put a row's notes inside a code span. A code span is an excluded context, so `rule_decision` keeps the word, and `apply` never lists a code-span hit in `review.tsv`. Read the notes column after a TSV apply.
+
+Do not name a `.json` file with `--plain-text`: the Overtoad's ruling of 2026-12-04 leaves agent prose inside `.json` as data.
+
+### The column check
+
+`verify` cannot see the TSV, so `util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py` compares each named TSV with `git show BASE:path`. It loads the sweep module beside it and uses that module's `load_mapping`, `WORD_RE` (`[A-Za-z]+`) and `match_case`.
+
+A file passes when all of these hold:
+
+- `git show BASE:path` succeeds. Otherwise the report says `not in <base>`.
+- The line count is unchanged.
+- Line 1, the header, is unchanged and contains the `--column` name (default `notes`). The column index is that header split on tabs.
+- A changed line has the same number of tab-separated fields.
+- Every field except that column is unchanged. A change in `row_id`, `status` or `screenshots` is `changed outside notes`.
+- The named column differs only where a British word became its mapped American form in the same case (`match_case`). The two fields must hold the same number of letter runs, in the same order, and every other character must match.
+
+```bash
+python3 util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py \
+  --gb-dict PATH/dictionary_en-GB_to_en-US.txt \
+  --base <commit-the-sweep-started-from> \
+  --column notes \
+  reports/e2e/<run>/statuses.tsv
+```
+
+`--gb-dict` is codespell's `dictionary_en-GB_to_en-US.txt`, the file `verify` takes. Name every changed document TSV: `git diff --name-only BASE -- '*.tsv'`, less the sweep's own lists, `util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv` and `util/ad-hoc/2026-11-29_british_spelling_sweep_pinned.tsv`. A path you omit is not checked. The script takes the checkout to be `Path(__file__).resolve().parents[2]`, two directories above the one it sits in, and loads the sweep from that checkout's `util/ad-hoc/`, so it works only from a directory two levels below the repository root, such as `util/ad-hoc/`.
+
+Exit **0** when every change is explained. Exit **1** when any is not: the report prints `UNEXPLAINED` lines and `unexplained changes: N`. Exit **2** when argparse rejects the invocation (`--gb-dict` is required, and at least one TSV). The summary line gives the total respelling count, the file count, and each distinct British-to-American pair with its count.
+
+A passing check proves placement and form, not that the word was prose. A respelling inside a quoted UI string, an element id or quoted tool output in the named column still passes, so a person still reads each change; the four decision rows above are that read for one file.
+
+### Who reads `statuses.tsv`
+
+`util/ad-hoc/e2e_matrix_fill.py` keeps `row_id` and `status` from the TSV (`row_id` mapped to the stripped status). `util/ad-hoc/e2e_row_coverage.py` takes the first tab field as the row id. `util/ad-hoc/e2e_append_statuses.py` writes `row_id`, `status`, `notes` and `screenshots`, and matches an existing row with `split("\t", 1)[0]`; the notes text it writes comes from its JSON input, not from the cell already in the file. A notes-only respelling therefore moves no row's status and changes no row those three tools select.
+
+### Spelling-verify pitfalls
+
+| What you see | What it is |
+|--------------|------------|
+| `verify` exits 0 while a `statuses.tsv` changed | Its pathspec is `*.md`, `*.markdown`, `*.txt`. Run the column check on every changed document TSV |
+| `verify` or the column check exits 0 and reports 0 respellings | `--base` defaulted to `HEAD`, and the working tree matches that commit. Pass the commit the sweep started from |
+| Notes words were classified as quotations | `--plain-text` lays the TSV out as Markdown, so consecutive rows are one paragraph and a double quote can pair across them. `reports/e2e/20260811T010700Z/statuses.tsv` is the instance |
+| The column check exits 0 and a UI string in notes was respelled | The check does not read context. It accepts any mapped respelling in the named column |
+| `not in <base>` | That path is not a blob at `BASE`. Paths are relative to the repository root |
+| `the header changed` | Line 1 must be unchanged. A new or renamed column fails the file before any notes word is accepted |
+| `changed outside notes` | `row_id`, `status`, `screenshots`, or another column changed. The default `--column` is `notes` |
+| A British word in notes survived, and `review.tsv` has no row for it | The open hole the tool records: a lone backtick can pair across TSV rows. A code span is excluded, so the word is kept and not listed |
+
+Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_plain_texts`, `layout_of`, `paragraph_end`, `TABLE_ROW_RE`, `rule_decision`, `EXCLUDED`, and the rulings and open holes in the module docstring) and `util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py` (`field_respellings`, `check_file`, `main`). The four cross-row quotations are rows of `util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv`.
+
+---
+
 ## Version History
 
 > **Four version numbers below are claimed twice** — `0.6.19`, `0.6.27`, `0.6.40` and
@@ -10246,6 +10491,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.106 | 2026-12-13 | `tests/test_experiment_stack_script.py`'s entry gains its cleanup (juniper-ml#2947): the launcher runs as the leader of its own process group, and `kill_group` in `tests/process_cleanup.py` kills what the teardown under test leaves of it. |
 | 0.6.107 | 2026-12-13 | [Run lister / pruner](#run-lister--pruner-list_runspy): `--prune` skips a `down` or `stale` run id that is a symbolic link, printing `SKIP (symbolic link, not followed)`, never follows the link, and prunes the other candidates, where it had stopped at the link with an uncaught `OSError`; a preview prints the same line (the Overtoad's ruling S23-Q3 of 2026-12-12, on Cursor's juniper-ml#2878). The `tests/test_list_runs.py` entry of the Test Suite Reference and the `util/experiments/list_runs.py` entry of the Utility Script Reference say so. |
 | 0.6.108 | 2026-12-13 | Test Suite Reference: the eight suites the 2026-12-04/05 Cursor flood's tests carrier adds (`tests/test_env_floor_name_fold.py`, `tests/test_env_floor_metadata_header.py`, `tests/test_stack_log_missing_logs_dir.py`, `tests/test_list_runs_symlink_non_candidates.py`, `tests/test_list_runs_symlink_target.py`, `tests/test_list_runs_missing_timestamp.py`, `tests/test_recurrence_data_timeout_fraction.py`, `tests/test_spelling_sweep_verify.py`), each with its entry and its line in Running every suite, whose count line reaches **283**. The run lister's Coverage line names all six of its suites and the impossible-date rule. |
+| 0.6.109 | 2026-12-13 | The flood-4 docs carrier: eleven Cursor documentation pull requests of 2026-12-04/05, every sentence re-derived against `main` (the Overtoad's ruling S22-Q1). [Running tests locally](#running-tests-locally) gains [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds) and [What a workflow variable becomes](#what-a-workflow-variable-becomes); [Environment Floor Drift Check](#environment-floor-drift-check) gains [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy) and [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution); the launcher gains [The relay start time](#the-relay-start-time), the worker coordinator [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped), and the sweep [A plain-text TSV is invisible to spelling verify](#a-plain-text-tsv-is-invisible-to-spelling-verify). Corrected: F-CANOPY-037 is closed (the ledger, 2026-09-05; triage prints `FIXED`), not open; [Run lister / pruner](#run-lister--pruner-list_runspy) gains the `not_stopped` state, `--state not_stopped`, and what a survivor does to `--prune`; [Paths, resume, and outputs](#paths-resume-and-outputs) gives the launcher transcript's `0600` mode and its symlink rules. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10830,5 +11076,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-13
-**Version:** 0.6.108
+**Version:** 0.6.109
 **Maintainer:** Paul Calnon

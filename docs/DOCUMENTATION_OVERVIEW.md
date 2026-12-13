@@ -2,9 +2,9 @@
 
 ## Navigation Guide to juniper-ml Documentation
 
-**Version:** 0.2.58
+**Version:** 0.2.59
 **Status:** Active
-**Last Updated:** 2026-11-15
+**Last Updated:** 2026-12-13
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -210,7 +210,7 @@ Each subpackage has its own `README.md`, `CHANGELOG.md`, and `pyproject.toml`.
 | **JUNIPER_2026-09-04_JUNIPER-DATA_EQUITIES-INGEST-SIZING-AND-FIELD-AVAILABILITY.md**            | Analysis    | Why equities bounds **symbols** (14), not bytes; operator surface in [REFERENCE](REFERENCE.md#equities-symbol-cap) |
 | **JUNIPER_2026-10-04_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-INVESTIGATION.md** | Investigation | W0.8/W0.9 measurement and the P5 verdict (GO), consensus-reviewed at v1.1.2 (record: `JUNIPER_2026-10-05_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-CONSENSUS-VALIDATION.md`). Re-running the instruments: [REFERENCE](REFERENCE.md#recurrence-equities-crossval-instruments); two mints under one id: [REFERENCE](REFERENCE.md#equities-dataset-id-does-not-pin-array-content) |
 | **JUNIPER_2026-09-03_JUNIPER-CANOPY_X7-EVENT-LOOP-BLOCKING-REMEDIATION-DESIGN.md**              | Design      | X7 event-loop blocking; slice 1a closes it. Operator surface in [REFERENCE](REFERENCE.md#x7-off-loop-census) (gate is authority for `main.py`; the count is 58 — canopy#567) |
-| **JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md**                                | Ledger      | Canopy E2E findings. Operator traps (step order, W-id definitions, header severity) in [REFERENCE](REFERENCE.md#canopy-e2e-topology-step-order-and-blast-radius-ids); F-CANOPY-037 is OPEN |
+| **JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md**                                | Ledger      | Canopy E2E findings. Operator traps (step order, W-id definitions, header severity) in [REFERENCE](REFERENCE.md#canopy-e2e-topology-step-order-and-blast-radius-ids); F-CANOPY-037 is closed (2026-09-05: the growth trigger was driven; triage prints `FIXED`) |
 | **JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md**                         | Matrix      | Click-by-click rows **and** §4's canonical workflow scripts — `### W4` is 17 numbered steps, `### W1` is 19 |
 | **JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md**                                 | Plan        | Shared-session memory / P5 fleet ratchet. Operator surface for slack vs headroom in [REFERENCE](REFERENCE.md#memory-budget-slack-planning) |
 | **JUNIPER_2026-08-24_JUNIPER-ML_MEMORY-INDEX-RUNWAY-AND-ENFORCEMENT-OPTIONS.md**                | Analysis    | MEMORY.md runway + hook-not-line 120; option A is `util/memory_index_check.py`. Operator surface in [REFERENCE](REFERENCE.md#memorymd-index-check) |
@@ -277,6 +277,6 @@ Exact floors and ranges: [`REFERENCE.md`](REFERENCE.md#extras-reference) and `py
 
 ---
 
-**Last Updated:** 2026-11-15
-**Version:** 0.2.58
+**Last Updated:** 2026-12-13
+**Version:** 0.2.59
 **Maintainer:** Paul Calnon
