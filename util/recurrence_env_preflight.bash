@@ -5,7 +5,7 @@
 # Sub-Project:  experiment tooling
 # Application:  recurrence env preflight (run by util/experiment_stack.bash and util/isolated_stack.bash)
 # Author:       Paul Calnon
-# Version:      1.0.0
+# Version:      1.1.0
 # License:      MIT License
 #
 # W0.2 of notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md
@@ -33,7 +33,15 @@
 #      that is its pyproject.toml as of the last install), evaluated with `packaging` -- the
 #      distribution if importable, else pip's vendored copy. With neither, the probe says so and
 #      pip check's verdict stands.
-#   3. Import probe: `from juniper_recurrence_model.data import derive_full_split`.
+#   3. Import probe: `from juniper_recurrence_model.data import derive_full_split`. It then names
+#      the model it imported (juniper-ml#2965), in one line a consumer can read:
+#        ENV PREFLIGHT: imported juniper-recurrence-model <__version__> from <__file__> (<git state>)
+#      The git state is the HEAD and dirty state of the checkout that TRACKS that file, as a run's
+#      manifest records a repository's. A `__version__` that is not the installed metadata's
+#      version is a finding: check 2 judged the metadata, which for an editable install is the
+#      version at install time, so a checkout moved since then serves other code under the old
+#      number. `__version__` itself moves only at a release bump, so a checkout between a change
+#      and its bump imports the old number too; the line's git HEAD is what pins that code.
 #
 # A refusal prints every finding with the interpreter's own text (pip check lines and the
 # exception line exactly as printed) and ends with
@@ -60,6 +68,54 @@ CLOSURE=(juniper-recurrence juniper-recurrence-model juniper-recurrence-client j
 
 IMPORT_PROBE="from juniper_recurrence_model.data import derive_full_split"
 SKIP_MARKER="WARNING: ENV PREFLIGHT SKIPPED —"
+
+# The import probe, run as `<python> -s -c "${IMPORT_PROBE_CODE}"`. Its first statement is
+# IMPORT_PROBE, so a model without that symbol fails exactly as it always has (F-E1). Then one
+# protocol line names what was imported (juniper-ml#2965), `?` standing for a value it cannot read:
+#   IMPORTED <__version__> <installed metadata version> same|differ|unknown <__file__>
+# `same` compares with packaging's Version when packaging (or pip's vendored copy) imports, so a
+# `__version__` of `0.9.0-dev` agrees with its normalized metadata form `0.9.0.dev0`. Its first line
+# names it, so a test double can recognize the call.
+IMPORT_PROBE_CODE="# recurrence_env_preflight import probe
+${IMPORT_PROBE}
+$(
+    cat <<'PY'
+from importlib import metadata
+
+import juniper_recurrence_model
+
+
+def token(value):
+    return value if isinstance(value, str) and value and not any(ch.isspace() for ch in value) else "?"
+
+
+imported = token(getattr(juniper_recurrence_model, "__version__", None))
+try:
+    installed = token(metadata.version("juniper-recurrence-model"))
+except metadata.PackageNotFoundError:
+    installed = "?"
+if "?" in (imported, installed):
+    verdict = "unknown"
+elif imported == installed:
+    verdict = "same"
+else:
+    verdict = "differ"
+    try:
+        from packaging.version import InvalidVersion, Version
+    except ImportError:
+        try:
+            from pip._vendor.packaging.version import InvalidVersion, Version
+        except ImportError:
+            Version = None
+    if Version is not None:
+        try:
+            if Version(imported) == Version(installed):
+                verdict = "same"
+        except InvalidVersion:
+            pass
+print("IMPORTED", imported, installed, verdict, juniper_recurrence_model.__file__ or "?")
+PY
+)"
 
 # The version-pin probe, run as `<python> -s -c "${PIN_PROBE}" <app> <dist>...`. One protocol
 # line per result, which check_pins turns into prose (a specifier is empty for a bare name):
@@ -154,7 +210,7 @@ Usage: bash ${SCRIPT_NAME} --python PATH [--skip]
 Checks, each as 'PATH -s ...' from /:
   1. pip check, scoped to the recurrence closure: ${CLOSURE[*]}
   2. the ${PINNED_DISTS[*]} pins declared by the installed ${APP_DIST}
-  3. ${IMPORT_PROBE}
+  3. ${IMPORT_PROBE}, and the version it imported against the installed metadata
 
 Exit 0 clean (or --skip) · 1 refused · 2 misuse.
 USAGE
@@ -330,16 +386,75 @@ check_pins() {
     fi
 }
 
-# 3. The symbol F-E1's stale model lacked.
-check_import() {
-    local out="" rc=0 reason
-    out="$("${PYTHON}" -s -c "${IMPORT_PROBE}" 2>&1)" || rc=$?
-    if (( rc == 0 )); then
-        say "ENV PREFLIGHT: import ok: ${IMPORT_PROBE}"
+# Where an imported module's code came from: the HEAD and dirty state of the git checkout that
+# TRACKS its file, as util/experiments/run_experiment.py's manifest records a repository
+# (`rev-parse HEAD`; dirty when `status --porcelain` prints anything). A file no checkout tracks
+# -- a wheel's copy in site-packages, or a venv inside a checkout -- names no checkout. Never a
+# finding: it records where the code came from, not whether the env may serve.
+module_git_state() {
+    local file="$1" dir head="" status=""
+    if [[ "${file}" != /* ]]; then
+        printf 'no file path'
         return 0
     fi
-    reason="$(last_line "${out}")"
-    finding "import probe '${IMPORT_PROBE}' failed (exit ${rc}): ${reason:-no output}"
+    dir="${file%/*}"
+    if ! command -v git >/dev/null 2>&1; then
+        printf 'git not found'
+        return 0
+    fi
+    if ! git -C "${dir}" ls-files --error-unmatch -- "${file}" >/dev/null 2>&1; then
+        printf 'not tracked by a git checkout'
+        return 0
+    fi
+    if ! head="$(git -C "${dir}" rev-parse HEAD 2>/dev/null)"; then
+        printf 'git HEAD unreadable'
+        return 0
+    fi
+    # --no-optional-locks: a status must not take index.lock in a checkout another process uses.
+    if ! status="$(git --no-optional-locks -C "${dir}" status --porcelain 2>/dev/null)"; then
+        printf 'git %s, status unreadable' "${head}"
+        return 0
+    fi
+    if [[ -n "${status}" ]]; then
+        printf 'git %s, dirty' "${head}"
+    else
+        printf 'git %s, clean' "${head}"
+    fi
+}
+
+# 3. The symbol F-E1's stale model lacked; then the model that import loaded (juniper-ml#2965).
+check_import() {
+    local out="" rc=0 reason line kind="" imported="" installed="" verdict="" file="" found=0
+    out="$("${PYTHON}" -s -c "${IMPORT_PROBE_CODE}" 2>&1)" || rc=$?
+    if (( rc != 0 )); then
+        reason="$(last_line "${out}")"
+        finding "import probe '${IMPORT_PROBE}' failed (exit ${rc}): ${reason:-no output}"
+        return 0
+    fi
+    say "ENV PREFLIGHT: import ok: ${IMPORT_PROBE}"
+    while IFS= read -r line; do
+        read -r kind imported installed verdict file <<<"${line}"
+        if [[ "${kind}" == "IMPORTED" && -n "${file}" ]]; then
+            found=1
+            break
+        fi
+    done <<<"${out}"
+    if (( found == 0 )); then
+        # The same rule as check_pins: a probe that exits 0 without its protocol line is no check.
+        reason="$(last_line "${out}")"
+        finding "import probe '${IMPORT_PROBE}' exited 0 without naming the juniper-recurrence-model it imported: ${reason:-no output}"
+        return 0
+    fi
+    say "ENV PREFLIGHT: imported juniper-recurrence-model ${imported} from ${file} ($(module_git_state "${file}"))"
+    case "${verdict}" in
+        same) ;;
+        differ)
+            finding "juniper-recurrence-model ${imported} is what imports, but its installed metadata says ${installed}, the version the pins were checked against: an editable install whose checkout moved after it was installed does this. Reinstall it"
+            ;;
+        *)
+            finding "the imported juniper-recurrence-model's version (${imported}) cannot be checked against its installed metadata (${installed})"
+            ;;
+    esac
 }
 
 verdict() {

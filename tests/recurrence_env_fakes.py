@@ -4,7 +4,7 @@ Project:     Juniper
 Sub-Project: juniper-ml
 Application: regression tests (helpers for util/recurrence_env_preflight.bash)
 Author:      Paul Calnon
-Version:     1.0.0
+Version:     1.1.0
 License:     MIT License
 
 Shared by ``tests/test_recurrence_env_preflight.py`` (the script itself) and the two launcher
@@ -12,15 +12,18 @@ suites, ``tests/test_experiment_stack_script.py`` and ``tests/test_isolated_stac
 (the ``recurrence_up`` call site). Two kinds of double, because they prove different things:
 
 - ``write_fake_python`` -- an executable bash ``python`` that answers exactly the preflight's
-  three calls with canned text: ``-s -m pip check``, the version-pin probe, and the
-  ``derive_full_split`` import. Deterministic and fast; it drives every branch of the script,
+  three calls with canned text: ``-s -m pip check``, the version-pin probe, and the import
+  probe (``derive_full_split``, then the ``IMPORTED`` line naming the model it loaded; both
+  probes are recognized by their first line). Deterministic and fast; it drives every branch of the script,
   including ones a real env cannot produce on demand (a probe that crashes, pip that will not
   run). It refuses any call that does not pass ``-s`` FIRST, so dropping ``-s`` -- the flag
   that stops a ``~/.local`` package masking a gap in the env -- fails the tests, and it records
   each call's argv head, working directory and ``LD_LIBRARY_PATH``.
 - ``make_synthetic_venv`` -- a REAL venv, built offline: ``python -m venv --without-pip``, the
   test interpreter's own ``pip`` symlinked in, hand-written ``*.dist-info/METADATA`` for the
-  distributions in play, and a stub ``juniper_recurrence_model`` package. ``pip check``, the
+  distributions in play, and a stub ``juniper_recurrence_model`` package whose ``__version__`` is
+  the model's metadata version unless a test moves it (an editable checkout that moved since
+  its install, juniper-ml#2965). ``pip check``, the
   pin probe and the import then run for real, so the script is checked against pip's actual
   output and the probe's actual Python -- the parts a fake can only imitate. This is the
   "synthetic stale env" the plan's W0.2 acceptance names.
@@ -50,10 +53,16 @@ IMPORT_ERROR_LINE = "ImportError: cannot import name 'derive_full_split' from 'j
 IMPORT_PROBE = "from juniper_recurrence_model.data import derive_full_split"
 #: The first line of the script's pin probe; the fake recognises the call by it.
 PIN_PROBE_MARKER = "recurrence_env_preflight version-pin probe"
+#: The first line of the script's import probe, whose second line is IMPORT_PROBE (juniper-ml#2965).
+IMPORT_PROBE_MARKER = "recurrence_env_preflight import probe"
+#: Where the fakes say the model was imported from: no such directory, so no git checkout tracks it.
+FAKE_MODEL_FILE = "/opt/fake-env/lib/python3.14/site-packages/juniper_recurrence_model/__init__.py"
 
 #: Canned pin-probe protocol lines (see PIN_PROBE in the script).
 PINS_OK = ("APP 0.5.0 packaging", "OK juniper-recurrence-model 0.3.0 <0.4.0,>=0.3.0", "OK juniper-service-core 0.7.0 <0.8.0,>=0.6.0")
 PINS_STALE = ("APP 0.5.0 packaging", "BAD juniper-recurrence-model 0.1.5 <0.4.0,>=0.3.0", "BAD juniper-service-core 0.5.0 <0.8.0,>=0.6.0")
+#: The import probe's protocol line for PINS_OK's model: __version__ and metadata agree.
+IMPORTED_OK = f"IMPORTED 0.3.0 0.3.0 same {FAKE_MODEL_FILE}"
 
 SKIP_MARKER = "WARNING: ENV PREFLIGHT SKIPPED —"
 
@@ -66,14 +75,15 @@ def _heredoc(tag: str, lines: Sequence[str]) -> str:
     return "".join(f"{line}\n" for line in lines) + f"{tag}\n"
 
 
-def write_fake_python(path: Path, *, pip_check: Sequence[str] = (), pip_check_rc: "int | None" = None, pins: Sequence[str] = PINS_OK, pins_rc: int = 0, import_error: "str | None" = None, calls_log: "Path | None" = None) -> Path:
+def write_fake_python(path: Path, *, pip_check: Sequence[str] = (), pip_check_rc: "int | None" = None, pins: Sequence[str] = PINS_OK, pins_rc: int = 0, import_error: "str | None" = None, imported: Sequence[str] = (IMPORTED_OK,), calls_log: "Path | None" = None) -> Path:
     """Write an executable fake ``python`` at ``path`` that answers the preflight's three calls.
 
     ``pip_check`` lines are printed by ``-s -m pip check``, which exits ``pip_check_rc`` --
     by default 1 when there are lines (pip's own convention) and 0 with "No broken
     requirements found." when there are none. ``pins`` is the pin probe's protocol output
     (exit ``pins_rc``). ``import_error`` makes the import probe fail with a traceback ending
-    in that line. ``calls_log`` receives one line per call: the first three argv entries
+    in that line; otherwise it prints the ``imported`` lines and exits 0. ``calls_log`` receives
+    one line per call: the first three argv entries
     (newlines escaped), the working directory and ``LD_LIBRARY_PATH``.
     """
     rc = (1 if pip_check else 0) if pip_check_rc is None else pip_check_rc
@@ -90,7 +100,7 @@ def write_fake_python(path: Path, *, pip_check: Sequence[str] = (), pip_check_rc
 }} >>"{calls_log}"
 """
     if import_error is None:
-        import_arm = "exit 0"
+        import_arm = "cat <<'__FAKE_IMPORTED__'\n" + _heredoc("__FAKE_IMPORTED__", list(imported)) + "            exit 0"
     else:
         import_arm = "printf 'Traceback (most recent call last):\\n  File \"<string>\", line 1, in <module>\\n' >&2\n" "            cat >&2 <<'__FAKE_IMPORT_ERROR__'\n" + _heredoc("__FAKE_IMPORT_ERROR__", [import_error]) + "            exit 1"
     body = f"""#!/usr/bin/env bash
@@ -109,7 +119,7 @@ if [[ "${{1-}}" == "-c" ]]; then
             cat <<'__FAKE_PINS__'
 {_heredoc("__FAKE_PINS__", list(pins))}            exit {pins_rc}
             ;;
-        "{IMPORT_PROBE}")
+        *"{IMPORT_PROBE_MARKER}"*)
             {import_arm}
             ;;
     esac
@@ -171,12 +181,13 @@ APP_REQUIRES = (
 )
 
 
-def make_synthetic_venv(root: Path, *, model_version: str, service_core_version: str, derive_full_split: bool, cuda_noise: bool = True, top_level_packaging: bool = False) -> Path:
+def make_synthetic_venv(root: Path, *, model_version: str, service_core_version: str, derive_full_split: bool, cuda_noise: bool = True, top_level_packaging: bool = False, module_version: "str | None" = None) -> Path:
     """Build a real, offline venv holding the given recurrence closure; return its ``python``.
 
     Raises ``RuntimeError`` when the test interpreter has no ``pip`` to lend the venv (callers
     skip on that, by name). ``top_level_packaging`` also lends ``packaging``, so the pin probe
-    takes its primary import instead of pip's vendored copy.
+    takes its primary import instead of pip's vendored copy. The stub model's ``__version__`` is
+    ``module_version``, or ``model_version`` (its metadata's) when that is ``None``.
     """
     pip_dir = host_pip_dir()
     if pip_dir is None:
@@ -199,7 +210,7 @@ def make_synthetic_venv(root: Path, *, model_version: str, service_core_version:
         _write_dist(site, "cuda-bindings", "13.4.1a0")
     package = site / "juniper_recurrence_model"
     package.mkdir()
-    (package / "__init__.py").write_text("")
+    (package / "__init__.py").write_text(f"__version__ = {module_version or model_version!r}\n")
     data = "def load_sequence_data(*args, **kwargs):\n    return None\n"
     if derive_full_split:
         data += "\n\ndef derive_full_split(*args, **kwargs):\n    return None\n"

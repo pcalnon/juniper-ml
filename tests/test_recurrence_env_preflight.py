@@ -5,7 +5,7 @@ Project:     Juniper
 Sub-Project: juniper-ml
 Application: regression tests
 Author:      Paul Calnon
-Version:     1.0.0
+Version:     1.1.0
 License:     MIT License
 
 W0.2 of ``notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md``
@@ -25,7 +25,10 @@ What is pinned here, and why each matters:
   platform, pip's parse-problem warning, PEP 503 name forms) and its fail-closed edges (pip
   that will not run, a probe that crashes, a reworded closure line, a missing interpreter);
 - every interpreter call passes ``-s`` FIRST and runs from ``/``, so neither a ``~/.local``
-  package nor the caller's working directory can mask a gap in the env.
+  package nor the caller's working directory can mask a gap in the env;
+- the import probe names the model it loaded -- ``__version__``, ``__file__``, and the HEAD and
+  dirty state of the checkout that tracks that file -- and a ``__version__`` that is not the
+  installed metadata's (an editable checkout moved since its install) refuses (juniper-ml#2965).
 
 Two doubles (``tests/recurrence_env_fakes.py``): a fake ``python`` with canned answers for the
 branch matrix, and a REAL offline venv whose ``pip check`` / pin probe / import run for real, so
@@ -44,8 +47,10 @@ from pathlib import Path
 from tests.recurrence_env_fakes import (
     CUDA_BINDINGS_LINE,
     CUDA_CORE_LINE,
+    FAKE_MODEL_FILE,
     IMPORT_ERROR_LINE,
     IMPORT_PROBE,
+    IMPORT_PROBE_MARKER,
     MODEL_PIN_LINE,
     PINS_OK,
     PINS_STALE,
@@ -62,6 +67,9 @@ from tests.redacted_env import RedactedEnv
 
 SCRIPT_TIMEOUT_SECONDS = 60
 REFUSED_STALE = "ENV PREFLIGHT REFUSED: 5 finding(s); fix the env or pass --skip-env-preflight"
+REFUSED_ONE = "ENV PREFLIGHT REFUSED: 1 finding(s); fix the env or pass --skip-env-preflight"
+IMPORTED_PREFIX = "ENV PREFLIGHT: imported juniper-recurrence-model "
+MOVED_CHECKOUT = "juniper-recurrence-model 0.7.0 is what imports, but its installed metadata says 0.6.0, the version the pins were checked against: an editable install whose checkout moved after it was installed does this. Reinstall it"
 
 
 def _run_preflight(*args: str, cwd: "Path | None" = None) -> subprocess.CompletedProcess:
@@ -76,6 +84,10 @@ def _run_preflight(*args: str, cwd: "Path | None" = None) -> subprocess.Complete
 def _last_line(text: str) -> str:
     lines = [line for line in text.splitlines() if line.strip()]
     return lines[-1] if lines else ""
+
+
+def _imported_lines(text: str) -> "list[str]":
+    return [line for line in text.splitlines() if line.startswith(IMPORTED_PREFIX)]
 
 
 class _FakePythonCase(unittest.TestCase):
@@ -288,7 +300,7 @@ class TestInterpreterHygiene(_FakePythonCase):
         for call in calls:
             self.assertTrue(call.startswith("call: [-s] "), msg=call)
         self.assertTrue(any("[-m] [pip]" in call for call in calls), msg=calls)
-        self.assertTrue(any(f"[{IMPORT_PROBE}]" in call for call in calls), msg=calls)
+        self.assertTrue(any(f"[# {IMPORT_PROBE_MARKER}" in call for call in calls), msg=calls)
 
     def test_every_call_runs_from_root_not_the_callers_directory(self) -> None:
         _run_preflight("--python", str(self.fake(pins=PINS_OK)), cwd=self.root)
@@ -315,6 +327,116 @@ class TestInterpreterHygiene(_FakePythonCase):
         skipped = _run_preflight("--python", missing, "--skip")
         self.assertEqual(skipped.returncode, 0, msg=skipped.stdout)
         self.assertIn(f"{SKIP_MARKER} interpreter not found or not executable: {missing}\n", skipped.stdout)
+
+
+class TestImportedModel(_FakePythonCase):
+    """juniper-ml#2965: the import probe names the model it loaded; a moved editable checkout refuses.
+
+    The pin check judges the installed METADATA, which for an editable install is the version at
+    install time. A checkout moved since then imports other code under the old number, so the
+    import probe also reads the loaded module's own ``__version__`` and ``__file__``, prints them,
+    and refuses when that version is not the metadata's -- or cannot be read.
+    """
+
+    def test_the_imported_version_and_file_are_reported(self) -> None:
+        result = _run_preflight("--python", str(self.fake()))
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertEqual(_imported_lines(result.stdout), [f"{IMPORTED_PREFIX}0.3.0 from {FAKE_MODEL_FILE} (not tracked by a git checkout)"])
+        self.assertLess(result.stdout.index("ENV PREFLIGHT: import ok: "), result.stdout.index(IMPORTED_PREFIX))
+        self.assertEqual(_last_line(result.stdout), "ENV PREFLIGHT OK: no findings")
+
+    def test_a_moved_editable_checkout_refuses(self) -> None:
+        python = self.fake(imported=(f"IMPORTED 0.7.0 0.6.0 differ {FAKE_MODEL_FILE}",))
+        result = _run_preflight("--python", str(python))
+        self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+        self.assertEqual(_imported_lines(result.stdout), [f"{IMPORTED_PREFIX}0.7.0 from {FAKE_MODEL_FILE} (not tracked by a git checkout)"])
+        self.assertIn(f"FINDING: {MOVED_CHECKOUT}\n", result.stdout)
+        self.assertEqual(_last_line(result.stdout), REFUSED_ONE)
+
+    def test_skip_reports_the_moved_checkout_as_a_warning(self) -> None:
+        python = self.fake(imported=(f"IMPORTED 0.7.0 0.6.0 differ {FAKE_MODEL_FILE}",))
+        result = _run_preflight("--python", str(python), "--skip")
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertIn(f"{SKIP_MARKER} {MOVED_CHECKOUT}\n", result.stdout)
+        # The line a consumer reads for the version the run imported is printed either way.
+        self.assertEqual(len(_imported_lines(result.stdout)), 1, msg=result.stdout)
+
+    def test_a_version_that_cannot_be_compared_refuses(self) -> None:
+        for line in (f"IMPORTED ? 0.3.0 unknown {FAKE_MODEL_FILE}", f"IMPORTED 0.3.0 ? unknown {FAKE_MODEL_FILE}", f"IMPORTED 0.3.0 0.3.0 maybe {FAKE_MODEL_FILE}"):
+            with self.subTest(line=line):
+                result = _run_preflight("--python", str(self.fake(imported=(line,))))
+                self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+                self.assertIn("cannot be checked against its installed metadata", result.stdout)
+                self.assertEqual(_last_line(result.stdout), REFUSED_ONE)
+
+    def test_an_import_that_names_no_model_refuses(self) -> None:
+        # The rule check_pins follows: a probe that exits 0 without its protocol line is no check.
+        for imported in ((), ("IMPORTED 0.3.0 0.3.0 same",), ("UserWarning: something else entirely",)):
+            with self.subTest(imported=imported):
+                result = _run_preflight("--python", str(self.fake(imported=imported)))
+                self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+                self.assertIn(f"FINDING: import probe '{IMPORT_PROBE}' exited 0 without naming the juniper-recurrence-model it imported: ", result.stdout)
+                self.assertEqual(_imported_lines(result.stdout), [])
+                self.assertEqual(_last_line(result.stdout), REFUSED_ONE)
+
+    def test_the_probe_runs_the_f_e1_import_first(self) -> None:
+        # A stale model must still fail on the symbol it lacks, with that exception line, and print no model.
+        script = PREFLIGHT_SCRIPT.read_text(encoding="utf-8")
+        self.assertIn(f'IMPORT_PROBE_CODE="# {IMPORT_PROBE_MARKER}\n${{IMPORT_PROBE}}\n', script)
+        result = _run_preflight("--python", str(self.fake(import_error=IMPORT_ERROR_LINE)))
+        self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+        self.assertIn(f"FINDING: import probe '{IMPORT_PROBE}' failed (exit 1): {IMPORT_ERROR_LINE}\n", result.stdout)
+        self.assertEqual(_imported_lines(result.stdout), [])
+
+
+class TestImportedModelGitState(unittest.TestCase):
+    """The git state names the checkout that TRACKS the imported file, as a run's manifest records a repository.
+
+    A real repository in a temp dir: HEAD and clean, HEAD and dirty, and a copy the checkout does
+    not track (a venv inside a checkout) naming no checkout at all.
+    """
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name)
+        self.repo = self.root / "juniper-recurrence"
+        self.module = self.repo / "juniper-recurrence-model" / "juniper_recurrence_model" / "__init__.py"
+        self.module.parent.mkdir(parents=True)
+        self.module.write_text('__version__ = "0.3.0"\n')
+        (self.repo / ".gitignore").write_text("venv/\n")
+        for args in (("init", "-q"), ("config", "user.email", "fixture@example.com"), ("config", "user.name", "fixture"), ("config", "commit.gpgsign", "false"), ("add", "-A"), ("commit", "-q", "-m", "base")):
+            self._git(*args)
+        self.head = self._git("rev-parse", "HEAD")
+
+    def _git(self, *args: str) -> str:
+        return subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+
+    def _imported(self, module_file: Path) -> str:
+        python = write_fake_python(self.root / "env" / "bin" / "python", imported=(f"IMPORTED 0.3.0 0.3.0 same {module_file}",))
+        result = _run_preflight("--python", str(python))
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        lines = _imported_lines(result.stdout)
+        self.assertEqual(len(lines), 1, msg=result.stdout)
+        return lines[0]
+
+    def test_a_tracked_file_in_a_clean_checkout_names_head_and_clean(self) -> None:
+        self.assertEqual(self._imported(self.module), f"{IMPORTED_PREFIX}0.3.0 from {self.module} (git {self.head}, clean)")
+
+    def test_an_edit_or_an_untracked_file_makes_it_dirty(self) -> None:
+        # status --porcelain, as the manifest reads it: an untracked file counts too.
+        stray = self.repo / "notes.txt"
+        stray.write_text("scratch\n")
+        self.assertEqual(self._imported(self.module), f"{IMPORTED_PREFIX}0.3.0 from {self.module} (git {self.head}, dirty)")
+        stray.unlink()
+        self.module.write_text('__version__ = "0.3.0"\n# edited\n')
+        self.assertEqual(self._imported(self.module), f"{IMPORTED_PREFIX}0.3.0 from {self.module} (git {self.head}, dirty)")
+
+    def test_a_copy_the_checkout_does_not_track_names_no_checkout(self) -> None:
+        copy = self.repo / "venv" / "lib" / "python3.14" / "site-packages" / "juniper_recurrence_model" / "__init__.py"
+        copy.parent.mkdir(parents=True)
+        copy.write_text('__version__ = "0.3.0"\n')
+        self.assertEqual(self._imported(copy), f"{IMPORTED_PREFIX}0.3.0 from {copy} (not tracked by a git checkout)")
 
 
 class TestCommandLine(unittest.TestCase):
@@ -373,7 +495,42 @@ class TestRealInterpreterSyntheticEnv(unittest.TestCase):
         self.assertIn("ENV PREFLIGHT: pin ok: juniper-recurrence-model 0.3.0 satisfies juniper-recurrence-model<0.4.0,>=0.3.0\n", out)
         self.assertIn("ENV PREFLIGHT: pin ok: juniper-service-core 0.7.0 satisfies juniper-service-core<0.8.0,>=0.6.0\n", out)
         self.assertIn(f"ENV PREFLIGHT: import ok: {IMPORT_PROBE}\n", out)
+        # The probe's real Python names the stub it loaded; the venv lives in a temp dir no checkout tracks.
+        imported = _imported_lines(out)
+        self.assertEqual(len(imported), 1, msg=out)
+        self.assertTrue(imported[0].startswith(f"{IMPORTED_PREFIX}0.3.0 from /"), msg=imported[0])
+        self.assertTrue(imported[0].endswith("/juniper_recurrence_model/__init__.py (not tracked by a git checkout)"), msg=imported[0])
         self.assertEqual(_last_line(out), "ENV PREFLIGHT OK: no findings")
+
+    def test_a_module_that_moved_past_its_metadata_refuses(self) -> None:
+        # juniper-ml#2965 for real: the metadata (what the pins judge) says 0.3.0 and passes them,
+        # while the module that imports says 0.3.1 -- an editable checkout moved since its install.
+        python = make_synthetic_venv(self.root, model_version="0.3.0", service_core_version="0.7.0", derive_full_split=True, module_version="0.3.1")
+        result = _run_preflight("--python", str(python))
+        out = result.stdout
+        self.assertEqual(result.returncode, 1, msg=out + result.stderr)
+        self.assertIn("ENV PREFLIGHT: pin ok: juniper-recurrence-model 0.3.0 satisfies juniper-recurrence-model<0.4.0,>=0.3.0\n", out)
+        self.assertIn("FINDING: juniper-recurrence-model 0.3.1 is what imports, but its installed metadata says 0.3.0, the version the pins were checked against: ", out)
+        self.assertEqual(_last_line(out), REFUSED_ONE)
+
+    def test_a_module_without_a_version_refuses(self) -> None:
+        # The probe's own Python, not a canned verdict: no __version__ is "?" and cannot be compared.
+        python = make_synthetic_venv(self.root, model_version="0.3.0", service_core_version="0.7.0", derive_full_split=True)
+        stubs = list((self.root / "venv").glob("lib/python*/site-packages/juniper_recurrence_model/__init__.py"))
+        self.assertEqual(len(stubs), 1, msg=stubs)
+        stubs[0].write_text("")
+        result = _run_preflight("--python", str(python))
+        self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+        self.assertTrue(_imported_lines(result.stdout)[0].startswith(f"{IMPORTED_PREFIX}? from /"), msg=result.stdout)
+        self.assertIn("FINDING: the imported juniper-recurrence-model's version (?) cannot be checked against its installed metadata (0.3.0)\n", result.stdout)
+        self.assertEqual(_last_line(result.stdout), REFUSED_ONE)
+
+    def test_one_version_spelled_two_ways_is_the_same_version(self) -> None:
+        # PEP 440 pads release segments with zeros, so 0.3.0.0 is 0.3.0: compared as versions, not strings.
+        python = make_synthetic_venv(self.root, model_version="0.3.0", service_core_version="0.7.0", derive_full_split=True, module_version="0.3.0.0")
+        result = _run_preflight("--python", str(python))
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertTrue(_imported_lines(result.stdout)[0].startswith(f"{IMPORTED_PREFIX}0.3.0.0 from /"), msg=result.stdout)
 
     def test_the_packaging_distribution_is_preferred_when_importable(self) -> None:
         if host_packaging_dir() is None:

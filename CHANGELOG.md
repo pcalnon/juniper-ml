@@ -81,6 +81,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The recurrence env preflight names the juniper-recurrence-model it imported, and refuses a moved editable
+  checkout** (juniper-ml#2965). `util/recurrence_env_preflight.bash`'s pin check judges the installed metadata, which
+  for an editable install is the version at install time, so a checkout moved since then served other code while every
+  launch log named the old version. The import probe now also prints
+  `ENV PREFLIGHT: imported juniper-recurrence-model <__version__> from <__file__> (<git state>)`, the git state being
+  the HEAD and dirty state of the checkout that tracks that file, as a run's `manifest.json` records a repository's.
+  A `__version__` that is not the metadata's (compared as PEP 440 versions), one the probe cannot read, and an exit 0
+  without that line are findings. On `JuniperCascor1` today the line names 0.6.0 from the juniper-recurrence primary
+  checkout at `f8536a1f`, clean. `__version__` moves only at a release bump, so a checkout between a change and its bump
+  still imports the old number (juniper-recurrence#251 lands five commits before the 0.7.0 bump); the line's git HEAD
+  names that code. `util/ad-hoc/2026-12-14_imported_model_version_mutation_check.py` kills 10 of 10 mutants.
+  REFERENCE 0.6.112.
 - **`juniper-doc-tools`: a fragment is checked against the ids GitHub gives the rendered file** (the Overtoad's
   rulings S22-Q3 of 2026-12-10 and S22-Q6 of 2026-12-11, "Follow GitHub", in the Cursor flood-4 arc). The checker
   folded accents, trimmed a hyphen at either end, gave a repeated heading no `-1`, counted a heading inside fenced
