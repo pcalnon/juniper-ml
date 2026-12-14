@@ -19,8 +19,15 @@ entry, however it was reparented. ``--settle`` seconds after the child exits, th
 * ``leaked_dirs``: the entries left in the run's ``TMPDIR``;
 * ``live_processes``: this user's processes whose environment holds ``TMPDIR=<that directory>`` (pid, age, cmdline).
 
-Then it SIGKILLs those processes (only those: the match is the run's own, freshly made directory) and removes the
-directory, so the census itself leaves nothing behind. ``--keep`` skips both.
+Then it removes the directory, unless ``--keep``. It never signals a process. A process it lists is left running for
+whoever runs the census to judge; a stub's ``sleep 60`` exits on its own within the minute.
+
+REPORT ONLY, by rule. Finding these processes means scanning every process of this user for a marker, and
+``tests/process_cleanup.py`` forbids a cleanup of that shape: the first draft of juniper-ml#2947's fix killed by such a
+scan, and a mutant of it SIGKILLed every process the user owned, twice. This census SIGKILLed its matches too when it
+landed (juniper-ml#2954), guarded only by the entry check in ``processes_with_env``; it now lists them and nothing more.
+
+Linux only: it reads ``/proc/<pid>/environ``.
 
 Usage::
 
@@ -28,7 +35,8 @@ Usage::
         tests.test_experiment_stack_script.TestHealthGateLiveness \\
         tests.test_experiment_stack_script.TestDoUpFailClosedTeardown
 
-Exit 0 when every target ran (whatever it leaked), 1 when a target's tests failed, 2 on bad arguments.
+Exit 0 when every target ran (whatever it leaked), 1 when a target's tests failed, 2 on bad arguments or on a host
+other than Linux.
 """
 
 from __future__ import annotations
@@ -37,7 +45,6 @@ import argparse
 import json
 import os
 import shutil
-import signal
 import subprocess  # nosec B404 - runs python3 -m unittest only
 import sys
 import tempfile
@@ -51,9 +58,10 @@ def processes_with_env(entry: bytes) -> "list[dict[str, object]]":
     """This user's processes whose environment holds ``entry`` exactly (e.g. ``b"TMPDIR=/x/y"``).
 
     An ``environ`` file ends in a NUL, so splitting it yields an empty last item: an empty ``entry`` would
-    match every process, and ``census`` SIGKILLs what this returns. Empty items are therefore dropped, and an
-    entry without both a name and a value is refused (see ``tests/process_cleanup.py`` on why a broad match
-    here is never tolerable).
+    match every process. ``census`` only lists what this returns, but a match that broad is no census of one
+    run, and this function once chose what the census SIGKILLed (see ``tests/process_cleanup.py`` on why a
+    broad match is never tolerable there). Empty items are therefore dropped, and an entry without both a
+    name and a value is refused.
     """
     name, sep, value = entry.partition(b"=")
     if not sep or not name or not value:
@@ -109,12 +117,7 @@ def census(target: str, *, settle: float, keep: bool) -> "dict[str, object]":
         "live_processes": live,
     }
     if not keep:
-        for proc in live:
-            try:
-                os.kill(int(proc["pid"]), signal.SIGKILL)
-            except ProcessLookupError:
-                # Already gone: it exited between the listing and the kill.
-                pass
+        # The directory only: the processes listed in ``live`` are left running (see the module docstring).
         shutil.rmtree(run_tmp, ignore_errors=True)
     return record
 
@@ -124,8 +127,10 @@ def main(argv: "list[str] | None" = None) -> int:
     parser.add_argument("targets", nargs="+", help="unittest names to run, one child each")
     parser.add_argument("--out", type=Path, help="write the records here as JSON")
     parser.add_argument("--settle", type=float, default=2.0, help="seconds to wait after each child exits (default 2)")
-    parser.add_argument("--keep", action="store_true", help="leave the processes and the directory in place")
+    parser.add_argument("--keep", action="store_true", help="leave the run's directory in place (no process is ever signaled)")
     args = parser.parse_args(argv)
+    if not sys.platform.startswith("linux"):
+        parser.error(f"Linux only: the census reads /proc/<pid>/environ (sys.platform is {sys.platform!r})")
     records = []
     for target in args.targets:
         record = census(target, settle=args.settle, keep=args.keep)

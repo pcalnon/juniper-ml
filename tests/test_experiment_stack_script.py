@@ -74,6 +74,7 @@ import tempfile
 import textwrap
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from tests.process_cleanup import force_kill, group_kill_refusal, is_running, kill_group, proc_stat
@@ -2974,6 +2975,7 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
                     force_kill(child_pid)
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux only: reads /proc, and only glibc's killpg refuses the negative id handed to kill_group")
 class TestKillGroup(unittest.TestCase):
     """``kill_group`` reaches a reparented process through the group its launcher led (juniper-ml#2947).
 
@@ -2984,8 +2986,12 @@ class TestKillGroup(unittest.TestCase):
     Only groups these tests make are ever handed to ``kill_group``. The values it must refuse go to
     ``group_kill_refusal``, which signals nothing: a refusal test that handed ``kill_group`` itself
     ``0`` or the runner's group would, the day the check regressed, SIGKILL its own runner. The one
-    refused value ``kill_group`` is handed is a negative id, which ``killpg`` rejects (``EINVAL``)
-    without signaling anything, whatever the check does.
+    refused value ``kill_group`` is handed is a negative id, which glibc's ``killpg`` rejects
+    (``EINVAL``) without signaling anything, whatever the check does.
+
+    Linux only. FreeBSD's and Apple's ``killpg`` compute ``kill(-pgid, sig)``, so on macOS that
+    negative id names process 4242, and macOS has no ``/proc`` for the ancestor walk
+    (``tests/process_cleanup.py`` has the account).
     """
 
     def _orphan_group(self) -> "tuple[int, int]":
@@ -3039,6 +3045,16 @@ class TestKillGroup(unittest.TestCase):
                 self.assertIsNotNone(group_kill_refusal(pgid))  # type: ignore[arg-type]
         self.assertIsNotNone(group_kill_refusal(os.getpgrp()), "the runner's own group")
         self.assertIsNotNone(group_kill_refusal(os.getpgid(os.getppid())), "the runner's parent's group")
+
+    def test_the_check_refuses_every_group_when_proc_does_not_show_this_process(self) -> None:
+        # The check alone: nothing here reaches os.killpg. With no /proc (macOS) the ancestor walk finds no
+        # group, and another PID namespace's /proc describes other processes: trusting either admits every
+        # group, the runner's own included. Group 0 is never this process's, so it stands in for the latter.
+        group, _sleep_pid = self._orphan_group()
+        for label, stat in (("no /proc", None), ("another PID namespace's /proc", ("S", 0, 0))):
+            with self.subTest(proc=label), unittest.mock.patch("tests.process_cleanup.proc_stat", return_value=stat):
+                self.assertIsNotNone(group_kill_refusal(group), "a group a test made, with the walk blind")
+                self.assertIsNotNone(group_kill_refusal(os.getpgrp()), "the runner's own group, with the walk blind")
 
     def test_kill_group_refuses_before_signaling(self) -> None:
         with self.assertRaises(ValueError):

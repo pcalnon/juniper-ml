@@ -107,6 +107,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`kill_group`'s check refuses every group where `/proc` does not show this process, and juniper-ml#2947's tools run
+  on Linux only** (juniper-ml#2954's follow-ups). `group_kill_refusal` (`tests/process_cleanup.py`) reads the ancestors'
+  groups from `/proc`; with no `/proc`, as on macOS, the walk found no group and the check admitted every group, the
+  runner's own included. It now first reads this process's own group there, and refuses every group when that is not
+  `os.getpgrp()`. `TestKillGroup` runs on Linux only, and `util/ad-hoc/2026-12-13_kill_group_mutation_check.py`
+  refuses (exit 2) elsewhere: its M6 switches the check off before the suite hands `kill_group` the id `-4242`, which
+  glibc's `killpg` refuses with `EINVAL` while FreeBSD's and Apple's compute `kill(4242, SIGKILL)`. On Linux it first
+  probes `killpg(-4242, 0)`; signal 0 delivers nothing. `util/ad-hoc/2026-12-12_stack_test_leak_census.py` now only
+  reports: it scanned every process for its run's `TMPDIR` and SIGKILLed the matches, the shape the module forbids for
+  a cleanup. The mutation check kills 10 of 10 mutants, two of them new for the check's `/proc` read, and
+  `util/ad-hoc/2026-12-14_kill_group_linux_only_check.py` drives the macOS paths from Linux. REFERENCE 0.6.111.
 - **`tests/test_experiment_stack_script.py` no longer leaves directories and processes behind** (juniper-ml#2947).
   `TestHealthGateLiveness` left nine temporary directories per run in `TMPDIR`, the primary checkout's `tmp/`, which
   nothing ages; each test's directory is now removed whatever its outcome. `TestDoUpFailClosedTeardown` left three
