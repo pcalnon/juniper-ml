@@ -11192,6 +11192,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-13
-**Version:** 0.6.110
+**Last Updated:** 2026-12-14
+**Version:** 0.6.112
 **Maintainer:** Paul Calnon
