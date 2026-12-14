@@ -41,6 +41,15 @@ mutation run of it disabled its malformed-entry guard while a test handed it ``"
 On 2026-12-12 it twice killed the whole desktop session and every Claude Code session on the host.
 The helpers here signal only a pid or a group the caller names, and the values ``kill_group`` must
 refuse are tested through ``group_kill_refusal``, which signals nothing.
+
+**Linux only.** ``group_kill_refusal`` reads every ancestor's group from ``/proc``, and the one refused
+value a test hands ``kill_group`` itself, ``-4242``, is harmless only because glibc's ``killpg``
+answers ``EINVAL`` for a negative id without signaling. FreeBSD's and Apple's libc
+(``compat-43/killpg.c``) compute ``kill(-pgid, sig)`` instead, so there ``killpg(-4242, SIGKILL)`` is
+``kill(4242, SIGKILL)``. And with no ``/proc`` (macOS has none) the ancestor walk finds no group at all,
+so a check that trusted it would admit every group, the runner's own included. So the check refuses
+every group when ``/proc`` does not show this process's own group, ``TestKillGroup`` runs only on
+Linux, and ``util/ad-hoc/2026-12-13_kill_group_mutation_check.py`` refuses to run anywhere else.
 """
 
 from __future__ import annotations
@@ -159,11 +168,18 @@ def group_kill_refusal(pgid: int) -> "str | None":
     never reach ``os.killpg`` -- ``0`` (which ``killpg`` reads as the CALLER's own group), ``1``, a
     negative id, this process's group or any ancestor's (the runner, its shell, the terminal) --
     and a regression in it fails that test without killing anything.
+
+    The ancestors' groups come from ``/proc``, so the check first reads this process's own group there.
+    When that is not ``os.getpgrp()`` -- there is no ``/proc``, or it is another PID namespace's -- the
+    walk would come back empty or describe other processes, and every group is refused.
     """
     if isinstance(pgid, bool) or not isinstance(pgid, int):
         return f"not a process group id: {pgid!r}"
     if pgid <= 1:
         return f"{pgid} names no group a test made (0 is the caller's own group)"
+    own = proc_stat(os.getpid())
+    if own is None or own[2] != os.getpgrp():
+        return f"/proc does not show this process's own group, so no ancestor's group can be read and {pgid} is refused"
     if pgid in ancestor_groups():
         return f"{pgid} is the process group of this process or of one of its ancestors"
     return None
