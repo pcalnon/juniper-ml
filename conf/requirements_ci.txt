@@ -4,12 +4,12 @@
 # Purpose:       Juniper ML Meta-Package
 #
 # Author:        Paul Calnon
-# Version:       0.11.5
+# Version:       0.11.6
 # File Name:     requirements_ci.txt
 # File Path:     Juniper/juniper/conf/
 #
 # Date:          2025-12-06
-# Last Modified: 2026-12-07
+# Last Modified: 2026-12-14
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -20,7 +20,7 @@
 #####################################################################################################################################################################################################
 # Notes:
 #
-#     created-by: pip 26.3
+#     created-by: pip 26.3.1
 #     platform: linux-64
 #     python: 3.12.16
 #
@@ -44,5 +44,5 @@
 #####################################################################################################################################################################################################
 juniper-ci-tools==0.10.1
 packaging==26.4
-pip==26.3
+pip==26.3.1
 PyYAML==6.0.4
