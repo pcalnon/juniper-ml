@@ -5,7 +5,7 @@ Project:     Juniper
 Sub-Project: juniper-ml
 Application: regression tests
 Author:      Paul Calnon
-Version:     1.0.0
+Version:     1.1.0
 License:     MIT License
 
 ``tests/test_recurrence_env_preflight.py`` drives every branch with a fake that
@@ -17,7 +17,9 @@ in #2139:
   capture must still be a finding (``no output``), not a clean scan. A pin
   probe that exits 0 without a protocol line must still refuse: the script
   treats "no protocol" as a failed probe. An import that exits 1 with an empty
-  capture must name the probe. The other two checks still run.
+  capture must name the probe, and one that exits 0 without its ``IMPORTED``
+  line (juniper-ml#2965) must refuse by the same rule. The other two checks
+  still run.
 - ``run_env_preflight`` in both launchers, called the way ``recurrence_up``
   calls it (``fn || return 1``, which turns ``set -e`` off for the body). A
   missing script is exit 127 and must refuse; a script that exits 99 must
@@ -38,7 +40,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.recurrence_env_fakes import IMPORT_PROBE, PREFLIGHT_SCRIPT
+from tests.recurrence_env_fakes import IMPORT_PROBE, IMPORT_PROBE_MARKER, IMPORTED_OK, PREFLIGHT_SCRIPT
 from tests.redacted_env import RedactedEnv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +51,7 @@ LAUNCHERS = (
 SCRIPT_TIMEOUT_SECONDS = 30
 PINS_OK = "APP 0.5.0 packaging\nOK juniper-recurrence-model 0.3.0 <0.4.0,>=0.3.0\nOK juniper-service-core 0.7.0 <0.8.0,>=0.6.0\n"
 PIP_CLEAN = "No broken requirements found.\n"
+IMPORTED_TEXT = IMPORTED_OK + "\n"
 PIN_MARKER = "recurrence_env_preflight version-pin probe"
 REFUSED_ONE = "ENV PREFLIGHT REFUSED: 1 finding(s); fix the env or pass --skip-env-preflight"
 # A logged blank message is `timestamp [script] ` with nothing after the bracket.
@@ -90,7 +93,7 @@ def _write_python(path: Path, *, pip_text: str, pip_rc: int, pins_text: str, pin
         f"            printf %s {shlex.quote(pins_text)}\n"
         f"            exit {pins_rc}\n"
         "            ;;\n"
-        f'        "{IMPORT_PROBE}")\n'
+        f'        *"{IMPORT_PROBE_MARKER}"*)\n'
         f"            printf %s {shlex.quote(import_text)}\n"
         f"            exit {import_rc}\n"
         "            ;;\n"
@@ -145,7 +148,7 @@ class TestSilentProbes(unittest.TestCase):
         self.python = Path(self._tmp.name) / "env" / "bin" / "python"
 
     def test_an_empty_pip_check_failure_refuses_and_names_no_output(self) -> None:
-        _write_python(self.python, pip_text="", pip_rc=1, pins_text=PINS_OK, pins_rc=0, import_text="", import_rc=0)
+        _write_python(self.python, pip_text="", pip_rc=1, pins_text=PINS_OK, pins_rc=0, import_text=IMPORTED_TEXT, import_rc=0)
         result = _run_preflight(self.python)
         out = result.stdout
         self.assertEqual(result.returncode, 1, msg=out + result.stderr)
@@ -156,7 +159,7 @@ class TestSilentProbes(unittest.TestCase):
 
     def test_an_empty_pin_probe_that_exits_zero_still_refuses(self) -> None:
         # Exit 0 with no protocol line is not "pins ok". The script never saw APP/OK/BAD.
-        _write_python(self.python, pip_text=PIP_CLEAN, pip_rc=0, pins_text="", pins_rc=0, import_text="", import_rc=0)
+        _write_python(self.python, pip_text=PIP_CLEAN, pip_rc=0, pins_text="", pins_rc=0, import_text=IMPORTED_TEXT, import_rc=0)
         result = _run_preflight(self.python)
         out = result.stdout
         self.assertEqual(result.returncode, 1, msg=out + result.stderr)
@@ -172,6 +175,17 @@ class TestSilentProbes(unittest.TestCase):
         self.assertEqual(result.returncode, 1, msg=out + result.stderr)
         self.assertIn(f"FINDING: import probe '{IMPORT_PROBE}' failed (exit 1): no output\n", out)
         self.assertIn("ENV PREFLIGHT: pin ok: juniper-recurrence-model 0.3.0 satisfies juniper-recurrence-model<0.4.0,>=0.3.0\n", out)
+        self.assertEqual(_last_line(out), REFUSED_ONE)
+
+    def test_an_empty_import_that_exits_zero_still_refuses(self) -> None:
+        # Exit 0 with no IMPORTED line names no model, so the version cannot be checked (juniper-ml#2965).
+        _write_python(self.python, pip_text=PIP_CLEAN, pip_rc=0, pins_text=PINS_OK, pins_rc=0, import_text="", import_rc=0)
+        result = _run_preflight(self.python)
+        out = result.stdout
+        self.assertEqual(result.returncode, 1, msg=out + result.stderr)
+        self.assertIn(f"ENV PREFLIGHT: import ok: {IMPORT_PROBE}\n", out)
+        self.assertIn(f"FINDING: import probe '{IMPORT_PROBE}' exited 0 without naming the juniper-recurrence-model it imported: no output\n", out)
+        self.assertNotIn("ENV PREFLIGHT: imported ", out)
         self.assertEqual(_last_line(out), REFUSED_ONE)
 
 
