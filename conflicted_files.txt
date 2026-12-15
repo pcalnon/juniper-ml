@@ -1,0 +1,13 @@
+CHANGELOG.md
+docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md
+docs/REFERENCE.md
+juniper-doc-tools/CHANGELOG.md
+juniper-doc-tools/README.md
+juniper-doc-tools/juniper_doc_tools/check_doc_links.py
+juniper-service-core/CHANGELOG.md
+notes/JUNIPER_2026-12-03_JUNIPER-ECOSYSTEM_UUTILS-MKDIR-RACE-REPORT.md
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md
+papers/NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf
+prompts/latest-handoff-prompts/handoff_2026-12-01_latest-handoff-prompts-list-1.md
