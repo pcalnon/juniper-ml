@@ -1818,6 +1818,13 @@ jobs:
           # keeps git's '-' counts, the 40-commit window (newest, oldest first, older ones counted), and a failed
           # fetch exits 2 instead of reporting a stale LEVEL. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_status_report.py
+          # tests/test_local_llm.py: util/local_llm/, which routes drafting jobs to the local Ollama model. Each
+          # triage hazard rule (signing, releases, pushes, secrets, workflows, the reaper, the epoch pair, hazard
+          # paths with a ./ prefix) sends its task to the cloud while a near-miss wording stays local; more than one
+          # repository, too many files and an unknown task go to the cloud. The MCP server answers the handshake and
+          # tools/list over stdio, refuses a hazard before contacting the model, and tells the caller to use the
+          # cloud when Ollama is unreachable. No model or GPU needed. Stdlib only.
+          python3 -m unittest -v tests/test_local_llm.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests

@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-12-15
 - **Version**: 0.1.0
-- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done: Ollama v0.40.22 is installed on yamaguchi and passes every §4 check (results in §4.1). Phase 4, the model benchmark, is next.
+- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done (§4.1; juniper-ml#2974). Phase 4 has a baseline at the server's default settings (§5.5); the tuned rerun waits on one `sudo` command. Route B of Phase 6 is built and registered with Claude Code, Amp and Cursor (§6.2).
 
 Install Ollama on yamaguchi with a checksum-verified, hardened version of the official installer's steps, then measure which coding models this machine can actually serve, then route simple Juniper tasks to the local model through a triage step, escalating everything else to the cloud model. The goal is to stop spending cloud-model limits on mechanical work, without letting a weaker model touch anything the repo's hazard list protects.
 
@@ -186,7 +186,7 @@ A script, `util/ollama/bench_models.py`, runs each model and writes one JSONL ro
 
 Server knobs measured alongside: `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0` (halves KV cache memory, so more context fits on GPU) and `OLLAMA_CONTEXT_LENGTH`. Confirm the exact variable names against docs.ollama.com/faq at implementation time.
 
-### 5.4 Proposed acceptance thresholds (Overtoad to confirm)
+### 5.4 Acceptance thresholds (approved 2026-12-15)
 
 | Use | Generation | Time to first token at 20k context | Tool-call validity | Task pass rate |
 | --- | --- | --- | --- | --- |
@@ -194,6 +194,29 @@ Server knobs measured alongside: `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TY
 | Agentic loop (§6, route C) | ≥ 10 tok/s | ≤ 30 s | ≥ 90% | ≥ 8 of 12 |
 
 The expected outcome, which the benchmark confirms or refutes: a GPU-resident 7 to 8B model passes the one-shot bar, and the agentic bar is met by an MoE model, if at all. If no model meets the agentic bar, route C (§6.2) is dropped, and the plan says so rather than lowering the bar.
+
+### 5.5 Baseline results at the server's default settings (2026-12-16)
+
+`util/ollama/bench_models.py` ran each model with Ollama's defaults: a 16-bit KV cache and flash attention off. Rows are in `reports/ollama-bench/2026-12-16/results.jsonl`; thinking was off for the models that support it.
+
+| Model | Gen tok/s at 8k (GPU share) | Gen tok/s at 32k | TTFT at ~20k | Tool validity | Tasks passed | One-shot bar | Agentic bar |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `qwen2.5-coder:7b` | 71.1 (100%) | 4.2 (82%) | 13.8 s | 0 of 50 | 9 of 12 | **pass** | miss |
+| `qwen3:8b` | 11.3 (84%) | 0.9 | 27.3 s | 50 of 50 | 7 of 12 | miss | miss |
+| `gpt-oss:20b` | 16.2 (split) | 15.0 | 44.3 s | 42 of 50 | **12 of 12** | miss | miss |
+| `qwen3-coder:30b` | 19.2 (split) | 15.3 | 77.7 s | 34 of 50 | 11 of 12 | miss (by 0.8 tok/s) | miss |
+
+For the split models, `ollama ps` reports only the GPU-resident part as the model's size (6.2 GB for the 13 GB `gpt-oss:20b`), so its GPU share overstates how much is on the GPU; the table says "split" instead.
+
+What the baseline shows:
+
+- **No model meets the agentic bar at the defaults**, and none comes close on time to first token for a long prompt except `qwen2.5-coder:7b`, which cannot call tools. Route C (a whole local agent session) therefore stays parked, as §5.4 said it would be if the bar was missed.
+- **The KV cache, not the weights, decides speed on this card.** `qwen2.5-coder:7b` runs at about 70 tok/s while it fits and at 4 tok/s once a 32k context spills 18% of it to RAM. `qwen3:8b`'s weights fit, but at the default 16-bit cache it spills even at 8k, which is why it generates at 11 tok/s while its short task prompts run at about 21.
+- **Quality and tool calling come from different models.** `qwen2.5-coder:7b` writes good code but sends every tool call as JSON text, never as a `tool_use` block (0 of 50; confirmed on a raw request, so the grader is not at fault). `qwen3:8b` calls tools perfectly but writes weaker code. `gpt-oss:20b` passes all 12 tasks and 84% of tool calls, at split-model speed; `qwen3-coder:30b` passes 11 and 68%, with the slowest prefill (77.7 s to first token at ~20k).
+- **The MoE models hold their speed as context grows**: `gpt-oss:20b` generates 16.2 tok/s at 8k and 15.0 at 32k and `qwen3-coder:30b` 19.2 and 15.3, while the dense 7B falls from 71 to 4. Only about 3B parameters are read per token, so a long context costs them little.
+- The failures are real bugs, not grader noise: for example `qwen2.5-coder:7b`'s semver pattern needs two digits after `rc.`, and its `retry` re-raises an unbound name.
+
+**Next: rerun all four with flash attention and an 8-bit KV cache** (`install_ollama_verified.bash --config-only`, which needs the Overtoad's `sudo`). Halving the cache should keep the 8B models on the GPU at 8k to 16k, and give the split MoE models more GPU room. Model roles are chosen from that rerun, not from this baseline. Until then `juniper-local-fast` points at `qwen2.5-coder:7b`, the one model that already meets the one-shot bar.
 
 ## 6. Phase 5 and Phase 6: host the chosen models, then route simple work to them
 
@@ -212,8 +235,11 @@ The expected outcome, which the benchmark confirms or refutes: a GPU-resident 7 
 | **C. Delegated local session** | A separate headless Claude Code process pointed at Ollama (`ANTHROPIC_BASE_URL=http://127.0.0.1:11434`, `ANTHROPIC_AUTH_TOKEN=ollama`) works one simple task end to end in its own worktree; the cloud side reviews its diff. Launched by a new `wake_the_claude.bash` backend flag. | MoE model, only if it passes the agentic bar | medium | medium: the local agent edits files and runs commands |
 | **A. Whole interactive session on local** | The same environment variables, set by hand for a session. | manual opt-in only | trivial | the Overtoad's choice per session |
 
+**Route B is built and registered (2026-12-16).** `util/local_llm/mcp_server.py` serves `local_llm_draft`, `local_llm_triage` and `local_llm_status`. `util/local_llm/install_mcp.bash` copies it to `~/.local/share/mcp-servers/juniper-local-llm/` and registers it at user scope with Claude Code (`claude mcp get` reports it connected), Amp (global settings) and Cursor (`~/.cursor/mcp.json`). A first draft through it, a commit message for a real diff, came back correct.
+Its calls are logged to `~/.local/state/juniper/local_llm/calls.jsonl` rather than under `logs/`, because the installed copy belongs to no checkout. Operator detail: `docs/REFERENCE.md` § Local Models (Ollama).
+
 Route B is an MCP server because all three harnesses the Overtoad named (§11, ruling 4) load MCP servers: Claude Code, Amp and Cursor. It is the one route that serves all three without per-tool work.
-Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp and Cursor are unchecked, and Cursor's custom-model requests are believed to pass through Cursor's servers, which cannot reach `127.0.0.1` (to verify). Their ease-of-use work is Phase 8.
+Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp is unchecked. **Cursor cannot**: it sends every custom-model request through its own servers to build the prompt, so a base URL of `127.0.0.1` never reaches this machine (Cursor staff on forum.cursor.com, 2026-01 to 2026-05; ngrok's Cursor guide). The only workaround is a public tunnel in front of Ollama, which would expose the GPU to the internet, and Cursor's Tab completion never uses a custom model anyway. So route B is Cursor's only safe route: an MCP server runs on the local machine, so Cursor's agent can call it like any other tool. Their ease-of-use work is Phase 8.
 
 Why route B comes first: Claude Code's base URL is set per process, so a subagent inside a cloud session cannot be pointed at Ollama on its own (to verify against the current Claude Code docs before building). Local work therefore runs either as a tool call (B) or in a separate process (C). B saves cloud tokens on the bulky, mechanical outputs without giving a weaker model any authority. C saves more, but only pays off if the measured agentic numbers hold.
 
@@ -249,7 +275,7 @@ The request anticipates an orchestration agent that tracks overall progress and 
 | `prompts/agent_templates/` | a `local-task` template (class `execution`) registered in `manifest.yaml`, so `tests/test_template_library_drift.py` and `tests/test_template_selection.py` pass; `RUBRIC.md` gains the triage-tier check |
 | `template-agent` skill | emits a triage tier alongside each generated prompt |
 | `docs/REFERENCE.md` | a "Local models (Ollama)" section: install, verify, aliases, routes, triage rules, rollback |
-| `AGENTS.md` | one pointer line to that section, within `conf/memory_budget.json`'s budget; no new hazard unless Phase 9 finds one |
+| `AGENTS.md` | **no change** (decided 2026-12-16): the file has 279 characters of headroom under `conf/memory_budget.json`, and the MCP tools describe themselves to every agent that loads them, so a pointer line would spend the budget for nothing; no new hazard unless Phase 9 finds one |
 | `tests/` | suites for `triage.py` (the hard exclusions, as asymmetric cases on both sides of each rule) and for the bench row schema, each wired into `ci.yml` (`tests/test_ci_test_wiring_drift.py` gates that) |
 | `conf/hosts/yamaguchi/` | `expected.yaml` with the Ollama version, unit and listener (§3.4) |
 
@@ -290,6 +316,6 @@ Any stage that misses its gate stops there, and the plan records why.
 
 Validated on 2026-12-15: the script's full contents and its path on this host (§1.1); every hardware row in §2; GPU support (docs.ollama.com/gpu); Anthropic-API support for messages, streaming, tool use and thinking, and the absence of prompt caching and `tool_choice` (docs.ollama.com/api/anthropic-compatibility); the latest release and its checksum file (GitHub API).
 
-Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether `host_state_probe.bash` already captures systemd units (§3.4).
+Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether Amp can point its own model at a local endpoint (§6.2); whether `host_state_probe.bash` already captures systemd units (§3.4).
 
 Validated by the install on 2026-12-15 (§4.1): the GPU stays usable under `ProtectSystem=strict`, and the server's startup config lists `OLLAMA_CONTEXT_LENGTH`, `OLLAMA_FLASH_ATTENTION` and `OLLAMA_KV_CACHE_TYPE` by those names (§5.3).
