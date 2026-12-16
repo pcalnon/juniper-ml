@@ -26,6 +26,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "util" / "local_llm"))
 from triage import triage  # noqa: E402
 
+from tests.redacted_env import RedactedEnv  # noqa: E402
+
 SERVER = REPO / "util" / "local_llm" / "mcp_server.py"
 
 
@@ -88,7 +90,7 @@ class McpServerTests(unittest.TestCase):
         self.log = Path(self.log_dir.name) / "calls.jsonl"
 
     def converse(self, *messages):
-        env = dict(os.environ, OLLAMA_HOST=f"http://127.0.0.1:{closed_port()}", JUNIPER_LOCAL_LLM_MODEL="test-model", JUNIPER_LOCAL_LLM_LOG=str(self.log))
+        env = RedactedEnv(os.environ, OLLAMA_HOST=f"http://127.0.0.1:{closed_port()}", JUNIPER_LOCAL_LLM_MODEL="test-model", JUNIPER_LOCAL_LLM_LOG=str(self.log))
         stdin = "".join(json.dumps(m) + "\n" for m in messages)
         out = subprocess.run([sys.executable, str(SERVER)], input=stdin, capture_output=True, text=True, timeout=60, env=env, check=True).stdout
         return {r["id"]: r for r in map(json.loads, out.splitlines())}

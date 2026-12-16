@@ -20,7 +20,7 @@ otherwise report a cached prefill as a fast one. Model-written code runs in a su
 20 s timeout) inside a scratch directory under the primary checkout's tmp/.
 
 Usage:
-  python3 util/ollama/bench_models.py MODEL [MODEL ...] [--skip speed,agentic,tools,tasks] [--out DIR]
+  python3 util/ollama/bench_models.py MODEL [MODEL ...] [--skip speed,agentic,tools,tasks] [--out DIR] [--host URL] [--label TEXT]
   python3 util/ollama/bench_models.py --self-test    # grade each task's reference good and bad answers
 
 Writes one JSON row per measurement to DIR/results.jsonl (default reports/ollama-bench/<date>/) and a
@@ -504,12 +504,16 @@ def judge(rows: list[dict]) -> dict:
 
 
 def main() -> int:
+    global API
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("models", nargs="*")
     parser.add_argument("--skip", default="", help="comma-separated: speed,agentic,tools,tasks")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--host", default=API, help=f"Ollama server URL (default {API})")
+    parser.add_argument("--label", default="", help="free text stored on every row, such as the server settings")
     args = parser.parse_args()
+    API = args.host.rstrip("/")
 
     tmp_root = Path(subprocess.run(["bash", str(REPO / "util" / "juniper_repo_tmp.bash"), str(REPO)], capture_output=True, text=True, check=True).stdout.strip())
     scratch = tmp_root / "ollama" / "bench-scratch"
@@ -538,7 +542,7 @@ def main() -> int:
                 new = fn(model)
                 print(f"   {name}: {len(new)} row(s) in {time.monotonic() - started:.0f}s", flush=True)
                 for row in new:
-                    row.update({"model": model, "thinking_off": model in THINKING, "ollama": version, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")})
+                    row.update({"model": model, "thinking_off": model in THINKING, "label": args.label, "ollama": version, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")})
                     sink.write(json.dumps(row) + "\n")
                 sink.flush()
                 rows += new

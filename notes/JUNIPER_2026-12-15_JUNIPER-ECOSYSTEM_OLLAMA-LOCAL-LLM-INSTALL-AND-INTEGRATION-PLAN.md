@@ -239,7 +239,7 @@ What the baseline shows:
 Its calls are logged to `~/.local/state/juniper/local_llm/calls.jsonl` rather than under `logs/`, because the installed copy belongs to no checkout. Operator detail: `docs/REFERENCE.md` § Local Models (Ollama).
 
 Route B is an MCP server because all three harnesses the Overtoad named (§11, ruling 4) load MCP servers: Claude Code, Amp and Cursor. It is the one route that serves all three without per-tool work.
-Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp and Cursor are unchecked, and Cursor's custom-model requests are believed to pass through Cursor's servers, which cannot reach `127.0.0.1` (to verify). Their ease-of-use work is Phase 8.
+Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp is unchecked. **Cursor cannot**: it sends every custom-model request through its own servers to build the prompt, so a base URL of `127.0.0.1` never reaches this machine (Cursor staff on forum.cursor.com, 2026-01 to 2026-05; ngrok's Cursor guide). The only workaround is a public tunnel in front of Ollama, which would expose the GPU to the internet, and Cursor's Tab completion never uses a custom model anyway. So route B is Cursor's only safe route: an MCP server runs on the local machine, so Cursor's agent can call it like any other tool. Their ease-of-use work is Phase 8.
 
 Why route B comes first: Claude Code's base URL is set per process, so a subagent inside a cloud session cannot be pointed at Ollama on its own (to verify against the current Claude Code docs before building). Local work therefore runs either as a tool call (B) or in a separate process (C). B saves cloud tokens on the bulky, mechanical outputs without giving a weaker model any authority. C saves more, but only pays off if the measured agentic numbers hold.
 
@@ -316,6 +316,6 @@ Any stage that misses its gate stops there, and the plan records why.
 
 Validated on 2026-12-15: the script's full contents and its path on this host (§1.1); every hardware row in §2; GPU support (docs.ollama.com/gpu); Anthropic-API support for messages, streaming, tool use and thinking, and the absence of prompt caching and `tool_choice` (docs.ollama.com/api/anthropic-compatibility); the latest release and its checksum file (GitHub API).
 
-Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether `host_state_probe.bash` already captures systemd units (§3.4).
+Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether Amp can point its own model at a local endpoint (§6.2); whether `host_state_probe.bash` already captures systemd units (§3.4).
 
 Validated by the install on 2026-12-15 (§4.1): the GPU stays usable under `ProtectSystem=strict`, and the server's startup config lists `OLLAMA_CONTEXT_LENGTH`, `OLLAMA_FLASH_ATTENTION` and `OLLAMA_KV_CACHE_TYPE` by those names (§5.3).
