@@ -4,10 +4,9 @@
 #
 #   python3 util/ollama/check_host_record.py          # report; exit 1 when the host has drifted from this file
 #
-# This is not a conf/hosts/<host>/expected.yaml. That schema, with util/host_state_probe.bash and
-# util/host_state_check.py, describes a macOS host (sysctl, SIP, FileVault, the macOS VM) and cannot evaluate
-# a Linux one; on yamaguchi every probe command it runs fails. This file records only what the Ollama work
-# arc set up, so a later change to the host is visible.
+# The host as a whole is conf/hosts/yamaguchi/expected.yaml, judged by util/host_state_check.py; its G-GPU
+# and G-SVC check only that the GPU and ollama.service exist. This file records what the Ollama work arc
+# set up in detail (version, environment, models by digest, the MCP server), so a later change is visible.
 #
 # Change the host and this file in the same PR. Each section says how its value was set.
 schema: 1

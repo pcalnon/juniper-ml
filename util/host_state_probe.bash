@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Collect a macOS host's state, read-only, for util/host_state_check.py (turing bring-up task G1).
+# Collect a macOS or Linux host's state, read-only, for util/host_state_check.py (turing bring-up task G1;
+# the Linux sections since 2026-12-16, for yamaguchi).
 #
 # Project:    juniper-ml
 # Sub-Project: host tooling (turing bring-up)
@@ -42,19 +43,35 @@
 #   signing   python3 util/configure_commit_signing.py --check --json --root <root>; bash
 #             util/headless_signing_preflight.bash --repo <this checkout>  [G-SIGN]
 #
+# On Linux (uname -s prints Linux) the sections are hardware, memory, network, security, tools, env,
+# alias, signing, gpu and services, in that order; vm and power are macOS-only. tools, env, alias and
+# signing collect the same captures on both. The others collect:
+#   hardware  lscpu; nproc --all; lscpu -p=CORE,SOCKET; lsmem -b --summary=only; cat /etc/os-release;
+#             uname -r; uname -m  [the check's identity test]
+#   memory    cat /proc/meminfo  [G-MEM]
+#   network   ip -j addr show  [G-NET]
+#   security  cat /etc/ufw/ufw.conf; findmnt -n -o SOURCE /; lsblk -s -n -o NAME,TYPE <that device>;
+#             the same key-export and ~/.ssh mode searches as on macOS  [G-SEC]
+#   gpu       nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap
+#             --format=csv,noheader,nounits  [G-GPU]
+#   services  systemctl is-active and systemctl is-enabled for each --unit  [G-SVC]
+#
 # Usage:
-#   bash util/host_state_probe.bash [--json] [--section NAME]... [--tool NAME]... [--root DIR]
-#        [--vm NAME] [--timeout SECONDS]
+#   bash util/host_state_probe.bash [--json] [--section NAME]... [--tool NAME]... [--unit NAME]...
+#        [--root DIR] [--vm NAME] [--timeout SECONDS]
 #
 # Exit codes:
 #   0 -- the probe ran. A command that is missing, fails or times out is recorded, never fatal.
-#   2 -- usage or environment: a bad argument, HOME unset, or no temp directory.
+#   2 -- usage or environment: a bad argument, a section this kernel has not, a kernel other than Darwin
+#        or Linux, HOME unset, or no temp directory.
 #   It never exits 1, because it evaluates nothing.
 #
 # Environment:
 #   SYSCTL SW_VERS UNAME VM_STAT PGREP VBOXMANAGE IFCONFIG NETWORKSETUP PMSET FDESETUP SOCKETFILTERFW
 #   CSRUTIL FIND KUBECTL CONDA SHASUM PYTHON -- the programs, overridable because tests cannot
 #       PATH-stub an absolute path. The macOS system tools default to their absolute paths.
+#   LSCPU NPROC LSMEM CAT IP FINDMNT LSBLK NVIDIA_SMI SYSTEMCTL -- the Linux programs (default: from PATH)
+#   OS_RELEASE_FILE PROC_MEMINFO UFW_CONF -- the files the Linux sections read with cat
 #   ALIAS_CHECK SIGNING_CHECK SIGNING_PREFLIGHT -- the repo tools the alias and signing sections run
 #       (default: the copies next to this script)
 #   JUNIPER_ROOT -- the Juniper root (see --root)
@@ -89,6 +106,14 @@
 #   env       {conda: CAPTURE, parent_agents_md: {"path": str, "exists": bool, "sha256": CAPTURE|null}}
 #   alias     {check: CAPTURE}
 #   signing   {config: CAPTURE, preflight: CAPTURE}
+#   On Linux, in place of the macOS forms above:
+#   hardware  {cpu_brand, ncpu, cores, memsize, os_release, kernel_release, arch: CAPTURE}
+#   memory    {meminfo: CAPTURE}
+#   network   {ip_addr: CAPTURE}
+#   security  {ufw: CAPTURE, root_source: CAPTURE, root_stack: CAPTURE|null,   (null unless findmnt printed a /dev/ path)
+#              key_exports, ssh_loose}                                       (as on macOS)
+#   gpu       {nvidia_smi: CAPTURE}
+#   services  {units: [str], active: CAPTURE|null, enabled: CAPTURE|null}    (null when no --unit was given)
 set -euo pipefail
 export LC_ALL=C
 
@@ -109,6 +134,18 @@ KUBECTL="${KUBECTL:-kubectl}"
 CONDA="${CONDA:-conda}"
 SHASUM="${SHASUM:-shasum}"
 PYTHON="${PYTHON:-python3}"
+LSCPU="${LSCPU:-lscpu}"
+NPROC="${NPROC:-nproc}"
+LSMEM="${LSMEM:-lsmem}"
+CAT="${CAT:-cat}"
+IP="${IP:-ip}"
+FINDMNT="${FINDMNT:-findmnt}"
+LSBLK="${LSBLK:-lsblk}"
+NVIDIA_SMI="${NVIDIA_SMI:-nvidia-smi}"
+SYSTEMCTL="${SYSTEMCTL:-systemctl}"
+OS_RELEASE_FILE="${OS_RELEASE_FILE:-/etc/os-release}"
+PROC_MEMINFO="${PROC_MEMINFO:-/proc/meminfo}"
+UFW_CONF="${UFW_CONF:-/etc/ufw/ufw.conf}"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$HERE")"
@@ -116,7 +153,8 @@ ALIAS_CHECK="${ALIAS_CHECK:-${HERE}/git_remote_alias_check.py}"
 SIGNING_CHECK="${SIGNING_CHECK:-${HERE}/configure_commit_signing.py}"
 SIGNING_PREFLIGHT="${SIGNING_PREFLIGHT:-${HERE}/headless_signing_preflight.bash}"
 
-ALL_SECTIONS=(hardware memory vm network power security tools env alias signing)
+DARWIN_SECTIONS=(hardware memory vm network power security tools env alias signing)
+LINUX_SECTIONS=(hardware memory network security tools env alias signing gpu services)
 # The ad-hoc probe's sweep (plan Appendix A), plus every tool conf/hosts/turing/hosttools-environment.yml
 # names. --tool adds more.
 DEFAULT_TOOLS=(brew git gh gpg gpg-agent pinentry-mac ykman conda mamba python3 uv pre-commit shellcheck
@@ -149,10 +187,21 @@ Sections (default: all):
   signing   util/configure_commit_signing.py --check --json and
             util/headless_signing_preflight.bash (G-SIGN)
 
+On Linux the sections are hardware memory network security tools env alias
+signing gpu services (vm and power are macOS-only):
+  hardware  lscpu, nproc --all, lsmem, /etc/os-release, uname -r and -m
+  memory    /proc/meminfo (G-MEM)
+  network   ip -j addr show (G-NET)
+  security  /etc/ufw/ufw.conf, the root filesystem's device stack, and the same
+            key-file name and mode searches as on macOS (G-SEC)
+  gpu       nvidia-smi --query-gpu (G-GPU)
+  services  systemctl is-active and is-enabled for each --unit (G-SVC)
+
 Options:
   --json             print one JSON object (the schema is in this script's header)
   --section NAME     collect only this section; repeatable
   --tool NAME        resolve this tool too (tools section); repeatable
+  --unit NAME        ask systemd about this unit (services section, Linux); repeatable
   --root DIR         the Juniper root (default: $JUNIPER_ROOT, else ~/Development/python/Juniper)
   --vm NAME          the VM the vm section asks about (default: juniper-macvm)
   --timeout SECONDS  kill a command that runs longer than this (default: 60)
@@ -166,7 +215,9 @@ fatal); 2 usage or environment error. It never exits 1: it evaluates nothing.
 Environment: SYSCTL, SW_VERS, UNAME, VM_STAT, PGREP, VBOXMANAGE, IFCONFIG,
 NETWORKSETUP, PMSET, FDESETUP, SOCKETFILTERFW, CSRUTIL, FIND, KUBECTL, CONDA,
 SHASUM and PYTHON name the programs; ALIAS_CHECK, SIGNING_CHECK and
-SIGNING_PREFLIGHT name the repo tools. Commands run with LC_ALL=C.
+SIGNING_PREFLIGHT name the repo tools. On Linux: LSCPU, NPROC, LSMEM, CAT, IP,
+FINDMNT, LSBLK, NVIDIA_SMI and SYSTEMCTL name the programs, and OS_RELEASE_FILE,
+PROC_MEMINFO and UFW_CONF the files read. Commands run with LC_ALL=C.
 EOF
 }
 
@@ -187,6 +238,7 @@ VM="juniper-macvm"
 TIMEOUT=60
 WANT_SECTIONS=()
 EXTRA_TOOLS=()
+UNITS=()
 
 # A function rather than a top-level loop: ShellCheck 0.11 reports every later call of die_usage as
 # SC2218 ("only defined later") after a top-level loop that can exit. 0.10, the pre-commit pin, does not.
@@ -209,6 +261,11 @@ parse_args() {
             --tool)
                 [[ -n "${2:-}" ]] || die_usage "--tool needs a name"
                 EXTRA_TOOLS+=("$2")
+                shift 2
+                ;;
+            --unit)
+                [[ -n "${2:-}" ]] || die_usage "--unit needs a name"
+                UNITS+=("$2")
                 shift 2
                 ;;
             --root)
@@ -242,24 +299,10 @@ timeout_re='^[1-9][0-9]{0,3}$'
 vm_re='^[A-Za-z0-9][A-Za-z0-9._-]*$'
 [[ "$VM" =~ $vm_re ]] || die_usage "not a VM name or UUID: '${VM}'"
 tool_re='^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$'
-
-# Sections in canonical order, each once.
-SECTIONS=()
-if [[ "${#WANT_SECTIONS[@]}" -eq 0 ]]; then
-    SECTIONS=("${ALL_SECTIONS[@]}")
-else
-    for want in "${WANT_SECTIONS[@]}"; do
-        case " ${ALL_SECTIONS[*]} " in
-            *" ${want} "*) ;;
-            *) die_usage "unknown section: '${want}' (known: ${ALL_SECTIONS[*]})" ;;
-        esac
-    done
-    for name in "${ALL_SECTIONS[@]}"; do
-        case " ${WANT_SECTIONS[*]} " in
-            *" ${name} "*) SECTIONS+=("$name") ;;
-        esac
-    done
-fi
+unit_re='^[A-Za-z0-9][A-Za-z0-9:._@-]{0,127}$'
+for unit in ${UNITS[@]+"${UNITS[@]}"}; do
+    [[ "$unit" =~ $unit_re ]] || die_usage "not a systemd unit name: '${unit}'"
+done
 
 # Tools in order, each once: the defaults, then --tool.
 TOOLS=()
@@ -270,6 +313,33 @@ for tool in "${DEFAULT_TOOLS[@]}" ${EXTRA_TOOLS[@]+"${EXTRA_TOOLS[@]}"}; do
         *) TOOLS+=("$tool") ;;
     esac
 done
+
+# The kernel decides the section list: Darwin's are the macOS sections, Linux's add gpu and services.
+KERNEL="$("$UNAME" -s 2>/dev/null || true)"
+case "$KERNEL" in
+    Darwin) ALL_SECTIONS=("${DARWIN_SECTIONS[@]}") ;;
+    Linux) ALL_SECTIONS=("${LINUX_SECTIONS[@]}") ;;
+    *) die_env "unsupported kernel '${KERNEL}': the probe knows Darwin and Linux" ;;
+esac
+
+# Sections in canonical order, each once.
+SECTIONS=()
+if [[ "${#WANT_SECTIONS[@]}" -eq 0 ]]; then
+    SECTIONS=("${ALL_SECTIONS[@]}")
+else
+    for want in "${WANT_SECTIONS[@]}"; do
+        case " ${ALL_SECTIONS[*]} " in
+            *" ${want} "*) ;;
+            *) die_usage "unknown section: '${want}' (known on ${KERNEL}: ${ALL_SECTIONS[*]})" ;;
+        esac
+    done
+    for name in "${ALL_SECTIONS[@]}"; do
+        case " ${WANT_SECTIONS[*]} " in
+            *" ${name} "*) SECTIONS+=("$name") ;;
+        esac
+    done
+fi
+
 
 [[ -n "${HOME:-}" ]] || die_env "HOME is not set"
 [[ -n "$ROOT" ]] || ROOT="${HOME}/Development/python/Juniper"
@@ -557,8 +627,6 @@ section_power() {
 }
 
 section_security() {
-    local ssh_dir="${HOME}/.ssh" dir
-    local dirs=()
     section_begin security
     capture filevault "$FDESETUP" status
     capture firewall "$SOCKETFILTERFW" --getglobalstate
@@ -566,6 +634,14 @@ section_security() {
     capture stealth "$SOCKETFILTERFW" --getstealthmode
     capture sip "$CSRUTIL" status
     capture authenticated_root "$CSRUTIL" authenticated-root status
+    key_files
+    section_end
+}
+
+# The key_exports and ssh_loose members, the same on both kernels.
+key_files() {
+    local ssh_dir="${HOME}/.ssh" dir
+    local dirs=()
     for dir in "${HOME}/.ssh" "${HOME}/.gnupg"; do
         if [[ -d "$dir" ]]; then
             dirs+=("$dir")
@@ -608,6 +684,78 @@ section_security() {
         else
             plain ssh_loose "${ssh_dir} does not exist"
         fi
+    fi
+}
+
+section_hardware_linux() {
+    section_begin hardware
+    capture cpu_brand "$LSCPU"
+    capture ncpu "$NPROC" --all
+    capture cores "$LSCPU" -p=CORE,SOCKET
+    capture memsize "$LSMEM" -b --summary=only
+    capture os_release "$CAT" "$OS_RELEASE_FILE"
+    capture kernel_release "$UNAME" -r
+    capture arch "$UNAME" -m
+    section_end
+}
+
+section_memory_linux() {
+    section_begin memory
+    capture meminfo "$CAT" "$PROC_MEMINFO"
+    section_end
+}
+
+section_network_linux() {
+    section_begin network
+    capture ip_addr "$IP" -j addr show
+    section_end
+}
+
+section_security_linux() {
+    local source=""
+    section_begin security
+    capture ufw "$CAT" "$UFW_CONF"
+    capture root_source "$FINDMNT" -n -o SOURCE /
+    # The device stack under /, which names a crypt layer when the root is encrypted. A btrfs subvolume
+    # prints as /dev/x[/@]; the bracket is dropped. Anything but a /dev/ path is not looked up.
+    if [[ "$CAP_FOUND" -eq 1 && "$CAP_RC" == 0 ]]; then
+        source="$(head -n 1 "$CAP_OUT")"
+        source="${source%%\[*}"
+    fi
+    if [[ "$source" == /dev/* ]]; then
+        capture root_stack "$LSBLK" -s -n -o NAME,TYPE "$source"
+    elif [[ "$JSON" -eq 1 ]]; then
+        j_key root_stack
+        printf 'null'
+    else
+        plain root_stack "not looked up: findmnt printed no /dev/ path"
+    fi
+    key_files
+    section_end
+}
+
+section_gpu() {
+    section_begin gpu
+    capture nvidia_smi "$NVIDIA_SMI" --query-gpu=name,memory.total,driver_version,compute_cap --format=csv,noheader,nounits
+    section_end
+}
+
+section_services() {
+    section_begin services
+    if [[ "$JSON" -eq 1 ]]; then
+        j_key units
+        json_strings ${UNITS[@]+"${UNITS[@]}"}
+    else
+        plain units "${UNITS[*]-}"
+    fi
+    if [[ "${#UNITS[@]}" -gt 0 ]]; then
+        capture active "$SYSTEMCTL" is-active "${UNITS[@]}"
+        capture enabled "$SYSTEMCTL" is-enabled "${UNITS[@]}"
+    elif [[ "$JSON" -eq 1 ]]; then
+        j_key active
+        printf 'null'
+        j_key enabled
+        printf 'null'
     fi
     section_end
 }
@@ -718,7 +866,6 @@ section_signing() {
 # Main
 # ---------------------------------------------------------------------------------------------
 NODE="$("$UNAME" -n 2>/dev/null || true)"
-KERNEL="$("$UNAME" -s 2>/dev/null || true)"
 COLLECTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 if [[ "$JSON" -eq 1 ]]; then
@@ -752,7 +899,11 @@ else
 fi
 
 for name in "${SECTIONS[@]}"; do
-    "section_${name}"
+    if [[ "$KERNEL" == Linux ]] && declare -F "section_${name}_linux" >/dev/null; then
+        "section_${name}_linux"
+    else
+        "section_${name}"
+    fi
 done
 
 if [[ "$JSON" -eq 1 ]]; then
