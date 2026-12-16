@@ -49,6 +49,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_PATH = REPO_ROOT / "util" / "host_state_probe.bash"
 TIMEOUT_SECONDS = 120
 SECTIONS = ["hardware", "memory", "vm", "network", "power", "security", "tools", "env", "alias", "signing"]
+LINUX_SECTIONS = ["hardware", "memory", "network", "security", "tools", "env", "alias", "signing", "gpu", "services"]
 CAPTURE_KEYS = {"argv", "found", "rc", "timed_out", "stdout", "stderr"}
 
 # The probe's tool variables, each pointed at a stub of this name.
@@ -69,9 +70,18 @@ TOOL_VARS = {
     "CONDA": "conda",
     "SHASUM": "shasum",
     "PYTHON": "python3",
+    "LSCPU": "lscpu",
+    "NPROC": "nproc",
+    "LSMEM": "lsmem",
+    "CAT": "cat",
+    "IP": "ip",
+    "FINDMNT": "findmnt",
+    "LSBLK": "lsblk",
+    "NVIDIA_SMI": "nvidia-smi",
+    "SYSTEMCTL": "systemctl",
 }
 # Inherited values of these must never reach a case.
-SCRUBBED = tuple(TOOL_VARS) + ("FIND", "ALIAS_CHECK", "SIGNING_CHECK", "SIGNING_PREFLIGHT", "JUNIPER_ROOT")
+SCRUBBED = tuple(TOOL_VARS) + ("OS_RELEASE_FILE", "PROC_MEMINFO", "UFW_CONF", "FIND", "ALIAS_CHECK", "SIGNING_CHECK", "SIGNING_PREFLIGHT", "JUNIPER_ROOT")
 TRIPWIRES = ("gpg", "gpg2", "gpgconf", "gpg-agent", "gpg-connect-agent", "ssh", "ssh-add", "ssh-keygen", "gh", "git", "security", "ykman", "docker", "sudo", "defaults")
 
 # A stub: log the call, then answer from the response table (id<TAB>argv), or refuse.
@@ -230,6 +240,28 @@ class ProbeHarness:
         r(f"python3 {self.signing} --check --json --root {self.root}", SIGNING_JSON)
         r(f"preflight.bash --repo {REPO_ROOT}", PREFLIGHT_TEXT, rc=1, err="RESULT: FAILED -- 1 of 5 checks failed:\n")
 
+    def linux_responses(self, units: list[str] | tuple[str, ...] = ()) -> None:
+        """yamaguchi's answers, 2026-12-16 (trimmed): uname -s now prints Linux."""
+        r = self.respond
+        r("uname -n", "yamaguchi\n")
+        r("uname -s", "Linux\n")
+        r("uname -r", "7.0.0-31-generic\n")
+        r("lscpu", "Architecture:                            x86_64\nModel name:                              AMD Ryzen 7 2700 Eight-Core Processor\n")
+        r("nproc --all", "16\n")
+        r("lscpu -p=CORE,SOCKET", "# Core,Socket\n" + "".join(f"{c},0\n{c},0\n" for c in range(8)))
+        r("lsmem -b --summary=only", "Memory block size:                    2147483648\nTotal online memory:                105226698752\nTotal offline memory:                          0\n")
+        r("cat /etc/os-release", 'PRETTY_NAME="Ubuntu 26.04.1 LTS"\n')
+        r("cat /proc/meminfo", "MemTotal:       96700868 kB\nMemAvailable:   63875916 kB\nSwapTotal:      21502972 kB\nSwapFree:       18859988 kB\n")
+        r("ip -j addr show", '[{"ifname":"wlp6s0","address":"08:10:70:45:02:a6","operstate":"UP","addr_info":[{"family":"inet","local":"192.168.50.192"}]}]\n')
+        r("cat /etc/ufw/ufw.conf", "ENABLED=no\n")
+        r("findmnt -n -o SOURCE /", "/dev/nvme0n1p5\n")
+        r("lsblk -s -n -o NAME,TYPE /dev/nvme0n1p5", "nvme0n1p5 part\n`-nvme0n1 disk\n")
+        r("nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv,noheader,nounits", "NVIDIA GeForce RTX 2080, 8192, 580.173.02, 7.5\n")
+        if units:
+            joined = " ".join(units)
+            r(f"systemctl is-active {joined}", "active\n" + "inactive\n" * (len(units) - 1), rc=3 if len(units) > 1 else 0)
+            r(f"systemctl is-enabled {joined}", "enabled\n" * len(units))
+
     def env(self, **overrides: str) -> RedactedEnv:
         env = RedactedEnv({k: v for k, v in os.environ.items() if k not in SCRUBBED and not k.startswith(("GIT_", "STUB_"))})
         env.update({var: str(self.bin / name) for var, name in TOOL_VARS.items()})
@@ -313,7 +345,8 @@ class UsageTest(ProbeTestCase):
                 self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
                 self.assertIn(message, proc.stderr)
                 self.assertEqual(proc.stdout, "")
-        self.assertEqual(self.h.calls(), [])
+        # Only the kernel lookup that decides which section names exist may run.
+        self.assertEqual(set(self.h.calls()) - {"uname -s"}, set())
 
     def test_an_unset_home_exits_2(self) -> None:
         env = self.h.env()
@@ -589,6 +622,70 @@ class ScratchDirTest(ProbeTestCase):
         self.assertEqual(len(made), 1, made)
         self.assertEqual(Path(made[0]).parent.resolve(), (REPO_ROOT / "tmp").resolve())
         self.assertFalse(Path(made[0]).exists(), "the scratch dir must be removed on exit")
+
+
+class LinuxTest(ProbeTestCase):
+    """uname -s prints Linux: the Linux sections, and none of the macOS programs."""
+
+    MACOS_PROGRAMS = {"sysctl", "sw_vers", "vm_stat", "pgrep", "VBoxManage", "ifconfig", "networksetup", "pmset", "fdesetup", "socketfilterfw", "csrutil"}
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.h.linux_responses()
+
+    def test_a_full_run_collects_the_linux_sections_in_order(self) -> None:
+        doc = self.run_json()
+        self.assertEqual((doc["kernel"], doc["sections"]), ("Linux", LINUX_SECTIONS))
+        hw = doc["hardware"]
+        self.assertEqual(set(hw), {"cpu_brand", "ncpu", "cores", "memsize", "os_release", "kernel_release", "arch"})
+        self.assertCapture(hw["memsize"], [str(self.h.bin / "lsmem"), "-b", "--summary=only"])
+        self.assertIn("Total online memory:                105226698752", hw["memsize"]["stdout"])
+        self.assertCapture(doc["memory"]["meminfo"], [str(self.h.bin / "cat"), "/proc/meminfo"])
+        self.assertCapture(doc["security"]["root_stack"], [str(self.h.bin / "lsblk"), "-s", "-n", "-o", "NAME,TYPE", "/dev/nvme0n1p5"], "nvme0n1p5 part\n`-nvme0n1 disk\n")
+        self.assertIn("key_exports", doc["security"])
+        self.assertEqual(doc["services"], {"units": [], "active": None, "enabled": None})
+        called = {line.split()[0] for line in self.h.calls()}
+        self.assertEqual(called & self.MACOS_PROGRAMS, set())
+
+    def test_units_reach_systemctl_in_order(self) -> None:
+        self.h.linux_responses(units=["ollama.service", "docker.service"])
+        doc = self.run_json("--section", "services", "--unit", "ollama.service", "--unit", "docker.service")
+        svc = doc["services"]
+        self.assertEqual(svc["units"], ["ollama.service", "docker.service"])
+        self.assertCapture(svc["active"], [str(self.h.bin / "systemctl"), "is-active", "ollama.service", "docker.service"], "active\ninactive\n", rc=3)
+        proc = self.h.run("--unit", "bad unit")
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("not a systemd unit name: 'bad unit'", proc.stderr)
+
+    def test_the_root_device_is_looked_up_only_when_it_is_a_dev_path(self) -> None:
+        self.h.respond("findmnt -n -o SOURCE /", "/dev/sda2[/@]\n")  # a btrfs subvolume
+        self.h.respond("lsblk -s -n -o NAME,TYPE /dev/sda2", "root crypt\n`-sda2 part\n")
+        self.assertEqual(self.run_json("--section", "security")["security"]["root_stack"]["stdout"], "root crypt\n`-sda2 part\n")
+        self.h.respond("findmnt -n -o SOURCE /", "rpool/ROOT/ubuntu\n")  # zfs
+        doc = self.run_json("--section", "security")
+        self.assertIsNone(doc["security"]["root_stack"])
+        self.assertNotIn("lsblk -s -n -o NAME,TYPE rpool/ROOT/ubuntu", self.h.calls())
+
+    def test_macos_sections_and_other_kernels_are_refused(self) -> None:
+        proc = self.h.run("--section", "vm")
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("unknown section: 'vm' (known on Linux: hardware memory network", proc.stderr)
+        self.h.respond("uname -s", "FreeBSD\n")
+        proc = self.h.run("--json")
+        self.assertEqual((proc.returncode, proc.stdout), (2, ""))
+        self.assertIn("unsupported kernel 'FreeBSD'", proc.stderr)
+
+
+@unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("lsmem") and shutil.which("lscpu"), "the real Linux tools")
+class RealLinuxHostTest(unittest.TestCase):
+    def test_the_hardware_section_on_this_linux_host(self) -> None:
+        env = RedactedEnv({k: v for k, v in os.environ.items() if k not in SCRUBBED})
+        proc = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--json", "--section", "hardware"], env=env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["kernel"], "Linux")
+        self.assertEqual(doc["hardware"]["ncpu"]["rc"], 0, doc["hardware"]["ncpu"]["stderr"])
+        self.assertGreater(int(doc["hardware"]["ncpu"]["stdout"]), 0)
 
 
 @unittest.skipUnless(sys.platform == "darwin", "the real macOS tools exist only on macOS")

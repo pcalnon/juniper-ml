@@ -1,0 +1,107 @@
+---
+# yamaguchi's target state: what util/host_state_check.py evaluates util/host_state_probe.bash's output against.
+# yamaguchi is the Linux workstation; the gates are turing's (notes/JUNIPER_2026-10-15_JUNIPER-ML_TURING-HOST-BRINGUP-DEVELOPMENT-PLAN.md
+# §9.3), ported to Linux on 2026-12-16, plus G-GPU and G-SVC.
+#
+#   python3 util/host_state_check.py            # the readiness report; exit 0 unless it cannot evaluate
+#   python3 util/host_state_check.py --check    # exit 1 while any gate fails
+#
+# Every Linux gate is either configured under gates or named under not_adopted with the reason; the check
+# refuses a file that does neither. Values recorded from the host on 2026-12-16 pin its state in both
+# directions: a change either way is drift, and the record changes in the same PR as the host.
+#
+# The Ollama server, its models and the juniper-local-llm MCP server have their own record,
+# conf/hosts/yamaguchi/ollama.yaml, checked by util/ollama/check_host_record.py. G-GPU and G-SVC here cover
+# only that the GPU and the service exist.
+schema: 1
+host: yamaguchi
+platform: linux
+
+# The machine itself, measured 2026-12-16. memsize_bytes is lsmem's total online memory (98 GiB of 2 GiB
+# blocks; /proc/meminfo's MemTotal is 92 GiB after the kernel's reservations, and moves between kernels).
+identity:
+  arch: x86_64
+  memsize_bytes: 105226698752
+  physicalcpu: 8
+  ncpu: 16
+
+not_adopted:
+  G-ALIAS: >-
+    yamaguchi reaches GitHub through Host github.com-juniper-<repo> aliases, while util/git_remote_alias_check.py
+    checks turing's github_juniper-<repo> per-repo deploy-key layout (turing plan task G2). Adopting it means
+    renaming yamaguchi's aliases and every origin: an Overtoad decision.
+  G-SIGN: >-
+    yamaguchi signs (git log --format=%G? prints G) through its global gitconfig with gpg.program gpg2 on PATH.
+    The include-file layout and the D11 agent settings util/configure_commit_signing.py and
+    util/headless_signing_preflight.bash check are the signing plan's turing target. Adopting them
+    (configure_commit_signing.py --apply, no-allow-external-cache) is an Overtoad decision.
+
+gates:
+  # Recorded, not targets: ufw is installed but ENABLED=no, and / is ext4 on nvme0n1p5 with no crypt layer.
+  # Turning either on is an Overtoad decision; flip the value in the PR that does it.
+  G-SEC:
+    ufw_enabled: false
+    root_encrypted: false
+
+  # The tools the Juniper work arcs and the local-LLM routing run on this host, wherever they resolve.
+  G-TOOLS:
+    on_path:
+      - git
+      - gh
+      - gpg
+      - gpg2
+      - conda
+      - python3
+      - shellcheck
+      - yamllint
+      - actionlint
+      - sops
+      - age
+      - jq
+      - timeout
+      - node
+      - npx
+      - docker
+      - ollama
+      - nvidia-smi
+      - claude
+    kubectl:
+      cluster: "1.36"
+      max_minor_skew: 1
+
+  G-ENV:
+    # The Juniper AGENTS.md table's environments.
+    conda_envs:
+      - JuniperCanopy1
+      - JuniperCascor1
+      - JuniperData
+      - JuniperHarcot
+    # Decision D9: the parent AGENTS.md is authored here and copied to turing, which records its sha256.
+    parent_agents_md:
+      source: true
+
+  # The wireless link and the address it held on 2026-12-16. Whether the router reserves that address is
+  # unchecked; a new lease fails "address", which matters because turing's iperf3 runs target yamaguchi.
+  G-NET:
+    interface: wlp6s0
+    mac: "08:10:70:45:02:a6"
+    ipv4: 192.168.50.192
+
+  # Headroom for a local model and the services: at least 16 GiB available, at most 8 GiB of swap in use.
+  # The Ollama install hit 15 GiB of swap used (cleared with swapoff -a && swapon -a).
+  G-MEM:
+    min_available_gib: 16
+    max_swap_gib: 8
+
+  # The GPU the Ollama benchmark chose its models for, and the driver it ran on.
+  G-GPU:
+    name: NVIDIA GeForce RTX 2080
+    memory_mib: 8192
+    min_driver_major: 580
+
+  # Active and enabled: the local model server, the container runtime, and the backup service.
+  G-SVC:
+    units:
+      - ollama.service
+      - docker.service
+      - duplicati.service

@@ -296,7 +296,7 @@ class GreenHostTest(CheckTestCase):
     def test_the_json_carries_the_documented_keys(self) -> None:
         code, result = self.result("--check")
         self.assertEqual(code, 0)
-        self.assertEqual(set(result), {"schema", "mode", "host", "expected", "probe", "identity", "gates", "not_evaluated", "readiness", "ok", "exit_code", "summary"})
+        self.assertEqual(set(result), {"schema", "mode", "host", "platform", "expected", "probe", "identity", "gates", "not_evaluated", "not_adopted", "readiness", "ok", "exit_code", "summary"})
         self.assertEqual((result["schema"], result["mode"], result["host"], result["ok"], result["exit_code"]), (1, "check", "testhost", True, 0))
         self.assertEqual(result["expected"], str(self.expected_path))
         self.assertEqual(result["probe"], {"source": "file", "path": str(self.probe_path), "collected_at": "2026-10-20T12:00:00Z", "node": "testhost.example"})
@@ -816,7 +816,23 @@ class MacvmParityTest(unittest.TestCase):
                 self.assertEqual(have, want)
 
 
-class ProbeContractTest(unittest.TestCase):
+class ProbeCliMixin:
+    """Run the check's CLI against ``self.expected_path``, with the real probe or a stand-in."""
+
+    tmp: Path
+    expected_path: Path
+
+    def run_cli(self, *args: str, env: RedactedEnv) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, str(SCRIPT_PATH), "--expected", str(self.expected_path), *args], env=env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
+
+    def stand_in(self, body: str) -> RedactedEnv:
+        probe = self.tmp / "probe.bash"
+        probe.write_text(body, encoding="utf-8")
+        (self.tmp / "doc.json").write_text(json.dumps(green_probe()), encoding="utf-8")
+        return RedactedEnv(os.environ, HOST_STATE_PROBE=str(probe), HOST_STATE_BASH="/bin/bash", ARGV_LOG=str(self.tmp / "argv.log"), DOC=str(self.tmp / "doc.json"))
+
+
+class ProbeContractTest(ProbeCliMixin, unittest.TestCase):
     """The CLI: the check runs the probe it ships with, or a stand-in, and passes what the gates need."""
 
     def setUp(self) -> None:
@@ -828,15 +844,6 @@ class ProbeContractTest(unittest.TestCase):
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
-
-    def run_cli(self, *args: str, env: RedactedEnv) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, str(SCRIPT_PATH), "--expected", str(self.expected_path), *args], env=env, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
-
-    def stand_in(self, body: str) -> RedactedEnv:
-        probe = self.tmp / "probe.bash"
-        probe.write_text(body, encoding="utf-8")
-        (self.tmp / "doc.json").write_text(json.dumps(green_probe()), encoding="utf-8")
-        return RedactedEnv(os.environ, HOST_STATE_PROBE=str(probe), HOST_STATE_BASH="/bin/bash", ARGV_LOG=str(self.tmp / "argv.log"), DOC=str(self.tmp / "doc.json"))
 
     def test_the_probe_is_asked_for_exactly_what_the_gates_read(self) -> None:
         env = self.stand_in('printf "%s\\n" "$@" > "$ARGV_LOG"\ncat "$DOC"\n')
@@ -942,6 +949,298 @@ class ThisCheckoutTest(unittest.TestCase):
     def test_g_net_names_the_dongle_of_the_plan(self) -> None:
         net = self.expected["gates"]["G-NET"]
         self.assertEqual((net["interface"], net["mac"], net["media"], net["min_mbps"]), ("en7", "00:e0:4c:68:06:b1", "1000baseT", 800))
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Linux hosts (platform: linux), added 2026-12-16 for yamaguchi
+# ---------------------------------------------------------------------------------------------------------
+LX_HOME = "/home/tester"
+LX_ROOT = f"{LX_HOME}/Development/python/Juniper"
+LX_TOOLS = ["git", "ollama", "nvidia-smi"]
+LX_UNITS = ["ollama.service", "docker.service"]
+LX_MAC = "08:10:70:45:02:a6"
+LX_IP = "192.168.50.192"
+GIB_KB = 1024 * 1024  # /proc/meminfo counts kB
+# Captures from yamaguchi, 2026-12-16 (lscpu -p and lsmem trimmed to what the check reads).
+YAMAGUCHI_LSCPU_P = "# The following is the parsable format\n# Core,Socket\n" + "".join(f"{c},0\n{c},0\n" for c in range(8))
+YAMAGUCHI_LSMEM = "Memory block size:                    2147483648\nTotal online memory:                105226698752\nTotal offline memory:                          0\n"
+YAMAGUCHI_STACK = "nvme0n1p5 part\n`-nvme0n1 disk\n"
+
+
+def ip_addr(name: str = "wlp6s0", mac: str = LX_MAC, state: str = "UP", inet: tuple[str, ...] = (LX_IP,)) -> str:
+    lo = {"ifname": "lo", "address": "00:00:00:00:00:00", "operstate": "UNKNOWN", "addr_info": [{"family": "inet", "local": "127.0.0.1"}]}
+    wired = {"ifname": "enp9s0", "address": "0c:9d:92:c1:43:a6", "operstate": "DOWN", "addr_info": []}
+    iface = {"ifname": name, "address": mac, "operstate": state, "addr_info": [{"family": "inet6", "local": "fe80::1"}] + [{"family": "inet", "local": a} for a in inet]}
+    return json.dumps([lo, wired, iface])
+
+
+def meminfo(available_kb: int, swap_total_kb: int = 20 * GIB_KB, swap_free_kb: int = 20 * GIB_KB) -> str:
+    return f"MemTotal:       96700868 kB\nMemFree:          800284 kB\nMemAvailable:   {available_kb} kB\nSwapTotal:      {swap_total_kb} kB\nSwapFree:       {swap_free_kb} kB\n"
+
+
+def linux_probe() -> dict:
+    """A Linux host on which every adopted gate passes."""
+    return {
+        "schema": 1,
+        "probe": "util/host_state_probe.bash",
+        "collected_at": "2026-12-16T12:00:00Z",
+        "node": "yamaguchi",
+        "kernel": "Linux",
+        "home": LX_HOME,
+        "root": LX_ROOT,
+        "repo": f"{LX_ROOT}/juniper-ml",
+        "timeout_seconds": 60,
+        "sections": ["hardware", "memory", "network", "security", "tools", "env", "alias", "signing", "gpu", "services"],
+        "hardware": {"arch": cap("x86_64\n"), "memsize": cap(YAMAGUCHI_LSMEM), "cores": cap(YAMAGUCHI_LSCPU_P), "ncpu": cap("16\n")},
+        "memory": {"meminfo": cap(meminfo(60 * GIB_KB, swap_free_kb=18 * GIB_KB))},
+        "network": {"ip_addr": cap(ip_addr())},
+        "security": {
+            "ufw": cap("# /etc/ufw/ufw.conf\n#\nENABLED=no\nLOGLEVEL=low\n"),
+            "root_source": cap("/dev/nvme0n1p5\n"),
+            "root_stack": cap(YAMAGUCHI_STACK),
+            "key_exports": {"dirs": [f"{LX_HOME}/.ssh"], "find": cap("")},
+            "ssh_loose": {"dir": f"{LX_HOME}/.ssh", "find": cap("")},
+        },
+        "tools": {
+            "local_bin": f"{LX_HOME}/.local/bin",
+            "resolved": {t: {"path": f"/usr/bin/{t}", "local_bin": {"exists": False, "executable": False, "link": None}} for t in LX_TOOLS},
+            "kubectl_version": cap(json.dumps({"clientVersion": {"major": "1", "minor": "36", "gitVersion": "v1.36.5"}})),
+        },
+        "env": {"conda": cap("base   /opt/miniforge3\nJuniperData   /opt/miniforge3/envs/JuniperData\n"), "parent_agents_md": {"path": f"{LX_ROOT}/AGENTS.md", "exists": True, "sha256": cap(f"{SHA}  {LX_ROOT}/AGENTS.md\n")}},
+        "alias": {"check": cap(json.dumps(alias_doc()))},
+        "signing": {"config": cap(json.dumps(signing_doc())), "preflight": cap(TURING_PREFLIGHT, rc=1)},
+        "gpu": {"nvidia_smi": cap("NVIDIA GeForce RTX 2080, 8192, 580.173.02, 7.5\n")},
+        "services": {"units": list(LX_UNITS), "active": cap("active\nactive\n"), "enabled": cap("enabled\nenabled\n")},
+    }
+
+
+def linux_expected() -> dict:
+    return {
+        "schema": 1,
+        "host": "testhost",
+        "platform": "linux",
+        "identity": {"arch": "x86_64", "memsize_bytes": 105226698752, "physicalcpu": 8, "ncpu": 16},
+        "not_adopted": {"G-ALIAS": "another alias layout", "G-SIGN": "signs through its global gitconfig"},
+        "gates": {
+            "G-SEC": {"ufw_enabled": False, "root_encrypted": False},
+            "G-TOOLS": {"on_path": list(LX_TOOLS), "kubectl": {"cluster": "1.36", "max_minor_skew": 1}},
+            "G-ENV": {"conda_envs": ["JuniperData"], "parent_agents_md": {"source": True}},
+            "G-NET": {"interface": "wlp6s0", "mac": LX_MAC, "ipv4": LX_IP},
+            "G-MEM": {"min_available_gib": 16, "max_swap_gib": 8},
+            "G-GPU": {"name": "NVIDIA GeForce RTX 2080", "memory_mib": 8192, "min_driver_major": 580},
+            "G-SVC": {"units": list(LX_UNITS)},
+        },
+    }
+
+
+class LinuxCheckTestCase(CheckTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.probe = linux_probe()
+        self.expected = linux_expected()
+
+    def verdicts(self) -> dict[str, dict[str, str]]:
+        _code, result = self.result()
+        return {g["id"]: {c["id"]: c["status"] for c in g["conditions"]} for g in result["gates"]}
+
+
+class LinuxGreenTest(LinuxCheckTestCase):
+    def test_every_adopted_gate_passes_and_the_rest_are_named_with_their_reason(self) -> None:
+        code, out, err = self.main("--check")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertIn("readiness: 7 of 7 gates pass", out)
+        self.assertIn("online memory 105226698752 (98 GiB)", out)
+        self.assertIn("not adopted by this host:\n  G-ALIAS  another alias layout", out)
+        code, result = self.result()
+        self.assertEqual(result["platform"], "linux")
+        self.assertEqual([g["id"] for g in result["gates"]], ["G-SEC", "G-TOOLS", "G-ENV", "G-NET", "G-MEM", "G-GPU", "G-SVC"])
+        self.assertEqual(result["not_adopted"], [{"id": "G-ALIAS", "reason": "another alias layout"}, {"id": "G-SIGN", "reason": "signs through its global gitconfig"}])
+
+    def test_a_section_names_a_gate_this_host_does_not_adopt_or_cannot_have(self) -> None:
+        self.assertStartupError("G-ALIAS is not adopted by testhost: another alias layout", "--section", "alias")
+        self.expected = green_expected()
+        self.probe = green_probe()
+        self.assertStartupError("G-GPU is not a gate of a macos host", "--section", "gpu")
+
+
+class LinuxDriftTest(LinuxCheckTestCase):
+    """Each drift fails its own condition, in either direction, and nothing else."""
+
+    def assertOnly(self, gate: str, cid: str, status: str = "fail") -> None:
+        bad = {(g, c): s for g, conds in self.verdicts().items() for c, s in conds.items() if s != "pass"}
+        self.assertEqual(bad, {(gate, cid): status})
+
+    def test_the_firewall_and_root_encryption_are_pinned_both_ways(self) -> None:
+        sec = self.probe["security"]
+        sec["ufw"] = cap("ENABLED=yes\n")
+        self.assertOnly("G-SEC", "firewall")
+        self.expected["gates"]["G-SEC"]["ufw_enabled"] = True
+        self.assertEqual(self.verdicts()["G-SEC"]["firewall"], "pass")
+        sec["ufw"] = cap("", rc=1, stderr="cat: /etc/ufw/ufw.conf: No such file or directory\n")
+        self.assertOnly("G-SEC", "firewall")
+        self.expected["gates"]["G-SEC"]["ufw_enabled"] = False
+        self.assertEqual(self.verdicts()["G-SEC"]["firewall"], "pass", "no ufw is a disabled firewall")
+        sec["root_stack"] = cap("cryptroot crypt\n`-nvme0n1p3 part\n  `-nvme0n1 disk\n")
+        self.assertOnly("G-SEC", "root-encryption")
+        self.expected["gates"]["G-SEC"]["root_encrypted"] = True
+        self.assertEqual(self.verdicts()["G-SEC"]["root-encryption"], "pass")
+        sec["root_stack"] = None
+        self.assertOnly("G-SEC", "root-encryption", "error")
+
+    def test_tools_and_services(self) -> None:
+        self.probe["tools"]["resolved"]["ollama"]["path"] = None
+        self.assertOnly("G-TOOLS", "on-path")
+        self.probe = linux_probe()
+        self.probe["services"]["active"] = cap("active\nfailed\n", rc=3)
+        self.assertOnly("G-SVC", "docker.service")
+        self.probe["services"]["active"] = cap("active\ninactive\n", rc=3)
+        self.probe["services"]["enabled"] = cap("enabled\nnot-found\n", rc=1)
+        code, result = self.result()
+        self.assertIn("is not installed", self.condition(result, "G-SVC", "docker.service")["message"])
+        self.probe["services"]["active"] = cap("active\n", rc=0)
+        self.assertEqual(self.verdicts()["G-SVC"], {"ollama.service": "error", "docker.service": "error"})
+
+    def test_the_network_link_and_address(self) -> None:
+        cases = [
+            (ip_addr(name="wlan0"), "link", "wlp6s0 does not exist; 08:10:70:45:02:a6 is wlan0"),
+            (ip_addr(mac="aa:bb:cc:dd:ee:ff"), "link", "not the recorded 08:10:70:45:02:a6"),
+            (ip_addr(state="DOWN"), "link", "is DOWN, not UP"),
+            (ip_addr(inet=("192.168.50.7",)), "address", "holds 192.168.50.7, not the recorded 192.168.50.192"),
+        ]
+        for text, cid, message in cases:
+            with self.subTest(cid=cid, message=message):
+                self.probe["network"]["ip_addr"] = cap(text)
+                _code, result = self.result()
+                cond = self.condition(result, "G-NET", cid)
+                self.assertEqual(cond["status"], "fail")
+                self.assertIn(message, cond["message"])
+
+    def test_memory_and_swap_at_their_boundaries(self) -> None:
+        floor_kb = 16 * GIB_KB
+        self.probe["memory"]["meminfo"] = cap(meminfo(floor_kb))
+        self.assertEqual(self.verdicts()["G-MEM"], {"memory": "pass", "swap": "pass"})
+        self.probe["memory"]["meminfo"] = cap(meminfo(floor_kb - 1024))  # one MiB short
+        self.assertOnly("G-MEM", "memory")
+        # 8 GiB of swap used passes; one kB more rounds up to a MiB over the cap.
+        self.probe["memory"]["meminfo"] = cap(meminfo(60 * GIB_KB, swap_free_kb=12 * GIB_KB))
+        self.assertEqual(self.verdicts()["G-MEM"]["swap"], "pass")
+        self.probe["memory"]["meminfo"] = cap(meminfo(60 * GIB_KB, swap_free_kb=12 * GIB_KB - 1))
+        self.assertOnly("G-MEM", "swap")
+
+    def test_the_gpu_and_its_driver(self) -> None:
+        gpu = self.probe["gpu"]
+        gpu["nvidia_smi"] = cap("NVIDIA GeForce RTX 2080, 8192, 579.99, 7.5\n")
+        self.assertOnly("G-GPU", "driver")
+        gpu["nvidia_smi"] = cap("NVIDIA GeForce RTX 2080, 11264, 580.173.02, 7.5\n")
+        self.assertOnly("G-GPU", "gpu")
+        gpu["nvidia_smi"] = cap("NVIDIA GeForce RTX 3080, 8192, 580.173.02, 8.6\n")
+        self.assertOnly("G-GPU", "gpu")
+        gpu["nvidia_smi"] = cap("", found=False)
+        self.assertEqual(self.verdicts()["G-GPU"], {"gpu": "fail", "driver": "fail"})
+
+    def test_the_parent_agents_md_of_the_authoring_host(self) -> None:
+        self.probe["env"]["parent_agents_md"] = {"path": f"{LX_ROOT}/AGENTS.md", "exists": False, "sha256": None}
+        self.assertOnly("G-ENV", "parent-agents-md")
+
+
+class LinuxValidationTest(LinuxCheckTestCase):
+    def test_every_gate_is_configured_or_not_adopted_exactly_once(self) -> None:
+        del self.expected["not_adopted"]["G-SIGN"]
+        self.assertStartupError("configure G-SIGN under gates, or name them under not_adopted")
+        self.expected = linux_expected()
+        self.expected["gates"]["G-ALIAS"] = {}
+        self.assertStartupError("G-ALIAS both configured under gates and named under not_adopted")
+        self.expected = linux_expected()
+        self.expected["not_adopted"]["G-SIGN"] = ""
+        self.assertStartupError("not_adopted.G-SIGN: want the reason")
+
+    def test_shapes_that_cannot_be_evaluated_are_refused(self) -> None:
+        cases = [
+            ("G-SEC", "ufw_enabled", "no", "want true or false"),
+            ("G-MEM", "min_available_gib", 99, "no state of this machine can pass it"),
+            ("G-SVC", "units", ["ollama"], "systemd unit names with their suffix"),
+            ("G-NET", "mac", "08:10:70:45:02:A6", "lower-case MAC"),
+        ]
+        for gate, key, value, message in cases:
+            with self.subTest(gate=gate, key=key):
+                self.expected = linux_expected()
+                self.expected["gates"][gate][key] = value
+                self.assertStartupError(message)
+
+    def test_a_macos_file_adopts_every_gate_and_another_platform_is_refused(self) -> None:
+        self.probe = green_probe()
+        self.expected = green_expected()
+        self.expected["not_adopted"] = {"G-NET": "no dongle"}
+        self.assertStartupError("a macOS host evaluates every gate")
+        self.expected = linux_expected()
+        self.expected["platform"] = "windows"
+        self.assertStartupError("platform: want macos or linux")
+
+    def test_identity_another_machine_or_kernel_exits_2(self) -> None:
+        self.expected["identity"]["memsize_bytes"] = 103079215104
+        self.assertStartupError("memsize_bytes 105226698752, expected 103079215104")
+        self.expected = linux_expected()
+        self.probe["kernel"] = "Darwin"
+        self.assertStartupError("this expected.yaml is for Linux")
+
+
+class LinuxProbeContractTest(ProbeCliMixin, unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name).resolve()
+        self.expected_path = self.tmp / "repo" / "conf" / "hosts" / "testhost" / "expected.yaml"
+        self.expected_path.parent.mkdir(parents=True)
+        self.expected_path.write_text(yaml.safe_dump(linux_expected(), sort_keys=False), encoding="utf-8")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_the_probe_gets_units_and_no_vm(self) -> None:
+        env = self.stand_in('printf "%s\\n" "$@" > "$ARGV_LOG"\ncat "$DOC"\n')
+        (self.tmp / "doc.json").write_text(json.dumps(linux_probe()), encoding="utf-8")
+        proc = self.run_cli("--section", "svc", "--section", "tools", "--root", str(self.tmp / "jroot"), "--check", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        argv = (self.tmp / "argv.log").read_text(encoding="utf-8").splitlines()
+        want = ["--json", "--root", str(self.tmp / "jroot"), "--section", "hardware", "--section", "tools", "--section", "services"]
+        want += [x for t in LX_TOOLS for x in ("--tool", t)] + [x for u in LX_UNITS for x in ("--unit", u)]
+        self.assertEqual(argv, want)
+
+    def test_the_real_probe_feeds_the_check(self) -> None:
+        harness = ProbeHarness(self.tmp / "harness")
+        harness.linux_responses(units=LX_UNITS)
+        env = harness.env(HOST_STATE_BASH="/bin/bash")
+        env.pop("HOST_STATE_PROBE", None)
+        proc = self.run_cli("--section", "G-GPU", "--section", "G-SVC", "--section", "G-MEM", "--section", "G-SEC", "--json", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        verdicts = {g["id"]: {c["id"]: c["status"] for c in g["conditions"]} for g in json.loads(proc.stdout)["gates"]}
+        self.assertEqual(
+            verdicts,
+            {
+                "G-SEC": {"firewall": "pass", "root-encryption": "pass", "key-exports": "pass", "key-modes": "pass"},
+                "G-MEM": {"memory": "pass", "swap": "pass"},
+                "G-GPU": {"gpu": "pass", "driver": "pass"},
+                "G-SVC": {"ollama.service": "pass", "docker.service": "fail"},
+            },
+        )
+        self.assertEqual(harness.trip_log.read_text(encoding="utf-8"), "")
+
+
+class YamaguchiCheckoutTest(unittest.TestCase):
+    """The committed yamaguchi file, against the Ollama record it must agree with."""
+
+    def test_it_validates_and_names_why_each_gate_is_not_adopted(self) -> None:
+        expected = HSC.load_expected(REPO_ROOT / "conf" / "hosts" / "yamaguchi" / "expected.yaml")
+        self.assertEqual((expected["host"], expected["platform"]), ("yamaguchi", "linux"))
+        self.assertEqual(sorted(expected["not_adopted"]), ["G-ALIAS", "G-SIGN"])
+        self.assertIn("ollama.service", expected["gates"]["G-SVC"]["units"])
+        self.assertIn("ollama", expected["gates"]["G-TOOLS"]["on_path"])
+
+    def test_g_gpu_is_the_gpu_the_ollama_record_benchmarked(self) -> None:
+        expected = HSC.load_expected(REPO_ROOT / "conf" / "hosts" / "yamaguchi" / "expected.yaml")
+        ollama = yaml.safe_load((REPO_ROOT / "conf" / "hosts" / "yamaguchi" / "ollama.yaml").read_text(encoding="utf-8"))["identity"]
+        gpu = expected["gates"]["G-GPU"]
+        self.assertEqual((gpu["name"], gpu["memory_mib"]), (ollama["gpu"], ollama["gpu_memory_mib"]))
+        self.assertEqual(expected["identity"]["ncpu"], ollama["cpus"])
 
 
 if __name__ == "__main__":
