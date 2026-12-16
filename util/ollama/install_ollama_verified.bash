@@ -30,6 +30,7 @@
 # Downloads live under the primary checkout's tmp/ (never the system temp dir; AGENTS.md).
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OLLAMA_VERSION="0.40.22"
 MODE="install"
 DRY_RUN=0
@@ -70,7 +71,14 @@ priv_write() {
     if [ "$DRY_RUN" -eq 1 ]; then
         echo "[dry-run] write ${dest}:"; sed 's/^/    /'
     else
-        sudo install -o0 -g0 -m644 /dev/stdin "$dest"
+        # Stage the file, then install it. `sudo install /dev/stdin` failed under Ubuntu 26.04's sudo-rs
+        # ("install: No such file or directory") when sudo had to prompt for a password.
+        local stage_dir staged
+        stage_dir="$(bash "${SCRIPT_DIR}/../juniper_repo_tmp.bash" "$SCRIPT_DIR")/ollama/staged-config"
+        mkdir -p "$stage_dir"
+        staged="${stage_dir}/$(basename "$dest")"
+        cat > "$staged"
+        sudo install -o0 -g0 -m644 "$staged" "$dest"
     fi
 }
 
@@ -152,8 +160,7 @@ for tool in curl sha256sum tar /usr/bin/zstd; do
 done
 
 # Download and verify (unprivileged).
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo_tmp="$(bash "${script_dir}/../juniper_repo_tmp.bash" "$script_dir")" || die "cannot resolve the repo tmp/ directory"
+repo_tmp="$(bash "${SCRIPT_DIR}/../juniper_repo_tmp.bash" "$SCRIPT_DIR")" || die "cannot resolve the repo tmp/ directory"
 dl_dir="${repo_tmp}/ollama/${OLLAMA_VERSION}"
 mkdir -p "$dl_dir"
 base_url="https://github.com/ollama/ollama/releases/download/v${OLLAMA_VERSION}"
