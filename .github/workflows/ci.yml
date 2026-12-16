@@ -1825,6 +1825,12 @@ jobs:
           # tools/list over stdio, refuses a hazard before contacting the model, and tells the caller to use the
           # cloud when Ollama is unreachable. No model or GPU needed. Stdlib only.
           python3 -m unittest -v tests/test_local_llm.py
+          # tests/test_ollama_host_record.py: util/ollama/check_host_record.py against the committed
+          # conf/hosts/yamaguchi/ollama.yaml. Facts matching the record pass; each real drift (version, an added,
+          # changed or missing service variable, ProtectSystem, a missing or unrecorded model, an alias on the
+          # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
+          # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
+          python3 -m unittest -v tests/test_ollama_host_record.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests

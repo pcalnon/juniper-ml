@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **yamaguchi's host record, `conf/hosts/yamaguchi/ollama.yaml`, and its checker**
+  `util/ollama/check_host_record.py` compares the live host with the record: the GPU, the Ollama version, the service's whole
+  environment, `ProtectSystem`, every model by digest, the role aliases, and the `juniper-local-llm` MCP server's installed copy
+  and registrations. Exit 1 on drift, 2 for an invalid record or another machine. Tests: `tests/test_ollama_host_record.py`.
+  It is not an `expected.yaml`, because `util/host_state_probe.bash` and `util/host_state_check.py` are macOS-only.
+
 - **Local LLM routing, phases 4 to 6: model benchmark, task triage, and an MCP server for Claude Code, Amp and Cursor**
   (`notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` §5 and §6).
   `util/ollama/bench_models.py` measures models against the plan's approved thresholds (speed by context size and GPU

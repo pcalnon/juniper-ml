@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-12-15
 - **Version**: 0.1.0
-- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done (§4.1; juniper-ml#2974). Phase 4 is done: baseline (§5.5) and tuned (§5.6) results, with `qwen2.5-coder:7b` as the drafting model. Route B of Phase 6 is built and registered with Claude Code, Amp and Cursor (§6.2; juniper-ml#2975); route C stays parked. Applying the tuned settings to the system service waits on one `sudo` command (§5.6).
+- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done (§4.1; juniper-ml#2974). Phase 4 is done: baseline (§5.5) and tuned (§5.6) results, with `qwen2.5-coder:7b` as the drafting model. Route B of Phase 6 is built and registered with Claude Code, Amp and Cursor (§6.2; juniper-ml#2975); route C stays parked. The tuned settings are applied to the system service (§5.6; juniper-ml#2977), and the host record is written (§3.4).
 
 Install Ollama on yamaguchi with a checksum-verified, hardened version of the official installer's steps, then measure which coding models this machine can actually serve, then route simple Juniper tasks to the local model through a triage step, escalating everything else to the cloud model. The goal is to stop spending cloud-model limits on mechanical work, without letting a weaker model touch anything the repo's hazard list protects.
 
@@ -118,7 +118,8 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 
 ### 3.4 Host record and rollback
 
-- Record the target state in `conf/hosts/yamaguchi/expected.yaml` (only `conf/hosts/turing/` exists today), so the host-state gates (`util/host_state_probe.bash`, `util/host_state_check.py`) judge it like turing's. Whether the probe already captures systemd units and binaries is unchecked; extend it only if it does not.
+- The record is `conf/hosts/yamaguchi/ollama.yaml`, and `python3 util/ollama/check_host_record.py` compares the host with it: GPU identity, Ollama version, the service's whole environment, `ProtectSystem`, every model by digest (an unrecorded model fails too), the role aliases, and the MCP server's installed copy and its Claude Code, Amp and Cursor registrations. Exit 0 matches, 1 is drift, 2 is an invalid record or another machine. Change the host and the record in the same PR.
+- It is not an `expected.yaml`. Checked on 2026-12-16: `util/host_state_probe.bash` captures only macOS facts (`sw_vers`, `system_profiler`, `launchctl`, Homebrew paths), and `util/host_state_check.py` requires turing's macOS gates and VM block, so neither can evaluate a Linux host. Porting the gate system to Linux is a separate piece of work, not needed for Ollama.
 - Rollback: `sudo systemctl disable --now ollama`; remove the unit and its drop-in; `sudo rm -rf /usr/local/bin/ollama /usr/local/lib/ollama`; `sudo userdel -r ollama` (removes `/usr/share/ollama` and every model); `sudo gpasswd -d pcalnon ollama`. The install script gets a matching `--uninstall`.
 
 ## 4. Phase 3: verify the install
@@ -294,7 +295,7 @@ The request anticipates an orchestration agent that tracks overall progress and 
 | `docs/REFERENCE.md` | a "Local models (Ollama)" section: install, verify, aliases, routes, triage rules, rollback |
 | `AGENTS.md` | **no change** (decided 2026-12-16): the file has 279 characters of headroom under `conf/memory_budget.json`, and the MCP tools describe themselves to every agent that loads them, so a pointer line would spend the budget for nothing; no new hazard unless Phase 9 finds one |
 | `tests/` | suites for `triage.py` (the hard exclusions, as asymmetric cases on both sides of each rule) and for the bench row schema, each wired into `ci.yml` (`tests/test_ci_test_wiring_drift.py` gates that) |
-| `conf/hosts/yamaguchi/` | `expected.yaml` with the Ollama version, unit and listener (§3.4) |
+| `conf/hosts/yamaguchi/` | `ollama.yaml`, checked by `util/ollama/check_host_record.py` (§3.4) |
 
 All repo changes land through a worktree under `worktrees/` and a signed PR, per the parent AGENTS.md. The install itself changes the host, not the repo, apart from the `util/ollama/` scripts and the host record.
 
@@ -333,6 +334,6 @@ Any stage that misses its gate stops there, and the plan records why.
 
 Validated on 2026-12-15: the script's full contents and its path on this host (§1.1); every hardware row in §2; GPU support (docs.ollama.com/gpu); Anthropic-API support for messages, streaming, tool use and thinking, and the absence of prompt caching and `tool_choice` (docs.ollama.com/api/anthropic-compatibility); the latest release and its checksum file (GitHub API).
 
-Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether Amp can point its own model at a local endpoint (§6.2); whether `host_state_probe.bash` already captures systemd units (§3.4).
+Not validated, and checked when its phase starts: model sizes and speeds (§5); whether a Claude Code subagent can target a different base URL (§6.2); whether Amp can point its own model at a local endpoint (§6.2); and whether the host-state gates could judge yamaguchi (§3.4: they cannot; they are macOS-only, so the host has its own record).
 
 Validated by the install on 2026-12-15 (§4.1): the GPU stays usable under `ProtectSystem=strict`, and the server's startup config lists `OLLAMA_CONTEXT_LENGTH`, `OLLAMA_FLASH_ATTENTION` and `OLLAMA_KV_CACHE_TYPE` by those names (§5.3).
