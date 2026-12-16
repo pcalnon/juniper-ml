@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Host-state gates on Linux; yamaguchi's `conf/hosts/yamaguchi/expected.yaml`**
+  `util/host_state_probe.bash` picks its sections by `uname -s`. On Linux it collects lscpu, lsmem, `/proc/meminfo`,
+  `ip -j addr show`, ufw.conf, the root filesystem's device stack, `nvidia-smi` and `systemctl is-active` / `is-enabled`
+  for each `--unit`. `util/host_state_check.py` reads `platform: linux` files: no VM block, two new gates (G-GPU, G-SVC),
+  and every gate either configured or named under `not_adopted` with its reason. yamaguchi adopts seven; G-ALIAS and
+  G-SIGN encode turing's deploy-key and signing layouts. turing's file and verdicts are unchanged. The JSON gains
+  `platform` and `not_adopted`. Tests extend `tests/test_host_state_probe.py` and `tests/test_host_state_check.py`.
+
 - **yamaguchi's host record, `conf/hosts/yamaguchi/ollama.yaml`, and its checker**
   `util/ollama/check_host_record.py` compares the live host with the record: the GPU, the Ollama version, the service's whole
   environment, `ProtectSystem`, every model by digest, the role aliases, and the `juniper-local-llm` MCP server's installed copy

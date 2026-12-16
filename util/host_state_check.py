@@ -70,6 +70,37 @@ G-MEM [memory, vm]
     memory. ``swap``: swap used, rounded up to MiB, is at most ``max_swap_gib``. ``docker``: Docker
     Desktop is not running (``pgrep -x`` for com.docker.backend, "Docker Desktop" and Docker).
 
+Linux hosts (``platform: linux``, since 2026-12-16; yamaguchi)
+--------------------------------------------------------------
+expected.yaml's ``platform`` defaults to ``macos``, which is everything above. A ``linux`` file has no
+``vm`` block and may adopt a subset of the gates, but each of the nine must be either configured under
+``gates`` or named under ``not_adopted`` with the reason, which the report prints. Identity is ``uname -m``,
+lsmem's total online memory, the distinct (core, socket) pairs of ``lscpu -p`` and ``nproc --all``.
+
+G-ALIAS, G-SIGN [alias, signing]
+    As on macOS.
+G-SEC [security]
+    ``firewall``: ufw.conf's ``ENABLED`` equals ``ufw_enabled`` (no ufw counts as off). ``root-encryption``:
+    whether lsblk's device stack under ``/`` has a crypt layer equals ``root_encrypted``. Both are records:
+    drift either way fails. ``key-exports`` and ``key-modes`` as on macOS.
+G-TOOLS [tools]
+    ``on-path``: each listed tool resolves through ``command -v``, wherever. ``kubectl`` as on macOS, when
+    configured.
+G-ENV [env]
+    As on macOS. ``parent_agents_md: {source: true}`` marks the host that authors the file (decision D9):
+    the condition checks that it exists and prints its sha256.
+G-NET [network]
+    ``link``: the interface exists in ``ip -j addr show``, carries the MAC and is UP. ``address``: it holds
+    ``ipv4``.
+G-MEM [memory]
+    ``memory``: /proc/meminfo's MemAvailable, rounded down to MiB, is at least ``min_available_gib``.
+    ``swap``: SwapTotal - SwapFree, rounded up to MiB, is at most ``max_swap_gib``.
+G-GPU [gpu]
+    ``gpu``: nvidia-smi lists a GPU with the recorded name and memory. ``driver``: its driver's major
+    version is at least ``min_driver_major``.
+G-SVC [services]
+    One condition per unit: ``systemctl is-active`` prints active and ``is-enabled`` prints enabled.
+
 G-AUTH (operator-run, plan §14.1), G-PATH (task G5's hook and CI step) and G-AGENT (task H2's tests
 and H3's denials) are evaluated elsewhere. The report names them.
 
@@ -95,7 +126,8 @@ Usage
     The Juniper root, passed to the probe. Default: ``$JUNIPER_ROOT``, then
     ``$HOME/Development/python/Juniper``.
 ``--section GATE``
-    Evaluate only this gate. Repeatable. ``G-MEM``, ``g-mem`` and ``mem`` all name G-MEM.
+    Evaluate only this gate. Repeatable. ``G-MEM``, ``g-mem`` and ``mem`` all name G-MEM. A gate the host
+    does not adopt, or that its platform has not (G-GPU and G-SVC on macOS), exits 2.
 ``--check``
     Gate mode: exit 1 while a selected gate fails (below). Without it the report always exits 0.
 ``--json``
@@ -127,6 +159,7 @@ JSON schema (``--json``)
       "schema": 1,
       "mode": "report" | "check",
       "host": str,
+      "platform": "macos" | "linux",
       "expected": str,                    # absolute path of expected.yaml
       "probe": {"source": "run" | "file", "path": str,   # the probe script, or the --probe-json file
                 "collected_at": str, "node": str},
@@ -135,6 +168,7 @@ JSON schema (``--json``)
                  "conditions": [{"id": str, "status": "pass" | "fail" | "error",
                                  "message": str, "remediation": str | null}]}],
       "not_evaluated": [{"id": "G-AUTH" | "G-PATH" | "G-AGENT", "where": str}],  # [] with --section
+      "not_adopted": [{"id": str, "reason": str}],   # a Linux host's not_adopted; [] on macOS and with --section
       "readiness": {"passed": int, "evaluated": int},
       "ok": bool,                         # exit_code == 0
       "exit_code": 0 | 1 | 2,
@@ -167,6 +201,9 @@ GIB = 1024**3
 MIB = 1024**2
 
 GATES = ("G-ALIAS", "G-SIGN", "G-SEC", "G-TOOLS", "G-ENV", "G-NET", "G-MEM")
+# A Linux host's gates (platform: linux). Each is configured under gates or named under not_adopted.
+LINUX_GATES = ("G-ALIAS", "G-SIGN", "G-SEC", "G-TOOLS", "G-ENV", "G-NET", "G-MEM", "G-GPU", "G-SVC")
+PLATFORMS = ("macos", "linux")
 GATE_SECTIONS = {
     "G-ALIAS": ("alias",),
     "G-SIGN": ("signing",),
@@ -175,9 +212,12 @@ GATE_SECTIONS = {
     "G-ENV": ("env",),
     "G-NET": ("network",),
     "G-MEM": ("memory", "vm"),
+    "G-GPU": ("gpu",),
+    "G-SVC": ("services",),
 }
-# The probe's section order, which the probe also uses.
+# The probe's section order on each kernel, which the probe also uses.
 PROBE_SECTIONS = ("hardware", "memory", "vm", "network", "power", "security", "tools", "env", "alias", "signing")
+LINUX_PROBE_SECTIONS = ("hardware", "memory", "network", "security", "tools", "env", "alias", "signing", "gpu", "services")
 NOT_EVALUATED = (
     ("G-AUTH", "operator-run: the A3 auth matrix of ssh -T, ls-remote and push --dry-run per repo (plan §14.1)"),
     ("G-PATH", "util/home_path_literal_check.py: task G5's pre-commit hook and its CI step"),
@@ -188,6 +228,7 @@ STATUS_LABEL = {"pass": "PASS", "fail": "FAIL", "error": "ERROR"}
 _NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 _VM_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _TOOL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}")
+_UNIT_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9:._@-]{0,127}\.(?:service|socket|timer|target|mount|path)")
 _IFACE_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _MAC_RE = re.compile(r"[0-9a-f]{2}(?::[0-9a-f]{2}){5}")
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
@@ -348,17 +389,125 @@ def _record(value: Any, where: str, extra: tuple[str, ...] = ()) -> dict[str, An
     return rec
 
 
-def validate_expected(data: Any, where: str) -> dict[str, Any]:
-    """Check expected.yaml's shape and consistency; return it with dates normalised to strings."""
-    doc = _mapping(data, where, ("schema", "host", "identity", "vm", "gates"))
-    if doc["schema"] != SCHEMA_VERSION or isinstance(doc["schema"], bool):
-        _fail(f"{where}: schema", str(SCHEMA_VERSION), doc["schema"])
-    _str(doc["host"], f"{where}: host", _NAME_RE, "a lower-case host name")
-    ident = _mapping(doc["identity"], f"{where}: identity", ("arch", "memsize_bytes", "physicalcpu", "ncpu"))
+def _validate_alias_sign(gates: dict[str, Any], g: str) -> None:
+    """G-ALIAS and G-SIGN, the same on both platforms; on Linux either may be absent (not adopted)."""
+    if "G-ALIAS" in gates:
+        gates["G-ALIAS"] = _mapping(gates["G-ALIAS"], f"{g}.G-ALIAS", ())
+    if "G-SIGN" in gates:
+        sign = gates["G-SIGN"] = _mapping(gates["G-SIGN"], f"{g}.G-SIGN", ("integration",))
+        sign["integration"] = _record(sign["integration"], f"{g}.G-SIGN.integration")
+
+
+def _validate_kubectl(value: Any, where: str) -> None:
+    kubectl = _mapping(value, where, ("cluster", "max_minor_skew"))
+    if not isinstance(kubectl["cluster"], str):
+        _fail(f"{where}.cluster", 'a quoted "MAJOR.MINOR" string (an unquoted 1.30 reads as 1.3)', kubectl["cluster"])
+    _str(kubectl["cluster"], f"{where}.cluster", re.compile(r"\d+\.\d+"), 'a quoted "MAJOR.MINOR" string')
+    _int(kubectl["max_minor_skew"], f"{where}.max_minor_skew", 0)
+
+
+def _validate_env(value: Any, where: str) -> None:
+    env = _mapping(value, where, ("conda_envs", "parent_agents_md"))
+    _names(env["conda_envs"], f"{where}.conda_envs", re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*"), "conda env names")
+    agents = env["parent_agents_md"]
+    # {source: true}: this host is where the parent AGENTS.md is authored (decision D9), so it has no copy to
+    # match; the condition checks that the file exists and prints its sha256 for the hosts that copy it.
+    if isinstance(agents, dict) and "source" in agents:
+        _mapping(agents, f"{where}.parent_agents_md", ("source",))
+        if agents["source"] is not True:
+            _fail(f"{where}.parent_agents_md.source", "true (or a sha256 key instead)", agents["source"])
+        return
+    agents = _mapping(agents, f"{where}.parent_agents_md", ("sha256",))
+    if agents["sha256"] is not None:
+        _str(agents["sha256"], f"{where}.parent_agents_md.sha256", _SHA256_RE, "64 lower-case hex digits or null")
+
+
+def _validate_identity(value: Any, where: str) -> tuple[int, int]:
+    ident = _mapping(value, f"{where}: identity", ("arch", "memsize_bytes", "physicalcpu", "ncpu"))
     _str(ident["arch"], f"{where}: identity.arch")
     memsize = _int(ident["memsize_bytes"], f"{where}: identity.memsize_bytes", 1)
     physical = _int(ident["physicalcpu"], f"{where}: identity.physicalcpu", 1)
     _int(ident["ncpu"], f"{where}: identity.ncpu", physical)
+    return memsize, physical
+
+
+def _bool(value: Any, where: str) -> bool:
+    if not isinstance(value, bool):
+        _fail(where, "true or false", value)
+    return value
+
+
+def validate_linux(doc: dict[str, Any], where: str) -> dict[str, Any]:
+    """A Linux host's expected.yaml (platform: linux): every gate is configured or named under not_adopted."""
+    memsize, _physical = _validate_identity(doc["identity"], where)
+    g = f"{where}: gates"
+    gates = _mapping(doc["gates"], g, (), LINUX_GATES)
+    not_adopted = doc.get("not_adopted") or {}
+    not_adopted = _mapping(not_adopted, f"{where}: not_adopted", (), LINUX_GATES)
+    for gid, reason in not_adopted.items():
+        _str(reason, f"{where}: not_adopted.{gid}", None, "the reason this host does not adopt the gate")
+    both = sorted(set(gates) & set(not_adopted))
+    if both:
+        raise ExpectedError(f"{where}: {', '.join(both)} both configured under gates and named under not_adopted")
+    neither = [gid for gid in LINUX_GATES if gid not in gates and gid not in not_adopted]
+    if neither:
+        raise ExpectedError(f"{where}: configure {', '.join(neither)} under gates, or name them under not_adopted with the reason")
+    doc["not_adopted"] = not_adopted
+    _validate_alias_sign(gates, g)
+    if "G-SEC" in gates:
+        sec = _mapping(gates["G-SEC"], f"{g}.G-SEC", ("ufw_enabled", "root_encrypted"))
+        _bool(sec["ufw_enabled"], f"{g}.G-SEC.ufw_enabled")
+        _bool(sec["root_encrypted"], f"{g}.G-SEC.root_encrypted")
+    if "G-TOOLS" in gates:
+        tools = _mapping(gates["G-TOOLS"], f"{g}.G-TOOLS", ("on_path",), ("kubectl",))
+        _names(tools["on_path"], f"{g}.G-TOOLS.on_path", _TOOL_RE, "tool names")
+        if "kubectl" in tools:
+            _validate_kubectl(tools["kubectl"], f"{g}.G-TOOLS.kubectl")
+    if "G-ENV" in gates:
+        _validate_env(gates["G-ENV"], f"{g}.G-ENV")
+    if "G-NET" in gates:
+        net = _mapping(gates["G-NET"], f"{g}.G-NET", ("interface", "mac", "ipv4"))
+        _str(net["interface"], f"{g}.G-NET.interface", _IFACE_RE, "an interface name")
+        _str(net["mac"], f"{g}.G-NET.mac", _MAC_RE, 'a quoted lower-case MAC such as "08:10:70:45:02:a6"')
+        if net["ipv4"] is not None:
+            _str(net["ipv4"], f"{g}.G-NET.ipv4", _IPV4_RE, "an IPv4 address or null")
+    if "G-MEM" in gates:
+        mem = _mapping(gates["G-MEM"], f"{g}.G-MEM", ("min_available_gib", "max_swap_gib"))
+        avail = _int(mem["min_available_gib"], f"{g}.G-MEM.min_available_gib", 0)
+        _int(mem["max_swap_gib"], f"{g}.G-MEM.max_swap_gib", 0)
+        # R-G1's class on Linux: a floor the machine cannot meet even idle.
+        if avail * GIB > memsize:
+            raise ExpectedError(f"{g}.G-MEM.min_available_gib {avail} exceeds identity.memsize_bytes {memsize} ({_gib(memsize)} GiB): no state of this machine can pass it (regression R-G1's class)")
+    if "G-GPU" in gates:
+        gpu = _mapping(gates["G-GPU"], f"{g}.G-GPU", ("name", "memory_mib", "min_driver_major"))
+        _str(gpu["name"], f"{g}.G-GPU.name", None, "the GPU name nvidia-smi prints")
+        _int(gpu["memory_mib"], f"{g}.G-GPU.memory_mib", 1)
+        _int(gpu["min_driver_major"], f"{g}.G-GPU.min_driver_major", 1)
+    if "G-SVC" in gates:
+        svc = _mapping(gates["G-SVC"], f"{g}.G-SVC", ("units",))
+        _names(svc["units"], f"{g}.G-SVC.units", _UNIT_RE, "systemd unit names with their suffix, such as ollama.service")
+    return doc
+
+
+def validate_expected(data: Any, where: str) -> dict[str, Any]:
+    """Check expected.yaml's shape and consistency; return it with dates normalised to strings."""
+    platform = data.get("platform", "macos") if isinstance(data, dict) else "macos"
+    if platform not in PLATFORMS:
+        _fail(f"{where}: platform", " or ".join(PLATFORMS), platform)
+    if platform == "linux":
+        doc = _mapping(data, where, ("schema", "host", "platform", "identity", "gates"), ("not_adopted",))
+    else:
+        doc = _mapping(data, where, ("schema", "host", "identity", "vm", "gates"), ("platform", "not_adopted"))
+        if doc.get("not_adopted"):
+            _fail(f"{where}: not_adopted", "nothing: a macOS host evaluates every gate", doc["not_adopted"])
+    doc["platform"] = platform
+    if doc["schema"] != SCHEMA_VERSION or isinstance(doc["schema"], bool):
+        _fail(f"{where}: schema", str(SCHEMA_VERSION), doc["schema"])
+    _str(doc["host"], f"{where}: host", _NAME_RE, "a lower-case host name")
+    if platform == "linux":
+        return validate_linux(doc, where)
+    memsize, physical = _validate_identity(doc["identity"], where)
+    doc["not_adopted"] = {}
     vm = _mapping(doc["vm"], f"{where}: vm", ("name", "mem_gib", "vcpus"))
     _str(vm["name"], f"{where}: vm.name", _VM_RE, "a VM name")
     mem_gib = _int(vm["mem_gib"], f"{where}: vm.mem_gib", 1)
@@ -366,22 +515,12 @@ def validate_expected(data: Any, where: str) -> dict[str, Any]:
 
     gates = _mapping(doc["gates"], f"{where}: gates", GATES)
     g = f"{where}: gates"
-    gates["G-ALIAS"] = _mapping(gates["G-ALIAS"], f"{g}.G-ALIAS", ())
-    sign = gates["G-SIGN"] = _mapping(gates["G-SIGN"], f"{g}.G-SIGN", ("integration",))
-    sign["integration"] = _record(sign["integration"], f"{g}.G-SIGN.integration")
+    _validate_alias_sign(gates, g)
     gates["G-SEC"] = _mapping(gates["G-SEC"], f"{g}.G-SEC", ())
     tools = _mapping(gates["G-TOOLS"], f"{g}.G-TOOLS", ("local_bin", "kubectl"))
     _names(tools["local_bin"], f"{g}.G-TOOLS.local_bin", _TOOL_RE, "tool names")
-    kubectl = _mapping(tools["kubectl"], f"{g}.G-TOOLS.kubectl", ("cluster", "max_minor_skew"))
-    if not isinstance(kubectl["cluster"], str):
-        _fail(f"{g}.G-TOOLS.kubectl.cluster", 'a quoted "MAJOR.MINOR" string (an unquoted 1.30 reads as 1.3)', kubectl["cluster"])
-    _str(kubectl["cluster"], f"{g}.G-TOOLS.kubectl.cluster", re.compile(r"\d+\.\d+"), 'a quoted "MAJOR.MINOR" string')
-    _int(kubectl["max_minor_skew"], f"{g}.G-TOOLS.kubectl.max_minor_skew", 0)
-    env = _mapping(gates["G-ENV"], f"{g}.G-ENV", ("conda_envs", "parent_agents_md"))
-    _names(env["conda_envs"], f"{g}.G-ENV.conda_envs", re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*"), "conda env names")
-    agents = _mapping(env["parent_agents_md"], f"{g}.G-ENV.parent_agents_md", ("sha256",))
-    if agents["sha256"] is not None:
-        _str(agents["sha256"], f"{g}.G-ENV.parent_agents_md.sha256", _SHA256_RE, "64 lower-case hex digits or null")
+    _validate_kubectl(tools["kubectl"], f"{g}.G-TOOLS.kubectl")
+    _validate_env(gates["G-ENV"], f"{g}.G-ENV")
     net = _mapping(gates["G-NET"], f"{g}.G-NET", ("interface", "mac", "media", "reserved_ip", "min_mbps", "throughput"))
     _str(net["interface"], f"{g}.G-NET.interface", _IFACE_RE, "an interface name")
     if net["mac"] is not None:
@@ -466,14 +605,18 @@ def parse_probe(raw: bytes | str, source: str) -> dict[str, Any]:
     return doc
 
 
-def run_probe(sections: list[str], tools: list[str], vm: str, root: str) -> tuple[dict[str, Any], str]:
+def run_probe(sections: list[str], tools: list[str], vm: str | None, root: str, units: list[str] | None = None) -> tuple[dict[str, Any], str]:
     probe = os.environ.get("HOST_STATE_PROBE") or str(HERE / "host_state_probe.bash")
     bash = os.environ.get("HOST_STATE_BASH") or "bash"
-    argv = [bash, probe, "--json", "--root", root, "--vm", vm]
+    argv = [bash, probe, "--json", "--root", root]
+    if vm is not None:
+        argv += ["--vm", vm]
     for section in sections:
         argv += ["--section", section]
     for tool in tools:
         argv += ["--tool", tool]
+    for unit in units or []:
+        argv += ["--unit", unit]
     try:
         proc = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, timeout=PROBE_TIMEOUT_SECONDS, check=False)
     except FileNotFoundError:
@@ -895,8 +1038,17 @@ def _parent_agents_md(ctx: Context) -> Condition:
     rec = ctx.probe["env"].get("parent_agents_md")
     if not isinstance(rec, dict) or "exists" not in rec:
         raise DataError("the probe recorded nothing for the parent AGENTS.md")
-    want = ctx.expected["gates"]["G-ENV"]["parent_agents_md"]["sha256"]
+    cfg = ctx.expected["gates"]["G-ENV"]["parent_agents_md"]
     path = tilde(str(rec.get("path")), str(ctx.probe.get("home", "")))
+    if cfg.get("source"):
+        if not rec["exists"]:
+            return Condition("parent-agents-md", "fail", f"{path} is absent, and this host is where it is authored (decision D9)", "restore it from the backups under the Juniper root")
+        text = stdout_of(get_capture(rec, "sha256", "parent AGENTS.md sha256"), "shasum -a 256")
+        digest = text.split()[0].lower() if text.split() else ""
+        if _SHA256_RE.fullmatch(digest) is None:
+            raise DataError(f"shasum -a 256 printed no digest: {first_line(text)!r}")
+        return Condition("parent-agents-md", "pass", f"{path} exists; this host authors it (decision D9), and hosts that copy it record sha256 {digest}")
+    want = cfg["sha256"]
     if not rec["exists"]:
         return Condition("parent-agents-md", "fail", f"{path} is absent", "task E4 (Overtoad): copy yamaguchi's file and record its sha256 here and in HOST.md (decision D9)")
     text = stdout_of(get_capture(rec, "sha256", "parent AGENTS.md sha256"), "shasum -a 256")
@@ -1099,6 +1251,226 @@ def gate_mem(ctx: Context) -> list[Condition]:
     return [evaluate("memory", memory), evaluate("swap", swap), evaluate("docker", docker)]
 
 
+# ---------------------------------------------------------------------------------------------------------
+# Linux gates (platform: linux)
+# ---------------------------------------------------------------------------------------------------------
+def _recorded(cid: str, what: str, have: bool, want: bool, detail: str, fix_on: str, key: str) -> Condition:
+    """A boolean the record pins in either direction: drift either way fails."""
+    state = "on" if have else "off"
+    if have == want:
+        return Condition(cid, "pass", f"{what} is {state}, as recorded ({detail})")
+    if want:
+        return Condition(cid, "fail", f"{what} is off, but the record says on ({detail})", fix_on)
+    return Condition(cid, "fail", f"{what} is on, but the record says off ({detail})", f"record G-SEC.{key}: true once the change is reviewed")
+
+
+def _ufw(ctx: Context) -> Condition:
+    want = ctx.expected["gates"]["G-SEC"]["ufw_enabled"]
+    cap = get_capture(ctx.probe["security"], "ufw", "ufw.conf")
+    fix = "allow what this host serves (ufw allow ...), then sudo ufw enable"
+    if cap is not None and cap.get("found") and cap.get("rc") != 0 and "No such file" in str(cap.get("stderr", "")):
+        return _recorded("firewall", "ufw", False, want, "ufw is not installed", "sudo apt install ufw; " + fix, "ufw_enabled")
+    text = stdout_of(cap, "cat ufw.conf")
+    values = [line.split("=", 1)[1].strip().strip("\"'").lower() for line in text.splitlines() if line.strip().startswith("ENABLED=")]
+    if not values or values[-1] not in ("yes", "no"):
+        raise DataError(f"ufw.conf has no ENABLED=yes or ENABLED=no line: {first_line(text)!r}")
+    # ENABLED is what ufw applies at boot; the live ruleset needs root to read, so the probe does not ask.
+    return _recorded("firewall", "ufw", values[-1] == "yes", want, f"ENABLED={values[-1]} in ufw.conf", fix, "ufw_enabled")
+
+
+def _root_encryption(ctx: Context) -> Condition:
+    want = ctx.expected["gates"]["G-SEC"]["root_encrypted"]
+    sec = ctx.probe["security"]
+    source = first_line(stdout_of(get_capture(sec, "root_source", "findmnt of /"), "findmnt -n -o SOURCE /"))
+    cap = get_capture(sec, "root_stack", "lsblk of the root device")
+    if cap is None:
+        raise DataError(f"findmnt printed {source!r} for /, not a /dev/ path, so the probe could not look up its device stack")
+    rows = [line.strip().lstrip("|`- ").split() for line in stdout_of(cap, "lsblk -s -n -o NAME,TYPE").splitlines() if line.strip()]
+    types = [row[-1] for row in rows if len(row) >= 2]
+    if not types:
+        raise DataError(f"lsblk printed no NAME TYPE rows for {source}")
+    stack = " <- ".join(f"{row[0]} ({row[-1]})" for row in rows if len(row) >= 2)
+    return _recorded("root-encryption", "root filesystem encryption", "crypt" in types, want, stack, "an encrypted root needs a reinstall or an offline LUKS conversion: plan it, it is not a quick fix", "root_encrypted")
+
+
+def gate_sec_linux(ctx: Context) -> list[Condition]:
+    sec = ctx.probe["security"]
+    home = str(ctx.probe.get("home", ""))
+    return [
+        evaluate("firewall", lambda: _ufw(ctx)),
+        evaluate("root-encryption", lambda: _root_encryption(ctx)),
+        evaluate("key-exports", lambda: _key_exports(sec, home)),
+        evaluate("key-modes", lambda: _key_modes(sec, home)),
+    ]
+
+
+def _on_path(ctx: Context) -> Condition:
+    wanted = ctx.expected["gates"]["G-TOOLS"]["on_path"]
+    resolved = ctx.probe["tools"].get("resolved")
+    if not isinstance(resolved, dict):
+        raise DataError("the probe resolved no tools")
+    missing = []
+    for tool in wanted:
+        rec = resolved.get(tool)
+        if not isinstance(rec, dict):
+            raise DataError(f"the probe did not resolve {tool}; run it with --tool {tool}")
+        if not rec.get("path"):
+            missing.append(tool)
+    head = f"{len(wanted) - len(missing)} of {len(wanted)} tools resolve on PATH"
+    if missing:
+        return Condition("on-path", "fail", f"{head}; missing: {', '.join(missing)}", "install each, or drop it from G-TOOLS.on_path once it is no longer needed")
+    return Condition("on-path", "pass", head)
+
+
+def gate_tools_linux(ctx: Context) -> list[Condition]:
+    conditions = [evaluate("on-path", lambda: _on_path(ctx))]
+    if "kubectl" in ctx.expected["gates"]["G-TOOLS"]:
+        conditions.append(evaluate("kubectl", lambda: _kubectl(ctx)))
+    return conditions
+
+
+def parse_ip_addr(text: str) -> dict[str, dict[str, Any]]:
+    """``ip -j addr show`` as {ifname: {"mac", "operstate", "inet": [str]}}."""
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        raise DataError(f"ip -j addr show printed no JSON: {first_line(text)!r}") from None
+    if not isinstance(doc, list):
+        raise DataError("ip -j addr show printed no list of interfaces")
+    interfaces = {}
+    for item in doc:
+        if isinstance(item, dict) and isinstance(item.get("ifname"), str):
+            inet = [a.get("local") for a in item.get("addr_info") or [] if isinstance(a, dict) and a.get("family") == "inet"]
+            interfaces[item["ifname"]] = {"mac": str(item.get("address") or "").lower() or None, "operstate": item.get("operstate"), "inet": [a for a in inet if a]}
+    return interfaces
+
+
+def gate_net_linux(ctx: Context) -> list[Condition]:
+    cfg = ctx.expected["gates"]["G-NET"]
+    name, mac, want = cfg["interface"], cfg["mac"], cfg["ipv4"]
+    try:
+        interfaces = parse_ip_addr(stdout_of(get_capture(ctx.probe["network"], "ip_addr", "ip -j addr show"), "ip -j addr show"))
+    except DataError as exc:
+        return [Condition("link", "error", str(exc)), Condition("address", "error", str(exc))]
+    iface = interfaces.get(name)
+    owner = next((n for n, i in interfaces.items() if i["mac"] == mac), None)
+    if iface is None:
+        moved = f"; {mac} is {owner}: update G-NET.interface" if owner else f"; no interface has {mac}"
+        link = Condition("link", "fail", f"{name} does not exist{moved}", "check the adapter, or update G-NET")
+    elif iface["mac"] != mac:
+        moved = f"; {mac} is {owner}" if owner else f"; no interface has {mac}"
+        link = Condition("link", "fail", f"{name} is {iface['mac']}, not the recorded {mac}{moved}", "update G-NET once the adapter change is reviewed")
+    elif iface["operstate"] != "UP":
+        link = Condition("link", "fail", f"{name} ({mac}) is {iface['operstate']}, not UP", f"bring {name} up (cable, radio, or nmcli device connect {name})")
+    else:
+        link = Condition("link", "pass", f"{name} ({mac}) is UP")
+    if want is None:
+        address = Condition("address", "fail", f"no address is recorded for {name}", "record the address this host keeps (a DHCP reservation) as G-NET.ipv4")
+    else:
+        have = (iface or {}).get("inet") or []
+        if want in have:
+            address = Condition("address", "pass", f"{name} holds {want}")
+        else:
+            address = Condition("address", "fail", f"{name} holds {', '.join(have) or 'no IPv4 address'}, not the recorded {want}", "check the router's DHCP reservation for this MAC")
+    return [link, address]
+
+
+def parse_meminfo(text: str) -> dict[str, int]:
+    """/proc/meminfo's kB counters, in bytes."""
+    values = {}
+    for line in text.splitlines():
+        match = re.fullmatch(r"(\w+):\s+(\d+)\s+kB", line.strip())
+        if match:
+            values[match.group(1)] = int(match.group(2)) * 1024
+    missing = [k for k in ("MemAvailable", "SwapTotal", "SwapFree") if k not in values]
+    if missing:
+        raise DataError(f"/proc/meminfo has no {', '.join(missing)}")
+    return values
+
+
+def gate_mem_linux(ctx: Context) -> list[Condition]:
+    cfg = ctx.expected["gates"]["G-MEM"]
+    try:
+        info = parse_meminfo(stdout_of(get_capture(ctx.probe["memory"], "meminfo", "/proc/meminfo"), "cat /proc/meminfo"))
+    except DataError as exc:
+        return [Condition("memory", "error", str(exc)), Condition("swap", "error", str(exc))]
+    avail_mib = info["MemAvailable"] // MIB
+    floor_mib = cfg["min_available_gib"] * 1024
+    used_mib = math.ceil((info["SwapTotal"] - info["SwapFree"]) / MIB)
+    cap_mib = cfg["max_swap_gib"] * 1024
+    head = f"MemAvailable {avail_mib} MiB against a floor of {floor_mib} MiB ({cfg['min_available_gib']} GiB)"
+    memory = Condition("memory", "pass", head) if avail_mib >= floor_mib else Condition("memory", "fail", head, "stop what is holding memory (a loaded model: ollama stop <model>; idle services), then check again")
+    shead = f"swap used {used_mib} MiB against a cap of {cap_mib} MiB ({cfg['max_swap_gib']} GiB)"
+    swap = Condition("swap", "pass", shead) if used_mib <= cap_mib else Condition("swap", "fail", shead, "once enough memory is free: sudo swapoff -a && sudo swapon -a")
+    return [memory, swap]
+
+
+def gate_gpu(ctx: Context) -> list[Condition]:
+    cfg = ctx.expected["gates"]["G-GPU"]
+    cap = get_capture(ctx.probe["gpu"], "nvidia_smi", "nvidia-smi")
+    if cap is not None and not cap.get("found"):
+        fail = Condition("gpu", "fail", "nvidia-smi not found: no NVIDIA driver", "install the NVIDIA driver (ubuntu-drivers install)")
+        return [fail, Condition("driver", "fail", "nvidia-smi not found", fail.remediation)]
+    try:
+        rows = [[c.strip() for c in line.split(",")] for line in stdout_of(cap, "nvidia-smi --query-gpu").splitlines() if line.strip()]
+        gpus = [(r[0], int(r[1]), r[2]) for r in rows if len(r) >= 3 and r[1].isdigit()]
+        if not gpus:
+            raise DataError("nvidia-smi listed no GPU as name, memory.total, driver_version")
+    except DataError as exc:
+        return [Condition("gpu", "error", str(exc)), Condition("driver", "error", str(exc))]
+    listed = "; ".join(f"{n}, {m} MiB" for n, m, _ in gpus)
+    if any(n == cfg["name"] and m == cfg["memory_mib"] for n, m, _ in gpus):
+        gpu = Condition("gpu", "pass", f"{cfg['name']}, {cfg['memory_mib']} MiB")
+    else:
+        gpu = Condition("gpu", "fail", f"nvidia-smi lists {listed}, not the recorded {cfg['name']}, {cfg['memory_mib']} MiB", "update G-GPU, and re-run the Ollama benchmark (util/ollama/bench_models.py): its model choice assumed the recorded GPU")
+    version = gpus[0][2]
+    major = version.split(".")[0]
+    if not major.isdigit():
+        return [gpu, Condition("driver", "error", f"nvidia-smi printed driver version {version!r}")]
+    floor = cfg["min_driver_major"]
+    if int(major) >= floor:
+        return [gpu, Condition("driver", "pass", f"driver {version} is at least {floor}")]
+    return [gpu, Condition("driver", "fail", f"driver {version} is below {floor}", f"upgrade the NVIDIA driver to {floor} or later")]
+
+
+def gate_svc(ctx: Context) -> list[Condition]:
+    units = ctx.expected["gates"]["G-SVC"]["units"]
+    section = ctx.probe["services"]
+    try:
+        if section.get("units") != units:
+            raise DataError(f"the probe asked systemd about {section.get('units')!r}, not {units!r}")
+        # is-active exits 3 and is-enabled 1 when any unit is not; each prints one line per unit regardless.
+        active = stdout_of(get_capture(section, "active", "systemctl is-active"), "systemctl is-active", (0, 1, 3, 4)).split()
+        enabled = stdout_of(get_capture(section, "enabled", "systemctl is-enabled"), "systemctl is-enabled", (0, 1, 3, 4)).split()
+        if len(active) != len(units) or len(enabled) != len(units):
+            raise DataError(f"systemctl printed {len(active)} is-active and {len(enabled)} is-enabled lines for {len(units)} units")
+    except DataError as exc:
+        return [Condition(unit, "error", str(exc)) for unit in units]
+    conditions = []
+    for unit, act, ena in zip(units, active, enabled):
+        state = f"{act}, {ena}"
+        if act == "active" and ena == "enabled":
+            conditions.append(Condition(unit, "pass", state))
+        elif ena == "not-found":
+            conditions.append(Condition(unit, "fail", f"{unit} is not installed", "install it, or drop it from G-SVC.units"))
+        else:
+            conditions.append(Condition(unit, "fail", state, f"sudo systemctl enable --now {unit}; journalctl -u {unit} if it will not stay up"))
+    return conditions
+
+
+LINUX_GATE_FUNCTIONS: dict[str, Callable[[Context], list[Condition]]] = {
+    "G-ALIAS": gate_alias,
+    "G-SIGN": gate_sign,
+    "G-SEC": gate_sec_linux,
+    "G-TOOLS": gate_tools_linux,
+    "G-ENV": gate_env,
+    "G-NET": gate_net_linux,
+    "G-MEM": gate_mem_linux,
+    "G-GPU": gate_gpu,
+    "G-SVC": gate_svc,
+}
+
+
 GATE_FUNCTIONS: dict[str, Callable[[Context], list[Condition]]] = {
     "G-ALIAS": gate_alias,
     "G-SIGN": gate_sign,
@@ -1113,23 +1485,54 @@ GATE_FUNCTIONS: dict[str, Callable[[Context], list[Condition]]] = {
 # ---------------------------------------------------------------------------------------------------------
 # Identity
 # ---------------------------------------------------------------------------------------------------------
+def _linux_identity(hw: dict[str, Any]) -> dict[str, Any]:
+    """arch from uname -m, memsize_bytes from lsmem's total online memory, physicalcpu as distinct
+    (core, socket) pairs in lscpu -p, ncpu from nproc --all."""
+    measured: dict[str, Any] = {"arch": first_line(stdout_of(get_capture(hw, "arch", "uname -m"), "uname -m"))}
+    text = stdout_of(get_capture(hw, "memsize", "lsmem"), "lsmem -b --summary=only")
+    match = re.search(r"^Total online memory:\s+(\d+)\s*$", text, re.M)
+    if match is None:
+        raise DataError(f"lsmem -b --summary=only printed no 'Total online memory' in bytes: {first_line(text)!r}")
+    measured["memsize_bytes"] = int(match.group(1))
+    pairs = {line.strip() for line in stdout_of(get_capture(hw, "cores", "lscpu -p"), "lscpu -p=CORE,SOCKET").splitlines() if line.strip() and not line.startswith("#")}
+    if not pairs:
+        raise DataError("lscpu -p=CORE,SOCKET listed no CPUs")
+    measured["physicalcpu"] = len(pairs)
+    text = first_line(stdout_of(get_capture(hw, "ncpu", "nproc"), "nproc --all"))
+    if not text.isdigit():
+        raise DataError(f"nproc --all printed {text!r}")
+    measured["ncpu"] = int(text)
+    return measured
+
+
+def _macos_identity(hw: dict[str, Any]) -> dict[str, Any]:
+    measured: dict[str, Any] = {"arch": first_line(stdout_of(get_capture(hw, "arch", "uname -m"), "uname -m"))}
+    for key, cap_key in (("memsize_bytes", "memsize"), ("physicalcpu", "physicalcpu"), ("ncpu", "ncpu")):
+        text = first_line(stdout_of(get_capture(hw, cap_key, f"sysctl hw.{cap_key}"), f"sysctl -n hw.{cap_key}"))
+        if not text.isdigit():
+            raise DataError(f"sysctl -n hw.{cap_key} printed {text!r}")
+        measured[key] = int(text)
+    return measured
+
+
 def check_identity(probe: dict[str, Any], expected: dict[str, Any], source: str) -> str:
     hw = probe["hardware"]
     want = expected["identity"]
     measured: dict[str, Any] = {}
     try:
-        measured["arch"] = first_line(stdout_of(get_capture(hw, "arch", "uname -m"), "uname -m"))
-        for key, cap_key in (("memsize_bytes", "memsize"), ("physicalcpu", "physicalcpu"), ("ncpu", "ncpu")):
-            text = first_line(stdout_of(get_capture(hw, cap_key, f"sysctl hw.{cap_key}"), f"sysctl -n hw.{cap_key}"))
-            if not text.isdigit():
-                raise DataError(f"sysctl -n hw.{cap_key} printed {text!r}")
-            measured[key] = int(text)
+        if expected["platform"] == "linux":
+            if probe.get("kernel") != "Linux":
+                raise DataError(f"the probe ran on kernel {probe.get('kernel')!r}, and this expected.yaml is for Linux")
+            measured = _linux_identity(hw)
+        else:
+            measured = _macos_identity(hw)
     except DataError as exc:
         raise IdentityError(f"cannot establish this host's identity from {source}: {exc}") from None
     wrong = [f"{key} {measured[key]!r}, expected {want[key]!r}" for key in ("arch", "memsize_bytes", "physicalcpu", "ncpu") if measured[key] != want[key]]
     if wrong:
         raise IdentityError(f"{source} describes another machine than {expected['host']}'s expected.yaml: {'; '.join(wrong)}")
-    return f"{measured['arch']}, {measured['physicalcpu']} cores / {measured['ncpu']} threads, hw.memsize {measured['memsize_bytes']} ({_gib(measured['memsize_bytes'])} GiB)"
+    memory = "online memory" if expected["platform"] == "linux" else "hw.memsize"
+    return f"{measured['arch']}, {measured['physicalcpu']} cores / {measured['ncpu']} threads, {memory} {measured['memsize_bytes']} ({_gib(measured['memsize_bytes'])} GiB)"
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -1139,12 +1542,12 @@ def normalise_gate(value: str) -> str:
     name = value.strip().upper()
     if not name.startswith("G-"):
         name = "G-" + name
-    if name in GATES:
+    if name in GATES or name in LINUX_GATES:
         return name
     for gid, where in NOT_EVALUATED:
         if name == gid:
             raise UsageError(f"{gid} is not evaluated here: {where}")
-    raise UsageError(f"unknown gate {value!r}; known: {', '.join(GATES)}")
+    raise UsageError(f"unknown gate {value!r}; known: {', '.join(LINUX_GATES)} (G-GPU and G-SVC on Linux only)")
 
 
 def build_parser() -> _Parser:
@@ -1210,6 +1613,11 @@ def emit(result: dict[str, Any], gates: list[GateResult], as_json: bool) -> None
             if cond.status != "pass" and cond.remediation:
                 line += f" -- fix: {cond.remediation}"
             print(line)
+    if result["not_adopted"]:
+        print()
+        print("not adopted by this host:")
+        for item in result["not_adopted"]:
+            print(f"  {item['id']:<8} {item['reason']}")
     if result["not_evaluated"]:
         print()
         print("not evaluated here:")
@@ -1222,10 +1630,7 @@ def emit(result: dict[str, Any], gates: list[GateResult], as_json: bool) -> None
 def main(argv: list[str] | None = None) -> int:
     try:
         args = build_parser().parse_args(argv)
-        selected = list(GATES)
-        if args.section:
-            wanted = {normalise_gate(v) for v in args.section}
-            selected = [g for g in GATES if g in wanted]
+        wanted = {normalise_gate(v) for v in args.section} if args.section else None
         if args.host is not None and _NAME_RE.fullmatch(args.host) is None:
             raise UsageError(f"not a host name: {args.host!r} (lower-case letters, digits and '-')")
     except UsageError as exc:
@@ -1241,11 +1646,21 @@ def main(argv: list[str] | None = None) -> int:
         expected = load_expected(expected_path)
         if (args.expected is None or args.host is not None) and expected["host"] != host:
             raise ExpectedError(f"{display(expected_path)} describes host {expected['host']!r}, not {host!r}")
+        linux = expected["platform"] == "linux"
+        gate_ids = [g for g in LINUX_GATES if g in expected["gates"]] if linux else list(GATES)
+        if wanted is not None:
+            other = sorted(wanted - set(gate_ids))
+            for gid in other:
+                if gid in expected["not_adopted"]:
+                    raise ExpectedError(f"{gid} is not adopted by {expected['host']}: {expected['not_adopted'][gid]}")
+                raise ExpectedError(f"{gid} is not a gate of a {expected['platform']} host")
+        selected = [g for g in gate_ids if wanted is None or g in wanted]
     except ExpectedError as exc:
         return startup_error(str(exc))
     host = expected["host"]
 
-    sections = ["hardware"] + [s for s in PROBE_SECTIONS if any(s in GATE_SECTIONS[g] for g in selected)]
+    order = LINUX_PROBE_SECTIONS if linux else PROBE_SECTIONS
+    sections = ["hardware"] + [s for s in order if s != "hardware" and any(s in GATE_SECTIONS[g] for g in selected)]
     root = os.path.abspath(os.path.expanduser(args.root or os.environ.get("JUNIPER_ROOT") or os.path.join("~", "Development", "python", "Juniper")))
     try:
         if args.probe_json:
@@ -1257,8 +1672,9 @@ def main(argv: list[str] | None = None) -> int:
             probe = parse_probe(raw, source)
             probe_path = str(Path(args.probe_json).resolve())
         else:
-            tools = expected["gates"]["G-TOOLS"]["local_bin"] if "G-TOOLS" in selected else []
-            probe, probe_path = run_probe(sections, tools, expected["vm"]["name"], root)
+            tools = expected["gates"]["G-TOOLS"]["on_path" if linux else "local_bin"] if "G-TOOLS" in selected else []
+            units = expected["gates"]["G-SVC"]["units"] if "G-SVC" in selected else []
+            probe, probe_path = run_probe(sections, tools, None if linux else expected["vm"]["name"], root, units)
             source = "the probe's output"
         require_sections(probe, sections, source)
         identity = check_identity(probe, expected, source)
@@ -1266,17 +1682,20 @@ def main(argv: list[str] | None = None) -> int:
         return startup_error(str(exc))
 
     ctx = Context(host=host, expected=expected, record_base=record_base(expected_path), probe=probe)
-    gates = [GateResult(gid, GATE_FUNCTIONS[gid](ctx)) for gid in selected]
+    functions = LINUX_GATE_FUNCTIONS if linux else GATE_FUNCTIONS
+    gates = [GateResult(gid, functions[gid](ctx)) for gid in selected]
     code = exit_code(gates, args.check)
     result = {
         "schema": SCHEMA_VERSION,
         "mode": "check" if args.check else "report",
         "host": host,
+        "platform": expected["platform"],
         "expected": str(expected_path.resolve()),
         "probe": {"source": "file" if args.probe_json else "run", "path": probe_path, "collected_at": str(probe.get("collected_at")), "node": str(probe.get("node"))},
         "identity": identity,
         "gates": [g.as_json() for g in gates],
         "not_evaluated": [] if args.section else [{"id": gid, "where": where} for gid, where in NOT_EVALUATED],
+        "not_adopted": [] if args.section else [{"id": gid, "reason": reason} for gid, reason in expected["not_adopted"].items()],
         "readiness": {"passed": sum(g.status == "pass" for g in gates), "evaluated": len(gates)},
         "ok": code == 0,
         "exit_code": code,
