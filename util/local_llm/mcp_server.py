@@ -140,8 +140,10 @@ def log_call(row: dict) -> None:
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with log_file.open("a") as fh:
             fh.write(json.dumps(row) + "\n")
-    except OSError:
-        pass
+    except OSError as exc:
+        # A failed log write must not fail the tool call. Report it on stderr, which MCP clients
+        # keep as the server's log; stdout carries the protocol.
+        print(f"{SERVER_NAME}: cannot write {log_file}: {exc}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------------------------- tools
