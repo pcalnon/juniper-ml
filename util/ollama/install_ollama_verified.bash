@@ -19,10 +19,12 @@
 # Usage:
 #   bash util/ollama/install_ollama_verified.bash [--version X.Y.Z] [--download-only | --dry-run]
 #   bash util/ollama/install_ollama_verified.bash --uninstall [--dry-run]
+#   bash util/ollama/install_ollama_verified.bash --config-only [--dry-run]
 #
 #   --download-only  download and verify into the primary checkout's tmp/ollama/<version>/; no sudo
 #   --dry-run        verify, then print each privileged command instead of running it
 #   --uninstall      stop and remove the service, binary, libraries, user and models
+#   --config-only    rewrite the unit and its drop-in and restart the service; touch nothing else
 #
 # Run it from a terminal: the privileged steps call sudo, which asks for a password.
 # Downloads live under the primary checkout's tmp/ (never the system temp dir; AGENTS.md).
@@ -46,6 +48,7 @@ while [ $# -gt 0 ]; do
         --version) OLLAMA_VERSION="${2:?--version needs a value}"; shift 2 ;;
         --download-only) MODE="download"; shift ;;
         --uninstall) MODE="uninstall"; shift ;;
+        --config-only) MODE="config"; shift ;;
         --dry-run) DRY_RUN=1; shift ;;
         -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
         *) die "unknown argument: $1" ;;
@@ -90,8 +93,55 @@ uninstall() {
     say "Uninstall complete"
 }
 
+write_config() {
+    say "Writing ${UNIT} and ${DROPIN}"
+    priv_write "$UNIT" <<EOF
+[Unit]
+Description=Ollama Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=${PREFIX}/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+Environment="PATH=${PREFIX}/bin:/usr/bin:/bin"
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    priv install -o0 -g0 -m755 -d "$DROPIN_DIR"
+    priv_write "$DROPIN" <<EOF
+# Juniper settings for Ollama. Plan: juniper-ml notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md §3.3
+[Service]
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=${OLLAMA_HOME}
+Environment="OLLAMA_HOST=127.0.0.1:11434"
+Environment="OLLAMA_MAX_LOADED_MODELS=1"
+Environment="OLLAMA_NUM_PARALLEL=1"
+# Flash attention and an 8-bit KV cache roughly halve the cache, so an 8B model at 8k-16k context
+# stays on the 8 GiB GPU; at the defaults qwen3:8b spilled to the CPU even at 8k (plan §5).
+Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
+EOF
+
+    priv systemctl daemon-reload
+    priv systemctl enable ollama
+    priv systemctl restart ollama
+}
+
 if [ "$MODE" = "uninstall" ]; then
     uninstall
+    exit 0
+fi
+if [ "$MODE" = "config" ]; then
+    write_config
+    say "Rewrote ${UNIT} and ${DROPIN}; service restarted"
     exit 0
 fi
 
@@ -172,39 +222,5 @@ invoking_user="${SUDO_USER:-$(id -un)}"
 say "Adding ${invoking_user} to group ollama (takes effect at next login)"
 priv usermod -a -G ollama "$invoking_user"
 
-say "Writing ${UNIT} and ${DROPIN}"
-priv_write "$UNIT" <<EOF
-[Unit]
-Description=Ollama Service
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-ExecStart=${PREFIX}/bin/ollama serve
-User=ollama
-Group=ollama
-Restart=always
-RestartSec=3
-Environment="PATH=${PREFIX}/bin:/usr/bin:/bin"
-
-[Install]
-WantedBy=multi-user.target
-EOF
-priv install -o0 -g0 -m755 -d "$DROPIN_DIR"
-priv_write "$DROPIN" <<EOF
-# Juniper settings for Ollama. Plan: juniper-ml notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md §3.3
-[Service]
-NoNewPrivileges=true
-ProtectSystem=strict
-ProtectHome=true
-PrivateTmp=true
-ReadWritePaths=${OLLAMA_HOME}
-Environment="OLLAMA_HOST=127.0.0.1:11434"
-Environment="OLLAMA_MAX_LOADED_MODELS=1"
-Environment="OLLAMA_NUM_PARALLEL=1"
-EOF
-
-priv systemctl daemon-reload
-priv systemctl enable ollama
-priv systemctl restart ollama
+write_config
 say "Installed Ollama v${OLLAMA_VERSION}; API at http://127.0.0.1:11434. Verify with util/ollama/verify_ollama.bash"
