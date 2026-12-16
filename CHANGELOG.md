@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator agent design**: `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`
+  (draft for the Overtoad's review). A control plane in code (SQLite state, five-dimension triage, tiers from local Ollama models to
+  Opus and Fable), compiled context packs because the AGENTS.md chain does not fit a local model's 32k window, shadow-mode
+  certification before any local work on a live repository, and phases O0 to O7. It replaces §7 of the Ollama plan.
+
 - **Host-state gates on Linux; yamaguchi's `conf/hosts/yamaguchi/expected.yaml`**
   `util/host_state_probe.bash` picks its sections by `uname -s`. On Linux it collects lscpu, lsmem, `/proc/meminfo`,
   `ip -j addr show`, ufw.conf, the root filesystem's device stack, `nvidia-smi` and `systemctl is-active` / `is-enabled`
@@ -21,7 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `util/ollama/check_host_record.py` compares the live host with the record: the GPU, the Ollama version, the service's whole
   environment, `ProtectSystem`, every model by digest, the role aliases, and the `juniper-local-llm` MCP server's installed copy
   and registrations. Exit 1 on drift, 2 for an invalid record or another machine. Tests: `tests/test_ollama_host_record.py`.
-  It is not an `expected.yaml`, because `util/host_state_probe.bash` and `util/host_state_check.py` are macOS-only.
 
 - **Local LLM routing, phases 4 to 6: model benchmark, task triage, and an MCP server for Claude Code, Amp and Cursor**
   (`notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` §5 and §6).
