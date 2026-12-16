@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Local LLM hosting with Ollama on yamaguchi, phases 0 to 3** (the Overtoad's rulings of 2026-12-15).
+  `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` reviews the official
+  installer (`resources/install_ollama.bash`), records the host's hardware, and plans model selection, task triage,
+  routing to local models from Claude Code, Amp and Cursor, and an orchestrator agent.
+  `util/ollama/install_ollama_verified.bash` performs the installer's Linux steps from a GitHub release verified
+  against its `sha256sum.txt`, refuses archive members outside `bin/` and `lib/ollama/` and links out of the tree,
+  writes a unit with a fixed `PATH` instead of the invoking shell's, and adds a sandboxing drop-in bound to
+  localhost; it has `--download-only`, `--dry-run` and `--uninstall`. `util/ollama/verify_ollama.bash` checks the
+  install (`--smoke` adds a GPU model run and an Anthropic-API tool request). Ollama v0.40.22 is installed on
+  yamaguchi and passes every check.
 - **Operator documentation from eleven Cursor flood-4 docs pull requests, every sentence re-derived against `main`**
   (juniper-ml#2794, #2796, #2833, #2837, #2839, #2844, #2848, #2856, #2857, #2859 and #2876, with #2849's text as
   #2844 carried it; the Overtoad's ruling S22-Q1). `docs/REFERENCE.md` 0.6.109 gains "A juniper-ci-tools pin the
