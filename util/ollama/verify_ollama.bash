@@ -58,6 +58,11 @@ binary_version() { local out; out="$(ollama --version 2>/dev/null)"; grep -q "${
 service_active() { [ "$(systemctl is-active ollama 2>/dev/null)" = "active" ]; }
 service_path() { local out; out="$(systemctl show ollama -p Environment 2>/dev/null)"; grep -Eq 'PATH=/usr/local/bin:/usr/bin:/bin( |$)' <<<"$out"; }
 hardening() { [ "$(systemctl show ollama -p ProtectSystem --value 2>/dev/null)" = "strict" ]; }
+tuned_kv() {
+    local out
+    out="$(systemctl show ollama -p Environment 2>/dev/null)"
+    grep -q 'OLLAMA_FLASH_ATTENTION=1' <<<"$out" && grep -q 'OLLAMA_KV_CACHE_TYPE=q8_0' <<<"$out"
+}
 localhost_only() {
     local listeners
     listeners="$(ss -ltnH 'sport = :11434' 2>/dev/null | awk '{print $4}')"
@@ -70,6 +75,7 @@ check "binary reports v${EXPECTED_VERSION}" binary_version
 check "ollama.service is active" service_active
 check "unit PATH is the fixed three entries" service_path
 check "hardening drop-in applied (ProtectSystem=strict)" hardening
+check "flash attention and 8-bit KV cache set (--config-only)" tuned_kv
 check "listens on 127.0.0.1:11434 only" localhost_only
 check "API /api/version answers v${EXPECTED_VERSION}" api_version
 check "service log shows the CUDA GPU (journal access needs group adm or systemd-journal)" gpu_detected
