@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator agent design**: `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`
+  (draft for the Overtoad's review). A control plane in code (SQLite state, five-dimension triage, tiers from local Ollama models to
+  Opus and Fable), compiled context packs because the AGENTS.md chain does not fit a local model's 32k window, shadow-mode
+  certification before any local work on a live repository, and phases O0 to O7. It replaces §7 of the Ollama plan.
+
 - **yamaguchi's host record, `conf/hosts/yamaguchi/ollama.yaml`, and its checker**
   `util/ollama/check_host_record.py` compares the live host with the record: the GPU, the Ollama version, the service's whole
   environment, `ProtectSystem`, every model by digest, the role aliases, and the `juniper-local-llm` MCP server's installed copy

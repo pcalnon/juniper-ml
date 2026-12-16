@@ -274,14 +274,9 @@ A triage step classifies each task before dispatch: `util/local_llm/triage.py`, 
 
 The local agent never receives push, merge, release or signing permissions. Signing is a hazard in its own right: an unsigned commit makes a branch permanently unmergeable, and route C's agent must stop and hand back on a signing failure exactly as the AGENTS.md hazard requires, never retry with `--no-gpg-sign`.
 
-## 7. Phase 7: an orchestrator agent, added only if routes B and C prove it is needed
+## 7. Phase 7: an orchestrator agent
 
-The request anticipates an orchestration agent that tracks overall progress and coordinates the other agents. The plan adds one, but only after routes B and C produce real traffic, because with route B alone the cloud session already is the orchestrator.
-
-- **Role**: `.claude/agents/orchestrator.md`. It reads a work-arc ledger, triages each pending task (§6.3), dispatches L2 work to `task-executor` and L1 work to the local route, reviews returned diffs, escalates failures, and updates the ledger.
-- **State on disk, not in context**: the ledger is a file (`notes/` for a durable arc, `tmp/` for a short one), so it survives the mandatory thread handoff (AGENTS.md § Thread Handoff) without loss.
-- **Boundaries with existing agents**: `planner` still writes plans, `task-executor` still lands code through PRs, `fleet-supervisor` still triages third-party PR batches read-only. The orchestrator dispatches and reviews; it does not write code itself and never merges.
-- **Gate to build it**: route B or C is used on at least 20 tasks with a recorded escalation rate, and the Overtoad still finds manual coordination the bottleneck.
+Replaced on 2026-12-16 by `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`, at the Overtoad's direction. This section's gate (20 recorded route-B tasks) could not be met: the call log held 1 call that day. The new plan gates local work on shadow-mode certification instead, and keeps this plan's hard exclusions, its no-push, no-merge, no-sign rule for local models, and its roles named by alias.
 
 ## 8. Phase 8: update tooling, agents and documentation to match
 
