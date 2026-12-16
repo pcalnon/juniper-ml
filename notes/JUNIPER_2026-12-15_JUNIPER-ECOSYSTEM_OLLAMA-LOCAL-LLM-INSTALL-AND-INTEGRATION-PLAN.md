@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-12-15
 - **Version**: 0.1.0
-- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done (§4.1; juniper-ml#2974). Phase 4 has a baseline at the server's default settings (§5.5); the tuned rerun waits on one `sudo` command. Route B of Phase 6 is built and registered with Claude Code, Amp and Cursor (§6.2).
+- **Status**: Approved by the Overtoad on 2026-12-15 (rulings in §11). Phases 0 to 3 are done (§4.1; juniper-ml#2974). Phase 4 is done: baseline (§5.5) and tuned (§5.6) results, with `qwen2.5-coder:7b` as the drafting model. Route B of Phase 6 is built and registered with Claude Code, Amp and Cursor (§6.2; juniper-ml#2975); route C stays parked. Applying the tuned settings to the system service waits on one `sudo` command (§5.6).
 
 Install Ollama on yamaguchi with a checksum-verified, hardened version of the official installer's steps, then measure which coding models this machine can actually serve, then route simple Juniper tasks to the local model through a triage step, escalating everything else to the cloud model. The goal is to stop spending cloud-model limits on mechanical work, without letting a weaker model touch anything the repo's hazard list protects.
 
@@ -216,7 +216,22 @@ What the baseline shows:
 - **The MoE models hold their speed as context grows**: `gpt-oss:20b` generates 16.2 tok/s at 8k and 15.0 at 32k and `qwen3-coder:30b` 19.2 and 15.3, while the dense 7B falls from 71 to 4. Only about 3B parameters are read per token, so a long context costs them little.
 - The failures are real bugs, not grader noise: for example `qwen2.5-coder:7b`'s semver pattern needs two digits after `rc.`, and its `retry` re-raises an unbound name.
 
-**Next: rerun all four with flash attention and an 8-bit KV cache** (`install_ollama_verified.bash --config-only`, which needs the Overtoad's `sudo`). Halving the cache should keep the 8B models on the GPU at 8k to 16k, and give the split MoE models more GPU room. Model roles are chosen from that rerun, not from this baseline. Until then `juniper-local-fast` points at `qwen2.5-coder:7b`, the one model that already meets the one-shot bar.
+### 5.6 Tuned results and the model roles (2026-12-16)
+
+All four models were rerun with flash attention and an 8-bit KV cache, on a temporary user-level server (`127.0.0.1:11435`, reading the system server's model store) because changing the system unit needs `sudo`. Rows and a summary: `reports/ollama-bench/2026-12-16-fa-q8/`.
+
+| Model | Gen tok/s at 8k / 16k / 32k | TTFT at ~20k | Tool validity | Tasks passed | One-shot bar | Agentic bar |
+| --- | --- | --- | --- | --- | --- | --- |
+| `qwen2.5-coder:7b` | 64.7 / 53.9 / 40.8 (all on GPU) | 11.9 s | 0 of 50 | 9 of 12 | **pass** | miss |
+| `qwen3:8b` | 53.8 / 14.2 / 5.4 | 20.3 s | 50 of 50 | 7 of 12 | miss (tasks) | miss (tasks) |
+| `gpt-oss:20b` | 18.4 / 17.5 / 15.9 | 39.4 s | 43 of 50 | **12 of 12** | miss (speed) | miss |
+| `qwen3-coder:30b` | 15.8 / 16.8 / 13.8 | 75.1 s | 33 of 50 | 10 of 12 | miss (speed) | miss |
+
+- **The tuning fixes the dense models.** `qwen2.5-coder:7b` now stays on the GPU at 32k and generates 40.8 tok/s there, against 4.2 at the defaults. `qwen3:8b` goes from 11.3 to 53.8 tok/s at 8k, though it still spills past 8k.
+- **It barely moves the MoE models**, whose speed is set by the experts read from RAM: `gpt-oss:20b` gains 2 tok/s and 5 s of prefill; `qwen3-coder:30b`'s changes are within run-to-run noise.
+- **Roles.** `juniper-local-fast` stays on `qwen2.5-coder:7b`, the only model that meets the one-shot bar. Route B sends plain chat requests, never tool calls, so its tool-call weakness does not matter there. `gpt-oss:20b` is the quality choice (12 of 12) at about 18 tok/s, a candidate for a second alias, `juniper-local-quality`, if drafts from the 7B prove too weak in use.
+- **Route C stays parked**: no model meets the agentic bar. `qwen3:8b` comes closest, failing only on tasks (7 of 12) and on its spill past 8k; a run with thinking on is the one experiment left that could change that.
+- **Apply the tuning to the system service**: `bash util/ollama/install_ollama_verified.bash --config-only` (needs the Overtoad's `sudo`). Until then the service runs the defaults, under which `qwen2.5-coder:7b` still stays on the GPU up to the 16k context route B uses (66 tok/s at 16k in §5.5).
 
 ## 6. Phase 5 and Phase 6: host the chosen models, then route simple work to them
 
@@ -239,7 +254,9 @@ What the baseline shows:
 Its calls are logged to `~/.local/state/juniper/local_llm/calls.jsonl` rather than under `logs/`, because the installed copy belongs to no checkout. Operator detail: `docs/REFERENCE.md` § Local Models (Ollama).
 
 Route B is an MCP server because all three harnesses the Overtoad named (§11, ruling 4) load MCP servers: Claude Code, Amp and Cursor. It is the one route that serves all three without per-tool work.
-Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp is unchecked. **Cursor cannot**: it sends every custom-model request through its own servers to build the prompt, so a base URL of `127.0.0.1` never reaches this machine (Cursor staff on forum.cursor.com, 2026-01 to 2026-05; ngrok's Cursor guide). The only workaround is a public tunnel in front of Ollama, which would expose the GPU to the internet, and Cursor's Tab completion never uses a custom model anyway. So route B is Cursor's only safe route: an MCP server runs on the local machine, so Cursor's agent can call it like any other tool. Their ease-of-use work is Phase 8.
+Route C and route A depend on each tool letting you point its own model at a local endpoint: Claude Code does (the two environment variables above); Amp is unchecked.
+**Cursor cannot**: it sends every custom-model request through its own servers to build the prompt, so a base URL of `127.0.0.1` never reaches this machine (Cursor staff on forum.cursor.com, 2026-01 to 2026-05; ngrok's Cursor guide).
+The only workaround is a public tunnel in front of Ollama, which would expose the GPU to the internet, and Cursor's Tab completion never uses a custom model anyway. So route B is Cursor's only safe route: an MCP server runs on the local machine, so Cursor's agent can call it like any other tool. Their ease-of-use work is Phase 8.
 
 Why route B comes first: Claude Code's base URL is set per process, so a subagent inside a cloud session cannot be pointed at Ollama on its own (to verify against the current Claude Code docs before building). Local work therefore runs either as a tool call (B) or in a separate process (C). B saves cloud tokens on the bulky, mechanical outputs without giving a weaker model any authority. C saves more, but only pays off if the measured agentic numbers hold.
 

@@ -12,8 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Local LLM routing, phases 4 to 6: model benchmark, task triage, and an MCP server for Claude Code, Amp and Cursor**
   (`notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` §5 and §6).
   `util/ollama/bench_models.py` measures models against the plan's approved thresholds (speed by context size and GPU
-  share, agentic prefill, Anthropic-API tool-call validity, 12 mechanically graded coding tasks); its first results are
-  under `reports/ollama-bench/2026-12-16/`. `util/local_llm/triage.py` sorts tasks into local draft, local session with
+  share, agentic prefill, Anthropic-API tool-call validity, 12 mechanically graded coding tasks); its results are under
+  `reports/ollama-bench/2026-12-16/` (default settings) and `reports/ollama-bench/2026-12-16-fa-q8/` (flash attention and
+  an 8-bit KV cache, which keep `qwen2.5-coder:7b` on the GPU to 32k). `util/local_llm/triage.py` sorts tasks into local draft, local session with
   cloud review, or cloud, with the AGENTS.md hazards as hard exclusions. `util/local_llm/mcp_server.py` (stdlib only)
   gives any MCP client `local_llm_draft`, `local_llm_triage` and `local_llm_status`; it refuses hazards, an unreachable
   server and a busy GPU, and logs each call to `~/.local/state/juniper/local_llm/calls.jsonl`.
