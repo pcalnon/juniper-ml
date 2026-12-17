@@ -5,7 +5,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phase O1)
+Status:      permanent utility (phases O1 and O2)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.2, §9 row O1);
              conf/orchestrator/; tests/test_orchestrator.py
 
@@ -15,6 +15,8 @@ Usage:
   python3 util/orchestrator/cli.py task add ARC --title T [--description D] [--file F ...] [--repo R ...]
                                    [--category C] [--check CMD] [--raise DIM=N:REASON ...] [--after SEQ ...]
   python3 util/orchestrator/cli.py task triage ARC [--seq N ...] [--all]
+  python3 util/orchestrator/cli.py attempt ARC SEQ --model M [--base REV] [--memory-dir D] [--keep]
+  python3 util/orchestrator/cli.py probe ARC SEQ [--model M ...] [--base REV] [--memory-dir D] [--keep]
   python3 util/orchestrator/cli.py status [--arc ARC] [--json]
 
 Global options --db PATH (default $JUNIPER_ORCH_DB or ~/.local/state/juniper/orchestrator/state.db) and
@@ -25,7 +27,11 @@ model-proposed) list of tasks; each task names its files, repositories, category
 the earlier tasks it waits for. `task triage` scores tasks still untriaged (or --all again, after a config
 change); every result keeps its reasons and the config hash it was made under.
 
-Exit status: 0 on success; 2 on an invalid config, decomposition or argument, or an unknown arc.
+`attempt` runs one local model on a task in a sandbox from REV and judges it with gates P3 to P7; `probe` runs
+two or three models in turn and records a difficulty estimate (gates.yaml's probe caps and default models). Both
+refuse a task that triage put under a hard exclusion. Nothing either does is pushed.
+
+Exit status: 0 on success (`attempt`: the attempt passed its gates; 1 when it did not); 2 on an invalid config, decomposition or argument, or an unknown arc.
 """
 
 from __future__ import annotations
@@ -42,11 +48,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import yaml  # noqa: E402
 
-from orchestrator import config, db  # noqa: E402
+from orchestrator import config, db, gates, local_attempt, probe  # noqa: E402
 from orchestrator.config import DIMENSIONS  # noqa: E402
 from orchestrator.triage import triage, triage_arc  # noqa: E402
 
-TASK_KEYS = {"title", "description", "files", "repos", "category", "check", "raises", "after"}
+TASK_KEYS = {"title", "description", "files", "repos", "category", "check", "raises", "after", "gates"}
 SHORT = {"size": "S", "complexity": "X", "criticality": "C", "difficulty": "D", "creativity": "K"}
 
 
@@ -124,6 +130,10 @@ def load_decomposition(path: Path) -> list[dict]:
         if any(not isinstance(n, int) or not 1 <= n < i for n in item.get("after", [])):
             raise UsageError(f"{where}: after must name earlier tasks by number (1 to {i - 1})")
         check_raises(item.get("raises", {}), where)
+        try:
+            gates.check_spec(item.get("gates", {}), where)
+        except ValueError as exc:
+            raise UsageError(str(exc)) from exc
     return items
 
 
@@ -133,7 +143,9 @@ def cmd_arc_decompose(conn, cfg, args) -> int:
         raise UsageError(f"arc {arc['slug']} already has tasks; add more with `task add`")
     items = load_decomposition(Path(args.file))
     for item in items:
-        db.add_task(conn, arc["id"], item["title"].strip(), item.get("description", ""), item.get("repos", []), item.get("files", []), item.get("category"), item.get("check"), item.get("raises", {}), item.get("after", []))
+        task_id = db.add_task(conn, arc["id"], item["title"].strip(), item.get("description", ""), item.get("repos", []), item.get("files", []), item.get("category"), item.get("check"), item.get("raises", {}), item.get("after", []))
+        if item.get("gates"):
+            db.set_task_gates(conn, task_id, item["gates"])
     print(f"arc {arc['slug']}: {len(items)} task(s) added; run `task triage {arc['slug']}`")
     return 0
 
@@ -165,6 +177,56 @@ def cmd_task_triage(conn, cfg, args) -> int:
         db.record_triage(conn, row["id"], result)
         print(f"#{row['seq']} {row['title']}: {describe(result)}")
     print(f"arc {arc['slug']}: {len(rows)} task(s) triaged")
+    return 0
+
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def get_task(conn, arc, seq: int):
+    row = conn.execute("SELECT * FROM tasks WHERE arc_id = ? AND seq = ?", (arc["id"], seq)).fetchone()
+    if row is None:
+        raise UsageError(f"arc {arc['slug']} has no task {seq}")
+    return row
+
+
+def attempt_kw(args) -> dict:
+    primary = local_attempt.sandbox.primary_checkout(REPO)
+    memory = Path(args.memory_dir) if args.memory_dir else Path.home() / ".claude" / "projects" / str(primary).replace("/", "-") / "memory"
+    return {"repo": REPO, "juniper": primary.parent, "base": args.base, "memory_dir": memory, "keep": args.keep}
+
+
+def print_attempt(r: dict) -> None:
+    print(f"attempt {r['attempt_id']} {r['model']}: {r['state']}" + (f" ({r.get('model_seconds')} s in the model)" if r.get("model_seconds") is not None else ""))
+    for name, v in (r.get("gates") or {}).items():
+        print(f"  {name} {v['status']}: {v['reason']}")
+    for key in ("malformed", "error", "note"):
+        if r.get(key):
+            print(f"  {key}: {r[key]}")
+    print(f"  results: {r['results_dir']}")
+
+
+def cmd_attempt(conn, cfg, args) -> int:
+    task = get_task(conn, get_arc(conn, args.arc), args.seq)
+    try:
+        result = local_attempt.run(conn, cfg, task, args.model, **attempt_kw(args))
+    except local_attempt.AttemptError as exc:
+        raise UsageError(str(exc)) from exc
+    print_attempt(result)
+    return 0 if result["passed"] else 1
+
+
+def cmd_probe(conn, cfg, args) -> int:
+    task = get_task(conn, get_arc(conn, args.arc), args.seq)
+    try:
+        summary = probe.run(conn, cfg, task, args.model or cfg["gates"]["probe"]["models"], **attempt_kw(args))
+    except probe.ProbeError as exc:
+        raise UsageError(str(exc)) from exc
+    for r in summary["attempts"]:
+        print(f"attempt {r['attempt_id']} {r['model']}: {r['state']}" + "".join(f" {n}={v['status']}" for n, v in (r.get("gates") or {}).items()))
+    if summary["skipped"]:
+        print(f"skipped (time cap): {', '.join(summary['skipped'])}")
+    print(f"probe {summary['probe_id']}: difficulty {summary['difficulty']} ({summary['reason']})")
     return 0
 
 
@@ -255,6 +317,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seq", type=int, action="append", default=[])
     p.add_argument("--all", action="store_true")
     p.set_defaults(func=cmd_task_triage)
+
+    for name, func in (("attempt", cmd_attempt), ("probe", cmd_probe)):
+        p = sub.add_parser(name)
+        p.add_argument("arc")
+        p.add_argument("seq", type=int)
+        if name == "attempt":
+            p.add_argument("--model", required=True)
+        else:
+            p.add_argument("--model", action="append", default=[])
+        p.add_argument("--base", default="HEAD")
+        p.add_argument("--memory-dir")
+        p.add_argument("--keep", action="store_true")
+        p.set_defaults(func=func)
 
     p = sub.add_parser("status")
     p.add_argument("--arc")

@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phase O1)
+Status:      permanent utility (phases O1 and O2)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§3, §7.4);
              tests/test_orchestrator.py
 
@@ -13,8 +13,9 @@ watchdog of phase O4) must find it (Juniper AGENTS.md § Temporary files). JUNIP
 overrides it; tests point it into their own temporary directory.
 
 MIGRATIONS is append-only: each entry moves the schema up one version, and a database newer than this code is
-refused rather than guessed at. Phase O1 holds arcs, their tasks and every triage of each task; later phases add
-attempts, sessions, gate results, certifications, decisions and the queue as new migrations.
+refused rather than guessed at. Phase O1 holds arcs, their tasks and every triage of each task; phase O2 adds each
+task's gate spec, every local attempt with its gate verdicts, and every probe. Later phases add sessions,
+certifications, decisions and the queue as new migrations.
 """
 
 from __future__ import annotations
@@ -68,6 +69,34 @@ MIGRATIONS: list[str] = [
         result TEXT NOT NULL,
         config_hash TEXT NOT NULL,
         created_at TEXT NOT NULL
+    );
+    """,
+    # Phase O2: what each task's gates run, every local attempt with its gate verdicts, and every probe.
+    """
+    ALTER TABLE tasks ADD COLUMN gates TEXT NOT NULL DEFAULT '{}';
+    CREATE TABLE probes (
+        id INTEGER PRIMARY KEY,
+        task_id INTEGER NOT NULL REFERENCES tasks(id),
+        models TEXT NOT NULL,
+        difficulty INTEGER,
+        result TEXT,
+        created_at TEXT NOT NULL,
+        finished_at TEXT
+    );
+    CREATE TABLE attempts (
+        id INTEGER PRIMARY KEY,
+        task_id INTEGER NOT NULL REFERENCES tasks(id),
+        probe_id INTEGER REFERENCES probes(id),
+        kind TEXT NOT NULL,
+        model TEXT NOT NULL,
+        base_sha TEXT NOT NULL,
+        sandbox TEXT,
+        state TEXT NOT NULL DEFAULT 'running',
+        passed INTEGER,
+        result TEXT,
+        results_dir TEXT,
+        created_at TEXT NOT NULL,
+        finished_at TEXT
     );
     """,
 ]
@@ -172,3 +201,40 @@ def record_triage(conn, task_id: int, result: dict) -> None:
 def latest_triage(conn, task_id: int) -> dict | None:
     row = conn.execute("SELECT result FROM triages WHERE task_id = ? ORDER BY id DESC LIMIT 1", (task_id,)).fetchone()
     return json.loads(row[0]) if row else None
+
+
+def set_task_gates(conn, task_id: int, gates: dict) -> None:
+    with conn:
+        conn.execute("UPDATE tasks SET gates = ? WHERE id = ?", (json.dumps(gates), task_id))
+
+
+def start_attempt(conn, task_id: int, kind: str, model: str, base_sha: str, sandbox: str | None, probe_id: int | None = None) -> int:
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO attempts (task_id, probe_id, kind, model, base_sha, sandbox, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (task_id, probe_id, kind, model, base_sha, sandbox, now()),
+        )
+    return cur.lastrowid
+
+
+def finish_attempt(conn, attempt_id: int, state: str, passed: bool | None, result: dict, results_dir: str | None) -> None:
+    with conn:
+        conn.execute(
+            "UPDATE attempts SET state = ?, passed = ?, result = ?, results_dir = ?, finished_at = ? WHERE id = ?",
+            (state, None if passed is None else int(passed), json.dumps(result), results_dir, now(), attempt_id),
+        )
+
+
+def start_probe(conn, task_id: int, models: list[str]) -> int:
+    with conn:
+        cur = conn.execute("INSERT INTO probes (task_id, models, created_at) VALUES (?, ?, ?)", (task_id, json.dumps(models), now()))
+    return cur.lastrowid
+
+
+def finish_probe(conn, probe_id: int, difficulty: int, result: dict) -> None:
+    with conn:
+        conn.execute("UPDATE probes SET difficulty = ?, result = ?, finished_at = ? WHERE id = ?", (difficulty, json.dumps(result), now(), probe_id))
+
+
+def attempts(conn, task_id: int) -> list[sqlite3.Row]:
+    return conn.execute("SELECT * FROM attempts WHERE task_id = ? ORDER BY id", (task_id,)).fetchall()

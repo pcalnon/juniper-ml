@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phase O1)
+Status:      permanent utility (phases O1 and O2)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.3);
              tests/test_orchestrator.py
 
@@ -118,6 +118,8 @@ def validate_gates(data: dict) -> None:
     _positive((data.get("retry") or {}).get("max_local_attempts"), f"{f}: retry.max_local_attempts")
     _positive((data.get("probe") or {}).get("max_models"), f"{f}: probe.max_models")
     _positive((data.get("probe") or {}).get("max_minutes"), f"{f}: probe.max_minutes")
+    models = data["probe"].get("models")
+    _need(isinstance(models, list) and 2 <= len(models) <= data["probe"]["max_models"] and all(isinstance(m, str) and m.strip() for m in models), f"{f}: probe.models", "must list 2 to probe.max_models model names")
     cert = data.get("certification")
     _need(isinstance(cert, dict), f"{f}: certification", "must be a mapping")
     for key in ("shadow_attempts", "min_gate_passes", "min_approved_without_rework", "decertify_failures_in_last_10"):
