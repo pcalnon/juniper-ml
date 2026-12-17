@@ -47,6 +47,15 @@
         "-y",
         "chrome-devtools-mcp@latest"
       ]
+    },
+    "juniper-local-llm": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "/home/pcalnon/.local/share/mcp-servers/juniper-local-llm/mcp_server.py"
+      ],
+      "env": {
+        "JUNIPER_LOCAL_LLM_MODEL": "juniper-local-fast"
+      }
     }
   },
   "amp.mcpPermissions": [
@@ -92,6 +101,12 @@
       "serverName": "chrome-devtools",
       "specHash": "c375b14752694bbaedc2abbe85a5ad2f016afe718fd0e77faeb8c60773908f9a",
       "allow": true
+    },
+    {
+      "serverName": "juniper-local-llm",
+      "specHash": "87b6194d24d009589e4a758c9ebf1d7435bd639cee0643531e30b94e9d9a1495",
+      "allow": true
     }
-  ]
+  ],
+  "amp.terminal.vimMode": true
 }

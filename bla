@@ -1,0 +1,8 @@
+curl -L "https://github.com/sourcegraph/src-cli/releases/latest/download/src_linux_$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" -o /usr/local/bin/src
+chmod +x /usr/local/bin/src
+
+https://sourcegraph.com/auth/device?user_code=YGABFBJR
+
+
+
+examples/LegendreMemoryUnit/LegendreMemoryUnit.lpr
