@@ -194,7 +194,7 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
             result["malformed"] = str(exc)
             state = "malformed"
             return result
-        run_in_box = runner or (lambda checkout, argv, t: sandbox.run(checkout, argv, t))
+        run_in_box = runner or sandbox.run
         verdicts = gates.run_gates(box, base_sha, task, cfg, run_in_box, tools)
         diff = subprocess_out(box, "diff", "--cached", base_sha)
         (out / "attempt.diff").write_text(diff, encoding="utf-8")
