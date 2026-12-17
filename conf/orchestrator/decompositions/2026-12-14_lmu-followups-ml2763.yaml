@@ -1,0 +1,89 @@
+# Hand decomposition of row 1's next item: juniper-ml#2763's teardown under ruling S-Q1.
+#
+# Source: Remaining work item 1 of
+# prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-14_lmu-followups-residue-ml2967-ml2968-harcot36-landed-ml2763-next.md
+# (row 1 of prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md).
+# Phase O1 of notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md takes it
+# in with `juniper-orch arc decompose`. Each task names its files, category and mechanical check; `after` names
+# earlier tasks by number. The releases and worktree removals of items 2 and 3 are the Overtoad's and are not tasks.
+tasks:
+  - title: Settle the case of a recorded leader that is gone while its group lives
+    description: >-
+      Not settled by S-Q1. stop_service kills the recorded pid first, and a stub's sleep 60 stays in its group, so the
+      leader's start time cannot be checked and pids wrap in about 2.4 days. Draft the question for the Overtoad with
+      the suggested answer: verify the leader (alive, recorded start time, pid_is_this_runs) and signal its group
+      before the pid path; signal no group whose leader is gone or does not verify; list it under not_stopped.
+    files: [util/experiment_stack.bash]
+    category: design-review
+
+  - title: Prove at runtime that setsid did not fork
+    description: >-
+      Record $! and its start time at launch. After the health gate, fail the leg unless /proc/$!/stat shows pgrp and
+      session both equal to $! with that start time. The relay has no health gate, so poll /proc/$!/stat, bounded,
+      before writing its pidfile.
+    files: [util/experiment_stack.bash]
+    category: code-change
+    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+
+  - title: Port group_kill_refusal to bash
+    description: >-
+      Read /proc/self/stat with the builtin read (no fork), refuse every group unless its first field is $BASHPID,
+      take this process's group from the same line after the last ')', as proc_starttime splits, then walk the
+      ancestors. Test the refusal alone through _extract_experiment_fn, never through a kill.
+    files: [util/experiment_stack.bash]
+    category: code-change
+    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+
+  - title: Teardown signals the verified leader's process group
+    description: >-
+      In teardown_run and stop_service, kill -- -PGID for a leader that verifies, before the pid path, under the rule
+      task 1 settles. Keep the leader's pid in <svc>.pid so the orphan reaper still protects the server.
+    files: [util/experiment_stack.bash]
+    category: code-change
+    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    after: [1, 2, 3]
+
+  - title: Update the launcher tests and the shared cleanup helpers for setsid
+    description: >-
+      _run_own_group and tests/process_cleanup.py rely on the launcher calling no setsid. Update them and
+      TestKillGroup, and add tests for the runtime setsid check and the bash refusal.
+    files: [tests/test_experiment_stack_script.py, tests/process_cleanup.py]
+    category: unit-tests
+    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    after: [4]
+
+  - title: Update the kill-group mutation checks
+    description: >-
+      M1 and M2 of the mutation check match _run_own_group's exact text, and its controls run the launcher's teardown.
+      Update both scripts, adding a sandbox check to host_refusal() where the teardown can now signal a group.
+    files: [util/ad-hoc/2026-12-13_kill_group_mutation_check.py, util/ad-hoc/2026-12-14_kill_group_linux_only_check.py]
+    category: test-tooling
+    check: python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py (controls first, inside the bwrap sandbox)
+    after: [5]
+
+  - title: Run the census before and after, and the s8 reproduction, in the sandbox
+    description: >-
+      Once teardown can kill -- -PGID, every local run that can signal runs inside the bwrap sandbox bound to this
+      worktree's tmp/ only: the changed suites, the report-only census on TestHealthGateLiveness,
+      TestDoUpFailClosedTeardown and TestKillGroup, the mutation controls and mutants, a negative control, and
+      scenario s8 of p4_live.py copied into the worktree's tmp/.
+    files: [tmp/]
+    category: verification
+    after: [6]
+
+  - title: Document the teardown change
+    description: >-
+      Update the experiment_stack.bash entries in docs/REFERENCE.md, move both version stamps and add a Version History
+      row, and add a CHANGELOG entry.
+    files: [docs/REFERENCE.md, CHANGELOG.md]
+    category: docs
+    check: npx --no-install markdownlint-cli2 --config .markdownlint.yaml docs/REFERENCE.md CHANGELOG.md
+    after: [4]
+
+  - title: Open the signed PR and merge it under the arc's approval
+    description: >-
+      The PR route of the handoff's Key context: the pre-commit hooks, the sequence-safety and CodeQL pre-screens, the
+      pre-push gate, util/open_signed_pr.py, then util/safe_merge.py. Cut no release.
+    files: []
+    category: delivery
+    after: [7, 8]

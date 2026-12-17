@@ -1,0 +1,37 @@
+# Orchestrator tiers: who executes a task at each tier, and at which efforts.
+#
+# notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §4.2 and §7.3.
+# Roles are named by alias, not by model (Ollama plan ruling 3), so a model can change behind a role without a
+# code change. Validated at load by util/orchestrator/config.py; an invalid file stops the CLI with exit 2.
+schema_version: 1
+
+tiers:
+  T0:
+    executor: local
+    model: juniper-local-fast         # qwen2.5-coder:7b
+    efforts: []
+    context_budget_tokens: 8000       # §5.2
+  T1:
+    executor: local
+    model: juniper-local-quality      # gpt-oss:20b; the alias does not exist on yamaguchi yet
+    efforts: []
+    context_budget_tokens: 12000
+  T2:
+    executor: cloud
+    model: opus
+    efforts: [medium, high]
+  T3:
+    executor: cloud
+    model: opus
+    efforts: [max]
+  T4:
+    executor: cloud
+    model: fable
+    efforts: [high, max]
+
+# The cloud tier that does the real work while a local tier is uncertified (§6.3: shadow mode).
+shadow_route: T2
+
+# Certified (local tier, category) pairs that may run live. Empty until the Overtoad confirms a certification
+# from shadow data (§6.3, §11 question 1).
+certified: []
