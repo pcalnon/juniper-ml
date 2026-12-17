@@ -289,6 +289,6 @@ What building O1 found:
 3. **Memory writes** (§6.1 P2): local models only propose entries and the lead writes them. Accept?
 4. **Cloud budgets**: how many concurrent cloud sessions, and any cap on Fable (T4) sessions per day?
 5. **systemd user services** (§7.5): may the worker and watchdog run as user services on yamaguchi?
-6. **Row 15**: the file names "Defect Register"; the request named "juniper-canopy end-to-end validation". Which arc is meant? In the same file, row 13 is "Canopy End to End Validation" (`HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`), so the request may mean row 13.
+6. **Row 15**: the file names "Defect Register"; the request named "juniper-canopy end-to-end validation". Which arc is meant? In the same file, row 13 is "Canopy End to End Validation" (its handoff is in a worktree, not on `main`), so the request may mean row 13.
 7. **Row 1 itself**: run it for real under the orchestrator in O3 (a cloud session does the work under the arc's merge approval, with shadow pairs), or hold it until O3 is built?
 8. **T1 and complexity** (§9.1): should T1 also require complexity at most 2, so concurrency work never reaches a local model by its low criticality alone?
