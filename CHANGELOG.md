@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O1: `juniper-orch`, its state database and five-dimension triage**
+  `util/orchestrator/cli.py` takes in a work arc from its handoff file, adds a hand decomposition, triages each task on
+  size, complexity, criticality, difficulty and creativity, and reports status. Each triage picks a tier (T0/T1 local
+  Ollama, T2/T3 Opus, T4 Fable), an effort and a route, with reasons; hard exclusions force criticality 3, and an
+  uncertified local tier runs in shadow. State is SQLite in WAL mode under `~/.local/state/juniper/orchestrator/`;
+  thresholds are in `conf/orchestrator/`. Row 1's decomposition is
+  `conf/orchestrator/decompositions/2026-12-14_lmu-followups-ml2763.yaml`. Tests: `tests/test_orchestrator.py`.
+
 - **Orchestrator agent design**: `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`
   (draft for the Overtoad's review). A control plane in code (SQLite state, five-dimension triage, tiers from local Ollama models to
   Opus and Fable), compiled context packs because the AGENTS.md chain does not fit a local model's 32k window, shadow-mode
