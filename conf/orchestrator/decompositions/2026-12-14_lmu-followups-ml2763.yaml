@@ -77,7 +77,12 @@ tasks:
       row, and add a CHANGELOG entry.
     files: [docs/REFERENCE.md, CHANGELOG.md]
     category: docs
-    check: npx --no-install markdownlint-cli2 --config .markdownlint.yaml docs/REFERENCE.md CHANGELOG.md
+    # The checks the project runs on these two files: the markdown structure screen (CI's delta gate) and the link
+    # validator. Not markdownlint: .pre-commit-config.yaml excludes docs/ and CHANGELOG.md from it, and
+    # docs/REFERENCE.md fails it on main (MD060 and MD013 at lines 11230 and 11238, measured 2026-12-17), so a check
+    # built on it fails every attempt whatever the attempt does.
+    check: python3 util/ad-hoc/2026-09-05_markdown_structure_check.py docs/REFERENCE.md CHANGELOG.md && juniper-check-doc-links --cross-repo skip docs/REFERENCE.md CHANGELOG.md
+    gates: {timeout_seconds: 300}
     after: [4]
 
   - title: Open the signed PR and merge it under the arc's approval

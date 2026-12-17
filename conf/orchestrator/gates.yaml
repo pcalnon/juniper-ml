@@ -1,8 +1,8 @@
 # Orchestrator gates, retries, probes and certification.
 #
 # notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §4.4, §4.5, §6.1 and
-# §6.3. The values are §11's proposed defaults; the Overtoad has not answered §11 yet. Phase O1 validates this
-# file; the gate runner that reads it is phase O2.
+# §6.3. The values are §11's proposed defaults; the Overtoad has not answered §11 yet. Phase O2's gate runner
+# (util/orchestrator/gates.py) and probe (util/orchestrator/probe.py) read it.
 schema_version: 1
 
 coverage:
@@ -14,6 +14,9 @@ retry:
 probe:
   max_models: 3
   max_minutes: 15
+  # The default models of `juniper-orch probe`, run in this order (§4.4). Ollama names, not role aliases: the
+  # probe compares models, and juniper-local-quality does not exist yet.
+  models: [qwen2.5-coder:7b, qwen3:8b, gpt-oss:20b]
 
 certification:                        # §11 question 1
   shadow_attempts: 10

@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.2.0 (2026-12-17)
-- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1 is built (§9.1); O2 is next.
+- **Version**: 0.3.0 (2026-12-17)
+- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1 and O2 are built (§9.1, §9.2); O3 is next.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -270,6 +270,26 @@ What building O1 found:
 - **Word signals score a task's subject, not its work.** The docs task names the teardown it documents and first scored complexity 3. A task whose every file is documentation now has complexity at most 1.
 - **Row 1 offers one shadow candidate.** Every code and test task touches a hazard path, so only task 8 can be shadowed. Shadow data for certification (O5) will come mostly from rows 10, 17, 11 and 22.
 - **§4.2's T1 rule has no complexity limit**, so a complexity-3 task at criticality 0 or 1 with a total of at most 5 reaches T1. The code follows the table; §11 question 8 asks whether to cap it.
+
+### 9.2 O2 result (2026-12-17)
+
+O2's machinery met its done-when; no local model has yet produced a valid change for task 8. `util/orchestrator/` gains `sandbox.py`, `context_pack.py`, `gates.py`, `local_attempt.py` and `probe.py`, the CLI gains `attempt` and `probe`, and the database gains `attempts` and `probes` (schema version 2). `tests/test_orchestrator.py` tests the gate runner against known-good and known-bad diffs, each failure landing in its own gate, plus the edit blocks, sandboxes, context pack, a scripted attempt and the probe's difficulty table (41 tests).
+
+Five local attempts and two three-model probes ran end to end on task 8 (row 1's docs task) in sandboxes, from the live database `~/.local/state/juniper/orchestrator/state.db`, created by this phase. Results are in the primary checkout's `tmp/orchestrator/attempts/1` to `8`.
+
+| Run | `qwen2.5-coder:7b` | `qwen3:8b` | `gpt-oss:20b` | Read as |
+| --- | --- | --- | --- | --- |
+| probe 1 (attempts 3 to 5) | no edit block (a repetition loop to the 4,096-token cap) | passed P3 and P4: a false pass, see below | empty reply | difficulty 1, wrong |
+| probe 2 (attempts 6 to 8, the parser fixed) | SEARCH text not found | SEARCH text not found | empty reply | difficulty 3 |
+
+What building O2 found:
+
+- **§6.3's sandbox does not work as written.** In a linked worktree, `git remote set-url --push origin DISABLED` writes the repository's shared config, so it disables pushing from the primary checkout and every worktree (measured). A sandbox is a `git clone --shared` instead: objects borrowed read-only, its own config, its own push URL. Its commands run under bubblewrap with no network, no credentials and nothing writable outside it.
+- **Task 8's committed check failed on its base.** markdownlint fails `docs/REFERENCE.md` on `main` (MD060, MD013), and `.pre-commit-config.yaml` excludes `docs/` and `CHANGELOG.md` from it. The decomposition now runs the markdown structure screen and the link validator, which pass on the base.
+- **A malformed reply passed P3 and P4.** qwen3:8b left one block unclosed; the parser folded the next block, markers and all, into the replacement, and pre-commit's `check-merge-conflict` looks only during a merge. The parser now refuses a block holding a marker, and P3 fails any added line that starts with a conflict marker. A regression test pins both.
+- **gpt-oss:20b answers with nothing at a 4,096-token output cap**: it spends the cap reasoning (about 5 minutes, both probes). Before it is probed again, raise its output budget or lower its reasoning effort, and record which.
+- **The small models copy excerpts back** instead of editing. A worked example and a task recap after the instructions moved the 7B model from copying to editing, but its SEARCH text still misses. The 1.6 MB `docs/REFERENCE.md` is a hard first task: a task over small files will say more about the models.
+- `diff-cover` 12.0.0 is installed in the runner environment `~/.local/share/juniper/orchestrator/runner` (Python 3.14 venv with coverage 7.13.5, pre-commit 4.5.1, PyYAML 6.0.3), not a shared one. CI's regression job has neither it nor bubblewrap, so those two tests skip there.
 
 ## 10. Risks
 

@@ -17,8 +17,10 @@ import contextlib
 import copy
 import io
 import json
+import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -28,8 +30,10 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "util"))
-from orchestrator import cli, config, db  # noqa: E402
+sys.path.insert(0, str(REPO / "tests"))
+from orchestrator import cli, config, context_pack, db, gates, local_attempt, probe, sandbox  # noqa: E402
 from orchestrator import triage as tri  # noqa: E402
+from redacted_env import RedactedEnv  # noqa: E402
 
 ROW1_HANDOFF = REPO / "prompts" / "thread-handoff_automated-prompts" / "HANDOFF_2026-12-14_lmu-followups-residue-ml2967-ml2968-harcot36-landed-ml2763-next.md"
 ROW1_TASKS = REPO / "conf" / "orchestrator" / "decompositions" / "2026-12-14_lmu-followups-ml2763.yaml"
@@ -320,6 +324,343 @@ class CliTests(unittest.TestCase):
                 path = self.dir / f"{name}.yaml"
                 path.write_text(yaml.safe_dump(data))
                 self.assertEqual(self.run_cli("arc", "decompose", "row1", "--file", str(path))[0], 2)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Phase O2: sandboxes, context packs, edit blocks, the gate runner, local attempts and the probe.
+# ---------------------------------------------------------------------------------------------------------------------
+
+GIT_ENV = RedactedEnv(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+MODULE = "def half(n):\n    return n // 2\n"
+FIXED = "def half(n):\n    return n / 2\n"
+TEST = "import unittest\nfrom mod import half\n\n\nclass T(unittest.TestCase):\n    def test_half(self):\n        self.assertEqual(half(3), 1.5)\n"
+
+
+def git(cwd, *args):
+    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, check=True, env=GIT_ENV).stdout
+
+
+PARENT_AGENTS = "# P\n\n## Cross-Project Conventions\n\nNever write under the system temp dir.\n\n### Sub\n\nstill part\n\n## Data Contract\n\nnot a hazard\n"
+ML_AGENTS = "# M\n\n## Hazards (resident — do not relocate)\n\n- The reaper kills live runs.\n\n## Conventions\n\n- Line length 512.\n\n### Script placement (mandatory)\n\nutil/ad-hoc.\n\n### Temporary files: `tmp/`, never `/tmp` (mandatory)\n\nUse tmp/.\n\n---\n"  # tmp-path-literal: allow -- the heading context_pack.HAZARDS searches for
+
+
+def write_agents(juniper: Path) -> None:
+    """Fixture AGENTS.md files holding every hazard section context_pack.HAZARDS names for juniper-ml."""
+    (juniper / "juniper-ml").mkdir(parents=True, exist_ok=True)
+    (juniper / "AGENTS.md").write_text(PARENT_AGENTS)
+    (juniper / "juniper-ml" / "AGENTS.md").write_text(ML_AGENTS)
+
+
+def make_repo(root: Path, name: str = "proj") -> tuple[Path, str]:
+    """A scratch repository: a buggy module, a docs file, one commit."""
+    repo = root / name
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    for key, value in (("user.email", "test@example.invalid"), ("user.name", "t"), ("commit.gpgsign", "false")):
+        git(repo, "config", key, value)
+    (repo / "mod.py").write_text(MODULE)
+    (repo / "notes.md").write_text("# Notes\n\n- old entry\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "base")
+    git(repo, "remote", "add", "origin", "https://example.invalid/proj.git")
+    return repo, git(repo, "rev-parse", "HEAD").strip()
+
+
+def stand_in_tools(root: Path, hook_exit: int = 0, rewrite: str | None = None) -> dict:
+    """pre-commit stand-in: exits hook_exit, and appends `rewrite` to every file it is given when set."""
+    script = root / f"fake_pre_commit_{hook_exit}_{len(rewrite or '')}.py"  # one file per behavior: a shared one is overwritten
+    script.write_text("import sys\n" f"rewrite = {rewrite!r}\n" "files = sys.argv[sys.argv.index('--files') + 1:]\n" "for f in files:\n" "    if rewrite:\n" "        open(f, 'a').write(rewrite)\n" f"sys.exit({hook_exit})\n")
+    return {"pre_commit": [sys.executable, str(script)], "python": sys.executable, "diff_cover": ["false"]}
+
+
+class EditBlockTests(unittest.TestCase):
+    def test_blocks_parse_and_numbered_search_lines_are_stripped(self):
+        reply = "```\nFILE: notes.md\n<<<<<<< SEARCH\n3: - old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n```\nNOTE: x\n"
+        self.assertEqual(local_attempt.parse_edits(reply), [{"file": "notes.md", "search": "- old entry\n", "replace": "- old entry\n- new entry\n"}])
+
+    def test_a_block_missing_its_end_is_malformed_not_merged(self):
+        # probe 1's qwen3:8b reply, reduced: the first block never closes, so a non-greedy match would carry the
+        # second block's markers into the first block's replacement.
+        reply = "FILE: a.md\n<<<<<<< SEARCH\nx\n=======\ny\nFILE: b.md\n<<<<<<< SEARCH\nz\n=======\nw\n>>>>>>> REPLACE\n"
+        with self.assertRaisesRegex(local_attempt.AttemptError, "missing its end"):
+            local_attempt.parse_edits(reply)
+        with self.assertRaisesRegex(local_attempt.AttemptError, "no edit blocks"):
+            local_attempt.parse_edits("Here is the updated file:\n- new entry\n")
+
+    def test_edits_apply_all_or_none_and_only_once_matching_in_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "a.md").write_text("one\ntwo\ntwo\n")
+            ok = {"file": "a.md", "search": "one\n", "replace": "ONE\n"}
+            bad = [
+                ({"file": "a.md", "search": "two\n", "replace": "x\n"}, "found 2 times"),
+                ({"file": "a.md", "search": "nine\n", "replace": "x\n"}, "found 0 times"),
+                ({"file": "b.md", "search": "one\n", "replace": "x\n"}, "not one of the task's files"),
+                ({"file": "a.md", "search": "", "replace": "x\n"}, "exists"),
+            ]
+            for edit, message in bad:
+                with self.subTest(message=message):
+                    with self.assertRaisesRegex(local_attempt.AttemptError, message):
+                        local_attempt.apply_edits(root, [ok, edit], ["a.md", "c.md"])
+                    self.assertEqual((root / "a.md").read_text(), "one\ntwo\ntwo\n")
+            self.assertEqual(local_attempt.apply_edits(root, [ok, {"file": "c.md", "search": "", "replace": "new\n"}], ["a.md", "c.md"]), ["a.md", "c.md"])
+            self.assertEqual(((root / "a.md").read_text(), (root / "c.md").read_text()), ("ONE\ntwo\ntwo\n", "new\n"))
+
+
+class GateTests(unittest.TestCase):
+    """The gate runner against known-good and known-bad diffs, with a stand-in pre-commit (CI has none)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo, self.base = make_repo(self.root)
+        self.tools = stand_in_tools(self.root)
+
+    def run_gates(self, task, tools=None):
+        return gates.run_gates(self.repo, self.base, task, CFG, gates.plain_runner, tools or self.tools)
+
+    def test_a_good_docs_change_passes_and_an_empty_change_fails(self):
+        self.assertFalse(self.run_gates({"check": "true"})["passed"])
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        result = self.run_gates({"check": "grep -q 'new entry' notes.md"})
+        self.assertTrue(result["passed"], result)
+        self.assertEqual({k: v["status"] for k, v in result["gates"].items()}, {"P3": "pass", "P4": "pass", "P5": "skip", "P6": "skip", "P7": "skip"})
+        self.assertEqual(result["changed"], ["notes.md"])
+
+    def test_bad_changes_fail_the_gate_that_owns_them(self):
+        cases = [
+            ("a hook fails", {"check": "true"}, stand_in_tools(self.root, hook_exit=1), "P3"),
+            ("a hook rewrites a file", {"check": "true"}, stand_in_tools(self.root, rewrite="\n"), "P3"),
+            ("conflict markers", {"check": "true", "marker": True}, None, "P3"),
+            ("the check fails", {"check": "grep -q 'absent' notes.md"}, None, "P4"),
+            ("no check and no tests", {}, None, "P4"),
+            ("an integration command fails", {"check": "true", "gates": {"integration": ["false"]}}, None, "P7"),
+        ]
+        for name, task, tools, gate in cases:
+            with self.subTest(name=name):
+                git(self.repo, "reset", "-q", "--hard", self.base)
+                text = "<<<<<<< SEARCH\n- new\n" if task.pop("marker", False) else "- new entry\n"
+                (self.repo / "notes.md").write_text("# Notes\n\n" + text)
+                result = self.run_gates(task, tools)
+                self.assertFalse(result["passed"])
+                self.assertEqual([k for k, v in result["gates"].items() if v["status"] == "fail"], [gate], result["gates"])
+
+    def test_p5_needs_coverage_targets_when_python_changes(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        result = self.run_gates({"check": "true"})
+        self.assertEqual(result["gates"]["P5"]["status"], "fail")
+        self.assertIn("no coverage targets", result["gates"]["P5"]["reason"])
+
+    def test_p6_wants_a_test_that_fails_on_the_base_code(self):
+        regression = {"check": "true", "gates": {"regression": f"{sys.executable} -m unittest -q test_mod"}}
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_mod.py").write_text(TEST)
+        result = self.run_gates(regression)
+        self.assertEqual(result["gates"]["P6"]["status"], "pass", result["gates"]["P6"])
+        self.assertEqual((self.repo / "mod.py").read_text(), FIXED)  # the base check put the attempt back
+        # The same test with the code unfixed passes nowhere; a test that passes on the base proves nothing.
+        for name, module, test in (("fails on the attempt", MODULE, TEST), ("passes on the base", FIXED, TEST.replace("1.5", "half(3)"))):
+            with self.subTest(name=name):
+                git(self.repo, "reset", "-q", "--hard", self.base)
+                (self.repo / "mod.py").write_text(module + "# touched\n")
+                (self.repo / "test_mod.py").write_text(test)
+                self.assertEqual(self.run_gates(regression)["gates"]["P6"]["status"], "fail")
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "test_mod.py").write_text(TEST)
+        self.assertIn("both a code change and a test change", self.run_gates(regression)["gates"]["P6"]["reason"])
+
+    def test_gate_specs_are_validated(self):
+        for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"owner": "me"}):
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+                gates.check_spec(spec, "t")
+
+    @unittest.skipUnless((gates.RUNNER_DIR / "bin" / "diff-cover").exists(), "the sandbox runner's environment (diff-cover) is installed only on yamaguchi")
+    def test_p5_with_real_diff_cover_on_both_sides_of_the_floor(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_mod.py").write_text(TEST)
+        covered = self.run_gates({"check": "true", "gates": {"coverage": ["test_mod"]}}, {**gates.default_tools(), "pre_commit": self.tools["pre_commit"]})
+        self.assertEqual(covered["gates"]["P5"]["status"], "pass", covered["gates"]["P5"])
+        (self.repo / "mod.py").write_text(FIXED + "\n\ndef untested(n):\n    return n\n")
+        uncovered = self.run_gates({"check": "true", "gates": {"coverage": ["test_mod"]}}, {**gates.default_tools(), "pre_commit": self.tools["pre_commit"]})
+        self.assertEqual(uncovered["gates"]["P5"]["status"], "fail", uncovered["gates"]["P5"])
+
+
+def bwrap_works() -> bool:
+    if not shutil.which("bwrap"):
+        return False
+    probe_ = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-all", "--", "true"], capture_output=True)
+    return probe_.returncode == 0
+
+
+class SandboxTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo, self.base = make_repo(self.root)
+        self.boxes = self.root / "worktrees"
+
+    def test_a_sandbox_locks_its_own_pushes_and_leaves_the_repository_alone(self):
+        box = sandbox.create(self.repo, "t8 docs", self.base, self.boxes)
+        self.assertTrue(box.name.startswith("sandbox--proj--t8-docs--"))
+        self.assertEqual(sandbox.verify(box, self.boxes), [])
+        self.assertEqual(git(box, "rev-parse", "HEAD").strip(), self.base)
+        self.assertEqual(git(box, "config", "remote.origin.pushurl").strip(), "DISABLED")
+        self.assertEqual(subprocess.run(["git", "-C", str(self.repo), "config", "remote.origin.pushurl"], capture_output=True, env=GIT_ENV).returncode, 1)
+        git(box, "config", "--unset", "remote.origin.pushurl")
+        self.assertIn("push URL is unset", sandbox.verify(box, self.boxes)[0])
+        sandbox.remove(box, self.boxes)
+        self.assertFalse(box.exists())
+
+    def test_remove_and_verify_refuse_anything_that_is_not_a_sandbox(self):
+        for path in (self.repo, self.boxes / "proj", self.root / "sandbox--elsewhere"):
+            with self.subTest(path=path.name):
+                with self.assertRaises(sandbox.SandboxError):
+                    sandbox.remove(path, self.boxes)
+                self.assertTrue(sandbox.verify(path, self.boxes))
+        self.assertTrue(self.repo.exists())
+
+    @unittest.skipUnless(bwrap_works(), "bubblewrap with unprivileged namespaces is not available here")
+    def test_commands_run_without_credentials_network_or_write_access_outside(self):
+        box = sandbox.create(self.repo, "t", self.base, self.boxes)
+        os.environ["ORCH_TEST_LEAK_CANARY"] = "canary-7f3a"
+        self.addCleanup(os.environ.pop, "ORCH_TEST_LEAK_CANARY", None)
+        out = sandbox.run(box, ["sh", "-c", f"env; touch {self.repo}/x 2>/dev/null || echo outside-ro; touch inside && echo inside-ok; git push -q origin HEAD:refs/heads/z 2>/dev/null || echo push-refused"], 60)
+        self.assertNotIn("canary-7f3a", out.stdout)
+        for line in ("outside-ro", "inside-ok", "push-refused"):
+            self.assertIn(line, out.stdout)
+        self.assertFalse((self.repo / "x").exists())
+
+
+class ContextPackTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.juniper = Path(tmp.name)
+        write_agents(self.juniper)
+        self.ml = ML_AGENTS
+        self.checkout = self.juniper / "co"
+        self.checkout.mkdir()
+        (self.checkout / "big.md").write_text("".join(f"line {i} filler text\n" for i in range(3000)) + "the frobnicate_widget entry\n" + "".join(f"tail {i}\n" for i in range(3000)))
+        self.memory = self.juniper / "memory"
+        self.memory.mkdir()
+        (self.memory / "MEMORY.md").write_text("index\n")
+        (self.memory / "frob.md").write_text("---\nname: frobnicate-widget-gotcha\ndescription: frobnicate_widget entries need a date\n---\nbody\n")
+        (self.memory / "other.md").write_text("---\nname: unrelated\ndescription: nothing shared\n---\nbody\n")
+        self.task = {"title": "Document frobnicate_widget", "description": "Update the `frobnicate_widget` entry.", "files": ["big.md"], "check": "true"}
+
+    def build(self, budget=4000, **kw):
+        return context_pack.build(self.task, "juniper-ml", self.juniper, self.checkout, budget, "T0", "m", self.memory, **kw)
+
+    def test_every_hazard_is_verbatim_and_the_pack_fits_its_budget(self):
+        pack = self.build()
+        self.assertLessEqual(pack["tokens"], 4000)
+        for heading in ("## Cross-Project Conventions\n\nNever write under the system temp dir.\n\n### Sub\n\nstill part\n", "- The reaper kills live runs.", "Use tmp/."):
+            self.assertIn(heading, pack["text"])
+        self.assertNotIn("not a hazard", pack["text"])
+        self.assertIn("frobnicate_widget entry", pack["text"])  # the excerpt finds the line the task names
+        self.assertNotIn("line 1500 filler", pack["text"])
+        self.assertEqual(pack["memory"], ["frob.md"])
+
+    def test_a_missing_hazard_or_a_budget_too_small_fails_the_pack(self):
+        with self.assertRaisesRegex(context_pack.PackError, "over the budget"):
+            self.build(budget=200)
+        (self.juniper / "juniper-ml" / "AGENTS.md").write_text(self.ml.replace("## Hazards (resident — do not relocate)", "## Hazards"))
+        with self.assertRaisesRegex(context_pack.PackError, "hazard section missing"):
+            self.build()
+        with self.assertRaisesRegex(context_pack.PackError, "no hazard map"):
+            context_pack.build(self.task, "juniper-cascor", self.juniper, self.checkout, 4000, "T0", "m")
+
+    def test_the_cache_returns_the_same_pack_until_an_input_changes(self):
+        cache = self.juniper / "cache"
+        first = self.build(cache_dir=cache)
+        again = self.build(cache_dir=cache)
+        self.assertEqual((again["cached"], again["text"]), (True, first["text"]))
+        (self.memory / "other.md").write_text("---\nname: changed\ndescription: x\n---\n")
+        self.assertFalse(self.build(cache_dir=cache)["cached"])
+
+
+class AttemptAndProbeTests(unittest.TestCase):
+    """A local attempt end to end with a scripted model in place of Ollama, and the probe's difficulty mapping."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.juniper = self.root / "Juniper"
+        write_agents(self.juniper)
+        self.repo, self.base = make_repo(self.juniper / "checkouts", "juniper-ml")
+        self.conn = db.connect(self.root / "s.db")
+        self.addCleanup(self.conn.close)
+        arc = db.add_arc(self.conn, "a", "A", "text")
+        for title, files in (("Document the new entry", ["notes.md"]), ("Make the stop path killpg the group", ["notes.md"])):
+            task_id = db.add_task(self.conn, arc, title, files=files, category="docs", check_cmd="grep -q 'new entry' notes.md")
+            db.record_triage(self.conn, task_id, tri.triage(db.task_input(db.tasks(self.conn, arc)[-1]), CFG))
+        self.docs, self.kill = db.tasks(self.conn, arc)
+        self.kw = {"repo": self.repo, "juniper": self.juniper, "base": self.base, "sandbox_root": self.root / "worktrees", "results": self.root / "results", "runner": gates.plain_runner, "tools": stand_in_tools(self.root)}
+
+    def chat(self, replies):
+        calls = []
+
+        def fake(model, system, user, num_ctx, timeout):
+            calls.append((model, system, user))
+            return {"message": {"content": replies[model]}, "eval_count": 50, "prompt_eval_count": 900}
+
+        return fake, calls
+
+    def attempt(self, reply, task=None):
+        fake, calls = self.chat({"m": reply})
+        result = local_attempt.run(self.conn, CFG, task or self.docs, "m", chat=fake, **self.kw)
+        return result, calls
+
+    def test_a_good_reply_passes_and_a_malformed_one_is_recorded_and_cleaned_up(self):
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt(good)
+        self.assertEqual((result["state"], result["passed"]), ("passed", True), result)
+        self.assertIn("Cross-Project Conventions", calls[0][1])  # the pack is the system prompt
+        self.assertTrue(calls[0][2].rstrip().endswith("edit blocks only."))
+        self.assertIn("+- new entry", (Path(result["results_dir"]) / "attempt.diff").read_text())
+        self.assertFalse(Path(result["sandbox"]).exists())
+        self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")  # the repository never moved
+        bad, _ = self.attempt("I updated the notes.")
+        self.assertEqual((bad["state"], bad["passed"]), ("malformed", False))
+        rows = db.attempts(self.conn, self.docs["id"])
+        self.assertEqual([(r["state"], r["passed"], r["base_sha"]) for r in rows], [("passed", 1, self.base), ("malformed", 0, self.base)])
+
+    def test_a_hard_exclusion_is_refused_before_any_sandbox_or_model(self):
+        with self.assertRaisesRegex(local_attempt.AttemptError, "hard exclusion: process signaling"):
+            self.attempt("unused", task=self.kill)
+        with self.assertRaisesRegex(probe.ProbeError, "hard exclusion"):
+            probe.run(self.conn, CFG, self.kill, ["m", "n"], **self.kw)
+        self.assertFalse((self.root / "worktrees").exists() and any((self.root / "worktrees").iterdir()))
+
+    def test_the_probe_runs_models_in_turn_within_its_caps(self):
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- new entry\n>>>>>>> REPLACE\n"
+        fake, calls = self.chat({"a": good, "b": "no blocks", "c": good})
+        summary = probe.run(self.conn, CFG, self.docs, ["a", "b", "c"], chat=fake, **self.kw)
+        self.assertEqual(([c[0] for c in calls], summary["difficulty"]), (["a", "b", "c"], 1))
+        row = self.conn.execute("SELECT difficulty FROM probes WHERE id = ?", (summary["probe_id"],)).fetchone()
+        self.assertEqual(row[0], 1)
+        with self.assertRaisesRegex(probe.ProbeError, "caps a probe at 3"):
+            probe.run(self.conn, CFG, self.docs, ["a", "b", "c", "d"], chat=fake, **self.kw)
+        ticks = iter([0, 0, 16 * 60, 16 * 60])
+        late = probe.run(self.conn, CFG, self.docs, ["a", "b"], chat=fake, clock=lambda: next(ticks), **self.kw)
+        self.assertEqual((late["skipped"], late["difficulty"]), (["b"], None))
+
+    def test_difficulty_follows_the_plans_table(self):
+        p = {"passed": True, "diff_sha": "x", "gates": {"P3": {"status": "pass"}}}
+        cases = [
+            ([p, p, p], 0),
+            ([p, {**p, "diff_sha": "y"}], 1),
+            ([p, {"passed": False, "gates": {}}], 1),
+            ([{"passed": False, "gates": {"P3": {"status": "pass"}, "P4": {"status": "fail"}}}, {"passed": False}], 2),
+            ([{"passed": False, "gates": {"P3": {"status": "fail"}}}, {"passed": False, "malformed": "x"}], 3),
+            ([p], None),
+        ]
+        for results, level in cases:
+            with self.subTest(level=level, n=len(results)):
+                self.assertEqual(probe.difficulty(results)[0], level)
 
 
 if __name__ == "__main__":

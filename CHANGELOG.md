@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O2: local attempts and the multi-model probe, in sandboxes, judged by gates P3 to P7**
+  `juniper-orch attempt ARC SEQ --model M` runs one local Ollama model on a task and `juniper-orch probe ARC SEQ` runs
+  two or three in turn and records a first-order difficulty (`util/orchestrator/local_attempt.py`, `probe.py`). Each
+  works in a sandbox (`util/orchestrator/sandbox.py`): a `git clone --shared` under `Juniper/worktrees/` whose own push
+  URL is DISABLED, with gate commands under bubblewrap (no network, no credentials, nothing writable outside it). The
+  model gets a compiled context pack with every AGENTS.md hazard verbatim (`context_pack.py`) and answers with
+  SEARCH/REPLACE edit blocks; `gates.py` runs pre-commit, the task's check and tests, `diff-cover` on changed lines,
+  the fails-on-base regression check and integration commands. A hard exclusion is refused. Results:
+  `tmp/orchestrator/attempts/`, and the new `attempts` and `probes` tables (schema version 2). Task 8 of row 1's
+  decomposition gets a check that passes on its base. Tests: `tests/test_orchestrator.py`.
+
 - **Orchestrator phase O1: `juniper-orch`, its state database and five-dimension triage**
   `util/orchestrator/cli.py` takes in a work arc from its handoff file, adds a hand decomposition, triages each task on
   size, complexity, criticality, difficulty and creativity, and reports status. Each triage picks a tier (T0/T1 local
