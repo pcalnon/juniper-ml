@@ -1842,6 +1842,12 @@ jobs:
           # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
           # neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
+          # tests/test_orchestrator_git_containment.py: git commands gates.py runs after a regression command.
+          # A symlinked .git, refs, index or config is refused; O_NOFOLLOW reads and writes do not follow; a
+          # restored path with a symlinked parent, ".." or an absolute path is refused, and so is the coverage
+          # directory; an LFS transfer agent is hidden for the command and put back; a failed git command
+          # restores config byte for byte. Stdlib and git.
+          python3 -m unittest -v tests/test_orchestrator_git_containment.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
