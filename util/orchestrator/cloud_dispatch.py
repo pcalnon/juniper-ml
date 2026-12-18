@@ -141,7 +141,7 @@ def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = 
     out = Path(results or primary / "tmp" / "orchestrator") / "sessions" / claude_id
     sid = db.add_session(conn, arc_id=arc["id"], task_id=task["id"] if task is not None else None, tier=tier, model=model, effort=effort, claude_session_id=claude_id, repo=str(repo), cwd=str(cwd), branch=branch, base_sha=base_sha, skip_permissions=int(skip_permissions), state="dry-run", results_dir=str(out))
     session = db.get_session(conn, sid)
-    text = handoff.render_full(conn, arc, task, dict(session), repo, handoff.cli_for(repo, session), primary.parent)
+    text = handoff.render_full(conn, arc, task, dict(session), repo, handoff.cli_for(repo, session), Path(juniper))
     findings = handoff.check(text, repo, base_sha, str(cwd))
     name = f"HANDOFF_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}_orch-{arc['slug']}-{part}.md"
     if findings:

@@ -841,7 +841,7 @@ class DispatchTests(unittest.TestCase):
         arc = db.get_arc(conn, "row1")
         for task in [None, *db.tasks(conn, arc_id)]:
             with self.subTest(task=task and task["seq"]):
-                r = cloud_dispatch.dispatch(conn, CFG, arc, task, REPO, REPO.parent, base="HEAD", dry_run=True, worktrees=self.root / "worktrees", results=self.root / "results")
+                r = cloud_dispatch.dispatch(conn, CFG, arc, task, REPO, self.juniper, base="HEAD", dry_run=True, worktrees=self.root / "worktrees", results=self.root / "results")
                 self.assertIn(r["tier"], ("T2", "T3", "T4"))
                 if task is not None and task["seq"] == 2:  # judged by task 5's check, with the worktree written out
                     text = Path(r["handoff"]).read_text()
