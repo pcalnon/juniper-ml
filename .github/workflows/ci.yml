@@ -1842,6 +1842,14 @@ jobs:
           # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
           # neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
+          # tests/test_orchestrator_dispatch_bounds.py: bounds the O1/O2 suite does not pin. The context-pack
+          # cache hits only for the same budget; a memory that does not fit is skipped and a smaller match is
+          # kept; 6000 bytes is copied whole and one more byte is numbered; a missing file is marked new.
+          # Conventions are optional; an unreadable hazard source fails closed. An invalid gate spec raises
+          # before any attempt or sandbox. Refusal reads the latest triage. Slug "1" or "01" is that arc.
+          # P3 skips a deleted path, fails on >>>>>>>, and does not treat ======= as a conflict marker. A
+          # boolean raise score adds no task. Stdlib plus PyYAML; no model or GPU.
+          python3 -m unittest -v tests/test_orchestrator_dispatch_bounds.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
