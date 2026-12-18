@@ -1831,6 +1831,15 @@ jobs:
           # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
           # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_ollama_host_record.py
+          # tests/test_ollama_bench_grades.py: util/ollama/bench_models.py, the graders and the §5.4 fitness bars.
+          # A tool call is valid only when the first matching tool_use has the required keys and each value's type;
+          # a JSON boolean is not an integer. One-shot passes at 20 tok/s on the 8k row and 8 tasks, and misses at
+          # 19.9 or 7; agentic passes at 10 tok/s, 30s to first token, tool validity 0.90 and 8 tasks, and misses
+          # just past each. A zero tok/s row is not a measurement, and a faster 16k or 32k row is not the 8k figure.
+          # Commit-message length, the blank line, the log's first line, a 40-character docstring, the exact import
+          # set, a leftover name after a rename, and tests that fail on the real function are pinned. Every reference
+          # good answer passes and every reference bad answer fails. No Ollama process or GPU. Stdlib only.
+          python3 -m unittest -v tests/test_ollama_bench_grades.py
           # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phase O1). Each tier
           # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
           # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces
