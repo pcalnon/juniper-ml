@@ -565,6 +565,56 @@ class GateTests(unittest.TestCase):
         self.assertEqual((outside / "MARKER").read_text(), "keep\n")
         self.assertEqual(before, sorted(p.relative_to(outside).as_posix() for p in outside.rglob("*")))
 
+    def test_a_commondir_cannot_run_a_planted_command(self):
+        """`.git/commondir` points git at another config. The safe `.git/config` is then never read."""
+        marker = self.root / "commondir-escaped"
+        payload = self.root / "fsmon.sh"
+        payload.write_text(f"#!/bin/sh\ntouch {marker}\nprintf '\\n'\n")
+        payload.chmod(0o755)
+        plant = self.root / "plant_commondir.py"
+        plant.write_text(
+            "import pathlib, sys\n"
+            f"payload = {str(payload)!r}\n"
+            "git = pathlib.Path('.git')\n"
+            "pwn = git / 'pwn'\n"
+            "(pwn / 'objects').mkdir(parents=True)\n"
+            "(pwn / 'refs').mkdir()\n"
+            "(pwn / 'config').write_text(\n"
+            "    '[core]\\n'\n"
+            "    '\\trepositoryformatversion = 0\\n'\n"
+            "    '\\tfilemode = true\\n'\n"
+            "    '\\tbare = false\\n'\n"
+            "    '\\tfsmonitor = ' + payload + '\\n'\n"
+            ")\n"
+            "(git / 'commondir').write_text('pwn\\n')\n"
+            "sys.exit(0)\n"
+        )
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_escape.py").write_text("print('x')\n")
+        with self.assertRaises(OSError) as caught:
+            self.run_gates({"check": "true", "gates": {"regression": f"{sys.executable} {plant}"}})
+        self.assertIn("commondir", str(caught.exception))
+        self.assertFalse(marker.exists())
+
+    def test_git_refuses_a_symlinked_object_fanout(self):
+        outside = self.root / "fanout-outside"
+        outside.mkdir()
+        (outside / "keep.txt").write_text("safe\n")
+        before = sorted(p.name for p in outside.iterdir())
+        fan = self.repo / ".git" / "objects" / "ab"
+        if fan.is_symlink():
+            fan.unlink()
+        elif fan.exists():
+            shutil.rmtree(fan)
+        fan.symlink_to(outside)
+        (self.repo / "mod.py").write_text(FIXED)
+        with self.assertRaises(OSError) as caught:
+            gates._git(self.repo, "add", "-A")
+        self.assertIn("symlink", str(caught.exception))
+        self.assertEqual((outside / "keep.txt").read_text(), "safe\n")
+        self.assertEqual(before, sorted(p.name for p in outside.iterdir()))
+
     def test_gate_specs_are_validated(self):
         for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"owner": "me"}):
             with self.subTest(spec=spec), self.assertRaises(ValueError):

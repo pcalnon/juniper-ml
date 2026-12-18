@@ -26,7 +26,9 @@ plain subprocess in tests. A task's gate spec is the `gates` mapping of its deco
 Git commands this module runs on the checkout do not honor that checkout's git config or `.lfsconfig`. The
 command under test is chosen by the task and, for a bug fix, executes the attempt's new test. That test can point
 `core.fsmonitor`, a clean/smudge filter, or a hook at a script, or replace a changed file with a symlink. The
-next `git checkout`, `git add`, or `Path.write_bytes` runs in this process, outside the sandbox.
+next `git checkout`, `git add`, or `Path.write_bytes` runs in this process, outside the sandbox. A `.git/commondir`
+file would send those commands to a different config, and a symlink under `.git/objects` would let `git add`
+create an object outside the checkout, so both are refused before git runs.
 """
 
 from __future__ import annotations
@@ -94,11 +96,36 @@ def _write_nofollow(path: Path, data: bytes, mode: int = 0o644) -> None:
         os.close(fd)
 
 
+def _refuse_git_symlinks(git_dir: Path) -> None:
+    """Refuse every symlink under `.git`. A fanout symlink is where `git add` creates a loose object."""
+    stack = [git_dir]
+    while stack:
+        current = stack.pop()
+        try:
+            entries = list(current.iterdir())
+        except OSError as exc:
+            raise OSError(f"{current} cannot be listed") from exc
+        for entry in entries:
+            st = _lstat(entry)
+            if st is None:
+                continue
+            if stat.S_ISLNK(st.st_mode):
+                raise OSError(f"{entry} is a symlink")
+            if stat.S_ISDIR(st.st_mode):
+                stack.append(entry)
+
+
 def _assert_git_dir(checkout: Path) -> None:
-    """Refuse a checkout whose git metadata is a symlink. `git add` writes through a symlinked object store."""
+    """Refuse a checkout whose git metadata is redirected or a symlink.
+
+    `git add` writes through a symlinked object store, including a fanout directory. A `commondir` file makes git
+    read config, hooks and objects from somewhere else, so the safe config written into `.git/config` never applies.
+    """
     git_dir = Path(checkout) / ".git"
     if not _real_dir(git_dir):
         raise OSError(f"{checkout}: .git is not a real directory")
+    if _lstat(git_dir / "commondir") is not None:
+        raise OSError(f"{checkout}: .git/commondir redirects git config, hooks and objects")
     for name in ("objects", "refs"):
         if not _real_dir(git_dir / name):
             raise OSError(f"{checkout}: .git/{name} is not a real directory")
@@ -110,6 +137,7 @@ def _assert_git_dir(checkout: Path) -> None:
     st = _lstat(config)
     if st is not None and not stat.S_ISREG(st.st_mode):
         raise OSError(f"{checkout}: .git/config is not a regular file")
+    _refuse_git_symlinks(git_dir)
 
 
 def _git_exec(checkout: Path, args: list[str], *, text: bool) -> subprocess.CompletedProcess:
