@@ -1831,6 +1831,12 @@ jobs:
           # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
           # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_ollama_host_record.py
+          # tests/test_ollama_config_stage.py: --config-only stages the systemd unit and the KV drop-in under the
+          # repo tmp and sudo-installs that file (not /dev/stdin). --dry-run prints both settings and does not call
+          # sudo. A failed install does not restart the service. verify_ollama.bash passes the KV check only when
+          # flash attention is 1 and the cache type is q8_0; a neighboring 1, a bare q8, or a loose q8_0 does not.
+          # No sudo, systemd, Ollama, GPU or network. Stdlib only.
+          python3 -m unittest -v tests/test_ollama_config_stage.py
           # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phase O1). Each tier
           # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
           # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces
