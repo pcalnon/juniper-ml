@@ -1838,9 +1838,14 @@ jobs:
           # database schema exits 2; row 1's handoff and committed decomposition route as the plan's §8 predicts.
           # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
           # blocks (all or none, in scope, a block missing its end is malformed), sandboxes (a shared clone whose
-          # push URL alone is DISABLED), the context pack (hazards verbatim within budget), a local attempt and the
-          # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
-          # neither. Stdlib plus PyYAML.
+          # push URL alone is DISABLED; a real URL, or DISABLED plus another URL, is rejected), the context pack
+          # (hazards verbatim within budget), a local attempt and the probe with a scripted model. A passing
+          # command does not carry a failing one (P4, P7). P5 does not call diff-cover when the coverage xml step
+          # fails. P6 treats testing.py as code and mod_test.py as the test, and restores the attempt when the
+          # base check raises. A timed-out command fails its gate. A dead model is recorded as error and its
+          # sandbox is removed. A model the probe skips is not a failure; when fewer than two models ran, the
+          # stored difficulty is null, not 0. The real diff-cover and bubblewrap tests skip here: this job
+          # installs neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
 
       - name: Run bash regression tests
