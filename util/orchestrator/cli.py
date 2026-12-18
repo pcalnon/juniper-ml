@@ -5,7 +5,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 and O2)
+Status:      permanent utility (phases O1 to O3)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.2, §9 row O1);
              conf/orchestrator/; tests/test_orchestrator.py
 
@@ -17,6 +17,12 @@ Usage:
   python3 util/orchestrator/cli.py task triage ARC [--seq N ...] [--all]
   python3 util/orchestrator/cli.py attempt ARC SEQ --model M [--base REV] [--memory-dir D] [--keep]
   python3 util/orchestrator/cli.py probe ARC SEQ [--model M ...] [--base REV] [--memory-dir D] [--keep]
+  python3 util/orchestrator/cli.py dispatch ARC [--seq N] [--base REV] [--effort E] [--skip-permissions] [--dry-run]
+  python3 util/orchestrator/cli.py follow-up SESSION [--seq N] [--note TEXT] [--dry-run]
+  python3 util/orchestrator/cli.py report SESSION --seq N --state progress|done|blocked|failed --note TEXT [--pr URL]
+  python3 util/orchestrator/cli.py decision add ARC --text T [--seq N] [--state waiting|granted|refused] [--source S]
+  python3 util/orchestrator/cli.py decision set ID granted|refused
+  python3 util/orchestrator/cli.py session set SESSION handed-off|closed
   python3 util/orchestrator/cli.py status [--arc ARC] [--json]
 
 Global options --db PATH (default $JUNIPER_ORCH_DB or ~/.local/state/juniper/orchestrator/state.db) and
@@ -31,7 +37,14 @@ change); every result keeps its reasons and the config hash it was made under.
 two or three models in turn and records a difficulty estimate (gates.yaml's probe caps and default models). Both
 refuse a task that triage put under a hard exclusion. Nothing either does is pushed.
 
-Exit status: 0 on success (`attempt`: the attempt passed its gates; 1 when it did not); 2 on an invalid config, decomposition or argument, or an unknown arc.
+`dispatch` starts a cloud session on a task, or on the whole arc as its lead without --seq: a worktree from REV
+(default origin/main), a full handoff that must pass the rubric's mechanical checks, and a headless launch through
+scripts/wake_the_claude.bash. `follow-up` resumes the same Claude Code session with only what changed. A session
+reports with `report` (an attempt of kind cloud); `decision` records what the Overtoad holds, and `status` lists
+waiting decisions first. `session set` marks a session handed off or closed, after which it gets no follow-up.
+
+Exit status: 0 on success (`attempt`: the attempt passed its gates; 1 when it did not; `dispatch` and `follow-up`: 1 when the
+launcher failed); 2 on an invalid config, decomposition or argument, an unknown arc or session, or a refused dispatch.
 """
 
 from __future__ import annotations
@@ -48,11 +61,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import yaml  # noqa: E402
 
-from orchestrator import config, db, gates, local_attempt, probe  # noqa: E402
+from orchestrator import cloud_dispatch, config, db, gates, handoff, local_attempt, probe  # noqa: E402
 from orchestrator.config import DIMENSIONS  # noqa: E402
 from orchestrator.triage import triage, triage_arc  # noqa: E402
 
-TASK_KEYS = {"title", "description", "files", "repos", "category", "check", "raises", "after", "gates"}
+TASK_KEYS = {"title", "description", "files", "repos", "category", "check", "raises", "after", "gates", "judged_by"}
 SHORT = {"size": "S", "complexity": "X", "criticality": "C", "difficulty": "D", "creativity": "K"}
 
 
@@ -129,6 +142,9 @@ def load_decomposition(path: Path) -> list[dict]:
                 raise UsageError(f"{where}: {key} must be a list")
         if any(not isinstance(n, int) or not 1 <= n < i for n in item.get("after", [])):
             raise UsageError(f"{where}: after must name earlier tasks by number (1 to {i - 1})")
+        judge = item.get("judged_by")
+        if judge is not None and (not isinstance(judge, int) or isinstance(judge, bool) or not i < judge <= len(items) or item.get("check") or not items[judge - 1].get("check")):
+            raise UsageError(f"{where}: judged_by must name a later task that has a check, on a task without one")
         check_raises(item.get("raises", {}), where)
         try:
             gates.check_spec(item.get("gates", {}), where)
@@ -143,7 +159,7 @@ def cmd_arc_decompose(conn, cfg, args) -> int:
         raise UsageError(f"arc {arc['slug']} already has tasks; add more with `task add`")
     items = load_decomposition(Path(args.file))
     for item in items:
-        task_id = db.add_task(conn, arc["id"], item["title"].strip(), item.get("description", ""), item.get("repos", []), item.get("files", []), item.get("category"), item.get("check"), item.get("raises", {}), item.get("after", []))
+        task_id = db.add_task(conn, arc["id"], item["title"].strip(), item.get("description", ""), item.get("repos", []), item.get("files", []), item.get("category"), item.get("check"), item.get("raises", {}), item.get("after", []), item.get("judged_by"))
         if item.get("gates"):
             db.set_task_gates(conn, task_id, item["gates"])
     print(f"arc {arc['slug']}: {len(items)} task(s) added; run `task triage {arc['slug']}`")
@@ -230,6 +246,80 @@ def cmd_probe(conn, cfg, args) -> int:
     return 0
 
 
+def get_session(conn, ref: int):
+    row = db.get_session(conn, ref)
+    if row is None:
+        raise UsageError(f"no session {ref}")
+    return row
+
+
+def print_sent(r: dict) -> None:
+    print(f"session {r['session_id']}: {r['state']}")
+    print("  handoff: " + r["handoff"])
+    print("  command: " + " ".join(r["command"]))
+    if r.get("log"):
+        print("  log: " + r["log"])
+    if r["state"] == "failed":
+        print("  " + (r.get("output") or "").strip().replace("\n", "\n  "))
+
+
+def cmd_dispatch(conn, cfg, args) -> int:
+    arc = get_arc(conn, args.arc)
+    task = get_task(conn, arc, args.seq) if args.seq else None
+    try:
+        r = cloud_dispatch.dispatch(conn, cfg, arc, task, REPO, local_attempt.sandbox.primary_checkout(REPO).parent, base=args.base, effort=args.effort, skip_permissions=args.skip_permissions, dry_run=args.dry_run)
+    except cloud_dispatch.DispatchError as exc:
+        raise UsageError(str(exc)) from exc
+    print(f"{r['tier']} {r['model']}/{r['effort']} on {r['branch']} at {r['base_sha'][:8]}; Claude Code session {r['claude_session_id']}")
+    print_sent(r)
+    return 0 if r["state"] in ("sent", "dry-run") else 1
+
+
+def cmd_follow_up(conn, cfg, args) -> int:
+    session = get_session(conn, args.session)
+    task = None
+    if args.seq:
+        arc = conn.execute("SELECT * FROM arcs WHERE id = ?", (session["arc_id"],)).fetchone()
+        task = get_task(conn, arc, args.seq)
+    try:
+        r = cloud_dispatch.follow_up(conn, session, task, args.note, dry_run=args.dry_run)
+    except (cloud_dispatch.DispatchError, handoff.HandoffError) as exc:
+        raise UsageError(str(exc)) from exc
+    print_sent(r)
+    return 0 if r["state"] in ("sent", "dry-run") else 1
+
+
+def cmd_report(conn, cfg, args) -> int:
+    session = get_session(conn, args.session)
+    arc = conn.execute("SELECT * FROM arcs WHERE id = ?", (session["arc_id"],)).fetchone()
+    task = get_task(conn, arc, args.seq)
+    result = {"note": args.note, "pr": args.pr, "head_sha": local_attempt.subprocess_out(Path(session["cwd"]), "rev-parse", "HEAD").strip() if Path(session["cwd"]).is_dir() else None}
+    attempt_id = db.add_report(conn, session, task["id"], args.state, result)
+    print(f"arc {arc['slug']} task {task['seq']}: {args.state} (attempt {attempt_id})")
+    return 0
+
+
+def cmd_decision(conn, cfg, args) -> int:
+    if args.action == "add":
+        arc = get_arc(conn, args.arc)
+        task_id = get_task(conn, arc, args.seq)["id"] if args.seq else None
+        decision_id = db.add_decision(conn, arc["id"], args.text, args.state, args.source, task_id)
+        print(f"decision {decision_id}: {args.state}")
+    else:
+        if not conn.execute("SELECT 1 FROM decisions WHERE id = ?", (args.id,)).fetchone():
+            raise UsageError(f"no decision {args.id}")
+        db.decide(conn, args.id, args.state)
+        print(f"decision {args.id}: {args.state}")
+    return 0
+
+
+def cmd_session(conn, cfg, args) -> int:
+    get_session(conn, args.session)
+    db.set_session_state(conn, args.session, args.state)
+    print(f"session {args.session}: {args.state}")
+    return 0
+
+
 def describe(result: dict) -> str:
     scores = " ".join(f"{SHORT[d]}{result['scores'][d]}" for d in DIMENSIONS)
     route = f"{result['route_tier']} {result['model']}" + (f"/{result['effort']}" if result["effort"] else "")
@@ -247,7 +337,9 @@ def arc_report(conn, arc) -> dict:
     tasks = []
     for row in db.tasks(conn, arc["id"]):
         tasks.append({"seq": row["seq"], "title": row["title"], "state": row["state"], "category": row["category"], "after": json.loads(row["depends_on"]), "triage": db.latest_triage(conn, row["id"])})
-    return {"slug": arc["slug"], "title": arc["title"], "state": arc["state"], "source_path": arc["source_path"], "source_sha256": arc["source_sha256"], "triage": json.loads(arc["triage"]) if arc["triage"] else None, "tasks": tasks}
+    decisions = [{k: d[k] for k in ("id", "text", "state", "source", "created_at", "decided_at")} for d in db.decisions(conn, arc["id"])]
+    sessions = [{k: s[k] for k in ("id", "tier", "model", "effort", "claude_session_id", "cwd", "branch", "state", "created_at")} for s in db.sessions(conn, arc["id"])]
+    return {"slug": arc["slug"], "title": arc["title"], "state": arc["state"], "source_path": arc["source_path"], "source_sha256": arc["source_sha256"], "triage": json.loads(arc["triage"]) if arc["triage"] else None, "tasks": tasks, "decisions": decisions, "sessions": sessions}
 
 
 def cmd_status(conn, cfg, args) -> int:
@@ -258,6 +350,11 @@ def cmd_status(conn, cfg, args) -> int:
         return 0
     if not reports:
         print("no arcs")
+    waiting = [(rep["slug"], d) for rep in reports for d in rep["decisions"] if d["state"] == "waiting"]
+    if waiting:
+        print("waiting for the Overtoad:")
+        for slug, d in waiting:
+            print(f"  decision {d['id']} ({slug}): {d['text']}")
     for rep in reports:
         lead = rep["triage"] or {}
         untriaged = sum(1 for t in rep["tasks"] if t["triage"] is None)
@@ -269,6 +366,9 @@ def cmd_status(conn, cfg, args) -> int:
         print(f"{rep['slug']} [{rep['state']}] lead {lead.get('lead_tier')} ({lead.get('lead_effort')}), decomposer {lead.get('decomposer_tier')}: {len(rep['tasks'])} task(s), {untriaged} untriaged")
         if routes:
             print("  routes: " + ", ".join(f"{k} x{v}" for k, v in sorted(routes.items())))
+        for s in rep["sessions"]:
+            if s["state"] != "dry-run":
+                print(f"  session {s['id']} [{s['state']}] {s['tier']} {s['model']}/{s['effort']} {s['branch']} ({s['claude_session_id']})")
         if args.arc:
             print(f"  {rep['title']}")
             if lead:
@@ -330,6 +430,45 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--memory-dir")
         p.add_argument("--keep", action="store_true")
         p.set_defaults(func=func)
+
+    p = sub.add_parser("dispatch")
+    p.add_argument("arc")
+    p.add_argument("--seq", type=int)
+    p.add_argument("--base", default="origin/main")
+    p.add_argument("--effort", choices=config.EFFORTS)
+    p.add_argument("--skip-permissions", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_dispatch)
+    p = sub.add_parser("follow-up")
+    p.add_argument("session", type=int)
+    p.add_argument("--seq", type=int)
+    p.add_argument("--note")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_follow_up)
+    p = sub.add_parser("report")
+    p.add_argument("session", type=int)
+    p.add_argument("--seq", type=int, required=True)
+    p.add_argument("--state", choices=handoff.REPORT_STATES, required=True)
+    p.add_argument("--note", required=True)
+    p.add_argument("--pr")
+    p.set_defaults(func=cmd_report)
+    decision = sub.add_parser("decision").add_subparsers(dest="action", required=True)
+    p = decision.add_parser("add")
+    p.add_argument("arc")
+    p.add_argument("--text", required=True)
+    p.add_argument("--seq", type=int)
+    p.add_argument("--state", choices=("waiting", "granted", "refused"), default="waiting")
+    p.add_argument("--source")
+    p.set_defaults(func=cmd_decision)
+    p = decision.add_parser("set")
+    p.add_argument("id", type=int)
+    p.add_argument("state", choices=("granted", "refused"))
+    p.set_defaults(func=cmd_decision)
+    session = sub.add_parser("session").add_subparsers(dest="action", required=True)
+    p = session.add_parser("set")
+    p.add_argument("session", type=int)
+    p.add_argument("state", choices=("handed-off", "closed"))
+    p.set_defaults(func=cmd_session)
 
     p = sub.add_parser("status")
     p.add_argument("--arc")

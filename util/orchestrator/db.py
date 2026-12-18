@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 and O2)
+Status:      permanent utility (phases O1 to O3)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§3, §7.4);
              tests/test_orchestrator.py
 
@@ -14,8 +14,9 @@ overrides it; tests point it into their own temporary directory.
 
 MIGRATIONS is append-only: each entry moves the schema up one version, and a database newer than this code is
 refused rather than guessed at. Phase O1 holds arcs, their tasks and every triage of each task; phase O2 adds each
-task's gate spec, every local attempt with its gate verdicts, and every probe. Later phases add sessions,
-certifications, decisions and the queue as new migrations.
+task's gate spec, every local attempt with its gate verdicts, and every probe; phase O3 adds the Overtoad's
+decisions, cloud sessions, every handoff sent to a session, and a session's reports (attempts of kind 'cloud').
+Later phases add certifications and the queue as new migrations.
 """
 
 from __future__ import annotations
@@ -99,6 +100,53 @@ MIGRATIONS: list[str] = [
         finished_at TEXT
     );
     """,
+    # Phase O3: the Overtoad's decisions, cloud sessions, every handoff sent to one, a session's reports as attempts
+    # of kind 'cloud', and the later task (by seq) whose check judges a task that has none of its own.
+    """
+    CREATE TABLE decisions (
+        id INTEGER PRIMARY KEY,
+        arc_id INTEGER NOT NULL REFERENCES arcs(id),
+        task_id INTEGER REFERENCES tasks(id),
+        text TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('waiting', 'granted', 'refused')),
+        source TEXT,
+        created_at TEXT NOT NULL,
+        decided_at TEXT
+    );
+    CREATE TABLE sessions (
+        id INTEGER PRIMARY KEY,
+        arc_id INTEGER NOT NULL REFERENCES arcs(id),
+        task_id INTEGER REFERENCES tasks(id),
+        tier TEXT NOT NULL,
+        model TEXT NOT NULL,
+        effort TEXT,
+        claude_session_id TEXT NOT NULL UNIQUE,
+        repo TEXT NOT NULL,
+        cwd TEXT NOT NULL,
+        branch TEXT,
+        base_sha TEXT NOT NULL,
+        skip_permissions INTEGER NOT NULL DEFAULT 0,
+        state TEXT NOT NULL CHECK (state IN ('dry-run', 'active', 'failed', 'handed-off', 'closed')),
+        results_dir TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        closed_at TEXT
+    );
+    CREATE TABLE messages (
+        id INTEGER PRIMARY KEY,
+        session_id INTEGER NOT NULL REFERENCES sessions(id),
+        kind TEXT NOT NULL CHECK (kind IN ('full', 'follow-up')),
+        path TEXT NOT NULL,
+        sha256 TEXT NOT NULL,
+        command TEXT NOT NULL,
+        state TEXT NOT NULL CHECK (state IN ('dry-run', 'sent', 'failed')),
+        output TEXT,
+        attempt_mark INTEGER NOT NULL,
+        decision_mark TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    ALTER TABLE attempts ADD COLUMN session_id INTEGER REFERENCES sessions(id);
+    ALTER TABLE tasks ADD COLUMN judged_by INTEGER;
+    """,
 ]
 
 
@@ -157,8 +205,8 @@ def get_arc(conn, ref: str) -> sqlite3.Row | None:
     return row
 
 
-def add_task(conn, arc_id: int, title: str, description: str = "", repos=(), files=(), category: str | None = None, check_cmd: str | None = None, raises: dict | None = None, depends_on=()) -> int:
-    """Append a task to an arc; depends_on names earlier tasks of the same arc by seq."""
+def add_task(conn, arc_id: int, title: str, description: str = "", repos=(), files=(), category: str | None = None, check_cmd: str | None = None, raises: dict | None = None, depends_on=(), judged_by: int | None = None) -> int:
+    """Append a task to an arc; depends_on names earlier tasks of the same arc by seq, judged_by a later one."""
     seqs = {r[0] for r in conn.execute("SELECT seq FROM tasks WHERE arc_id = ?", (arc_id,))}
     missing = sorted(set(depends_on) - seqs)
     if missing:
@@ -166,8 +214,8 @@ def add_task(conn, arc_id: int, title: str, description: str = "", repos=(), fil
     seq = max(seqs, default=0) + 1
     with conn:
         cur = conn.execute(
-            "INSERT INTO tasks (arc_id, seq, title, description, repos, files, category, check_cmd, raises, depends_on, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (arc_id, seq, title, description, json.dumps(list(repos)), json.dumps(list(files)), category, check_cmd, json.dumps(raises or {}), json.dumps(sorted(set(depends_on))), now()),
+            "INSERT INTO tasks (arc_id, seq, title, description, repos, files, category, check_cmd, raises, depends_on, judged_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (arc_id, seq, title, description, json.dumps(list(repos)), json.dumps(list(files)), category, check_cmd, json.dumps(raises or {}), json.dumps(sorted(set(depends_on))), judged_by, now()),
         )
     return cur.lastrowid
 
@@ -238,3 +286,81 @@ def finish_probe(conn, probe_id: int, difficulty: int, result: dict) -> None:
 
 def attempts(conn, task_id: int) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM attempts WHERE task_id = ? ORDER BY id", (task_id,)).fetchall()
+
+
+def add_decision(conn, arc_id: int, text: str, state: str, source: str | None = None, task_id: int | None = None) -> int:
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO decisions (arc_id, task_id, text, state, source, created_at, decided_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (arc_id, task_id, text, state, source, now(), None if state == "waiting" else now()),
+        )
+    return cur.lastrowid
+
+
+def decide(conn, decision_id: int, state: str) -> None:
+    with conn:
+        conn.execute("UPDATE decisions SET state = ?, decided_at = ? WHERE id = ?", (state, now(), decision_id))
+
+
+def decisions(conn, arc_id: int | None = None, state: str | None = None) -> list[sqlite3.Row]:
+    sql, args = "SELECT * FROM decisions WHERE 1 = 1", []
+    if arc_id is not None:
+        sql, args = sql + " AND arc_id = ?", args + [arc_id]
+    if state is not None:
+        sql, args = sql + " AND state = ?", args + [state]
+    return conn.execute(sql + " ORDER BY id", args).fetchall()
+
+
+SESSION_KEYS = ("arc_id", "task_id", "tier", "model", "effort", "claude_session_id", "repo", "cwd", "branch", "base_sha", "skip_permissions", "state", "results_dir")
+
+
+def add_session(conn, **values) -> int:
+    with conn:
+        cur = conn.execute(f"INSERT INTO sessions ({', '.join(SESSION_KEYS)}, created_at) VALUES ({', '.join('?' * (len(SESSION_KEYS) + 1))})", [values[k] for k in SESSION_KEYS] + [now()])
+    return cur.lastrowid
+
+
+def get_session(conn, session_id: int) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM sessions WHERE id = ?", (session_id,)).fetchone()
+
+
+def sessions(conn, arc_id: int | None = None) -> list[sqlite3.Row]:
+    if arc_id is None:
+        return conn.execute("SELECT * FROM sessions ORDER BY id").fetchall()
+    return conn.execute("SELECT * FROM sessions WHERE arc_id = ? ORDER BY id", (arc_id,)).fetchall()
+
+
+def set_session_state(conn, session_id: int, state: str) -> None:
+    closed = now() if state in ("handed-off", "closed", "failed") else None
+    with conn:
+        conn.execute("UPDATE sessions SET state = ?, closed_at = ? WHERE id = ?", (state, closed, session_id))
+
+
+def add_message(conn, session_id: int, kind: str, path: str, sha256: str, command: list[str], state: str, output: str | None) -> int:
+    """Record a message with a watermark of the state it reported: the last attempt id and every decision's state,
+    so a follow-up lists exactly what came after it. Timestamps have whole seconds and would miss a same-second change."""
+    mark = conn.execute("SELECT COALESCE(MAX(id), 0) FROM attempts").fetchone()[0]
+    decided = json.dumps({str(r[0]): r[1] for r in conn.execute("SELECT id, state FROM decisions")})
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO messages (session_id, kind, path, sha256, command, state, output, attempt_mark, decision_mark, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (session_id, kind, path, sha256, json.dumps(command), state, output, mark, decided, now()),
+        )
+    return cur.lastrowid
+
+
+def messages(conn, session_id: int) -> list[sqlite3.Row]:
+    return conn.execute("SELECT * FROM messages WHERE session_id = ? ORDER BY id", (session_id,)).fetchall()
+
+
+def add_report(conn, session: sqlite3.Row, task_id: int, state: str, result: dict) -> int:
+    """A cloud session's report on a task: an attempt of kind 'cloud' (§5.3). done and failed finish the task."""
+    passed = {"done": True, "failed": False}.get(state)
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO attempts (task_id, kind, model, base_sha, sandbox, state, passed, result, session_id, created_at, finished_at) VALUES (?, 'cloud', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (task_id, session["model"], session["base_sha"], session["cwd"], state, None if passed is None else int(passed), json.dumps(result), session["id"], now(), now()),
+        )
+        if state in ("done", "blocked", "failed"):
+            conn.execute("UPDATE tasks SET state = ? WHERE id = ?", (state, task_id))
+    return cur.lastrowid
