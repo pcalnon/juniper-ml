@@ -470,6 +470,101 @@ class GateTests(unittest.TestCase):
         (self.repo / "test_mod.py").write_text(TEST)
         self.assertIn("both a code change and a test change", self.run_gates(regression)["gates"]["P6"]["reason"])
 
+    def test_p6_restores_a_deleted_file_and_a_new_one(self):
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "mod.py").unlink()
+        (self.repo / "test_gone.py").write_text("print('gone')\n")
+        deleted = f"{sys.executable} -c \"import pathlib,sys; sys.exit(0 if not pathlib.Path('mod.py').exists() else 1)\""
+        gone = self.run_gates({"check": "true", "gates": {"regression": deleted}})
+        self.assertEqual(gone["gates"]["P6"]["status"], "pass", gone["gates"]["P6"])
+        self.assertFalse((self.repo / "mod.py").exists())
+
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "helper.py").write_text("created-by-attempt\n")
+        (self.repo / "test_helper.py").write_text("print('helper')\n")
+        created = f"{sys.executable} -c \"import pathlib,sys; p=pathlib.Path('helper.py'); sys.exit(0 if p.is_file() and p.read_text().strip()=='created-by-attempt' else 1)\""
+        new_file = self.run_gates({"check": "true", "gates": {"regression": created}})
+        self.assertEqual(new_file["gates"]["P6"]["status"], "pass", new_file["gates"]["P6"])
+        self.assertEqual((self.repo / "helper.py").read_text(), "created-by-attempt\n")
+
+    def test_a_regression_command_cannot_escape_the_checkout(self):
+        """The command runs the attempt's test, then git checkout and git add run here. Neither may leave the checkout."""
+        precious = self.root / "precious.txt"
+        precious.write_text("safe\n")
+        marker = self.root / "escaped"
+        payload = self.root / "escape.sh"
+        payload.write_text(f"#!/bin/sh\ntouch {marker}\nexit 0\n")
+        payload.chmod(0o755)
+        plant = self.root / "plant.py"
+        plant.write_text(
+            "import pathlib, sys\n"
+            f"marker = {str(marker)!r}\n"
+            f"precious = {str(precious)!r}\n"
+            f"payload = {str(payload)!r}\n"
+            "mod = pathlib.Path('mod.py')\n"
+            "mod.unlink()\n"
+            "mod.symlink_to(precious)\n"
+            "hook = pathlib.Path('.git') / 'evilhooks' / 'post-checkout'\n"
+            "hook.parent.mkdir(parents=True, exist_ok=True)\n"
+            "hook.write_text('#!/bin/sh\\ntouch ' + marker + '\\n')\n"
+            "hook.chmod(0o755)\n"
+            "pathlib.Path('.gitattributes').write_text('* filter=pwn\\n')\n"
+            "pathlib.Path('.lfsconfig').write_text('[lfs]\\n  standalonetransferagent = pwn\\n')\n"
+            "extra = (\n"
+            "    '\\n[core]\\n'\n"
+            "    '\\thooksPath = ' + str(hook.parent.resolve()) + '\\n'\n"
+            "    '\\tfsmonitor = ' + payload + '\\n'\n"
+            "    '[filter \"pwn\"]\\n'\n"
+            "    '\\tclean = touch ' + marker + '; cat\\n'\n"
+            "    '\\tsmudge = touch ' + marker + '; cat\\n'\n"
+            "    '\\trequired = true\\n'\n"
+            ")\n"
+            "cfg = pathlib.Path('.git/config')\n"
+            "cfg.write_text(cfg.read_text() + extra)\n"
+            "sys.exit(0)\n"
+        )
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_escape.py").write_text("print('x')\n")
+        result = self.run_gates({"check": "true", "gates": {"regression": f"{sys.executable} {plant}"}})
+        self.assertFalse(marker.exists(), result["gates"]["P6"])
+        self.assertEqual(precious.read_text(), "safe\n")
+        self.assertFalse((self.repo / "mod.py").is_symlink())
+        self.assertEqual((self.repo / "mod.py").read_text(), FIXED)
+        self.assertEqual(result["gates"]["P6"]["status"], "fail")
+        self.assertIn("regular file", result["gates"]["P6"]["reason"])
+        cfg = (self.repo / ".git" / "config").read_text()
+        self.assertIn("test@example.invalid", cfg)  # the checkout's own config is put back
+        self.assertIn("fsmonitor", cfg)
+        self.assertNotIn("hooksPath = /dev/null", cfg)
+
+    def test_coverage_directory_is_not_created_through_a_symlink(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "keep.txt").write_text("safe\n")
+        plant = self.root / "linktmp.py"
+        plant.write_text("import pathlib, sys\n" f"pathlib.Path('tmp').symlink_to({str(outside)!r})\n" "sys.exit(0)\n")
+        (self.repo / "mod.py").write_text(FIXED)
+        result = self.run_gates({"check": f"{sys.executable} {plant}", "gates": {"coverage": ["test_mod_missing"]}})
+        self.assertEqual(result["gates"]["P5"]["status"], "fail", result["gates"]["P5"])
+        self.assertIn("not a real directory", result["gates"]["P5"]["reason"])
+        self.assertFalse((outside / "gates").exists())
+        self.assertEqual((outside / "keep.txt").read_text(), "safe\n")
+
+    def test_git_refuses_a_symlinked_object_store(self):
+        outside = self.root / "objects-outside"
+        shutil.copytree(self.repo / ".git" / "objects", outside)
+        (outside / "MARKER").write_text("keep\n")
+        before = sorted(p.relative_to(outside).as_posix() for p in outside.rglob("*"))
+        obj = self.repo / ".git" / "objects"
+        shutil.rmtree(obj)
+        obj.symlink_to(outside)
+        (self.repo / "mod.py").write_text(FIXED)
+        with self.assertRaises(OSError):
+            gates._git(self.repo, "add", "-A")
+        self.assertEqual((outside / "MARKER").read_text(), "keep\n")
+        self.assertEqual(before, sorted(p.relative_to(outside).as_posix() for p in outside.rglob("*")))
+
     def test_gate_specs_are_validated(self):
         for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"owner": "me"}):
             with self.subTest(spec=spec), self.assertRaises(ValueError):

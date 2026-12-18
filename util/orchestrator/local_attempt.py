@@ -196,7 +196,7 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
             return result
         run_in_box = runner or sandbox.run
         verdicts = gates.run_gates(box, base_sha, task, cfg, run_in_box, tools)
-        diff = subprocess_out(box, "diff", "--cached", base_sha)
+        diff = gates._git(box, "diff", "--cached", "--no-ext-diff", base_sha)
         (out / "attempt.diff").write_text(diff, encoding="utf-8")
         for name, v in verdicts["gates"].items():
             (out / f"{name}.log").write_text(v["log"], encoding="utf-8")
