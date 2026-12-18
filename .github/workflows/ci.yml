@@ -1842,6 +1842,13 @@ jobs:
           # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
           # neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
+          # tests/test_orchestrator_isolation_bounds.py: bounds the O1/O2 suite leaves open. A repeated ./ does
+          # not hide a hard-exclusion path. A task title cannot leave the sandbox root, a punctuation-only title
+          # slugs to task, and a 40-character slug collision does not clobber. The whole-file cutoff counts bytes.
+          # An identifier outranks an earlier prose hit. A reply at the 4096-token output cap is truncated, the
+          # first NOTE is kept, and keep=True leaves the sandbox. A new file is edited by a later block or not
+          # written. A gate log past 4000 characters keeps its tail. Stdlib plus PyYAML; no model or GPU.
+          python3 -m unittest -v tests/test_orchestrator_isolation_bounds.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
