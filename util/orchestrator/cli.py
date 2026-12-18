@@ -18,10 +18,10 @@ Usage:
   python3 util/orchestrator/cli.py attempt ARC SEQ --model M [--base REV] [--memory-dir D] [--keep]
   python3 util/orchestrator/cli.py probe ARC SEQ [--model M ...] [--base REV] [--memory-dir D] [--keep]
   python3 util/orchestrator/cli.py dispatch ARC [--seq N] [--base REV] [--effort E] [--skip-permissions] [--dry-run]
-  python3 util/orchestrator/cli.py follow-up SESSION [--seq N] [--note TEXT] [--dry-run]
+  python3 util/orchestrator/cli.py follow-up SESSION [--seq N] [--note TEXT] [--skip-permissions] [--dry-run]
   python3 util/orchestrator/cli.py report SESSION --seq N --state progress|done|blocked|failed --note TEXT [--pr URL]
-  python3 util/orchestrator/cli.py decision add ARC --text T [--seq N] [--state waiting|granted|refused] [--source S]
-  python3 util/orchestrator/cli.py decision set ID granted|refused
+  python3 util/orchestrator/cli.py decision add ARC --text T [--seq N] [--source S]
+  python3 util/orchestrator/cli.py decision set ID granted|refused   (the operator's; `add` records only waiting)
   python3 util/orchestrator/cli.py session set SESSION handed-off|closed
   python3 util/orchestrator/cli.py status [--arc ARC] [--json]
 
@@ -112,6 +112,8 @@ def cmd_arc_add(conn, cfg, args) -> int:
     if not title:
         raise UsageError(f"{path}: no '# ' title line")
     slug = args.slug or re.sub(r"^HANDOFF_", "", path.stem)
+    if not db.SLUG.fullmatch(slug):
+        raise UsageError(f"arc slug {slug!r} must match {db.SLUG.pattern}: it becomes a branch, a directory and a shell word")
     if db.get_arc(conn, slug):
         raise UsageError(f"arc {slug!r} already exists")
     arc_id = db.add_arc(conn, slug, title, text, str(path), hashlib.sha256(text.encode()).hexdigest(), args.repo, args.file)
@@ -282,7 +284,7 @@ def cmd_follow_up(conn, cfg, args) -> int:
         arc = conn.execute("SELECT * FROM arcs WHERE id = ?", (session["arc_id"],)).fetchone()
         task = get_task(conn, arc, args.seq)
     try:
-        r = cloud_dispatch.follow_up(conn, session, task, args.note, dry_run=args.dry_run)
+        r = cloud_dispatch.follow_up(conn, session, task, args.note, skip_permissions=args.skip_permissions, dry_run=args.dry_run)
     except (cloud_dispatch.DispatchError, handoff.HandoffError) as exc:
         raise UsageError(str(exc)) from exc
     print_sent(r)
@@ -303,8 +305,8 @@ def cmd_decision(conn, cfg, args) -> int:
     if args.action == "add":
         arc = get_arc(conn, args.arc)
         task_id = get_task(conn, arc, args.seq)["id"] if args.seq else None
-        decision_id = db.add_decision(conn, arc["id"], args.text, args.state, args.source, task_id)
-        print(f"decision {decision_id}: {args.state}")
+        decision_id = db.add_decision(conn, arc["id"], args.text, "waiting", args.source, task_id)
+        print(f"decision {decision_id}: waiting")
     else:
         if not conn.execute("SELECT 1 FROM decisions WHERE id = ?", (args.id,)).fetchone():
             raise UsageError(f"no decision {args.id}")
@@ -443,6 +445,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("session", type=int)
     p.add_argument("--seq", type=int)
     p.add_argument("--note")
+    p.add_argument("--skip-permissions", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_follow_up)
     p = sub.add_parser("report")
@@ -457,7 +460,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("arc")
     p.add_argument("--text", required=True)
     p.add_argument("--seq", type=int)
-    p.add_argument("--state", choices=("waiting", "granted", "refused"), default="waiting")
     p.add_argument("--source")
     p.set_defaults(func=cmd_decision)
     p = decision.add_parser("set")

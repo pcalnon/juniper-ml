@@ -307,6 +307,8 @@ What building O3 found:
 - **A handoff must name its database.** Every CLI command in a handoff passes `--db`, so a session reports where it was dispatched from.
 - **Where handoffs live.** §5.1 archives handoffs under `prompts/thread-handoff_automated-prompts/`. A generated one goes to the primary checkout's `tmp/orchestrator/sessions/<uuid>/` under a canonical `HANDOFF_*` name instead, with the launcher's log and session file; committing one there is the lead's call, since writing into the primary checkout would mix with other sessions' work.
 - **Cloud caps** are proposed values in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) until §11 question 4 is answered.
+- **A review of juniper-ml#3006 found sinks a session could reach.** An arc slug now matches `[A-Za-z0-9][A-Za-z0-9._-]*`, since it becomes a branch, a directory and a shell word, and handoff commands quote their paths. `decision add` records only `waiting`; granting is the operator's `decision set`, which no handoff names. A follow-up passes `--skip-permissions` only when its own invocation does, and quotes the notes and decision texts it relays as data. A cloud session keeps the operator's environment and a linked worktree on purpose: unlike §6.3's sandbox, it pushes and opens pull requests as the operator.
+- **A `done` report is self-certified until O4.** `report --state done` marks a task passed without running its check. O4's worker runs a task's check itself before it accepts `done`.
 
 ## 10. Risks
 

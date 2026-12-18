@@ -18,7 +18,12 @@ in that worktree. The launcher runs Claude Code under nohup and returns; its log
 session's results directory (the primary checkout's tmp/orchestrator/sessions/<uuid>/), through WTC_LOGS_DIR and
 WTC_SESSIONS_DIR. follow_up() sends `--resume <uuid>` from the same worktree, so the message reaches the same
 session (Claude Code keeps the id unless --fork-session is passed), and only when handoff.choose_kind() says the
-session holds the arc and its Claude Code process has exited.
+session holds the arc and its Claude Code process has exited. --skip-permissions applies to the invocation that passes
+it: a follow-up does not inherit it from the dispatch.
+
+The launched session inherits the operator's environment and works in a linked worktree on purpose: unlike a local
+sandbox (sandbox.py, the plan's §6.3), a cloud session is a trusted Claude Code session that pushes and opens pull
+requests with the operator's credentials, as any session the operator starts does.
 
 A task routed to a local tier is refused (`juniper-orch attempt` runs those), and so is a launch over gates.yaml's
 cloud caps: running sessions, and T4 sessions per UTC day. A dry run records the session and its handoff and prints
@@ -69,12 +74,12 @@ def run_launcher(cmd: list[str], cwd: Path, env: dict) -> subprocess.CompletedPr
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=120)
 
 
-def _launch(conn, session, kind: str, text: str, name: str, cmd_args: dict, env: dict | None, dry_run: bool, runner, launcher: Path) -> dict:
+def _launch(conn, session, kind: str, text: str, name: str, cmd_args: dict, skip_permissions: bool, env: dict | None, dry_run: bool, runner, launcher: Path) -> dict:
     out = Path(session["results_dir"])
     out.mkdir(parents=True, exist_ok=True)
     path = out / name
     path.write_text(text, encoding="utf-8")
-    cmd = launcher_cmd(launcher, session["model"], session["effort"], path, skip_permissions=bool(session["skip_permissions"]), **cmd_args)
+    cmd = launcher_cmd(launcher, session["model"], session["effort"], path, skip_permissions=skip_permissions, **cmd_args)
     sha = hashlib.sha256(text.encode()).hexdigest()
     if dry_run:
         db.add_message(conn, session["id"], kind, str(path), sha, cmd, "dry-run", None)
@@ -158,13 +163,13 @@ def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = 
         except sandbox.SandboxError as exc:
             db.set_session_state(conn, sid, "failed")
             raise DispatchError(str(exc)) from exc
-    sent = _launch(conn, session, "full", text, name, {"new_id": claude_id}, env, dry_run, runner, launcher)
+    sent = _launch(conn, session, "full", text, name, {"new_id": claude_id}, skip_permissions, env, dry_run, runner, launcher)
     if not dry_run:
         db.set_session_state(conn, sid, "active" if sent["state"] == "sent" else "failed")
     return {**sent, "claude_session_id": claude_id, "tier": tier, "model": model, "effort": effort, "cwd": str(cwd), "branch": branch, "base_sha": base_sha}
 
 
-def follow_up(conn, session, task, note: str | None = None, dry_run: bool = False, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER) -> dict:
+def follow_up(conn, session, task, note: str | None = None, skip_permissions: bool = False, dry_run: bool = False, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER) -> dict:
     """Send a follow-up to a session that holds its arc; refuse when it needs a full handoff or is still running."""
     if handoff.choose_kind(conn, session) != "follow-up":
         raise DispatchError(f"session {session['id']} ({session['state']}) holds no full handoff: start a new session with `juniper-orch dispatch`")
@@ -175,4 +180,4 @@ def follow_up(conn, session, task, note: str | None = None, dry_run: bool = Fals
     arc = conn.execute("SELECT * FROM arcs WHERE id = ?", (session["arc_id"],)).fetchone()
     text = handoff.render_followup(conn, arc, task, session, note, handoff.cli_for(Path(session["repo"]), session))
     n = len(db.messages(conn, session["id"]))
-    return _launch(conn, session, "follow-up", text, f"followup-{n}.md", {"resume": session["claude_session_id"]}, env, dry_run, runner, launcher)
+    return _launch(conn, session, "follow-up", text, f"followup-{n}.md", {"resume": session["claude_session_id"]}, skip_permissions, env, dry_run, runner, launcher)

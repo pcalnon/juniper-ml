@@ -720,7 +720,7 @@ class DispatchTests(unittest.TestCase):
             if len(lines) >= n:
                 return [json.loads(line) for line in lines]
             subprocess.run(["sleep", "0.1"])
-        self.fail(f"claude was called {len(lines)} time(s), want {n}")
+        raise self.failureException(f"claude was called {len(lines)} time(s), want {n}")
 
     def test_a_full_handoff_passes_the_rubric_checks_and_carries_the_arcs_state(self):
         r = self.dispatch(dry_run=True)
@@ -771,7 +771,7 @@ class DispatchTests(unittest.TestCase):
                 self.assertIn(rid, {f["id"] for f in handoff.check(text, self.repo, self.base, r["cwd"])})
 
     def test_a_launch_and_a_follow_up_reach_the_same_session_in_its_worktree(self):
-        r = self.dispatch(self.docs)
+        r = self.dispatch(self.docs, skip_permissions=True)
         self.assertEqual(r["state"], "sent", r.get("output"))
         cwd = Path(r["cwd"])
         self.assertEqual((git(cwd, "rev-parse", "HEAD").strip(), git(cwd, "branch", "--show-current").strip()), (self.base, "feature/orch-a-t1"))
@@ -781,7 +781,7 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(argv[argv.index("--session-id") + 1], r["claude_session_id"])
         self.assertEqual((argv[argv.index("--model") + 1], argv[argv.index("--effort") + 1]), ("opus", r["effort"]))
         self.assertIn("--print", argv)
-        self.assertNotIn("--dangerously-skip-permissions", argv)
+        self.assertIn("--dangerously-skip-permissions", argv)
         self.assertEqual(argv[-1], Path(r["handoff"]).read_text().rstrip("\n"))  # the launcher reads it with $(...)
         session = db.get_session(self.conn, r["session_id"])
         self.assertEqual((session["state"], handoff.choose_kind(self.conn, session)), ("active", "follow-up"))
@@ -796,9 +796,10 @@ class DispatchTests(unittest.TestCase):
         self.assertNotIn("--session-id", second["argv"])
         prompt = second["argv"][-1]
         self.assertIn("Task 1: session", prompt)
-        self.assertIn("reported `done`: added the entry", prompt)
+        self.assertIn('reported `done`, noting "added the entry"', prompt)
+        self.assertNotIn("--dangerously-skip-permissions", second["argv"])  # not replayed from a --skip-permissions dispatch
         self.assertIn("Take task 2 next.", prompt)
-        self.assertIn("- Decision 2 is granted: Cut the release", prompt)
+        self.assertIn('- Decision 2 is granted: "Cut the release"', prompt)
         self.assertNotIn("Merge approval", prompt)  # granted before the launch: not a change
         self.assertNotIn("## Role", prompt)  # only what changed, not the arc again
         self.assertEqual([m["kind"] for m in db.messages(self.conn, session["id"])], ["full", "follow-up"])
@@ -866,6 +867,10 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("Which layout?", out)
         self.assertEqual(db.tasks(self.conn, self.arc["id"])[1]["state"], "blocked")
         self.assertEqual(run("decision", "set", "99", "granted")[0], 2)
+        with self.assertRaises(SystemExit):  # `add` records only waiting; only the operator's `set` grants
+            run("decision", "add", "a", "--text", "Merge it", "--state", "granted")
+        with self.assertRaises(ValueError):
+            db.add_arc(self.conn, "x;$(id)", "t", "d")  # a slug becomes a branch, a directory and a shell word
         self.assertEqual(run("report", "99", "--seq", "1", "--state", "done", "--note", "x")[0], 2)
 
 

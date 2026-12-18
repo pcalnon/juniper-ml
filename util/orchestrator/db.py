@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -183,7 +184,12 @@ def migrate(conn: sqlite3.Connection) -> int:
     return len(MIGRATIONS)
 
 
+SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+
+
 def add_arc(conn, slug: str, title: str, description: str, source_path: str | None = None, source_sha256: str | None = None, repos=(), files=()) -> int:
+    if not SLUG.fullmatch(slug):
+        raise ValueError(f"arc slug {slug!r} does not match {SLUG.pattern}")
     with conn:
         cur = conn.execute(
             "INSERT INTO arcs (slug, title, source_path, source_sha256, description, repos, files, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
