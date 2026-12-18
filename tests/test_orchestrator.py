@@ -1,0 +1,667 @@
+#!/usr/bin/env python3
+"""Tests for util/orchestrator/: config validation, the five-dimension triage, the state database and the CLI.
+
+Project:     juniper-ml
+Sub-Project: orchestrator
+Author:      Paul Calnon (authored via Amp)
+Created:     2026-12-17
+Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§4, §7, §9 row O1)
+
+Triage decides which model does a task, so each tier rule is tested on both sides of its threshold, and each
+hard exclusion from a wording that names it and a near miss that does not. Every exclusion rule must have a
+sample here, so a rule added without one fails. The CLI tests take in row 1's real handoff and its committed hand
+decomposition and check the routing the plan's §8 predicts. Stdlib plus PyYAML; no model, GPU or network.
+"""
+
+import contextlib
+import copy
+import io
+import json
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "util"))
+sys.path.insert(0, str(REPO / "tests"))
+from orchestrator import cli, config, context_pack, db, gates, local_attempt, probe, sandbox  # noqa: E402
+from orchestrator import triage as tri  # noqa: E402
+from redacted_env import RedactedEnv  # noqa: E402
+
+ROW1_HANDOFF = REPO / "prompts" / "thread-handoff_automated-prompts" / "HANDOFF_2026-12-14_lmu-followups-residue-ml2967-ml2968-harcot36-landed-ml2763-next.md"
+ROW1_TASKS = REPO / "conf" / "orchestrator" / "decompositions" / "2026-12-14_lmu-followups-ml2763.yaml"
+CFG = config.load()
+
+
+def scores(**kw):
+    base = dict.fromkeys(config.DIMENSIONS, 0)
+    base.update(kw)
+    return base
+
+
+class TierRuleTests(unittest.TestCase):
+    def tier(self, check=True, category=None, **kw):
+        return tri.choose_tier(scores(**kw), check, category, CFG)[0]
+
+    def test_t0_needs_every_score_at_most_1_and_total_at_most_3(self):
+        self.assertEqual(self.tier(size=1, complexity=1, creativity=1), "T0")
+        self.assertEqual(self.tier(size=1, complexity=1, creativity=1, difficulty=1), "T1")  # total 4
+        self.assertEqual(self.tier(size=2), "T1")  # total 2, but one score is 2
+
+    def test_t1_needs_total_at_most_5_and_criticality_at_most_1(self):
+        self.assertEqual(self.tier(size=2, complexity=2, criticality=1), "T1")
+        self.assertEqual(self.tier(size=2, complexity=2, criticality=1, creativity=1), "T2")  # total 6
+        self.assertEqual(self.tier(size=1, criticality=2), "T2")
+
+    def test_no_mechanical_check_means_no_local_tier(self):
+        self.assertEqual(self.tier(check=False), "T2")
+        self.assertEqual(self.tier(check=False, size=2, complexity=2, criticality=1), "T2")
+
+    def test_t3_for_criticality_3_or_difficulty_2_with_complexity_3(self):
+        self.assertEqual(self.tier(criticality=3), "T3")  # a mechanical check does not make it local
+        self.assertEqual(self.tier(difficulty=2, complexity=3), "T3")
+        self.assertEqual(self.tier(difficulty=2, complexity=2, criticality=2), "T2")
+        self.assertEqual(self.tier(check=False, difficulty=1, complexity=3), "T2")
+        self.assertEqual(self.tier(difficulty=1, complexity=3), "T1")  # §4.2: T1 limits total and criticality only
+
+    def test_t4_for_difficulty_or_creativity_3_or_a_t4_category_and_it_beats_t3(self):
+        self.assertEqual(self.tier(difficulty=3), "T4")
+        self.assertEqual(self.tier(creativity=3), "T4")
+        self.assertEqual(self.tier(category="root-cause"), "T4")
+        self.assertEqual(self.tier(category="docs"), "T0")
+        self.assertEqual(self.tier(criticality=3, difficulty=3), "T4")
+
+    def test_effort_follows_the_highest_score_clamped_to_the_tier(self):
+        cases = [("T2", scores(size=1), "medium"), ("T2", scores(size=2), "high"), ("T2", scores(size=3), "high"), ("T3", scores(criticality=1), "max"), ("T4", scores(size=1), "high"), ("T4", scores(creativity=2), "high"), ("T4", scores(creativity=3), "max"), ("T0", scores(size=1), None)]
+        for tier, s, effort in cases:
+            with self.subTest(tier=tier, s=s):
+                self.assertEqual(tri.choose_effort(tier, s, CFG)[0], effort)
+
+
+# One wording per hard-exclusion rule, keyed by its reason; a rule without a sample fails the coverage test.
+TOPIC_SAMPLES = {
+    "commit signing": "Fix the gpg signing helper",
+    "release or publish": "Draft the release notes",
+    "push, merge or history rewrite": "Rebase the branch onto main",
+    "branch protection or required checks": "Explain the required status checks",
+    "secrets": "Rotate the api key",
+    "CI workflows": "Edit the workflow file",
+    "orphan reaper or worker kill": "Explain the orphan predicate",
+    "training epoch pair": "Change max_epochs",
+    "deployment or production data": "Fix the deployment script",
+    "process signaling": "Make the stop path killpg the group",
+    "data contract": "Add a key to the npz artifact",
+    "security": "Patch the security hole in the parser",
+}
+PATH_SAMPLES = {
+    ".github/workflows/*": ".github/workflows/ci.yml",
+    ".env*": ".env.secrets",
+    "*.env": "conf/local.env",
+    ".sops.yaml": ".sops.yaml",
+    "pyproject.toml": "pyproject.toml",
+    "*/pyproject.toml": "juniper-doc-tools/pyproject.toml",
+    "util/release_train/*": "util/release_train/detect.py",
+    "util/open_signed_pr.py": "util/open_signed_pr.py",
+    "util/configure_commit_signing.py": "util/configure_commit_signing.py",
+    "util/reap_pytest_orphans.bash": "util/reap_pytest_orphans.bash",
+    "util/juniper_chop_all.bash": "util/juniper_chop_all.bash",
+    "util/experiment_stack.bash": "util/experiment_stack.bash",
+    "util/isolated_stack.bash": "util/isolated_stack.bash",
+    "tests/process_cleanup.py": "tests/process_cleanup.py",
+}
+
+
+class ScoreTests(unittest.TestCase):
+    def score(self, title, **task):
+        return tri.score({"title": title, **task}, CFG)
+
+    def test_every_hard_exclusion_rule_has_a_sample_and_forces_criticality_3(self):
+        self.assertEqual(set(TOPIC_SAMPLES), {r for r, _ in tri.local_triage.EXCLUDED_TOPICS + tri.CRITICAL_TOPICS})
+        self.assertEqual(set(PATH_SAMPLES), {p for _, p in tri.local_triage.EXCLUDED_PATHS + tri.CRITICAL_PATHS})
+        for reason, text in TOPIC_SAMPLES.items():
+            with self.subTest(reason=reason):
+                s, _, excluded, _ = self.score(text, files=["notes/x.md"])
+                self.assertEqual(s["criticality"], 3)
+                self.assertIn(f"hard exclusion: {reason} (description)", excluded)
+        for pattern, path in PATH_SAMPLES.items():
+            with self.subTest(pattern=pattern):
+                s, _, excluded, _ = self.score("Tidy the file", files=[f"./{path}"])
+                self.assertEqual(s["criticality"], 3)
+                self.assertTrue(any(e.endswith(f"({path})") for e in excluded))
+
+    def test_near_misses_stay_below_criticality_3(self):
+        for text in ("Summarize the skill study results", "Rename the killer_feature flag", "Add a docstring to the design helper", "Explain the signal-to-noise numbers", "Write a commit message for this pushd fix"):
+            with self.subTest(text=text):
+                s, _, excluded, _ = self.score(text, files=["util/run_tests.py"])
+                self.assertEqual((s["criticality"], excluded), (1, []))
+
+    def test_criticality_from_path_class_takes_the_highest_file(self):
+        cases = [(["notes/plan.md"], 0), (["util/ad-hoc/probe.py"], 0), (["util/run_tests.py"], 1), (["juniper-service-core/tests/test_app.py"], 1), (["juniper-service-core/juniper_service_core/app.py"], 2), (["notes/plan.md", "juniper-service-core/juniper_service_core/app.py"], 2), ([], 2)]
+        for files, expected in cases:
+            with self.subTest(files=files):
+                self.assertEqual(self.score("Tidy it", files=files)[0]["criticality"], expected)
+
+    def test_size_boundaries(self):
+        cases = [({"files": ["a.py"]}, 1), ({"files": ["a.py", "b.py"]}, 2), ({"files": [f"{i}.py" for i in range(5)]}, 2), ({"files": [f"{i}.py" for i in range(6)]}, 3), ({"files": ["a.py"], "repos": ["juniper-ml", "juniper-data"]}, 3), ({"files": ["a.py"], "repos": ["juniper-ml", "juniper-ml"]}, 1), ({}, 2)]
+        for task, expected in cases:
+            with self.subTest(task=task):
+                self.assertEqual(self.score("Fix the parser", **task)[0]["size"], expected)
+        self.assertEqual(self.score("Add a docstring to parse_env", files=["a.py"])[0]["size"], 0)
+
+    def test_documentation_caps_complexity_but_code_does_not(self):
+        self.assertEqual(self.score("Document the teardown protocol", files=["docs/REFERENCE.md", "CHANGELOG.md"])[0]["complexity"], 1)
+        self.assertEqual(self.score("Document the teardown protocol", files=["docs/REFERENCE.md", "util/stack.py"])[0]["complexity"], 3)
+
+    def test_disagreeing_difficulty_signals_take_the_higher_and_flag_a_probe(self):
+        s, _, _, ambiguous = self.score("Fix the typo the flaky test reveals", files=["a.py"])
+        self.assertEqual((s["difficulty"], ambiguous), (2, True))
+        s, _, _, ambiguous = self.score("Fix the typo", files=["a.py"])
+        self.assertEqual((s["difficulty"], ambiguous), (0, False))
+
+    def test_a_raise_only_raises(self):
+        s, reasons, _, _ = self.score("Fix the parser", files=["a.py"], raises={"difficulty": {"score": 2, "reason": "cause unknown"}})
+        self.assertEqual(s["difficulty"], 2)
+        self.assertIn("raised from 1 to 2: cause unknown", reasons["difficulty"])
+        s, reasons, _, _ = self.score("Fix the flaky parser", files=["a.py"], raises={"difficulty": {"score": 0, "reason": "looks easy"}})
+        self.assertEqual(s["difficulty"], 2)
+        self.assertTrue(reasons["difficulty"][-1].startswith("raise to 0 ignored"))
+
+
+class RouteTests(unittest.TestCase):
+    TASK = {"title": "Fix the spelling in the notes", "files": ["notes/a.md"], "category": "docs", "check": "markdownlint"}
+
+    def test_an_uncertified_local_tier_runs_in_shadow_behind_the_shadow_route(self):
+        r = tri.triage(self.TASK, CFG)
+        self.assertEqual((r["tier"], r["route_tier"], r["shadow_tier"], r["mode"], r["model"]), ("T0", "T2", "T0", "shadow", "opus"))
+        self.assertEqual(r["effort"], "medium")
+        r = tri.triage({**self.TASK, "files": ["notes/a.md", "notes/b.md"]}, CFG)
+        self.assertEqual((r["tier"], r["shadow_tier"], r["effort"]), ("T1", "T1", "high"))  # size 2: not T0, and T2 works at high
+
+    def test_a_certified_pair_runs_live_and_only_for_its_category(self):
+        cfg = copy.deepcopy(CFG)
+        cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs"}]
+        r = tri.triage(self.TASK, cfg)
+        self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"], r["effort"]), ("T0", None, "live", None))
+        self.assertEqual(tri.triage({**self.TASK, "category": "unit-tests"}, cfg)["mode"], "shadow")
+
+    def test_an_arc_lead_is_never_below_t2_and_t4_decomposes_creative_arcs(self):
+        r = tri.triage_arc({"title": "Add a docstring to parse_env", "files": ["util/a.py"], "check": "flake8"}, CFG)
+        self.assertEqual((r["tier"], r["lead_tier"], r["decomposer_tier"]), ("T0", "T2", "T2"))
+        r = tri.triage_arc({"title": "Choose the architecture of the scheduler", "files": ["util/a.py"]}, CFG)
+        self.assertEqual((r["lead_tier"], r["decomposer_tier"]), ("T4", "T4"))
+
+
+class ConfigTests(unittest.TestCase):
+    def mutate(self, name, change):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        shutil.copytree(config.DEFAULT_DIR, tmp.name, dirs_exist_ok=True)
+        path = Path(tmp.name) / name
+        data = yaml.safe_load(path.read_text())
+        change(data)
+        path.write_text(yaml.safe_dump(data))
+        return tmp.name
+
+    def test_invalid_values_stop_the_load_and_the_cli_with_exit_2(self):
+        cases = [
+            ("tiers.yaml", lambda d: d["tiers"]["T1"].update(executor="cloud", efforts=["high"]), "tiers.T1.executor"),
+            ("tiers.yaml", lambda d: d.update(shadow_route="T0"), "shadow_route"),
+            ("tiers.yaml", lambda d: d["certified"].append({"tier": "T3", "category": "docs"}), "certified[0].tier"),
+            ("triage.yaml", lambda d: d["effort_by_max_score"].update({2: "max", 3: "high"}), "effort_by_max_score"),
+            ("triage.yaml", lambda d: d["tiers"]["T0"].update(max_total=6), "tiers.T0.max_total"),
+            ("gates.yaml", lambda d: d["certification"].update(min_gate_passes=11), "certification.min_gate_passes"),
+            ("gates.yaml", lambda d: d["coverage"].update(changed_lines_floor_percent=0), "changed_lines_floor_percent"),
+        ]
+        for name, change, key in cases:
+            with self.subTest(key=key):
+                directory = self.mutate(name, change)
+                with self.assertRaisesRegex(config.ConfigError, key.replace("[", r"\[").replace("]", r"\]")):
+                    config.load(directory)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err), tempfile.TemporaryDirectory() as d:
+                    self.assertEqual(cli.main(["--db", f"{d}/s.db", "--config-dir", directory, "status"]), 2)
+                self.assertIn(key.split("[")[0], err.getvalue())
+
+
+class DatabaseTests(unittest.TestCase):
+    def test_wal_migrations_are_idempotent_and_a_newer_schema_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "state" / "s.db"
+            conn = db.connect(path)
+            self.assertEqual(conn.execute("PRAGMA journal_mode").fetchone()[0], "wal")
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], len(db.MIGRATIONS))
+            arc = db.add_arc(conn, "a", "A", "text")
+            db.add_task(conn, arc, "first")
+            with self.assertRaisesRegex(ValueError, r"unknown task\(s\) \[2\]"):
+                db.add_task(conn, arc, "second", depends_on=[2])
+            conn.close()
+            conn = db.connect(path)
+            self.assertEqual(len(db.tasks(conn, arc)), 1)
+            conn.execute("PRAGMA user_version = 99")
+            conn.close()
+            with self.assertRaises(db.SchemaError):
+                db.connect(path)
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(cli.main(["--db", str(path), "status"]), 2)
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.db = str(self.dir / "s.db")
+
+    def run_cli(self, *argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cli.main(["--db", self.db, *argv])
+        return code, out.getvalue(), err.getvalue()
+
+    def take_in_row1(self):
+        self.assertEqual(self.run_cli("arc", "add", str(ROW1_HANDOFF), "--slug", "row1", "--repo", "juniper-ml")[0], 0)
+        self.assertEqual(self.run_cli("arc", "decompose", "row1", "--file", str(ROW1_TASKS))[0], 0)
+        self.assertEqual(self.run_cli("task", "triage", "row1")[0], 0)
+        code, out, _ = self.run_cli("status", "--arc", "row1", "--json")
+        self.assertEqual(code, 0)
+        return json.loads(out)["arcs"][0]
+
+    def test_row1_is_taken_in_decomposed_and_every_task_triaged_with_reasons(self):
+        arc = self.take_in_row1()
+        self.assertIn(arc["triage"]["lead_tier"], ("T3", "T4"))
+        self.assertEqual(len(arc["tasks"]), len(yaml.safe_load(ROW1_TASKS.read_text())["tasks"]))
+        for task in arc["tasks"]:
+            with self.subTest(task=task["title"]):
+                self.assertEqual(task["state"], "triaged")
+                self.assertTrue(all(task["triage"]["reasons"][k] for k in list(config.DIMENSIONS) + ["tier"]))
+        by_title = {t["title"]: t for t in arc["tasks"]}
+        teardown = by_title["Teardown signals the verified leader's process group"]["triage"]
+        self.assertEqual(teardown["route_tier"], "T3")
+        self.assertIn("hard exclusion: AGENTS.md hazard: services launched under nohup (util/experiment_stack.bash)", teardown["hard_exclusions"])
+        self.assertEqual(by_title["Teardown signals the verified leader's process group"]["after"], [1, 2, 3])
+        self.assertEqual(by_title["Settle the case of a recorded leader that is gone while its group lives"]["triage"]["route_tier"], "T4")
+        shadowed = [t["title"] for t in arc["tasks"] if t["triage"]["shadow_tier"]]
+        self.assertEqual(shadowed, ["Document the teardown change"])
+        self.assertTrue(all(t["triage"]["hard_exclusions"] for t in arc["tasks"] if t["title"] != "Document the teardown change"))
+
+    def test_triage_runs_once_per_task_unless_all_is_asked(self):
+        self.take_in_row1()
+        self.assertIn("0 task(s) triaged", self.run_cli("task", "triage", "row1")[1])
+        self.assertIn("9 task(s) triaged", self.run_cli("task", "triage", "row1", "--all")[1])
+        self.assertEqual(sqlite3.connect(self.db).execute("SELECT COUNT(*) FROM triages").fetchone()[0], 18)
+        self.assertEqual(self.run_cli("arc", "decompose", "row1", "--file", str(ROW1_TASKS))[0], 2)
+
+    def test_task_add_records_raises_and_dependencies(self):
+        self.take_in_row1()
+        code, _, _ = self.run_cli("task", "add", "row1", "--title", "Fix the parser", "--file", "util/a.py", "--raise", "difficulty=2:cause unknown", "--after", "9")
+        self.assertEqual(code, 0)
+        self.run_cli("task", "triage", "row1")
+        task = json.loads(self.run_cli("status", "--arc", "row1", "--json")[1])["arcs"][0]["tasks"][-1]
+        self.assertEqual((task["seq"], task["after"], task["triage"]["scores"]["difficulty"]), (10, [9], 2))
+
+    def test_bad_input_exits_2(self):
+        self.assertEqual(self.run_cli("status", "--arc", "missing")[0], 2)
+        self.run_cli("arc", "add", str(ROW1_HANDOFF), "--slug", "row1")
+        self.assertEqual(self.run_cli("arc", "add", str(ROW1_HANDOFF), "--slug", "row1")[0], 2)
+        self.assertEqual(self.run_cli("task", "add", "row1", "--title", "x", "--raise", "difficulty=two")[0], 2)
+        self.assertEqual(self.run_cli("task", "add", "row1", "--title", "x", "--raise", "difficulty=4:too hard")[0], 2)
+        self.assertEqual(self.run_cli("task", "add", "row1", "--title", "x", "--after", "3")[0], 2)
+        bad = {
+            "forward": {"tasks": [{"title": "a", "after": [2]}, {"title": "b"}]},
+            "unknown key": {"tasks": [{"title": "a", "owner": "me"}]},
+            "bad raise": {"tasks": [{"title": "a", "raises": {"difficulty": {"score": 4, "reason": "x"}}}]},
+            "empty": {"tasks": []},
+        }
+        for name, data in bad.items():
+            with self.subTest(name=name):
+                path = self.dir / f"{name}.yaml"
+                path.write_text(yaml.safe_dump(data))
+                self.assertEqual(self.run_cli("arc", "decompose", "row1", "--file", str(path))[0], 2)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Phase O2: sandboxes, context packs, edit blocks, the gate runner, local attempts and the probe.
+# ---------------------------------------------------------------------------------------------------------------------
+
+GIT_ENV = RedactedEnv(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+MODULE = "def half(n):\n    return n // 2\n"
+FIXED = "def half(n):\n    return n / 2\n"
+TEST = "import unittest\nfrom mod import half\n\n\nclass T(unittest.TestCase):\n    def test_half(self):\n        self.assertEqual(half(3), 1.5)\n"
+
+
+def git(cwd, *args):
+    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, check=True, env=GIT_ENV).stdout
+
+
+PARENT_AGENTS = "# P\n\n## Cross-Project Conventions\n\nNever write under the system temp dir.\n\n### Sub\n\nstill part\n\n## Data Contract\n\nnot a hazard\n"
+ML_AGENTS = "# M\n\n## Hazards (resident — do not relocate)\n\n- The reaper kills live runs.\n\n## Conventions\n\n- Line length 512.\n\n### Script placement (mandatory)\n\nutil/ad-hoc.\n\n### Temporary files: `tmp/`, never `/tmp` (mandatory)\n\nUse tmp/.\n\n---\n"  # tmp-path-literal: allow -- the heading context_pack.HAZARDS searches for
+
+
+def write_agents(juniper: Path) -> None:
+    """Fixture AGENTS.md files holding every hazard section context_pack.HAZARDS names for juniper-ml."""
+    (juniper / "juniper-ml").mkdir(parents=True, exist_ok=True)
+    (juniper / "AGENTS.md").write_text(PARENT_AGENTS)
+    (juniper / "juniper-ml" / "AGENTS.md").write_text(ML_AGENTS)
+
+
+def make_repo(root: Path, name: str = "proj") -> tuple[Path, str]:
+    """A scratch repository: a buggy module, a docs file, one commit."""
+    repo = root / name
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    for key, value in (("user.email", "test@example.invalid"), ("user.name", "t"), ("commit.gpgsign", "false")):
+        git(repo, "config", key, value)
+    (repo / "mod.py").write_text(MODULE)
+    (repo / "notes.md").write_text("# Notes\n\n- old entry\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "base")
+    git(repo, "remote", "add", "origin", "https://example.invalid/proj.git")
+    return repo, git(repo, "rev-parse", "HEAD").strip()
+
+
+def stand_in_tools(root: Path, hook_exit: int = 0, rewrite: str | None = None) -> dict:
+    """pre-commit stand-in: exits hook_exit, and appends `rewrite` to every file it is given when set."""
+    script = root / f"fake_pre_commit_{hook_exit}_{len(rewrite or '')}.py"  # one file per behavior: a shared one is overwritten
+    script.write_text("import sys\n" f"rewrite = {rewrite!r}\n" "files = sys.argv[sys.argv.index('--files') + 1:]\n" "for f in files:\n" "    if rewrite:\n" "        open(f, 'a').write(rewrite)\n" f"sys.exit({hook_exit})\n")
+    return {"pre_commit": [sys.executable, str(script)], "python": sys.executable, "diff_cover": ["false"]}
+
+
+class EditBlockTests(unittest.TestCase):
+    def test_blocks_parse_and_numbered_search_lines_are_stripped(self):
+        reply = "```\nFILE: notes.md\n<<<<<<< SEARCH\n3: - old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n```\nNOTE: x\n"
+        self.assertEqual(local_attempt.parse_edits(reply), [{"file": "notes.md", "search": "- old entry\n", "replace": "- old entry\n- new entry\n"}])
+
+    def test_a_block_missing_its_end_is_malformed_not_merged(self):
+        # probe 1's qwen3:8b reply, reduced: the first block never closes, so a non-greedy match would carry the
+        # second block's markers into the first block's replacement.
+        reply = "FILE: a.md\n<<<<<<< SEARCH\nx\n=======\ny\nFILE: b.md\n<<<<<<< SEARCH\nz\n=======\nw\n>>>>>>> REPLACE\n"
+        with self.assertRaisesRegex(local_attempt.AttemptError, "missing its end"):
+            local_attempt.parse_edits(reply)
+        with self.assertRaisesRegex(local_attempt.AttemptError, "no edit blocks"):
+            local_attempt.parse_edits("Here is the updated file:\n- new entry\n")
+
+    def test_edits_apply_all_or_none_and_only_once_matching_in_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "a.md").write_text("one\ntwo\ntwo\n")
+            ok = {"file": "a.md", "search": "one\n", "replace": "ONE\n"}
+            bad = [
+                ({"file": "a.md", "search": "two\n", "replace": "x\n"}, "found 2 times"),
+                ({"file": "a.md", "search": "nine\n", "replace": "x\n"}, "found 0 times"),
+                ({"file": "b.md", "search": "one\n", "replace": "x\n"}, "not one of the task's files"),
+                ({"file": "a.md", "search": "", "replace": "x\n"}, "exists"),
+            ]
+            for edit, message in bad:
+                with self.subTest(message=message):
+                    with self.assertRaisesRegex(local_attempt.AttemptError, message):
+                        local_attempt.apply_edits(root, [ok, edit], ["a.md", "c.md"])
+                    self.assertEqual((root / "a.md").read_text(), "one\ntwo\ntwo\n")
+            self.assertEqual(local_attempt.apply_edits(root, [ok, {"file": "c.md", "search": "", "replace": "new\n"}], ["a.md", "c.md"]), ["a.md", "c.md"])
+            self.assertEqual(((root / "a.md").read_text(), (root / "c.md").read_text()), ("ONE\ntwo\ntwo\n", "new\n"))
+
+
+class GateTests(unittest.TestCase):
+    """The gate runner against known-good and known-bad diffs, with a stand-in pre-commit (CI has none)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo, self.base = make_repo(self.root)
+        self.tools = stand_in_tools(self.root)
+
+    def run_gates(self, task, tools=None):
+        return gates.run_gates(self.repo, self.base, task, CFG, gates.plain_runner, tools or self.tools)
+
+    def test_a_good_docs_change_passes_and_an_empty_change_fails(self):
+        self.assertFalse(self.run_gates({"check": "true"})["passed"])
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        result = self.run_gates({"check": "grep -q 'new entry' notes.md"})
+        self.assertTrue(result["passed"], result)
+        self.assertEqual({k: v["status"] for k, v in result["gates"].items()}, {"P3": "pass", "P4": "pass", "P5": "skip", "P6": "skip", "P7": "skip"})
+        self.assertEqual(result["changed"], ["notes.md"])
+
+    def test_bad_changes_fail_the_gate_that_owns_them(self):
+        cases = [
+            ("a hook fails", {"check": "true"}, stand_in_tools(self.root, hook_exit=1), "P3"),
+            ("a hook rewrites a file", {"check": "true"}, stand_in_tools(self.root, rewrite="\n"), "P3"),
+            ("conflict markers", {"check": "true", "marker": True}, None, "P3"),
+            ("the check fails", {"check": "grep -q 'absent' notes.md"}, None, "P4"),
+            ("no check and no tests", {}, None, "P4"),
+            ("an integration command fails", {"check": "true", "gates": {"integration": ["false"]}}, None, "P7"),
+        ]
+        for name, task, tools, gate in cases:
+            with self.subTest(name=name):
+                git(self.repo, "reset", "-q", "--hard", self.base)
+                text = "<<<<<<< SEARCH\n- new\n" if task.pop("marker", False) else "- new entry\n"
+                (self.repo / "notes.md").write_text("# Notes\n\n" + text)
+                result = self.run_gates(task, tools)
+                self.assertFalse(result["passed"])
+                self.assertEqual([k for k, v in result["gates"].items() if v["status"] == "fail"], [gate], result["gates"])
+
+    def test_p5_needs_coverage_targets_when_python_changes(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        result = self.run_gates({"check": "true"})
+        self.assertEqual(result["gates"]["P5"]["status"], "fail")
+        self.assertIn("no coverage targets", result["gates"]["P5"]["reason"])
+
+    def test_p6_wants_a_test_that_fails_on_the_base_code(self):
+        regression = {"check": "true", "gates": {"regression": f"{sys.executable} -m unittest -q test_mod"}}
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_mod.py").write_text(TEST)
+        result = self.run_gates(regression)
+        self.assertEqual(result["gates"]["P6"]["status"], "pass", result["gates"]["P6"])
+        self.assertEqual((self.repo / "mod.py").read_text(), FIXED)  # the base check put the attempt back
+        # The same test with the code unfixed passes nowhere; a test that passes on the base proves nothing.
+        for name, module, test in (("fails on the attempt", MODULE, TEST), ("passes on the base", FIXED, TEST.replace("1.5", "half(3)"))):
+            with self.subTest(name=name):
+                git(self.repo, "reset", "-q", "--hard", self.base)
+                (self.repo / "mod.py").write_text(module + "# touched\n")
+                (self.repo / "test_mod.py").write_text(test)
+                self.assertEqual(self.run_gates(regression)["gates"]["P6"]["status"], "fail")
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "test_mod.py").write_text(TEST)
+        self.assertIn("both a code change and a test change", self.run_gates(regression)["gates"]["P6"]["reason"])
+
+    def test_gate_specs_are_validated(self):
+        for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"owner": "me"}):
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+                gates.check_spec(spec, "t")
+
+    @unittest.skipUnless((gates.RUNNER_DIR / "bin" / "diff-cover").exists(), "the sandbox runner's environment (diff-cover) is installed only on yamaguchi")
+    def test_p5_with_real_diff_cover_on_both_sides_of_the_floor(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_mod.py").write_text(TEST)
+        covered = self.run_gates({"check": "true", "gates": {"coverage": ["test_mod"]}}, {**gates.default_tools(), "pre_commit": self.tools["pre_commit"]})
+        self.assertEqual(covered["gates"]["P5"]["status"], "pass", covered["gates"]["P5"])
+        (self.repo / "mod.py").write_text(FIXED + "\n\ndef untested(n):\n    return n\n")
+        uncovered = self.run_gates({"check": "true", "gates": {"coverage": ["test_mod"]}}, {**gates.default_tools(), "pre_commit": self.tools["pre_commit"]})
+        self.assertEqual(uncovered["gates"]["P5"]["status"], "fail", uncovered["gates"]["P5"])
+
+
+def bwrap_works() -> bool:
+    if not shutil.which("bwrap"):
+        return False
+    probe_ = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-all", "--", "true"], capture_output=True)
+    return probe_.returncode == 0
+
+
+class SandboxTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo, self.base = make_repo(self.root)
+        self.boxes = self.root / "worktrees"
+
+    def test_a_sandbox_locks_its_own_pushes_and_leaves_the_repository_alone(self):
+        box = sandbox.create(self.repo, "t8 docs", self.base, self.boxes)
+        self.assertTrue(box.name.startswith("sandbox--proj--t8-docs--"))
+        self.assertEqual(sandbox.verify(box, self.boxes), [])
+        self.assertEqual(git(box, "rev-parse", "HEAD").strip(), self.base)
+        self.assertEqual(git(box, "config", "remote.origin.pushurl").strip(), "DISABLED")
+        self.assertEqual(subprocess.run(["git", "-C", str(self.repo), "config", "remote.origin.pushurl"], capture_output=True, env=GIT_ENV).returncode, 1)
+        git(box, "config", "--unset", "remote.origin.pushurl")
+        self.assertIn("push URL is unset", sandbox.verify(box, self.boxes)[0])
+        sandbox.remove(box, self.boxes)
+        self.assertFalse(box.exists())
+
+    def test_remove_and_verify_refuse_anything_that_is_not_a_sandbox(self):
+        for path in (self.repo, self.boxes / "proj", self.root / "sandbox--elsewhere"):
+            with self.subTest(path=path.name):
+                with self.assertRaises(sandbox.SandboxError):
+                    sandbox.remove(path, self.boxes)
+                self.assertTrue(sandbox.verify(path, self.boxes))
+        self.assertTrue(self.repo.exists())
+
+    @unittest.skipUnless(bwrap_works(), "bubblewrap with unprivileged namespaces is not available here")
+    def test_commands_run_without_credentials_network_or_write_access_outside(self):
+        box = sandbox.create(self.repo, "t", self.base, self.boxes)
+        os.environ["ORCH_TEST_LEAK_CANARY"] = "canary-7f3a"
+        self.addCleanup(os.environ.pop, "ORCH_TEST_LEAK_CANARY", None)
+        out = sandbox.run(box, ["sh", "-c", f"env; touch {self.repo}/x 2>/dev/null || echo outside-ro; touch inside && echo inside-ok; git push -q origin HEAD:refs/heads/z 2>/dev/null || echo push-refused"], 60)
+        self.assertNotIn("canary-7f3a", out.stdout)
+        for line in ("outside-ro", "inside-ok", "push-refused"):
+            self.assertIn(line, out.stdout)
+        self.assertFalse((self.repo / "x").exists())
+
+
+class ContextPackTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.juniper = Path(tmp.name)
+        write_agents(self.juniper)
+        self.ml = ML_AGENTS
+        self.checkout = self.juniper / "co"
+        self.checkout.mkdir()
+        (self.checkout / "big.md").write_text("".join(f"line {i} filler text\n" for i in range(3000)) + "the frobnicate_widget entry\n" + "".join(f"tail {i}\n" for i in range(3000)))
+        self.memory = self.juniper / "memory"
+        self.memory.mkdir()
+        (self.memory / "MEMORY.md").write_text("index\n")
+        (self.memory / "frob.md").write_text("---\nname: frobnicate-widget-gotcha\ndescription: frobnicate_widget entries need a date\n---\nbody\n")
+        (self.memory / "other.md").write_text("---\nname: unrelated\ndescription: nothing shared\n---\nbody\n")
+        self.task = {"title": "Document frobnicate_widget", "description": "Update the `frobnicate_widget` entry.", "files": ["big.md"], "check": "true"}
+
+    def build(self, budget=4000, **kw):
+        return context_pack.build(self.task, "juniper-ml", self.juniper, self.checkout, budget, "T0", "m", self.memory, **kw)
+
+    def test_every_hazard_is_verbatim_and_the_pack_fits_its_budget(self):
+        pack = self.build()
+        self.assertLessEqual(pack["tokens"], 4000)
+        for heading in ("## Cross-Project Conventions\n\nNever write under the system temp dir.\n\n### Sub\n\nstill part\n", "- The reaper kills live runs.", "Use tmp/."):
+            self.assertIn(heading, pack["text"])
+        self.assertNotIn("not a hazard", pack["text"])
+        self.assertIn("frobnicate_widget entry", pack["text"])  # the excerpt finds the line the task names
+        self.assertNotIn("line 1500 filler", pack["text"])
+        self.assertEqual(pack["memory"], ["frob.md"])
+
+    def test_a_missing_hazard_or_a_budget_too_small_fails_the_pack(self):
+        with self.assertRaisesRegex(context_pack.PackError, "over the budget"):
+            self.build(budget=200)
+        (self.juniper / "juniper-ml" / "AGENTS.md").write_text(self.ml.replace("## Hazards (resident — do not relocate)", "## Hazards"))
+        with self.assertRaisesRegex(context_pack.PackError, "hazard section missing"):
+            self.build()
+        with self.assertRaisesRegex(context_pack.PackError, "no hazard map"):
+            context_pack.build(self.task, "juniper-cascor", self.juniper, self.checkout, 4000, "T0", "m")
+
+    def test_the_cache_returns_the_same_pack_until_an_input_changes(self):
+        cache = self.juniper / "cache"
+        first = self.build(cache_dir=cache)
+        again = self.build(cache_dir=cache)
+        self.assertEqual((again["cached"], again["text"]), (True, first["text"]))
+        (self.memory / "other.md").write_text("---\nname: changed\ndescription: x\n---\n")
+        self.assertFalse(self.build(cache_dir=cache)["cached"])
+
+
+class AttemptAndProbeTests(unittest.TestCase):
+    """A local attempt end to end with a scripted model in place of Ollama, and the probe's difficulty mapping."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.juniper = self.root / "Juniper"
+        write_agents(self.juniper)
+        self.repo, self.base = make_repo(self.juniper / "checkouts", "juniper-ml")
+        self.conn = db.connect(self.root / "s.db")
+        self.addCleanup(self.conn.close)
+        arc = db.add_arc(self.conn, "a", "A", "text")
+        for title, files in (("Document the new entry", ["notes.md"]), ("Make the stop path killpg the group", ["notes.md"])):
+            task_id = db.add_task(self.conn, arc, title, files=files, category="docs", check_cmd="grep -q 'new entry' notes.md")
+            db.record_triage(self.conn, task_id, tri.triage(db.task_input(db.tasks(self.conn, arc)[-1]), CFG))
+        self.docs, self.kill = db.tasks(self.conn, arc)
+        self.kw = {"repo": self.repo, "juniper": self.juniper, "base": self.base, "sandbox_root": self.root / "worktrees", "results": self.root / "results", "runner": gates.plain_runner, "tools": stand_in_tools(self.root)}
+
+    def chat(self, replies):
+        calls = []
+
+        def fake(model, system, user, num_ctx, timeout):
+            calls.append((model, system, user))
+            return {"message": {"content": replies[model]}, "eval_count": 50, "prompt_eval_count": 900}
+
+        return fake, calls
+
+    def attempt(self, reply, task=None):
+        fake, calls = self.chat({"m": reply})
+        result = local_attempt.run(self.conn, CFG, task or self.docs, "m", chat=fake, **self.kw)
+        return result, calls
+
+    def test_a_good_reply_passes_and_a_malformed_one_is_recorded_and_cleaned_up(self):
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt(good)
+        self.assertEqual((result["state"], result["passed"]), ("passed", True), result)
+        self.assertIn("Cross-Project Conventions", calls[0][1])  # the pack is the system prompt
+        self.assertTrue(calls[0][2].rstrip().endswith("edit blocks only."))
+        self.assertIn("+- new entry", (Path(result["results_dir"]) / "attempt.diff").read_text())
+        self.assertFalse(Path(result["sandbox"]).exists())
+        self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")  # the repository never moved
+        bad, _ = self.attempt("I updated the notes.")
+        self.assertEqual((bad["state"], bad["passed"]), ("malformed", False))
+        rows = db.attempts(self.conn, self.docs["id"])
+        self.assertEqual([(r["state"], r["passed"], r["base_sha"]) for r in rows], [("passed", 1, self.base), ("malformed", 0, self.base)])
+
+    def test_a_hard_exclusion_is_refused_before_any_sandbox_or_model(self):
+        with self.assertRaisesRegex(local_attempt.AttemptError, "hard exclusion: process signaling"):
+            self.attempt("unused", task=self.kill)
+        with self.assertRaisesRegex(probe.ProbeError, "hard exclusion"):
+            probe.run(self.conn, CFG, self.kill, ["m", "n"], **self.kw)
+        self.assertFalse((self.root / "worktrees").exists() and any((self.root / "worktrees").iterdir()))
+
+    def test_the_probe_runs_models_in_turn_within_its_caps(self):
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- new entry\n>>>>>>> REPLACE\n"
+        fake, calls = self.chat({"a": good, "b": "no blocks", "c": good})
+        summary = probe.run(self.conn, CFG, self.docs, ["a", "b", "c"], chat=fake, **self.kw)
+        self.assertEqual(([c[0] for c in calls], summary["difficulty"]), (["a", "b", "c"], 1))
+        row = self.conn.execute("SELECT difficulty FROM probes WHERE id = ?", (summary["probe_id"],)).fetchone()
+        self.assertEqual(row[0], 1)
+        with self.assertRaisesRegex(probe.ProbeError, "caps a probe at 3"):
+            probe.run(self.conn, CFG, self.docs, ["a", "b", "c", "d"], chat=fake, **self.kw)
+        ticks = iter([0, 0, 16 * 60, 16 * 60])
+        late = probe.run(self.conn, CFG, self.docs, ["a", "b"], chat=fake, clock=lambda: next(ticks), **self.kw)
+        self.assertEqual((late["skipped"], late["difficulty"]), (["b"], None))
+
+    def test_difficulty_follows_the_plans_table(self):
+        p = {"passed": True, "diff_sha": "x", "gates": {"P3": {"status": "pass"}}}
+        cases = [
+            ([p, p, p], 0),
+            ([p, {**p, "diff_sha": "y"}], 1),
+            ([p, {"passed": False, "gates": {}}], 1),
+            ([{"passed": False, "gates": {"P3": {"status": "pass"}, "P4": {"status": "fail"}}}, {"passed": False}], 2),
+            ([{"passed": False, "gates": {"P3": {"status": "fail"}}}, {"passed": False, "malformed": "x"}], 3),
+            ([p], None),
+        ]
+        for results, level in cases:
+            with self.subTest(level=level, n=len(results)):
+                self.assertEqual(probe.difficulty(results)[0], level)
+
+
+if __name__ == "__main__":
+    unittest.main()

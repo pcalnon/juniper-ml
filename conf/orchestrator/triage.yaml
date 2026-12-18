@@ -1,0 +1,22 @@
+# Orchestrator triage thresholds: the numbers in the tier and size rules.
+#
+# notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §4.1 and §4.2.
+# The word and path signals are code (util/orchestrator/triage.py); only the thresholds live here.
+schema_version: 1
+
+size:
+  max_files_for_2: 5                  # 2 to 5 files is size 2; more is size 3
+
+tiers:
+  T0: {max_each: 1, max_total: 3}     # and a mechanical check
+  T1: {max_total: 5, max_criticality: 1}   # and a mechanical check
+  T2: {max_criticality: 2, max_difficulty: 2}
+
+# Effort within a tier follows the highest score, clamped to the tier's allowed efforts (tiers.yaml).
+effort_by_max_score: {0: medium, 1: medium, 2: high, 3: max}
+
+# Categories that go to T4 whatever their scores: an arc-level plan, a root-cause hunt, a design review.
+t4_categories: [arc-plan, root-cause, design-review]
+
+# The lead of an arc is never below this tier (§4.3).
+min_lead_tier: T2

@@ -1831,6 +1831,17 @@ jobs:
           # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
           # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_ollama_host_record.py
+          # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phase O1). Each tier
+          # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
+          # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces
+          # criticality 3 from a sample while near misses stay low; an invalid conf/orchestrator/ file or a newer
+          # database schema exits 2; row 1's handoff and committed decomposition route as the plan's §8 predicts.
+          # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
+          # blocks (all or none, in scope, a block missing its end is malformed), sandboxes (a shared clone whose
+          # push URL alone is DISABLED), the context pack (hazards verbatim within budget), a local attempt and the
+          # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
+          # neither. Stdlib plus PyYAML.
+          python3 -m unittest -v tests/test_orchestrator.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests

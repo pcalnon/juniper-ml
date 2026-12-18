@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.1.0
-- **Status**: Draft for the Overtoad's review. Nothing in §9 is built yet. Open questions are in §11.
+- **Version**: 0.3.0 (2026-12-17)
+- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1 and O2 are built (§9.1, §9.2); O3 is next.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -245,6 +245,52 @@ The later rows the Overtoad listed (10 Python 3.15 integration, 17 CI tools reev
 
 Each phase lands as its own signed PR from a worktree, with tests wired into CI and the docs of §7.7. A phase that misses its done-when stops, and this plan records why.
 
+### 9.1 O1 result (2026-12-17)
+
+O1 met its done-when. `util/orchestrator/` holds `config.py` (loads and validates `conf/orchestrator/tiers.yaml`, `triage.yaml` and `gates.yaml`, with §11's proposed values as defaults),
+`db.py` (the database of §7.4 with arcs, tasks and every triage; later phases add tables as migrations), `triage.py` (§4.1 to §4.3) and `cli.py` (`arc add`, `arc decompose`, `task add`, `task triage`, `status`). `tests/test_orchestrator.py` tests every tier threshold from both sides and every hard exclusion from a sample and a near miss. A scratch run against 18 mutants of the code (a boundary moved, a rule dropped, a raise allowed to lower, the lead's floor ignored) failed the suite for all 18.
+
+Row 1 was taken in from its handoff file and decomposed by hand into nine tasks, committed as `conf/orchestrator/decompositions/2026-12-14_lmu-followups-ml2763.yaml`. The arc's lead is T3 at effort `max`, as §8 expected. Every task was triaged with reasons:
+
+| # | Task | Tier and route | Why |
+| --- | --- | --- | --- |
+| 1 | Settle a gone leader whose group lives | T4, Fable `max` | category `design-review`; criticality 3 |
+| 2 | Prove at runtime that `setsid` did not fork | T3, Opus `max` | `util/experiment_stack.bash` is a hazard path |
+| 3 | Port `group_kill_refusal` to bash | T3, Opus `max` | the same |
+| 4 | Teardown signals the verified leader's group | T3, Opus `max` | the same, and process signaling |
+| 5 | Update the launcher tests and cleanup helpers | T3, Opus `max` | `tests/process_cleanup.py` is a hazard path |
+| 6 | Update the kill-group mutation checks | T3, Opus `max` | process signaling |
+| 7 | Run the census, mutants and `s8` in the sandbox | T3, Opus `max` | process signaling |
+| 8 | Document the change (`docs/REFERENCE.md`, `CHANGELOG.md`) | T1, shadow; T2 Opus `high` does the work | total 4, criticality 0, a mechanical check |
+| 9 | Open the signed PR and merge it | T3, Opus `max` | commit signing, release wording |
+
+What building O1 found:
+
+- **The route-B exclusions miss process-kill work.** `util/local_llm/triage.py` matches `reaper`, `orphan` and `KILL_WORKERS`, so a task that says "kill -- -PGID" in `util/experiment_stack.bash` passed it. `triage.py` adds its own criticality-3 rules: process signaling (`kill`, `killpg`, `setsid`, process groups), the data contract, security, and the paths `util/experiment_stack.bash`, `util/isolated_stack.bash` and `tests/process_cleanup.py`. The MCP server's rules are unchanged.
+- **Word signals score a task's subject, not its work.** The docs task names the teardown it documents and first scored complexity 3. A task whose every file is documentation now has complexity at most 1.
+- **Row 1 offers one shadow candidate.** Every code and test task touches a hazard path, so only task 8 can be shadowed. Shadow data for certification (O5) will come mostly from rows 10, 17, 11 and 22.
+- **§4.2's T1 rule has no complexity limit**, so a complexity-3 task at criticality 0 or 1 with a total of at most 5 reaches T1. The code follows the table; §11 question 8 asks whether to cap it.
+
+### 9.2 O2 result (2026-12-17)
+
+O2's machinery met its done-when; no local model has yet produced a valid change for task 8. `util/orchestrator/` gains `sandbox.py`, `context_pack.py`, `gates.py`, `local_attempt.py` and `probe.py`, the CLI gains `attempt` and `probe`, and the database gains `attempts` and `probes` (schema version 2). `tests/test_orchestrator.py` tests the gate runner against known-good and known-bad diffs, each failure landing in its own gate, plus the edit blocks, sandboxes, context pack, a scripted attempt and the probe's difficulty table (41 tests).
+
+Five local attempts and two three-model probes ran end to end on task 8 (row 1's docs task) in sandboxes, from the live database `~/.local/state/juniper/orchestrator/state.db`, created by this phase. Results are in the primary checkout's `tmp/orchestrator/attempts/1` to `8`.
+
+| Run | `qwen2.5-coder:7b` | `qwen3:8b` | `gpt-oss:20b` | Read as |
+| --- | --- | --- | --- | --- |
+| probe 1 (attempts 3 to 5) | no edit block (a repetition loop to the 4,096-token cap) | passed P3 and P4: a false pass, see below | empty reply | difficulty 1, wrong |
+| probe 2 (attempts 6 to 8, the parser fixed) | SEARCH text not found | SEARCH text not found | empty reply | difficulty 3 |
+
+What building O2 found:
+
+- **§6.3's sandbox does not work as written.** In a linked worktree, `git remote set-url --push origin DISABLED` writes the repository's shared config, so it disables pushing from the primary checkout and every worktree (measured). A sandbox is a `git clone --shared` instead: objects borrowed read-only, its own config, its own push URL. Its commands run under bubblewrap with no network, no credentials and nothing writable outside it.
+- **Task 8's committed check failed on its base.** markdownlint fails `docs/REFERENCE.md` on `main` (MD060, MD013), and `.pre-commit-config.yaml` excludes `docs/` and `CHANGELOG.md` from it. The decomposition now runs the markdown structure screen and the link validator, which pass on the base.
+- **A malformed reply passed P3 and P4.** qwen3:8b left one block unclosed; the parser folded the next block, markers and all, into the replacement, and pre-commit's `check-merge-conflict` looks only during a merge. The parser now refuses a block holding a marker, and P3 fails any added line that starts with a conflict marker. A regression test pins both.
+- **gpt-oss:20b answers with nothing at a 4,096-token output cap**: it spends the cap reasoning (about 5 minutes, both probes). Before it is probed again, raise its output budget or lower its reasoning effort, and record which.
+- **The small models copy excerpts back** instead of editing. A worked example and a task recap after the instructions moved the 7B model from copying to editing, but its SEARCH text still misses. The 1.6 MB `docs/REFERENCE.md` is a hard first task: a task over small files will say more about the models.
+- `diff-cover` 12.0.0 is installed in the runner environment `~/.local/share/juniper/orchestrator/runner` (Python 3.14 venv with coverage 7.13.5, pre-commit 4.5.1, PyYAML 6.0.3), not a shared one. CI's regression job has neither it nor bubblewrap, so those two tests skip there.
+
 ## 10. Risks
 
 | Risk                                          | Likelihood | Effect                                          | Mitigation                                                                                                                  |
@@ -263,8 +309,9 @@ Each phase lands as its own signed PR from a worktree, with tests wired into CI 
 3. **Memory writes** (§6.1 P2): local models only propose entries and the lead writes them. Accept?
 4. **Cloud budgets**: how many concurrent cloud sessions, and any cap on Fable (T4) sessions per day?
 5. **systemd user services** (§7.5): may the worker and watchdog run as user services on yamaguchi?
-6. **Row 15**: the file names "Defect Register"; the request named "juniper-canopy end-to-end validation". Which arc is meant?
+6. **Row 15**: the file names "Defect Register"; the request named "juniper-canopy end-to-end validation". Which arc is meant? In the same file, row 13 is "Canopy End to End Validation" (its handoff is in a worktree, not on `main`), so the request may mean row 13.
 7. **Row 1 itself**: run it for real under the orchestrator in O3 (a cloud session does the work under the arc's merge approval, with shadow pairs), or hold it until O3 is built?
+8. **T1 and complexity** (§9.1): should T1 also require complexity at most 2, so concurrency work never reaches a local model by its low criticality alone?
 
 ### 11.1 Answers to Open Questions
 
