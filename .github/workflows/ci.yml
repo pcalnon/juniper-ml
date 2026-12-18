@@ -1821,9 +1821,14 @@ jobs:
           # tests/test_local_llm.py: util/local_llm/, which routes drafting jobs to the local Ollama model. Each
           # triage hazard rule (signing, releases, pushes, secrets, workflows, the reaper, the epoch pair, hazard
           # paths with a ./ prefix) sends its task to the cloud while a near-miss wording stays local; more than one
-          # repository, too many files and an unknown task go to the cloud. The MCP server answers the handshake and
-          # tools/list over stdio, refuses a hazard before contacting the model, and tells the caller to use the
-          # cloud when Ollama is unreachable. No model or GPU needed. Stdlib only.
+          # repository, too many files and an unknown task go to the cloud. A draft topic without the one-shot flag,
+          # a mechanical check with no files, and a mechanical check on a hard exclusion stay cloud. output_epochs,
+          # KILL_WORKERS, CI-SKIP, skip CI, a force push and reset --hard are exclusions; a repeated ./ prefix does
+          # not hide a hazard path. The MCP server answers the handshake, ping and a bad line, refuses a hazard path
+          # and an unknown task before contacting the model, does not treat a triage call as one-shot unless asked,
+          # and tells the caller to use the cloud when Ollama is unreachable. A draft is refused below 5500 MiB when
+          # the model is not loaded, and the context window stays between 4096 and 16384. A log that cannot be
+          # written still returns the refusal. No model or GPU needed. Stdlib only.
           python3 -m unittest -v tests/test_local_llm.py
           # tests/test_ollama_host_record.py: util/ollama/check_host_record.py against the committed
           # conf/hosts/yamaguchi/ollama.yaml. Facts matching the record pass; each real drift (version, an added,
