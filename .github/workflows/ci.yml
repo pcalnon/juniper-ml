@@ -1831,6 +1831,11 @@ jobs:
           # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
           # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_ollama_host_record.py
+          # tests/test_orchestrator_probe_accounting.py: an OSError from a probe model still counts as a run
+          # (one pass and one error is difficulty 1; two errors is difficulty 3, not NULL and not a skip). A reply
+          # that is not a mapping still finishes the attempt and removes the sandbox. sandbox.run returns exit 124
+          # on timeout and does not forward a credential or an outside TMPDIR. No bubblewrap. Stdlib plus PyYAML.
+          python3 -m unittest -v tests/test_orchestrator_probe_accounting.py
           # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phase O1). Each tier
           # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
           # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces
