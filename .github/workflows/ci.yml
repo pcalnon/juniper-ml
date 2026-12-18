@@ -1839,8 +1839,12 @@ jobs:
           # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
           # blocks (all or none, in scope, a block missing its end is malformed), sandboxes (a shared clone whose
           # push URL alone is DISABLED), the context pack (hazards verbatim within budget), a local attempt and the
-          # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
-          # neither. Stdlib plus PyYAML.
+          # probe with a scripted model. Also: P6 fail-closed unless both code and a test change, and it restores a
+          # deleted or new file afterwards; P5 stops when the coverage command fails; a boolean timeout is rejected;
+          # two edits to one file compose; a version-1 database keeps its rows; an untriaged task, a pack error and
+          # a one-model probe are refused; a skip is not partway; the pack cache misses when the task or a file
+          # changes; a linked worktree or an escaping symlink is not a sandbox. The real diff-cover and bubblewrap
+          # tests skip here: this job installs neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
 
       - name: Run bash regression tests
