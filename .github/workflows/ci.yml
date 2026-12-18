@@ -1842,6 +1842,12 @@ jobs:
           # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
           # neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
+          # tests/test_orchestrator_git_redirect.py: edges of the git-dir refusal that
+          # tests/test_orchestrator.py does not pin. A commondir path containing `..` and no
+          # trailing newline, a loose-object file symlink, a symlinked .git/hooks, and an
+          # unlistable object fanout (mode 0311) are each refused before git writes or runs
+          # the planted fsmonitor. Stdlib only; git and sh. Skips the mode test as root.
+          python3 -m unittest -v tests/test_orchestrator_git_redirect.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
