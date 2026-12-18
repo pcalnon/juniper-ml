@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.119
+**Version:** 0.6.120
 **Status:** Active
 **Last Updated:** 2026-12-18
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -4759,6 +4759,11 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - **A pack error.** A `PackError` after the sandbox exists, such as a missing hazard source, is state `error` with `passed` false (exit 1). The sandbox is still removed and the row stays. `SandboxError` and `OSError` on that path are recorded the same way, including an `OSError` from the model call itself (the server unreachable): state `error`, `passed` false, exit 1, sandbox removed.
   - **Partway.** A probe result is partway only when some gate status is `pass`. `skip` and `fail` are not. Two results that did not pass, one of them all skips and one a failure, map to difficulty 3 (`no model got partway`).
   - **Probe estimate.** Difficulty 0 means at least two models ran, every one passed, and their diffs are identical. A model the time cap skips (`probe.max_minutes`, 15) is not a pass and not a fail, and it does not change that 0. When fewer than two models ran, `probes.difficulty` is NULL, not 0, and the reason is `only <n> model(s) ran: no estimate`. `probe` still exits 0 and prints that difficulty as `None`. 0 is the agreement. NULL is no estimate.
+  - **An errored model still ran.** An `OSError` from a probe model is a result, so it counts in the difficulty. One pass and one error store difficulty 1 (`1 of 2 models passed`). Two errors store difficulty 3 (`no model got partway`), and `skipped` stays empty. Dropping those results would store NULL (`only <n> model(s) ran: no estimate`). Counting an error as a pass would store 0. The primary checkout is unchanged.
+  - **A reply that is not a mapping.** `local_attempt.run` reads the reply with `.get`. A list raises `AttributeError`, which the handler does not catch, so the exception leaves `run`. The `finally` still finishes the attempt as `failed` with `passed` 0 and `finished_at` set, and removes the sandbox unless `keep`. The row is not left `running`. The primary checkout is unchanged.
+  - **Where that exception goes.** `juniper-orch attempt` turns only `AttemptError` into exit 2, so `AttributeError` propagates after the attempt row is finished. `probe.run` does not reach `finish_probe`, so that probe row stays without a difficulty and without `finished_at`.
+  - **Sandbox timeout.** `sandbox.run` passes its timeout through to the child. A timeout returns exit 124, keeps partial stdout, and appends `timed out after <seconds>s` after any partial stderr. The command keeps `--unshare-all` and `--die-with-parent`, and `--clearenv` comes before `--setenv`.
+  - **Sandbox environment.** The child environment is `PATH`, `HOME` and `LANG` from the parent, plus the caller's `env`, and then `TMPDIR` is set to the sandbox's `tmp/run`. A `TMPDIR` in the environment or in `env` does not win. A name that is only in the parent environment, such as a credential, is not forwarded. An extra the caller puts in `env`, such as `COVERAGE_FILE`, is.
   - **Sandbox ownership.** `create` sets that clone's `core.hooksPath` to `/dev/null` and its push URL to `DISABLED`. `verify` rejects a directory whose `.git` is a file, because a linked worktree shares the repository's config. `remove` resolves the path and refuses one that is not a direct child of the sandbox root with a name starting `sandbox--`. A symlink at a sandbox name that points outside is left in place, and the directory it names is not deleted.
   - **Push URL.** `verify` reads every `remote.origin.pushurl` and accepts only a list of exactly one entry, `DISABLED`. A real URL, an unset URL, or `DISABLED` beside another URL is a problem (`push URL is <list>, not DISABLED`). Git pushes to every push URL, so a second URL beside `DISABLED` would still publish the sandbox. The primary checkout's push URL is left unset.
   - **Context-pack cache.** The key hashes the repository name, the task (a changed title misses), the text of each file the task names (a changed excerpt misses), the hazard and convention text, the tier, the model, the budget, and each memory file's hash.
@@ -10679,6 +10684,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.117 | 2026-12-17 | The orchestrator's phase O2: the `util/orchestrator/cli.py` entry gains `attempt` and `probe`, the sandbox, context pack, gate runner and runner environment; the `tests/test_orchestrator.py` entry gains the O2 tests. Both stamps move with it. |
 | 0.6.118 | 2026-12-18 | Orchestrator O2: the `util/orchestrator/cli.py` entry records refusals before a sandbox, the gate-spec rules, edit composition, P5 stopping before `diff-cover`, P6's both-sides check and restore, `failed` / `error` states, `skip` not counting as partway, sandbox hook and ownership checks, the context-pack cache key, and a version-1 database. |
 | 0.6.119 | 2026-12-18 | Orchestrator gates: P4 and P7 pass only when every command exits 0; a command past `timeout_seconds` fails its gate with exit 124; P6 treats `testing.py` as code and `mod_test.py` as a test, and puts the attempt back when the base check raises; `verify` accepts only a push URL list of exactly `DISABLED`; a model `OSError` is state `error`; difficulty 0 is two models agreeing, and fewer than two models store NULL. |
+| 0.6.120 | 2026-12-18 | Orchestrator probe accounting: an `OSError` from a probe model still counts as a run (one pass and one error store difficulty 1; two errors store difficulty 3 and are not skips). A reply that is not a mapping still finishes the attempt as `failed` and removes the sandbox; `probe.run` then does not finish the probe row. `sandbox.run` forces `TMPDIR` to the sandbox's `tmp/run`, puts `--clearenv` before `--setenv`, and appends the timeout line after any partial stderr. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11263,5 +11269,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-18
-**Version:** 0.6.119
+**Version:** 0.6.120
 **Maintainer:** Paul Calnon
