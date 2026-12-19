@@ -13,11 +13,13 @@ sample here, so a rule added without one fails. The CLI tests take in row 1's re
 decomposition and check the routing the plan's §8 predicts. Stdlib plus PyYAML; no model, GPU or network.
 """
 
+import argparse
 import contextlib
 import copy
 import io
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -31,7 +33,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "util"))
 sys.path.insert(0, str(REPO / "tests"))
-from orchestrator import cli, config, context_pack, db, gates, local_attempt, probe, sandbox  # noqa: E402
+from orchestrator import cli, cloud_dispatch, config, context_pack, db, gates, handoff, local_attempt, probe, sandbox  # noqa: E402
 from orchestrator import triage as tri  # noqa: E402
 from redacted_env import RedactedEnv  # noqa: E402
 
@@ -218,6 +220,7 @@ class ConfigTests(unittest.TestCase):
             ("triage.yaml", lambda d: d["tiers"]["T0"].update(max_total=6), "tiers.T0.max_total"),
             ("gates.yaml", lambda d: d["certification"].update(min_gate_passes=11), "certification.min_gate_passes"),
             ("gates.yaml", lambda d: d["coverage"].update(changed_lines_floor_percent=0), "changed_lines_floor_percent"),
+            ("gates.yaml", lambda d: d["cloud"].update(max_running_sessions=0), "cloud.max_running_sessions"),
         ]
         for name, change, key in cases:
             with self.subTest(key=key):
@@ -318,6 +321,8 @@ class CliTests(unittest.TestCase):
             "unknown key": {"tasks": [{"title": "a", "owner": "me"}]},
             "bad raise": {"tasks": [{"title": "a", "raises": {"difficulty": {"score": 4, "reason": "x"}}}]},
             "empty": {"tasks": []},
+            "judged by an earlier task": {"tasks": [{"title": "a", "check": "true"}, {"title": "b", "judged_by": 1}]},
+            "judged by a task without a check": {"tasks": [{"title": "a", "judged_by": 2}, {"title": "b"}]},
         }
         for name, data in bad.items():
             with self.subTest(name=name):
@@ -783,6 +788,222 @@ class AttemptAndProbeTests(unittest.TestCase):
         for results, level in cases:
             with self.subTest(level=level, n=len(results)):
                 self.assertEqual(probe.difficulty(results)[0], level)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Phase O3: handoffs, cloud dispatch and follow-ups, reports and decisions, the persona.
+# ---------------------------------------------------------------------------------------------------------------------
+
+STUB_CLAUDE = "#!{python}\nimport json, os, sys\nwith open(os.environ['STUB_CLAUDE_LOG'], 'a') as f:\n    f.write(json.dumps({{'argv': sys.argv[1:], 'cwd': os.getcwd()}}) + '\\n')\n"
+
+
+class DispatchTests(unittest.TestCase):
+    """Full and follow-up handoffs, launched through the real scripts/wake_the_claude.bash with a stub claude."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.juniper = self.root / "Juniper"
+        write_agents(self.juniper)
+        self.repo, _ = make_repo(self.juniper, "proj")
+        for ref in handoff.STANDING_REFS:  # the paths every full handoff cites
+            path = self.repo / ref / "README.md" if ref.endswith("/") else self.repo / ref
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("stand-in\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "refs")
+        self.base = git(self.repo, "rev-parse", "HEAD").strip()
+        self.conn = db.connect(self.root / "s.db")
+        self.addCleanup(self.conn.close)
+        arc_id = db.add_arc(self.conn, "a", "Arc A", "text", str(ROW1_HANDOFF), "0" * 64)
+        db.set_arc_triage(self.conn, arc_id, tri.triage_arc({"title": "Arc A", "description": "Fix the parser module", "files": ["mod.py"], "repos": []}, CFG))
+        for title, files, category, check in (("Document the new entry", ["notes.md"], "docs", "grep -q 'new entry' notes.md"), ("Settle the design of the new page", ["new.md"], "design-review", None)):
+            task_id = db.add_task(self.conn, arc_id, title, "Its description.", files=files, category=category, check_cmd=check)
+            db.record_triage(self.conn, task_id, tri.triage(db.task_input(db.tasks(self.conn, arc_id)[-1]), CFG))
+        db.add_decision(self.conn, arc_id, "Merge approval for this arc", "granted", "the source handoff")
+        db.add_decision(self.conn, arc_id, "Cut the release", "waiting")
+        self.arc = db.get_arc(self.conn, "a")
+        self.docs, self.design = db.tasks(self.conn, arc_id)
+        bindir = self.root / "bin"
+        bindir.mkdir()
+        (bindir / "claude").write_text(STUB_CLAUDE.format(python=sys.executable))
+        (bindir / "claude").chmod(0o755)
+        self.log = self.root / "claude.jsonl"
+        self.kw = {"worktrees": self.root / "worktrees", "results": self.root / "results", "env": {"PATH": f"{bindir}:{os.environ['PATH']}", "STUB_CLAUDE_LOG": str(self.log)}, "running": lambda _: False}
+
+    def dispatch(self, task=None, **kw):
+        return cloud_dispatch.dispatch(self.conn, CFG, self.arc, task, self.repo, self.juniper, **{"base": self.base, **self.kw, **kw})
+
+    def calls(self, n):
+        """The stub's first n invocations; nohup runs it in the background, so wait for them."""
+        for _ in range(100):
+            lines = self.log.read_text().splitlines() if self.log.exists() else []
+            if len(lines) >= n:
+                return [json.loads(line) for line in lines]
+            subprocess.run(["sleep", "0.1"])
+        raise self.failureException(f"claude was called {len(lines)} time(s), want {n}")
+
+    def test_a_full_handoff_passes_the_rubric_checks_and_carries_the_arcs_state(self):
+        r = self.dispatch(dry_run=True)
+        text = Path(r["handoff"]).read_text()
+        self.assertEqual(handoff.check(text, self.repo, self.base, r["cwd"]), [])
+        self.assertEqual([line for line in text.splitlines() if line in handoff.SECTIONS], list(handoff.SECTIONS))
+        self.assertIn(ROW1_HANDOFF.name, text)
+        self.assertIn(f"report {r['session_id']} --seq <N>", text)
+        self.assertIn("- Granted: Merge approval for this arc (source: the source handoff)", text)
+        self.assertIn("- Waiting for the Overtoad, not granted: Cut the release", text)
+        self.assertIn('The source handoff states the goal: "Continue the LMU follow-ups residue with Remaining work item 1', text)
+        self.assertIn("- Task 1, Document the new entry: Its description.", text)
+        self.assertIn(f"`new.md` ({handoff.ABSENT})", text)  # a file the base lacks is marked, not asserted
+        self.assertIn("`grep -q 'new entry' notes.md` passes", text)
+        self.assertRegex(text, r"Task 2 \(Settle the design of the new page\): no mechanical check exists, so a `done` report")
+        self.assertFalse(Path(r["cwd"]).exists())  # a dry run creates no worktree and launches nothing
+        self.assertFalse(self.log.exists())
+
+    def test_a_session_reports_through_a_cli_that_has_report(self):
+        own = str(REPO / "util" / "orchestrator" / "cli.py")
+        cli_py = self.repo / "util" / "orchestrator" / "cli.py"
+        cli_py.parent.mkdir(parents=True)
+        for body, from_worktree in (('sub.add_parser("status")\n', False), ('sub.add_parser("report")\n', True)):
+            with self.subTest(from_worktree=from_worktree):
+                cli_py.write_text(body)
+                git(self.repo, "add", "-A")
+                git(self.repo, "commit", "-q", "-m", body)
+                r = self.dispatch(self.docs, base="HEAD", dry_run=True)
+                want = str(Path(r["cwd"]) / "util" / "orchestrator" / "cli.py") if from_worktree else own
+                self.assertIn(f"python3 {want} --db {self.root / 's.db'} report {r['session_id']}", Path(r["handoff"]).read_text())
+
+    def test_the_check_fails_each_defect_under_its_own_id(self):
+        r = self.dispatch(self.docs, dry_run=True)
+        good = Path(r["handoff"]).read_text()
+        objective = good.index("## Primary Objective")
+        directives = good.index("## Assigned Tasks / Directives")
+        defects = {
+            "R2.0 missing": ("R2.0", good[:objective] + good[directives:]),
+            "R2.0 slot": ("R2.0", good.replace("Its description.", "{{!TASK: hint}}", 1)),
+            "R2.0 order": ("R2.0", good.replace("## Role", "## Role-was", 1).replace("## Constraints", "## Constraints\n\n## Role\n\nx", 1)),
+            "R2.2": ("R2.2", good.replace("## Key Deliverables & Requirements\n\n", "## Key Deliverables & Requirements\n\n- It works correctly.\n", 1)),
+            "R3.2": ("R3.2", good.replace("stop and report rather than invent", "carry on")),
+            "R3.4a": ("R3.4a", good.replace("files in scope: `notes.md`", "files in scope: `util/nowhere.py`", 1)),
+        }
+        for name, (rid, text) in defects.items():
+            with self.subTest(name=name):
+                self.assertNotEqual(text, good)
+                self.assertIn(rid, {f["id"] for f in handoff.check(text, self.repo, self.base, r["cwd"])})
+
+    def test_a_launch_and_a_follow_up_reach_the_same_session_in_its_worktree(self):
+        r = self.dispatch(self.docs, skip_permissions=True)
+        self.assertEqual(r["state"], "sent", r.get("output"))
+        cwd = Path(r["cwd"])
+        self.assertEqual((git(cwd, "rev-parse", "HEAD").strip(), git(cwd, "branch", "--show-current").strip()), (self.base, "feature/orch-a-t1"))
+        first = self.calls(1)[0]
+        argv = first["argv"]
+        self.assertEqual(Path(first["cwd"]).resolve(), cwd.resolve())
+        self.assertEqual(argv[argv.index("--session-id") + 1], r["claude_session_id"])
+        self.assertEqual((argv[argv.index("--model") + 1], argv[argv.index("--effort") + 1]), ("opus", r["effort"]))
+        self.assertIn("--print", argv)
+        self.assertIn("--dangerously-skip-permissions", argv)
+        self.assertEqual(argv[-1], Path(r["handoff"]).read_text().rstrip("\n"))  # the launcher reads it with $(...)
+        session = db.get_session(self.conn, r["session_id"])
+        self.assertEqual((session["state"], handoff.choose_kind(self.conn, session)), ("active", "follow-up"))
+
+        db.add_report(self.conn, session, self.docs["id"], "done", {"note": "added the entry"})
+        db.decide(self.conn, 2, "granted")
+        f = cloud_dispatch.follow_up(self.conn, session, self.design, "Take task 2 next.", **{k: self.kw[k] for k in ("env", "running")})
+        self.assertEqual(f["state"], "sent", f.get("output"))
+        second = self.calls(2)[1]
+        self.assertEqual(Path(second["cwd"]).resolve(), cwd.resolve())
+        self.assertEqual(second["argv"][second["argv"].index("--resume") + 1], r["claude_session_id"])
+        self.assertNotIn("--session-id", second["argv"])
+        prompt = second["argv"][-1]
+        self.assertIn("Task 1: session", prompt)
+        self.assertIn('reported `done`, noting "added the entry"', prompt)
+        self.assertNotIn("--dangerously-skip-permissions", second["argv"])  # not replayed from a --skip-permissions dispatch
+        self.assertIn("Take task 2 next.", prompt)
+        self.assertIn('- Decision 2 is granted: "Cut the release"', prompt)
+        self.assertNotIn("Merge approval", prompt)  # granted before the launch: not a change
+        self.assertNotIn("## Role", prompt)  # only what changed, not the arc again
+        self.assertEqual([m["kind"] for m in db.messages(self.conn, session["id"])], ["full", "follow-up"])
+        self.assertEqual(db.tasks(self.conn, self.arc["id"])[0]["state"], "done")
+
+    def test_refusals(self):
+        r = self.dispatch(self.docs)
+        session = db.get_session(self.conn, r["session_id"])
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "still running"):
+            cloud_dispatch.follow_up(self.conn, session, None, running=lambda _: True)
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "max_running_sessions of 1"):
+            self.dispatch(self.design, running=lambda _: True)
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "branch feature/orch-a-t1 exists"):
+            self.dispatch(self.docs)
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "effort 'max' is not one of tier T2"):
+            self.dispatch(self.docs, effort="max", dry_run=True)
+        db.set_session_state(self.conn, session["id"], "handed-off")
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "holds no full handoff"):
+            cloud_dispatch.follow_up(self.conn, db.get_session(self.conn, session["id"]), None, running=lambda _: False)
+        dry = db.get_session(self.conn, self.dispatch(self.design, dry_run=True)["session_id"])
+        self.assertEqual(handoff.choose_kind(self.conn, dry), "full")
+        db.add_report(self.conn, db.get_session(self.conn, r["session_id"]), self.docs["id"], "done", {})
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "task 1 is done"):
+            self.dispatch(db.tasks(self.conn, self.arc["id"])[0], dry_run=True)
+        git(self.repo, "rm", "-q", handoff.SIGNED_PR)
+        git(self.repo, "commit", "-q", "-m", "drop a cited file")
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, f"R3.4a {handoff.SIGNED_PR} does not exist"):
+            self.dispatch(self.design, base="HEAD", running=lambda _: False)
+        self.assertFalse(any((self.root / "worktrees").glob("*orch-a-t2*")))  # refused before any worktree
+        self.assertEqual(len(self.calls(1)), 1)  # only the first launch reached claude
+
+    def test_row1s_real_handoff_passes_the_rubric_checks(self):
+        conn = db.connect(self.root / "row1.db")
+        self.addCleanup(conn.close)
+        arc_id = db.add_arc(conn, "row1", "Row 1", ROW1_HANDOFF.read_text(), str(ROW1_HANDOFF), "0" * 64)
+        db.set_arc_triage(conn, arc_id, tri.triage_arc({"title": "Row 1", "description": ROW1_HANDOFF.read_text(), "files": [], "repos": []}, CFG))
+        for item in yaml.safe_load(ROW1_TASKS.read_text())["tasks"]:
+            task_id = db.add_task(conn, arc_id, item["title"], item.get("description", ""), item.get("repos", []), item.get("files", []), item.get("category"), item.get("check"), item.get("raises", {}), item.get("after", []), item.get("judged_by"))
+            db.record_triage(conn, task_id, tri.triage(db.task_input(db.tasks(conn, arc_id)[-1]), CFG))
+        arc = db.get_arc(conn, "row1")
+        for task in [None, *db.tasks(conn, arc_id)]:
+            with self.subTest(task=task and task["seq"]):
+                r = cloud_dispatch.dispatch(conn, CFG, arc, task, REPO, self.juniper, base="HEAD", dry_run=True, worktrees=self.root / "worktrees", results=self.root / "results")
+                self.assertIn(r["tier"], ("T2", "T3", "T4"))
+                if task is not None and task["seq"] == 2:  # judged by task 5's check, with the worktree written out
+                    text = Path(r["handoff"]).read_text()
+                    self.assertIn(f"""report `done` only once task 5's check passes (`mkdir -p "{r['cwd']}/tmp/orch-run" && bwrap""", text)
+                    self.assertIn(f'--bind "{r["cwd"]}/tmp"', text)
+                    self.assertNotIn("$PWD", text)
+
+    def test_reports_and_decisions_through_the_cli(self):
+        r = self.dispatch(self.docs, dry_run=True)
+        dbpath = str(self.root / "s.db")
+
+        def run(*argv):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                return cli.main(["--db", dbpath, *argv]), out.getvalue() + err.getvalue()
+
+        self.assertEqual(run("report", str(r["session_id"]), "--seq", "2", "--state", "blocked", "--note", "needs a ruling")[0], 0)
+        self.assertEqual(run("decision", "add", "a", "--seq", "2", "--text", "Which layout?")[0], 0)
+        code, out = run("status")
+        self.assertEqual(code, 0)
+        self.assertLess(out.index("waiting for the Overtoad:"), out.index("a [open]"))
+        self.assertIn("Which layout?", out)
+        self.assertEqual(db.tasks(self.conn, self.arc["id"])[1]["state"], "blocked")
+        self.assertEqual(run("decision", "set", "99", "granted")[0], 2)
+        with self.assertRaises(SystemExit):  # `add` records only waiting; only the operator's `set` grants
+            run("decision", "add", "a", "--text", "Merge it", "--state", "granted")
+        with self.assertRaises(ValueError):
+            db.add_arc(self.conn, "x;$(id)", "t", "d")  # a slug becomes a branch, a directory and a shell word
+        self.assertEqual(run("report", "99", "--seq", "1", "--state", "done", "--note", "x")[0], 2)
+
+
+class PersonaTests(unittest.TestCase):
+    def test_every_command_the_persona_runs_exists(self):
+        text = (REPO / ".claude" / "agents" / "orchestrator.md").read_text()
+        procedure = text[text.index("## Procedure") : text.index("## Never")]
+        choices = set(next(a for a in cli.build_parser()._actions if isinstance(a, argparse._SubParsersAction)).choices)
+        named = {span.split()[0] for span in re.findall(r"`([^`]+)`", procedure) if not span.startswith(("-", "~")) and "/" not in span.split()[0]}
+        self.assertTrue(named)
+        self.assertEqual(named - choices, set())
 
 
 if __name__ == "__main__":
