@@ -523,6 +523,55 @@ class GateTests(unittest.TestCase):
         (self.repo / "test_mod.py").write_text(TEST)
         self.assertIn("both a code change and a test change", self.run_gates(regression)["gates"]["P6"]["reason"])
 
+    def test_p6_needs_a_test_file_and_puts_the_attempt_back(self):
+        """Dropping the both-sides check would certify a code-only edit whose regression already fails on the base."""
+        fixed_code = f"{sys.executable} -c \"import pathlib,sys; sys.exit(0 if 'return n / 2' in pathlib.Path('mod.py').read_text() else 1)\""
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "mod.py").write_text(FIXED)
+        code_only = self.run_gates({"check": "true", "gates": {"regression": fixed_code}})
+        self.assertEqual(code_only["gates"]["P6"]["status"], "fail")
+        self.assertIn("both a code change and a test change", code_only["gates"]["P6"]["reason"])
+        self.assertEqual((self.repo / "mod.py").read_text(), FIXED)
+
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "mod.py").unlink()
+        (self.repo / "test_gone.py").write_text("print('gone')\n")
+        deleted = f"{sys.executable} -c \"import pathlib,sys; sys.exit(0 if not pathlib.Path('mod.py').exists() else 1)\""
+        gone = self.run_gates({"check": "true", "gates": {"regression": deleted}})
+        self.assertEqual(gone["gates"]["P6"]["status"], "pass", gone["gates"]["P6"])
+        self.assertFalse((self.repo / "mod.py").exists())  # the base check checked it out; the attempt had deleted it
+
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "helper.py").write_text("created-by-attempt\n")
+        (self.repo / "test_helper.py").write_text("print('helper')\n")
+        created = f"{sys.executable} -c \"import pathlib,sys; p=pathlib.Path('helper.py'); sys.exit(0 if p.is_file() and p.read_text().strip()=='created-by-attempt' else 1)\""
+        new_file = self.run_gates({"check": "true", "gates": {"regression": created}})
+        self.assertEqual(new_file["gates"]["P6"]["status"], "pass", new_file["gates"]["P6"])
+        self.assertEqual((self.repo / "helper.py").read_text(), "created-by-attempt\n")
+
+        # pkg/tests/check.py is a test only because it lives under tests/, not because of its name.
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "pkg").mkdir()
+        (self.repo / "pkg" / "mod.py").write_text(MODULE)
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "pkg")
+        base = git(self.repo, "rev-parse", "HEAD").strip()
+        (self.repo / "pkg" / "mod.py").write_text(FIXED)
+        (self.repo / "pkg" / "tests").mkdir()
+        (self.repo / "pkg" / "tests" / "check.py").write_text("print('check')\n")
+        half = f"{sys.executable} -c \"import pathlib,sys; sys.exit(0 if 'return n / 2' in pathlib.Path('pkg/mod.py').read_text() else 1)\""
+        classified = gates.run_gates(self.repo, base, {"check": "true", "gates": {"regression": half}}, CFG, gates.plain_runner, self.tools)
+        self.assertEqual(classified["gates"]["P6"]["status"], "pass", classified["gates"]["P6"])
+        self.assertEqual((self.repo / "pkg" / "mod.py").read_text(), FIXED)
+
+    def test_p5_stops_when_the_coverage_command_fails(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        result = self.run_gates({"check": "true", "gates": {"coverage": ["test_mod_missing"]}})
+        self.assertEqual(result["gates"]["P5"]["status"], "fail")
+        self.assertIn("coverage run failed", result["gates"]["P5"]["reason"])
+        self.assertEqual(result["gates"]["P5"]["log"].count("$ "), 1, result["gates"]["P5"]["log"])
+        self.assertNotIn("$ false", result["gates"]["P5"]["log"])
+
     def test_one_passing_command_does_not_carry_a_failing_one(self):
         """P4 and P7 require every command. The last success must not hide an earlier failure, or the reverse."""
         (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
@@ -813,6 +862,46 @@ class AttemptAndProbeTests(unittest.TestCase):
         with self.assertRaisesRegex(probe.ProbeError, "hard exclusion"):
             probe.run(self.conn, CFG, self.kill, ["m", "n"], **self.kw)
         self.assertFalse((self.root / "worktrees").exists() and any((self.root / "worktrees").iterdir()))
+
+    def test_untriaged_and_pack_errors_skip_the_model_and_a_failed_gate_is_recorded(self):
+        def boom(*_a, **_k):
+            raise AssertionError("model called")
+
+        task_id = db.add_task(self.conn, self.docs["arc_id"], "Untouched", files=["notes.md"], category="docs", check_cmd="true")
+        row = next(t for t in db.tasks(self.conn, self.docs["arc_id"]) if t["id"] == task_id)
+        with self.assertRaisesRegex(local_attempt.AttemptError, "has not been triaged"):
+            local_attempt.run(self.conn, CFG, row, "m", chat=boom, **self.kw)
+        self.assertEqual(list(db.attempts(self.conn, task_id)), [])
+        self.assertFalse((self.root / "worktrees").exists() and any((self.root / "worktrees").iterdir()))
+
+        failed_reply = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- still old\n>>>>>>> REPLACE\nNOTE: remember the date\n"
+        failed, calls = self.attempt(failed_reply)
+        self.assertEqual(calls[0][0], "m")
+        self.assertEqual((failed["state"], failed["passed"], failed["note"]), ("failed", False, "remember the date"), failed)
+        self.assertEqual(failed["gates"]["P4"]["status"], "fail")
+        self.assertFalse(Path(failed["sandbox"]).exists())
+        self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")
+        self.assertTrue((Path(failed["results_dir"]) / "attempt.diff").is_file())
+        stored = db.attempts(self.conn, self.docs["id"])[-1]
+        self.assertEqual((stored["state"], stored["passed"]), ("failed", 0))
+
+        empty = self.root / "empty-juniper"
+        empty.mkdir()
+        errored = local_attempt.run(self.conn, CFG, self.docs, "m", chat=boom, **{**self.kw, "juniper": empty})
+        self.assertEqual(errored["state"], "error")
+        self.assertIn("hazard source", errored["error"])
+        self.assertFalse(Path(errored["sandbox"]).exists())
+        self.assertEqual(db.attempts(self.conn, self.docs["id"])[-1]["state"], "error")
+
+    def test_a_single_model_is_refused_and_a_skip_is_not_partway(self):
+        with self.assertRaisesRegex(probe.ProbeError, "at least two models"):
+            probe.run(self.conn, CFG, self.docs, ["only"], **self.kw)
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM probes").fetchone()[0], 0)
+        skipped = {"passed": False, "gates": {"P3": {"status": "skip"}, "P4": {"status": "skip"}}}
+        failed = {"passed": False, "gates": {"P3": {"status": "fail"}}}
+        self.assertFalse(probe.partway(skipped))
+        self.assertTrue(probe.partway({"passed": False, "gates": {"P4": {"status": "pass"}}}))
+        self.assertEqual(probe.difficulty([skipped, failed])[0], 3)
 
     def test_a_dead_model_is_recorded_as_an_error_and_the_sandbox_is_removed(self):
         def down(*_args, **_kwargs):
