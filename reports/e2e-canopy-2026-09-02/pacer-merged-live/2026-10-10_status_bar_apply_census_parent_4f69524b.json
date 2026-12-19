@@ -1,0 +1,74 @@
+{
+  "probe": "2026-09-23_status_bar_apply_census.py",
+  "canopy": "http://127.0.0.1:8053",
+  "serving": {
+    "ok": true,
+    "canopy": "http://127.0.0.1:8053",
+    "git_sha": "4f69524b538b3414fc7834d9e6a1e97d7a2b10b8",
+    "build_date": "2026-10-10T11:06:58Z",
+    "version": "0.6.0",
+    "read_at": "2026-10-10T11:32:10Z"
+  },
+  "tab": "Training Metrics",
+  "settle_s": 45.0,
+  "seconds": 150.0,
+  "period_ms": null,
+  "baseline": {
+    "install": {
+      "found": true,
+      "initial": {
+        "latency-display": "\"\"",
+        "top-status-display": "\"Stopped\"",
+        "top-epoch-display": "\"0\""
+      }
+    },
+    "elapsed_s": 150.9,
+    "wire": {
+      "requests": 116,
+      "responses": 116,
+      "latency_s_median": 1.101,
+      "latency_s_min": 0.208,
+      "latency_s_max": 2.154,
+      "latency_samples": 115
+    },
+    "renderer": {
+      "watched_entries": 118,
+      "executed_entries": 0,
+      "store_notifications": 17096
+    },
+    "store_changes": [],
+    "latency_display_changes": 0,
+    "dom_bar": {
+      "top-status-display": "Stopped",
+      "top-epoch-display": "0",
+      "latency-display": ""
+    },
+    "verdict": "NEVER-APPLIES"
+  },
+  "server_status": {
+    "is_running": false,
+    "phase": "output",
+    "current_epoch": 76,
+    "hidden_units": 68
+  },
+  "wire": {
+    "requests": 116,
+    "responses": 116
+  },
+  "renderer": {
+    "watched_entries": 118,
+    "executed_entries": 0,
+    "store_notifications": 17096
+  },
+  "store_changes": [],
+  "latency_display_changes": 0,
+  "verdict": "NEVER-APPLIES",
+  "install": {
+    "found": true,
+    "initial": {
+      "latency-display": "\"\"",
+      "top-status-display": "\"Stopped\"",
+      "top-epoch-display": "\"0\""
+    }
+  }
+}

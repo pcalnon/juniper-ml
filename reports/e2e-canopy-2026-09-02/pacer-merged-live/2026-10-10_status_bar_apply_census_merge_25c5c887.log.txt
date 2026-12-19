@@ -1,0 +1,13 @@
+load before 2026-10-10T11:28:35Z   06:28:35 up 32 days,  7:16,  4 users,  load average: 3.42, 4.29, 4.29
+[t=    109ms] canopy http://127.0.0.1:8052 serving {"ok": true, "canopy": "http://127.0.0.1:8052", "git_sha": "25c5c88719517c8238534bffa03eb40d55e57f7b", "build_date": "2026-10-10T11:01:48Z", "version": "0.6.0", "read_at": "2026-10-10T11:28:35Z"}
+[t=    564ms] navigating to http://127.0.0.1:8052
+[t=    567ms]   serving: {"ok": true, "canopy": "http://127.0.0.1:8052", "git_sha": "25c5c88719517c8238534bffa03eb40d55e57f7b", "build_date": "2026-10-10T11:01:48Z", "version": "0.6.0", "read_at": "2026-10-10T11:28:35Z"}
+[t=   5330ms]   welcome modal not present/visible
+[t=  11117ms]   modal cleared after 1 attempt(s)
+[t= 215449ms]   initial bar: {"latency-display": "\"Latency: 6ms\"", "top-status-display": "\"Completed \u2014 early stopped\"", "top-epoch-display": "\"76\""}
+[t= 215449ms]   BASELINE wire: {'requests': 31, 'responses': 31, 'latency_s_median': 1.706, 'latency_s_min': 0.488, 'latency_s_max': 3.219, 'latency_samples': 31}  renderer: {'watched_entries': 32, 'executed_entries': 31, 'store_notifications': 17878}  latency-display changes: 19  DOM: {'top-status-display': 'Completed — early stopped', 'top-epoch-display': '76', 'latency-display': 'Latency: 5ms'}
+[t= 215449ms] => BASELINE VERDICT: APPLIES
+[t= 215449ms]   server /api/status: {"is_running": false, "phase": "output", "current_epoch": 76, "hidden_units": 68}
+[t= 215449ms] results -> reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_status_bar_apply_census_merge_25c5c887.json
+exit=0
+load after  2026-10-10T11:32:10Z   06:32:10 up 32 days,  7:19,  4 users,  load average: 4.31, 4.11, 4.21

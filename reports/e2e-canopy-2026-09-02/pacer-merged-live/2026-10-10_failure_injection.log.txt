@@ -1,0 +1,16 @@
+load before 2026-10-10T11:35:54Z   06:35:54 up 32 days,  7:23,  4 users,  load average: 4.65, 4.08, 4.15
+[06:35:55] pacer http://127.0.0.1:8052 serves {'git_sha': '25c5c88719517c8238534bffa03eb40d55e57f7b', 'build_date': '2026-10-10T11:01:48Z'}
+[t=   8715ms]   modal cleared after 1 attempt(s)
+[06:40:56]   pacer metrics/500: AS-PREDICTED (bound 34.0 s, gap 34.1 s, next stale=True reason=stale, later tick=True)
+[06:40:56]   pacer status/500: AS-PREDICTED (bound 36.4 s, gap 37.1 s, next stale=True reason=stale, later tick=True)
+[06:40:56]   pacer metrics/abort: AS-PREDICTED (bound 34.0 s, gap 35.2 s, next stale=True reason=stale, later tick=True)
+[06:40:56]   pacer status/abort: AS-PREDICTED (bound 36.4 s, gap 36.9 s, next stale=True reason=stale, later tick=True)
+[06:40:56] parent http://127.0.0.1:8053 serves {'git_sha': '4f69524b538b3414fc7834d9e6a1e97d7a2b10b8', 'build_date': '2026-10-10T11:06:58Z'}
+[t= 311292ms]   modal cleared after 1 attempt(s)
+[06:45:50]   parent metrics/500: DIFFERS (gap 3.3 s (next tick, < 3 s))
+[06:45:50]   parent status/500: AS-PREDICTED (gap 1.4 s (next tick, < 3 s))
+[06:45:50]   parent metrics/abort: DIFFERS (gap 7.1 s (watchdog window 30-41 s))
+[06:45:50]   parent status/abort: AS-PREDICTED (gap 0.9 s (next tick, < 3 s))
+-> reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_failure_injection.json
+exit=0
+load after  2026-10-10T11:45:50Z   06:45:50 up 32 days,  7:33,  4 users,  load average: 3.35, 4.06, 4.25

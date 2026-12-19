@@ -1,0 +1,1 @@
+{"status":"ok","service":"juniper-canopy","timestamp":1791630130.917876,"version":"0.6.0","active_connections":0,"training_active":false,"demo_mode":false,"juniper_data_available":true,"backend_status":"ok","backend_status_stale":false,"backend_status_age_seconds":0.257,"git_sha":"25c5c88719517c8238534bffa03eb40d55e57f7b","build_date":"2026-10-10T11:01:48Z"}

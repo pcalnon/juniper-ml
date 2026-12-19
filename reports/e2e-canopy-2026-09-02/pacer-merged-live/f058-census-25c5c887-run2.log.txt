@@ -1,0 +1,13 @@
+[07:12:49] leg http://127.0.0.1:8052 serves 25c5c88719517c8238534bffa03eb40d55e57f7b
+[t=  10882ms]   modal cleared after 1 attempt(s)
+[07:20:43]   T-gate: fired at 293311 ms on request 62
+[07:23:47]   T-tab: fired at 474638 ms on request 99
+[07:24:54]   T-apply: MISSED
+[07:38:00]   T-mode: fired at 1329412 ms on request 266
+[07:38:02] BASELINE {"resolved": 52, "answered": 52, "answered_with_props": 52, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4522, "verdict": "CLEAN"}
+[07:38:02] T-gate took=False {"resolved": 36, "answered": 36, "answered_with_props": 36, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4882, "verdict": "NO-EFFECT", "late": {"resolved": 18, "answered": 18, "answered_with_props": 18, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4675}}
+[07:38:02] T-tab took=False {"resolved": 38, "answered": 38, "answered_with_props": 38, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4384, "verdict": "NO-EFFECT", "late": {"resolved": 19, "answered": 19, "answered_with_props": 19, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4345}}
+[07:38:02] T-mode took=False {"resolved": 36, "answered": 36, "answered_with_props": 36, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4839, "verdict": "NO-EFFECT", "late": {"resolved": 17, "answered": 17, "answered_with_props": 17, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4839}}
+[07:38:02] IDLE {"resolved": 124, "answered": 124, "answered_with_props": 124, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 4795, "fires": []}
+[07:38:02] -> reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-25c5c887-run2.json
+exit=0

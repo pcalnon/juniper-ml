@@ -1,0 +1,14 @@
+load before 2026-10-10T11:48:42Z   06:48:42 up 32 days,  7:36,  4 users,  load average: 3.40, 3.60, 4.03
+[06:48:42] leg http://127.0.0.1:8058 serves 25c5c88719517c8238534bffa03eb40d55e57f7b
+[t=   8797ms]   modal cleared after 1 attempt(s)
+[06:53:31]   T-gate: MISSED
+[06:54:38]   T-tab: fired at 293975 ms on request 198
+[06:56:01]   T-apply: MISSED
+[06:59:07]   T-mode: fired at 563905 ms on request 341
+[06:59:07] BASELINE {"resolved": 82, "answered": 82, "answered_with_props": 82, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1267, "verdict": "CLEAN"}
+[06:59:07] T-tab took=False {"resolved": 39, "answered": 39, "answered_with_props": 39, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1416, "verdict": "NO-EFFECT", "late": {"resolved": 22, "answered": 22, "answered_with_props": 22, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1416}}
+[06:59:07] T-mode took=False {"resolved": 39, "answered": 39, "answered_with_props": 39, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1436, "verdict": "NO-EFFECT", "late": {"resolved": 21, "answered": 21, "answered_with_props": 21, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1145}}
+[06:59:07] IDLE {"resolved": 86, "answered": 86, "answered_with_props": 86, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1341, "fires": []}
+[06:59:07] -> reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-demo-training-merge-25c5c887.json
+exit=0
+load after  2026-10-10T11:59:07Z   06:59:07 up 32 days,  7:46,  4 users,  load average: 5.63, 5.50, 4.91

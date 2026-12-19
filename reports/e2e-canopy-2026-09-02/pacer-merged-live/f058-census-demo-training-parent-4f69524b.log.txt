@@ -1,0 +1,16 @@
+load before 2026-10-10T11:59:08Z   06:59:08 up 32 days,  7:46,  4 users,  load average: 5.63, 5.50, 4.91
+[06:59:08] leg http://127.0.0.1:8059 serves 4f69524b538b3414fc7834d9e6a1e97d7a2b10b8
+[t=   8753ms]   modal cleared after 1 attempt(s)
+[07:03:13]   T-gate: fired at 183614 ms on request 76
+[07:04:19]   T-tab: fired at 248383 ms on request 107
+[07:07:28]   T-apply: fired at 438886 ms on request 211
+[07:10:53]   T-mode: fired at 643202 ms on request 322
+[07:10:53] BASELINE {"resolved": 53, "answered": 53, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 2126, "verdict": "CLEAN"}
+[07:10:53] T-gate took=False {"resolved": 28, "answered": 28, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1968, "verdict": "NO-EFFECT", "late": {"resolved": 13, "answered": 13, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 2289}}
+[07:10:53] T-tab took=False {"resolved": 30, "answered": 29, "answered_with_props": 0, "evicted": 1, "evicted_fraction": 0.033, "longest_evicted_run": 1, "cadence_ms_median": 1961, "verdict": "NO-EFFECT", "late": {"resolved": 16, "answered": 16, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1776}}
+[07:10:53] T-apply took=True {"resolved": 32, "answered": 32, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1777, "verdict": "CONTAINED", "late": {"resolved": 15, "answered": 15, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 2070}}
+[07:10:53] T-mode took=False {"resolved": 35, "answered": 35, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1682, "verdict": "NO-EFFECT", "late": {"resolved": 18, "answered": 18, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1538}}
+[07:10:53] IDLE {"resolved": 63, "answered": 63, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 1857, "fires": []}
+[07:10:53] -> reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-demo-training-parent-4f69524b.json
+exit=0
+load after  2026-10-10T12:10:53Z   07:10:53 up 32 days,  7:58,  4 users,  load average: 5.01, 5.32, 5.17

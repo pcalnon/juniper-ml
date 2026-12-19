@@ -46,7 +46,12 @@ TRIGGERS, each fired only while a feeder request has been in flight >= 1.5 s (po
   T-apply  ``set_props(apply-in-flight, {data: {in_flight: true, since}})`` (the clamp), hold 4 s, then wait for
            a request in flight >= 1.0 s (up to 60 s) and ``set_props(apply-in-flight, {data: false})`` (the
            release, which is the trigger). The clamp Store is what the gate reads; a real Apply would PATCH
-           the trio's cascor. TOOK as T-gate, for the release.
+           the trio's cascor. TOOK as T-gate, for the release. If no request stays in flight 1.5 s within the
+           first 120 s, no clamp is set and T-apply is MISSED, ``clamp_applied`` false. Until round 1 of
+           Phase 12's review (Lane 12-B2) it went on to release a clamp it had never set: a bare gate write,
+           a second T-gate scored as T-apply, on the parent ``4f69524b``'s training demo leg (its gate log has
+           no ``true``). Its ``clamp`` field recorded ``set_props``'s return, ``undefined`` whether or not the
+           clamp was set; a gate write of ``true`` in ``raw.gate`` is the record that it was.
   T-mode   ``set_props(metrics-panel-display-mode-store, {data: {mode: "window", window_size: w + 1}})``, the
            feeder's SECOND Input. TOOK = a new feeder request enters ``watched`` within 1.0 s while the old one
            is still open.
@@ -238,7 +243,13 @@ def main() -> int:
                     redrive.ensure_no_modal(page)
                 if name == "T-apply":
                     o = wait_open(1500, 120)
-                    rec["clamp"] = page.evaluate(SETPROPS, ["apply-in-flight", {"data": {"in_flight": True, "since": int(time.time() * 1000)}}]) if o else None
+                    rec["clamp_applied"] = bool(o)
+                    if not o:
+                        rec["verdict"] = "MISSED"
+                        res["triggers"].append(rec)
+                        log(f"  {name}: MISSED (no request in flight for the clamp; none set)")
+                        continue
+                    page.evaluate(SETPROPS, ["apply-in-flight", {"data": {"in_flight": True, "since": int(time.time() * 1000)}}])
                     page.wait_for_timeout(4000)
                 o = wait_open(1500 if name != "T-apply" else 1000, 120 if name != "T-apply" else 60)
                 if not o:

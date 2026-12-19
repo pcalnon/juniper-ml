@@ -1,0 +1,128 @@
+{
+  "probe": "2026-10-10_ws_liveness_probe.py",
+  "url": "http://127.0.0.1:8058",
+  "read_utc": "2026-10-10T12:11:54Z",
+  "readings": [
+    {
+      "t_s": 0.2,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 1.3,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 2.5,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 3.9,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 5.1,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 6.2,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 7.6,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 8.9,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 10.0,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 11.2,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 12.3,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 13.4,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 14.5,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 15.7,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 17.0,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 18.2,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    },
+    {
+      "t_s": 19.5,
+      "data": {
+        "metrics_live": true,
+        "state_live": true
+      }
+    }
+  ],
+  "metrics_live_true": 17,
+  "n": 17
+}
