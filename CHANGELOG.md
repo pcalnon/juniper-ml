@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator bounds: test pins and the constraints of `juniper-orch`**
+  `tests/test_orchestrator_bounds.py` pins what `tests/test_orchestrator.py` leaves open in `util/orchestrator/`: the
+  context pack's byte cutoff, excerpt ranking, memory fit, conventions and budget-keyed cache; P3's deleted paths and
+  closing markers; the gate log's tail; the gate-spec check before any attempt row; refusal by the newest triage; an
+  errored model in the probe's estimate; the output-cap flag; sandbox naming; `sandbox.run`'s bubblewrap command
+  (captured, so CI checks it without bubblewrap); `./` prefixes, numeric slugs and boolean raise scores. Each test
+  fails under a one-line change the main suite passes. `docs/REFERENCE.md`'s `util/orchestrator/cli.py` entry
+  records the O2 and O3 constraints. Carried from the Cursor pull requests juniper-ml#2988, #2990, #2992, #2993,
+  #2995, #2997, #2999, #3002 and #3008, re-derived against `main`.
+
 - **Orchestrator phase O3: generated handoffs, cloud dispatch and follow-ups, reports and decisions, the agent persona**
   `juniper-orch dispatch ARC [--seq N]` starts a cloud session on a task, or on the whole arc as its lead: a worktree
   on `feature/orch-<arc>-<task>`, a full handoff rendered from the database (`util/orchestrator/handoff.py`) that must
