@@ -1836,6 +1836,18 @@ jobs:
           # wrong digest, a stale MCP copy, a wrong registration) fails exactly its own condition; another GPU or
           # host is not evaluated; an alias to an unrecorded model is an invalid record. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_ollama_host_record.py
+          # tests/test_ollama_bench_grades.py: util/ollama/bench_models.py's graders and the plan's section 5.4 bars, with
+          # no Ollama process (the tool-call loop runs with post replaced). Each bar passes at its bound and misses just
+          # past it; only the 8k speed row counts and a zero row is no measurement; a failed tool request counts
+          # against validity; a JSON boolean is not an integer and the first matching tool_use decides. Each grader is
+          # pinned at its edges, and every reference good answer passes and every bad one fails. Stdlib only.
+          python3 -m unittest -v tests/test_ollama_bench_grades.py
+          # tests/test_ollama_config_stage.py: install_ollama_verified.bash --config-only stages the unit and the KV
+          # drop-in in a throwaway repository's tmp/ and sudo-installs those files, not /dev/stdin (#2977); --dry-run
+          # calls no sudo; a failed install stops before the reload and restart. verify_ollama.bash's KV check passes
+          # only with both OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE=q8_0. sudo and systemctl are stand-ins
+          # that PATH is asserted to resolve. No sudo, systemd, Ollama or network. Stdlib only.
+          python3 -m unittest -v tests/test_ollama_config_stage.py
           # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phases O1 to O3). Each tier
           # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
           # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces

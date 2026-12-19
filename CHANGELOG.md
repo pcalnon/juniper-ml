@@ -18,6 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fails under a one-line change the main suite passes. `docs/REFERENCE.md`'s `util/orchestrator/cli.py` entry
   records the O2 and O3 constraints. Carried from the Cursor pull requests juniper-ml#2988, #2990, #2992, #2993,
   #2995, #2997, #2999, #3002 and #3008, re-derived against `main`.
+- **Ollama test pins: the benchmark's graders and bars, the `--config-only` stage, verify's KV check (flood-5 carrier of
+  juniper-ml#2996, #2998 and #3000)** `tests/test_ollama_bench_grades.py` pins `util/ollama/bench_models.py` against the
+  Ollama plan's section 5.4 table: each bar at and just past its bound, the 8k row as the only speed figure, a failed tool
+  request counted against validity, tool-call validity, and each grader's edges. `tests/test_ollama_config_stage.py` runs
+  `util/ollama/install_ollama_verified.bash --config-only` with stand-in `sudo` from a throwaway repository: staged files
+  are installed (not `/dev/stdin`), `--dry-run` calls no `sudo`, and a failed install stops before the restart; and
+  `util/ollama/verify_ollama.bash` passes its KV check only with both settings. No production code changes. Both suites
+  run in ci.yml and main-verify.yml's Regression Battery. `docs/REFERENCE.md` (0.6.123) documents the `local_llm_draft`
+  checks, triage rules and JSON-RPC answers that juniper-ml#2991 pinned.
 
 - **Orchestrator phase O3: generated handoffs, cloud dispatch and follow-ups, reports and decisions, the agent persona**
   `juniper-orch dispatch ARC [--seq N]` starts a cloud session on a task, or on the whole arc as its lead: a worktree
