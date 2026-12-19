@@ -197,6 +197,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`util/experiment_stack.bash` runs each service in its own process group, and teardown signals only a group whose
+  recorded leader verifies** (juniper-ml#2763; ruling S-Q1, and the Overtoad's ruling of 2026-12-19 for a leader that
+  is gone). A server that lost a port race held no socket and was never recorded, so teardown could not reach it, and
+  `teardown.json` still listed its service under `services_stopped`. Each leg (data, cascor, recurrence and each
+  Grafana relay) now launches as `( … exec setsid nohup <server> … ) &`, so `$!` is the server and the leader of its
+  own session and group, and records it at once in `<svc>.leader.pid` and `<svc>.leader.start` (a relay:
+  `relays/<svc>.group`), before the health gate. After the gate (a relay: a bounded poll) the leg fails unless that
+  pid still leads its own session and group with its recorded start time, since `setsid` forks when job control is
+  on. The pidfile still holds the listener (F-6). Teardown sends `kill -- -PGID` before the pid path, and only when the
+  leader is alive, owned by this uid, at its recorded start time, still the leader of its group and this run's. A group
+  whose leader is gone or does not verify is never signaled: `kill -0` asks whether it has members, and if it does
+  the service goes under `not_stopped` and `--down` exits 1. `group_kill_refused`, a bash port of
+  `group_kill_refusal`, refuses ids of 1 or less and the launcher's own and ancestor groups, and every group when
+  `/proc/self/stat` does not name `$BASHPID`. A service with nothing of the run's to stop is no longer listed as
+  stopped. `tests/test_experiment_stack_script.py` covers the gone and unverified leaders, relay groups, the bash
+  refusal alone (it signals nothing) and a forking `setsid`, and `_run_own_group` cleans up every recorded group
+  (`tests/process_cleanup.py`'s docstring follows). `util/ad-hoc/2026-12-13_kill_group_mutation_check.py` replaces M1
+  and M2 with L1 to L11, C0 and C1, and refuses (exit 2) outside a private PID namespace with its own `/proc`
+  (`util/ad-hoc/2026-12-14_kill_group_linux_only_check.py`'s C5 drives that check); in the sandbox, 8 controls pass,
+  20 of 20 mutants are killed, and the Linux-only check holds 6 of 6. REFERENCE 0.6.120.
 - **A command in an orchestrator sandbox can no longer make the host run code or write outside the sandbox**
   (carries juniper-ml#2994, #3003, #3004, #3007, #3001 and #3005). The gates run git and file I/O on the host between
   sandboxed commands, and bubblewrap left the sandbox's `.git` writable. A gate's test could set `core.fsmonitor`, a
@@ -209,7 +229,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`sandbox.real_dir`). `util/orchestrator/gates.py`'s P6 reads, restores and removes the changed files one directory
   at a time with `O_NOFOLLOW` and `O_NONBLOCK`: it fails on a symlink, FIFO or directory where a changed file was, and
   raises instead of writing or removing through a symlinked directory. A task command that writes its own sandbox's
-  `.git` now fails its gate. Tests: `tests/test_orchestrator_git_containment.py`. REFERENCE 0.6.120.
+  `.git` now fails its gate. Tests: `tests/test_orchestrator_git_containment.py`. REFERENCE 0.6.121.
 
 - **`kill_group`'s check refuses every group where `/proc` does not show this process, and juniper-ml#2947's tools run
   on Linux only** (juniper-ml#2954's follow-ups). `group_kill_refusal` (`tests/process_cleanup.py`) reads the ancestors'

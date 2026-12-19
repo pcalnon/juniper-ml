@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.120
+**Version:** 0.6.121
 **Status:** Active
 **Last Updated:** 2026-12-19
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -1328,7 +1328,7 @@ Empty candidate set → `No Juniper python processes found.` and exit `0` (no ki
 
 #### Live-experiment protection (checked FIRST)
 
-**A live experiment stack or campaign is never an orphan; however, it is parented.** `experiment_stack.bash` and `isolated_stack.bash` launch their services with `nohup` inside a subshell, so the services reparent to `systemd --user` — which is precisely the orphan predicate below. A campaign orchestrator or watchdog started with `setsid` / `disown` lands there too.
+**A live experiment stack or campaign is never an orphan; however, it is parented.** `experiment_stack.bash` and `isolated_stack.bash` launch their services with `nohup` inside a subshell (`experiment_stack.bash` with `setsid nohup` since juniper-ml#2763, each service leading its own session and process group), so the services reparent to `systemd --user` — which is precisely the orphan predicate below. A campaign orchestrator or watchdog started with `setsid` / `disown` lands there too.
 
 Observed live on **2026-08-16** against campaign `e-j-h2h-wide-cap6`: a `--dry-run` classified the campaign **orchestrator**, the experiment **cascor service**, and the follow-on **watchdog** all as `WOULD REAP` while every one was healthy and mid-run. A live sweep would have destroyed a multi-hour campaign.
 
@@ -4245,10 +4245,11 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
 - `tests/test_isolated_stack_script.py` -- Contract tests for `util/isolated_stack.bash` (plan unit E1): `bash -n` syntax, launch-line text assertions (dedicated-venv install, `python -m juniper_data`, `uvicorn api.app:create_app --factory`, canonical canopy env vars, the control-WS origin/allowlist pair), and hermetic `--dry-run` behavioral checks (prints commands with ports expanded, touches nothing; misuse exits 2).
 - `tests/test_experiment_stack_script.py` -- Contract + behavioral tests for `util/experiment_stack.bash` (CLI experimentation plan Wave 2.1; `util/` is not
   pre-commit-lint-gated, so this unittest is the gate): `bash -n` syntax, the CLI misuse matrix (exit 2), the §9.3 port ranges and §6.4 RUN_DIR contract, the §6.1 launch
-  recipes env-set by env-set (incl. the APD-DATA-018 pin that `data_up` does **not** set `JUNIPER_DATA_IMPORT_DIR` / `CSV_IMPORT_MAX_BYTES` / `CSV_IMPORT_ALLOW_TRUNCATION` — operators export them; the child inherits), the **F-6** listener-pid rule (no `$!` in any `*_up`; `record_listener_pid` runs after `wait_for_health`; teardown verifies uid + cmdline),
+  recipes env-set by env-set (incl. the APD-DATA-018 pin that `data_up` does **not** set `JUNIPER_DATA_IMPORT_DIR` / `CSV_IMPORT_MAX_BYTES` / `CSV_IMPORT_ALLOW_TRUNCATION` — operators export them; the child inherits), the **F-6** listener-pid rule (no pidfile is written from `$!`; each `*_up` reads `$!` once, for `record_group_leader`, before `wait_for_health`, and its subshell execs `setsid`; `record_listener_pid` runs after `wait_for_health`; teardown verifies uid + cmdline),
   §7.3 suffix-based `_monitoring$` gateway discovery + the exact socat relay line, the §7.2 target file rendered and parsed as JSON (four labels), and the operator-safety
   invariants (no `JuniperProject.pid`, no canopy, no repo `.env` write, no operator port).
-  - Cleanup (juniper-ml#2947): every test directory is removed whatever the outcome, and `TestDoUpFailClosedTeardown` runs the launcher as the leader of its own process group (`_run_own_group`), so `kill_group` (`tests/process_cleanup.py`) reaches the stubs' `sleep 60` children the teardown under test reparents. `TestKillGroup` pins the helper. Never clean up by scanning every process for a marker: the first draft did, and a mutant of it SIGKILLed every process of the user (the module docstring has the account). `TestKillGroup` runs on Linux only: FreeBSD's and Apple's `killpg` compute `kill(-pgid, sig)`, so the negative id its refusal test hands `kill_group` would name a process there, and macOS has no `/proc` for the ancestor walk. So `group_kill_refusal` refuses every group when `/proc` does not show this process's own group (juniper-ml#2954's follow-ups).
+  - Cleanup (juniper-ml#2947): every test directory is removed whatever the outcome, and `TestDoUpFailClosedTeardown` runs the launcher as the leader of its own process group (`_run_own_group`), so `kill_group` (`tests/process_cleanup.py`) reaches the stubs' `sleep 60` children the teardown under test reparents. `TestKillGroup` pins the helper. Never clean up by scanning every process for a marker: the first draft did, and a mutant of it SIGKILLed every process of the user (the module docstring has the account). `TestKillGroup` runs on Linux only: FreeBSD's and Apple's `killpg` compute `kill(-pgid, sig)`, so the negative id its refusal test hands `kill_group` would name a process there, and macOS has no `/proc` for the ancestor walk. So `group_kill_refusal` refuses every group when `/proc` does not show this process's own group (juniper-ml#2954's follow-ups). Since S-Q1 (juniper-ml#2763) each service leads its own group, not the launcher's, so `_run_own_group` also reads every `<svc>.leader.pid` and `relays/<svc>.group` under the run root as soon as the launcher exits, and gives each recorded group a `kill_group` cleanup.
+  - Process-group teardown (juniper-ml#2763, ruling S-Q1 and the Overtoad's ruling of 2026-12-19): in `TestListenerOwnership`, `--down` stops the recorded group of a server that never listened, and that server's child, while a neighbor's server on the same port survives; a group whose leader is gone, or whose leader does not verify, is never signaled, its service is under `not_stopped` and `--down` exits 1; a service with nothing of the run's to stop is under neither `services_stopped` nor `not_stopped`; a relay that recorded its group is stopped with its children, and a relay group whose leader is gone is reported and not signaled. `TestGroupKillRefusedBash` tests `group_kill_refused` alone, through `_extract_experiment_fn`, and signals nothing: it refuses ids of 1 or less, non-numeric ids and the caller's own and ancestor groups, admits a group the caller made, and refuses every group when `/proc/self/stat` does not name `$BASHPID`. `TestDataUpLive` fails the leg when `setsid` forks (job control on, so `$!` exits). The mutation checks for this teardown are `util/ad-hoc/2026-12-13_kill_group_mutation_check.py`'s L1 to L11, C0 and C1; that script refuses (exit 2) outside a private PID namespace with its own `/proc`.
   - Behavioral arms are hermetic: `JUNIPER_EXP_{RUN,LOCK}_ROOT` / `_DEPLOY_DIR` / `_CONDA_DIR` redirect every path into a tempdir and `ss`/`curl`/`docker`/`socat` are PATH
     stubs -- `--dry-run --up` prints all three launch classes with allocated ports expanded while leaving run root/lock root/targets dir non-existent; `allocate_port`
     skips locked and bound ports and fails loudly on an exhausted range; `--down` kills a self-spawned detached child through the **pidfile** path (the stubbed `ss` reports
@@ -4841,7 +4842,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     (`JUNIPER_EXP_LOCK_ROOT`, default `${XDG_RUNTIME_DIR}/juniper-experiments`, else juniper-ml's primary `tmp/juniper-experiments`) plus an `ss` probe, released at teardown. The lockdir serializes experiment launchers
     that share a lock root and carry the juniper-ml#2752 fix. A binder outside that protocol (a launcher with another lock root, such as a caller with `XDG_RUNTIME_DIR` unset; one from before the fix; a foreign process)
     can still take the port first. When nothing answers, the health gate's timeout names the service's bind failure (H-1). When the other binder answers the health gate, `record_listener_pid` refuses its
-    listener and the leg fails, and the run's own server can live on with no socket (uvloop swallows the failed `listen()`), out of teardown's reach (juniper-ml#2763).
+    listener and the leg fails, and the run's own server can live on with no socket (uvloop swallows the failed `listen()`). Teardown stops it through its recorded process group (the process-group bullet below; juniper-ml#2763).
     `create_lockdir` publishes the lock **whole**, and **never with the `mkdir` binary**: a private staging dir beside the lock gets the `owner` file (the run id), then one `renameat2(RENAME_NOREPLACE)`
     (`python3 -I -S`, ctypes) moves it to `<port>.lock`, failing with EEXIST if anything is there. The host's uutils coreutils 0.10.0 `mkdir` exits 0 when a concurrent creator wins between its `statx`
     pre-check and its `mkdir(2)`, which handed four same-second suite cells data port 8110 (juniper-ml#2752). A lock made by `os.mkdir` has no owner for an instant, in which a stale teardown took it for
@@ -4851,11 +4852,25 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     before the fix makes one) gets a bare `rmdir`. A lock another run holds, or one that is not a lock it may remove (a symlink, an `owner` that is not a regular file or names no run, any other entry), is
     left in place and logged, and `teardown.json` lists its port under `ports_kept` instead of `ports_released`. So a repeated `--down`, or `--all-mine` over old runs, cannot free a port whose lock names a
     live run. A launcher from before the fix still races (its `mkdir` can be handed a lock it lost), so every checkout or worktree that runs suites must carry the fix.
-  - **F-6 pid rule (binding)**: `$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server, so no `*_up` records it. Each service's pidfile
-    is written by `record_listener_pid` from `ss -tlnpH "sport = :<port>"` **after** the health gate, with the process cmdline stored alongside; teardown kills pidfile-first
+  - **F-6 pid rule (binding)**: `$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server, so no pidfile is written from it. Since S-Q1 each `*_up` reads `$!` once, as its process-group leader (next bullet), never as the listener. Each service's pidfile
+    is written by `record_listener_pid` from `ss -tlnpH "sport = :<port>"` **after** the health gate, with the process cmdline stored alongside; after the recorded group, teardown kills pidfile-first
     and only after proving the pid is alive, owned by the current uid, still running the recorded cmdline, and this run's (SIGTERM then bounded SIGKILL). If the pidfile
     path refuses (wrong uid, cmdline mismatch, or not this run's; a pid already gone counts as stopped), `stop_service` logs `pidfile path refused — falling back to the recorded
     port <N>` and kills via `ss` only on that run's recorded port. `artifacts/` is never deleted.
+  - **Process groups (juniper-ml#2763; ruling S-Q1, and the Overtoad's ruling of 2026-12-19 for a gone leader)**: each leg launches as `( cd … && exec setsid nohup <server> … ) &`
+    (recurrence: `exec setsid env … nohup serve …`; a relay: `exec setsid nohup socat …`). Every step execs the next, so `$!` is the server itself and the leader of its own session
+    and process group. `record_group_leader` writes `<svc>.leader.pid` and `<svc>.leader.start` (the `proc_starttime` reading, final at fork) at once, **before** the health gate,
+    so a server that fails the gate (one with no socket) is still on record. After the gate, `verify_group_leader` fails the leg unless `leads_own_group` finds `/proc/<pid>/stat`
+    naming the pid as its own process group and session, with the recorded start time: `setsid` forks instead when its caller already leads a group (job control on), and then
+    nothing recorded names the server. A relay has no health gate, so `relay_up` polls `leads_own_group` for up to 5 s, then writes `relays/<svc>.group`. The pidfile still holds the
+    listener (F-6). Teardown (`stop_service`, and `bridge_down` for a relay with a `.group` file) calls `stop_leader_group` **before** the pid path. It signals
+    `kill -TERM -- -<PGID>`, then a bounded `kill -KILL`, only when the recorded leader is alive, owned by this uid, still has its recorded start time, still leads its own group and
+    passes `pid_is_this_runs`. A group whose leader is gone or does not verify is **never signaled**: `kill -0 -- -<PGID>` (which delivers nothing) asks whether it still has members,
+    and if it does the service (or `relay/<svc>`) goes under `not_stopped`, its record is kept, and `--down` exits 1. A group with no members counts as stopped. Before any signal,
+    `group_kill_refused` (a bash port of `group_kill_refusal` in `tests/process_cleanup.py`; it signals nothing) refuses a non-numeric id, an id of 1 or less, and the launcher's own
+    and ancestor groups, read from `/proc` with the builtin `read`. It refuses every group when `/proc/self/stat` does not name `$BASHPID` (a sandbox without its own `/proc`, or
+    no `/proc`). A refused group is logged and its service goes under `not_stopped` too. Nothing scans `/proc` for the run's processes. A service with nothing of the run's to stop (no leader record, no pidfile, no listener of the run's on its port)
+    makes `stop_service` return 2 and is listed under neither `services_stopped` nor `not_stopped`. The reaper's P1 key protects each leader from launch, since `<svc>.leader.pid` is a run-dir `*.pid`.
   - **Run-ownership rule (juniper-ml#2752)**: `record_listener_pid` records, and teardown (pidfile, port fallback and relays alike) kills, only a process that is provably
     **this run's**. `pid_is_this_runs` requires a cwd that is `$RUN_DIR` (data, recurrence and the socat relays launch from it), or one of the run-scoped launch variables naming a
     path at or under it: data `JUNIPER_DATA_STORAGE_PATH`, cascor `JUNIPER_CASCOR_SNAPSHOTS_DIR` / `JUNIPER_CASCOR_LOG_DIR` (cascor runs from `CASCOR_SRC_DIR`), recurrence
@@ -4866,10 +4881,11 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     listener of ours fails the leg. When the process a pidfile names outlives teardown (its kill was refused, or it survived SIGKILL), teardown keeps the pidfile, lists the
     service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`.
     `list_runs.py` classifies that run `not_stopped` and will not prune it ([Run lister / pruner](#run-lister--pruner-list_runspy)). The exception is a service pid that now runs another
-    cmdline and carries no identity of the run: it was reused, the recorded process is gone, and the service counts as stopped. Teardown finds processes only through
-    pidfiles and the recorded ports' listeners, so a server of the run's own that holds no listening socket and was never recorded is not stopped, and `teardown.json`
-    still lists its service under `services_stopped` (as it lists one that never launched): run `...-6ce6`'s own juniper-data outlived its teardown that way. juniper-ml#2763
-    tracks a teardown sweep by run identity.
+    cmdline and carries no identity of the run: it was reused, the recorded process is gone, and the service counts as stopped. Until juniper-ml#2763, teardown found processes only through
+    pidfiles and the recorded ports' listeners, so a server of the run's own that held no listening socket and was never recorded was not stopped, and `teardown.json`
+    still listed its service under `services_stopped` (as it listed one that never launched): run `...-6ce6`'s own juniper-data outlived its teardown that way. Now its recorded
+    group leader reaches it (the process-group bullet above), and a service with nothing of the run's to stop is not listed as stopped. The fix is no sweep by run identity:
+    ruling S-Q1 signals only recorded groups.
   - Partial-failure teardown: `do_up` writes `ports.json` before any `*_up`; on `failed=1` it logs
     `bring-up failed — tearing the partial run back down` and calls `teardown_run` (live only; not `--dry-run`), keeping `logs/` + `artifacts/` and releasing lockdirs.
   - **Recurrence service env + launch record** (W1.10 / W1.9 of `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md`): `recurrence_up` exports
@@ -4892,7 +4908,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     mid-staging), clear them under `JUNIPER_EXP_LOCK_ROOT` only after confirming no live listener holds the port.
   - Grafana bridge is **opt-in** (`--grafana-bridge`): only then does it preflight `socat`, discover the monitoring gateway by network-name **suffix**
     (`docker network ls | grep -E '_monitoring$'` — a worktree-launched compose project renames the network; loud default-bridge fallback), start one
-    `socat "TCP-LISTEN:<port>,bind=<gateway>,fork,reuseaddr" "TCP:127.0.0.1:<port>"` relay per scraped service (pids under `RUN_DIR/relays/`), and write the §7.2 target file
+    `socat "TCP-LISTEN:<port>,bind=<gateway>,fork,reuseaddr" "TCP:127.0.0.1:<port>"` relay per scraped service, each under `setsid` as the leader of its own group (pids, start times and `.group` marks under `RUN_DIR/relays/`), and write the §7.2 target file
     to `<JUNIPER_EXP_DEPLOY_DIR>/prometheus/targets/<RUN_ID>.json` (labels `service` / `environment=host-experiment` / `run_id` / `experiment`; removed at teardown).
     Without it, `--status` reports the run as UNSCRAPED.
 - `util/ad-hoc/2026-10-04_recurrence_equities_cv_matrix.py` / `util/ad-hoc/2026-10-04_recurrence_equities_linear_conditioning.py` -- W0.8 HTTP replay and W0.9 in-process matrix for the E-H equities artifact, plus the linear-design conditioning companion. Dataset selector and fold geometry are hard-coded. `replay` returns 0 on a non-200 crossval. A matrix cell error is recorded and the grid continues. Operator surface: [Recurrence Equities Crossval Instruments](#recurrence-equities-crossval-instruments).
@@ -5995,11 +6011,40 @@ Gate: `tests/test_recurrence_operation_identity_and_dataset_budget.py` (`SaveMod
 
 #### F-6 listener pid rule (binding)
 
-`$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server. No `*_up` records `$!`. After the health gate, `record_listener_pid` writes the listener from `ss -tlnpH "sport = :<port>"` plus the process cmdline. Teardown kills pidfile-first only after proving the pid is alive, owned by the current uid, and still running the recorded cmdline (sending SIGTERM, then a bounded SIGKILL).
+`$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server. No pidfile is written from `$!`. Since juniper-ml#2763 each `*_up` reads `$!` once, as the process-group leader of `( … exec setsid nohup <server> … ) &` ([Process-group teardown](#process-group-teardown-juniper-ml2763)), never as the listener. After the health gate, `record_listener_pid` writes the listener from `ss -tlnpH "sport = :<port>"` plus the process cmdline. After the recorded group, teardown kills pidfile-first only after proving the pid is alive, owned by the current uid, and still running the recorded cmdline (sending SIGTERM, then a bounded SIGKILL).
 
 If the pidfile path refuses (wrong uid, or cmdline no longer matches — the pid-reuse class — or the pid is not this run's; a pid already gone counts as stopped), `stop_service` logs `pidfile path refused — falling back to the recorded port <N>` and kills via `ss` **only** on that run's recorded port, and only those of its listeners that are this run's own. A listener still present after both attempts logs a WARNING. `artifacts/` is never deleted.
 
 Both paths, `bridge_down`'s relays, and `record_listener_pid` accept a process only when `pid_is_this_runs` proves it belongs to the run: a cwd that is `$RUN_DIR`, or a run-scoped launch variable (`JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR`, `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`) naming a path at or under it (see the run-ownership rule in the Experiment Stack summary above). Two runs handed one port record byte-identical cmdlines, so when one run's pidfile named its neighbor's server (main recorded the first listener `ss` named), a cmdline match could not tell the two apart (juniper-ml#2752). A foreign process is logged as `is NOT this run's` and left alive. A pidfile whose process outlives teardown (a refused kill, or a survivor of SIGKILL; a reused pid excepted) is kept, appears under `not_stopped` in `teardown.json`, and makes `--down` exit 1.
+
+#### Process-group teardown (juniper-ml#2763)
+
+Each service runs in its own process group, and teardown signals that group only through a leader it has verified (ruling S-Q1; the Overtoad's ruling of 2026-12-19 for a leader that is gone). The pidfile path and the port fallback above still run after it. Nothing scans `/proc` for the run's processes.
+
+**Launch.** Each leg is `( cd … && exec setsid nohup <server> … ) >log 2>&1 &` (recurrence: `exec setsid env … nohup serve …`; a relay: `exec setsid nohup socat …`). Each step execs the next, so `$!` is the server, the leader of its own session and process group. Whatever the server starts stays in that group, such as a relay's per-connection `socat` processes.
+
+| Record | Written by | When |
+| --- | --- | --- |
+| `<svc>.leader.pid`, `<svc>.leader.start` | `record_group_leader` | Right after `&`, **before** the health gate, so a server that fails the gate (one that lost a port race and holds no socket) is still on record. The start time is final at fork. |
+| `<svc>.pid`, `<svc>.cmdline` | `record_listener_pid` | After the health gate, as before (F-6): the pidfile holds the listener, not the leader. |
+| `relays/<svc>.pid`, `relays/<svc>.start` | `relay_up` | Right after `&`. |
+| `relays/<svc>.group` | `relay_up` | After the setsid check below. Its presence is what makes `bridge_down` stop the relay as a group. |
+
+**The setsid check.** `setsid` forks instead of calling `setsid()` in place when its caller already leads a process group (job control on). Then `$!` exits and the server runs under a pid nothing recorded. So after the health gate `verify_group_leader` fails the leg unless `leads_own_group` reads `/proc/<pid>/stat` with the pid as its own process group (field 5) and session (field 6) and the recorded start time (field 22). Read right after `&`, the fields may still be the launcher's. A relay has no health gate: `relay_up` polls the same check for up to 5 s (50 × 0.1 s) and fails the leg if it never holds. Its pid and start time are recorded first, so the pid path still stops a relay that fails the check.
+
+**Teardown.** `stop_service`, and `bridge_down` for a relay with a `.group` file, call `stop_leader_group` before anything else:
+
+1. `group_kill_refused` judges the id. It refuses a non-numeric id, an id of 1 or less, and the group of the launcher or of any of its ancestors. It is a bash port of `group_kill_refusal` (`tests/process_cleanup.py`). Bash has no `getpgrp`, so it reads `/proc/self/stat` with the builtin `read` (no fork) and refuses **every** group when that line does not name `$BASHPID`: a sandbox without its own `/proc` shows another PID namespace's pid, and with no `/proc` no ancestor's group can be read. A refused id is logged and the service is not stopped.
+2. The leader must be alive, owned by this uid, still at its recorded start time, still the leader of its own group, and this run's (`pid_is_this_runs`). Then teardown sends `kill -TERM -- -<PGID>`, waits up to `KILL_TIMEOUT` for the group to empty, and sends `kill -KILL -- -<PGID>` if it has not.
+3. If the leader is gone or does not verify, the group is **never signaled**. `kill -0 -- -<PGID>`, which delivers nothing, asks whether the group still has members. With members, the log is `NOT stopped — process group <PGID> still has members, but its recorded leader is gone or does not verify`, the record is kept, the service (or `relay/<svc>`) goes under `not_stopped` and `--down` exits 1. With none, it counts as stopped.
+
+Once its leader is gone, nothing proves that a group id still names the group this run made, since pids are reused: so a leaderless group is reported to the operator, not signaled.
+
+`teardown.json`: a service with a leader record or a pidfile, or a listener of the run's that the port fallback stopped, is under `services_stopped`, unless something of it was not stopped (then `not_stopped`). A service with nothing of the run's to stop (no leader record, no pidfile, no listener of the run's on its port) makes `stop_service` return 2 and is under neither `services_stopped` nor `not_stopped`. Before juniper-ml#2763 such a service was listed under `services_stopped`, and so was one whose socketless server teardown could not reach.
+
+The orphan reaper's P1 key protects each leader from launch: `<svc>.leader.pid` is a run-dir `*.pid` (`util/reap_pytest_orphans.bash` `collect_protected_pids`).
+
+Coverage: `TestListenerOwnership`, `TestGroupKillRefusedBash` and `TestDataUpLive` in `tests/test_experiment_stack_script.py` (the entry in [Test Suite Reference](#test-suite-reference) lists them); mutation checks L1 to L11, C0 and C1 in `util/ad-hoc/2026-12-13_kill_group_mutation_check.py`, which refuses to run outside a private PID namespace with its own `/proc`.
 
 #### The relay start time
 
@@ -6009,7 +6054,7 @@ The command name is field 2. The kernel wraps it in parentheses, and the name ma
 
 `bridge_down` compares the file with a fresh reading only when both strings are non-empty. Different strings take the reused-pid path: the log is `relay/<svc>: pid <N> started after the relay did (start time <live>, not <recorded>) — the relay is gone and its pid was reused; not stopping it`, the process is left running, and the pidfile, the cmdline file and the `.start` file are removed. The relay is not listed under `not_stopped`.
 
-A relay with no `.start` file (one from before juniper-ml#2764, the fix for juniper-ml#2752) skips the comparison and is judged by run identity alone. Equal strings, and an empty live reading, take the relay path: `kill_verified_pid` runs with no cmdline comparison, and stops the process only when it is alive, owned by this user, and `pid_is_this_runs` places it in the run (its cwd is `$RUN_DIR`, or a run-scoped launch variable names a path under it). A refusal keeps the pidfile, logs `relay/<svc>: NOT stopped — kept <pidfile>`, and lists `relay/<svc>` under `not_stopped`.
+A relay with no `.start` file (one from before juniper-ml#2764, the fix for juniper-ml#2752) skips the comparison and is judged by run identity alone. Equal strings, and an empty live reading, take the relay path. A relay with a `relays/<svc>.group` file is stopped as a group by `stop_leader_group` ([Process-group teardown](#process-group-teardown-juniper-ml2763)), its leader checked against the same start time. A relay without one (from before juniper-ml#2763, or one that failed the setsid check) goes to `kill_verified_pid`, which runs with no cmdline comparison, and stops the process only when it is alive, owned by this user, and `pid_is_this_runs` places it in the run (its cwd is `$RUN_DIR`, or a run-scoped launch variable names a path under it). A refusal keeps the pidfile, logs `relay/<svc>: NOT stopped — kept <pidfile>`, and lists `relay/<svc>` under `not_stopped`.
 
 `relay_up` and `bridge_down` call the same function, so a command name for which every split agrees would hide a parser that splits elsewhere. These four lines, measured on Linux, are the constraint. `0` is that line's `itrealvalue` (field 21). `1` is that line's `num_threads` (field 20) on a one-thread process.
 
@@ -10663,7 +10708,8 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.117 | 2026-12-17 | The orchestrator's phase O2: the `util/orchestrator/cli.py` entry gains `attempt` and `probe`, the sandbox, context pack, gate runner and runner environment; the `tests/test_orchestrator.py` entry gains the O2 tests. Both stamps move with it. |
 | 0.6.118 | 2026-12-18 | The orchestrator's phase O3: the `util/orchestrator/cli.py` entry gains `dispatch`, `follow-up`, `report`, `decision` and `session`, the handoff generator, cloud dispatch and `.claude/agents/orchestrator.md`; the `tests/test_orchestrator.py` entry gains the O3 tests. Both stamps move with it. |
 | 0.6.119 | 2026-12-19 | The orchestrator's T1 tier also needs complexity at most 2 (the Overtoad's answer to question 8 of `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` §11): the `tests/test_orchestrator.py` entry names the complexity boundary. |
-| 0.6.120 | 2026-12-19 | The orchestrator's sandbox keeps a gate command from running code on the host or writing outside the sandbox: the `util/orchestrator/cli.py` entry says the sandbox's `.git` is read-only inside it and that P6's host-side file I/O and the `tmp/run` and `tmp/gates` directories never follow a symlink; the Test Suite Reference and [Running every suite](#running-every-suite) gain `tests/test_orchestrator_git_containment.py` (**287**). The footer stamp, which still read 0.6.118 after 0.6.119, moves with the header. |
+| 0.6.120 | 2026-12-19 | Process-group teardown in `util/experiment_stack.bash` (juniper-ml#2763; ruling S-Q1, and the Overtoad's ruling of 2026-12-19 for a leader that is gone): a new [Process-group teardown](#process-group-teardown-juniper-ml2763) section; the launcher's utility entry gains its process-group bullet, and its F-6, port and run-ownership bullets and the Grafana bridge's relay line follow; the F-6 listener pid rule says each `*_up` reads `$!` once, for its group leader; the `tests/test_experiment_stack_script.py` entry gains the new tests and `_run_own_group`'s cleanup of the recorded groups; the orphan reaper's note on live stacks says the launcher uses `setsid nohup`. Both stamps move with it (the footer from 0.6.118). |
+| 0.6.121 | 2026-12-19 | The orchestrator's sandbox keeps a gate command from running code on the host or writing outside the sandbox: the `util/orchestrator/cli.py` entry says the sandbox's `.git` is read-only inside it and that P6's host-side file I/O and the `tmp/run` and `tmp/gates` directories never follow a symlink; the Test Suite Reference and [Running every suite](#running-every-suite) gain `tests/test_orchestrator_git_containment.py` (**287**). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11248,5 +11294,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-19
-**Version:** 0.6.120
+**Version:** 0.6.121
 **Maintainer:** Paul Calnon
