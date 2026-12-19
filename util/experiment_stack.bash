@@ -691,6 +691,122 @@ proc_starttime() {
     printf '%s' "${fields[19]:-}"
 }
 
+# True when PID leads its own session and process group (fields 6 and 5 of /proc/PID/stat are both PID) and
+# started at START. A leg launched with `( … exec setsid nohup … ) &` is exactly that once setsid has run, so `$!`
+# names the group teardown signals (juniper-ml#2763, ruling S-Q1). setsid forks instead when its caller already
+# leads a group (job control on), and then `$!` exits and the server runs under a pid nothing recorded.
+leads_own_group() {
+    local pid="$1" start="$2" stat=""
+    local -a fields=()
+    [[ "${pid}" =~ ^[0-9]+$ && -n "${start}" ]] || return 1
+    { read -r stat <"/proc/${pid}/stat"; } 2>/dev/null || return 1
+    [[ "${stat}" == *") "* ]] || return 1
+    read -r -a fields <<<"${stat##*) }"
+    [[ "${fields[2]:-}" == "${pid}" && "${fields[3]:-}" == "${pid}" && "${fields[19]:-}" == "${start}" ]]
+}
+
+# The group leader of a leg, recorded the moment it exists: its pid (the reaper protects every *.pid in a run dir)
+# and its start time, which is final at fork. Recorded before the health gate, so a leg that fails later (a server
+# with no socket, juniper-ml#2763) still leaves teardown a record of what it launched.
+record_group_leader() {
+    local svc="$1" pid="$2"
+    printf '%s\n' "${pid}" >"${RUN_DIR}/${svc}.leader.pid"
+    printf '%s\n' "$(proc_starttime "${pid}")" >"${RUN_DIR}/${svc}.leader.start"
+}
+
+# After the health gate: fail the leg unless its recorded leader still leads its own session and group.
+verify_group_leader() {
+    local svc="$1" pid start
+    pid="$(cat "${RUN_DIR}/${svc}.leader.pid" 2>/dev/null || true)"
+    start="$(cat "${RUN_DIR}/${svc}.leader.start" 2>/dev/null || true)"
+    if leads_own_group "${pid}" "${start}"; then
+        log "${svc}: launch pid ${pid} leads its own session and process group"
+        return 0
+    fi
+    log "ERROR: ${svc}: launch pid ${pid:-none} does not lead its own session and process group (setsid forked, or the process is gone), so teardown could not stop its group — failing the leg"
+    return 1
+}
+
+# Why teardown must not signal process group PGID: sets GROUP_REFUSAL and returns 0 when refused, 1 when it may.
+# A port of group_kill_refusal (tests/process_cleanup.py). It signals nothing, so a test can hand it every value
+# that must never reach `kill -- -PGID`. Bash has no getpgrp: this process's group comes from /proc/self/stat,
+# read with the builtin `read` (no fork, so /proc/self is this shell), and only when that line names $BASHPID. A
+# /proc that is not this PID namespace's (a sandbox without its own /proc) names another pid, and then every group
+# is refused, as is every group when /proc is missing, since no ancestor's group could be read.
+GROUP_REFUSAL=""
+group_kill_refused() {
+    local pgid="$1" stat="" current="" seen=" "
+    local -a fields=()
+    GROUP_REFUSAL=""
+    if [[ ! "${pgid}" =~ ^[0-9]+$ ]]; then
+        GROUP_REFUSAL="'${pgid}' is not a process group id"
+        return 0
+    fi
+    if (( 10#${pgid} <= 1 )); then
+        GROUP_REFUSAL="${pgid} names no group this run made (0 is the caller's own group)"
+        return 0
+    fi
+    { read -r stat <"/proc/self/stat"; } 2>/dev/null || stat=""
+    if [[ "${stat%% *}" != "${BASHPID}" || "${stat}" != *") "* ]]; then
+        GROUP_REFUSAL="/proc does not show this process, so no ancestor's group can be read and ${pgid} is refused"
+        return 0
+    fi
+    current="${BASHPID}"
+    while [[ "${current}" =~ ^[0-9]+$ ]] && (( current > 1 )) && [[ "${seen}" != *" ${current} "* ]]; do
+        seen+="${current} "
+        if [[ "${current}" != "${BASHPID}" ]]; then
+            { read -r stat <"/proc/${current}/stat"; } 2>/dev/null || break
+        fi
+        [[ "${stat}" == *") "* ]] || break
+        read -r -a fields <<<"${stat##*) }"
+        if [[ "${fields[2]:-}" == "${pgid}" ]]; then
+            GROUP_REFUSAL="${pgid} is the process group of this launcher or of one of its ancestors"
+            return 0
+        fi
+        current="${fields[1]:-}"
+    done
+    return 1
+}
+
+# Stop the process group a recorded leader leads, under the Overtoad's ruling of 2026-12-19 (juniper-ml#2763):
+# signal `kill -- -PGID` only when the leader is alive, ours (uid), still has its recorded start time, still leads
+# its own group, and is this run's (pid_is_this_runs). A group whose leader is gone or does not verify is never
+# signalled; `kill -0` (which delivers nothing) only asks whether it still has members.
+# Returns 0 when the group is stopped or gone, 1 when it is NOT stopped (the caller reports it under not_stopped).
+stop_leader_group() {
+    local label="$1" leader="$2" started="$3" owner waited=0
+    if group_kill_refused "${leader}"; then
+        log "${label}: refusing to signal process group '${leader}': ${GROUP_REFUSAL}"
+        return 1
+    fi
+    owner="$(stat -c '%u' "/proc/${leader}" 2>/dev/null || true)"
+    if ! kill -0 "${leader}" 2>/dev/null || [[ "${owner}" != "$(id -u)" ]] || ! leads_own_group "${leader}" "${started}" || ! pid_is_this_runs "${leader}"; then
+        if kill -0 -- "-${leader}" 2>/dev/null; then
+            log "${label}: NOT stopped — process group ${leader} still has members, but its recorded leader is gone or does not verify (alive, uid $(id -u), start time ${started:-none}, this run's); not signalling it"
+            return 1
+        fi
+        log "${label}: recorded group leader ${leader} is gone and its group has no members"
+        return 0
+    fi
+    log "Stopping ${label}: process group ${leader} (its verified leader) with SIGTERM"
+    kill -TERM -- "-${leader}" 2>/dev/null || true
+    while (( waited < KILL_TIMEOUT )) && kill -0 -- "-${leader}" 2>/dev/null; do
+        sleep 1
+        waited=$(( waited + 1 ))
+    done
+    if kill -0 -- "-${leader}" 2>/dev/null; then
+        log "${label}: process group ${leader} still has members after ${KILL_TIMEOUT}s — sending SIGKILL"
+        kill -KILL -- "-${leader}" 2>/dev/null || true
+        sleep 1
+        if kill -0 -- "-${leader}" 2>/dev/null; then
+            log "ERROR: ${label}: process group ${leader} survived SIGKILL"
+            return 1
+        fi
+    fi
+    log "${label}: process group ${leader} exited"
+    return 0
+}
+
 # True when PID is provably a process THIS run launched (juniper-ml#2752). Two run identities count:
 #   * its cwd IS the RUN_DIR: data_up, recurrence_up and relay_up launch from it;
 #   * one of the RUN-SCOPED launch variables below names a path at or under the RUN_DIR. Every leg sets
@@ -787,9 +903,11 @@ wait_for_health() {
 #
 # F-6 (P0 preflight evidence): `$!` taken after `( cd … && nohup <server> … & )` is the
 # backgrounded SUBSHELL, not the server — during Wave 0 all three "recorded" pids died on
-# signal while the servers lived on. So the launcher never records `$!` for a service; it
-# asks `ss -tlnpH "sport = :<port>"` who actually owns the listening socket, and stores the
+# signal while the servers lived on. So the pidfile never holds `$!`; it asks
+# `ss -tlnpH "sport = :<port>"` who actually owns the listening socket, and stores the
 # process' cmdline alongside so teardown can prove identity before it kills anything.
+# Since S-Q1 (juniper-ml#2763) each leg also records `$!` of `( … exec setsid nohup <server> ) &`,
+# which execs all the way down, as its process-group leader (<svc>.leader.pid), not as the listener.
 #
 # Only a listener that is provably THIS run's (pid_is_this_runs) is recorded. The first listener
 # `ss` names need not be: run 20261202T013550Z-6ce6, handed a neighbor's port, recorded the
@@ -1058,7 +1176,7 @@ data_up() {
     # W5.6: per-run by default; prepare_equities_cache points it at the --shared-equities-cache dir.
     cache_dir="${EQUITIES_CACHE_DIR:-${RUN_DIR}/equities-cache}"
     banner "juniper-data  ->  http://127.0.0.1:${DATA_PORT}  (${DATA_CONDA}, per-run instance)"
-    announce "cd ${RUN_DIR} && JUNIPER_DATA_STORAGE_PATH=${RUN_DIR}/data JUNIPER_DATA_METRICS_ENABLED=true JUNIPER_DATA_EQUITIES_CACHE_DIR=${cache_dir} PYTHON_GIL=0 ${python_bin} -m juniper_data --host 127.0.0.1 --port ${DATA_PORT}   # nohup -> ${LOG_DIR}/juniper-data.log (+PYTHON_GIL=0 iff the run's python is a free-threaded build)"
+    announce "cd ${RUN_DIR} && JUNIPER_DATA_STORAGE_PATH=${RUN_DIR}/data JUNIPER_DATA_METRICS_ENABLED=true JUNIPER_DATA_EQUITIES_CACHE_DIR=${cache_dir} PYTHON_GIL=0 ${python_bin} -m juniper_data --host 127.0.0.1 --port ${DATA_PORT}   # setsid nohup -> ${LOG_DIR}/juniper-data.log (+PYTHON_GIL=0 iff the run's python is a free-threaded build)"
     if is_dry; then return 0; fi
 
     # Explicit ``|| return 1``: do_up invokes this as ``data_up || failed=1``, which
@@ -1087,17 +1205,20 @@ data_up() {
         "JUNIPER_DATA_EQUITIES_CACHE_DIR=${cache_dir}" \
         "${gil_record}"
     if [[ "${CONDA_ACTIVATE}" == "1" ]]; then activate_conda "${DATA_CONDA}" || return 1; fi
+    # S-Q1 (juniper-ml#2763): the subshell execs setsid, which execs nohup, which execs the server, so `$!` is the
+    # leader of the server's own process group, recorded at once. The pidfile still holds the listener (F-6).
     (
         cd "${RUN_DIR}" || exit 1
         JUNIPER_DATA_STORAGE_PATH="${RUN_DIR}/data" \
             JUNIPER_DATA_METRICS_ENABLED=true \
             JUNIPER_DATA_EQUITIES_CACHE_DIR="${cache_dir}" \
-            nohup env "${gil_env[@]}" "${python_bin}" -m juniper_data --host 127.0.0.1 --port "${DATA_PORT}" >"${LOG_DIR}/juniper-data.log" 2>&1 &
-    )
-    # No `$!` here on purpose — F-6. The pid is resolved from the listener below.
+            exec setsid nohup env "${gil_env[@]}" "${python_bin}" -m juniper_data --host 127.0.0.1 --port "${DATA_PORT}"
+    ) >"${LOG_DIR}/juniper-data.log" 2>&1 &
+    record_group_leader "juniper-data" "$!"
     # The liveness pattern carries this run's port, so it matches no sibling run on another port. It cannot tell
     # runs handed ONE port apart (juniper-ml#2752); record_listener_pid's ownership check does.
     wait_for_health "juniper-data" "http://127.0.0.1:${DATA_PORT}/v1/health" "${HEALTH_TIMEOUT}" "-m juniper_data .*--port ${DATA_PORT}" || return 1
+    verify_group_leader "juniper-data" || return 1
     record_listener_pid "juniper-data" "${DATA_PORT}" || return 1
 }
 
@@ -1156,7 +1277,7 @@ cascor_up() {
     local runtime_announce=""
     if [[ ${#runtime_env[@]} -gt 0 ]]; then runtime_announce="${runtime_env[*]} "; fi
     banner "juniper-cascor  ->  http://127.0.0.1:${CASCOR_PORT}  (${CASCOR_CONDA})"
-    announce "cd ${CASCOR_SRC_DIR} && ${runtime_announce}LD_LIBRARY_PATH= JUNIPER_CASCOR_METRICS_ENABLED=true JUNIPER_CASCOR_AUTO_START=false JUNIPER_CASCOR_AUTO_START_DATA_SERVICE=false JUNIPER_CASCOR_LOG_LEVEL=INFO JUNIPER_CASCOR_SNAPSHOTS_DIR=${RUN_DIR}/snapshots JUNIPER_CASCOR_LOG_DIR=${LOG_DIR} JUNIPER_DATA_URL=${DATA_URL} JUNIPER_CASCOR_RUN_ID=${RUN_ID:-} JUNIPER_CASCOR_EXPERIMENT=${JUNIPER_CASCOR_EXPERIMENT:-${EXPERIMENT:-}} JUNIPER_CASCOR_CELL_ID=${JUNIPER_CASCOR_CELL_ID:-} JUNIPER_CASCOR_DATASET_ID=${JUNIPER_CASCOR_DATASET_ID:-} JUNIPER_CASCOR_GIT_SHA=${git_sha} ${config_env}${uvicorn_bin} api.app:create_app --factory --host 127.0.0.1 --port ${CASCOR_PORT}   # nohup -> ${LOG_DIR}/juniper-cascor.log"
+    announce "cd ${CASCOR_SRC_DIR} && ${runtime_announce}LD_LIBRARY_PATH= JUNIPER_CASCOR_METRICS_ENABLED=true JUNIPER_CASCOR_AUTO_START=false JUNIPER_CASCOR_AUTO_START_DATA_SERVICE=false JUNIPER_CASCOR_LOG_LEVEL=INFO JUNIPER_CASCOR_SNAPSHOTS_DIR=${RUN_DIR}/snapshots JUNIPER_CASCOR_LOG_DIR=${LOG_DIR} JUNIPER_DATA_URL=${DATA_URL} JUNIPER_CASCOR_RUN_ID=${RUN_ID:-} JUNIPER_CASCOR_EXPERIMENT=${JUNIPER_CASCOR_EXPERIMENT:-${EXPERIMENT:-}} JUNIPER_CASCOR_CELL_ID=${JUNIPER_CASCOR_CELL_ID:-} JUNIPER_CASCOR_DATASET_ID=${JUNIPER_CASCOR_DATASET_ID:-} JUNIPER_CASCOR_GIT_SHA=${git_sha} ${config_env}${uvicorn_bin} api.app:create_app --factory --host 127.0.0.1 --port ${CASCOR_PORT}   # setsid nohup -> ${LOG_DIR}/juniper-cascor.log"
     if is_dry; then return 0; fi
 
     # See data_up: ``cascor_up || failed=1`` disables set -e inside this body.
@@ -1179,6 +1300,7 @@ cascor_up() {
         "JUNIPER_CASCOR_CONFIG_FILE=${CONFIG_PATH:+${RUN_DIR}/config/experiment.yaml}" \
         "${runtime_env[@]}"
     if [[ "${CONDA_ACTIVATE}" == "1" ]]; then activate_conda "${CASCOR_CONDA}" || return 1; fi
+    # S-Q1 (juniper-ml#2763): `$!` is the leader of the server's own process group, as in data_up.
     (
         cd "${CASCOR_SRC_DIR}" || exit 1
         LD_LIBRARY_PATH='' \
@@ -1195,10 +1317,11 @@ cascor_up() {
             JUNIPER_CASCOR_DATASET_ID="${JUNIPER_CASCOR_DATASET_ID:-}" \
             JUNIPER_CASCOR_GIT_SHA="${git_sha}" \
             JUNIPER_CASCOR_CONFIG_FILE="${CONFIG_PATH:+${RUN_DIR}/config/experiment.yaml}" \
-            nohup env "${runtime_env[@]}" "${uvicorn_bin}" api.app:create_app --factory --host 127.0.0.1 --port "${CASCOR_PORT}" >"${LOG_DIR}/juniper-cascor.log" 2>&1 &
-    )
-    # No `$!` here on purpose — F-6.
+            exec setsid nohup env "${runtime_env[@]}" "${uvicorn_bin}" api.app:create_app --factory --host 127.0.0.1 --port "${CASCOR_PORT}"
+    ) >"${LOG_DIR}/juniper-cascor.log" 2>&1 &
+    record_group_leader "juniper-cascor" "$!"
     wait_for_health "juniper-cascor" "http://127.0.0.1:${CASCOR_PORT}/v1/health" "${HEALTH_TIMEOUT}" "api.app:create_app .*--port ${CASCOR_PORT}" || return 1
+    verify_group_leader "juniper-cascor" || return 1
     record_listener_pid "juniper-cascor" "${CASCOR_PORT}" || return 1
 }
 
@@ -1246,7 +1369,7 @@ recurrence_up() {
     fi
     announce "bash ${ENV_PREFLIGHT} --python ${python_bin}${skip_flag}   # W0.2 recurrence env preflight: a finding refuses the leg; report -> ${LOG_DIR}/launch.log"
     announce "cd / && ${python_bin} -c '${model_version_probe}'   # W1.9 model_version (no -s: serve imports without it); then ports.json gains recurrence_launch (cli=${serve_bin})"
-    announce "cd ${RUN_DIR} && JUNIPER_RECURRENCE_METRICS_ENABLED=true JUNIPER_RECURRENCE_RATE_LIMIT_ENABLED=false JUNIPER_RECURRENCE_SNAPSHOTS_DIR=${snapshots_dir} JUNIPER_DATA_URL=${DATA_URL} ${log_announce}${data_timeout_announce}${config_env}${serve_bin} serve --host 127.0.0.1 --port ${RECURRENCE_PORT}   # nohup -> ${LOG_DIR}/juniper-recurrence.log"
+    announce "cd ${RUN_DIR} && JUNIPER_RECURRENCE_METRICS_ENABLED=true JUNIPER_RECURRENCE_RATE_LIMIT_ENABLED=false JUNIPER_RECURRENCE_SNAPSHOTS_DIR=${snapshots_dir} JUNIPER_DATA_URL=${DATA_URL} ${log_announce}${data_timeout_announce}${config_env}${serve_bin} serve --host 127.0.0.1 --port ${RECURRENCE_PORT}   # setsid nohup -> ${LOG_DIR}/juniper-recurrence.log"
     if is_dry; then return 0; fi
 
     # See data_up: ``recurrence_up || failed=1`` disables set -e inside this body.
@@ -1278,17 +1401,19 @@ recurrence_up() {
     if [[ "${CONDA_ACTIVATE}" == "1" ]]; then activate_conda "${RECURRENCE_CONDA}" || return 1; fi
     (
         cd "${RUN_DIR}" || exit 1
-        # `env` adds only the log vars and the data timeout that are set (log_env, data_timeout_env);
-        # it execs nohup, which execs serve.
+        # The subshell execs setsid, which execs `env`; `env` adds only the log vars and the data timeout that are
+        # set (log_env, data_timeout_env) and execs nohup, which execs serve. So `$!` is the leader of serve's own
+        # process group (S-Q1, juniper-ml#2763).
         JUNIPER_RECURRENCE_METRICS_ENABLED=true \
             JUNIPER_RECURRENCE_RATE_LIMIT_ENABLED=false \
             JUNIPER_RECURRENCE_SNAPSHOTS_DIR="${snapshots_dir}" \
             JUNIPER_DATA_URL="${DATA_URL}" \
             JUNIPER_RECURRENCE_CONFIG_FILE="${CONFIG_PATH:+${RUN_DIR}/config/experiment.yaml}" \
-            env "${log_env[@]}" "${data_timeout_env[@]}" nohup "${serve_bin}" serve --host 127.0.0.1 --port "${RECURRENCE_PORT}" >"${LOG_DIR}/juniper-recurrence.log" 2>&1 &
-    )
-    # No `$!` here on purpose — F-6.
+            exec setsid env "${log_env[@]}" "${data_timeout_env[@]}" nohup "${serve_bin}" serve --host 127.0.0.1 --port "${RECURRENCE_PORT}"
+    ) >"${LOG_DIR}/juniper-recurrence.log" 2>&1 &
+    record_group_leader "juniper-recurrence" "$!"
     wait_for_health "juniper-recurrence" "http://127.0.0.1:${RECURRENCE_PORT}/v1/health/ready" "${HEALTH_TIMEOUT}" "juniper-recurrence serve .*--port ${RECURRENCE_PORT}" || return 1
+    verify_group_leader "juniper-recurrence" || return 1
     record_listener_pid "juniper-recurrence" "${RECURRENCE_PORT}" || return 1
 }
 
@@ -1322,23 +1447,37 @@ discover_gateway_ip() {
 }
 
 relay_up() {
-    local svc="$1" port="$2" pid
-    announce "cd ${RUN_DIR} && socat \"TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr\" \"TCP:127.0.0.1:${port}\"   # ${svc} relay -> ${RUN_DIR}/relays/${svc}.pid"
+    local svc="$1" port="$2" pid started waited=0
+    announce "cd ${RUN_DIR} && setsid socat \"TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr\" \"TCP:127.0.0.1:${port}\"   # ${svc} relay -> ${RUN_DIR}/relays/${svc}.pid"
     if is_dry; then return 0; fi
     ensure_dir "${RUN_DIR}/relays"
-    # The subshell `exec`s nohup, which execs socat, so `$!` IS the relay process here -- the F-6
-    # wrapper-pid class does not apply. The relay also never binds 127.0.0.1, so
+    # The subshell `exec`s setsid, which execs nohup, which execs socat, so `$!` IS the relay process here, and
+    # the leader of its own process group, where socat's per-connection children stay (S-Q1, juniper-ml#2763).
+    # The F-6 wrapper-pid class does not apply. The relay also never binds 127.0.0.1, so
     # `ss -tlnpH "sport = :<port>"` could not disambiguate it from the app anyway.
     # It runs FROM THE RUN_DIR: that cwd is the run identity teardown checks before it kills anything
     # (pid_is_this_runs; juniper-ml#2752).
-    (cd "${RUN_DIR}" && exec nohup socat "TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr" "TCP:127.0.0.1:${port}") >"${LOG_DIR}/relay-${svc}.log" 2>&1 &
+    (cd "${RUN_DIR}" && exec setsid nohup socat "TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr" "TCP:127.0.0.1:${port}") >"${LOG_DIR}/relay-${svc}.log" 2>&1 &
     pid="$!"
     printf '%s\n' "${pid}" >"${RUN_DIR}/relays/${svc}.pid"
     # The relay's start time, bridge_down's pid-reuse guard. Unlike the cmdline, it is final at fork.
-    printf '%s\n' "$(proc_starttime "${pid}")" >"${RUN_DIR}/relays/${svc}.start"
+    started="$(proc_starttime "${pid}")"
+    printf '%s\n' "${started}" >"${RUN_DIR}/relays/${svc}.start"
     # Evidence only. Read this early, it often records nohup's cmdline, or an empty one read mid-exec, so
     # bridge_down verifies the relay by its run identity and start time, not by this.
     proc_cmdline "${pid}" >"${RUN_DIR}/relays/${svc}.cmdline"
+    # No health gate here, so wait (bounded) for setsid to have run. Only then does the relay record its group
+    # (<svc>.group), the mark bridge_down reads before it signals one. The pid and start time are recorded
+    # first, so a relay that fails this check is still stopped by its pid.
+    while (( waited < 50 )) && ! leads_own_group "${pid}" "${started}"; do
+        sleep 0.1
+        waited=$(( waited + 1 ))
+    done
+    if ! leads_own_group "${pid}" "${started}"; then
+        log "ERROR: ${svc}: relay pid ${pid} does not lead its own session and process group (setsid forked, or the relay is gone)"
+        return 1
+    fi
+    printf '%s\n' "${pid}" >"${RUN_DIR}/relays/${svc}.group"
     log "${svc}: relay pid ${pid} on ${GATEWAY_IP}:${port}"
 }
 
@@ -1421,7 +1560,18 @@ bridge_down() {
         live="$(proc_starttime "${pid}")"
         if [[ -n "${started}" && -n "${live}" && "${live}" != "${started}" ]]; then
             log "relay/${svc}: pid ${pid} started after the relay did (start time ${live}, not ${started}) — the relay is gone and its pid was reused; not stopping it"
-            rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" "${RUN_DIR}/relays/${svc}.start" || true
+            rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" "${RUN_DIR}/relays/${svc}.start" "${RUN_DIR}/relays/${svc}.group" || true
+            continue
+        fi
+        # A relay that recorded its group (relay_up, S-Q1) is stopped as a group, with its socat children, and only
+        # through a leader that verifies; a group whose leader is gone is reported, never signalled.
+        if [[ -f "${RUN_DIR}/relays/${svc}.group" ]]; then
+            if stop_leader_group "relay/${svc}" "${pid}" "${started}"; then
+                rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" "${RUN_DIR}/relays/${svc}.start" "${RUN_DIR}/relays/${svc}.group" || true
+            else
+                log "relay/${svc}: NOT stopped — kept ${pidfile}"
+                NOT_STOPPED+=("relay/${svc}")
+            fi
             continue
         fi
         # By run identity (it runs from the RUN_DIR), not by the cmdline relay_up read right after `$!`.
@@ -1573,11 +1723,29 @@ do_up() {
 # Returns 1 when the process its pidfile names is still alive afterwards (the kill was refused, or it
 # survived SIGKILL): teardown_run then reports the service as NOT stopped instead of stopped. A pid since
 # reused (another cmdline, and no identity of this run) is not that process, so it counts as stopped.
+# Returns 0 when it stopped what this run recorded or found of the service, 1 when something of the run's is NOT
+# stopped, and 2 when it found nothing of the run's to stop (no record, no listener of the run's on the port), which
+# teardown lists under neither services_stopped nor not_stopped (juniper-ml#2763).
 stop_service() {
     local svc="$1" port="$2"
     local pidfile="${RUN_DIR}/${svc}.pid"
-    local pid="" recorded="" fallback_pid
+    local leader_file="${RUN_DIR}/${svc}.leader.pid"
+    local pid="" recorded="" fallback_pid found=0 group_rc=0
+    # The process group the leg's recorded leader leads, first, while that leader is still alive to be verified
+    # (S-Q1). It reaches what the listener pid cannot: a server the run launched but never recorded as a listener
+    # (a socketless loser of a port race, juniper-ml#2763) and what the server started in its group.
+    if [[ -f "${leader_file}" ]]; then
+        found=1
+        announce "kill -- -\$(cat ${leader_file})   # ${svc}: the process group of its recorded leader, ONLY if that leader verifies"
+        if ! is_dry; then
+            stop_leader_group "${svc}" "$(cat "${leader_file}" 2>/dev/null || true)" "$(cat "${RUN_DIR}/${svc}.leader.start" 2>/dev/null || true)" || group_rc=$?
+            if (( group_rc == 0 )); then
+                rm -f "${leader_file}" "${RUN_DIR}/${svc}.leader.start" || true
+            fi
+        fi
+    fi
     if [[ -f "${pidfile}" ]]; then
+        found=1
         pid="$(cat "${pidfile}" 2>/dev/null || true)"
         recorded="$(cat "${RUN_DIR}/${svc}.cmdline" 2>/dev/null || true)"
         announce "kill \$(cat ${pidfile})   # ${svc}: recorded listener pid first"
@@ -1598,7 +1766,7 @@ stop_service() {
         if is_dry; then return 0; fi
         # Every listener, not just the first (see port_listener_pids); kill_verified_pid refuses any not this run's.
         for fallback_pid in $(port_listener_pids "${port}"); do
-            kill_verified_pid "${fallback_pid}" "${svc} (by port ${port})" "" || true
+            if kill_verified_pid "${fallback_pid}" "${svc} (by port ${port})" ""; then found=1; fi
         done
         if port_in_use "${port}"; then
             log "WARNING: ${svc}: port ${port} still has a listener after teardown — inspect it before reusing the range"
@@ -1619,6 +1787,14 @@ stop_service() {
         fi
     fi
     rm -f "${pidfile}" "${RUN_DIR}/${svc}.cmdline" 2>/dev/null || true
+    if (( group_rc != 0 )); then
+        log "${svc}: NOT stopped — its process group (see above); kept ${leader_file}"
+        return 1
+    fi
+    if (( found == 0 )); then
+        log "${svc}: nothing of this run's found to stop (no record, no listener of this run's on ${port:-its port})"
+        return 2
+    fi
     return 0
 }
 
@@ -1643,7 +1819,7 @@ TEARDOWN
 }
 
 teardown_run() {
-    local run_id="$1" ports_file data_port cascor_port recurrence_port stopped=() released=() kept=() svc svc_port
+    local run_id="$1" ports_file data_port cascor_port recurrence_port stopped=() released=() kept=() svc svc_port stop_rc
     TARGET_RUN_ID="${run_id}"
     NOT_STOPPED=()
     RUN_DIR="${RUN_ROOT}/${run_id}"
@@ -1673,12 +1849,14 @@ teardown_run() {
             juniper-cascor) svc_port="${cascor_port}" ;;
             *) svc_port="${data_port}" ;;
         esac
-        [[ -n "${svc_port}" || -f "${RUN_DIR}/${svc}.pid" ]] || continue
-        if stop_service "${svc}" "${svc_port}"; then
-            stopped+=("\"${svc}\"")
-        else
-            NOT_STOPPED+=("${svc}")
-        fi
+        [[ -n "${svc_port}" || -f "${RUN_DIR}/${svc}.pid" || -f "${RUN_DIR}/${svc}.leader.pid" ]] || continue
+        stop_rc=0
+        stop_service "${svc}" "${svc_port}" || stop_rc=$?
+        case "${stop_rc}" in
+            0) stopped+=("\"${svc}\"") ;;
+            2) ;;
+            *) NOT_STOPPED+=("${svc}") ;;
+        esac
     done
 
     # A lock left in place (release_lockdir 4 or 5, logged there) is not one this run released: it goes to ports_kept.
