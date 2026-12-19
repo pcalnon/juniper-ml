@@ -32,7 +32,10 @@ own ``sleep 60`` after the teardown under test killed the stub (juniper-ml#2947)
 with ``start_new_session=True`` leads a new process group, and everything it starts without
 ``setsid`` stays in that group however it is reparented, so ``os.killpg`` on the launcher's pid
 reaches exactly those processes. Enforced by ``tests/test_experiment_stack_script.py``
-``TestKillGroup``.
+``TestKillGroup``. ``util/experiment_stack.bash`` starts each service with ``setsid`` since S-Q1
+(juniper-ml#2763), so a service and its children are in a group the service leads, not in the
+launcher's. The launcher records that group (``<svc>.leader.pid``, ``relays/<svc>.group``), and
+``_run_own_group`` in that suite hands each recorded group to ``kill_group`` as well.
 
 **Never clean up by scanning every process for a marker.** The first draft for #2947,
 ``kill_by_env``, SIGKILLed every process of this user whose environment held one entry. A

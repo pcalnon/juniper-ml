@@ -791,10 +791,20 @@ class TestListenerPidRule(unittest.TestCase):
         self.assertIn("pid=[0-9]+", port_listener_pid)
 
     def test_no_service_pidfile_is_written_from_bang_bang(self) -> None:
-        for fn_name in ("data_up", "cascor_up", "recurrence_up"):
+        """Since S-Q1 (juniper-ml#2763) `$!` names each leg's process-group leader, and nothing else.
+
+        The subshell execs setsid, which execs the server, so `$!` is the server's own group leader. It
+        goes only to ``record_group_leader``; the pidfile still comes from the listener (F-6).
+        """
+        for svc, fn_name in (("juniper-data", "data_up"), ("juniper-cascor", "cascor_up"), ("juniper-recurrence", "recurrence_up")):
             body = _strip_comment_lines(_extract_experiment_fn(fn_name))
             self.assertNotIn('echo "$!"', body, msg=f"{fn_name} must not record the subshell pid (F-6)")
-            self.assertNotIn("$!", body, msg=f"{fn_name} must not reference $! at all (F-6)")
+            self.assertEqual(body.count("$!"), 1, msg=f"{fn_name} may read $! once, for its group leader")
+            self.assertIn(f'record_group_leader "{svc}" "$!"', body)
+            self.assertRegex(body, r"\n\s*exec setsid ", msg=f"{fn_name}'s subshell must exec setsid, so $! is the server and its group leader")
+            self.assertLess(body.index('"$!"'), body.index("wait_for_health"), msg=f"{fn_name} must record its leader before the health gate, which a socketless server fails")
+            self.assertLess(body.index("wait_for_health"), body.index("verify_group_leader"))
+            self.assertLess(body.index("verify_group_leader"), body.index("record_listener_pid"))
 
     def test_every_service_records_its_listener_after_the_health_gate(self) -> None:
         for fn_name in ("data_up", "cascor_up", "recurrence_up"):
@@ -2042,6 +2052,42 @@ def _spawn_run_stand_in(*, cwd: Path, env_extra: "dict[str, str] | None" = None)
     raise AssertionError(f"stand-in {pid} never exec'd sleep")
 
 
+# A session and group leader (it calls setsid) that starts one member of its group, then runs ``sleep LEADER_SECONDS``.
+# The member, ``sleep 120``, stays in the group after the leader exits, as a server's children do (juniper-ml#2763).
+_GROUP_STAND_IN = (
+    "import os, sys\n"
+    "r, w = os.pipe()\n"
+    "if os.fork():\n"
+    "    os.close(w)\n"
+    "    print(os.read(r, 64).decode().strip(), flush=True)\n"
+    "    os._exit(0)\n"
+    "os.close(r)\n"
+    "os.setsid()\n"
+    "null = os.open(os.devnull, os.O_RDWR)\n"
+    "member = os.fork()\n"
+    "if member == 0:\n"
+    "    os.close(w)\n"
+    "    for fd in (0, 1, 2):\n"
+    "        os.dup2(null, fd)\n"
+    "    os.execvp('sleep', ['sleep', '120'])\n"
+    "os.write(w, f'{os.getpid()} {member}'.encode())\n"
+    "os.close(w)\n"
+    "for fd in (0, 1, 2):\n"
+    "    os.dup2(null, fd)\n"
+    "os.execvp('sleep', ['sleep', sys.argv[1]])\n"
+)
+
+
+def _spawn_group_stand_in(*, cwd: Path, env_extra: "dict[str, str] | None" = None, leader_seconds: str = "120") -> "tuple[int, int]":
+    """``(leader, member)``: a group leader run from ``cwd`` with ``env_extra``, and the member it started in its group."""
+    env = {"PATH": "/usr/bin:/bin", **(env_extra or {})}
+    result = subprocess.run([sys.executable, "-I", "-S", "-c", _GROUP_STAND_IN, leader_seconds], capture_output=True, text=True, env=env, cwd=str(cwd), timeout=SCRIPT_TIMEOUT_SECONDS)
+    if result.returncode != 0:
+        raise AssertionError(f"could not spawn a group stand-in: {result.stderr}")
+    leader, member = (int(field) for field in result.stdout.split())
+    return leader, member
+
+
 def _stage_listener_ss(stub_bin: Path, listeners_dir: Path) -> None:
     """``ss`` stub: one LISTEN line per still-running pid in ``listeners_dir/<port>.pids``, in file order."""
     _write_stub(
@@ -2302,7 +2348,17 @@ class TestListenerOwnership(unittest.TestCase):
         stub = self.root / "relay-bin"
         stub.mkdir()
         _write_stub(stub / "socat", "#!/usr/bin/env bash\nexec sleep 120\n")
-        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'RUN_DIR="{self.run_dir}"\n' f'LOG_DIR="{self.run_dir}/logs"\n' 'GATEWAY_IP="127.0.0.1"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' "announce() { :; }\n" 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        harness = (
+            "set -euo pipefail\n"
+            'SCRIPT_NAME="experiment_stack.bash"\n'
+            "DRY_RUN=0\n"
+            f'RUN_DIR="{self.run_dir}"\n'
+            f'LOG_DIR="{self.run_dir}/logs"\n'
+            'GATEWAY_IP="127.0.0.1"\n'
+            'log() { echo "[${SCRIPT_NAME}] $*"; }\n'
+            "announce() { :; }\n"
+            'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("leads_own_group") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        )
         env = RedactedEnv(os.environ)
         env["PATH"] = str(stub) + os.pathsep + "/usr/bin:/bin"
         result = subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
@@ -2533,11 +2589,106 @@ class TestListenerOwnership(unittest.TestCase):
         self.assertIn(f"juniper-data: NOT stopped — pid {neighbor} (its pidfile) is still alive", out)
         self.assertTrue((self.run_dir / "juniper-data.pid").exists(), "without a cmdline record nothing proves reuse: keep the pidfile")
 
+    # --- process groups (S-Q1 and the Overtoad's gone-leader ruling of 2026-12-19, juniper-ml#2763) ---
+
+    def _group(self, *, cwd: "Path | None" = None, data_dir: "Path | None" = None, leader_seconds: str = "120") -> "tuple[int, int]":
+        run_dir = cwd or self.run_dir
+        leader, member = _spawn_group_stand_in(cwd=run_dir, env_extra={"JUNIPER_DATA_STORAGE_PATH": str(data_dir or run_dir / "data")}, leader_seconds=leader_seconds)
+        self.addCleanup(force_kill, member)
+        self.addCleanup(force_kill, leader)
+        return leader, member
+
+    def _record_leader(self, leader: int, *, start: "str | None" = None, directory: "Path | None" = None, stem: str = "juniper-data.leader") -> None:
+        if start is None:
+            start = Path(f"/proc/{leader}/stat").read_text().rsplit(")", 1)[1].split()[19]
+        (directory or self.run_dir).mkdir(parents=True, exist_ok=True)
+        (((directory or self.run_dir)) / f"{stem}.pid").write_text(f"{leader}\n")
+        (((directory or self.run_dir)) / f"{stem}.start").write_text(f"{start}\n")
+
+    def test_down_stops_the_recorded_group_of_a_server_that_never_listened(self) -> None:
+        """ml#2763: this run's own server lost the port race, holds no socket and has no pidfile; a neighbor's answers on 8110."""
+        neighbor = self._neighbors()
+        self._listen(8110, neighbor)
+        self._ports_json(8110)
+        leader, member = self._group()
+        self._record_leader(leader)
+        out = self._down().stdout
+        self.assertTrue(self._gone(leader), f"the run's own socketless server must be stopped\n{out}")
+        self.assertTrue(self._gone(member), f"and what it started in its group\n{out}")
+        self.assertTrue(is_running(neighbor), "the neighbor's server on the shared port must survive")
+        self.assertIn(f"process group {leader} (its verified leader)", out)
+        record = self._teardown_record()
+        self.assertEqual((record["services_stopped"], record["not_stopped"]), (["juniper-data"], []))
+        self.assertFalse((self.run_dir / "juniper-data.leader.pid").exists())
+
+    def test_a_group_whose_leader_is_gone_is_reported_and_never_signalled(self) -> None:
+        leader, member = self._group(leader_seconds="0.2")
+        self._record_leader(leader)
+        self.assertTrue(self._gone(leader), "the stand-in's leader must exit on its own")
+        self._ports_json(8110)
+        result = self._down(expect_rc=1)
+        self.assertIn(f"process group {leader} still has members, but its recorded leader is gone or does not verify", result.stdout)
+        self.assertTrue(is_running(member), "a group with no verified leader must never be signalled")
+        self.assertEqual(self._teardown_record()["not_stopped"], ["juniper-data"])
+        self.assertTrue((self.run_dir / "juniper-data.leader.pid").exists(), "the record is kept for the operator")
+
+    def test_a_group_whose_leader_does_not_verify_is_not_signalled(self) -> None:
+        cases: "list[tuple[str, Path | None, Path | None, str | None]]" = [
+            ("the leader is a neighbor run's", self.neighbor_dir, self.neighbor_dir / "data", None),
+            ("the leader's start time is not the recorded one (pid reuse)", None, None, "1"),
+        ]
+        for label, cwd, data_dir, start in cases:
+            with self.subTest(case=label):
+                leader, member = self._group(cwd=cwd, data_dir=data_dir)
+                self._record_leader(leader, start=start)
+                self._ports_json(8110)
+                self._down(expect_rc=1)
+                self.assertTrue(is_running(leader) and is_running(member), f"{label}: nothing in the group may be signalled")
+                self.assertEqual(self._teardown_record()["not_stopped"], ["juniper-data"])
+                force_kill(member)
+                force_kill(leader)
+
+    def test_a_service_with_nothing_of_the_runs_to_stop_is_not_listed_as_stopped(self) -> None:
+        self._ports_json(8110)
+        out = self._down().stdout
+        self.assertIn("juniper-data: nothing of this run's found to stop", out)
+        record = self._teardown_record()
+        self.assertEqual((record["services_stopped"], record["not_stopped"]), ([], []))
+
+    def test_a_relay_that_recorded_its_group_is_stopped_with_its_children(self) -> None:
+        leader, member = self._group()
+        self._ports_json(8110)
+        self._record_leader(leader, directory=self.run_dir / "relays", stem="juniper-data")
+        (self.run_dir / "relays" / "juniper-data.group").write_text(f"{leader}\n")
+        out = self._down().stdout
+        self.assertTrue(self._gone(leader) and self._gone(member), f"bridge_down must stop the relay's group\n{out}")
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.group").exists())
+
+    def test_a_relay_group_whose_leader_is_gone_is_reported_and_never_signalled(self) -> None:
+        leader, member = self._group(leader_seconds="0.2")
+        self._ports_json(8110)
+        self._record_leader(leader, directory=self.run_dir / "relays", stem="juniper-data")
+        (self.run_dir / "relays" / "juniper-data.group").write_text(f"{leader}\n")
+        self.assertTrue(self._gone(leader))
+        self._down(expect_rc=1)
+        self.assertTrue(is_running(member), "a relay group with no verified leader must never be signalled")
+        self.assertEqual(self._teardown_record()["not_stopped"], ["relay/juniper-data"])
+
     def test_relay_up_records_the_relay_itself_not_a_wrapper(self) -> None:
         stub = self.root / "relay-bin"
         stub.mkdir()
         _write_stub(stub / "socat", "#!/usr/bin/env bash\nexec sleep 120\n")
-        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'RUN_DIR="{self.run_dir}"\n' f'LOG_DIR="{self.run_dir}/logs"\n' 'GATEWAY_IP="127.0.0.1"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' "announce() { :; }\n" 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        harness = (
+            "set -euo pipefail\n"
+            'SCRIPT_NAME="experiment_stack.bash"\n'
+            "DRY_RUN=0\n"
+            f'RUN_DIR="{self.run_dir}"\n'
+            f'LOG_DIR="{self.run_dir}/logs"\n'
+            'GATEWAY_IP="127.0.0.1"\n'
+            'log() { echo "[${SCRIPT_NAME}] $*"; }\n'
+            "announce() { :; }\n"
+            'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("leads_own_group") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        )
         env = RedactedEnv(os.environ)
         env["PATH"] = str(stub) + os.pathsep + "/usr/bin:/bin"
         result = subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
@@ -2550,6 +2701,10 @@ class TestListenerOwnership(unittest.TestCase):
         self.assertTrue(Path(f"/proc/{relay}/cmdline").read_bytes().startswith(b"sleep\0"), "the recorded relay pid must BE the relay, not a wrapper around it (F-6)")
         started = Path(f"/proc/{relay}/stat").read_text().rsplit(")", 1)[1].split()[19]
         self.assertEqual((self.run_dir / "relays" / "juniper-data.start").read_text(), f"{started}\n", "bridge_down's pid-reuse guard needs the relay's own start time (review round 2, F7)")
+        info = proc_stat(relay)
+        self.assertIsNotNone(info)
+        self.assertEqual(info[2], relay, "the relay leads its own process group (S-Q1)")
+        self.assertEqual((self.run_dir / "relays" / "juniper-data.group").read_text(), f"{relay}\n")
 
 
 class TestStatus(unittest.TestCase):
@@ -2753,11 +2908,15 @@ class TestActivateCondaOrList(unittest.TestCase):
 def _run_own_group(case: unittest.TestCase, argv: "list[str]", *, env: "dict[str, str]", timeout: float) -> "subprocess.CompletedProcess[str]":
     """``subprocess.run(argv, capture_output=True, text=True)``, with the launcher leading a new process group.
 
-    The launcher calls no ``setsid``, so every service it ``nohup``s joins that group and stays in it
-    when the teardown under test kills the service's bash: the stubs' own ``sleep 60``, reparented,
-    which ``force_kill`` can no longer follow and which outlived each run of
-    ``TestDoUpFailClosedTeardown`` (juniper-ml#2947). The ``kill_group`` cleanup reaches all of them,
-    whatever the test's outcome, and nothing outside the group: the runner's own group is another one.
+    Since S-Q1 (juniper-ml#2763) the launcher starts each service with ``setsid``, so a service and what
+    it starts (the stubs' own ``sleep 60``, which outlived each run of ``TestDoUpFailClosedTeardown``
+    before juniper-ml#2947) live in a group the SERVICE leads, recorded as ``<svc>.leader.pid`` (a
+    relay's as ``relays/<svc>.group``) under the run root in ``env["JUNIPER_EXP_RUN_ROOT"]``. Those
+    records are read as soon as the launcher exits, while the run directory still exists (the cleanups
+    run after the test's ``TemporaryDirectory`` is gone), and each group gets a ``kill_group`` cleanup,
+    whatever the test's outcome. The launcher's own group gets one too, for anything it starts without
+    ``setsid``. ``kill_group`` refuses the runner's own and ancestor groups, and a group already gone is a
+    no-op: the teardown under test has normally stopped every one of them.
     """
     proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
     case.addCleanup(kill_group, proc.pid)
@@ -2767,6 +2926,12 @@ def _run_own_group(case: unittest.TestCase, argv: "list[str]", *, env: "dict[str
         proc.kill()
         proc.communicate()
         raise
+    finally:
+        run_root = Path(env["JUNIPER_EXP_RUN_ROOT"])
+        for record in sorted(run_root.glob("*/*.leader.pid")) + sorted(run_root.glob("*/relays/*.group")):
+            text = record.read_text().strip()
+            if text.isdigit():
+                case.addCleanup(kill_group, int(text))
     return subprocess.CompletedProcess(argv, proc.returncode, stdout, stderr)
 
 
@@ -3061,6 +3226,49 @@ class TestKillGroup(unittest.TestCase):
             kill_group(-4242)
 
 
+class TestGroupKillRefusedBash(unittest.TestCase):
+    """``group_kill_refused``, the launcher's port of ``group_kill_refusal``, alone: nothing here signals anything.
+
+    Teardown hands ``kill -- -PGID`` only ids this check admits (S-Q1, juniper-ml#2763). Each call runs in a bash
+    that leads its own group, so "this launcher's group" is that bash's pid.
+    """
+
+    def _verdicts(self, *pgids: str, fn: "str | None" = None) -> "list[str]":
+        body = fn or _extract_experiment_fn("group_kill_refused")
+        calls = "".join(f'if group_kill_refused "{pgid}"; then echo "REFUSED {pgid}: $GROUP_REFUSAL"; else echo "ALLOWED {pgid}"; fi\n' for pgid in pgids)
+        result = subprocess.run(["/bin/bash", "-c", "set -euo pipefail\n" + body + calls.replace("{SELF}", "$$")], capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS, start_new_session=True)
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        return result.stdout.splitlines()
+
+    def _test_group(self) -> int:
+        proc = subprocess.Popen(["sleep", "60"], start_new_session=True)
+        self.addCleanup(proc.wait)
+        self.addCleanup(force_kill, proc.pid)
+        return proc.pid
+
+    def test_refuses_every_group_this_run_did_not_make(self) -> None:
+        values = ("", "abc", "-5", "0", "1", "{SELF}", str(os.getpgrp()))
+        for verdict in self._verdicts(*values):
+            with self.subTest(verdict=verdict):
+                self.assertTrue(verdict.startswith("REFUSED"), verdict)
+
+    def test_admits_a_group_the_caller_made(self) -> None:
+        group = self._test_group()
+        self.assertEqual(self._verdicts(str(group)), [f"ALLOWED {group}"])
+
+    def test_refuses_every_group_when_proc_does_not_show_this_shell(self) -> None:
+        group = self._test_group()
+        with tempfile.TemporaryDirectory() as tmp:
+            other = Path(tmp) / "stat"
+            other.write_text("2 (bash) S 1 2 2 0 -1\n")  # what a sandbox without its own /proc shows: another pid
+            for label, path in (("another PID namespace's /proc", str(other)), ("no /proc", str(Path(tmp) / "missing"))):
+                with self.subTest(proc=label):
+                    fn = _extract_experiment_fn("group_kill_refused").replace('"/proc/self/stat"', f'"{path}"')
+                    self.assertNotEqual(fn, _extract_experiment_fn("group_kill_refused"))
+                    [verdict] = self._verdicts(str(group), fn=fn)
+                    self.assertIn("/proc does not show this process", verdict)
+
+
 class _LiveUpHarness(unittest.TestCase):
     """Shared helpers for live ``*_up`` compose (F-6 ss listener after health)."""
 
@@ -3102,6 +3310,8 @@ class _LiveUpHarness(unittest.TestCase):
             'banner() { echo ""; echo "[${SCRIPT_NAME}] === $* ==="; }\n'
             'announce() { echo "[${SCRIPT_NAME}] \\$ $*"; }\n'
             'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("require_cmd") + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("env_bin") + _extract_experiment_fn("require_env_bin") + _extract_experiment_fn("console_script_python") + _extract_experiment_fn("log_launch") + _extract_experiment_fn("run_env_preflight") + _extract_experiment_fn("port_listener_pid") + _extract_experiment_fn("port_listener_pids") + _extract_experiment_fn("proc_cmdline")
+            # S-Q1 (juniper-ml#2763): each leg records and verifies the leader of its own process group.
+            + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("leads_own_group") + _extract_experiment_fn("record_group_leader") + _extract_experiment_fn("verify_group_leader")
             # juniper-ml#2752: record_listener_pid records only a listener provably this run's.
             + _extract_experiment_fn("pid_is_this_runs") + _extract_experiment_fn("wait_for_health") + _extract_experiment_fn("record_listener_pid") + _extract_experiment_fn("record_launch_env")
             # W1.9: recurrence_up rewrites ports.json with its recurrence_launch record.
@@ -3172,9 +3382,41 @@ class TestDataUpLive(_LiveUpHarness):
                 self.assertTrue(cmdline.strip(), "cmdline sidecar must be recorded for teardown")
                 launch_env = (run_dir / "env" / "launch.env").read_text()
                 self.assertIn("PYTHON_GIL=0", launch_env)
+                # S-Q1 (juniper-ml#2763): the leg's recorded leader leads its own group, and the listener is in it.
+                leader = int((run_dir / "juniper-data.leader.pid").read_text().strip())
+                info = proc_stat(child_pid)
+                self.assertIsNotNone(info)
+                self.assertEqual(info[2], leader, "the listener must be in the group its recorded leader leads")
+                self.assertEqual(proc_stat(leader)[2], leader)  # type: ignore[index]
             finally:
                 if child_pid is not None:
                     force_kill(child_pid)
+
+    def test_a_setsid_that_forks_fails_the_leg(self) -> None:
+        """With job control on, the launch subshell leads its own group, so setsid forks and `$!` exits.
+
+        The server then runs under a pid nothing recorded, and teardown could not reach its group: the
+        leg must fail after the health gate rather than report a group it does not have (S-Q1).
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_dir = root / "run"
+            listeners_dir = root / "listeners"
+            project_dir = root / "project"
+            conda_dir = root / "conda"
+            (project_dir / "juniper-cascor" / "src").mkdir(parents=True)
+            stub_bin = _stage_live_path_stubs(root, listeners_dir)
+            _write_listening_env_bin(conda_dir / "envs" / "JuniperData" / "bin" / "python", listeners_dir=listeners_dir, marker_dir=root / "markers", label="data")
+            harness = self._common_prelude(run_dir=run_dir, conda_dir=conda_dir, project_dir=project_dir) + _extract_experiment_fn("data_up") + "set -m\nset +e\ndata_up\necho STATUS=$?\n"
+            result = self._run_harness(harness, stub_bin=stub_bin)
+            listener = listeners_dir / "68110.pid"
+            try:
+                self.assertIn("STATUS=1", result.stdout, msg=result.stderr + result.stdout)
+                self.assertIn("does not lead its own session and process group (setsid forked, or the process is gone)", result.stdout)
+                self.assertFalse((run_dir / "juniper-data.pid").exists(), "a failed leg records no listener")
+            finally:
+                if listener.exists():
+                    force_kill(int(listener.read_text().strip()))
 
     def test_stock_build_omits_python_gil(self) -> None:
         """A stock (non-free-threaded) CPython must never be handed ``PYTHON_GIL=0``.
