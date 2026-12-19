@@ -1839,11 +1839,12 @@ jobs:
           # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
           # blocks (all or none, in scope, a block missing its end is malformed), sandboxes (a shared clone whose
           # push URL alone is DISABLED), the context pack (hazards verbatim within budget), a local attempt and the
-          # probe with a scripted model. The real diff-cover and bubblewrap tests skip here: this job installs
-          # neither. Phase O3: a full handoff passes the rubric's mechanical checks, each defect fails under its own
-          # rubric id, and row 1's real handoffs pass; a launch through the real scripts/wake_the_claude.bash (a stub
-          # claude) runs in a new worktree, and a follow-up resumes the same session there with only what changed;
-          # dispatch refuses a failing handoff, the cloud caps, a taken branch and a done task. Stdlib plus PyYAML.
+          # probe with a scripted model. Also: P6 fail-closed unless both code and a test change, and it restores a
+          # deleted or new file afterwards; P5 stops when the coverage command fails; a boolean timeout is rejected;
+          # two edits to one file compose; a version-1 database keeps its rows; an untriaged task, a pack error and
+          # a one-model probe are refused; a skip is not partway; the pack cache misses when the task or a file
+          # changes; a linked worktree or an escaping symlink is not a sandbox. The real diff-cover and bubblewrap
+          # tests skip here: this job installs neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
 
       - name: Run bash regression tests
