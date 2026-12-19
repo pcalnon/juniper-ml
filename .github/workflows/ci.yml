@@ -1860,6 +1860,14 @@ jobs:
           # include.path, commondir, a hard link, diff.external, textconv and an object fan-out symlink, skips
           # here: this job installs no bwrap. Stdlib only; git.
           python3 -m unittest -v tests/test_orchestrator_git_containment.py
+          # tests/test_orchestrator_bounds.py: bounds of util/orchestrator/ the suite above leaves open, each failing
+          # under a one-line change that suite passes. The context pack's 6000-byte whole-file cutoff (bytes, not
+          # characters), excerpt ranking, memory fit, optional conventions and budget-keyed cache; P3 without
+          # deleted paths, with closing markers; a gate log's last 4000 characters; the gate spec checked before
+          # any attempt row; refusal by the newest triage; an errored model counted by the probe; the output-cap
+          # flag; sandbox names; sandbox.run's bubblewrap command, captured so this job checks it without
+          # bubblewrap; ./ prefixes, numeric slugs and boolean raise scores. Stdlib plus PyYAML.
+          python3 -m unittest -v tests/test_orchestrator_bounds.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
