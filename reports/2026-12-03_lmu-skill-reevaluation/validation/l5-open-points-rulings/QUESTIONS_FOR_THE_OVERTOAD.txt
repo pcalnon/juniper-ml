@@ -1,0 +1,587 @@
+QUESTIONS FOR THE OVERTOAD -- line L5's open points, after the rulings of 2026-12-13 (lane L5P, session 10, 2026-12-13)
+Prepared by lane L5P for lane L5PQ's check and then for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 837bb5de...), the plan v0.11 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md,
+sha256 fe7ab9bf...) where v1.5 does not depart from it, the L2 note v0.7
+(notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md: its D4 rulings, and P1 and P2
+of 2026-12-05), and the Overtoad's rulings of 2026-12-13 on lane L5D's questions
+(reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/ANSWERS.txt, the candidate texts in
+QUESTIONS_FOR_THE_OVERTOAD.txt there). The draft these questions belong to: line L5's pre-registration v0.2
+(tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md, sha256 f722a049...), whose 31 open points are listed in
+OPEN_POINTS.txt beside it. Of those, 16 are settled from the documents and 15 are choices the documents leave to the Overtoad, as lane L5PQ
+checked and corrected lane L5P's classes (tmp/reeval/l5/points_check/findings.txt; POINTS.txt beside this file gives
+lane L5P's evidence). The settled texts are tmp/reeval/l5/points_check/v0_3_fixes_checked.json, which patches v0.2
+into v0_2_plus_settled_checked.md beside it; each "Text:" below is written against that file: a text that changes
+a sentence quotes it, and each quoted sentence occurs once there. The questions are L5P-Q1 to L5P-Q4 and L5P-Q6 to
+L5P-Q19: fifteen settle open points (lane L5PQ added L5P-Q14 from open point P20, L5P-Q15 from P22 and L5P-Q17 from
+P11's last sentence), three settle choices that are no open point (L5P-Q16, L5P-Q18 and L5P-Q19, drafted by lane
+L5PQ), and L5P-Q5 is not asked (lane L5U's count V0 is 0, so open point P19 is moot).
+
+Timing: every question below is put to the Overtoad before any SESOI or PES value is computed, and each can be answered
+without any value in view. None reads an L5 result (no L5 run exists). Each is post hoc only relative to results
+already read, which its label names (PR-0.5's label applies to those).
+Labels: these are L5P-Q1 to L5P-Q19 (L5P-Q5 not asked), cited outside this file as "L5P-Qn of <RULINGS-TIME>" (the answer's time, which
+the orchestrator fills), a ruled text carrying "(the Overtoad's ruling L5P-Qn of <RULINGS-TIME>, before any value:
+L5-0.4)". They are neither lane L5D's L5D-Qn, nor the plan's Part 13 questions Q1 to Q7, nor any earlier ruling's
+labels. Order: the questions the values lane needs come first (L5P-Q1 to L5P-Q4), then the rest; DIALOG_checked.txt
+(lane L5PQ's, beside this file's patched copy) gives the asking order.
+
+=====================================================================================================================
+THE VALUES (no value is computed before these are ruled)
+=====================================================================================================================
+
+L5P-Q1. Which 200 draws of a signal structure U1's sign-change rate p_h averages over [asked before any value is
+computed; post hoc relative to nothing read]
+Settles: open point P5.
+Question: U1's smallest effect of interest at horizon h depends on p_h, how often the injected signal's summed sign
+changes between consecutive h-blocks, which ruling L5D-Q23 averages "over the structure's 200 draws at that
+configuration and dataset". The draft's seed rule (L5-1.10 (b), proposed) gives each injected level of T1.2 its own
+200 draws, so a structure has 200 draws per level, not one set. Which draws does p_h average over?
+What it moves: L5-2.2 (a)'s p_h (ruling L5D-Q23's text) and, under B, L5-1.10 (b)'s seed key; through p_h, every
+SESOI_U1,h of a structure, SESOI_U5,h where U1's is the smaller, and T1.2's value levels (VALUES_SPEC V3, V4, V6, V13).
+The sign of a summed signal does not change with the level's scale, so the candidates differ only in which directions
+are drawn: in the Monte Carlo noise of p_h, and in whether T1.2's levels share their draws.
+Candidates:
+ A (recommended) A reserved set: per (configuration, dataset, structure), 200 draws of the structure keyed by
+   L5-1.10 (b) with a level index no T1.2 level uses, read only for p_h; every injected level keeps its own
+   independent draws. Why: p_h is then fixed with the structure before any result and before any level is drawn
+   (PR-2.1), and T1.2's levels stay independent of one another, as L5-4.8's interval treats them (each level's
+   repetitions resampled independently: ruling L5D-Q14). Text: L5-2.2 (a): replace "averaged over the structure's 200
+   draws at that configuration and dataset (L5-4.4)" by "averaged over 200 draws of the structure at that
+   configuration and dataset reserved for p_h (L5-4.4's draw, keyed by L5-1.10 (b) with a reserved level index, one
+   past the largest any T1.2 level uses, so that no injected level's draws enter p_h) (the Overtoad's ruling L5P-Q1 of <RULINGS-TIME>, before
+   any value: L5-0.4)".
+ B Common draws: the level index is left out of the key of an injected signal's draw, so repetition r injects the
+   same draw, scaled, at every level, and p_h averages over those 200 draws. Why not first: its gain is that p_h is
+   measured on exactly the draws T1.2 injects, but every level then shares its repetitions' directions, so the
+   levels' outcomes are dependent, which L5-4.8's ruled interval (each level resampled independently) does not model
+   and its coverage check on synthetic power curves would not see. Text: L5-1.10 (b): replace "k the tuple (block,
+   configuration index, dataset index, structure index, arm index, level index, repetition)" by "k the tuple (block,
+   configuration index, dataset index, structure index, arm index, level index, repetition), the level index left out
+   of the key of an injected signal's draw, so that repetition r injects the same draw, scaled, at every level (the
+   Overtoad's ruling L5P-Q1 of <RULINGS-TIME>, before any value: L5-0.4)"; and L5-2.2 (a): replace "averaged over the
+   structure's 200 draws at that configuration and dataset (L5-4.4)" by "averaged over the structure's 200 draws at
+   that configuration and dataset, which every level shares (L5-1.10 (b), L5-4.4)".
+ C One named level's draws: p_h averages over the 200 draws T1.2 injects at the base grid's first non-zero level, R2
+   0.0005, at that configuration and dataset, every level keeping its own draws. Why not first: it measures p_h on
+   draws T1.2 injects and keeps the levels independent, but singles out one level's draws for a property of the
+   structure as a whole, a choice no document anchors (open point P5 named it). Text: L5-2.2 (a): replace "averaged
+   over the structure's 200 draws at that configuration and dataset (L5-4.4)" by "averaged over the 200 draws T1.2
+   injects at the base grid's first non-zero level, R2 0.0005, at that configuration and dataset (L5-4.3, L5-4.4;
+   every level keeping its own draws: L5-1.10 (b)) (the Overtoad's ruling L5P-Q1 of <RULINGS-TIME>, before any
+   value: L5-0.4)".
+
+L5P-Q2. The pooled design's look-back [asked before any value is computed; post hoc relative to the study's results,
+which every line has read, as ruling L5D-Q3 was]
+Settles: open point P7 (and so the look-back at which route (ii) replicates a pooled claim: open point P30).
+Question: The pooled design pools the 2015-2022 datasets of megacap5, sector5, C1 and C2 (20 tickers), each archived at
+look-backs 32 and 64, and no document names its look-back. Is it built at both look-backs (two pooled datasets), or at
+one, and if so which?
+What it moves: L5-7.9 (a); every pooled-design value (m_h, p_h, SESOI_U1,h, SESOI_U5,h, NF_h and q: VALUES_SPEC V2 to
+V6, V10, V11 and V13, whose counts carry P_L = 1 or 2); the pooled cells of T1.2's blocks P and G; U1's family for each
+pooled configuration (8 or 16 members: ruling L5D-Q3); route (ii)'s look-back (PR-3.9: "at the same look-back").
+Cost against the cap (ruling L5D-Q21: 763 CPU hours plus each unmeasured item's probe projection; no value in view):
+BUDGET.md counted one pooled dataset (its blocks P and G), so B and C add nothing to its count, and A adds the pooled
+design's cells of P and G once more, about 87 CPU hours at BUDGET.md's rates (about 93 at v0.2's seven value levels:
+lane L5U's recount, tmp/reeval/l5/unverified/FINDINGS.txt, U1, item C1). On v0.2's definite inputs BUDGET.md's
+measured items come to about 712 CPU hours (the same recount), so A takes them to about 799 to 805, past 763: if the
+timing probes confirm BUDGET.md's rates, L5-10.5 cuts block G (horizons 2 to 63, about 140 CPU hours) first, before
+any of its results is read. B or C leaves them about 51 CPU hours under 763, before the runs BUDGET.md omits
+(L5P-Q19: about 64 to 69 CPU hours, which counted against 763 would pass it under any candidate).
+Candidates:
+ A (recommended) Both look-backs: two pooled datasets, each with its own values, floors and claims, U1's family for
+   each pooled configuration holding sixteen members, as ruling L5D-Q3 holds U1's claims at both look-backs. Why:
+   declaring one look-back would be a choice no document anchors, made after the study's results were read, the reason
+   ruling L5D-Q3 adopted for U1. Its cost: the pooled cells of blocks P and G twice, about 87 to 93 CPU hours more (above). Text: L5-7.9 (a): replace "four
+   times a five-ticker pool's rows;" by "four times a five-ticker pool's rows, at each of the two look-backs, 32 and
+   64: two pooled datasets, each with its own values (Part 2), floors and claims, both entering U1's family for each
+   pooled configuration (L5-7.8) (the Overtoad's ruling L5P-Q2 of <RULINGS-TIME>, before any value: L5-0.4);".
+ B Look-back 64 alone: one pooled dataset at 64, as BUDGET.md counted it; pooled claims at 64 only, U1's pooled
+   families of eight members. Why not first: 64 is the arc's habit (line L2's block counts, lane D-B's probe, C5 (ii)
+   by ruling L5D-Q20), not a document's rule for this design, so it is a look-back this file would choose after the
+   study's results were read. Text: L5-7.9 (a): replace "four times a five-ticker pool's rows;" by "four times a
+   five-ticker pool's rows, at look-back 64 (one pooled dataset; look-back 32 is not pooled) (the Overtoad's ruling
+   L5P-Q2 of <RULINGS-TIME>, before any value: L5-0.4);".
+ C Look-back 32 alone: one pooled dataset at 32 (about 30 more eval dates per ticker than at 64: PR-1.2a). Why not
+   first: as B, a look-back this file would choose. Text: L5-7.9 (a): replace "four times a five-ticker pool's rows;"
+   by "four times a five-ticker pool's rows, at look-back 32 (one pooled dataset; look-back 64 is not pooled) (the
+   Overtoad's ruling L5P-Q2 of <RULINGS-TIME>, before any value: L5-0.4);".
+
+L5P-Q3. The unit of U1's mean absolute deviation m_h at horizons 2 to 63 [asked before any value is computed; post hoc
+relative to nothing read]
+Settles: open point P14.
+Question: U1's smallest effect of interest uses m_h, "the mean absolute deviation of y_h from the mean U1's metric
+demeans by ..., over the scored blocks' eval rows" (PR-2.1). At horizons 2 to 63, is m_h averaged over one value per
+scored h-block (each block's return, demeaned as U1's metric demeans it), or over y_h at every eval row inside the
+scored blocks?
+What it moves: L5-2.2 (a)'s m_h, and through it SESOI_U1,h (as 1/m_h^2), SESOI_U5,h where U1's is the smaller (from
+h 2 in PR-1.3's illustration), SESOI_U1,h at p_h = 1/2 for E4, and T1.2's value levels at h 2 to 63 (VALUES_SPEC V2,
+V4, V5, V6, V13). At h 1 the two coincide; both estimate the same expectation and differ in noise and in which returns
+they average.
+Candidates:
+ A (recommended) One value per scored block: the block's return y_h at its first row, demeaned as U1's metric demeans
+   it, averaged over the scored blocks pooled over tickers. Why: it is the quantity PR-2.1's derivation prices ("a
+   long/short rule on the forecast's sign earns exactly rho m_h per block") and the only y_h U1's metric demeans
+   (PR-1.3: "Each h-block's return is demeaned by the mean of the same ticker's later h-blocks in its fold"). Text:
+   L5-2.2 (a): replace "over the scored blocks' eval rows, pooled over the dataset's tickers (PR-2.1)." by "one value
+   per scored block, the block's return y_h at its first row demeaned as U1's metric demeans it, averaged over the
+   scored blocks pooled over the dataset's tickers (PR-2.1; at h 1 every scored eval row is a block) (the Overtoad's
+   ruling L5P-Q3 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Every eval row inside the scored blocks: y_h at each eval row of a scored block, demeaned by that block's mean of
+   the later blocks, averaged over all those rows. Why not first: it reads PR-2.1's words "over the scored blocks' eval
+   rows" most literally and is less noisy, but it averages overlapping h-session returns that no U1 position is held
+   over. Text: L5-2.2 (a): replace "over the scored blocks' eval rows, pooled over the dataset's tickers (PR-2.1)." by
+   "over every eval row of the scored blocks (y_h at each, demeaned by its block's mean of the later blocks), pooled
+   over the dataset's tickers (PR-2.1) (the Overtoad's ruling L5P-Q3 of <RULINGS-TIME>, before any value: L5-0.4)."
+
+L5P-Q4. The short-term reversal predictor's look-back [asked before any value is computed; post hoc relative to the
+study's results (its reversal sign on D) and line L1's retrieval record]
+Settles: open point P17.
+Question: One of T3.1's standard return predictors is short-term reversal: the slope on a trailing k-session return.
+Is k 5 sessions (Lehmann 1990's weekly reversal) or 21 sessions (Jegadeesh 1990's monthly reversal)?
+What it moves: L5-7.1 (iii); that predictor's U2 verdicts and its part in E5's share; its T1.2 cells, whose own
+in-span structure is a direction of its own feature, and so their p_h, SESOI_U1,h and value levels (VALUES_SPEC V3,
+V4, V6, V13). The plan's T3.3 row names both published settings; either window is distinct from predictor (ii)'s one-session lag
+and lies inside predictor (iv)'s lags 1 to 21.
+Candidates:
+ A (recommended) 5 sessions, as drafted. Why: the weekly setting of Lehmann (1990), the reversal source line L1
+   retrieved and cataloged (Jegadeesh 1990 "was sought and is not retrievable without a login": the L1 note). Text: L5-7.1: replace "(iii) short-term reversal: the OLS slope on
+   the trailing 5-session return (proposed: Lehmann's weekly horizon, distinct from (ii)'s one session);" by "(iii)
+   short-term reversal: the OLS slope on the trailing 5-session return (Lehmann's weekly horizon, distinct from (ii)'s
+   one session) (the Overtoad's ruling L5P-Q4 of <RULINGS-TIME>, before any value: L5-0.4);".
+ B 21 sessions. Why not first: the monthly setting's source, Jegadeesh (1990), was never retrieved. Text: L5-7.1: replace the same sentence by "(iii) short-term reversal: the OLS slope
+   on the trailing 21-session return (Jegadeesh's monthly horizon) (the Overtoad's ruling L5P-Q4 of <RULINGS-TIME>,
+   before any value: L5-0.4);".
+
+L5P-Q5. NOT ASKED (lane L5PQ's check). It was to settle open point P19 only if lane L5U's count V0 were above 0, and
+V0 is 0 with no edge case (tmp/reeval/l5/unverified/V0.json: two passes; lane L5PQ's third,
+tmp/reeval/l5/points_check/v0_p15_third_pass.out), so open point P19 is moot under the catalog as confirmed at
+2026-12-12T04:26:35Z and v0.3 records the count (fix P19 of tmp/reeval/l5/points_check/v0_3_fixes_checked.json).
+
+=====================================================================================================================
+TESTS, ROUTES AND CHECKS (no value depends on these)
+=====================================================================================================================
+
+L5P-Q6. What the bootstrap of U1's standard-error ratio test resamples [asked before any value is computed; post hoc
+relative to line L2's size checks (its measured ratio, 1.02 to 1.73)]
+Settles: open point P1 (its sub-items (b) and (c); its direction, unit and calibration follow: fix P01-a).
+Question: Ruling L5D-Q6 tests the ratio of the amended U1 statistic's standard error to v1.0's against 1 (one-sided,
+alpha 0.05, stationary bootstrap) at every horizon, deciding nothing, its alternative the ratio above 1 (fix P01-a).
+What does the stationary bootstrap resample, and what statistic does it test?
+What it moves: L5-1.5 (b); the display beside U1's verdicts. No verdict and no value.
+Candidates:
+ A (recommended) The returns, positions held: per configuration, dataset, look-back and h, each fold's daily returns
+   are resampled within the fold by a stationary bootstrap with PR-3.1's block-length rule (b = max(2h, 15, b_PW), b_PW
+   on the book's per-date return series) and B = 2,000 at b and at 2b, the positions held as made; both statistics'
+   standard errors are recomputed on each resample, and the ratio is above 1 where the 5% quantile of the resampled
+   ratios exceeds 1 at both b and 2b. Why: it measures the two statistics' noise given the verdict's own positions,
+   reading PR-1.3's "on the same positions" as positions held fixed, with PR-3.1's block-length rule and resample count,
+   and needs no refit; it is not PR-3.1's bootstrap itself, which resamples dates with every row's forecast (B). Text:
+   L5-1.5 (b), after "does not apply to it (open point P1).": "The test resamples each fold's daily returns within the
+   fold by a stationary bootstrap with PR-3.1's block-length rule (b = max(2h, 15, b_PW), b_PW on the book's per-date
+   return series) and B = 2,000 at b and at 2b, the positions held as made, recomputes both statistics' standard errors
+   on each resample, and finds the ratio above 1 where the 5% quantile of the resampled ratios exceeds 1 at both b and
+   2b (the Overtoad's ruling L5P-Q6 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Rows with their positions: each fold's rows, each row's position with its return, resampled within the fold by
+   PR-3.1's stationary bootstrap (the same b, 2b and B = 2,000), both statistics and their standard errors recomputed
+   on each resample, the ratio above 1 where the 5% quantile of the resampled ratios exceeds 1 at both b and 2b. Why
+   not first: it is PR-3.1's own construction (dates resampled with each row's forecast), kept within each fold as U1's
+   statistic is defined, but the positions' own variation then enters the ratio's spread, which PR-1.3 states "on the
+   same positions". Text: L5-1.5 (b), after "does not apply to it (open point P1).": "The test resamples each fold's
+   rows, each row's position with its return, within the fold by PR-3.1's stationary bootstrap (b = max(2h, 15, b_PW),
+   b_PW on the book's per-date return series; B = 2,000 at b and at 2b), recomputes both statistics' standard errors
+   on each resample, and finds the ratio above 1 where the 5% quantile of the resampled ratios exceeds 1 at both b and
+   2b (the Overtoad's ruling L5P-Q6 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C T1.2's null arm: the ratio on each of the null arm's 200 repetitions on that configuration and dataset (returns
+   bootstrapped within folds, the model re-fitted: L5-4.5), above 1 where its 5% quantile over the repetitions exceeds
+   1. Why not first: it is how line L2 measured the ratio (per repetition, on synthetic no-skill paths), but the
+   positions are a re-fitted no-skill model's, not the verdict's, there are 200 repetitions, and there is none at h > 1
+   if block G is cut. Text: L5-1.5 (b), after "does not apply to it (open point P1).": "The ratio is computed on each
+   repetition of T1.2's null arm on that configuration and dataset (L5-4.5, L5-4.6 (g)), and is above 1 where its 5%
+   quantile over the repetitions exceeds 1 (the Overtoad's ruling L5P-Q6 of <RULINGS-TIME>, before any value:
+   L5-0.4)."
+
+L5P-Q7. When non-stationarity's presence (E7) is REFUTED across the confirmation sets [asked before any value is
+computed; post hoc relative to line L2's size checks (its Table 9) and the plan's design-review probe of Q's power]
+Settles: open point P2 ("at one look-back" follows the study's replication rule: both candidates carry it).
+Question: Ruling L5D-Q11 makes E7's presence SUPPORTED when Cochran's Q rejects on at least two of C1 to C3 at one
+look-back; on one dataset Q's verdict is REFUTED where it does not reject with power of at least 0.8 against the drift,
+and NOT MEASURABLE where that power is below 0.8. When is E7's presence REFUTED across the confirmation sets, and when
+NOT MEASURABLE?
+What it moves: L5-9.5 (a); E7's presence verdict.
+Candidates:
+ A (recommended) The replication rule mirrored: REFUTED when SUPPORTED holds at neither look-back and at least two of
+   C1 to C3 are REFUTED at one look-back (C3 counting only where both its universes are REFUTED: PR-3.9); NOT MEASURABLE
+   otherwise; each dataset's verdict reported. Why: it reads absence on the same unit and count as presence, the
+   study's replication rule (two of C1 to C3 at one look-back: its A.6). Text: L5-9.5 (a), after "NOT MEASURABLE when
+   that power is below 0.8.": "Across the confirmation sets: SUPPORTED when Q rejects on at least two of C1 to C3 at
+   one look-back (C3 counting only where both its universes reject: PR-3.9); REFUTED when that holds at neither
+   look-back and at least two of C1 to C3 are REFUTED at one look-back (C3 likewise); NOT MEASURABLE otherwise; each
+   dataset's verdict is reported beside (the Overtoad's ruling L5P-Q7 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Every set: REFUTED only when every confirmation set (C1, C2 and both C3 universes) is REFUTED at both look-backs;
+   NOT MEASURABLE otherwise. Why not first: one set without the power anywhere leaves E7 NOT MEASURABLE, so a
+   refutation needs every set powered at both look-backs, which may be out of reach: the plan's design-review
+   probe found Q's power 0.53 against that drift on one ticker's eval blocks (a five-ticker set's coefficients rest on
+   five times the rows; their power is unmeasured). Text: L5-9.5 (a), after the same sentence: "Across the confirmation sets:
+   SUPPORTED when Q rejects on at least two of C1 to C3 at one look-back (C3 counting only where both its universes
+   reject: PR-3.9); REFUTED when every confirmation set, C1, C2 and both C3 universes, is REFUTED at both look-backs;
+   NOT MEASURABLE otherwise; each dataset's verdict is reported beside (the Overtoad's ruling L5P-Q7 of
+   <RULINGS-TIME>, before any value: L5-0.4)."
+
+L5P-Q8. The level at which a known-outcome check's cell FAILs [asked before any value is computed; post hoc relative
+to nothing read]
+Settles: open point P16.
+Question: A known-outcome check that FAILs supports an implementation defect (E1), and the delay-reconstruction check
+alone has 80 cells (T1.3 has 408, its 24 settings x 17 cells; T1.4, its matched rows). At what level is a cell's FAIL declared?
+What it moves: L5-8.6; E1's presence through PR-6.4; which cells U4's report lists as failed.
+Candidates:
+ A (recommended) Holm over each benchmark's cells, one-sided. Why: Part 9 of the Phase-1 file asks of L5 "the
+   multiplicity control across the primary comparisons (Holm)"; Holm's first step is Bonferroni's, so whether any cell
+   FAILs, which is what E1's presence reads, is the same as under the draft, and Holm then names more of the failing
+   cells. Text: L5-8.6: replace "so a FAIL is declared only at Bonferroni's level over the cells of its benchmark" by
+   "so a FAIL is declared only at Holm's level over the cells of its benchmark (Part 9 of the Phase-1 file; Holm's
+   first step is Bonferroni's)", and "one-sided (proposed: without it, 80 cells at 5% would declare a FAIL by chance
+   alone where the true ratio sits at the factor)." by "one-sided: without it, 80 cells at 5% would declare a FAIL by
+   chance alone where the true ratio sits at the factor (the Overtoad's ruling L5P-Q8 of <RULINGS-TIME>, before any
+   value: L5-0.4)."
+ B Bonferroni over each benchmark's cells, as drafted. Why not first: Part 9 names Holm; Bonferroni declares the first
+   FAIL alike and fewer after it. Text: L5-8.6: replace "one-sided (proposed: without it, 80 cells at 5% would declare
+   a FAIL by chance alone where the true ratio sits at the factor)." by "one-sided: without it, 80 cells at 5% would
+   declare a FAIL by chance alone where the true ratio sits at the factor (the Overtoad's ruling L5P-Q8 of
+   <RULINGS-TIME>, before any value: L5-0.4)."
+ C Each cell at one-sided alpha 0.05, unadjusted, PR-6.4's "one of L5's regression checks ... fails its
+   pre-registered tolerance" read per cell. Why not first: with 80 cells at 5%, a FAIL would be declared by chance
+   alone where the true ratio sits at the factor, supporting E1 on noise. Text: L5-8.6: replace "so a FAIL is declared
+   only at Bonferroni's level over the cells of its benchmark" by "so a FAIL is declared at one-sided alpha 0.05 in each
+   cell of its benchmark, unadjusted", and "one-sided (proposed: without it, 80 cells at 5% would declare a FAIL by
+   chance alone where the true ratio sits at the factor)." by "(the Overtoad's ruling L5P-Q8 of <RULINGS-TIME>, before
+   any value: L5-0.4)."
+
+L5P-Q9. Which LMU input set's configurations receive U3's risk-forecast verdicts in T3.2 [asked before any value is
+computed; post hoc relative to the study's results (its positive control, F.1 and F.2)]
+Settles: open point P18 (a configuration that gets a U3 verdict takes its own family by ruling L5D-Q22).
+Question: T3.2 sets the LMU's volatility forecasts (d 4, 8 and 16, both alignments) against HAR and GARCH(1,1) for U3's
+verdicts, on two input sets: absolute returns (HAR's information set) and the study's positive-control inputs,
+ret_range. Which input set's configurations get U3 verdicts?
+What it moves: L5-7.2, L5-7.6; U3's families (one per configuration: ruling L5D-Q22) and the number of configurations
+claimed, reported beside each claim.
+Candidates:
+ A (recommended) Both: every configuration of either input set gets its U3 verdict in its own Holm family (ruling
+   L5D-Q22), the number of configurations claimed (twelve) reported beside each claim; the 2 x 2's contrasts (O3's
+   cost, the basis's resolution) stay on absret. Why: no document makes one input set U3's, and with one family per
+   configuration a second set costs the first nothing. Text: L5-7.2: replace "(theta auto; `absret` inputs, HAR's
+   information set, with the study's positive-control inputs `ret_range` beside: proposed; linear readout with ridge by
+   GCV)" by "(theta auto; `absret` inputs, HAR's information set, and the study's positive-control inputs `ret_range`,
+   each configuration of either set with its U3 verdict in its own family (L5-8.2), the 2 x 2's contrasts read on
+   `absret`; linear readout with ridge by GCV) (the Overtoad's ruling L5P-Q9 of <RULINGS-TIME>, before any value:
+   L5-0.4)".
+ B absret alone, ret_range beside, as drafted. Why not first: it decides U3 on the input set chosen for the 2 x 2's
+   information contrasts rather than for the use case, and the study's own volatility configuration gets no verdict.
+   Text: L5-7.2: replace the same parenthesis by "(theta auto; `absret` inputs, HAR's information set, deciding U3,
+   with the study's positive-control inputs `ret_range` reported beside without a verdict; linear readout with ridge
+   by GCV) (the Overtoad's ruling L5P-Q9 of <RULINGS-TIME>, before any value: L5-0.4)".
+ C ret_range alone, absret beside. Why not first: the configurations at equal information with HAR, which the 2 x 2's
+   contrasts read, get no verdict. Text: L5-7.2: replace the same parenthesis by "(theta auto; the study's
+   positive-control inputs `ret_range` deciding U3, with `absret` inputs, HAR's information set, reported beside
+   without a verdict and read in the 2 x 2's contrasts; linear readout with ridge by GCV) (the Overtoad's ruling
+   L5P-Q9 of <RULINGS-TIME>, before any value: L5-0.4)".
+
+L5P-Q10. The coverage check of the detection-floor intervals: what passes, and what follows a failure [asked before any
+value is computed; post hoc relative to the study's oracle figures (its F.1 and I.1, as PR-1.3's
+rationale records them), which candidate A's synthetic curves use; the check runs before any T1.2 result]
+Settles: open point P24 (its pass criterion and the consequence of a failure; the one-sided level and the floors'
+coverage follow: fix P24-a).
+Question: Before any detection-floor result is read, the bootstrap interval of a floor, of the evaluation-power
+comparison (E4) and of the estimation-variance ratio (E6), each arm's repetitions resampled independently (ruling
+L5D-Q14), is checked on synthetic power curves with true ratios 2 and 1.25. What passes the check, and what follows if
+it fails?
+What it moves: L5-4.8, L5-9.4 (a), L5-9.6 (a); E4's presence and E6's verdicts.
+Candidates:
+ A (recommended) Pass: over 1,000 synthetic replications at each true ratio (curves of T1.2's form: a probit in
+   sqrt(R2) at T1.2's levels with 200 repetitions per level, the shrunk oracle's 80% point at the study's recorded
+   one-ticker and five-ticker values, about 0.006 (one ticker) and 0.0013 (the low end of a five-ticker pool's 0.0013 to 0.006): PR-1.3's rationale), each one-sided 95% bound covers its
+   true value at a rate within three Monte Carlo standard errors of 0.95 (L5-1.7's criterion). Failure: the paired
+   resampling (ruling L5D-Q14's other candidate) is checked the same way, still before any T1.2 result, and used if it
+   passes, a logged deviation; if neither passes, the verdicts read the ruled interval with its measured coverage
+   beside, named coverage-distorted where S cites them. Why: it reads no result, and mirrors the ruled fallbacks
+   (ruling L5D-Q5: other routes tried in a fixed order; ruling L5D-Q8: a failed bootstrap kept with its measured size
+   shown). Text: L5-4.8, after "A floor whose 80% point lies above the top level run is censored (PR-3.6).": "The
+   coverage check passes when, over 1,000 synthetic replications at each true ratio (power curves of T1.2's form, a
+   probit in sqrt(R2) at T1.2's levels with 200 repetitions per level, the shrunk oracle's 80% point at about 0.006 and
+   at 0.0013, the study's one-ticker figure and the low end of its five-ticker range: PR-1.3's rationale), each one-sided 95% bound covers
+   its true value at a rate within three Monte Carlo standard errors of 0.95 (L5-1.7's criterion); if it fails, the
+   paired resampling of the two arms is checked the same way before any T1.2 result is read and used if it passes, a
+   logged deviation (L5-0.4); if neither passes, every verdict that reads the interval reads the ruled one with its
+   measured coverage beside it and is named coverage-distorted where S cites it (the Overtoad's ruling L5P-Q10 of
+   <RULINGS-TIME>, before any value: L5-0.4)."
+ B The same pass criterion; on a failure the ruled interval is kept, and every verdict that reads it carries its
+   measured coverage beside. Why not first: it keeps a method the check has shown wrong where an alternative might pass
+   before any result is read. Text: as A, the clause from "if it fails" replaced by "if it fails, the ruled interval is
+   kept and every verdict that reads it carries its measured coverage beside it and is named coverage-distorted where
+   S cites it (the Overtoad's ruling L5P-Q10 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C The same pass criterion; on a failure E4's presence and E6's verdicts are withheld until the failure is explained
+   in the deviation log, as L5-9.11 treats a failed negative control, known outcome or duplication. Why not first: it
+   withholds verdicts that a passing alternative or a measured coverage could still report. Text: as A, the clause
+   from "if it fails" replaced by "if it fails, E4's presence and E6's verdicts are withheld until the failure is
+   explained in the deviation log (L5-9.11) (the Overtoad's ruling L5P-Q10 of <RULINGS-TIME>, before any value:
+   L5-0.4)."
+
+L5P-Q11. The critical values at lags 7 and 15 in the one-day lag set [asked before any value is computed; post hoc
+relative to line L2's size checks (its Table 2)]
+Settles: open point P25 (its critical values; the composite rule's calibration follows: fix P25-a).
+Question: At one day, L5's other per-date tests (the reversal and reframed-target tests) take the most conservative of
+Bartlett weights at 2 lags with fixed-b critical values, at lag 7 and at lag 15 (ruling L5D-Q15). Do lags 7 and 15
+take fixed-b critical values too, or the standard normal's?
+What it moves: L5-1.5 (e); T3.3's and T3.5's verdicts at h 1 (L5-7.3, L5-7.5). The rule rejects only where all three
+lags reject, so its size is at most the lag-2 route's under either candidate; the candidates move which lag binds.
+Candidates:
+ A (recommended) Fixed-b at every lag of the set, b = (L + 1)/T, from Kiefer and Vogelsang's Table I or line L2's
+   simulated table at T 1,280 (the L2 note's D4.2). Why: the routes the D4 rulings name for a verdict read Bartlett
+   weights with fixed-b critical values (D4-R2), and with the normal's line L2 measured lags 7 and 15 at 0.064 and
+   0.069 at one day (Table 2 of size_tables.md), above DR-1's SIZE-OK bound, though the L2 note calls them near
+   nominal. Text: L5-1.5 (e): replace "Bartlett weights at the lag set {2 with fixed-b critical values (D4-R2's h-1
+   route), 7 (the harness's), 15 (PR-3.9's)}" by "Bartlett weights with fixed-b critical values at the lag set {2
+   (D4-R2's h-1 route), 7 (the harness's), 15 (PR-3.9's)}, each at b = (L + 1)/T (the L2 note's D4.2) (the Overtoad's
+   ruling L5P-Q11 of <RULINGS-TIME>, before any value: L5-0.4)".
+ B The standard normal's 1.645 at lags 7 and 15 (L5-1.6's alpha 0.05 one-sided), fixed-b at lag 2 alone. Why not
+   first: those two lags alone were above DR-1's SIZE-OK bound at one day on line L2's designs (0.064 and 0.069),
+   though under the most-conservative rule they bind only where lag 2 also rejects; it does not continue the study,
+   which read these lags against A.6's 2.0, not 1.645 (C). Text: L5-1.5 (e): replace the same phrase by "Bartlett
+   weights at the lag set {2 with fixed-b critical values (D4-R2's h-1 route), 7 (the harness's) and 15 (PR-3.9's)
+   with the standard normal's critical value} (the Overtoad's ruling L5P-Q11 of <RULINGS-TIME>, before any value:
+   L5-0.4)".
+ C A.6's threshold 2.0 at lags 7 and 15, as the study's harness and PR-3.9 read them, fixed-b at lag 2 alone. Why not
+   first: it reads those two lags at a nominal one-sided 0.023, not L5-1.6's alpha 0.05 (line L2 sized them at 0.033
+   and 0.035 at one day: Table 2), so the most-conservative rule is stricter than its lag-2 route asks. Text: L5-1.5
+   (e): replace the same phrase by "Bartlett weights at the lag set {2 with fixed-b critical values (D4-R2's h-1
+   route), 7 (the harness's) and 15 (PR-3.9's) read against A.6's threshold 2.0, as the study and PR-3.9 read them}
+   (the Overtoad's ruling L5P-Q11 of <RULINGS-TIME>, before any value: L5-0.4)".
+
+L5P-Q12. Which detection-floor blocks a configuration added by the re-selection joins [asked before any value is
+computed; post hoc relative to line LD's rulings and its result review's bounded re-run]
+Settles: open point P28 (which blocks; its Holm families, its CPU and the re-selection's place follow: fix P28-a and
+the text both candidates share).
+Question: If line LD's re-selection of the study's configurations on corrected data ranks first a configuration L5
+does not already run, ruling L5D-Q2 adds it to the detection-floor runs and the factorial. Which detection-floor
+blocks does it join?
+What it moves: L5-4.2 (e), L5-4.7; its i.i.d., non-linear, O3 and representation arms and its verdicts at h > 1; its CPU
+against L5-10.5's cap. Both candidates give its claims their own Holm families (ruling L5D-Q22), count its runs against
+the ruled cap at its timing probe's projection, cut by its order, and run the re-selection before T1.2's blocks
+(fix P28-a). Cost (no value in view; lane L5PQ's arithmetic on BUDGET.md's rates and counts,
+tmp/reeval/l5/points_check/added_config_cost.out, to be replaced by the timing probes): an added RFF configuration on
+raw inputs, like row (a), costs about 181 CPU hours under A and about 76 under B, a linear one about 21 and 9; BUDGET.md
+counts neither, and lane L5U's recount puts the design's measured items at about 712 CPU hours against the cap's 763
+(L5P-Q2, L5P-Q19). Lane R's bounded re-run found D's order unchanged (row (a) ahead by 1.34e-5: the LD note).
+Candidates:
+ A (recommended) Every block the carried rows run in (A, B, C, D, E, F and G), as one more carried row. Why: the ruled
+   text adds it "to T1.2" without restriction, and PR-4.6 calls a re-selected row a carried row. Text: L5-4.2 (e),
+   after "this file (L5-0.4) (open point P13).": "It joins every block of L5-4.7 the carried rows run in (A, B, C, D,
+   E, F and G) as one more carried row (PR-4.6), its claims in their own Holm families (L5-8.2) and its runs counted
+   against L5-10.5's cap at its timing probe's projection, cut by its order (the Overtoad's ruling L5P-Q12 of
+   <RULINGS-TIME>, before any value: L5-0.4)."
+ B Blocks A, C and D only: the in-span floors its factorial cells' shares read (as-run columns, LD's ruled columns, and
+   d 32 on N3's reference memory: PR-3.2) and its verdicts at h 1; no other arm and no verdict at h > 1. Why not first:
+   it reads "added to T1.2" as only the floors the factorial needs, though the ruling's words carry no such limit.
+   Text: L5-4.2 (e), after "this file (L5-0.4) (open point P13).": "It joins blocks A, C and D of L5-4.7 only, the
+   floors its factorial cells' shares read (PR-3.2) and its verdicts at h 1, its claims in their own Holm families
+   (L5-8.2) and its runs counted against L5-10.5's cap at its timing probe's projection, cut by its order (the
+   Overtoad's ruling L5P-Q12 of <RULINGS-TIME>, before any value: L5-0.4)."
+
+L5P-Q13. How a pooled-design claim is replicated on the late confirmation rows [asked before any value is computed;
+post hoc relative to nothing read beyond the study's design (its A.4)]
+Settles: open point P30 (the fit; both universes and no floor there follow: fix P30-a; the look-back is L5P-Q2's).
+Question: A claim found on the pooled 20-ticker design is replicated on both 2019-2026 confirmation universes over
+their rows after 2023-12-27 (ruling L5D-Q19). Is the claim's configuration re-fitted on each universe by its own
+walk-forward folds, or is the pooled design's fitted model applied to those rows?
+What it moves: L5-7.9 (d); every claim on the pooled design (E4's share, and U1 and U2 there).
+Candidates:
+ A (recommended) Re-fitted on each universe: the configuration fitted on each C3 universe by the study's walk-forward
+   folds at the pooled design's look-back, the claim's test (U1's or U2's route at h) run on the eval rows dated after
+   2023-12-27 only. Why: it replicates a method on new data as every other claim is replicated (two of C1 to C3, each
+   set fitted on its own folds: the study's A.6; PR-1.3). Text: L5-7.9 (d), before "Route (i), the pooled design's
+   members' held-out": "The claim's configuration is re-fitted on each C3 universe by the study's walk-forward folds at
+   the pooled design's look-back, and the claim's test, U1's or U2's route at h (L5-1.5), is run on the eval rows dated
+   after 2023-12-27 only (the Overtoad's ruling L5P-Q13 of <RULINGS-TIME>, before any value: L5-0.4). "
+ B The pooled fit applied: the pooled design's last fold's fitted model scores the C3 universes' rows after 2023-12-27
+   once, and the claim's test runs on those forecasts. Why not first: it replicates one fit, two years past its
+   training data and on ten of the pooled design's own tickers, not the method, reading the rows as the undeclared
+   route (i) would have read held-out partitions. Text: L5-7.9 (d), before "Route (i), the pooled design's members'
+   held-out": "The pooled design's last fold's fitted model scores the C3 universes' rows after 2023-12-27 once, and
+   the claim's test, U1's or U2's route at h (L5-1.5), is run on those forecasts (the Overtoad's ruling L5P-Q13 of
+   <RULINGS-TIME>, before any value: L5-0.4). "
+ C One fit at the split: the configuration fitted once on each C3 universe's rows dated up to 2023-12-27, embargoed by
+   max(look-back, h) (PR-1.2e), at the pooled design's look-back, and the claim's test run once on the rows dated after
+   it. Why not first: it reads the late rows as one held-out partition, as the undeclared route (i) would have read its
+   partitions, rather than by the walk-forward folds on which every other claim is replicated. Text: L5-7.9 (d), before
+   "Route (i), the pooled design's members' held-out": "The claim's configuration is fitted once on each C3 universe's
+   rows dated up to 2023-12-27, embargoed by max(look-back, h) (PR-1.2e), at the pooled design's look-back, and the
+   claim's test, U1's or U2's route at h (L5-1.5), is run once on the rows dated after it (the Overtoad's ruling L5P-Q13
+   of <RULINGS-TIME>, before any value: L5-0.4). "
+
+=====================================================================================================================
+ADDED BY LANE L5PQ'S CHECK (tmp/reeval/l5/points_check/findings.txt): THREE OPEN POINTS LANE L5P SETTLED THAT A SECOND
+READING LEAVES OPEN (L5P-Q14, L5P-Q15, L5P-Q17), AND THREE CHOICES THAT ARE NO OPEN POINT (L5P-Q16, L5P-Q18, L5P-Q19).
+No value depends on any of these.
+=====================================================================================================================
+
+L5P-Q14. Whether a configuration the re-selection adds enters the factorial by this file or by a new version of the
+Phase-1 file [asked before any value is computed; post hoc relative to line LD's rulings and its result review's
+bounded re-run; it matters only if the re-selection adds a configuration]
+Settles: open point P20 (lane L5P classed it SETTLED; lane L5PQ's finding L5PQ-14 found a second tenable reading).
+Question: Ruling L5D-Q2's text adds a configuration that line LD's re-selection ranks first "to T1.2 and to the
+factorial's cells before any of their results is read, by this rule (PR-3.1 and PR-3.2 let this file add it)". The
+Phase-1 file fixes the factorial's cells (PR-0.1 (e), PR-7.2), and its PR-3.1 lets this file add "a cell where two or
+more corrections apply (for example an N8 cell at d 24 or d 32 whose columns LD also corrects)". Does that permission
+reach the added configuration's factorial cells, or do they need a new version of the Phase-1 file?
+What it moves: L5-4.2 (e); the added configuration's factorial cells and the shares they enter (E0, E1 and E3:
+PR-7.4); whether a new Phase-1 version is pushed before any factorial result is read. Its addition to T1.2 stands
+either way (PR-3.2: this file adds to T1.2 every configuration whose share is judged).
+Candidates:
+ A (recommended) A new version of the Phase-1 file, pushed before any factorial result is read. Why: the Phase-1 file
+   fixes the factorial's cells (PR-0.1 (e)) and PR-7.2 lists them; the cell PR-3.1's example lets this file add is a
+   recomputed cell of a configuration the study ran (N8's d 24 or d 32 cells whose columns LD corrects), not a
+   configuration no Phase-1 rule names; and a version removes the doubt at the cost of one push (PR-0.5). Text: L5-4.2
+   (e): replace "is added to T1.2 and to the factorial's cells before any of their results is read, by this rule
+   (PR-3.1 and PR-3.2 let this file add it)," by "is added to T1.2 and to the factorial's cells before any of their
+   results is read: to T1.2 by this rule (PR-3.2: this file adds to T1.2 every configuration whose share is judged),
+   and to the factorial's cells by a new version of the Phase-1 file, pushed before any factorial result is read,
+   since the Phase-1 file fixes those cells (PR-0.1 (e), PR-7.2) and PR-3.1's permission is read as reaching a
+   recomputed cell of a configuration the study ran, as its example is (PR-0.5; L5-0.2, L5-0.5) (the Overtoad's ruling
+   L5P-Q14 of <RULINGS-TIME>, before any value: L5-0.4),".
+ B PR-3.1's permission reaches it, as the ruled text says. Why not first: it reads each factorial cell of the added
+   configuration as "a cell where two or more corrections apply" (PR-7.1's DATA with its ALIGNMENT and INPUT levels,
+   and MEMORY at d 32), so that this file adds cells to a design the Phase-1 file fixes, with no new version of it.
+   Text: L5-4.2 (e): replace the same words by "is added to T1.2 and to the factorial's cells before any of their
+   results is read, by this rule (PR-3.2 for T1.2; PR-3.1 for the factorial, each of its factorial cells being a cell
+   where two or more of PR-7.1's corrections apply) (the Overtoad's ruling L5P-Q14 of <RULINGS-TIME>, before any value:
+   L5-0.4),".
+
+L5P-Q15. Whether "h 1 decides" binds non-stationarity's share (E7) as well as its presence [asked before any value is
+computed; post hoc relative to line L2's size checks (its Table 9)]
+Settles: open point P22, its sub-item (d) (lane L5P classed P22 FOLLOWS; its sub-items (b) and (c) follow: fixes P22-a
+and P22-b).
+Question: Ruling L5D-Q11 fixed E7's parameters as one set, among them "h 1 decides, h 2 to 63 reported beside" (the
+candidate's reason: "line L2 size-checked h 1 to 5 only", which concerns Cochran's Q) and the share's margin "m_u at
+SESOI_U2,h" (the dialog's option: "margin the research-claim margin at each horizon"). Does h 1 decide E7's share as
+well, or only its presence, the share being given at every horizon as every other share is?
+What it moves: L5-9.5 (b); E7's share verdicts at h 2 to 63 (L5-8.3's families; L5-9.1's per-horizon reading).
+Candidates:
+ A (recommended) Presence at h 1, the share at every h. Why: the ruled candidate's reason for "h 1 decides" is Q's size
+   check, which concerns presence; the share reads U2's threshold, which line L2 sized at every h and PR-1.3 runs over
+   the grid, its margin stated "at each horizon"; and every share verdict is given per horizon, shortest first (L5-9.1;
+   PR-2.4: share verdicts use SESOI_u,h). Text: L5-9.5 (b), after "INCONCLUSIVE when the floors lie below SESOI_u,h
+   and neither holds; NOT MEASURABLE otherwise.": "E7's presence is given at h 1, which decides it, and reported beside
+   at h 2 to 63; E7's share is given at every h of the grid, shortest first, each horizon's share alone in its family
+   (L5-8.3) (the Overtoad's ruling L5P-Q15 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Both at h 1, as lane L5P read the ruling. Why not first: the ruled list names "h 1 decides" among all seven
+   parameters, the share's margin included, but its stated reason concerns Q, and a share decided at one horizon
+   departs from the per-horizon reading every other share takes (L5-9.1). Text: L5-9.5 (b), after the same sentence:
+   "Both E7 verdicts are given at h 1, which decides them (ruling L5D-Q11's "h 1 decides" is one of E7's parameters,
+   the share's included), and at h 2 to 63 both are reported beside (the Overtoad's ruling L5P-Q15 of <RULINGS-TIME>,
+   before any value: L5-0.4)."
+
+L5P-Q16. T2.1's ten-seed cap against the Phase-1 file's seed rule [asked before any value is computed; post hoc
+relative to nothing read: no seed has run]
+Settles: lane L5P's flag B-1 (no open point; lane L5PQ's finding L5PQ-3).
+Question: Ruling L5D-Q21 stops the Mackey-Glass training seeds at 10, which v0.2 lists only as a departure from the
+plan (L5-0.6 (5)), yet the Phase-1 file itself ratifies T2.1's outcome "with as many seeds as a two-one-sided-tests
+power calculation needs (at least three)" (PR-3.8), a rule this file cannot change (L5-0.2, L5-0.5; PR-0.5). Where that
+calculation asks more than 10 seeds, what holds?
+What it moves: L5-6.1 (e), L5-6.3, L5-0.6 (5); E2's presence from T2.1 and, through L5-6.6, whether T2.2 runs. Under
+B, L5-0.6 (5) also names the Phase-1 departure; under C, its and L5-10.5's "T2.1's seeds stop at 10" are struck
+(consequential edits for the v0.3 editor).
+Candidates:
+ A (recommended) The cap cuts the comparison: T2.1 stops at 10 seeds and its comparison is reported as cut, its
+   ten-seed difference beside it, deciding nothing (a logged deviation), so E2's presence from T2.1 is INCONCLUSIVE and
+   L5-6.6's condition for T2.2 holds. Why: it keeps both the ruled cap and PR-3.8 (no T2.1 verdict is read at fewer
+   seeds than PR-3.8 asks), needs no new Phase-1 version, and reads a budget limit as L5-10.5 does, as a cut rather
+   than a smaller design. Text: L5-6.1 (e), after "(beyond them, departure L5-0.6 (5)).": "Where the power calculation
+   asks more than 10 seeds, T2.1 stops at 10 and its comparison is cut: reported with its ten-seed difference beside
+   it, deciding nothing, and logged (L5-0.4), so that no T2.1 verdict is read at fewer seeds than PR-3.8 asks; E2's
+   presence from T2.1 is then INCONCLUSIVE (L5-6.6) (the Overtoad's ruling L5P-Q16 of <RULINGS-TIME>, before any
+   value: L5-0.4)."
+ B Carry the cap into the Phase-1 file: a new version, pushed before T2.1's pilot, lists the cap among PR-0.7's
+   departures, and T2.1's verdict is read at 10 seeds, the margin they reach at 80% power reported beside (L5-1.12). Why
+   not first: it amends a ratified Phase-1 rule for a budget, and an equivalence (REFUTED) verdict would then rest on
+   fewer seeds than its own power calculation asks. Text: L5-6.1 (e), after the same sentence: "Where the power
+   calculation asks more than 10 seeds, T2.1's verdict is read at 10, the margin those seeds reach at 80% power reported
+   beside it (L5-1.12), under the Phase-1 file's next version, which carries the cap as a departure from PR-3.8 (PR-0.5)
+   (the Overtoad's ruling L5P-Q16 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C The cap yields: T2.1 takes as many seeds as PR-3.8's calculation asks, those beyond 10 counted against L5-10.5's cap
+   at their timing probe's projection. Why not first: it sets the ruled seed limit aside where it binds. Text: L5-6.1
+   (e), after the same sentence: "Where the power calculation asks more than 10 seeds, PR-3.8 governs (L5-0.5): T2.1
+   takes the seeds it asks, those beyond 10 counted against L5-10.5's cap at their timing probe's projection (the
+   Overtoad's ruling L5P-Q16 of <RULINGS-TIME>, before any value: L5-0.4)."
+
+L5P-Q17. What follows if the projected CPU still passes the cap once blocks G, B, F and E are cut [asked before any
+value is computed; post hoc relative to nothing read: no timing probe has run]
+Settles: open point P11, its last sentence (lane L5P classed P11 a STATEMENT; its figure's part stays one: fix P11).
+Question: Ruling L5D-Q21 caps L5's runs at 763 CPU hours plus each unmeasured item's timing-probe projection: past the
+cap, whole blocks are cut in a fixed order (G, B, F, E) before any of their results is read, and the core blocks (A,
+C, D and P) are never cut. If the probes still project a total above the cap once those four are cut, what happens?
+What it moves: L5-10.5's last sentence; which runs start after the timing probes.
+Candidates:
+ A (recommended) No further run starts until the Overtoad rules, logged. Why: the ruling's only remedy past the cap is
+   whole-block cuts in its order, which are then spent, and no rule of this file lets a run pass a ruled cap (L5-0.4
+   logs a deviation; it does not authorize one); lane L5Q's fix L5Q-19 proposed it. Text: L5-10.5: replace "no
+   further run starts until the Overtoad has ruled on it, logged (proposed)." by "no further run starts until the
+   Overtoad has ruled on it, logged: the ruling's only remedy past the cap, whole-block cuts in its order with A, C, D
+   and P never cut, is then spent (the Overtoad's ruling L5P-Q17 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B The core blocks and the other benchmarks run past the cap, the excess logged as a deviation. Why not first: it reads
+   "core blocks are never cut" as "always run", so that the cap binds blocks G, B, F and E and no other run. Text:
+   L5-10.5: replace the same words by "the core blocks (A, C, D and P) and the other benchmarks run past it, each run's
+   CPU beyond the cap logged as a deviation (L5-0.4) (the Overtoad's ruling L5P-Q17 of <RULINGS-TIME>, before any
+   value: L5-0.4)."
+
+L5P-Q18. The measured size of v1.0's U1 statistic beside U1's verdict: at the gross no-skill boundary or net of cost
+[asked before any value is computed; post hoc relative to line L2's size checks (the L2 note's P1, option 1, and
+D4.3)]
+Settles: a choice lane L5PQ found beside open points P1 and P26 (lane L5P's flag B-2); it decides nothing.
+Question: Ruling L5D-Q7 displays v1.0's statistic beside U1's verdict with its measured size, L5's own from T1.2's null
+arm and line L2's beside it, and PR-1.3 states line L2's figure for it "at the gross no-skill boundary" (0.063 to
+0.288), while the statistic as displayed is net of cost, under which a no-skill rule's mean is below zero and its
+rejection rate lower (line L2's net figures: at most 0.14 at h 1 rising to 0.28). Is the measured size taken gross,
+before cost, or net, as the statistic is displayed?
+What it moves: L5-4.6 (g); the size displayed beside each U1 verdict (L5's own and line L2's). No verdict.
+Candidates:
+ A (recommended) Gross: the null arm scores v1.0's statistic on the gross, before-cost block return, the no-skill
+   boundary at which PR-1.3 states its size, its net rate reported beside, and line L2's gross figure beside L5's. Why:
+   a size is a test's rejection rate at its null's boundary, which PR-1.3 states for this statistic; under costs a
+   no-skill null is interior, so a net rate would understate the distortion the display exists to show (PR-2.4 reads
+   U1's floor on the gross return for the same boundary). Text: L5-4.6 (g): replace "v1.0's U1 statistic, Clark and
+   West's t on its ruled route" by "v1.0's U1 statistic (on the gross, before-cost block return, the no-skill boundary
+   at which PR-1.3 states its size, its net-of-cost rate reported beside and line L2's gross figure beside L5's) (the
+   Overtoad's ruling L5P-Q18 of <RULINGS-TIME>, before any value: L5-0.4), Clark and West's t on its ruled route".
+ B Net: the null arm scores v1.0's statistic as displayed, net of c = 5 bp, line L2's net figure beside L5's. Why not
+   first: under costs a no-skill rule's mean is below zero, so the net rate describes the test at an interior point of
+   its null rather than its size, beside the gross figure PR-1.3 prints. Text: L5-4.6 (g): replace the same words by
+   "v1.0's U1 statistic (as displayed, net of cost, line L2's net figure beside L5's) (the Overtoad's ruling L5P-Q18 of
+   <RULINGS-TIME>, before any value: L5-0.4), Clark and West's t on its ruled route".
+
+L5P-Q19. How the runs BUDGET.md omits enter the CPU cap [asked before any value is computed; post hoc relative to
+nothing read: no timing probe has run]
+Settles: a choice lane L5PQ found in ruling L5D-Q21's text after lane L5U's recount
+(tmp/reeval/l5/unverified/FINDINGS.txt, U1).
+Question: The ruled cap is 763 CPU hours, BUDGET.md's upper total for what it measured, plus each item it left
+unmeasured (T1.4, C5 (ii), T2.2, T3.4's tree arms, K1 in float64) at its timing probe's projection, its reason being
+that a block is cut only where a probe shows the design costs more than recorded; BUDGET.md also omits runs this design
+makes, the negative controls of the factorial's and T3.2's deciding comparisons (L5-1.9: about 61 and 3 to 8 CPU hours
+at its rates, lane L5U's O1 and O2) and T2.1's model-side fits (no rate on record). Do those runs count against the
+763, or are they added at their probes' projections like the five unmeasured items?
+What it moves: L5-10.5; whether those runs can cause a cut. At BUDGET.md's rates its measured items come to about 712
+CPU hours on v0.2's definite inputs (lane L5U's recount), so counted against 763 the omitted runs take the projection
+to about 776 to 781 CPU hours before L5P-Q2's or L5P-Q12's choices, and block G (horizons 2 to 63, about 140 CPU
+hours) would be cut first if the timing probes confirm those rates.
+Candidates:
+ A (recommended) Added at their probes' projections, as items BUDGET.md left unmeasured. Why: the ruling's stated
+   reason ("it is the cost of the design as drafted, so a block is cut only where a probe shows the design costs more
+   than recorded": ruling L5D-Q21's candidate A) does not hold for runs the budget never recorded, and BUDGET.md does
+   leave them unmeasured. Text: L5-10.5: after "at its timing probe's projection, logged before the first heavy run,":
+   "and each run this file makes that BUDGET.md omits (the negative controls of the factorial's and T3.2's deciding
+   comparisons, L5-1.9; T2.1's model-side fits, L5-6.1 (c)) likewise at its probe's projection (the Overtoad's ruling
+   L5P-Q19 of <RULINGS-TIME>, before any value: L5-0.4),".
+ B Against the 763. Why not first: the ruling names five unmeasured items, and reading that list as complete keeps the
+   cap's figure what the Overtoad saw, but lets runs nobody counted, rather than a probe, cut block G. Text: L5-10.5:
+   after the same words: "each run this file makes that BUDGET.md omits counting against the 763, the five items above
+   being the only additions (the Overtoad's ruling L5P-Q19 of <RULINGS-TIME>, before any value: L5-0.4),".

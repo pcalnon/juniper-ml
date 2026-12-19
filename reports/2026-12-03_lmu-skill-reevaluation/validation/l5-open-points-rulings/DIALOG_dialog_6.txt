@@ -1,0 +1,17 @@
+Dialog forms for L5P-Q21 and L5P-Q22 (lane L5QC, 2026-12-19 UTC), from QUESTIONS_L5P_Q21_Q22_checked.txt beside this
+file. Option n maps to candidate n of the checked file (1 = A, 2 = B, 3 = C, 4 = D). Limits checked by
+check_forms.py's output, check_forms.out: header at most 12 characters, question at most two sentences, two to four
+options, label at most 6 words, the recommended first ending "(Recommended)", description at most 45 words.
+
+L5P-Q21 [E4 pool read]
+  Question: The 20-stock pooled test of whether low test power hid real skill now runs at two look-back windows, 32 and 64 days. How should its two answers become one?
+  Option 1 (A): Either supports, one refutes (Recommended): Low power is the explanation if either window finds skill the five-stock pools missed; it is ruled out if one window, sensitive enough, finds none and neither finds skill. This matches your E7 ruling and the one-window replication rule.
+  Option 2 (B): Both must refute: Either window's finding still supports; ruling it out needs both windows to find nothing. A window too insensitive to rule anything out then blocks the other window's answer, unlike your E7 ruling.
+  Option 3 (C): Both must support: Support needs skill found at both windows; one sensitive window finding none rules it out where neither finds skill. Stricter than the replication rule, under which one window suffices.
+  Option 4 (D): No combined answer: Give a verdict at each window and never combine them, so each use case and horizon has two answers where the plan expects one.
+
+L5P-Q22 [E5 family]
+  Question: Whether returns are simply unpredictable is tested with thirteen standard predictors, now at both windows, 26 tests in all. Should the 26 share one correction for multiple testing, and must "nothing found" hold at both windows?
+  Option 1 (A): One family, both windows (Recommended): Correct all 26 tests together, as you ruled for the model's own claims; "unpredictable" needs every predictor to show nothing at both windows, and the check that the model misses published skill reads both windows too.
+  Option 2 (B): One family per window: Correct thirteen tests per window; predictor skill counts only if found in each window's family. Stricter on skill than your replication rule, where one window suffices; "unpredictable" still needs both windows.
+  Option 3 (C): One family, either window: As option 1, but "unpredictable" may rest on one window where no predictor shows skill at either. That gives the conclusion two chances that nothing corrects for.

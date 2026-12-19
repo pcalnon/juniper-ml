@@ -1,0 +1,79 @@
+DIALOG FORMS -- dialog 2 re-checked and L5P-Q20 (lane L5N, session 10, 2026-12-14 UTC). Plain text, one field per line.
+Each form summarizes one question of QUESTIONS_DIALOG2_AND_Q20.txt (beside this file), whose candidate texts stay the
+record; each option keeps its candidate's meaning (option 1 is candidate A, option 2 B, option 3 C, option 4 D). These
+forms replace dialog 2's in tmp/reeval/l5/points_check/DIALOG_checked.txt (sha256 f1734ee9...); its dialogs 1, 3 and 4
+stand. L5P-Q20 is proposed for dialog 5, after L5P-Q14 (both settle what an added configuration enters); L5P-Q14's and
+L5P-Q13's forms below are copied unchanged from DIALOG_checked.txt. Limits, checked by work/check_dialog.py: header at
+most 12 characters; question at most two sentences; two to four options; label at most 6 words, the first ending
+"(Recommended)"; description at most 45 words; at most four questions per dialog.
+Changes from DIALOG_checked.txt's dialog 2: L5P-Q19 re-drafted (four options; after lane L5NC's check, the option by
+the design the cap was set on is first and recommended); L5P-Q17's question and option 1 (the widened condition);
+L5P-Q16's options 1 and 3; L5P-Q12's options (costs at v0.2's seven value levels, and how the cap meets them).
+
+##### Dialog 2 (the CPU cap, the seed cap and an added configuration)
+
+=== L5P-Q19
+Header: Omitted runs
+Question: Your 763-hour cap adds the budget's five unmeasured items at their timing projections, but the budget never counted other runs: negative controls, coverage and ratio checks, model-side fits, the second pooled dataset, an added configuration, extra seeds. Which should raise the cap by their own projections, and which compete with the cuttable floor blocks inside the 763?
+Option 1 label: The design as ruled (Recommended)
+Option 1 description: Add every run of the design as it stood when you set the cap that the budget never counted, an added configuration's included; runs later rulings add (second pooled dataset, extra seeds) count within 763, so the multi-day block is still cut.
+Option 2 label: Every uncounted run
+Option 2 description: Add every run beyond the budget's own items, later rulings' runs included: nothing is cut at the budget's rates, but the cap then grows with each new ruling, and your pooled look-back answer's cost statement no longer holds.
+Option 3 label: Only the five items
+Option 3 description: Keep the five as the only additions; every other run competes for the 763, so runs the budget never costed, not a probe, cut the multi-day block, and an added RFF configuration two more.
+Option 4 label: Uncosted kinds only
+Option 4 description: Add each kind of run the budget has no row for (negative controls, checks, model-side fits); extra datasets, configurations or seeds for costed items count within 763: the second pooled dataset still cuts the multi-day block, and an RFF configuration in every block a second.
+
+=== L5P-Q17
+Header: Past the cap
+Question: If the projected CPU still passes the cap when none of the four cuttable floor blocks is left to cut, because each was cut or has already run, what happens? The core blocks are never cut.
+Option 1 label: Stop and ask (Recommended)
+Option 1 description: No further run starts until you rule, logged: whole-block cuts, the ruling's only remedy past the cap, are then spent. If extra Mackey-Glass seeds cause it after the floor blocks have run, the later benchmarks wait.
+Option 2 label: Run past the cap
+Option 2 description: The core blocks and the remaining benchmarks run anyway, the excess logged as a deviation; the cap then binds only the four cuttable blocks.
+
+=== L5P-Q16
+Header: Seed cap
+Question: You capped the Mackey-Glass training seeds at 10, but the Phase-1 file itself asks that comparison for as many seeds as a power calculation needs. If that calculation asks more than 10, what holds?
+Option 1 label: Cut the comparison (Recommended)
+Option 1 description: Stop at 10 and report the comparison as cut, its 10-seed result beside, deciding nothing; the capacity presence verdict is then inconclusive, which triggers the MNIST check, already in the cap. No Phase-1 change is needed.
+Option 2 label: Amend the Phase-1 file
+Option 2 description: A new Phase-1 version carries the cap, and the verdict is read at 10 seeds with the power they reach, an equivalence verdict included.
+Option 3 label: Cap yields
+Option 3 description: Take every seed the calculation asks, about 1.5 to 1.7 CPU hours each before the precision factor and the MLP's training; known only after the floor blocks have run, they cut no block, and past the cap your stop-or-run answer applies.
+
+=== L5P-Q12
+Header: Added config
+Question: If the pending re-selection on corrected data ranks first a configuration the floor runs do not include, you ruled that it joins them and the factorial. Which detection-floor blocks should it join?
+Option 1 label: Every carried-row block (Recommended)
+Option 1 description: Every floor block the carried rows run in (every structure and arm, the multi-day block included, which the recommended cap reading cuts at budget rates), in its own families: about 22 (linear) to 194 (RFF) CPU hours, added to the cap under that reading.
+Option 2 label: Factorial blocks only
+Option 2 description: Only the floor runs its factorial cells need (as-run columns, corrected columns, the reference memory at order 32) and its one-day verdicts: about 9 to 81 CPU hours, all in blocks that are never cut.
+
+##### Dialog 5, proposed (an added configuration's factorial cells and floor; the pooled design's replication)
+
+=== L5P-Q14
+Header: Factorial
+Question: If the re-selection adds a configuration, you ruled that it joins the factorial, citing the Phase-1 file's permission for cells where two or more corrections apply. Does that permission reach it, or does its entry need a new version of the Phase-1 file?
+Option 1 label: New Phase-1 version (Recommended)
+Option 1 description: The Phase-1 file fixes the factorial's cells, and the permission's own example is a recomputed cell of a configuration the study ran; a version pushed before any factorial result removes the doubt.
+Option 2 label: The permission reaches it
+Option 2 description: Each factorial cell of the added configuration has two or more corrections, so this file adds it, as your ruling's text says, with no new Phase-1 version.
+
+=== L5P-Q20
+Header: Added floor
+Question: If the re-selection adds a configuration, should its detection floor join the study's three carried rows in deciding whether the study's evaluation lacked power, or only be reported beside them? It matters only if one is added, and is asked now so that the rule is fixed before any result.
+Option 1 label: Reported beside (Recommended)
+Option 1 description: The Phase-1 file decides that verdict on the configurations the study ran and reports every configuration L5 adds to the floor runs beside; your re-selection ruling adds it under that very rule. Three configurations stay compared.
+Option 2 label: Joins the deciding set
+Option 2 description: Read the re-selection as making it a fourth carried row: its floor enters the lowest wherever measured, and the interval widens for four configurations, though the study never carried it.
+
+=== L5P-Q13
+Header: Late rows
+Question: A claim found on the pooled 20-stock design is replicated on both 2019-2026 confirmation universes over their rows after 2023-12-27. How should the configuration be fitted for that replication?
+Option 1 label: Re-fit on each universe (Recommended)
+Option 1 description: Re-fit by each universe's own walk-forward folds and test on its rows after 2023-12-27 only, as every other claim is replicated.
+Option 2 label: Apply the pooled fit
+Option 2 description: Score those rows once with the pooled design's last fitted model: a single fit, tested two years past its training data on ten of its own stocks.
+Option 3 label: One fit at the split
+Option 3 description: Fit once on each universe's rows up to 2023-12-27 and test once on the rows after: one held-out partition, as the undeclared route would have read its partitions.
