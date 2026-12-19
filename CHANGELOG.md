@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O3: generated handoffs, cloud dispatch and follow-ups, reports and decisions, the agent persona**
+  `juniper-orch dispatch ARC [--seq N]` starts a cloud session on a task, or on the whole arc as its lead: a worktree
+  on `feature/orch-<arc>-<task>`, a full handoff rendered from the database (`util/orchestrator/handoff.py`) that must
+  pass the rubric's mechanical checks, and a headless launch through `scripts/wake_the_claude.bash`
+  (`util/orchestrator/cloud_dispatch.py`). `juniper-orch follow-up SESSION` resumes the same Claude Code session with
+  only what changed since its last message. Sessions write `report` rows; `decision` records what the Overtoad holds,
+  and `status` lists waiting decisions first. `gates.yaml` gains `cloud` caps (running sessions, T4 sessions per day).
+  The new `decisions`, `sessions` and `messages` tables are schema version 3. `.claude/agents/orchestrator.md` operates
+  the CLI and never writes code or merges. Row 1's decomposition gains S-Q1's launch change, ml#2763's acceptance,
+  runnable sandbox checks and `judged_by`, from an independent rubric review of its generated handoff. Tests:
+  `tests/test_orchestrator.py`.
+
 - **Orchestrator phase O2: local attempts and the multi-model probe, in sandboxes, judged by gates P3 to P7**
   `juniper-orch attempt ARC SEQ --model M` runs one local Ollama model on a task and `juniper-orch probe ARC SEQ` runs
   two or three in turn and records a first-order difficulty (`util/orchestrator/local_attempt.py`, `probe.py`). Each

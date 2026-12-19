@@ -2,7 +2,8 @@
 #
 # notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §4.4, §4.5, §6.1 and
 # §6.3. The values are §11's proposed defaults; the Overtoad has not answered §11 yet. Phase O2's gate runner
-# (util/orchestrator/gates.py) and probe (util/orchestrator/probe.py) read it.
+# (util/orchestrator/gates.py) and probe (util/orchestrator/probe.py) read it; phase O3's cloud dispatch
+# (util/orchestrator/cloud_dispatch.py) reads `cloud`.
 schema_version: 1
 
 coverage:
@@ -26,3 +27,7 @@ certification:                        # §11 question 1
 
 memory:
   local_models_write: false           # local models only propose entries; the lead writes them (§11 question 3)
+
+cloud:                                # §11 question 4, proposed: launches past either cap are refused
+  max_running_sessions: 1             # cloud sessions whose Claude Code process is alive
+  max_t4_sessions_per_day: 2          # Fable sessions started per UTC day
