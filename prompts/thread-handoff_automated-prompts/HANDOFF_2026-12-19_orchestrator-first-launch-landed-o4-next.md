@@ -2,7 +2,7 @@
 
 Continue the local-LLM orchestrator work arc of
 `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` ("the orchestrator plan")
-with phase O4. Start only after juniper-ml#3013 has merged. **Merge approval** for this work arc was granted by the
+with phase O4. Row 1's arc is complete: juniper-ml#3013 merged on 2026-12-19. **Merge approval** for this work arc was granted by the
 Overtoad. Cut no release.
 
 **Written**: 2026-12-19 by Amp thread `T-01a28c8c-9adf-71b2-b4a1-b910a0a776c5`
@@ -18,14 +18,14 @@ here is in `prompts/thread-handoff_automated-prompts/`.
 | §11 question 8: T1 also needs complexity at most 2 | juniper-ml#3012 | MERGED (`conf/orchestrator/triage.yaml` `tiers.T1.max_complexity`) |
 | O3's first real cloud launch | none | DONE 2026-12-19: row 1's task 8, commit `d4c76e68`, now on juniper-ml#3013's branch |
 | The launch findings (§9.3) and `setsid` in row 1's task 5 and 6 checks | juniper-ml#3015 | this handoff's PR; builds on #3010 |
-| juniper-ml#3010 (row 1's checks in the `--unshare-all --clearenv` form) | juniper-ml#3010 | OPEN; #3015 carries its commits, so close it once #3015 merges (ask the Overtoad) |
-| Row 1 itself, juniper-ml#2763 | juniper-ml#3013 | owned by Amp thread `T-01a28e46-b930-77a6-8192-cd877cf6b115`, which merges it (task 9) |
+| juniper-ml#3010 (row 1's checks in the `--unshare-all --clearenv` form) | juniper-ml#3010 | MERGED 2026-12-19 |
+| Row 1 itself, juniper-ml#2763 | juniper-ml#3013 | MERGED 2026-12-19 15:00:58Z as `d5449279` by Amp thread `T-01a28e46-b930-77a6-8192-cd877cf6b115`; ml#2763 closed; tasks 1 to 9 `done` in the database |
 | O3's done-when, a follow-up reaching a real session | none | **not yet run**; do it early in O4 (below) |
 | O4: the worker and watchdog services, metrics | none | **next** |
 
 ## What the next session does
 
-1. Verify the state (commands below): #3013, #3012 and #3015 merged, and the live database at schema version 3.
+1. Verify the state (commands below): #3012, #3013 and #3015 merged, and the live database at schema version 3. Row 1's arc still reads `open`, because the CLI has no command to close an arc; add one in O4.
 2. Run O3's missing half: send a real follow-up through `juniper-orch follow-up` to a real session. Session 3 is
    closed, so dispatch a small task first, or reopen the question with the Overtoad. Launch with
    `env -u ANTHROPIC_API_KEY` (next section) and `--skip-permissions`, both granted for this arc's launches.
@@ -50,7 +50,7 @@ cd /home/pcalnon/Development/python/Juniper/juniper-ml && git fetch -q origin
 for n in 3012 3013 3015; do gh pr view $n --repo pcalnon/juniper-ml --json state,mergeCommit -q '"'$n' "+.state+" "+(.mergeCommit.oid//"")'; done
 sqlite3 ~/.local/state/juniper/orchestrator/state.db 'PRAGMA user_version'                      # 3
 # from a worktree at origin/main, with TMPDIR at the primary's tmp/:
-python3 util/orchestrator/cli.py status --arc row1          # tasks 1 to 8 done; 9 done once #3013 merges and is reported
+python3 util/orchestrator/cli.py status --arc row1          # tasks 1 to 9 done
 python3 -m unittest tests/test_orchestrator.py
 ```
 
@@ -63,7 +63,7 @@ python3 -m unittest tests/test_orchestrator.py
 - **A dispatched worktree has no `.claude/settings.local.json`** (ignored; it lives only in the primary checkout), so a
   headless session without `--skip-permissions` is refused every shell command and edit.
 - **The live database's rows for row 1**: session 1 is a dry run that the operator used to record tasks 1 to 7
-  (attempts 9 to 15), because the CLI has no session for outside work; session 2 is the dead launch (closed); session 3
+  (attempts 9 to 15) and task 9 (attempt 18), because the CLI has no session for outside work; session 2 is the dead launch (closed); session 3
   wrote task 8 (closed). Decision 5 is the Overtoad's gone-leader ruling (Option 1), and decision 6 is task 8's
   delivery (commit locally, no push, no PR). The pre-sync database is saved at the primary's
   `tmp/orch-row1-launch-prep/state-live-before-sync-20261219T0644.db`.
