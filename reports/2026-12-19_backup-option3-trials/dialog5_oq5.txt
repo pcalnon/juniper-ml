@@ -1,0 +1,8 @@
+Dialog 5 (OQ-5, the trials), asked and answered 2026-12-19 by thread T-01a28e52-04ac-739b-a3e9-70beb281144b (Amp), answers read at 14:01:17Z.
+
+OQ-5(a) Q: "OQ-5(a), backup option-3 trials T-1 to T-4 and T-13: every step needs sudo or a Dropbox account. Who runs them?"
+  A: "I run sudo and account steps; the agent runs the read-only checks as pcalnon between them"
+OQ-5(b) Q: "OQ-5(b): which Dropbox account do the trials use? A free test account allows 3 devices, enough for T-1 to T-9, but it has no Rewind or remote wipe. Never the real account's Backups/."
+  A: "Start free; upgrade only if a later trial needs it"
+OQ-5(c) Q: "OQ-5(c): which scratch path on sda1? /mnt/Backups is 770 pcalnon:duplicati and holds the live master, so a trial user reaches a tree under it only through a traverse ACL on that directory or a BindPaths= in the trial unit."
+  A: "/mnt/Backups/Trial/, reached through BindPaths= (no change to the production directory)"

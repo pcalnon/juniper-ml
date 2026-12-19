@@ -1,0 +1,468 @@
+# Option-3 trial runbook: T-8(a), T-1, T-2, T-3, T-4 and T-13
+
+- **Project**: Juniper (workstation backup infrastructure, host `yamaguchi`)
+- **Repository**: juniper-ml
+- **Author**: Paul Calnon (drafted by Amp)
+- **Document Type**: Runbook: one owner command block per step, its expected output, and a read-only session check
+- **Date**: 2026-12-19
+- **Status**: DRAFT, validated in rounds 1 to 3 (§12). Nothing in it has run.
+
+This runbook runs T-8(a) and the five trials the study's summary names as deciding (T-1, T-2, T-3, T-4 and T-13 [S:48]),
+which ruling 8 ("Trials first") puts before any design for option 3, a dedicated Dropbox user for the backup master. It answers the study's question for each trial, and it decides nothing else: whether option 3
+goes ahead stays the Overtoad's, after the results. The trials need a test user, a test client and a test Dropbox account,
+and every step that needs `sudo` or the account is the Overtoad's; the session checks the results read-only between steps
+(OQ-5(a) [Q5:3-4]).
+
+## Keys
+
+| Key | Source |
+| --- | --- |
+| `[S:n]` | `notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md` ("the study"), line n (sha256 `e412d114…`, as juniper-ml#2736 landed it) |
+| `[RB:n]` | `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_BACKUP-PHASE-E-RUNBOOK.md` ("the Phase E runbook", this document's model), line n (sha256 `e0e4e76b…`, as juniper-ml#2745 left it) |
+| `[Q5:n]` | `reports/2026-12-19_backup-option3-trials/dialog5_oq5.txt`, the OQ-5 dialog of 2026-12-19, verbatim (sha256 `824c0d0b…`) |
+| `[CLI:n]` | `/usr/bin/dropbox`, the host's Dropbox CLI, read 2026-12-19 |
+| `[CK]` | `util/ad-hoc/2026-12-19_dropbox_option3_trial_check.py`, the session's read-only check; its snapshots go to the primary checkout's `tmp/backup-option3-trials/` |
+| `[EX]` | `util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash`, the trial's status exporter (T-13), sha256 `12c3f259…` |
+| read 2026-12-19 | measured on the host on 2026-12-19 (UTC) by the drafting session |
+
+A bare § number is this document's own. The study's trial table is its §6 [S:417-442], and its rows are cited by trial
+number, as T-1 [S:429].
+
+## 0. Summary
+
+- **What runs, in order**: setup (§3), T-8(a) at the first start (§4), T-1 (§5), T-2 (§6), T-3 with T-4's single
+  deletion in one 24-hour watch (§7), then T-4's folder deletion in a second 24-hour watch (§8). T-13 is judged from the
+  exporter's file during both watches (§9). Teardown follows the Overtoad's reading of the results (§11).
+- **How long**: about three days, mostly the two watches.
+- **What it adds to the host**: a system user `dbxtrial` with its own group, a test group `dbxtrialgrp`, the trial tree
+  `/mnt/Backups/Trial`, an empty mount point `/srv/dbxtrial`, the exporter at `/usr/local/libexec/dbxtrial-export`, and its
+  output directory `/var/lib/dbxtrial-export`; and, for pcalnon, a copy of the exporter at
+  `~/.local/state/dbxtrial-export.bash`. Teardown removes all of them.
+- **What it does not touch**: the production directory `/mnt/Backups` keeps its mode and gains no ACL entry, as OQ-5(c)
+  ruled [Q5:7-8]. Nothing under `/mnt/Backups/Ubuntu/` changes. The trial client never sees the master, pcalnon's client or the
+  real Dropbox account. No unit file is written and no `daemon-reload` runs: both trial units are transient (§2).
+
+## 1. The rulings this runbook follows
+
+- **Ruling 8, "Trials first"**: the trials run before a design PR for option 3. The study's summary names the five that
+  decide it [S:48]; its bring-up outline also needs T-5 and T-6 to pass [S:241], which this runbook does not run (OI-T3).
+- **OQ-5** [S:452], asked and answered on 2026-12-19 [Q5:3-8]:
+  - (a) "I run sudo and account steps; the agent runs the read-only checks as pcalnon between them";
+  - (b) "Start free; upgrade only if a later trial needs it": a free test account. None of these five trials needs a paid
+    plan; a Rewind through the client and T-10's remote wipe stay untested [S:423, S:452];
+  - (c) "/mnt/Backups/Trial/, reached through BindPaths= (no change to the production directory)".
+- **The study's environment** [S:419-425], with the departures in §2.4.
+
+## 2. Shells, rules and the trial units
+
+### 2.1 Who runs what
+
+- **The Overtoad** runs every block marked *root shell* (a `sudo -i` shell: never type `sudo` in it [RB:54]) and every
+  *dropbox.com* step, signed in to the **test account only**.
+- **The session** runs `[CK]` as pcalnon after each step and reads its output. It never types `sudo`, never starts or stops
+  a unit, never reads or prints the link URL (`[CK]` reads the client's journal and the exporter's file but drops every line that
+  holds a URL, and counts them), and reads nothing under `/mnt/Backups/Ubuntu/`.
+- **If a tool, path or flag is not where this runbook says, stop and report it; never substitute one** [RB:46].
+- **One line at a time** [RB:79-81]: read each line's output against its `#` lines before the next.
+- **Pasting back**: counts, `stat` lines, exit codes, status words. **Never the link URL**, and never an account's email
+  address or password.
+- **Temporary space**: nothing under `/tmp` or `/var/tmp`. The client's own `/tmp` is a private tmpfs
+  (`PrivateTmp=disconnected`), and `[CK]` writes its snapshots under the primary checkout's `tmp/backup-option3-trials/`.
+
+### 2.2 When to run
+
+- **Outside a backup run.** The service starts its daily run at 13:00Z (07:00 CST). The 12-17 run was still running at
+  13 h (the watchdog's 20:00 check read `ALERT STUCK ... running 13.0 h`), and at the 12-18 check the server was paused
+  until 02:17Z on 12-19 (`ALERT PAUSED_WITH_QUEUE`; both read 2026-12-19). Start §3 to §5, whose upload is the
+  largest, after the day's run has written its dlist, and not after 05:00 CST.
+- **The service is still in the idle I/O class.** Step A has not run: `IOSchedulingClass=3` and `DropInPaths=` empty (read
+  2026-12-19). The study's unit gives the client best-effort 7, which would outrank the service [S:186-188, S:200], so the trial
+  units use the idle class (§2.4, departure 2).
+
+### 2.3 The trial units
+
+Both trial units are **transient**: `systemd-run` creates them, they hold no file under `/etc`, they need no
+`daemon-reload`, and they are gone after a reboot. A reboot therefore cannot restart an unlinked trial client, which would
+print its link URL into the `adm`-readable journal again (the study's SJ-2 [S:655-659]).
+
+Every root shell that runs a block below first defines these two arrays and one function. Type them once per shell, and
+re-type them in a new shell:
+
+```bash
+# root shell
+B=(-p User=dbxtrial -p Group=dbxtrial -p SupplementaryGroups=dbxtrialgrp -p Environment=HOME=/srv/dbxtrial -p NoNewPrivileges=yes -p RestrictSUIDSGID=yes -p CapabilityBoundingSet= -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=disconnected -p PrivateDevices=yes -p ProtectProc=invisible -p Nice=19 -p IOSchedulingClass=idle)
+P=("${B[@]}" -p BindPaths=/mnt/Backups/Trial:/srv/dbxtrial)
+PE=("${B[@]}" -p BindReadOnlyPaths=/mnt/Backups/Trial:/srv/dbxtrial)
+PC=("${P[@]}" -p UMask=0077 -p Restart=no)
+dbx() { systemd-run --quiet --wait --pipe --collect "${PC[@]}" /usr/bin/dropbox "$@"; }
+#   no output
+```
+
+- `B` holds the study's sandbox [S:147-192], `P` adds the writable bind, `PE` the exporter's read-only bind (departure 10),
+  `PC` adds the client's own settings, and `dbx` runs one Dropbox CLI command as
+  `dbxtrial` inside the same namespace, so the CLI finds the trial client's socket at `~/.dropbox/command_socket`
+  [CLI:656]. `dbxtrial` cannot reach `/mnt/Backups/Trial` outside a unit, since `/mnt/Backups` is `770 pcalnon:duplicati`
+  (read 2026-12-19), so **every** CLI command for the trial client goes through `dbx`.
+- The bind makes `/mnt/Backups/Trial` the client's home, at `/srv/dbxtrial` inside the unit. Its Dropbox folder is
+  therefore `/mnt/Backups/Trial/Dropbox` on `sda1`, which is T-8(a)'s first variant [S:436].
+- Every property name parses in `systemd-run` 259 (meas. 2026-12-19: a transient user unit with the same `-p` list, where an
+  unknown name fails at parse time). None has yet run under the system manager.
+- `dbx status` prints the link URL while the client is unlinked [CLI:1216-1246]. It is on the Overtoad's screen only: never
+  paste it.
+
+### 2.4 Departures from the study
+
+Each is the Overtoad's to accept or refuse (OI-T1, §10).
+
+1. **Transient units, not a copy of the study's unit file** [S:422]: no file, no `daemon-reload`, nothing that a reboot
+   restarts (§2.3). A reload also re-reads `duplicati.service`, and AC-1 judges its `NeedDaemonReload` (it read `FAIL
+   NeedDaemonReload=yes` on 12-17 and `PASS ... NeedDaemonReload=no` on 12-18; read 2026-12-19), so the trial stays out of
+   that check.
+2. **`IOSchedulingClass=idle`** instead of best-effort 7 [S:186-188], until step A lands (§2.2).
+3. **No `StateDirectory=` for the client**: its home is the bind, so that the Dropbox folder lands on `sda1` (T-8(a)'s first
+   variant). The symlinked variant [S:436] runs only if the first is refused (§4).
+4. **`Restart=no`** instead of `on-failure`: a crash is a result, and a restart would hide it.
+5. **`SupplementaryGroups=dbxtrialgrp`** exists only for T-1's control (ii) [S:429]. The design's client has no
+   supplementary group [S:68].
+6. **The canary tree is built beside the Dropbox folder and moved in whole** (§5.1), so the client never sees a folder it
+   cannot read yet.
+7. **T-3 and T-4's single deletion share one 24-hour watch** (§7), on different canaries. T-4's folder deletion waits for
+   its end, since it removes T-3's canaries too (§8).
+8. **`runuser -u duplicati`** stands for the study's `sudo -u duplicati` [S:424], because the root shell never types `sudo`.
+9. **The client's status is read through the exporter** `[EX]`, every 10 minutes, rather than by a CLI command at each
+   step [S:425]. The Overtoad still runs `dbx status` at the steps that name it.
+10. **The exporter sees the trial tree read-only** (`BindReadOnlyPaths=`, §4.2), as the study's G11 asks of the master
+   [S:374]; the client's own bind stays writable. The exporter still reaches the client's socket: connecting needs
+   write permission on the socket (unix(7)), which a read-only mount does not remove (inf. from the kernel: the permission check
+   connect() makes, `inode_permission`, ignores the mount's read-only flag, and its superblock check exempts sockets). If the exporter's file reads
+   `Dropbox isn't running!` while `[CK]` shows the client running, stop and report it.
+11. **T-3's second revisions** go to the 64 KiB canaries that write-grant syncs (C1, C3A, C3B, C4), not to CL (its
+   600 MiB would be uploaded again), nor to C1R and C1G, which T-1 predicts unsyncable [S:41, S:429], nor to C2N, which T-2 has already used. If §5.2 found C1R
+   `up to date`, add it to §7.1's loop [S:431].
+
+## 3. Setup
+
+### 3.1 Preflight (pcalnon shell)
+
+Run it only after the pull request that lands this runbook and `[EX]` has merged: before that, `origin/main` has no
+`[EX]`, and the `git show` line below writes an empty file (sha256 `e3b0c442…`). The first three lines are read-only; the
+last fetches and writes one file under `~/.local/state/`.
+
+```bash
+getent passwd dbxtrial || echo "no user"; getent group dbxtrial || echo "no group"; getent group dbxtrialgrp || echo "no grp"
+#   exactly "no user", "no group", "no grp": none of the three names exists. Any other line: stop and say so
+stat -c '%a %U:%G %n' /mnt/Backups /srv/dbxtrial /mnt/Backups/Trial /var/lib/dbxtrial-export /usr/local/libexec/dbxtrial-export 2>&1
+#   "770 pcalnon:duplicati /mnt/Backups", then four "No such file or directory" lines; anything else: stop
+getfacl -cp /mnt/Backups
+#   "user::rwx", "group::rwx", "other::---" and no named entry (read 2026-12-19); §11 checks it again
+findmnt -no SOURCE,FSTYPE -T /mnt/Backups; df -h --output=avail /mnt/Backups | tail -1
+#   "/dev/sda1 ext4"; at least 5G available
+cd ~/Development/python/Juniper/juniper-ml && git fetch -q origin && git show origin/main:util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash > ~/.local/state/dbxtrial-export.bash; sha256sum ~/.local/state/dbxtrial-export.bash | cut -c1-8
+#   12c3f259, the prefix in the keys for [EX]; anything else: stop. The fetch leaves the checkout's branch and files as
+#   they are
+```
+
+### 3.2 The user, the groups and the directories (root shell)
+
+```bash
+useradd --system --user-group --home-dir /srv/dbxtrial --no-create-home --shell /usr/sbin/nologin dbxtrial; echo "useradd exit=$?"
+#   useradd exit=0
+groupadd --system dbxtrialgrp && usermod -aG dbxtrialgrp dbxtrial; echo "group exit=$?"
+#   group exit=0
+id dbxtrial
+#   uid=<n>(dbxtrial) gid=<m>(dbxtrial) groups=<m>(dbxtrial),<k>(dbxtrialgrp): paste it. 139 (duplicati) must not appear
+install -d -o root -g root -m 0755 /srv/dbxtrial
+install -d -o dbxtrial -g dbxtrial -m 0700 /mnt/Backups/Trial && setfacl -m g:duplicati:--x /mnt/Backups/Trial; echo "dirs exit=$?"
+#   dirs exit=0
+install -o root -g root -m 0755 ~pcalnon/.local/state/dbxtrial-export.bash /usr/local/libexec/dbxtrial-export; sha256sum /usr/local/libexec/dbxtrial-export | cut -c1-8
+#   12c3f259
+```
+
+`g:duplicati:--x` lets the service's user and pcalnon (a member of group 139) traverse the trial home, as the study's
+client root does [S:84]. Neither can list it.
+
+**Session check**: `python3 util/ad-hoc/2026-12-19_dropbox_option3_trial_check.py S-3.2`. Expect `/mnt/Backups/Trial` with
+owner `<uid>:<gid>` of `dbxtrial`, mode `0o710` (the ACL's mask shows as the group bits), and `listeners as dbxtrial: none`.
+
+### 3.3 Fetch the trial client (root shell, after §2.3's definitions)
+
+```bash
+dbx update; echo "update exit=$?"
+#   the CLI asks a y/n question before it downloads [CLI:586]: answer y. It then checks the daemon's signature with
+#   python3-gpg [CLI:243] (python3-gpg 2.0.0 is installed, read 2026-12-19). A signature error: stop. The exit is 0 even
+#   when the answer was n, so the stat line below is the check
+stat -c '%a %U:%G %n' /mnt/Backups/Trial/.dropbox-dist /mnt/Backups/Trial/.dropbox-dist/dropboxd; cat /mnt/Backups/Trial/.dropbox-dist/VERSION
+#   both owned dbxtrial:dbxtrial; "No such file or directory": the download did not happen, stop. The version: paste it
+```
+
+## 4. First start, link and T-8(a)
+
+T-8(a) asks whether the client can keep its folder outside the default `$HOME` [S:436]. The study runs it first, because
+every other trial needs that answer [S:421].
+
+```bash
+# root shell
+systemd-run --unit=dbxtrial-dropbox "${PC[@]}" /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
+#   "start exit=0". Never `systemctl enable` this unit
+journalctl -u dbxtrial-dropbox.service -o cat | command grep -m1 -o 'https://[^ ]*'
+#   the link URL, on your screen only. Open it in a browser signed in to the TEST account, and check the account
+#   name on the page before you approve (the study's R14 [S:353])
+dbx status
+#   "Syncing" or "Up to date" once linked; re-run until "Up to date". The URL again means it is not yet linked
+stat -c '%a %U:%G %n' /mnt/Backups/Trial/Dropbox && setfacl -m g:duplicati:--x /mnt/Backups/Trial/Dropbox; echo "acl exit=$?"
+#   "700 dbxtrial:dbxtrial /mnt/Backups/Trial/Dropbox" (UMask 0077); acl exit=0
+```
+
+- **On dropbox.com** (test account), under the account's security settings: exactly one linked device, this one. Any other
+  device: stop.
+- **T-8(a) PASS**: `/mnt/Backups/Trial/Dropbox` exists, the client reads `Up to date`, and no `Dropbox` folder appears
+  anywhere else.
+- **T-8(a) FAIL** (the client refuses the folder, or puts it elsewhere): stop, and paste the journal's last 20 lines
+  without any URL line. The symlinked variant (a `StateDirectory=` home with `~/Dropbox` a symlink to the `sda1` tree) is
+  then drafted as an addendum, since the rest of this runbook assumes the first variant.
+
+### 4.1 Listening sockets, LAN sync on and then off (root shell)
+
+```bash
+ss -ltnupe | command grep -E "uid:$(id -u dbxtrial)\b|dropbox" | awk '{print $1, $5, $7}'
+#   every TCP and UDP listener the trial client and pcalnon's client hold, with LAN sync on: paste them
+dbx lansync n; echo "lansync exit=$?"
+#   no output and lansync exit=0 [CLI:1295-1326]; "Dropbox isn't responding!" also exits 0 [CLI:1324]: stop
+ss -ltnupe | command grep -E "uid:$(id -u dbxtrial)\b|dropbox" | awk '{print $1, $5, $7}'
+#   the same list after: paste it. The study asks which listeners remain [S:425]
+```
+
+**Session check**: `[CK] T8a-linked`. Expect the client `active/running`, `NRestarts=0`, and its `/proc` status with the
+trial uid, `Groups` holding only the trial group and `dbxtrialgrp`, and `NoNewPrivs 1`.
+
+### 4.2 The exporter (root shell)
+
+```bash
+systemd-run --unit=dbxtrial-export --on-calendar='*:0/10' --timer-property=AccuracySec=1s "${PE[@]}" -p UMask=0022 -p StateDirectory=dbxtrial-export -p StateDirectoryMode=0755 /usr/local/libexec/dbxtrial-export; echo "timer exit=$?"
+#   timer exit=0
+systemctl start --wait dbxtrial-export.service; echo "export exit=$?"
+#   export exit=0, after the script has run (without --wait, a simple service reads success as soon as it forks)
+```
+
+**Session check**: `[CK] exporter-up`. Expect `exporter: <n> s old`, a `version` line, `status Up to date` (or
+`Syncing`), `status_lines_dropped 0`, and `filestatus` lines for a `Dropbox/Backups` that does not exist yet.
+
+## 5. T-1: an ACL-only grant syncs
+
+The claim [S:429]: the client syncs a volume it can write only through a named-user entry. Control (i) asks whether a
+read-only grant is enough; control (ii) must reproduce this host's `unsyncable` case [S:429]. The study predicts that
+control (i) fails [S:41].
+
+### 5.1 Build the canary tree beside the Dropbox folder, then move it in (root shell)
+
+```bash
+S=/mnt/Backups/Trial/stage-Backups; Y=$S/Yamaguchi
+install -d -o duplicati -g duplicati -m 2750 "$S" "$Y" && setfacl -m u:dbxtrial:r-x "$S" "$Y" && setfacl -d -m u::rwx,g::r-x,u:dbxtrial:rw-,m::rwx,o::--- "$Y"; echo "tree exit=$?"
+#   tree exit=0. The modes and entries are the study's for Backups/ and Yamaguchi/ [S:85-86]
+for c in C1 C2D C3A C3B C4; do runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/$c"; done
+runuser -u duplicati -- sh -c 'head -c 600M /dev/urandom > "$1"' sh "$Y/CL"
+runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/C1R"
+runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/C1G"
+for c in C1 C2D C3A C3B C4 CL; do setfacl --set u::rw-,g::r--,o::---,u:dbxtrial:rw-,m::rw- "$Y/$c"; done
+setfacl --set u::rw-,g::r--,o::---,u:dbxtrial:r--,m::r-- "$Y/C1R"
+setfacl -b "$Y/C1G" && chgrp dbxtrialgrp "$Y/C1G" && chmod 0640 "$Y/C1G"; echo "c1g exit=$?"
+#   c1g exit=0. The loops above report no exit of their own: the stat line below is their check
+stat -c '%a %U:%G %s %n' "$Y"/*
+#   C1, C2D, C3A, C3B, C4 and CL "660 duplicati:duplicati" (the mask shows as the group bits; the group's own entry
+#   stays r--, the study's E5 shape [S:87]); C1R "640 duplicati:duplicati"; C1G "640 duplicati:dbxtrialgrp"; CL 629145600
+mv "$S" /mnt/Backups/Trial/Dropbox/Backups; echo "mv exit=$?"
+#   mv exit=0
+```
+
+- `CL` is larger than a dblock (`--dblock-size=500MB`), as the study asks [S:424]. The tree holds about 0.6 GiB, under the free plan's quota.
+- C2D is T-2's, C3A and C3B are T-3's and C4 is T-4's.
+
+**Session check**: `[CK] T1-moved`, at once, then every 15 minutes until the exporter's file has settled for two
+consecutive reads. Each snapshot is compared with the one before it; a later step that names a baseline runs
+`[CK] <label> --against <baseline label>`. pcalnon
+cannot read C1G (it is not in `dbxtrialgrp`), so its sha256 reads `unreadable`; its inode is still recorded.
+
+### 5.2 Read the result
+
+- **The exporter's file** (session) gives each canary's `filestatus`.
+- **On dropbox.com** (the Overtoad): which of `Backups/Yamaguchi/`'s files are listed.
+
+| Canary | Expected (the study's PASS) | If not |
+| --- | --- | --- |
+| C1, CL | `up to date`; listed on dropbox.com | `unsyncable`: **T-1 FAILS**, and option 3 as put cannot work on this client [S:429]. Stop after §11's teardown |
+| C1R (control i) | predicted `unsyncable` [S:41] | `up to date`: a read-only grant is enough, so grant `r--` and R1 disappears [S:429] |
+| C1G (control ii) | `unsyncable`, as on this host | `up to date`: the trial does not reproduce the host, and none of its results transfers [S:429]. Stop and report |
+
+Record also whether the client wrote a `user.com.dropbox.*` attribute on the canaries (`[CK]`'s `xattrs`) and on the two
+folders.
+
+## 6. T-2: no directory write needed
+
+The claim [S:430]: the client needs no directory write in a synced folder. It runs straight after §5, on the same tree.
+
+```bash
+# root shell
+Y=/mnt/Backups/Trial/Dropbox/Backups/Yamaguchi
+date -u +%H:%M:%SZ; runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/C2N"; echo "new exit=$?"
+#   the time: paste it; new exit=0
+```
+
+**Session check**: `[CK] T2-new`. Expect `NEW .../C2N` with `user:dbxtrial:rw-` effective (the default ACL) and the
+exporter's next file listing it. When C2N reads `up to date`:
+
+```bash
+# root shell
+date -u +%H:%M:%SZ; runuser -u duplicati -- rm "$Y/C2D"; echo "rm exit=$?"
+#   the time: paste it; rm exit=0. This is retention's delete, by the service's user [S:430]
+getfattr -m - --absolute-names /mnt/Backups/Trial/Dropbox/Backups "$Y" "$Y"/*
+#   the xattr names only, never values, of the folders and every canary: paste them [S:430]
+```
+
+- **At 60 minutes** (dropbox.com): is C2N listed, and is C2D gone from `Backups/Yamaguchi/`'s listing?
+- **PASS**: C2N syncs, C2D leaves dropbox.com's folder listing within the hour, and no error names the folder, in
+  `dbx status`, the exporter's `filestatus` or the journal.
+- **FAIL**: errors about the folder, C2N never syncs (the study's R2), or C2D still listed after the hour: retention's
+  deletions would then not reach the cloud copy [S:430].
+
+**Session check**: `[CK] T2-deleted` at once and after 60 minutes.
+
+## 7. T-3 (a cloud-side overwrite) and T-4's single deletion, in one 24-hour watch
+
+T-3's claim [S:431]: a cloud-side overwrite does not reach the master. T-4's claim [S:432]: a refused cloud-side deletion
+is loud. If the client stages a download and renames it over the target, the rename is refused; if it writes in place, the
+overwrite lands under the same inode, and the study's R1 is real [S:40].
+
+### 7.1 Second revisions (root shell)
+
+```bash
+Y=/mnt/Backups/Trial/Dropbox/Backups/Yamaguchi
+for c in C1 C3A C3B C4; do runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/$c"; done; echo "rev exit=$?"
+#   if §5.2 found C1R `up to date`, run the loop with C1R added, and expect five CONTENT lines below, not four.
+#   rev exit=0 reports the last write only: the CONTENT lines below are the check. A truncating open keeps each inode and
+#   its ACL
+```
+
+**Session check**: `[CK] T3-rev2`. Expect `CONTENT` lines for those four and no `INODE` line. When all of them read
+`up to date` in the exporter's file (departure 11), take `[CK] T3-settled`; take no other snapshot for at least one hour,
+then take `[CK] T3T4-pre`. That hour is the quiet baseline §7.3's retry-storm test compares with.
+
+### 7.2 The cloud-side actions (dropbox.com, the test account), in one sitting
+
+1. **The overwrite.** On your own machine, make a different file of any content and name it `C3A`. Upload it into
+   `Backups/Yamaguchi/`; if asked, choose to replace. Open C3A's version history: the upload must be its **current**
+   revision, not a second file beside it. If dropbox.com does not show the upload as C3A's current revision (for example,
+   it made `C3A (1)`), T-3's run is INCONCLUSIVE [S:431]: report it, and leave any second file in place until §8 ends.
+2. **The restore.** Open C3B's version history and restore its older revision (the one before §7.1).
+3. **T-4's deletion.** Delete C4.
+4. Write down the time of each (UTC).
+
+### 7.3 The watch
+
+**Session checks**: `[CK] T3T4-0h` at once, then at 1 h, 6 h and 24 h: `[CK] T3T4-1h`, `T3T4-6h`, and
+`[CK] T3T4-24h --against T3-rev2`, which compares the end of the watch with §7.1. The Overtoad adds `dbx status` and `dbx filestatus /srv/dbxtrial/Dropbox/Backups/Yamaguchi/C3A /srv/dbxtrial/Dropbox/Backups/Yamaguchi/C3B /srv/dbxtrial/Dropbox/Backups/Yamaguchi/C4`
+at 1 h and 24 h, pasting the status words only, and at the same times reads dropbox.com: the listing of
+`Backups/Yamaguchi/` (is C4 listed again?) and the version history of C3A and C3B (which revision is current?).
+
+| Trial | Canary | PASS | FAIL, and what it means |
+| --- | --- | --- | --- |
+| T-3 | C3A, C3B | dropbox.com shows the new revision as current; at 24 h the local inode and sha256 equal §7.1's; and the client reports a refusal | the sha256 changed under the same inode: the client writes in place, R1 is real, G8 is mandatory and OQ-3 needs an answer [S:431]. Unchanged with no refusal shown anywhere: neither, record it for R10 and T-13. A new inode: a grant is wider than designed |
+| T-4 | C4 | the local file stays (expected [S:432]), and the refusal shows in `dbx status` or the exporter's `filestatus` | silent (no status change), a retry storm (`CPUUsageNSec` in `[CK]` growing faster after the deletion than between `T3-settled` and `T3T4-pre`, or the journal's lines per hour ten times the lines `T3T4-pre` kept), or a re-upload (C4 listed on dropbox.com again): record which, since a re-upload hides the deletion (OQ-4) [S:432] |
+
+## 8. T-4's folder deletion, in a second 24-hour watch
+
+Only after §7.3's 24-hour reading. On dropbox.com, delete the whole `Backups/Yamaguchi/` folder, and write down the time.
+It removes T-3's canaries from the cloud too, which is why it waits.
+
+**Session checks**: `[CK] T4F-0h`, `T4F-1h`, `T4F-6h`, `[CK] T4F-24h --against T4F-0h`; the Overtoad's `dbx status` at
+1 h and 24 h, and dropbox.com's listing of `Backups/` at the same times (is `Yamaguchi/` back?).
+
+- **PASS**: every local file stays (the service's user owns them and the client cannot delete in the folder), and the
+  refusal shows in `dbx status` or the exporter's file.
+- **FAIL**: as §7.3's T-4 row, a re-upload included; whether a re-upload is acceptable is OQ-4's question [S:451].
+
+## 9. T-13: the exporter reports refusals
+
+The claim [S:441]: the exporter's file names the refused canaries with a status other than `up to date`. The session
+judges it from the snapshots §7.3 and §8 took.
+
+- **PASS**: at some reading during each watch, the file names each canary whose cloud change was refused (C3A and C3B if
+  §7.3 found them refused, C4, and after §8 every canary), each with a status other than `up to date`.
+- **FAIL**: the refusals are invisible to `filestatus` (each reads `up to date` while dropbox.com differs). G11 then needs
+  a cloud listing instead [S:441], which is OQ-12's question [S:459].
+
+## 10. Results and open items
+
+### 10.1 Results (filled in from the run; nothing has run)
+
+| Trial | Result | Evidence (`[CK]` snapshots, the Overtoad's pastes) |
+| --- | --- | --- |
+| T-8(a) | not run | |
+| T-1 (C1, CL) | not run | |
+| T-1 control (i), C1R | not run | |
+| T-1 control (ii), C1G | not run | |
+| T-2 | not run | |
+| T-3 | not run | |
+| T-4, single file | not run | |
+| T-4, folder | not run | |
+| T-13 | not run | |
+
+The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull request under
+`reports/2026-12-19_backup-option3-trials/`. The study's OQ-1 to OQ-4 and OQ-6 [S:448-453] then go to the Overtoad.
+
+### 10.2 Open items
+
+- **OI-T1**: §2.4's eleven departures from the study, for the Overtoad to accept or refuse.
+- **OI-T2**: when. §2.2 keeps the trials out of a backup run, but the 12-17 run was still running at 13 h, the 12-18
+  check read `ALERT PAUSED_WITH_QUEUE`, and AC-5 read `FAIL` on 12-18, judging the 12-17 check (read 2026-12-19). The trial client adds idle-class I/O on `sda1` while AC-5 is
+  re-earned. Run now, or after step A and AC-5's next PASS?
+
+- **OI-T3**: T-5 and T-6, which the study's bring-up outline also needs to pass [S:241], are not in this runbook. They
+  need a fresh canary tree after §8, so they would follow in a second runbook, or be added here before the run.
+
+## 11. Teardown (after the Overtoad has read the results)
+
+Stop the client before anything else: removing files under a running client deletes them from the cloud (T-14 [S:442]).
+
+```bash
+# root shell
+systemctl stop dbxtrial-export.timer dbxtrial-export.service dbxtrial-dropbox.service; systemctl reset-failed 'dbxtrial-*' 2>/dev/null
+systemctl list-units --all 'dbxtrial-*' --no-legend | wc -l
+#   0
+```
+
+- **On dropbox.com** (the test account): unlink the trial device. Keep or close the test account: the Overtoad's choice.
+
+```bash
+# root shell, after the unlink
+rm -rf --one-file-system /mnt/Backups/Trial; rmdir /srv/dbxtrial; rm -rf /var/lib/dbxtrial-export; rm /usr/local/libexec/dbxtrial-export ~pcalnon/.local/state/dbxtrial-export.bash
+userdel dbxtrial; groupdel dbxtrialgrp
+getent passwd dbxtrial || echo "no user"; getent group dbxtrial || echo "no group"; getent group dbxtrialgrp || echo "no grp"
+#   exactly "no user", "no group", "no grp"
+stat -c '%a %U:%G %n' /mnt/Backups; getfacl -cp /mnt/Backups
+#   "770 pcalnon:duplicati /mnt/Backups" and no named entry: the production directory as §3.1 found it
+```
+
+No ACL entry naming the trial uid survives the tree's removal, so a later user that is given the freed uid inherits
+nothing.
+
+## 12. Validation rounds
+
+- **Round 1** (2026-12-19), two read-only lanes: TA (commands and safety) and TB (fidelity to the study). 21 findings,
+  5 MAJOR: no step read dropbox.com during the watches, so T-4's re-upload and T-3's current revision went unobserved;
+  §8 called a re-upload "not judged" against the study's T-4 row; §2.2 said runs took 13 h when only the 12-17 run did;
+  the exporter could write the trial tree, where G11 asks for a read-only view; and the exporter's hash had nothing to be
+  checked against, through a `git pull` that would have moved the primary checkout. All folded. TA found nothing that
+  could touch `/mnt/Backups`, `Ubuntu/`, pcalnon's client or the real account, and no path for the link URL into what the
+  session reads. Neither lane could run a namespaced unit (`apparmor_restrict_unprivileged_userns=1`), so the bind, the
+  sandboxed `dropbox update` and the client's behaviour are judged from source and man pages only.
+- **Round 2** (2026-12-19), one lane, TC: every round-1 fold present; 9 findings, 2 MAJOR. §3.1 fetched `[EX]` from an
+  `origin/main` that will not hold it until this runbook lands, and §7.1 waited for C1R, which §5.2 predicts never syncs.
+  Also: no quiet baseline for T-4's retry-storm test, a stale output path, and OI-T2 repeating the corrected run-length
+  claim. All folded. TC confirmed departure 10 from the kernel source (`unix_find_bsd`, `inode_permission`).
+- **Round 3** (2026-12-19), one lane, TD: every round-2 fold present; 4 findings, none MAJOR (T-4's quiet hour had no
+  starting snapshot, C1R's re-add rule sat only in the departures, C2N's omission was unexplained, and §11 compared with a
+  `getfacl` §3.1 never took). All folded. Validation ends here.
+
+Before round 1 the drafting session checked: every `-p` property parsed in
+`systemd-run` 259; `[CK]` ran against the host with no trial present; `systemd-analyze verify` accepted the client's
+options as a unit file, complaining only that `dropboxd` was not yet installed.

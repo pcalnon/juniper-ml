@@ -20,11 +20,14 @@ real one is called only through the mutation check's own probe, with signal 0, w
 * C3 the census under ``darwin``: exit 2, naming Linux, before any target runs.
 * C4 the mutation check's ``main`` under ``darwin``: returns 2 before it makes a sandbox or runs a check.
 * C5 the mutation check's ``host_refusal``: ``None`` on this host; a refusal when a fake ``killpg(-4242, 0)``
-  succeeds, or fails with anything but EINVAL; and the probe only ever sends signal 0.
+  succeeds, or fails with anything but EINVAL; and the probe only ever sends signal 0. Its ``sandbox_refusal``
+  (juniper-ml#2763): ``None`` here, which is why this script now runs inside the mutation check's sandbox, and a
+  refusal for a fake ``/proc`` whose ``self`` names another pid, whose pid 1 is not ``bwrap``, or that lists more
+  pids than the sandbox holds; ``None`` for a fake that has all three right.
 * C6 the census signals nothing: its source names no ``kill``, ``killpg``, ``send_signal`` or ``terminate`` call
   and imports no ``signal``.
 
-Usage::
+Usage (inside the sandbox the mutation check's docstring gives; C2 and C5 need it)::
 
     python3 util/ad-hoc/2026-12-14_kill_group_linux_only_check.py
 
@@ -40,6 +43,7 @@ import json
 import os
 import subprocess  # nosec B404 - runs this interpreter on fixed code only
 import sys
+import tempfile
 from pathlib import Path
 from types import ModuleType
 from unittest import mock
@@ -145,7 +149,24 @@ def check_c5() -> "tuple[bool, str]":
             outcomes[label] = module.host_refusal()
     expected_none = {"this host", "killpg fails EINVAL"}
     passed = all((outcomes[label] is None) == (label in expected_none) for label in outcomes) and signals == [0] * len(fakes)
-    return passed, json.dumps({"outcomes": outcomes, "signals sent by the fakes' callers": signals})
+    sandbox = {"this sandbox": module.sandbox_refusal()}
+    with tempfile.TemporaryDirectory() as tmp:
+        for label, self_pid, init, extra_pids in (
+            ("a fake with all three right", str(os.getpid()), "bwrap", 0),
+            ("self names another pid", str(os.getpid() + 1000), "bwrap", 0),
+            ("pid 1 is systemd", str(os.getpid()), "systemd", 0),
+            ("the host's pid count", str(os.getpid()), "bwrap", module.SANDBOX_MAX_PIDS + 5),
+        ):
+            proc = Path(tmp) / label.replace(" ", "-")
+            (proc / "1").mkdir(parents=True)
+            (proc / "1" / "comm").write_text(init + "\n")
+            (proc / "self").symlink_to(self_pid)
+            for pid in range(1000, 1000 + extra_pids):
+                (proc / str(pid)).mkdir()
+            sandbox[label] = module.sandbox_refusal(proc)
+    sandbox_none = {"this sandbox", "a fake with all three right"}
+    passed = passed and all((sandbox[label] is None) == (label in sandbox_none) for label in sandbox)
+    return passed, json.dumps({"outcomes": outcomes, "signals sent by the fakes' callers": signals, "sandbox_refusal": sandbox})
 
 
 def check_c6() -> "tuple[bool, str]":
@@ -171,7 +192,7 @@ def main() -> int:
         "C2 TestKillGroup on this host: all run and pass": check_c2,
         "C3 census under darwin: exit 2 before any target": check_c3,
         "C4 mutation check main under darwin: 2 before a sandbox": check_c4,
-        "C5 mutation check host_refusal: EINVAL only": check_c5,
+        "C5 mutation check host_refusal: EINVAL only; sandbox_refusal: the private sandbox only": check_c5,
         "C6 census signals nothing": check_c6,
     }
     failed = 0
