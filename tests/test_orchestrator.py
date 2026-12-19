@@ -577,6 +577,80 @@ class GateTests(unittest.TestCase):
         self.assertEqual(result["gates"]["P5"]["log"].count("$ "), 1, result["gates"]["P5"]["log"])
         self.assertNotIn("$ false", result["gates"]["P5"]["log"])
 
+    def test_one_passing_command_does_not_carry_a_failing_one(self):
+        """P4 and P7 require every command. The last success must not hide an earlier failure, or the reverse."""
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        cases = [
+            ("check passes, tests fail", {"check": "true", "gates": {"tests": ["false"]}}, "P4"),
+            ("check fails, tests pass", {"check": "false", "gates": {"tests": ["true"]}}, "P4"),
+            ("integration fails, then passes", {"check": "true", "gates": {"integration": ["false", "true"]}}, "P7"),
+            ("integration passes, then fails", {"check": "true", "gates": {"integration": ["true", "false"]}}, "P7"),
+        ]
+        for name, task, gate in cases:
+            with self.subTest(name=name):
+                result = self.run_gates(task)
+                self.assertEqual([k for k, v in result["gates"].items() if v["status"] == "fail"], [gate], result["gates"])
+                self.assertGreaterEqual(result["gates"][gate]["log"].count("$ "), 2, result["gates"][gate]["log"])
+        both = self.run_gates({"check": "true", "gates": {"tests": ["true"], "integration": ["true"]}})
+        self.assertEqual([k for k, v in both["gates"].items() if v["status"] == "fail"], [], both)
+
+    def test_p5_does_not_call_diff_cover_when_the_xml_step_fails(self):
+        calls = []
+
+        def runner(checkout, argv, timeout):
+            calls.append(list(argv))
+            if "xml" in argv:
+                return subprocess.CompletedProcess(argv, 2, "", "xml failed")
+            return subprocess.CompletedProcess(argv, 0, "", "")
+
+        (self.repo / "mod.py").write_text(FIXED)
+        result = gates.run_gates(self.repo, self.base, {"check": "true", "gates": {"coverage": ["test_mod"]}}, CFG, runner, self.tools)
+        self.assertEqual(result["gates"]["P5"]["status"], "fail")
+        self.assertIn("coverage run failed", result["gates"]["P5"]["reason"])
+        self.assertIn("xml failed", result["gates"]["P5"]["log"])
+        self.assertNotIn("fail-under", result["gates"]["P5"]["log"])
+        self.assertFalse(any(argv and argv[0] == "false" for argv in calls), calls)
+
+    def test_p6_reverts_a_code_file_whose_name_starts_with_test(self):
+        """`testing.py` is production code. `mod_test.py` is the test side because of its suffix."""
+        git(self.repo, "reset", "-q", "--hard", self.base)
+        (self.repo / "testing.py").write_text(MODULE)
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "add testing module")
+        base = git(self.repo, "rev-parse", "HEAD").strip()
+        (self.repo / "testing.py").write_text(FIXED)
+        (self.repo / "mod_test.py").write_text("print('covered')\n")
+        command = f"{sys.executable} -c \"import pathlib,sys; sys.exit(0 if 'return n / 2' in pathlib.Path('testing.py').read_text() else 1)\""
+        result = gates.run_gates(self.repo, base, {"check": "true", "gates": {"regression": command}}, CFG, gates.plain_runner, self.tools)
+        self.assertEqual(result["gates"]["P6"]["status"], "pass", result["gates"]["P6"])
+        self.assertEqual((self.repo / "testing.py").read_text(), FIXED)
+
+    def test_p6_puts_the_attempt_back_when_the_base_check_raises(self):
+        (self.repo / "mod.py").write_text(FIXED)
+        (self.repo / "test_mod.py").write_text(TEST)
+        seen = {"n": 0}
+
+        def runner(checkout, argv, timeout):
+            if argv and argv[0] == "sh" and any("unittest" in str(part) for part in argv):
+                seen["n"] += 1
+                if seen["n"] >= 2:
+                    raise RuntimeError("base check died")
+                return subprocess.CompletedProcess(argv, 0, "", "")
+            return gates.plain_runner(checkout, argv, timeout)
+
+        task = {"check": "true", "gates": {"regression": f"{sys.executable} -m unittest -q test_mod"}}
+        with self.assertRaisesRegex(RuntimeError, "base check died"):
+            gates.run_gates(self.repo, self.base, task, CFG, runner, self.tools)
+        self.assertEqual(seen["n"], 2)
+        self.assertEqual((self.repo / "mod.py").read_text(), FIXED)
+
+    def test_a_timed_out_command_fails_the_gate(self):
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        result = self.run_gates({"check": f"{sys.executable} -c 'import time; time.sleep(3)'", "gates": {"timeout_seconds": 1}})
+        self.assertEqual(result["gates"]["P4"]["status"], "fail", result["gates"].get("P4"))
+        self.assertIn("exit 124", result["gates"]["P4"]["log"])
+        self.assertIn("timed out", result["gates"]["P4"]["log"])
+
     def test_gate_specs_are_validated(self):
         for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"timeout_seconds": True}, {"owner": "me"}, []):
             with self.subTest(spec=spec), self.assertRaises(ValueError):
@@ -619,6 +693,22 @@ class SandboxTests(unittest.TestCase):
         self.assertIn("push URL is unset", sandbox.verify(box, self.boxes)[0])
         sandbox.remove(box, self.boxes)
         self.assertFalse(box.exists())
+
+    def test_verify_rejects_a_push_url_that_is_not_exactly_disabled(self):
+        """Git pushes to every push URL. DISABLED plus a real URL still publishes the sandbox."""
+        box = sandbox.create(self.repo, "t", self.base, self.boxes)
+        real = "https://example.invalid/proj.git"
+        git(box, "remote", "set-url", "--push", "origin", real)
+        self.assertEqual(git(box, "config", "--get-all", "remote.origin.pushurl").split(), [real])
+        self.assertTrue(sandbox.verify(box, self.boxes))
+        git(box, "remote", "set-url", "--push", "origin", "DISABLED")
+        self.assertEqual(sandbox.verify(box, self.boxes), [])
+        git(box, "remote", "set-url", "--push", "--add", "origin", real)
+        self.assertEqual(git(box, "config", "--get-all", "remote.origin.pushurl").split(), ["DISABLED", real])
+        self.assertTrue(sandbox.verify(box, self.boxes))
+        primary = subprocess.run(["git", "-C", str(self.repo), "config", "remote.origin.pushurl"], capture_output=True, env=GIT_ENV)
+        self.assertNotEqual(primary.returncode, 0)
+        self.assertTrue(box.exists())
 
     def test_remove_and_verify_refuse_anything_that_is_not_a_sandbox(self):
         for path in (self.repo, self.boxes / "proj", self.root / "sandbox--elsewhere"):
@@ -817,6 +907,38 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertFalse(probe.partway(skipped))
         self.assertTrue(probe.partway({"passed": False, "gates": {"P4": {"status": "pass"}}}))
         self.assertEqual(probe.difficulty([skipped, failed])[0], 3)
+
+    def test_a_dead_model_is_recorded_as_an_error_and_the_sandbox_is_removed(self):
+        def down(*_args, **_kwargs):
+            raise OSError("ollama unreachable")
+
+        result = local_attempt.run(self.conn, CFG, self.docs, "m", chat=down, **self.kw)
+        self.assertEqual((result["state"], result["passed"]), ("error", False), result)
+        self.assertIn("ollama unreachable", result["error"])
+        self.assertFalse(Path(result["sandbox"]).exists())
+        row = db.attempts(self.conn, self.docs["id"])[-1]
+        self.assertEqual((row["state"], row["passed"]), ("error", 0))
+
+    def test_a_skipped_model_does_not_change_an_agreed_estimate(self):
+        """Two models that pass with one diff are difficulty 0. A third that the clock skips is not a failure."""
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        fake, calls = self.chat({"a": good, "b": good, "c": good})
+        # clock: deadline, then once per model. 15 minutes is 900s, so the third model is past the cap.
+        ticks = iter([0, 0, 0, 1000])
+        agreed = probe.run(self.conn, CFG, self.docs, ["a", "b", "c"], chat=fake, clock=lambda: next(ticks), **self.kw)
+        self.assertEqual(([c[0] for c in calls], agreed["skipped"], agreed["difficulty"]), (["a", "b"], ["c"], 0), agreed)
+        self.assertEqual({a["diff_sha"] for a in agreed["attempts"]}, {agreed["attempts"][0]["diff_sha"]})
+        stored = self.conn.execute("SELECT difficulty FROM probes WHERE id = ?", (agreed["probe_id"],)).fetchone()[0]
+        self.assertEqual(stored, 0)
+
+    def test_a_probe_that_ran_one_model_stores_no_estimate(self):
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        fake, calls = self.chat({"a": good, "b": good})
+        ticks = iter([0, 0, 1000])
+        thin = probe.run(self.conn, CFG, self.docs, ["a", "b"], chat=fake, clock=lambda: next(ticks), **self.kw)
+        self.assertEqual((thin["skipped"], thin["difficulty"], [c[0] for c in calls]), (["b"], None, ["a"]))
+        stored = self.conn.execute("SELECT difficulty FROM probes WHERE id = ?", (thin["probe_id"],)).fetchone()[0]
+        self.assertIsNone(stored)
 
     def test_the_probe_runs_models_in_turn_within_its_caps(self):
         good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- new entry\n>>>>>>> REPLACE\n"
