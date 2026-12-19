@@ -1,0 +1,124 @@
+The Overtoad's answers to line L5's open-point questions (L5P-Q1 to L5P-Q22; L5P-Q5 dropped by lane L5PQ as moot),
+asked in six dialogs on 2026-12-14 and 2026-12-19 (UTC) before any SESOI or PES value was computed. Each section below
+is the verbatim record made when its answers arrived. Dialogs 1 and 2 were answered in session 10's first run (Claude
+Code transcript 6d3ce360), their answers extracted verbatim from that transcript on 2026-12-18 (run 2). Dialogs 3 to 6
+were asked in run 3 (Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206); Amp's dialog tool reports no answer time of
+its own, so their times are when the orchestrator recorded the answers. Run 2 (Amp thread
+T-01a28aa2-335f-7237-96a1-1caf8aea1b7a) had asked dialog 3 at 2026-12-18T19:32:35Z; its executor disconnected and that
+asking was never answered.
+
+Summary (candidate A unless named): dialog 1 (2026-12-14T01:42:21Z) L5P-Q1, Q2, Q3, Q4; dialog 2 (2026-12-14T14:06:49Z)
+L5P-Q6, Q18, Q11, Q8; dialog 3 (2026-12-19T12:45:03Z) L5P-Q7, Q15, Q9, Q10; dialog 5 (2026-12-19T12:58:21Z) L5P-Q14,
+Q20, Q13; dialog 4 (2026-12-19T13:32:05Z) L5P-Q19, Q17, Q16 (candidate C, "Cap yields"), Q12; dialog 6
+(2026-12-19T14:29:59Z) L5P-Q21, Q22.
+
+Where each question's candidate texts are: QUESTIONS_FOR_THE_OVERTOAD.txt (L5P-Q1 to Q4, Q6 to Q11, Q13 to Q15, Q18;
+its blocks for Q12, Q16, Q17 and Q19 are superseded), QUESTIONS_Q12_Q16_Q17_Q19_Q20.txt (those four as re-drafted and
+asked, and L5P-Q20), QUESTIONS_Q21_Q22.txt. The dialog forms as asked: DIALOG_dialogs_1_2_3.txt (its dialog 2 block was
+not asked; its dialog 3 and 4 blocks were asked as dialogs 2 and 3), DIALOG_dialogs_4_5.txt, DIALOG_dialog_6.txt.
+
+################ ANSWERS_L5P_dialogs1_2.txt
+The Overtoad's answers to line L5's open-point questions (L5P-Qn), verbatim from the transcript of
+session 10 (orchestrator 6d3ce360), 2026-12-14 (UTC). Each question as the dialog showed it; its options (label:
+description); the option chosen (the dialog's answer text); its candidate (option 1 = A, 2 = B, 3 = C, as
+tmp/reeval/l5/points_check/DIALOG_checked.txt maps them to patched_QUESTIONS_FOR_THE_OVERTOAD.txt, whose candidate
+texts are the record); the time the dialog opened and the first transcript record of its answer.
+
+=== Dialog 1: opened 2026-12-14T00:44:43.964Z, answered 2026-12-14T01:42:21.936Z
+
+L5P-Q1 [Sign draws]
+  Question: L5P-Q1 (dialog 1 of 5): The trading threshold uses how often an injected test signal's summed sign changes between consecutive multi-day blocks, averaged over 200 random draws of the signal, but each injected strength level gets its own 200 draws. Which draws should that rate average over?
+  Option 1 (A): Reserved set (Recommended): Draw a separate set of 200 signals for this rate alone, keyed apart from every injected level, so each level's runs stay independent of the others, as the ruled interval method treats them.
+  Option 2 (B): Shared draws: Use the same 200 signal draws at every injected level, scaled to it, so the rate is measured on exactly what is injected; the levels' results then become correlated, which the ruled interval method does not model.
+  Option 3 (C): One level's draws: Use the 200 draws injected at the smallest base level: measured on injected draws with the levels kept independent, but one level is singled out for a property of the whole signal structure, a choice no document anchors.
+  ANSWER: "Reserved set (Recommended)" (candidate A)
+
+L5P-Q2 [Pool look-bk]
+  Question: L5P-Q2 (dialog 1 of 5): The pooled 20-stock design combines four datasets that are each stored at two look-back windows, 32 and 64 trading days. Should it be built at both look-backs as two pooled datasets, or at one?
+  Option 1 (A): Both look-backs (Recommended): Two pooled datasets, each with its own values, floors and claims, as you ruled for trading claims; adds about 87 to 93 CPU hours, which at the budget's rates passes the 763-hour cap and would cut the multi-day floor block.
+  Option 2 (B): Look-back 64 only: One pooled dataset at 64 days, as the budget counted it; claims at 64 only. The window is the arc's habit rather than a documented rule, chosen after the study's results were read.
+  Option 3 (C): Look-back 32 only: One pooled dataset at 32 days, about 30 more evaluation dates per stock than at 64; claims at 32 only, likewise a window chosen after the study's results were read.
+  ANSWER: "Both look-backs (Recommended)" (candidate A)
+
+L5P-Q3 [Move scale]
+  Question: L5P-Q3 (dialog 1 of 5): The trading threshold divides the trading cost by the typical size of the demeaned multi-day return the trading rule bets on. For horizons of 2 to 63 days, should that size average one value per scored block, or every overlapping multi-day return inside the scored blocks?
+  Option 1 (A): One per block (Recommended): Average each scored block's own return, demeaned as the trading metric demeans it: exactly what a trading position is held over, and what the threshold's derivation prices.
+  Option 2 (B): Every return in blocks: Average the multi-day return starting at every evaluation day inside the scored blocks: the rule's wording read most literally, and less noisy, but it averages overlapping returns no position is held over.
+  ANSWER: "One per block (Recommended)" (candidate A)
+
+L5P-Q4 [Reversal]
+  Question: L5P-Q4 (dialog 1 of 5): One of the standard return predictors is short-term reversal, a regression on the trailing return over a fixed window. Should that window be 5 trading days (weekly) or 21 (monthly)?
+  Option 1 (A): 5 days (Recommended): The weekly reversal of Lehmann (1990), the source the literature review retrieved and cataloged.
+  Option 2 (B): 21 days: The monthly reversal of Jegadeesh (1990), which the literature review could not retrieve.
+  ANSWER: "5 days (Recommended)" (candidate A)
+
+=== Dialog 2: opened 2026-12-14T01:44:46.548Z, answered 2026-12-14T14:06:49.436Z
+
+L5P-Q6 [Ratio test]
+  Question: L5P-Q6 (dialog 2 of 5): You chose to test, against 1, the ratio of the two trading statistics' standard errors with a stationary bootstrap. What should that bootstrap resample?
+  Option 1 (A): Returns, positions held (Recommended): Resample each fold's daily returns in blocks, 2,000 draws at both Phase-1 block lengths, keeping the model's positions as made; the ratio is above 1 where its 5% quantile exceeds 1.
+  Option 2 (B): Rows with their positions: Resample each fold's rows, each position with its return, as the Phase-1 bootstrap resamples rows with their forecasts; the positions' own variation then enters the ratio's spread.
+  Option 3 (C): The null-arm runs: Use the 200 no-signal runs the floor measurement already makes, as the best-practices line measured the ratio; the positions are then a no-skill model's, not the verdict's.
+  ANSWER: "Returns, positions held (Recommended)" (candidate A)
+
+L5P-Q18 [Shown size]
+  Question: L5P-Q18 (dialog 2 of 5): Beside each trading verdict, the original statistic is shown with its rejection rate measured under no skill. Should that rate be measured before costs, at the no-skill boundary, or net of costs, as the statistic is shown?
+  Option 1 (A): Before costs (Recommended): Measure it on the gross return, the boundary at which the Phase-1 file states this size, the net rate beside; net of costs a no-skill rule loses money, so its rate understates the distortion.
+  Option 2 (B): Net of costs: Measure it as shown, net of the 5 bp cost, with the best-practices line's net figure beside; it describes the test inside its null rather than its size.
+  ANSWER: "Before costs (Recommended)" (candidate A)
+
+L5P-Q11 [Lag values]
+  Question: L5P-Q11 (dialog 2 of 5): At one day, the reversal and reframed-target tests take the most conservative of three lag choices (2, 7 and 15), with fixed-b critical values named only at lag 2. Which critical values should lags 7 and 15 use?
+  Option 1 (A): Fixed-b at every lag (Recommended): Read all three lags on one scale, as the best-practices rulings read their routes; with the normal's values, lags 7 and 15 rejected at 0.064 and 0.069 under no skill at one day.
+  Option 2 (B): Normal at 7 and 15: Use 1.645, the 5% one-sided value: still oversized there, though the most-conservative rule rejects only where lag 2 also rejects. The study read these lags against 2.0, not 1.645.
+  Option 3 (C): The study's 2.0: Use the study's skill threshold 2.0 at lags 7 and 15, as its harness read them: about a 2.3% test there (0.033 and 0.035 measured), stricter than the 5% level elsewhere.
+  ANSWER: "Fixed-b at every lag (Recommended)" (candidate A)
+
+L5P-Q8 [Check FAIL]
+  Question: L5P-Q8 (dialog 2 of 5): A known-outcome check that fails counts as evidence of an implementation defect, and the delay-reconstruction check alone has 80 cells. At what level is a cell declared failed?
+  Option 1 (A): Holm per benchmark (Recommended): Holm over each benchmark's cells, one-sided, the multiplicity control the Phase-1 file names; whether any cell fails is the same as under the draft's Bonferroni, and Holm names more of the failing cells.
+  Option 2 (B): Bonferroni per benchmark: Bonferroni over each benchmark's cells, as drafted: the first failure is declared alike, and fewer after it.
+  Option 3 (C): Each cell unadjusted: Each cell at one-sided 5% with no adjustment; with 80 cells a failure would appear by chance alone where the true ratio sits at the tolerance.
+  ANSWER: "Holm per benchmark (Recommended)" (candidate A)
+
+
+################ ANSWERS_L5P_dialog3.txt
+Dialog 3 of session 10 (L5P-Q7, Q15, Q9, Q10), asked again in run 3 (Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206)
+with the forms of tmp/reeval/s10b/DIALOG3_ASKED.txt unchanged (each option shown as 'label: description'). Run 2's
+asking (2026-12-18T19:32:35Z, Amp thread T-01a28aa2-335f-7237-96a1-1caf8aea1b7a) was never answered.
+Asked at about 2026-12-19T12:38:30Z (after the 12:38:04Z log line); all four answers returned together, recorded at 2026-12-19T12:45:03Z
+(Amp's dialog tool reports no answer time of its own). Verbatim tool results:
+
+L5P-Q7 ANSWER: User selected option 1: Mirror the replication rule (Recommended): Refuted when presence holds at neither look-back and, at one look-back, at least two of the three sets show no rejection with power of at least 0.8; otherwise not measurable.
+L5P-Q15 ANSWER: User selected option 1: Share at every horizon (Recommended): Presence decided at one day, where its heterogeneity test was size-checked; the rolling-window share judged at every horizon with its margin there, as every other share is.
+L5P-Q9 ANSWER: User selected option 1: Both input sets (Recommended): Every configuration of either set gets its verdict in its own multiple-testing family, the twelve configurations claimed reported beside each claim; the information contrasts stay on absolute returns.
+L5P-Q10 ANSWER: User selected option 1: Pass rule, then pairs (Recommended): Pass when coverage over 1,000 synthetic runs per ratio is within three Monte Carlo errors of 95%; on failure, check paired resampling the same way before any result, else show the ruled interval's measured coverage.
+
+################ ANSWERS_L5P_dialog5.txt
+Dialog 5 of session 10 (L5P-Q14, Q20, Q13), asked in run 3 (Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206) at
+2026-12-19T12:45:24Z (s10c/DIALOG5_ASKED.txt); all three answers returned together, recorded at 2026-12-19T12:58:21Z (Amp's dialog
+tool reports no answer time of its own). Verbatim tool results:
+
+L5P-Q14 ANSWER: User selected option 1: New Phase-1 version (Recommended): The Phase-1 file fixes the factorial's cells, and the permission's own example is a recomputed cell of a configuration the study ran; a version pushed before any factorial result removes the doubt.
+L5P-Q20 ANSWER: User selected option 1: Reported beside (Recommended): The Phase-1 file decides that verdict on the configurations the study ran and reports every configuration L5 adds to the floor runs beside; your re-selection ruling adds it under that very rule. Three configurations stay compared.
+L5P-Q13 ANSWER: User selected option 1: Re-fit on each universe (Recommended): Re-fit by each universe's own walk-forward folds and test on its rows after 2023-12-27 only, as every other claim is replicated.
+
+################ ANSWERS_L5P_dialog4.txt
+Dialog 4 of session 10 (L5P-Q19, Q17, Q16, Q12), asked in run 3 (Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206)
+from s10c/DIALOG4_ASKED.txt; all four answers returned together, recorded at 2026-12-19T13:32:05Z (Amp's dialog tool reports no answer
+time of its own). Verbatim tool results:
+
+L5P-Q19 ANSWER: User selected option 1: The design as ruled (Recommended): Add every run of the design as it stood when you set the cap that the budget never counted, an added configuration's included; runs later rulings add (second pooled dataset, extra seeds) count within 763, so the multi-day block is still cut.
+L5P-Q17 ANSWER: User selected option 1: Stop and ask (Recommended): No further run starts until you rule, logged: whole-block cuts, the ruling's only remedy past the cap, are then spent. If extra Mackey-Glass seeds cause it after the floor blocks have run, the later benchmarks wait.
+L5P-Q16 ANSWER: User selected option 3: Cap yields: Take every seed the calculation asks, about 1.5 to 1.7 CPU hours each before the precision factor and the MLP's training; known only after the floor blocks have run, they cut no block, and past the cap your stop-or-run answer applies.
+L5P-Q12 ANSWER: User selected option 1: Every carried-row block (Recommended): Every floor block the carried rows run in (every structure and arm, the multi-day block included, which the recommended cap reading cuts at budget rates), in its own families: about 22 (linear) to 194 (RFF) CPU hours, added to the cap under that reading.
+
+################ ANSWERS_L5P_dialog6.txt
+Dialog 6 of session 10 (L5P-Q21, Q22; from lane L5F2C's MAJOR L5F2C-1, checked by lane L5QC), asked in run 3 (Amp thread
+T-01a28e4c-da26-7687-8bdf-4a87afe4a206) from tmp/reeval/l5/q21_q22_check/DIALOG_FORMS.txt unchanged (candidate texts:
+QUESTIONS_L5P_Q21_Q22_checked.txt there); both answers returned together, recorded at 2026-12-19T14:29:59Z (Amp's dialog tool reports no
+answer time of its own). Verbatim tool results:
+
+L5P-Q21 ANSWER: User selected option 1: Either supports, one refutes (Recommended): Low power is the explanation if either window finds skill the five-stock pools missed; it is ruled out if one window, sensitive enough, finds none and neither finds skill. This matches your E7 ruling and the one-window replication rule.
+L5P-Q22 ANSWER: User selected option 1: One family, both windows (Recommended): Correct all 26 tests together, as you ruled for the model's own claims; "unpredictable" needs every predictor to show nothing at both windows, and the check that the model misses published skill reads both windows too.
+

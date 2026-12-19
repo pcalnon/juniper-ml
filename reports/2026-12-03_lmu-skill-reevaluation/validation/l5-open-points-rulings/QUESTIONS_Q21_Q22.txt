@@ -1,0 +1,96 @@
+QUESTIONS FOR THE OVERTOAD -- L5P-Q21 and L5P-Q22, as checked by lane L5QC (session 10 run 3, 2026-12-19 UTC). A
+corrected copy of tmp/reeval/s10c/QUESTIONS_L5P_Q21_Q22.txt (the orchestrator's draft, unchanged on disk); each change
+carries the id of its finding in tmp/reeval/l5/q21_q22_check/findings.txt. Both questions arise from lane L5F2C's MAJOR
+finding L5F2C-1 (tmp/reeval/l5/v0_3_check/findings.txt) on line L5's draft v0.3
+(tmp/reeval/l5/prereg_v0_3_pass2/l5_preregistration_DRAFT_v0_3.md, sha256 e598f657...), and both follow from ruling
+L5P-Q2 A of 2026-12-14T01:42:21Z ("two pooled datasets, each with its own values (Part 2), floors and claims", the
+pooled design at both look-backs, 32 and 64). Neither needs a value in view; both must be ruled before any value,
+because E4's REFUTED branch reads SESOI_u,h and E5's refuting branch reads Holm's level. Neither is settled by a
+document: the draft's L5-9.1 leaves "aggregation" to L5, and the plan's E4 and E5 rows, PR-3.8 and PR-5.5 each name
+one pooled design. Each candidate's "Text:" is the text a ruling adopts, <RULINGS-TIME> replaced by the answer time
+(L5QC-9).
+
+=== L5P-Q21. E4's share over the pooled design's two look-backs (L5-9.4 (b))
+Premises:
+ - L5-9.4 (b) (draft v0.3): "SUPPORTED when the pooled design (L5-7.9) passes U2's threshold (Holm, replicated by the
+   declared route) for a configuration of L5-7.9 (b) ... where the five-ticker pools' same configuration did not;
+   REFUTED when the pooled design's floor for the arm of the matching kind lies below SESOI_u,h and its claim of absence
+   holds ...; INCONCLUSIVE when that floor lies below SESOI_u,h and neither holds; NOT MEASURABLE when it lies at or
+   above." It names one pooled design and no look-back.
+ - L5-8.1 (draft v0.3): "A hypothesis is a (model, configuration, use case, horizon, look-back) claim; ... a claim is
+   replicated on two of C1 to C3 at one look-back".
+ - Ruling L5P-Q7 A of 2026-12-19T12:45:03Z, as the draft carries it in L5-9.5 (a): "REFUTED when that holds at neither
+   look-back and at least two of C1 to C3 are REFUTED at one look-back" (L5QC-8).
+ - The plan's E4 row, ratified as written (PR-3.8): "a higher-power design reachable in process ... detects what the
+   five-ticker design could not / that design, at a floor below the plausible size, detects nothing either (which
+   supports E5)" (L5QC-1).
+Candidates:
+ A (recommended; new, L5QC-1) Either supports, one refutes. Why: support from any reachable design and refutation from
+   the design whose floor is below, as the ratified E4 row reads; replication "at one look-back" (PR-1.3, L5-8.1); and
+   ruling L5P-Q7 A's pattern (refuted at one look-back where presence holds at neither). A look-back whose floor lies at
+   or above SESOI_u,h never refutes (L5-9.11) and so never blocks the other. Text (appended to L5-9.4 (b)): "The pooled
+   design's two datasets (L5-7.9 (a), ruling L5P-Q2) are each read against the five-ticker pools at the same look-back,
+   each pooled claim a member of its configuration's family (L5-8.1, L5-8.2); the share is SUPPORTED where it is
+   SUPPORTED at either look-back, REFUTED where it is REFUTED at one or both and SUPPORTED at neither, NOT MEASURABLE
+   where it is NOT MEASURABLE at both, and INCONCLUSIVE otherwise (the Overtoad's ruling L5P-Q21 of <RULINGS-TIME>,
+   before any value: L5-0.4)."
+ B (the draft's A) Either supports, both must refute. Why not first: a look-back whose floor lies at or above
+   SESOI_u,h, which can never refute, turns the other look-back's refutation into INCONCLUSIVE; it does not mirror ruling
+   L5P-Q7 A, which refutes at one look-back. Text: the same first clause; "the share is SUPPORTED where it is SUPPORTED
+   at either look-back, REFUTED where it is REFUTED at both, NOT MEASURABLE where it is NOT MEASURABLE at both, and
+   INCONCLUSIVE otherwise (the Overtoad's ruling L5P-Q21 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C (the draft's B) Both must support, one refutes. Why not first: it reads the ratified row's "a higher-power design
+   ... detects" as requiring every such design to detect, and is stricter than the replication rule's "at one look-back" (L5QC-5).
+   Text: the same first clause; "the share is SUPPORTED where it is SUPPORTED at both look-backs, REFUTED where it is
+   REFUTED at either and SUPPORTED at neither, NOT MEASURABLE where it is NOT MEASURABLE at both, and INCONCLUSIVE
+   otherwise (the Overtoad's ruling L5P-Q21 of <RULINGS-TIME>, before any value: L5-0.4)."
+ D (the draft's C) No combined verdict. Why not first: no single share per (u, h), where the plan's default reads "the
+   pooled design deciding its share" (L5-9.1) and PR-3.8's joint report of E4 and E5 is "for (u, h)"; beside L5P-Q22's
+   combined E5 it sets a per-look-back E4 against a per-(u, h) E5 (L5QC-5). Text: the same first clause; "a share
+   verdict is given at each look-back, both reported, and none combines them; E4's share is SUPPORTED, REFUTED,
+   INCONCLUSIVE or NOT MEASURABLE per look-back (the Overtoad's ruling L5P-Q21 of <RULINGS-TIME>, before any value:
+   L5-0.4)."
+Consequence: none of A to D changes a run or a value (every pooled run at both look-backs is fixed by ruling L5P-Q2 A);
+each changes only how two per-look-back verdicts are read. Under every candidate the pooled configurations' U2 family
+holds sixteen members (eight horizons at each look-back: L5-8.2), so "either look-back" spends no further Holm budget.
+
+=== L5P-Q22. E5's share over the two look-backs: the refuting family, and both branches' reading (L5-8.4; PR-5.5)
+Premises:
+ - L5-8.4 (draft v0.3): "At each (u, h), the standard predictors of L5-7.7 form one family for the refuting branch (a
+   predictor's lower bound at Holm's level across the predictors); its members: T3.1's four predictors, T3.3's two
+   statistics, T3.4's arms ...: thirteen, counted where each runs. The supporting branch is by equivalence, with no Holm
+   (PR-5.5)."
+ - L5-7.9 (a) (draft v0.3, ruling L5P-Q2 A): "two pooled datasets, each with its own values (Part 2), floors and
+   claims": the predictors' tests run on both (L5QC-7); L5-4.7, block P, runs their floors "at each of its two
+   look-backs (L5-7.9 (a), ruling L5P-Q2)".
+ - PR-1.3, U1 threshold: "both look-backs enter the family if both are tried"; rulings L5D-Q3 A ("both in one Holm
+   family per configuration") and L5D-Q22 A ("over the horizons at each tried look-back") (L5QC-4).
+ - PR-5.5's second refuting branch: "the model's one-sided 95% upper bound of theta+ on the pooled design at h lies below
+   the smaller of those effects' 95% lower bounds" (one bound named; two exist: L5QC-2).
+Candidates:
+ A (recommended) One family over both look-backs; support at both. Why: PR-1.3 puts both look-backs in one family when
+   both are tried, and rulings L5D-Q3 A and L5D-Q22 A applied it to every use-case family; support stays an
+   intersection over every (predictor, look-back), with no second chance at it. Text (replacing "thirteen, counted where
+   each runs."): "thirteen at each of the pooled design's two look-backs (L5-7.9 (a), ruling L5P-Q2), twenty-six members
+   where both run, a member being a (predictor, look-back) claim (L5-8.1) (look-backs, not arms: a predictor's test on
+   the pooled design is one per look-back; the two arms are its floors); the supporting branch reads every predictor's
+   floor and bound at both look-backs; PR-5.5's second refuting branch holds where the model's upper bound lies below
+   those effects' lower bounds on both pooled datasets (the model fails to reach them at either look-back) (the
+   Overtoad's ruling L5P-Q22 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B (the draft's B) A family per look-back; both must refute. Why not first: E5's refutation is replicated "as U2's
+   claims are (PR-1.3)", at one look-back, and PR-1.3 holds both look-backs in one family; B asks a predictor to pass in
+   each look-back's family (L5QC-4). Text: "thirteen, counted where each runs, in one family at each of the pooled
+   design's two look-backs (L5-7.9 (a), ruling L5P-Q2); the refuting branch holds where a predictor passes in each
+   family, the same predictor or another, and the supporting branch reads every predictor's floor and bound at both
+   look-backs; PR-5.5's second refuting branch holds where the model's upper bound lies below those effects' lower
+   bounds on both pooled datasets (the Overtoad's ruling L5P-Q22 of <RULINGS-TIME>, before any value: L5-0.4)." (L5QC-6)
+ C (new, L5QC-3) One family over both look-backs; support at one. Why not first: E5 would be SUPPORTED where every
+   predictor passes at one look-back and no refuting branch holds at either, as ruling L5P-Q7 A reads E7's absence; but
+   PR-5.5's support has no multiplicity control ("Holm ... has no part in it"), and either look-back gives it two
+   chances that nothing corrects. Text: as A, with "the supporting branch reads every predictor's floor and bound at
+   both look-backs" replaced by "E5 is SUPPORTED where, at one look-back, every predictor's floor lies below SESOI_u,h
+   and every predictor's upper bound below its m_u, and neither refuting branch holds; NOT MEASURABLE where, at each look-back,
+   some predictor's floor lies at or above SESOI_u,h".
+Consequence: no candidate changes a run or a value. A sets Holm's level over up to 26 members (stricter per member); B
+keeps 13 per family and asks both look-backs to refute; C is A with support possible from one look-back. All three
+read PR-5.5's second refuting branch at both pooled datasets.

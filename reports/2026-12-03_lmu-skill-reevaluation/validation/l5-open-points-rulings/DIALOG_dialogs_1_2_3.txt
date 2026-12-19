@@ -1,0 +1,182 @@
+DIALOG FORMS (checked) -- line L5's open-point questions for the Overtoad, in asking order
+Lane L5PQ, session 10, 2026-12-14 (UTC). Plain text, one field per line.
+Each form summarizes one question of patched_QUESTIONS_FOR_THE_OVERTOAD.txt (beside this file), whose candidate texts
+stay the record; each option keeps its candidate's meaning (option 1 is candidate A, option 2 B, option 3 C). Lane L5P's
+DIALOG.txt (tmp/reeval/l5/open_points/) is the source of the forms kept; lane L5PQ changed L5P-Q1, Q2, Q4, Q6, Q11 and
+Q13, dropped L5P-Q5 (V0 is 0) and added L5P-Q14 to Q19 (tmp/reeval/l5/points_check/findings.txt).
+Five dialogs of at most four questions, the one the values lane needs first; dialog 2 holds the budget questions, whose
+answers bear on what the cap cuts. Limits checked by check_dialog_checked.py beside this file: header at most 12
+characters; question at most two sentences; two to four options; label at most 6 words, the first ending
+"(Recommended)"; description at most 45 words.
+
+##### Dialog 1 (the values lane needs these)
+
+=== L5P-Q1
+Header: Sign draws
+Question: The trading threshold uses how often an injected test signal's summed sign changes between consecutive multi-day blocks, averaged over 200 random draws of the signal, but each injected strength level gets its own 200 draws. Which draws should that rate average over?
+Option 1 label: Reserved set (Recommended)
+Option 1 description: Draw a separate set of 200 signals for this rate alone, keyed apart from every injected level, so each level's runs stay independent of the others, as the ruled interval method treats them.
+Option 2 label: Shared draws
+Option 2 description: Use the same 200 signal draws at every injected level, scaled to it, so the rate is measured on exactly what is injected; the levels' results then become correlated, which the ruled interval method does not model.
+Option 3 label: One level's draws
+Option 3 description: Use the 200 draws injected at the smallest base level: measured on injected draws with the levels kept independent, but one level is singled out for a property of the whole signal structure, a choice no document anchors.
+
+=== L5P-Q2
+Header: Pool look-bk
+Question: The pooled 20-stock design combines four datasets that are each stored at two look-back windows, 32 and 64 trading days. Should it be built at both look-backs as two pooled datasets, or at one?
+Option 1 label: Both look-backs (Recommended)
+Option 1 description: Two pooled datasets, each with its own values, floors and claims, as you ruled for trading claims; adds about 87 to 93 CPU hours, which at the budget's rates passes the 763-hour cap and would cut the multi-day floor block.
+Option 2 label: Look-back 64 only
+Option 2 description: One pooled dataset at 64 days, as the budget counted it; claims at 64 only. The window is the arc's habit rather than a documented rule, chosen after the study's results were read.
+Option 3 label: Look-back 32 only
+Option 3 description: One pooled dataset at 32 days, about 30 more evaluation dates per stock than at 64; claims at 32 only, likewise a window chosen after the study's results were read.
+
+=== L5P-Q3
+Header: Move scale
+Question: The trading threshold divides the trading cost by the typical size of the demeaned multi-day return the trading rule bets on. For horizons of 2 to 63 days, should that size average one value per scored block, or every overlapping multi-day return inside the scored blocks?
+Option 1 label: One per block (Recommended)
+Option 1 description: Average each scored block's own return, demeaned as the trading metric demeans it: exactly what a trading position is held over, and what the threshold's derivation prices.
+Option 2 label: Every return in blocks
+Option 2 description: Average the multi-day return starting at every evaluation day inside the scored blocks: the rule's wording read most literally, and less noisy, but it averages overlapping returns no position is held over.
+
+=== L5P-Q4
+Header: Reversal
+Question: One of the standard return predictors is short-term reversal, a regression on the trailing return over a fixed window. Should that window be 5 trading days (weekly) or 21 (monthly)?
+Option 1 label: 5 days (Recommended)
+Option 1 description: The weekly reversal of Lehmann (1990), the source the literature review retrieved and cataloged.
+Option 2 label: 21 days
+Option 2 description: The monthly reversal of Jegadeesh (1990), which the literature review could not retrieve.
+
+##### Dialog 2 (the CPU cap, the seed cap and an added configuration)
+
+=== L5P-Q19
+Header: Omitted runs
+Question: Your 763-hour cap adds the five items the budget left unmeasured at their timing projections, but the budget also omits runs the design makes, mainly negative controls (about 64 to 69 CPU hours). Do those count within the 763, or are they added like the five?
+Option 1 label: Add them like the five (Recommended)
+Option 1 description: Count each omitted run at its timing probe's projection on top of the 763, as your ruling's reason intended: a block is cut only where a probe shows the design costs more than recorded.
+Option 2 label: Count them within 763
+Option 2 description: Keep the five named items as the only additions; the omitted runs then compete with the floor blocks for the 763, and at the budget's rates the multi-day floor block would be cut first.
+
+=== L5P-Q17
+Header: Past the cap
+Question: If the timing probes still project a total above the CPU cap after the four cuttable floor blocks are cut, what happens? The core blocks are never cut.
+Option 1 label: Stop and ask (Recommended)
+Option 1 description: No further run starts until you rule, logged: the ruling's only remedy past the cap, whole-block cuts, is then spent.
+Option 2 label: Run past the cap
+Option 2 description: The core blocks and the remaining benchmarks run anyway, the excess logged as a deviation; the cap then binds only the four cuttable blocks.
+
+=== L5P-Q16
+Header: Seed cap
+Question: You capped the Mackey-Glass training seeds at 10, but the Phase-1 file itself asks that comparison for as many seeds as a power calculation needs. If that calculation asks more than 10, what holds?
+Option 1 label: Cut the comparison (Recommended)
+Option 1 description: Stop at 10 and report the comparison as cut, its 10-seed result beside, deciding nothing; the capacity presence verdict is then inconclusive, which triggers the MNIST check. No Phase-1 change is needed.
+Option 2 label: Amend the Phase-1 file
+Option 2 description: A new Phase-1 version carries the cap, and the verdict is read at 10 seeds with the power they reach, an equivalence verdict included.
+Option 3 label: Cap yields
+Option 3 description: Take every seed the calculation asks, those beyond 10 counted against the CPU cap.
+
+=== L5P-Q12
+Header: Added config
+Question: If the pending re-selection on corrected data ranks first a configuration the floor runs do not include, you ruled that it joins them and the factorial. Which detection-floor blocks should it join?
+Option 1 label: Every carried-row block (Recommended)
+Option 1 description: One more carried row in every floor block (every structure and arm, horizons beyond one day included), in its own families: about 21 (linear) to 181 (RFF) CPU hours at the budget's rates.
+Option 2 label: Factorial blocks only
+Option 2 description: Only the floor runs its factorial cells need (as-run columns, corrected columns, the reference memory at order 32) and its one-day verdicts: about 9 to 76 CPU hours.
+
+##### Dialog 3 (tests and what is shown beside the verdicts)
+
+=== L5P-Q6
+Header: Ratio test
+Question: You chose to test, against 1, the ratio of the two trading statistics' standard errors with a stationary bootstrap. What should that bootstrap resample?
+Option 1 label: Returns, positions held (Recommended)
+Option 1 description: Resample each fold's daily returns in blocks, 2,000 draws at both Phase-1 block lengths, keeping the model's positions as made; the ratio is above 1 where its 5% quantile exceeds 1.
+Option 2 label: Rows with their positions
+Option 2 description: Resample each fold's rows, each position with its return, as the Phase-1 bootstrap resamples rows with their forecasts; the positions' own variation then enters the ratio's spread.
+Option 3 label: The null-arm runs
+Option 3 description: Use the 200 no-signal runs the floor measurement already makes, as the best-practices line measured the ratio; the positions are then a no-skill model's, not the verdict's.
+
+=== L5P-Q18
+Header: Shown size
+Question: Beside each trading verdict, the original statistic is shown with its rejection rate measured under no skill. Should that rate be measured before costs, at the no-skill boundary, or net of costs, as the statistic is shown?
+Option 1 label: Before costs (Recommended)
+Option 1 description: Measure it on the gross return, the boundary at which the Phase-1 file states this size, the net rate beside; net of costs a no-skill rule loses money, so its rate understates the distortion.
+Option 2 label: Net of costs
+Option 2 description: Measure it as shown, net of the 5 bp cost, with the best-practices line's net figure beside; it describes the test inside its null rather than its size.
+
+=== L5P-Q11
+Header: Lag values
+Question: At one day, the reversal and reframed-target tests take the most conservative of three lag choices (2, 7 and 15), with fixed-b critical values named only at lag 2. Which critical values should lags 7 and 15 use?
+Option 1 label: Fixed-b at every lag (Recommended)
+Option 1 description: Read all three lags on one scale, as the best-practices rulings read their routes; with the normal's values, lags 7 and 15 rejected at 0.064 and 0.069 under no skill at one day.
+Option 2 label: Normal at 7 and 15
+Option 2 description: Use 1.645, the 5% one-sided value: still oversized there, though the most-conservative rule rejects only where lag 2 also rejects. The study read these lags against 2.0, not 1.645.
+Option 3 label: The study's 2.0
+Option 3 description: Use the study's skill threshold 2.0 at lags 7 and 15, as its harness read them: about a 2.3% test there (0.033 and 0.035 measured), stricter than the 5% level elsewhere.
+
+=== L5P-Q8
+Header: Check FAIL
+Question: A known-outcome check that fails counts as evidence of an implementation defect, and the delay-reconstruction check alone has 80 cells. At what level is a cell declared failed?
+Option 1 label: Holm per benchmark (Recommended)
+Option 1 description: Holm over each benchmark's cells, one-sided, the multiplicity control the Phase-1 file names; whether any cell fails is the same as under the draft's Bonferroni, and Holm names more of the failing cells.
+Option 2 label: Bonferroni per benchmark
+Option 2 description: Bonferroni over each benchmark's cells, as drafted: the first failure is declared alike, and fewer after it.
+Option 3 label: Each cell unadjusted
+Option 3 description: Each cell at one-sided 5% with no adjustment; with 80 cells a failure would appear by chance alone where the true ratio sits at the tolerance.
+
+##### Dialog 4 (verdict rules)
+
+=== L5P-Q7
+Header: Drift absent
+Question: Non-stationarity counts as present when the fold-to-fold heterogeneity test rejects on two of the three confirmation sets at one look-back. When should it count as refuted rather than not measurable?
+Option 1 label: Mirror the replication rule (Recommended)
+Option 1 description: Refuted when presence holds at neither look-back and, at one look-back, at least two of the three sets show no rejection with power of at least 0.8; otherwise not measurable.
+Option 2 label: Every set powered
+Option 2 description: Refuted only when every confirmation set, at both look-backs, shows no rejection with power of at least 0.8; one underpowered set leaves it not measurable.
+
+=== L5P-Q15
+Header: Drift share
+Question: You ruled that horizon 1 decides the non-stationarity checks and set the rolling-window share's margin at each horizon. Does horizon 1 decide that share too, or only the presence test, the share being judged at every horizon like every other share?
+Option 1 label: Share at every horizon (Recommended)
+Option 1 description: Presence decided at one day, where its heterogeneity test was size-checked; the rolling-window share judged at every horizon with its margin there, as every other share is.
+Option 2 label: Both at one day
+Option 2 description: Both verdicts decided at one day, the longer horizons reported beside without a verdict.
+
+=== L5P-Q9
+Header: Risk inputs
+Question: The volatility comparison runs the model on two input sets, absolute returns (the HAR model's information) and the study's high-low-range inputs. Which input set's configurations should get risk-forecast verdicts?
+Option 1 label: Both input sets (Recommended)
+Option 1 description: Every configuration of either set gets its verdict in its own multiple-testing family, the twelve configurations claimed reported beside each claim; the information contrasts stay on absolute returns.
+Option 2 label: Absolute returns only
+Option 2 description: As drafted: the absolute-return configurations decide and the high-low-range ones are reported beside without a verdict, so the study's own volatility configuration gets none.
+Option 3 label: High-low range only
+Option 3 description: The study's high-low-range configurations decide; the absolute-return ones, at equal information with HAR, are reported beside without a verdict.
+
+=== L5P-Q10
+Header: Coverage
+Question: Before any detection-floor result is read, the floors' bootstrap intervals are checked on synthetic power curves with known ratios. What counts as passing, and what happens on a failure?
+Option 1 label: Pass rule, then pairs (Recommended)
+Option 1 description: Pass when coverage over 1,000 synthetic runs per ratio is within three Monte Carlo errors of 95%; on failure, check paired resampling the same way before any result, else show the ruled interval's measured coverage.
+Option 2 label: Keep, show coverage
+Option 2 description: The same pass rule; on failure keep the ruled interval and show its measured coverage beside every verdict that reads it.
+Option 3 label: Withhold the verdicts
+Option 3 description: The same pass rule; on failure withhold the evaluation-power and estimation-variance verdicts until the failure is explained in the deviation log.
+
+##### Dialog 5 (an added configuration's factorial cells; the pooled design's replication)
+
+=== L5P-Q14
+Header: Factorial
+Question: If the re-selection adds a configuration, you ruled that it joins the factorial, citing the Phase-1 file's permission for cells where two or more corrections apply. Does that permission reach it, or does its entry need a new version of the Phase-1 file?
+Option 1 label: New Phase-1 version (Recommended)
+Option 1 description: The Phase-1 file fixes the factorial's cells, and the permission's own example is a recomputed cell of a configuration the study ran; a version pushed before any factorial result removes the doubt.
+Option 2 label: The permission reaches it
+Option 2 description: Each factorial cell of the added configuration has two or more corrections, so this file adds it, as your ruling's text says, with no new Phase-1 version.
+
+=== L5P-Q13
+Header: Late rows
+Question: A claim found on the pooled 20-stock design is replicated on both 2019-2026 confirmation universes over their rows after 2023-12-27. How should the configuration be fitted for that replication?
+Option 1 label: Re-fit on each universe (Recommended)
+Option 1 description: Re-fit by each universe's own walk-forward folds and test on its rows after 2023-12-27 only, as every other claim is replicated.
+Option 2 label: Apply the pooled fit
+Option 2 description: Score those rows once with the pooled design's last fitted model: a single fit, tested two years past its training data on ten of its own stocks.
+Option 3 label: One fit at the split
+Option 3 description: Fit once on each universe's rows up to 2023-12-27 and test once on the rows after: one held-out partition, as the undeclared route would have read its partitions.
