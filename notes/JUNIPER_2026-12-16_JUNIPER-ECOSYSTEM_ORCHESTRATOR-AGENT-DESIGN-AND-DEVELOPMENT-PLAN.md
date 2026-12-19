@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.3.0 (2026-12-17)
-- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1 and O2 are built (§9.1, §9.2); O3 is next.
+- **Version**: 0.4.0 (2026-12-18)
+- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1, O2 and O3's machinery are built (§9.1 to §9.3); O3's first real cloud launch waits for the Overtoad's go (§9.3, §11 question 4).
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -25,12 +25,12 @@ What stays from the Ollama plan: the triage's hard exclusions (§6.3 there; `uti
 
 Prerequisites 1 and 2 (§6) ask a local model to load AGENTS.md and the memory files first. Measured on this host:
 
-| File | Bytes | About, in tokens |
-| --- | --- | --- |
-| `Juniper/AGENTS.md` (parent) | 40,177 | 10,000 |
-| `juniper-ml/AGENTS.md` | 27,915 | 7,000 |
-| `juniper-cascor/AGENTS.md` | 57,109 | 14,000 |
-| `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/memory/MEMORY.md` (index of 375 files) | 24,762 | 6,000 |
+| File                                                                                                           | Bytes  | About, in tokens |
+|----------------------------------------------------------------------------------------------------------------|--------|------------------|
+| `Juniper/AGENTS.md` (parent)                                                                                   | 40,177 | 10,000           |
+| `juniper-ml/AGENTS.md`                                                                                         | 27,915 | 7,000            |
+| `juniper-cascor/AGENTS.md`                                                                                     | 57,109 | 14,000           |
+| `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/memory/MEMORY.md` (index of 375 files) | 24,762 | 6,000            |
 
 A juniper-ml task would spend about 23,000 tokens of `qwen2.5-coder:7b`'s 32,768 on context before the task text, and the benchmark measured 11.9 s of prefill at about 20,000 tokens (Ollama plan §5.6). A cascor task does not fit at all. So the orchestrator compiles a **context pack** per task (§5.2): the hazards verbatim, the conventions that apply to the files in scope, and the memory entries whose names match the task, with a token budget and a coverage check. Loading the files whole is not an option.
 
@@ -74,25 +74,25 @@ A juniper-ml task would spend about 23,000 tokens of `qwen2.5-coder:7b`'s 32,768
 
 Each task is scored 0 to 3 on the five dimensions the Overtoad named. The scorer is deterministic first: signals from the task text, the files and repositories named, the diff size of similar past tasks, and whether a mechanical check exists. A local model may suggest scores, which can only raise them.
 
-| Dimension | 0 | 1 | 2 | 3 |
-| --- | --- | --- | --- | --- |
-| **Size** | one function or text block | one file | 2 to 5 files, one repo | more than 5 files, or more than one repo |
-| **Complexity** | mechanical | local logic | interacting modules | concurrency, state machines, cross-service protocol |
-| **Criticality** | docs, notes, scratch | tests, tooling | shipped library or service code | an AGENTS.md hazard, data contract, security or release |
-| **Difficulty** | known recipe | a recipe with judgment | root cause unknown | no prior art in the project |
-| **Creativity** | none | naming and wording | an API or file design | architecture or research design |
+| Dimension       | 0                          | 1                      | 2                               | 3                                                       |
+|-----------------|----------------------------|------------------------|---------------------------------|---------------------------------------------------------|
+| **Size**        | one function or text block | one file               | 2 to 5 files, one repo          | more than 5 files, or more than one repo                |
+| **Complexity**  | mechanical                 | local logic            | interacting modules             | concurrency, state machines, cross-service protocol     |
+| **Criticality** | docs, notes, scratch       | tests, tooling         | shipped library or service code | an AGENTS.md hazard, data contract, security or release |
+| **Difficulty**  | known recipe               | a recipe with judgment | root cause unknown              | no prior art in the project                             |
+| **Creativity**  | none                       | naming and wording     | an API or file design           | architecture or research design                         |
 
 Hard exclusions come first and override the scores: every rule in `util/local_llm/triage.py`'s `EXCLUDED_TOPICS` and `EXCLUDED_PATHS` forces criticality 3.
 
 ### 4.2 Tiers and efforts
 
-| Tier | Executor | Chosen when |
-| --- | --- | --- |
-| T0 | `juniper-local-fast` (`qwen2.5-coder:7b`) | every score 0 or 1, total at most 3, a mechanical check exists |
-| T1 | `juniper-local-quality` (`gpt-oss:20b`, to be aliased) | total at most 5, criticality at most 1, a mechanical check exists |
-| T2 | Opus, effort `medium` or `high` | criticality at most 2 and difficulty at most 2 |
-| T3 | Opus, effort `max` | criticality 3, or difficulty 2 with complexity 3 |
-| T4 | Fable, effort `high` or `max` | difficulty 3, or creativity 3, or an arc-level plan, root-cause hunt or design review |
+| Tier | Executor                                               | Chosen when                                                                           |
+|------|--------------------------------------------------------|---------------------------------------------------------------------------------------|
+| T0   | `juniper-local-fast` (`qwen2.5-coder:7b`)              | every score 0 or 1, total at most 3, a mechanical check exists                        |
+| T1   | `juniper-local-quality` (`gpt-oss:20b`, to be aliased) | total at most 5, criticality at most 1, a mechanical check exists                     |
+| T2   | Opus, effort `medium` or `high`                        | criticality at most 2 and difficulty at most 2                                        |
+| T3   | Opus, effort `max`                                     | criticality 3, or difficulty 2 with complexity 3                                      |
+| T4   | Fable, effort `high` or `max`                          | difficulty 3, or creativity 3, or an arc-level plan, root-cause hunt or design review |
 
 The effort within a tier follows the highest score: `medium` for at most 1, `high` for 2, `max` for 3. T0 and T1 apply only after the model is certified for the task's category (§6.3); before that they run in shadow mode only. Model IDs are read from `conf/orchestrator/tiers.yaml`, so a paid Ollama cloud model can stand behind a role later without code changes (Ollama plan ruling 3).
 
@@ -104,12 +104,12 @@ An arc is triaged twice. First as a whole, to choose the **lead**: the tier of t
 
 When the deterministic scorer cannot place difficulty (no similar past task, or signals that disagree), the orchestrator runs a **probe**: the same task goes to two or three local models in separate sandboxes, one after another (§2.2). Each result is scored by the task's mechanical check, and the results are compared with each other. Probes run only in sandboxes and only for tasks the hard exclusions do not cover.
 
-| Probe outcome | Read as |
-| --- | --- |
+| Probe outcome                                                          | Read as      |
+|------------------------------------------------------------------------|--------------|
 | every model passes the check, and the diffs agree on the changed lines | difficulty 0 |
-| some pass, or all pass with different approaches | difficulty 1 |
-| none passes, but one gets partway (some tests green) | difficulty 2 |
-| none gets partway, or every model fails differently | difficulty 3 |
+| some pass, or all pass with different approaches                       | difficulty 1 |
+| none passes, but one gets partway (some tests green)                   | difficulty 2 |
+| none gets partway, or every model fails differently                    | difficulty 3 |
 
 This is a first-order estimate only, as the request says. Its cost is bounded: about 5 to 10 s of load per model plus generation, and a probe is capped at three models and 15 minutes. The estimate and the real outcome are both recorded, so the mapping can be recalibrated.
 
@@ -149,15 +149,15 @@ A coverage check fails the pack, and so the dispatch, if any hazard section is m
 
 ### 6.1 The seven requirements, made checkable
 
-| # | Requirement | How it is enforced |
-| --- | --- | --- |
-| P1 | AGENTS.md first: role, behaviour, requirements, procedures | the context pack (§5.2) with its hazard coverage check; the role preamble names the model's tier and what it may not do |
-| P2 | use and maintain the memory files | matching entries are in the pack; a local model may **propose** a memory entry in its result, and the lead reviews it and writes it. It never writes `~/.claude/projects/*/memory/` itself |
-| P3 | formatting, standards, procedures | the repo's own pre-commit hooks run in the sandbox (`pre-commit run --files` on the changed files); any failure fails the attempt |
-| P4 | correct, sound, secure, tested code | flake8, mypy and bandit through those hooks; the repo's tests for the touched modules; then the lead's review of the diff, recorded as approve or reject with a reason |
-| P5 | 95% unit coverage | `diff-cover` at 95% on the lines the attempt changed, against coverage from the repo's own test run. Repo-wide coverage stays at each repo's own threshold (80% today) |
-| P6 | regression tests for found regressions | a bug-fix task must add a test that **fails on the base commit and passes on the attempt**; the gate runner checks both |
-| P7 | integration tests where appropriate | the task spec says whether one is required; when it does, the gate runs it |
+| #  | Requirement                                                | How it is enforced                                                                                                                                                                         |
+|----|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| P1 | AGENTS.md first: role, behaviour, requirements, procedures | the context pack (§5.2) with its hazard coverage check; the role preamble names the model's tier and what it may not do                                                                    |
+| P2 | use and maintain the memory files                          | matching entries are in the pack; a local model may **propose** a memory entry in its result, and the lead reviews it and writes it. It never writes `~/.claude/projects/*/memory/` itself |
+| P3 | formatting, standards, procedures                          | the repo's own pre-commit hooks run in the sandbox (`pre-commit run --files` on the changed files); any failure fails the attempt                                                          |
+| P4 | correct, sound, secure, tested code                        | flake8, mypy and bandit through those hooks; the repo's tests for the touched modules; then the lead's review of the diff, recorded as approve or reject with a reason                     |
+| P5 | 95% unit coverage                                          | `diff-cover` at 95% on the lines the attempt changed, against coverage from the repo's own test run. Repo-wide coverage stays at each repo's own threshold (80% today)                     |
+| P6 | regression tests for found regressions                     | a bug-fix task must add a test that **fails on the base commit and passes on the attempt**; the gate runner checks both                                                                    |
+| P7 | integration tests where appropriate                        | the task spec says whether one is required; when it does, the gate runs it                                                                                                                 |
 
 `diff-cover` is not installed in any environment yet (12.0.0 is on PyPI); phase O2 adds it to the sandbox runner's environment.
 
@@ -180,15 +180,15 @@ The request asks whether a local model could own a category, such as all tests f
 
 ### 7.1 Single-purpose scripts (`util/orchestrator/`)
 
-| Script | Does one thing |
-| --- | --- |
-| `triage.py` | scores a task on §4.1 and returns tier, effort and reasons (extends `util/local_llm/triage.py`, whose hard exclusions it imports) |
-| `context_pack.py` | builds and caches a task's pack (§5.2) and checks hazard coverage |
-| `handoff.py` | renders a full or follow-up handoff from the database (§5.1) |
-| `sandbox.py` | creates, locks down and removes sandbox worktrees (§6.3) |
-| `local_attempt.py` | runs one local attempt in a sandbox: pack, prompt, apply the returned diff, record |
-| `gates.py` | runs P3 to P7 on an attempt (§6.2) |
-| `cloud_dispatch.py` | launches or messages a cloud session through `wake_the_claude.bash` |
+| Script              | Does one thing                                                                                                                    |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `triage.py`         | scores a task on §4.1 and returns tier, effort and reasons (extends `util/local_llm/triage.py`, whose hard exclusions it imports) |
+| `context_pack.py`   | builds and caches a task's pack (§5.2) and checks hazard coverage                                                                 |
+| `handoff.py`        | renders a full or follow-up handoff from the database (§5.1)                                                                      |
+| `sandbox.py`        | creates, locks down and removes sandbox worktrees (§6.3)                                                                          |
+| `local_attempt.py`  | runs one local attempt in a sandbox: pack, prompt, apply the returned diff, record                                                |
+| `gates.py`          | runs P3 to P7 on an attempt (§6.2)                                                                                                |
+| `cloud_dispatch.py` | launches or messages a cloud session through `wake_the_claude.bash`                                                               |
 
 ### 7.2 Orchestration scripts
 
@@ -232,16 +232,16 @@ The later rows the Overtoad listed (10 Python 3.15 integration, 17 CI tools reev
 
 ## 9. Phases
 
-| Phase | Delivers | Done when |
-| --- | --- | --- |
-| O0 | this design | the Overtoad approves it, with answers to §11 |
-| O1 | database, config, `triage.py` (five dimensions), the CLI's `arc` / `task` / `status` | row 1 is taken in, decomposed by hand into tasks, and every task triaged with reasons; tests for the scorer's boundaries and the hard exclusions |
-| O2 | `sandbox.py`, `context_pack.py`, `local_attempt.py`, `gates.py`, `probe.py` | a local attempt and a three-model probe run end to end in sandboxes on a row 1 task; the gate runner's verdicts tested against known-good and known-bad diffs |
-| O3 | `handoff.py`, `cloud_dispatch.py`, the agent persona | a generated full handoff passes the rubric and launches a real Opus session on row 1; a follow-up reaches the same session |
-| O4 | the worker and watchdog services, metrics | 48 hours of the worker under the watchdog with no stuck lease and no orphaned sandbox |
-| O5 | shadow mode across rows 1, 10, 17, 11, 22 | certification data for at least two categories; the Overtoad's go or no-go per model and category |
-| O6 | certified local work on live repos | the first certified category runs live, with the automatic de-certification rule active |
-| O7 | the dedicated-repo decision | §7.6's criteria checked and recorded |
+| Phase | Delivers                                                                             | Done when                                                                                                                                                     |
+|-------|--------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| O0    | this design                                                                          | the Overtoad approves it, with answers to §11                                                                                                                 |
+| O1    | database, config, `triage.py` (five dimensions), the CLI's `arc` / `task` / `status` | row 1 is taken in, decomposed by hand into tasks, and every task triaged with reasons; tests for the scorer's boundaries and the hard exclusions              |
+| O2    | `sandbox.py`, `context_pack.py`, `local_attempt.py`, `gates.py`, `probe.py`          | a local attempt and a three-model probe run end to end in sandboxes on a row 1 task; the gate runner's verdicts tested against known-good and known-bad diffs |
+| O3    | `handoff.py`, `cloud_dispatch.py`, the agent persona                                 | a generated full handoff passes the rubric and launches a real Opus session on row 1; a follow-up reaches the same session                                    |
+| O4    | the worker and watchdog services, metrics                                            | 48 hours of the worker under the watchdog with no stuck lease and no orphaned sandbox                                                                         |
+| O5    | shadow mode across rows 1, 10, 17, 11, 22                                            | certification data for at least two categories; the Overtoad's go or no-go per model and category                                                             |
+| O6    | certified local work on live repos                                                   | the first certified category runs live, with the automatic de-certification rule active                                                                       |
+| O7    | the dedicated-repo decision                                                          | §7.6's criteria checked and recorded                                                                                                                          |
 
 Each phase lands as its own signed PR from a worktree, with tests wired into CI and the docs of §7.7. A phase that misses its done-when stops, and this plan records why.
 
@@ -291,16 +291,35 @@ What building O2 found:
 - **The small models copy excerpts back** instead of editing. A worked example and a task recap after the instructions moved the 7B model from copying to editing, but its SEARCH text still misses. The 1.6 MB `docs/REFERENCE.md` is a hard first task: a task over small files will say more about the models.
 - `diff-cover` 12.0.0 is installed in the runner environment `~/.local/share/juniper/orchestrator/runner` (Python 3.14 venv with coverage 7.13.5, pre-commit 4.5.1, PyYAML 6.0.3), not a shared one. CI's regression job has neither it nor bubblewrap, so those two tests skip there.
 
+### 9.3 O3 result (2026-12-18)
+
+O3's machinery met its done-when against a stand-in `claude`; the first real Opus launch on row 1 waits for the Overtoad's go, because a launch spends cloud usage and §11 question 4 (cloud budgets) is unanswered. `util/orchestrator/` gains `handoff.py` and `cloud_dispatch.py`, the CLI gains `dispatch`, `follow-up`, `report`, `decision` and `session`, and the database gains `decisions`, `sessions` and `messages` (schema version 3). `.claude/agents/orchestrator.md` is the persona. `tests/test_orchestrator.py` holds 49 tests; a scratch run of seven mutants (a follow-up that starts a new session, a handed-off session still followed up, R3.4a never firing, the rubric not enforced, the running cap off by one, a running session resumed, a timestamp in place of the watermark) failed the suite for all seven.
+
+- **A full handoff passes the rubric.** `dispatch` renders it from the database and refuses it unless `handoff.check()` passes the rubric's mechanical checks (R2.0, R2.1, R2.2, R2.6, R3.2, R3.4a of `prompts/agent_templates/RUBRIC.md`). The judged checks (R1, R4, R5) went to an independent prompt-validator review of row 1's lead handoff: FAIL with one blocker and nine majors, FAIL with four majors, then PASS with four minors. Each round's fixes went into the generator or the decomposition, not into that one file.
+- **A follow-up reaches the same session.** The tests launch through the real `scripts/wake_the_claude.bash` with a stub `claude` on `PATH`: the launch runs in a new worktree with `--session-id U`, and the follow-up runs `--resume U` in the same worktree with only what changed. Claude Code keeps the id on `--resume` unless `--fork-session` is passed (`claude --help`, 2.1.348).
+- **Not yet run**: a real Opus session. The next session runs, after this phase merges and with the Overtoad's go, `python3 util/ad-hoc/2026-12-18_orchestrator_row1_sync.py`, then `dispatch row1 --dry-run`, then `dispatch row1` and a follow-up.
+
+What building O3 found:
+
+- **The first generated handoff was thin.** The validator's first round found that it named tasks by title only, restated the procedure as its objective, asserted that this host signs nothing (yamaguchi signs), and named a CLI without `report` at the base commit. The lead's handoff now quotes the source handoff's goal and every task's description, states the AGENTS.md signing rule instead of a host fact, and points the session at its own worktree's CLI only when the base's copy has `report`.
+- **Row 1's decomposition had gaps a rubric finds and triage does not.** No task owned S-Q1's setsid launch change, ml#2763's own acceptance reached no task, the checks of tasks 2 to 6 were not runnable (`(inside the bwrap sandbox)` was prose), and tasks 2 to 4 had to pass a suite only task 5 may repair. The decomposition now fixes each; a new `judged_by` key lets task 5's check judge tasks 2 to 4. `util/ad-hoc/2026-12-18_orchestrator_row1_sync.py` updates the live arc's tasks in place (they carry O2's attempts) and records its rulings and approval as decisions.
+- **Timestamps miss same-second changes.** A follow-up first listed changes with `created_at` later than its last message, and a report written in the same second was lost. Each message now stores a watermark: the last attempt id and every decision's state.
+- **A handoff must name its database.** Every CLI command in a handoff passes `--db`, so a session reports where it was dispatched from.
+- **Where handoffs live.** §5.1 archives handoffs under `prompts/thread-handoff_automated-prompts/`. A generated one goes to the primary checkout's `tmp/orchestrator/sessions/<uuid>/` under a canonical `HANDOFF_*` name instead, with the launcher's log and session file; committing one there is the lead's call, since writing into the primary checkout would mix with other sessions' work.
+- **Cloud caps** are proposed values in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) until §11 question 4 is answered.
+- **A review of juniper-ml#3006 found sinks a session could reach.** An arc slug now matches `[A-Za-z0-9][A-Za-z0-9._-]*`, since it becomes a branch, a directory and a shell word, and handoff commands quote their paths. `decision add` records only `waiting`; granting is the operator's `decision set`, which no handoff names. A follow-up passes `--skip-permissions` only when its own invocation does, and quotes the notes and decision texts it relays as data. A cloud session keeps the operator's environment and a linked worktree on purpose: unlike §6.3's sandbox, it pushes and opens pull requests as the operator.
+- **A `done` report is self-certified until O4.** `report --state done` marks a task passed without running its check. O4's worker runs a task's check itself before it accepts `done`.
+
 ## 10. Risks
 
-| Risk | Likelihood | Effect | Mitigation |
-| --- | --- | --- | --- |
-| The context pack drops a rule a task needed | medium | a local attempt breaks a convention | hazards verbatim with a coverage check; P3's hooks catch the mechanical rest; shadow review measures it before any live use |
-| Local results look right and are wrong | high | review cost, or a bad merge | certification thresholds; P6's fails-on-base check; the lead reviews every diff; local work never merges itself |
-| The scorer misroutes | medium | wasted cloud limits, or weak work on hard tasks | reasons recorded for every decision; escalation; recalibration from recorded outcomes |
-| GPU contention with cascor training | medium | the local queue stalls | VRAM check, the queue waits, the watchdog reports a long stall |
-| Cloud usage limits | high | arcs stall mid-task (row 1 stopped this way) | per-tier session budgets in config; the status view shows usage; T2 before T3 before T4 |
-| State divergence between the database and git | low | wrong reports | attempts store commit SHAs; `status --verify` re-reads git for each open task |
+| Risk                                          | Likelihood | Effect                                          | Mitigation                                                                                                                  |
+|-----------------------------------------------|------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| The context pack drops a rule a task needed   | medium     | a local attempt breaks a convention             | hazards verbatim with a coverage check; P3's hooks catch the mechanical rest; shadow review measures it before any live use |
+| Local results look right and are wrong        | high       | review cost, or a bad merge                     | certification thresholds; P6's fails-on-base check; the lead reviews every diff; local work never merges itself             |
+| The scorer misroutes                          | medium     | wasted cloud limits, or weak work on hard tasks | reasons recorded for every decision; escalation; recalibration from recorded outcomes                                       |
+| GPU contention with cascor training           | medium     | the local queue stalls                          | VRAM check, the queue waits, the watchdog reports a long stall                                                              |
+| Cloud usage limits                            | high       | arcs stall mid-task (row 1 stopped this way)    | per-tier session budgets in config; the status view shows usage; T2 before T3 before T4                                     |
+| State divergence between the database and git | low        | wrong reports                                   | attempts store commit SHAs; `status --verify` re-reads git for each open task                                               |
 
 ## 11. Questions for the Overtoad
 
@@ -312,3 +331,15 @@ What building O2 found:
 6. **Row 15**: the file names "Defect Register"; the request named "juniper-canopy end-to-end validation". Which arc is meant? In the same file, row 13 is "Canopy End to End Validation" (its handoff is in a worktree, not on `main`), so the request may mean row 13.
 7. **Row 1 itself**: run it for real under the orchestrator in O3 (a cloud session does the work under the arc's merge approval, with shadow pairs), or hold it until O3 is built?
 8. **T1 and complexity** (§9.1): should T1 also require complexity at most 2, so concurrency work never reaches a local model by its low criticality alone?
+
+### 11.1 Answers to Open Questions
+
+1. Q1: Answer:
+2. Q1: Answer:
+3. Q1: Answer:
+4. Q1: Answer:
+5. Q1: Answer:
+6. Q1: Answer:
+7. Q1: Answer:
+
+---

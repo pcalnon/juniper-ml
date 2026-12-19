@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 and O2)
+Status:      permanent utility (phases O1 to O3)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.3);
              tests/test_orchestrator.py
 
@@ -127,6 +127,8 @@ def validate_gates(data: dict) -> None:
     for key in ("min_gate_passes", "min_approved_without_rework"):
         _need(cert[key] <= cert["shadow_attempts"], f"{f}: certification.{key}", "must not exceed certification.shadow_attempts")
     _need(cert["decertify_failures_in_last_10"] <= 10, f"{f}: certification.decertify_failures_in_last_10", "must be at most 10")
+    for key in ("max_running_sessions", "max_t4_sessions_per_day"):
+        _positive((data.get("cloud") or {}).get(key), f"{f}: cloud.{key}")
     _need(isinstance((data.get("memory") or {}).get("local_models_write"), bool), f"{f}: memory.local_models_write", "must be true or false")
 
 
