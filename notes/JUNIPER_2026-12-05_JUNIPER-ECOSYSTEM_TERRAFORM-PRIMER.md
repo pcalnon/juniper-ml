@@ -329,11 +329,11 @@ It calls Terraform directly in two places only: the AWS `init`, which passes bac
 | Job | Trigger | Credentials | Does |
 | --- | --- | --- | --- |
 | `check` | every run: PR, push, schedule, manual | none | `make check` |
-| `plan-aws` | PR, push | OIDC → plan role | init, plan, Conftest gate; on push, upload the plan |
-| `apply-aws` | push to `main` | OIDC → apply role, `aws-production` environment (required reviewers) | apply exactly the uploaded plan |
-| `drift-aws` | daily schedule, manual | OIDC → plan role | `plan -detailed-exitcode`; 2 fails the job |
+| `plan-aws` | PR, push, manual with `replace` | OIDC → plan role | init, plan (with `-replace` on a manual run), Conftest gate, on a manual run a check that the plan replaces that address; except on a PR, upload the plan |
+| `apply-aws` | push to `main`, manual with `replace` on `main` | OIDC → apply role, `aws-production` environment (required reviewers) | apply exactly the uploaded plan |
+| `drift-aws` | daily schedule, manual without `replace` | OIDC → plan role | `plan -detailed-exitcode`; 2 fails the job |
 | `plan-onprem`, `apply-onprem` | push to `main` | self-hosted runner on the KVM host; `PG_CONN_STR` secret | same as AWS, behind `onprem-production` |
-| `drift-onprem` | daily schedule, manual | self-hosted runner; `PG_CONN_STR` secret | `make drift`; a `DRIFT:` line fails the job |
+| `drift-onprem` | daily schedule, manual without `replace` | self-hosted runner; `PG_CONN_STR` secret | `make drift`; a `DRIFT:` line fails the job |
 
 **Analysis and best practice.**
 
@@ -1825,7 +1825,7 @@ Design notes:
 - `insecure_value`, not `value`: the SSM parameter's `value` is marked sensitive in the provider schema, which would hide the AMI ID in every plan. An AMI ID is not a secret.
 - **The AMI floats.** `stable/current` changes whenever Canonical publishes an image, and a changed `ami` forces replacement of an `aws_instance` (`ForceNew` in the provider's source). Without a guard, the first plan after each new image would replace every server, and `drift-aws` would report drift that is really a new input.
   The module therefore ignores later changes to `ami` (`lifecycle.ignore_changes`), and a new image is rolled out deliberately, one server at a time, through the policy gate: `make plan ENV=aws REPLACE='module.server["<key>"].aws_instance.this'`, then `make apply ENV=aws`. A bare `terraform apply -replace` would skip Conftest, which R5 says every applied plan passes.
-  The workflow (§9.13) has no input for `REPLACE`, so the rollout runs from a workstation, with credentials that can apply and the repository's variable values, and without `aws-production`'s reviewers. Read the plan before `make apply`: a local value that differs from the repository's (one more SSH key) changes every server's user data, which replaces every server, and the gate passes that too.
+  In CI, run the workflow (§9.13) on `main` with its `replace` input set to that address: `plan-aws` plans it through the policy gate, and `apply-aws` applies that plan behind any `aws-production` reviewers (§9.13), who read the plan in `plan-aws`'s log first. From a workstation, with credentials that can apply, read the plan before `make apply`: a local value that differs from the repository's (one more SSH key) changes every server's user data, which replaces every server, and the gate passes that too.
   Pinning the AMI ID in a variable and bumping it in a reviewed pull request is the stricter alternative, but only without `ignore_changes = [ami]` in the module: with it, a bumped ID plans no change at all, and every server keeps its old image.
 - `aws_vpc_security_group_ingress_rule` (one resource per rule) instead of inline `ingress` blocks: each rule has its own address, so adding a port never rewrites the others. The policy gate (§9.10) refuses inline `ingress` and `aws_security_group_rule`, which its SSH rule does not check.
 - This is a minimal public-subnet design. For production, use private subnets with NAT or VPC endpoints, no public IPs, and SSM Session Manager instead of SSH. That changes the adapter's interface: `admin_cidr` is required and the SSH rule unconditional today, and Session Manager needs instance permissions (an instance profile, which the adapter cannot attach yet, or AWS's account-level Default Host Management Configuration).
@@ -2393,7 +2393,10 @@ The workflow assumes these repository settings, none of them secret except `PG_C
   The runner needs membership in the `libvirt` group, the verified image at the path the var file names, the state database reachable through `PG_CONN_STR`, and a durable seed directory: the Makefile's `SEED_DIR`, `~/.local/state/juniper-fleet/onprem` by default (§9.7). It must outlive each job, and it belongs to one account: a fleet applied by hand under another account (§9.14) cannot be planned by the runner.
 - **Environments:** `aws-plan`, `aws-production`, `onprem-plan`, `onprem-production`. Put required reviewers on the two production environments, and restrict `aws-production`, `onprem-plan` and `onprem-production` to `main` with deployment branch rules: an environment-scoped OIDC trust policy is only as strong as the environment's rules.
   Give `aws-plan` a rule for `refs/pull/*/merge` as well as `main`: GitHub matches the rule against `GITHUB_REF`, and `plan-aws` uses `aws-plan` on pull requests, so a `main`-only rule stops every pull request's plan and policy gate.
-  GitHub: "If you are on a GitHub Free, GitHub Pro, or GitHub Team plan, required reviewers are only available for public repositories." The private repository §7 asks for therefore needs GitHub Enterprise for the approval gate; without it the apply jobs run unattended on every push to `main`.
+  GitHub: "If you are on a GitHub Free, GitHub Pro, or GitHub Team plan, required reviewers are only available for public repositories." The private repository §7 asks for therefore needs GitHub Enterprise for the approval gate; without it the apply jobs run unattended on every push to `main`, and `apply-aws` on every rollout dispatched there, which anyone with write access can start without a pull request.
+- **An image rollout** (§9.9): run the workflow on `main` (`workflow_dispatch`) with `replace` set to `module.server["<key>"].aws_instance.this`. `plan-aws` plans with that address and passes the plan through the policy gate, and `apply-aws` applies the saved plan behind `aws-production`. With `replace` empty, a dispatch runs the drift checks instead. Turn on `aws-production`'s "prevent self-reviews" setting, or whoever dispatches a rollout can approve it.
+  The input reaches the shell only as `$REPLACE`, and the Plan step refuses any other form: the Makefile splices `REPLACE` into a shell recipe, and a resource key may hold a quote. After the policy gate, a step fails the run unless the plan replaces that address: `-replace` with an address no resource has plans nothing and exits 0, so a typo'd key would otherwise report a rollout that replaced nothing.
+  The rollout runs only on `main` because of the environments' branch rules, not the workflow's own checks: a dispatch runs the copy of this file on the branch it names, which can drop `apply-aws`'s `if:` and both checks, and `aws-plan` admits only `main` and pull requests.
 
 <!-- example-file: juniper-fleet/.github/workflows/terraform.yml -->
 ```yaml
@@ -2406,6 +2409,11 @@ on:
   schedule:
     - cron: "23 5 * * *" # daily drift check
   workflow_dispatch:
+    inputs:
+      replace:
+        description: 'Image rollout: module.server["<key>"].aws_instance.this (empty = drift check)'
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -2450,14 +2458,16 @@ jobs:
   plan-aws:
     name: Plan (aws)
     needs: check
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: >-
+      github.event_name == 'pull_request' || github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.replace != '')
     runs-on: ubuntu-24.04
     environment: aws-plan
     permissions:
       contents: read
       id-token: write
     concurrency:
-      group: plan-aws-${{ github.ref }}
+      group: plan-aws-${{ github.event_name }}-${{ github.ref }}
       cancel-in-progress: true
     env:
       TF_VAR_region: ${{ vars.AWS_REGION }}
@@ -2487,11 +2497,31 @@ jobs:
           -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
           -backend-config="key=juniper-fleet/aws/terraform.tfstate"
           -backend-config="region=${{ vars.AWS_REGION }}"
-      - run: make plan ENV=aws
+      # The input reaches the shell only as $REPLACE, and only in the one address form the
+      # rollout uses: the Makefile splices REPLACE into its recipe, and a key may hold a quote.
+      - name: Plan
+        env:
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          re='^module\.server\["[a-z0-9-]+"\]\.aws_instance\.this$'
+          if [ -n "$REPLACE" ] && ! [[ "$REPLACE" =~ $re ]]; then
+            echo "::error title=Rollout::replace must be module.server[\"<key>\"].aws_instance.this, key [a-z0-9-]+"
+            exit 1
+          fi
+          make plan ENV=aws REPLACE="$REPLACE"
       - name: Policy gate
         run: make policy ENV=aws
+      # -replace with an address no resource has plans nothing and exits 0: a typo'd key would
+      # report a rollout that replaced no server.
+      - name: Check the rollout replaces its server
+        if: github.event_name == 'workflow_dispatch' && inputs.replace != ''
+        env:
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          jq -e --arg a "$REPLACE" 'any(.resource_changes[]?; .address == $a and ((.change.actions | sort) == ["create", "delete"]))' envs/aws/tfplan.json > /dev/null ||
+            { echo "::error title=Rollout::the plan does not replace $REPLACE"; exit 1; }
       - name: Keep the reviewed plan for the apply job
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tfplan-aws-${{ github.sha }}
@@ -2502,7 +2532,9 @@ jobs:
   apply-aws:
     name: Apply (aws)
     needs: plan-aws
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.replace != ''))
     runs-on: ubuntu-24.04
     environment: aws-production # required reviewers, where the plan supports them
     permissions:
@@ -2543,7 +2575,7 @@ jobs:
 
   drift-aws:
     name: Drift (aws)
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.replace == '')
     runs-on: ubuntu-24.04
     environment: aws-plan
     permissions:
@@ -2650,7 +2682,7 @@ jobs:
 
   drift-onprem:
     name: Drift (onprem)
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.replace == '')
     runs-on: [self-hosted, linux, libvirt]
     environment: onprem-plan
     concurrency:
@@ -2721,7 +2753,7 @@ Mode 600 is enough with rootful Docker: the image's entrypoint reads `POSTGRES_P
 For `make inventory` and `make converge`, give Ansible the same key and host-key file, as the harness does: `export ANSIBLE_PRIVATE_KEY_FILE=<run>/secrets/id_ed25519 ANSIBLE_SSH_ARGS="-o IdentitiesOnly=yes -o UserKnownHostsFile=<run>/known_hosts -o StrictHostKeyChecking=accept-new"`.
 The database wait uses TCP (`-h 127.0.0.1`) because on its first start the container runs a socket-only setup server (`docker_temp_server_start` in the image's entrypoint), which a socket probe would accept. `IdentitiesOnly=yes` matters because `ssh` offers the agent's keys before a `-i` key the agent does not hold, and the guests allow three attempts (`MaxAuthTries 3`). In `lab.tfvars`, `base_image_sha256` takes only the 64-character hash from the image's `SHA256SUMS` line.
 
-Observed in the definitive run, `20261205T133414Z`, whose code the harness extracted from this document. Its `summary.jsonl` holds 104 records, all passing: 72 commands, each with its expected exit code (7 are non-zero by design, such as drift's 2 and the refused lock's 1), and 32 assertions. The commands took 375 s in total, including the offline evidence of Appendix A.
+Observed in the definitive run, `20261205T133414Z`, whose code the harness extracted from this document before the workflow's G17 change (Appendix A). Its `summary.jsonl` holds 104 records, all passing: 72 commands, each with its expected exit code (7 are non-zero by design, such as drift's 2 and the refused lock's 1), and 32 assertions. The commands took 375 s in total, including the offline evidence of Appendix A.
 
 | Step | Result |
 | --- | --- |
@@ -2791,7 +2823,7 @@ Observed: `make destroy` without `CONFIRM=yes` refused (make exited 2). With it:
 | G14 | A module release workflow | The example uses local module paths only | Give each module a README and `examples/` (HashiCorp's standard module structure), tag releases, and consume them by version (§5) |
 | G15 | Where a team keeps its secrets | The example shows only "keep them out of Git": the run's database password is a private file, CI's `PG_CONN_STR` a GitHub secret | Keep shared secrets encrypted (SOPS with age, as juniper-ml and the Kubernetes primer do, or a secrets manager such as Vault) and supply them at run time, never as plaintext in a committed file |
 | G16 | Whether a `libvirt_domain` update powers the guest off hard (§9.7) | Inferred from the 32-33 s updates and the provider's 30 s forced-stop timeout | After an update, read the end of the guest's previous boot (`sudo journalctl -b -1 -n 20`: the admin user is in `sudo`, not `adm`, and without it sees only its own journal): a clean shutdown ends with systemd powering off, a forced one stops mid-log |
-| G17 | An image rollout through CI | The workflow has no input for `REPLACE`, so §9.9's rollout runs from a workstation, outside `aws-production`'s reviewers | Add a `workflow_dispatch` input, pass it to `make plan` in an environment variable (never interpolated into the script), accept only `module.server["<key>"].aws_instance.this` with a key of `[a-z0-9-]+` (the Makefile splices `REPLACE` into a shell recipe; a key may hold a quote), and apply that plan through `apply-aws` behind `aws-production` |
+| G17 | The image rollout through CI (§9.13) has never run | actionlint passes the workflow, and its guard and rollout check were tested locally, but no GitHub run has dispatched it | Dispatch it against a test account: an address in another form must fail the Plan step, a well-formed key of no server must fail the rollout check, and a valid one must wait at `aws-production` before applying, where the account's plan offers required reviewers (**VERIFY**) |
 
 ---
 
@@ -2814,7 +2846,8 @@ Each step's output goes to `<run-dir>/NN-<step>.log`. Each step's exit code, dur
 
 | Run | Source of the code | Outcome |
 | --- | --- | --- |
-| `20261205T133414Z` | Extracted from this document | **Definitive.** 104 records (72 commands, 32 assertions), all passed: static checks, the offline evidence below, and §9.14-§9.16. |
+| `20261219T142323Z` | Extracted from this document | The static stage after the workflow's G17 change: 3 records, all passed (`terraform version`, `make check`, actionlint with shellcheck). |
+| `20261205T133414Z` | Extracted from this document, before the workflow's G17 change | **Definitive.** 104 records (72 commands, 32 assertions), all passed: static checks, the offline evidence below, and §9.14-§9.16. |
 | `20261205T125103Z` | Extracted from the round-2-corrected draft | The definitive run that round 3 reviewed: 104 records, all passed. Round 3 changed the policy and its tests, so the run above replaced it. |
 | `20261205T115825Z` | Extracted from the round-1-corrected draft | The definitive run that round 2 reviewed (Appendix B): 101 records, all passed. Round 2 changed the policy, the `admin_cidr` validation, the tests, the playbook and the Makefile, so the run above replaced it. |
 | `20261205T115310Z` | Extracted from the round-1-corrected draft | Found the sysctl defect of §9.7 item 4 (`log_martians` read 0). Torn down by a separate `down`, which exposed a harness bug (a re-extracted tree lost its backend initialization; `demo` and `down` now run `make init` first). Showed that a 0600 password file works. |
@@ -2854,6 +2887,9 @@ Each round gave the frozen draft to independent validator agents (all three in r
 | 6 | B 0/0/0/0, C 0/0/1/0: 1 in total; lane A did not run | Upheld on checking and applied as written: this appendix's opening said three validators ran in every round. The author also shortened the G17 row, which sat at the 512-character limit. No code changed. |
 | 7 | C 0/0/1/0: 1 in total; only lane C ran | Upheld on checking: the opening of this appendix named the lanes of particular rounds, so each new round made it stale again. The author rewrote it to defer to the rows instead of applying the lane's round-specific wording. No code changed. |
 | 8 | C 0/0/0/0: 0 findings; only lane C ran | Clean. Every lane has now come back clean on an unchanged area, so validation closed. |
+| 9 | B 0/2/3/1, C 0/1/3/0: 10 in total, two found by both lanes; review of the G17 change | All upheld on checking. The majors: §7's job table still described the old triggers, and the text promised reviewers that a manual rollout has only where the plan offers them. B9-05's silent no-op for an unknown key was fixed in the workflow, not only described. The lanes' duplicate edits were merged, and Appendix A cites the static run made after the code change. |
+| 10 | B 0/0/1/0, C 0/0/1/2: 4 in total, the minor found by both lanes | All upheld on checking. The minor: the rollout check passed any plan that deleted the address, a plain destroy included, so it now requires exactly a replacement (sorted actions `create`, `delete`); it was re-tested on synthetic and real plans. The two nits applied as written. |
+| 11 | B 0/0/0/0, C 0/0/0/0: 0 findings | Clean. Lane B planned every replacement form an instance can take (create-before-destroy, tainted, both with `-replace`) and each passed the rollout check, so validation of the G17 change closed. |
 
 What round 1 changed in the example, not only the text:
 
@@ -2885,6 +2921,14 @@ What round 3 changed in the example:
 - **An IPv4-mapped source** (`::ffff:0.0.0.0/96` in `cidr_ipv4`) is judged by its canonical IPv4 form, as the provider reads it (19 Conftest tests, up from 16).
 - **The Makefile's rollout comment** no longer chains `make plan` into `make apply`: the plan is read first.
 - **The fetch script** saves the source files Appendix C lists, the pinned database image's entrypoint included.
+
+After round 8, the workflow implemented the image rollout that gap G17 asked for (G17 now records that it has not run on GitHub), and round 9 onward reviewed that change:
+
+- **The workflow** takes a `replace` input on `workflow_dispatch`. A dispatch with it plans and applies an image rollout through `plan-aws` and `apply-aws`; one without it runs the drift checks, as before.
+- **The Plan step** passes the input to `make plan` only as `$REPLACE`, after refusing any value outside `module.server["<key>"].aws_instance.this` with a key of `[a-z0-9-]+`.
+- **A step after the policy gate** fails a rollout whose plan does not replace the given address, because `-replace` with an address no resource has plans nothing and exits 0 (round 9, B9-05); round 10 narrowed it to exactly a replacement, so a plain destroy fails too.
+- **`plan-aws`** keeps a separate concurrency group per event, so a rollout plan does not cancel a push's plan, and it keeps the plan for `apply-aws` on every event but a pull request.
+- The Makefile did not change, so the definitive run stands for everything else; the new path was checked with actionlint, a local test of the guard, and the rollout check against a real Terraform plan, not run on GitHub (G17).
 
 ## Appendix C. Sources
 
