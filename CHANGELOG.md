@@ -152,6 +152,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Orchestrator: T1 also needs complexity at most 2** (the Overtoad's answer to question 8 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` §11), so concurrency
+  work never reaches a local model by its low criticality alone. `conf/orchestrator/triage.yaml` gains
+  `tiers.T1.max_complexity`, which `util/orchestrator/config.py` requires and `util/orchestrator/triage.py` applies.
+  The plan records every §11 answer (§11.3) and adds phases O8 (local role agents) and O9 (the cloud budget). Tests:
+  `tests/test_orchestrator.py`.
+
 - **The recurrence env preflight names the juniper-recurrence-model it imported, and refuses a moved editable
   checkout** (juniper-ml#2965). `util/recurrence_env_preflight.bash`'s pin check judges the installed metadata, which
   for an editable install is the version at install time, so a checkout moved since then served other code while every
