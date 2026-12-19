@@ -9,7 +9,9 @@
 #
 # Tasks 2 to 4 change the launcher in ways the launcher tests cannot pass until task 5 updates them, so they carry no
 # check of their own: `judged_by: 5` makes task 5's check theirs. Every check that can signal runs inside the source handoff's bwrap
-# sandbox, bound to the worktree's tmp/ only, from the worktree root (never the primary checkout).
+# sandbox, bound to the worktree's tmp/ only, from the worktree root (never the primary checkout). The command inside
+# bwrap runs under setsid: with --unshare-pid the runner's process group lies outside the namespace, so os.getpgrp()
+# is 0 and a test's "group 0" stand-in matches it (found by the ml#2763 session, 2026-12-19).
 # Revised 2026-12-18 by phase O3 after the prompt-validator review of the first generated handoff: no task owned the
 # setsid launch change, the checks of tasks 2 to 6 were not runnable as written, and ml#2763's own acceptance reached
 # no task.
@@ -62,7 +64,7 @@ tasks:
       lists it under not_stopped and exits 1.
     files: [tests/test_experiment_stack_script.py, tests/process_cleanup.py]
     category: unit-tests
-    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 -m unittest tests/test_experiment_stack_script.py
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- setsid python3 -m unittest tests/test_experiment_stack_script.py
     after: [4]
 
   - title: Update the kill-group mutation checks
@@ -71,7 +73,7 @@ tasks:
       Update both scripts, adding a sandbox check to host_refusal() where the teardown can now signal a group.
     files: [util/ad-hoc/2026-12-13_kill_group_mutation_check.py, util/ad-hoc/2026-12-14_kill_group_linux_only_check.py]
     category: test-tooling
-    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- setsid python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py
     after: [5]
 
   - title: Run the census before and after, and the s8 reproduction, in the sandbox
