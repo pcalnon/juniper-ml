@@ -506,6 +506,7 @@ jobs:
           python3 -m unittest -v tests/test_list_runs_missing_timestamp.py
           python3 -m unittest -v tests/test_recurrence_data_timeout_fraction.py
           python3 -m unittest -v tests/test_spelling_sweep_verify.py
+          python3 -m unittest -v tests/test_orchestrator_git_containment.py
 
       - name: Run bash regression tests
         if: steps.changes.outputs.run == 'true'

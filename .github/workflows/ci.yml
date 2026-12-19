@@ -1852,6 +1852,14 @@ jobs:
           # stored difficulty is null, not 0. The real diff-cover and bubblewrap tests skip here: this job
           # installs neither. Stdlib plus PyYAML.
           python3 -m unittest -v tests/test_orchestrator.py
+          # tests/test_orchestrator_git_containment.py: a sandboxed gate command cannot make the host run code or
+          # write outside the sandbox. P6 never reads, restores or removes a changed file through a symlink (the
+          # file or a directory on its path) and fails instead of blocking on a FIFO; tmp/run and tmp/gates are not
+          # created through a symlink; sandbox.run mounts the sandbox's .git read-only after every writable bind
+          # (checked with a stand-in bwrap). The bubblewrap test, which plants core.fsmonitor, a filter, hooks,
+          # include.path, commondir, a hard link, diff.external, textconv and an object fan-out symlink, skips
+          # here: this job installs no bwrap. Stdlib only; git.
+          python3 -m unittest -v tests/test_orchestrator_git_containment.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
