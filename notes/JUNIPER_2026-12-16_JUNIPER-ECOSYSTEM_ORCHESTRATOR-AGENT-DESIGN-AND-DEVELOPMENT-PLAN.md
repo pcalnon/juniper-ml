@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.4.0 (2026-12-18)
-- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1, O2 and O3's machinery are built (§9.1 to §9.3); O3's first real cloud launch waits for the Overtoad's go (§9.3, §11 question 4).
+- **Version**: 0.5.0 (2026-12-19)
+- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch on row 1 is next, coordinated with the concurrent cloud session on this arc (§11.1 answer 7); then O4.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -41,11 +41,11 @@ A juniper-ml task would spend about 23,000 tokens of `qwen2.5-coder:7b`'s 32,768
 ## 3. Architecture
 
 ```diagram
-┌──────────────────────── harnesses (Claude Code, Amp, Cursor, a terminal) ───────────────────────┐
+┌──────────────────────── harnesses (Claude Code, Amp, Cursor, a terminal) ─────────────────────────┐
 │                          juniper-orch CLI  /  juniper-local-llm MCP server                        │
-└───────────────────────────────────────────────┬──────────────────────────────────────────────────┘
+└───────────────────────────────────────────────┬───────────────────────────────────────────────────┘
                                                 │
-┌───────────────────────────────────── control plane (util/orchestrator/) ─────────────────────────┐
+┌───────────────────────────────────── control plane (util/orchestrator/) ──────────────────────────┐
 │  intake ──▶ decompose ──▶ triage ──▶ plan route ──▶ dispatch ──▶ verify ──▶ review ──▶ record     │
 │                                                                                                   │
 │  ┌──────────────┐  ┌───────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────────────────────┐  │
@@ -86,13 +86,13 @@ Hard exclusions come first and override the scores: every rule in `util/local_ll
 
 ### 4.2 Tiers and efforts
 
-| Tier | Executor                                               | Chosen when                                                                           |
-|------|--------------------------------------------------------|---------------------------------------------------------------------------------------|
-| T0   | `juniper-local-fast` (`qwen2.5-coder:7b`)              | every score 0 or 1, total at most 3, a mechanical check exists                        |
-| T1   | `juniper-local-quality` (`gpt-oss:20b`, to be aliased) | total at most 5, criticality at most 1, a mechanical check exists                     |
-| T2   | Opus, effort `medium` or `high`                        | criticality at most 2 and difficulty at most 2                                        |
-| T3   | Opus, effort `max`                                     | criticality 3, or difficulty 2 with complexity 3                                      |
-| T4   | Fable, effort `high` or `max`                          | difficulty 3, or creativity 3, or an arc-level plan, root-cause hunt or design review |
+| Tier | Executor                                               | Chosen when                                                                             |
+|------|--------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| T0   | `juniper-local-fast` (`qwen2.5-coder:7b`)              | every score 0 or 1, total at most 3, a mechanical check exists                          |
+| T1   | `juniper-local-quality` (`gpt-oss:20b`, to be aliased) | total at most 5, criticality at most 1, complexity at most 2, a mechanical check exists |
+| T2   | Opus, effort `medium` or `high`                        | criticality at most 2 and difficulty at most 2                                          |
+| T3   | Opus, effort `max`                                     | criticality 3, or difficulty 2 with complexity 3                                        |
+| T4   | Fable, effort `high` or `max`                          | difficulty 3, or creativity 3, or an arc-level plan, root-cause hunt or design review   |
 
 The effort within a tier follows the highest score: `medium` for at most 1, `high` for 2, `max` for 3. T0 and T1 apply only after the model is certified for the task's category (§6.3); before that they run in shadow mode only. Model IDs are read from `conf/orchestrator/tiers.yaml`, so a paid Ollama cloud model can stand behind a role later without code changes (Ollama plan ruling 3).
 
@@ -212,9 +212,9 @@ The request asks whether a local model could own a category, such as all tests f
 - `juniper-orch-watchdog.timer`, every 5 minutes: worker alive, Ollama answering, expired leases, attempts running longer than their budget, sandboxes older than a day, free disk. It records findings in the database and can send a push notification for a stuck arc.
 - **Visibility**: `juniper-orch status` (arcs, the queue, waiting decisions, per-tier counts, local tokens served and cloud sessions launched) with `--json`; a Prometheus textfile written by the watchdog with `prometheus_client`'s `write_to_textfile` (juniper-observability has no textfile helper), so existing dashboards can graph it; and per-arc ledgers rendered from the database into the arc's notes file on request.
 
-### 7.6 A dedicated repository, later
+### 7.6 A dedicated repository
 
-Phase O7 moves the orchestrator to its own repository only if at least one holds: another host runs it, a second project uses it, or its release cadence diverges from juniper-ml's. Until then a separate repo would add a release pipeline and cross-repo pinning for no user.
+The Overtoad approved moving the orchestrator to its own repository whenever convenient (§11.2 item 1), so the criteria this section once set (another host runs it, a second project uses it, or its release cadence diverges from juniper-ml's) no longer gate the move. Phase O7 makes it at a phase boundary, when no orchestrator PR is open.
 
 ### 7.7 Documentation
 
@@ -228,7 +228,7 @@ Row 1 of `prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-promp
 - **Shadow use**: the tests and docstrings around the change are category candidates. A local model attempts them in a sandbox from the same base, and the gate runner and the lead compare. Nothing from the sandbox lands.
 - **What it validates**: arc intake from a handoff file, decomposition, triage with a hard exclusion, a full handoff generated for a cloud session, shadow pairs, and the status view.
 
-The later rows the Overtoad listed (10 Python 3.15 integration, 17 CI tools reevaluation, 11 incomplete work arcs, 22 logging refactor, 15) follow in that order. Row 15 in the file as of 2026-12-16 is "Defect Register"; the request called it "juniper-canopy end-to-end validation", so it needs confirming before use (§11).
+The later rows the Overtoad listed (10 Python 3.15 integration, 17 CI tools reevaluation, 11 incomplete work arcs, 22 logging refactor, and the canopy end-to-end validation) follow in that order. The last is the arc the request named "juniper-canopy end-to-end validation": matched by its Work Arc Name, as §11.1 answer 6 directs, it is "Canopy End to End Validation" (session "Canopy Phase-16 Linux Host Checks Recorded Items"), row 13 in the file, not row 15 ("Defect Register").
 
 ## 9. Phases
 
@@ -239,9 +239,11 @@ The later rows the Overtoad listed (10 Python 3.15 integration, 17 CI tools reev
 | O2    | `sandbox.py`, `context_pack.py`, `local_attempt.py`, `gates.py`, `probe.py`          | a local attempt and a three-model probe run end to end in sandboxes on a row 1 task; the gate runner's verdicts tested against known-good and known-bad diffs |
 | O3    | `handoff.py`, `cloud_dispatch.py`, the agent persona                                 | a generated full handoff passes the rubric and launches a real Opus session on row 1; a follow-up reaches the same session                                    |
 | O4    | the worker and watchdog services, metrics                                            | 48 hours of the worker under the watchdog with no stuck lease and no orphaned sandbox                                                                         |
-| O5    | shadow mode across rows 1, 10, 17, 11, 22                                            | certification data for at least two categories; the Overtoad's go or no-go per model and category                                                             |
+| O5    | local self-checking (§11.3, item 2), then shadow mode across rows 1, 10, 17, 11, 22  | certification data for at least two categories; the Overtoad's go or no-go per model and category                                                             |
 | O6    | certified local work on live repos                                                   | the first certified category runs live, with the automatic de-certification rule active                                                                       |
-| O7    | the dedicated-repo decision                                                          | §7.6's criteria checked and recorded                                                                                                                          |
+| O7    | the move to a dedicated repository (§7.6)                                            | the orchestrator's code, config, tests and CI run from its own repository, and juniper-ml keeps no copy                                                       |
+| O8    | local role agents (§11.3, item 3)                                                    | each role runs on a local model in shadow, and its findings are compared with a cloud agent's on the same work                                                |
+| O9    | the cloud budget with Normal and High priority (§11.3, item 4)                       | a design the Overtoad approves; `dispatch` then enforces token shares, measured over one usage window                                                         |
 
 Each phase lands as its own signed PR from a worktree, with tests wired into CI and the docs of §7.7. A phase that misses its done-when stops, and this plan records why.
 
@@ -252,24 +254,24 @@ O1 met its done-when. `util/orchestrator/` holds `config.py` (loads and validate
 
 Row 1 was taken in from its handoff file and decomposed by hand into nine tasks, committed as `conf/orchestrator/decompositions/2026-12-14_lmu-followups-ml2763.yaml`. The arc's lead is T3 at effort `max`, as §8 expected. Every task was triaged with reasons:
 
-| # | Task | Tier and route | Why |
-| --- | --- | --- | --- |
-| 1 | Settle a gone leader whose group lives | T4, Fable `max` | category `design-review`; criticality 3 |
-| 2 | Prove at runtime that `setsid` did not fork | T3, Opus `max` | `util/experiment_stack.bash` is a hazard path |
-| 3 | Port `group_kill_refusal` to bash | T3, Opus `max` | the same |
-| 4 | Teardown signals the verified leader's group | T3, Opus `max` | the same, and process signaling |
-| 5 | Update the launcher tests and cleanup helpers | T3, Opus `max` | `tests/process_cleanup.py` is a hazard path |
-| 6 | Update the kill-group mutation checks | T3, Opus `max` | process signaling |
-| 7 | Run the census, mutants and `s8` in the sandbox | T3, Opus `max` | process signaling |
-| 8 | Document the change (`docs/REFERENCE.md`, `CHANGELOG.md`) | T1, shadow; T2 Opus `high` does the work | total 4, criticality 0, a mechanical check |
-| 9 | Open the signed PR and merge it | T3, Opus `max` | commit signing, release wording |
+| # | Task                                                      | Tier and route                           | Why                                           |
+|---|-----------------------------------------------------------|------------------------------------------|-----------------------------------------------|
+| 1 | Settle a gone leader whose group lives                    | T4, Fable `max`                          | category `design-review`; criticality 3       |
+| 2 | Prove at runtime that `setsid` did not fork               | T3, Opus `max`                           | `util/experiment_stack.bash` is a hazard path |
+| 3 | Port `group_kill_refusal` to bash                         | T3, Opus `max`                           | the same                                      |
+| 4 | Teardown signals the verified leader's group              | T3, Opus `max`                           | the same, and process signaling               |
+| 5 | Update the launcher tests and cleanup helpers             | T3, Opus `max`                           | `tests/process_cleanup.py` is a hazard path   |
+| 6 | Update the kill-group mutation checks                     | T3, Opus `max`                           | process signaling                             |
+| 7 | Run the census, mutants and `s8` in the sandbox           | T3, Opus `max`                           | process signaling                             |
+| 8 | Document the change (`docs/REFERENCE.md`, `CHANGELOG.md`) | T1, shadow; T2 Opus `high` does the work | total 4, criticality 0, a mechanical check    |
+| 9 | Open the signed PR and merge it                           | T3, Opus `max`                           | commit signing, release wording               |
 
 What building O1 found:
 
 - **The route-B exclusions miss process-kill work.** `util/local_llm/triage.py` matches `reaper`, `orphan` and `KILL_WORKERS`, so a task that says "kill -- -PGID" in `util/experiment_stack.bash` passed it. `triage.py` adds its own criticality-3 rules: process signaling (`kill`, `killpg`, `setsid`, process groups), the data contract, security, and the paths `util/experiment_stack.bash`, `util/isolated_stack.bash` and `tests/process_cleanup.py`. The MCP server's rules are unchanged.
 - **Word signals score a task's subject, not its work.** The docs task names the teardown it documents and first scored complexity 3. A task whose every file is documentation now has complexity at most 1.
 - **Row 1 offers one shadow candidate.** Every code and test task touches a hazard path, so only task 8 can be shadowed. Shadow data for certification (O5) will come mostly from rows 10, 17, 11 and 22.
-- **§4.2's T1 rule has no complexity limit**, so a complexity-3 task at criticality 0 or 1 with a total of at most 5 reaches T1. The code follows the table; §11 question 8 asks whether to cap it.
+- **§4.2's T1 rule had no complexity limit**, so a complexity-3 task at criticality 0 or 1 with a total of at most 5 reached T1. §11 question 8 asked whether to cap it; the Overtoad's answer added T1's `max_complexity: 2` (§11.3).
 
 ### 9.2 O2 result (2026-12-17)
 
@@ -277,10 +279,10 @@ O2's machinery met its done-when; no local model has yet produced a valid change
 
 Five local attempts and two three-model probes ran end to end on task 8 (row 1's docs task) in sandboxes, from the live database `~/.local/state/juniper/orchestrator/state.db`, created by this phase. Results are in the primary checkout's `tmp/orchestrator/attempts/1` to `8`.
 
-| Run | `qwen2.5-coder:7b` | `qwen3:8b` | `gpt-oss:20b` | Read as |
-| --- | --- | --- | --- | --- |
-| probe 1 (attempts 3 to 5) | no edit block (a repetition loop to the 4,096-token cap) | passed P3 and P4: a false pass, see below | empty reply | difficulty 1, wrong |
-| probe 2 (attempts 6 to 8, the parser fixed) | SEARCH text not found | SEARCH text not found | empty reply | difficulty 3 |
+| Run                                         | `qwen2.5-coder:7b`                                       | `qwen3:8b`                                | `gpt-oss:20b` | Read as             |
+|---------------------------------------------|----------------------------------------------------------|-------------------------------------------|---------------|---------------------|
+| probe 1 (attempts 3 to 5)                   | no edit block (a repetition loop to the 4,096-token cap) | passed P3 and P4: a false pass, see below | empty reply   | difficulty 1, wrong |
+| probe 2 (attempts 6 to 8, the parser fixed) | SEARCH text not found                                    | SEARCH text not found                     | empty reply   | difficulty 3        |
 
 What building O2 found:
 
@@ -306,7 +308,7 @@ What building O3 found:
 - **Timestamps miss same-second changes.** A follow-up first listed changes with `created_at` later than its last message, and a report written in the same second was lost. Each message now stores a watermark: the last attempt id and every decision's state.
 - **A handoff must name its database.** Every CLI command in a handoff passes `--db`, so a session reports where it was dispatched from.
 - **Where handoffs live.** §5.1 archives handoffs under `prompts/thread-handoff_automated-prompts/`. A generated one goes to the primary checkout's `tmp/orchestrator/sessions/<uuid>/` under a canonical `HANDOFF_*` name instead, with the launcher's log and session file; committing one there is the lead's call, since writing into the primary checkout would mix with other sessions' work.
-- **Cloud caps** are proposed values in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) until §11 question 4 is answered.
+- **Cloud caps** in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) stay as proposed until the cloud budget of §11.2 item 4 is designed (§11.3).
 - **A review of juniper-ml#3006 found sinks a session could reach.** An arc slug now matches `[A-Za-z0-9][A-Za-z0-9._-]*`, since it becomes a branch, a directory and a shell word, and handoff commands quote their paths. `decision add` records only `waiting`; granting is the operator's `decision set`, which no handoff names. A follow-up passes `--skip-permissions` only when its own invocation does, and quotes the notes and decision texts it relays as data. A cloud session keeps the operator's environment and a linked worktree on purpose: unlike §6.3's sandbox, it pushes and opens pull requests as the operator.
 - **A `done` report is self-certified until O4.** `report --state done` marks a task passed without running its check. O4's worker runs a task's check itself before it accepts `done`.
 
@@ -332,14 +334,60 @@ What building O3 found:
 7. **Row 1 itself**: run it for real under the orchestrator in O3 (a cloud session does the work under the arc's merge approval, with shadow pairs), or hold it until O3 is built?
 8. **T1 and complexity** (§9.1): should T1 also require complexity at most 2, so concurrency work never reaches a local model by its low criticality alone?
 
-### 11.1 Answers to Open Questions
+### 11.1. Answers to Open Questions
 
-1. Q1: Answer:
-2. Q1: Answer:
-3. Q1: Answer:
-4. Q1: Answer:
-5. Q1: Answer:
-6. Q1: Answer:
-7. Q1: Answer:
+1. Accepted.
+2. `95%` on changed lines.
+3. Accepted.
+4. Token management for cloud-based models is complex topic that hasn't yet been rigorously analyzed. For an initial analysis, refer to section 11.2., item 4, below.
+5. Approved, as needed.
+6. To disambiguate, refer to the `Work Arc Name` and `Session Name` columns in the juniper-ml/prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md file rather than the `Number` column.
+7. Let's wait until O3 is complete before actually running the orchestrator with live tasks. A concurrent, cloud only, session is currently working on that work arc. Coordinate with that session when ready to perform this task.
+8. Yes for now. T1 should also require complexity <= 2. If accuracy of local models improves over time, this should be revisited.
+
+### 11.2. Additional Considerations
+
+These issues can be added to the end of the existing development path, or integrated throughout, as practicable.
+
+1. We can move the orchestrator to its own repo whenever convenient; the repo migration has been approved.
+2. To what extent if any has the documented validation procedure been incorporated into the local models' work?
+    - Incorporating the validation procedure into local models' workflows would allow the local models to "self correct" to some, as yet undetermined, extent.
+    - This approach seems likely to improve the accuracy and effectiveness of local model contributions prior to hand-off to external model orchestration for certification.
+    - Better local contributions would, in turn, reduce load and thus token use on external, cloud-based models.
+3. Would defining custom agents to run on local models be helpful?
+    - Distinct agent types could be tailored to and assigned specific work-arc roles.
+    - Custom agents should also enable the independent agent types used in the documented validation procedure that could include, but not necessarily limited to, the following:
+      - adverserial checker
+      - content verifyer
+      - component builder
+      - researcher/resource-seeker
+      - link-checker/librarian
+4. Cloud Budge, token management for cloud-based models, is a complex, and as yet unexplored problem space for the Juniper project; the bullet points listed below should be considered, at best, first-draft design concepts.
+    - As an initial approach, we should consider two task priority levels: `Normal` and `High` priorities.
+    - Unless a thread is explicitly labeled as "High Priority", it should be assumed, by default, to be of `Normal` priority.
+    - If all running threads have been assigned a `Normal` priority, cloud budget should attempt to divide tokens evenly among running threads.
+    - If possible, throttle token use such that all running threads consume tokens at a rate that exhausts available tokens by a pre-set time period prior to usage token reset.
+    - If a running thread has been labled `High` priority, the a pre-set percentage of the available, cloud based models' tokens should be dedicated to running the `High` priority thread.
+    - Initially, at least, only a single thread should be labled `High` priority among the cohort of currently running threads.
+
+### 11.3 How the answers apply
+
+| Question                | Answer applied                                                                                                   | Where                                                                 |
+|-------------------------|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| 1 Certification         | 10 shadow attempts, 8 passing every gate, 8 approved without rework                                              | `gates.yaml` `certification`, unchanged                               |
+| 2 P5's scope            | 95% on changed lines (`diff-cover`)                                                                              | `gates.yaml` `coverage`, unchanged                                    |
+| 3 Memory writes         | local models propose, the lead writes                                                                            | `gates.yaml` `memory`, unchanged                                      |
+| 4 Cloud budgets         | O3's caps stay (one running session, two T4 sessions per UTC day), confirmed 2026-12-19                          | `gates.yaml` `cloud`; the budget itself is O9                         |
+| 5 systemd user services | approved as needed                                                                                               | O4's worker and watchdog                                              |
+| 6 The canopy arc        | "Canopy End to End Validation", row 13 of `handoff_2026-12-12_latest-handoff-prompts-list-1.md`, matched by name | §8                                                                    |
+| 7 Row 1                 | launch only after O3 merged (it did, juniper-ml#3006), coordinated with the concurrent cloud session             | O3's first launch                                                     |
+| 8 T1 and complexity     | T1 also needs complexity at most 2, until local accuracy justifies a review                                      | `triage.yaml` `tiers.T1.max_complexity`; `tests/test_orchestrator.py` |
+
+§11.2's items, against what the orchestrator does today:
+
+1. **The repository move** is phase O7 (§7.6).
+2. **Self-checking.** Not yet built: a local attempt is one-shot. Its gate verdicts (P3 to P7) go into the database and never back to the model, `retry.max_local_attempts` is validated but nothing reads it, and the rubric and prompt-validator review of §9.3 apply only to cloud handoffs. O5 first returns a failed attempt's gate logs to the same model for a bounded number of rounds (`max_local_attempts`), then measures shadow results with self-checking on, so certification judges the workflow that will run live.
+3. **Role agents.** `.claude/agents/` holds ten Claude Code personas (among them `prompt-validator`, `auditor`, `planner` and `task-executor`); none runs on a local model. O8 gives local models the roles §11.2 lists (adversarial checker, content verifier, component builder, researcher, link checker), each with its own context pack and gates, and certifies each role like a task category.
+4. **The cloud budget** is phase O9: Normal and High priority, even shares among Normal sessions, a pace that spends the window's tokens a set time before reset, and a fixed share for at most one High session. It needs a measured view of cloud usage first, which `status` does not have.
 
 ---
