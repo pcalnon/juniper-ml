@@ -625,8 +625,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     handed a second task. R53-F1 (under Changed) now frees the worker in those two cases when the result names
     the task the worker holds, once per task per round. A result `submit_result` cannot match to the task the
     worker holds (one with no `task_id`, for instance: `Result for unknown task`) still does not free it, and
-    neither does a refused result that names no task. juniper-cascor's manifest-size refusal does not free the
-    worker; it has no aggregate-size check.
+    neither does a refused result that names no task. juniper-cascor's manifest-size refusal frees the worker the
+    same way since juniper-cascor#794 (merged 2026-12-14): when the result names the task the worker holds, once per
+    task per round, and only while the worker's registry slot holds that task or nothing. cascor has no
+    aggregate-size check.
   - **Tests**: `tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests). Four follow
     juniper-cascor's own (the busy refusal, an unknown worker refused without consuming a task, a worker
     that finished its task taking the next, and `cancel_round()` freeing its worker), two pin the release
