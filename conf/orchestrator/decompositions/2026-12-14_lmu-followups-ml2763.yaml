@@ -6,6 +6,13 @@
 # Phase O1 of notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md takes it
 # in with `juniper-orch arc decompose`. Each task names its files, category and mechanical check; `after` names
 # earlier tasks by number. The releases and worktree removals of items 2 and 3 are the Overtoad's and are not tasks.
+#
+# Tasks 2 to 4 change the launcher in ways the launcher tests cannot pass until task 5 updates them, so they carry no
+# check of their own: `judged_by: 5` makes task 5's check theirs. Every check that can signal runs inside the source handoff's bwrap
+# sandbox, bound to the worktree's tmp/ only, from the worktree root (never the primary checkout).
+# Revised 2026-12-18 by phase O3 after the prompt-validator review of the first generated handoff: no task owned the
+# setsid launch change, the checks of tasks 2 to 6 were not runnable as written, and ml#2763's own acceptance reached
+# no task.
 tasks:
   - title: Settle the case of a recorded leader that is gone while its group lives
     description: >-
@@ -16,40 +23,46 @@ tasks:
     files: [util/experiment_stack.bash]
     category: design-review
 
-  - title: Prove at runtime that setsid did not fork
+  - title: Launch each leg under setsid and prove at runtime that setsid did not fork
     description: >-
-      Record $! and its start time at launch. After the health gate, fail the leg unless /proc/$!/stat shows pgrp and
+      Under ruling S-Q1, launch each of the four legs, the relay included, as its own process-group leader with
+      ( cd X && exec setsid nohup ... ) &. Record $! and its start time at launch. After the health gate, fail the leg unless /proc/$!/stat shows pgrp and
       session both equal to $! with that start time. The relay has no health gate, so poll /proc/$!/stat, bounded,
-      before writing its pidfile.
+      before writing its pidfile. Task 5's check judges this task.
     files: [util/experiment_stack.bash]
     category: code-change
-    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    judged_by: 5
 
   - title: Port group_kill_refusal to bash
     description: >-
       Read /proc/self/stat with the builtin read (no fork), refuse every group unless its first field is $BASHPID,
       take this process's group from the same line after the last ')', as proc_starttime splits, then walk the
-      ancestors. Test the refusal alone through _extract_experiment_fn, never through a kill.
+      ancestors. Test the refusal alone through _extract_experiment_fn, never through a kill. Task 5's check judges this task.
     files: [util/experiment_stack.bash]
     category: code-change
-    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    judged_by: 5
 
   - title: Teardown signals the verified leader's process group
     description: >-
       In teardown_run and stop_service, kill -- -PGID for a leader that verifies, before the pid path, under the rule
-      task 1 settles. Keep the leader's pid in <svc>.pid so the orphan reaper still protects the server.
+      task 1 settles. Keep the leader's pid in <svc>.pid so the orphan reaper still protects the server, and
+      keep the pid path for run directories recorded before the change. ml#2763's acceptance: teardown.json stops
+      listing a service under services_stopped when teardown found nothing of the run's. Task 5's check judges this
+      task.
     files: [util/experiment_stack.bash]
     category: code-change
-    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    judged_by: 5
     after: [1, 2, 3]
 
   - title: Update the launcher tests and the shared cleanup helpers for setsid
     description: >-
       _run_own_group and tests/process_cleanup.py rely on the launcher calling no setsid. Update them and
-      TestKillGroup, and add tests for the runtime setsid check and the bash refusal.
+      TestKillGroup, and add tests for the runtime setsid check and the bash refusal. ml#2763's acceptance: a test
+      reproduces its scenario with a stand-in that holds no listener and was never recorded; teardown stops it, or
+      lists it under not_stopped and exits 1.
     files: [tests/test_experiment_stack_script.py, tests/process_cleanup.py]
     category: unit-tests
-    check: python3 -m unittest tests/test_experiment_stack_script.py (inside the bwrap sandbox)
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid --unshare-user --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 -m unittest tests/test_experiment_stack_script.py
     after: [4]
 
   - title: Update the kill-group mutation checks
@@ -58,7 +71,7 @@ tasks:
       Update both scripts, adding a sandbox check to host_refusal() where the teardown can now signal a group.
     files: [util/ad-hoc/2026-12-13_kill_group_mutation_check.py, util/ad-hoc/2026-12-14_kill_group_linux_only_check.py]
     category: test-tooling
-    check: python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py (controls first, inside the bwrap sandbox)
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid --unshare-user --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py
     after: [5]
 
   - title: Run the census before and after, and the s8 reproduction, in the sandbox
@@ -66,7 +79,9 @@ tasks:
       Once teardown can kill -- -PGID, every local run that can signal runs inside the bwrap sandbox bound to this
       worktree's tmp/ only: the changed suites, the report-only census on TestHealthGateLiveness,
       TestDoUpFailClosedTeardown and TestKillGroup, the mutation controls and mutants, a negative control, and
-      scenario s8 of p4_live.py copied into the worktree's tmp/.
+      scenario s8 of p4_live.py copied into the worktree's tmp/ and run with
+      A_CODE_SCRIPT=<worktree>/util/experiment_stack.bash (where it sits, it tests the launcher four directories above
+      itself). Run the mutation controls once and stop if any fails before reading the mutants.
     files: [tmp/]
     category: verification
     after: [6]
@@ -81,7 +96,7 @@ tasks:
     # validator. Not markdownlint: .pre-commit-config.yaml excludes docs/ and CHANGELOG.md from it, and
     # docs/REFERENCE.md fails it on main (MD060 and MD013 at lines 11230 and 11238, measured 2026-12-17), so a check
     # built on it fails every attempt whatever the attempt does.
-    check: python3 util/ad-hoc/2026-09-05_markdown_structure_check.py docs/REFERENCE.md CHANGELOG.md && juniper-check-doc-links --cross-repo skip docs/REFERENCE.md CHANGELOG.md
+    check: python3 util/ad-hoc/2026-09-05_markdown_structure_check.py docs/REFERENCE.md CHANGELOG.md && juniper-check-doc-links --exclude tmp --cross-repo skip docs/REFERENCE.md CHANGELOG.md
     gates: {timeout_seconds: 300}
     after: [4]
 

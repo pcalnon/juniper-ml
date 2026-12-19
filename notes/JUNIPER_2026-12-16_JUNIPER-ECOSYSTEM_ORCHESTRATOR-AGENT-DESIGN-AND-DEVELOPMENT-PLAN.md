@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.3.0 (2026-12-17)
-- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1 and O2 are built (§9.1, §9.2); O3 is next.
+- **Version**: 0.4.0 (2026-12-18)
+- **Status**: O0 is a draft for the Overtoad's review; §11 is unanswered. O1, O2 and O3's machinery are built (§9.1 to §9.3); O3's first real cloud launch waits for the Overtoad's go (§9.3, §11 question 4).
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -290,6 +290,25 @@ What building O2 found:
 - **gpt-oss:20b answers with nothing at a 4,096-token output cap**: it spends the cap reasoning (about 5 minutes, both probes). Before it is probed again, raise its output budget or lower its reasoning effort, and record which.
 - **The small models copy excerpts back** instead of editing. A worked example and a task recap after the instructions moved the 7B model from copying to editing, but its SEARCH text still misses. The 1.6 MB `docs/REFERENCE.md` is a hard first task: a task over small files will say more about the models.
 - `diff-cover` 12.0.0 is installed in the runner environment `~/.local/share/juniper/orchestrator/runner` (Python 3.14 venv with coverage 7.13.5, pre-commit 4.5.1, PyYAML 6.0.3), not a shared one. CI's regression job has neither it nor bubblewrap, so those two tests skip there.
+
+### 9.3 O3 result (2026-12-18)
+
+O3's machinery met its done-when against a stand-in `claude`; the first real Opus launch on row 1 waits for the Overtoad's go, because a launch spends cloud usage and §11 question 4 (cloud budgets) is unanswered. `util/orchestrator/` gains `handoff.py` and `cloud_dispatch.py`, the CLI gains `dispatch`, `follow-up`, `report`, `decision` and `session`, and the database gains `decisions`, `sessions` and `messages` (schema version 3). `.claude/agents/orchestrator.md` is the persona. `tests/test_orchestrator.py` holds 49 tests; a scratch run of seven mutants (a follow-up that starts a new session, a handed-off session still followed up, R3.4a never firing, the rubric not enforced, the running cap off by one, a running session resumed, a timestamp in place of the watermark) failed the suite for all seven.
+
+- **A full handoff passes the rubric.** `dispatch` renders it from the database and refuses it unless `handoff.check()` passes the rubric's mechanical checks (R2.0, R2.1, R2.2, R2.6, R3.2, R3.4a of `prompts/agent_templates/RUBRIC.md`). The judged checks (R1, R4, R5) went to an independent prompt-validator review of row 1's lead handoff: FAIL with one blocker and nine majors, FAIL with four majors, then PASS with four minors. Each round's fixes went into the generator or the decomposition, not into that one file.
+- **A follow-up reaches the same session.** The tests launch through the real `scripts/wake_the_claude.bash` with a stub `claude` on `PATH`: the launch runs in a new worktree with `--session-id U`, and the follow-up runs `--resume U` in the same worktree with only what changed. Claude Code keeps the id on `--resume` unless `--fork-session` is passed (`claude --help`, 2.1.348).
+- **Not yet run**: a real Opus session. The next session runs, after this phase merges and with the Overtoad's go, `python3 util/ad-hoc/2026-12-18_orchestrator_row1_sync.py`, then `dispatch row1 --dry-run`, then `dispatch row1` and a follow-up.
+
+What building O3 found:
+
+- **The first generated handoff was thin.** The validator's first round found that it named tasks by title only, restated the procedure as its objective, asserted that this host signs nothing (yamaguchi signs), and named a CLI without `report` at the base commit. The lead's handoff now quotes the source handoff's goal and every task's description, states the AGENTS.md signing rule instead of a host fact, and points the session at its own worktree's CLI only when the base's copy has `report`.
+- **Row 1's decomposition had gaps a rubric finds and triage does not.** No task owned S-Q1's setsid launch change, ml#2763's own acceptance reached no task, the checks of tasks 2 to 6 were not runnable (`(inside the bwrap sandbox)` was prose), and tasks 2 to 4 had to pass a suite only task 5 may repair. The decomposition now fixes each; a new `judged_by` key lets task 5's check judge tasks 2 to 4. `util/ad-hoc/2026-12-18_orchestrator_row1_sync.py` updates the live arc's tasks in place (they carry O2's attempts) and records its rulings and approval as decisions.
+- **Timestamps miss same-second changes.** A follow-up first listed changes with `created_at` later than its last message, and a report written in the same second was lost. Each message now stores a watermark: the last attempt id and every decision's state.
+- **A handoff must name its database.** Every CLI command in a handoff passes `--db`, so a session reports where it was dispatched from.
+- **Where handoffs live.** §5.1 archives handoffs under `prompts/thread-handoff_automated-prompts/`. A generated one goes to the primary checkout's `tmp/orchestrator/sessions/<uuid>/` under a canonical `HANDOFF_*` name instead, with the launcher's log and session file; committing one there is the lead's call, since writing into the primary checkout would mix with other sessions' work.
+- **Cloud caps** are proposed values in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) until §11 question 4 is answered.
+- **A review of juniper-ml#3006 found sinks a session could reach.** An arc slug now matches `[A-Za-z0-9][A-Za-z0-9._-]*`, since it becomes a branch, a directory and a shell word, and handoff commands quote their paths. `decision add` records only `waiting`; granting is the operator's `decision set`, which no handoff names. A follow-up passes `--skip-permissions` only when its own invocation does, and quotes the notes and decision texts it relays as data. A cloud session keeps the operator's environment and a linked worktree on purpose: unlike §6.3's sandbox, it pushes and opens pull requests as the operator.
+- **A `done` report is self-certified until O4.** `report --state done` marks a task passed without running its check. O4's worker runs a task's check itself before it accepts `done`.
 
 ## 10. Risks
 
