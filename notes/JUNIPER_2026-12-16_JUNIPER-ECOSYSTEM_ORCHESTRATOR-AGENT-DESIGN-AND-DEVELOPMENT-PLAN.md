@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.5.0 (2026-12-19)
-- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch on row 1 is next, coordinated with the concurrent cloud session on this arc (§11.1 answer 7); then O4.
+- **Version**: 0.6.0 (2026-12-19)
+- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"). A follow-up to a real session is still untested, and O4 is next.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -299,7 +299,7 @@ O3's machinery met its done-when against a stand-in `claude`; the first real Opu
 
 - **A full handoff passes the rubric.** `dispatch` renders it from the database and refuses it unless `handoff.check()` passes the rubric's mechanical checks (R2.0, R2.1, R2.2, R2.6, R3.2, R3.4a of `prompts/agent_templates/RUBRIC.md`). The judged checks (R1, R4, R5) went to an independent prompt-validator review of row 1's lead handoff: FAIL with one blocker and nine majors, FAIL with four majors, then PASS with four minors. Each round's fixes went into the generator or the decomposition, not into that one file.
 - **A follow-up reaches the same session.** The tests launch through the real `scripts/wake_the_claude.bash` with a stub `claude` on `PATH`: the launch runs in a new worktree with `--session-id U`, and the follow-up runs `--resume U` in the same worktree with only what changed. Claude Code keeps the id on `--resume` unless `--fork-session` is passed (`claude --help`, 2.1.348).
-- **Not yet run**: a real Opus session. The next session runs, after this phase merges and with the Overtoad's go, `python3 util/ad-hoc/2026-12-18_orchestrator_row1_sync.py`, then `dispatch row1 --dry-run`, then `dispatch row1` and a follow-up.
+- **A real Opus session ran on 2026-12-19**, on row 1's task 8 rather than as the arc's lead; the next subsection records it. A follow-up to a real session has not run yet.
 
 What building O3 found:
 
@@ -311,6 +311,29 @@ What building O3 found:
 - **Cloud caps** in `gates.yaml`'s `cloud` (one running session; two T4 sessions per UTC day) stay as proposed until the cloud budget of §11.2 item 4 is designed (§11.3).
 - **A review of juniper-ml#3006 found sinks a session could reach.** An arc slug now matches `[A-Za-z0-9][A-Za-z0-9._-]*`, since it becomes a branch, a directory and a shell word, and handoff commands quote their paths. `decision add` records only `waiting`; granting is the operator's `decision set`, which no handoff names. A follow-up passes `--skip-permissions` only when its own invocation does, and quotes the notes and decision texts it relays as data. A cloud session keeps the operator's environment and a linked worktree on purpose: unlike §6.3's sandbox, it pushes and opens pull requests as the operator.
 - **A `done` report is self-certified until O4.** `report --state done` marks a task passed without running its check. O4's worker runs a task's check itself before it accepts `done`.
+
+#### The first real launch (2026-12-19)
+
+A dispatched Opus session wrote row 1's task 8, the documentation of juniper-ml#2763's teardown. The session ran at T2 (Opus, effort `high`) with `--skip-permissions`, from a handoff based on the head of juniper-ml#3013 (`ff2d1b0f`). It reported `progress` and then `done`, and left one signed commit, `d4c76e68`, which updates `docs/REFERENCE.md` and `CHANGELOG.md`. It took about five minutes. As decision 6 directed, it neither pushed nor opened a pull request. The operator checked that every function, log message, test class and anchor it documents exists in the code, then fast-forwarded the commit onto #3013's branch.
+
+The session caught one error of the operator's: decision 6 named `bde6ef1f` as the change, which the ml#2763 session had since rebased to `0605ea37`. The session documented from its real base and said so in its first report.
+
+The launch was not the one O3 planned:
+
+| Planned (§9.3, O3's handoff)        | What happened                                                                                                                                                     | Why                                                                                                                                                         |
+|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| A lead session works the whole arc  | The ml#2763 session (Amp thread `T-01a28e46-b930-77a6-8192-cd877cf6b115`) did tasks 2 to 7 and owns task 9 and the merge; the orchestrator dispatched only task 8 | The Overtoad told that session to continue row 1, and ml#2763 is one pull request (ruling R-Q1), so only one session can write `util/experiment_stack.bash` |
+| Task 1 goes to Fable (T4)           | The Overtoad ruled it directly (Option 1, decision 5)                                                                                                             | A ruling costs no Fable session                                                                                                                             |
+| Tasks report through their sessions | The operator recorded tasks 1 to 7 from the ml#2763 session's reports, through session 1 (a dry run), and did not rerun their checks                              | The CLI has no session for work done outside the orchestrator                                                                                               |
+
+What the launch found, for O4:
+
+- **`dispatch` recorded a dead launch as `sent`.** The first launch exited at once with "Credit balance is too low". `~/.bashrc` exports `ANTHROPIC_API_KEY`, which Claude Code uses ahead of the claude.ai login, and that API account had no credit. `dispatch` checks only the launcher's exit, not whether `claude` survives its first seconds. The second launch ran with the variable unset (`env -u ANTHROPIC_API_KEY`), on the Overtoad's go. O4's worker should check the process a few seconds after launch and fail the session from the launcher log, and the launch environment should drop the key unless config asks for it.
+- **A headless session needs `--skip-permissions` to work at all.** A dispatched worktree has no `.claude/settings.local.json`, which is ignored and lives only in the primary checkout, and the user's settings allow no tools. Without the flag, a `--print` session is refused every shell command and edit. The Overtoad granted the flag for this launch. A narrower option is a committed project allow-list that a session's worktree carries.
+- **A full handoff shows task states but not report notes.** The notes saying who did tasks 2 to 7, and in which commits, reached the session only because the operator wrote them into a granted decision. The handoff should quote the latest note of each finished task that the dispatched task follows.
+- **Work done outside the orchestrator needs its own session record.** `report` takes a session id, so reporting the ml#2763 session's work meant borrowing a dry-run session. O4 should give such work a session of kind `external`.
+- **A task's base can predate `main`.** #3013's branch was cut before juniper-ml#3012, which moved `docs/REFERENCE.md` to 0.6.119. A docs commit stamping 0.6.120 on that base would have conflicted with `main`, so the branch first took `main` through GitHub's update-branch, a signed merge that rewrote none of its commits. `docs/REFERENCE.md` carries the version twice, at the top and in the footer: #3012 moved only the top, and task 8's commit moved both.
+- **Tasks 5 and 6's checks failed on correct code.** Under `--unshare-pid`, the runner's process group lies outside the namespace, so `os.getpgrp()` is 0, and `TestKillGroup`'s "group 0" stand-in matches it. Both checks now run their command under `setsid` inside bwrap, in juniper-ml#3010's `--unshare-all --clearenv` form. Run exactly as written at #3013's head (`d4c76e68`), both checks exit 0. Without `setsid`, task 5's check fails on that one test. The ml#2763 session found this.
 
 ## 10. Risks
 
