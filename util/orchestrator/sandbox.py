@@ -18,6 +18,14 @@ and every other worktree too (measured 2026-12-17). A shared clone borrows the o
 Every command in a sandbox runs under bubblewrap: the whole filesystem read-only, the sandbox alone writable,
 private PID, network, IPC and user namespaces, killed with its parent, and an environment of PATH, HOME, LANG
 and TMPDIR only, so no credential reaches it. Nothing here can push, and nothing from a sandbox is pushed.
+
+The sandbox's own `.git` is read-only inside it too. The gates run git on the host between sandboxed commands, and
+git executes what its repository names: `core.fsmonitor`, `core.hooksPath` and the hooks, filter and diff drivers,
+`include.path`, `commondir`. A sandboxed test that could write `.git` would run code on the host through the next
+host-side git command, or point an object directory at a path outside (ten such escapes measured on 2026-12-19,
+each closed by this mount). Inside, the mount point cannot be renamed or unmounted, and a hard link to a file in it
+fails across the mount. `run` also refuses a `tmp` or `tmp/run` that a command replaced with a symlink, which its
+host-side mkdir would otherwise follow out of the sandbox.
 """
 
 from __future__ import annotations
@@ -100,17 +108,32 @@ def verify(path: Path, root: Path) -> list[str]:
     return problems
 
 
+def real_dir(root: Path, *parts: str) -> Path:
+    """`root/parts...`, each part created if absent. A sandboxed command may have left a symlink at any of them, so
+    one that is not a real directory raises SandboxError instead of being followed out of the sandbox."""
+    path = Path(root)
+    for part in parts:
+        path = path / part
+        try:
+            path.mkdir()
+        except FileExistsError:
+            if path.is_symlink() or not path.is_dir():
+                raise SandboxError(f"{path} is not a real directory") from None
+    return path
+
+
 def run(path: Path, argv: list[str], timeout: float, env: dict | None = None, binds: tuple[str, ...] = ()) -> subprocess.CompletedProcess:
-    """Run argv inside the sandbox under bubblewrap; the sandbox (and `binds`) alone are writable."""
+    """Run argv inside the sandbox under bubblewrap; the sandbox (and `binds`) alone are writable, its `.git` excepted."""
     path = Path(path).resolve()
-    tmp = path / "tmp" / "run"
-    tmp.mkdir(parents=True, exist_ok=True)
+    tmp = real_dir(path, "tmp", "run")
     child = {k: os.environ[k] for k in ENV_KEEP if k in os.environ}
     child.update(env or {})
     child["TMPDIR"] = str(tmp)
+    git_dir = path / ".git"
     cmd = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-all", "--die-with-parent", "--bind", str(path), str(path)]
     for extra in binds:
         cmd += ["--bind", extra, extra]
+    cmd += ["--ro-bind", str(git_dir), str(git_dir)]  # after every writable bind, so none of them reopens it
     cmd += ["--clearenv"]
     for key, value in child.items():
         cmd += ["--setenv", key, value]

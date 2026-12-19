@@ -197,6 +197,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A command in an orchestrator sandbox can no longer make the host run code or write outside the sandbox**
+  (carries juniper-ml#2994, #3003, #3004, #3007, #3001 and #3005). The gates run git and file I/O on the host between
+  sandboxed commands, and bubblewrap left the sandbox's `.git` writable. A gate's test could set `core.fsmonitor`, a
+  filter, `core.hooksPath` or a hook, `include.path`, `commondir`, `diff.external` or a textconv driver, or symlink
+  an object fan-out directory, and the host's next `git add`, `git checkout` or `git diff` ran it or wrote outside. It
+  could also leave a symlink where P6 read, restored or removed a changed file, or where the host created `tmp/run`
+  or `tmp/gates`. Fourteen such escapes ran a marker payload on `bdafbf8e`. `util/orchestrator/sandbox.py`'s `run` now
+  mounts the sandbox's `.git` read-only after every writable bind, which closes the ten that went through `.git` without
+  listing git's keys. `run` and P5 refuse a `tmp` or `tmp/run`/`tmp/gates` that is not a real directory
+  (`sandbox.real_dir`). `util/orchestrator/gates.py`'s P6 reads, restores and removes the changed files one directory
+  at a time with `O_NOFOLLOW` and `O_NONBLOCK`: it fails on a symlink, FIFO or directory where a changed file was, and
+  raises instead of writing or removing through a symlinked directory. A task command that writes its own sandbox's
+  `.git` now fails its gate. Tests: `tests/test_orchestrator_git_containment.py`. REFERENCE 0.6.120.
+
 - **`kill_group`'s check refuses every group where `/proc` does not show this process, and juniper-ml#2947's tools run
   on Linux only** (juniper-ml#2954's follow-ups). `group_kill_refusal` (`tests/process_cleanup.py`) reads the ancestors'
   groups from `/proc`; with no `/proc`, as on macOS, the walk found no group and the check admitted every group, the
