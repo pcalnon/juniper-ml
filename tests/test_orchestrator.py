@@ -254,6 +254,30 @@ class DatabaseTests(unittest.TestCase):
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(cli.main(["--db", str(path), "status"]), 2)
 
+    def test_a_version_1_database_gains_attempts_and_keeps_its_rows(self):
+        """An O1 database is version 1. Opening it must apply only the O2 migration and keep the arc and task."""
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.db"
+            conn = sqlite3.connect(path)
+            conn.executescript(db.MIGRATIONS[0])
+            conn.execute("PRAGMA user_version = 1")
+            conn.execute("INSERT INTO arcs (slug, title, description, created_at) VALUES ('a', 'A', 'text', '2026-12-18T00:00:00Z')")
+            conn.execute("INSERT INTO tasks (arc_id, seq, title, created_at) VALUES (1, 1, 'first', '2026-12-18T00:00:00Z')")
+            conn.commit()
+            conn.close()
+            conn = db.connect(path)
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], len(db.MIGRATIONS))
+            self.assertEqual(conn.execute("SELECT gates FROM tasks WHERE seq = 1").fetchone()[0], "{}")
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 0)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM probes").fetchone()[0], 0)
+            arc_row = conn.execute("SELECT slug, title FROM arcs").fetchone()
+            self.assertEqual((arc_row["slug"], arc_row["title"]), ("a", "A"))
+            self.assertEqual(db.tasks(conn, 1)[0]["title"], "first")
+            conn.close()
+            conn = db.connect(path)
+            self.assertEqual(db.tasks(conn, 1)[0]["title"], "first")
+            conn.close()
+
 
 class CliTests(unittest.TestCase):
     def setUp(self):
@@ -411,6 +435,30 @@ class EditBlockTests(unittest.TestCase):
             self.assertEqual(local_attempt.apply_edits(root, [ok, {"file": "c.md", "search": "", "replace": "new\n"}], ["a.md", "c.md"]), ["a.md", "c.md"])
             self.assertEqual(((root / "a.md").read_text(), (root / "c.md").read_text()), ("ONE\ntwo\ntwo\n", "new\n"))
 
+    def test_two_edits_to_one_file_compose_or_the_file_stays(self):
+        """The second block must see the first block's result. Writes happen only after every block is valid."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "a.md").write_text("one\ntwo\n")
+            composed = [{"file": "a.md", "search": "one\n", "replace": "ONE\n"}, {"file": "a.md", "search": "ONE\ntwo\n", "replace": "ONE\nTWO\n"}]
+            self.assertEqual(local_attempt.apply_edits(root, composed, ["a.md"]), ["a.md"])
+            self.assertEqual((root / "a.md").read_text(), "ONE\nTWO\n")
+            (root / "a.md").write_text("one\ntwo\n")
+            # The second search only existed before the first block. It must not be applied to the original text.
+            missed = [{"file": "a.md", "search": "one\n", "replace": "ONE\n"}, {"file": "a.md", "search": "one\n", "replace": "x\n"}]
+            with self.assertRaisesRegex(local_attempt.AttemptError, "found 0 times"):
+                local_attempt.apply_edits(root, missed, ["a.md"])
+            self.assertEqual((root / "a.md").read_text(), "one\ntwo\n")
+            self.assertEqual(local_attempt.apply_edits(root, [{"file": "docs/new.md", "search": "", "replace": "body\n"}], ["docs/new.md"]), ["docs/new.md"])
+            self.assertEqual((root / "docs" / "new.md").read_text(), "body\n")
+
+    def test_line_numbers_are_stripped_only_from_a_fully_numbered_search(self):
+        numbered = "FILE: a.md\r\n<<<<<<< SEARCH\r\n1: one\r\n2: two\r\n=======\r\nboth\r\n>>>>>>> REPLACE\r\n"
+        self.assertEqual(local_attempt.parse_edits(numbered), [{"file": "a.md", "search": "one\ntwo\n", "replace": "both\n"}])
+        mixed = "FILE: a.md\n<<<<<<< SEARCH\n1: one\nplain\n=======\nx\n>>>>>>> REPLACE\n"
+        self.assertEqual(local_attempt.parse_edits(mixed)[0]["search"], "1: one\nplain\n")
+        self.assertEqual(local_attempt.parse_edits("FILE: `a.md`\n<<<<<<< SEARCH\none\n=======\nTWO\n>>>>>>> REPLACE\n")[0]["file"], "a.md")
+
 
 class GateTests(unittest.TestCase):
     """The gate runner against known-good and known-bad diffs, with a stand-in pre-commit (CI has none)."""
@@ -550,7 +598,7 @@ class GateTests(unittest.TestCase):
         self.assertIn("timed out", result["gates"]["P4"]["log"])
 
     def test_gate_specs_are_validated(self):
-        for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"owner": "me"}):
+        for spec in ({"tests": "pytest"}, {"regression": ""}, {"timeout_seconds": 0}, {"timeout_seconds": True}, {"owner": "me"}, []):
             with self.subTest(spec=spec), self.assertRaises(ValueError):
                 gates.check_spec(spec, "t")
 
@@ -616,6 +664,25 @@ class SandboxTests(unittest.TestCase):
                 self.assertTrue(sandbox.verify(path, self.boxes))
         self.assertTrue(self.repo.exists())
 
+    def test_hooks_are_off_and_a_linked_worktree_or_symlink_is_not_removed(self):
+        box = sandbox.create(self.repo, "t", self.base, self.boxes)
+        self.assertEqual(git(box, "config", "--get", "core.hooksPath").strip(), "/dev/null")
+        linked = self.boxes / "sandbox--proj--linked"
+        linked.mkdir()
+        (linked / ".git").write_text("gitdir: /nowhere\n")
+        problems = sandbox.verify(linked, self.boxes)
+        self.assertTrue(any("linked worktree" in p for p in problems), problems)
+        precious = self.root / "precious"
+        precious.mkdir()
+        (precious / "keep.txt").write_text("safe")
+        link = self.boxes / "sandbox--escape"
+        link.symlink_to(precious)
+        with self.assertRaises(sandbox.SandboxError):
+            sandbox.remove(link, self.boxes)
+        self.assertEqual((precious / "keep.txt").read_text(), "safe")
+        self.assertTrue(link.is_symlink())
+        sandbox.remove(box, self.boxes)
+
     @unittest.skipUnless(bwrap_works(), "bubblewrap with unprivileged namespaces is not available here")
     def test_commands_run_without_credentials_network_or_write_access_outside(self):
         box = sandbox.create(self.repo, "t", self.base, self.boxes)
@@ -674,6 +741,23 @@ class ContextPackTests(unittest.TestCase):
         self.assertEqual((again["cached"], again["text"]), (True, first["text"]))
         (self.memory / "other.md").write_text("---\nname: changed\ndescription: x\n---\n")
         self.assertFalse(self.build(cache_dir=cache)["cached"])
+
+    def test_the_cache_misses_when_the_task_or_the_file_changes(self):
+        cache = self.juniper / "cache"
+        first = self.build(cache_dir=cache)
+        self.task = {**self.task, "title": "Document something else"}
+        retitled = self.build(cache_dir=cache)
+        self.assertFalse(retitled["cached"])
+        self.assertIn("## Document something else", retitled["text"])
+        self.assertNotIn("## Document frobnicate_widget", retitled["text"])
+        self.task = {"title": "Document frobnicate_widget", "description": "Update the `frobnicate_widget` entry.", "files": ["big.md"], "check": "true"}
+        marker = "the frobnicate_widget entry"
+        self.assertIn(marker, first["text"])
+        text = (self.checkout / "big.md").read_text().replace(marker, marker + " REVISED", 1)
+        (self.checkout / "big.md").write_text(text)
+        revised = self.build(cache_dir=cache)
+        self.assertFalse(revised["cached"])
+        self.assertIn("REVISED", revised["text"])
 
 
 class AttemptAndProbeTests(unittest.TestCase):
