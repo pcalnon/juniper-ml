@@ -159,9 +159,10 @@ class SymlinkCandidateTest(unittest.TestCase):
     ``scan`` lists the link (``Path.is_dir`` follows it) and ``classify`` reads the run the link names, so a link to a
     ``down`` or ``stale`` run is a candidate. ``shutil.rmtree`` refuses a symlink: before the skip, the prune ended at the
     link with an uncaught ``OSError`` (exit 1), kept every candidate after it and printed neither its ``SKIP`` lines nor
-    ``--json``. Prune now prints ``SKIP (symbolic link, not followed): <run_id>``, leaves the link and the directory it
-    names, and prunes the other candidates; ``--dry-run`` and a prune without ``--yes`` print the same line in place of
-    ``WOULD PRUNE``.
+    ``--json``. Prune now prints ``SKIP (symbolic link, not followed): <run_id>``, leaves the link, never follows it, and
+    prunes the other candidates; ``--dry-run`` and a prune without ``--yes`` print the same line in place of
+    ``WOULD PRUNE``. A link never protects the run it names (ruling S24-Q4): a run inside the root that a link names is
+    pruned under its own name when it is a candidate, and the link is left pointing at nothing.
     """
 
     LINK_ID = "20200101T000001Z-bbbb"
@@ -235,7 +236,7 @@ class SymlinkCandidateTest(unittest.TestCase):
         """Every symlinked candidate is set aside, wherever it points, so a second link cannot end the prune.
 
         The second link names ``aaaa``, a run inside the root that is a candidate under its own name; what prune does
-        with that run is not pinned here.
+        with that run is pinned by ``test_a_link_never_protects_the_run_it_names``.
         """
         with tempfile.TemporaryDirectory() as tmp:
             root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=True)
@@ -249,6 +250,59 @@ class SymlinkCandidateTest(unittest.TestCase):
             self.assertTrue(inner.is_symlink(), "the second link itself must be left")
             for run in real[1:]:
                 self.assertFalse(run.exists(), f"{run.name} must still be pruned")
+            self._assert_link_untouched(link, evidence)
+
+    def test_a_link_never_protects_the_run_it_names(self) -> None:
+        """A candidate inside the root that a link names is pruned under its own name; the link is left (ruling S24-Q4).
+
+        The run's own state decides. A second link names ``aaaa`` (``down``) or ``dddd`` (``stale``), sorting after it
+        (``eeee``, written relative) or before it (``0000``, written absolute). ``--yes``, with or without ``--json``,
+        prunes that run as itself, skips the link with its ``SKIP`` line and leaves it, now pointing at nothing, and
+        exits 0. A preview (``--dry-run``, or no ``--yes``) names the run as ``WOULD PRUNE`` and the link as skipped, and
+        removes nothing.
+        """
+        modes = ((("--yes",), None), (("--yes", "--json"), None), (("--yes", "--dry-run"), "--dry-run"), ((), "missing --yes"))
+        for index, state in ((0, "down"), (2, "stale")):
+            for inner_id, absolute in (("20200101T000004Z-eeee", False), ("20191231T235959Z-0000", True)):
+                for extra, note in modes:
+                    with self.subTest(state=state, link=inner_id, mode=" ".join(extra) or "no --yes"), tempfile.TemporaryDirectory() as tmp:
+                        root, link, evidence, real = self._plant(Path(tmp), link_target_torn_down=True)
+                        target = real[index]
+                        inner = root / inner_id
+                        inner.symlink_to(target if absolute else target.name, target_is_directory=True)
+                        self.assertEqual({r["run_id"]: r["state"] for r in list_runs.scan(root)}[inner_id], state)
+                        out = self._run("--run-root", str(root), "--prune", "--older-than", "1", *extra)
+                        self.assertIn(f"SKIP (symbolic link, not followed): {inner_id}", out)
+                        self.assertTrue(inner.is_symlink(), "the link itself must be left")
+                        if note is None:
+                            self.assertIn(f"PRUNED: {target.name} [{state}]", out)
+                            self.assertNotIn(f"PRUNED: {inner_id}", out)
+                            self.assertFalse(target.exists(), "a link must not protect the run it names")
+                            self.assertFalse(inner.exists(), "the link is left pointing at nothing")
+                        else:
+                            self.assertIn(f"WOULD PRUNE ({note}): {target.name} [{state}]", out)
+                            self.assertNotIn(f"WOULD PRUNE ({note}): {inner_id}", out)
+                            self.assertTrue(target.exists(), "a preview removes nothing")
+                            self.assertTrue(inner.exists())
+                        self._assert_link_untouched(link, evidence)
+
+    def test_a_link_never_condemns_a_run_its_own_row_leaves(self) -> None:
+        """A link that is a candidate never prunes the run inside the root that it names when that run's own row is left.
+
+        The link's name is old enough for ``--older-than 1``; the run it names (``ffff``, dated 2099) is not, so that
+        run's own row leaves it on disk. Pruning what a skipped link resolves to, even only inside the run root, deletes it.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root, link, evidence = self._plant(Path(tmp), link_target_torn_down=True)[:3]
+            young = _mk_run(root, "20990101T000000Z-ffff", torn_down=True)
+            inner = root / "20200101T000004Z-eeee"
+            inner.symlink_to(young.name, target_is_directory=True)
+            out = self._run("--run-root", str(root), "--prune", "--older-than", "1", "--yes")
+            self.assertIn(f"SKIP (symbolic link, not followed): {inner.name}", out)
+            self.assertNotIn(young.name, out)
+            self.assertTrue((young / "ports.json").is_file(), "a link must not condemn the run it names")
+            self.assertTrue(inner.is_symlink())
+            self.assertTrue(inner.exists())
             self._assert_link_untouched(link, evidence)
 
 
