@@ -90,7 +90,7 @@ def validate_triage(data: dict, tiers: dict) -> None:
     _need(isinstance(max_files, int) and not isinstance(max_files, bool) and max_files >= 2, f"{f}: size.max_files_for_2", f"must be an integer of at least 2, got {max_files!r}")
     rules = data.get("tiers")
     _need(isinstance(rules, dict) and sorted(rules) == ["T0", "T1", "T2"], f"{f}: tiers", "must define exactly T0, T1 and T2")
-    expected = {"T0": {"max_each", "max_total"}, "T1": {"max_total", "max_criticality"}, "T2": {"max_criticality", "max_difficulty"}}
+    expected = {"T0": {"max_each", "max_total"}, "T1": {"max_total", "max_criticality", "max_complexity"}, "T2": {"max_criticality", "max_difficulty"}}
     for name, keys in expected.items():
         _need(isinstance(rules[name], dict) and set(rules[name]) == keys, f"{f}: tiers.{name}", f"must have exactly {', '.join(sorted(keys))}")
         for key in keys:

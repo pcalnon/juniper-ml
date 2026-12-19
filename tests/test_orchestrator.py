@@ -71,7 +71,11 @@ class TierRuleTests(unittest.TestCase):
         self.assertEqual(self.tier(difficulty=2, complexity=3), "T3")
         self.assertEqual(self.tier(difficulty=2, complexity=2, criticality=2), "T2")
         self.assertEqual(self.tier(check=False, difficulty=1, complexity=3), "T2")
-        self.assertEqual(self.tier(difficulty=1, complexity=3), "T1")  # §4.2: T1 limits total and criticality only
+        self.assertEqual(self.tier(difficulty=1, complexity=3), "T2")  # §11 question 8: T1 needs complexity at most 2
+
+    def test_t1_needs_complexity_at_most_2(self):
+        self.assertEqual(self.tier(complexity=2, difficulty=1), "T1")
+        self.assertEqual(self.tier(complexity=3), "T2")  # total 3, criticality 0: only complexity keeps it off T1
 
     def test_t4_for_difficulty_or_creativity_3_or_a_t4_category_and_it_beats_t3(self):
         self.assertEqual(self.tier(difficulty=3), "T4")
@@ -218,6 +222,7 @@ class ConfigTests(unittest.TestCase):
             ("tiers.yaml", lambda d: d["certified"].append({"tier": "T3", "category": "docs"}), "certified[0].tier"),
             ("triage.yaml", lambda d: d["effort_by_max_score"].update({2: "max", 3: "high"}), "effort_by_max_score"),
             ("triage.yaml", lambda d: d["tiers"]["T0"].update(max_total=6), "tiers.T0.max_total"),
+            ("triage.yaml", lambda d: d["tiers"]["T1"].pop("max_complexity"), "tiers.T1"),
             ("gates.yaml", lambda d: d["certification"].update(min_gate_passes=11), "certification.min_gate_passes"),
             ("gates.yaml", lambda d: d["coverage"].update(changed_lines_floor_percent=0), "changed_lines_floor_percent"),
             ("gates.yaml", lambda d: d["cloud"].update(max_running_sessions=0), "cloud.max_running_sessions"),
