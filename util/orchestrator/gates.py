@@ -22,14 +22,23 @@ evidence and live checks are the same checks (§6.2).
 
 Each command runs through `runner(checkout, argv, timeout)`: sandbox.run under bubblewrap for real attempts, a
 plain subprocess in tests. A task's gate spec is the `gates` mapping of its decomposition entry.
+
+Between sandboxed commands this module works on the checkout from the host: git, and P6's read, restore and
+removal of the changed files. sandbox.run keeps `.git` read-only, so the git config, hooks and objects the host's
+git uses are the ones sandbox.create wrote. The worktree stays writable, so a command may leave a symlink where a
+changed file or a directory on its path was: P6 reads, writes and removes those files one directory at a time
+without following a symlink, and refuses one instead of reading a file outside the checkout or writing into it.
 """
 
 from __future__ import annotations
 
 import os
 import re
+import stat
 import subprocess
 from pathlib import Path
+
+from orchestrator import sandbox
 
 GATE_KEYS = {"tests", "coverage", "regression", "integration", "timeout_seconds"}
 RUNNER_DIR = Path(os.environ.get("JUNIPER_ORCH_RUNNER") or Path.home() / ".local" / "share" / "juniper" / "orchestrator" / "runner")
@@ -69,6 +78,73 @@ def check_spec(spec: dict, where: str) -> dict:
 
 def _git(checkout: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True, check=True).stdout
+
+
+def _parent(checkout: Path, rel: str) -> tuple[int, str]:
+    """A descriptor for `rel`'s directory, opened a component at a time without following a symlink, and its name."""
+    parts = Path(rel).parts
+    fd = os.open(checkout, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        for part in parts[:-1]:
+            fd, old = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd), fd
+            os.close(old)
+    except OSError:
+        os.close(fd)
+        raise
+    return fd, parts[-1]
+
+
+def _read(checkout: Path, rel: str) -> tuple[int, bytes] | None:
+    """`rel`'s mode and bytes, None when it is absent; OSError when it, or a directory on its path, is not real.
+    O_NONBLOCK opens a FIFO without waiting for a writer, so the regular-file check refuses it instead of blocking."""
+    try:
+        parent, name = _parent(checkout, rel)
+    except FileNotFoundError:
+        return None
+    try:
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+    except FileNotFoundError:
+        return None
+    finally:
+        os.close(parent)
+    with os.fdopen(fd, "rb") as fh:
+        mode = os.fstat(fh.fileno()).st_mode
+        if not stat.S_ISREG(mode):
+            raise OSError(f"{rel} is not a regular file")
+        return stat.S_IMODE(mode), fh.read()
+
+
+def _write(checkout: Path, rel: str, saved: tuple[int, bytes]) -> None:
+    """Put `saved` (mode, bytes) back at `rel`, replacing a symlink there rather than writing through it. A file
+    created here gets the saved mode, less the umask; O_NONBLOCK makes a FIFO fail to open (ENXIO), not block."""
+    mode, content = saved
+    parent, name = _parent(checkout, rel)
+    try:
+        try:
+            fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_NONBLOCK, mode, dir_fd=parent)
+        except OSError:
+            if not stat.S_ISLNK(os.stat(name, dir_fd=parent, follow_symlinks=False).st_mode):
+                raise
+            os.unlink(name, dir_fd=parent)
+            fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode, dir_fd=parent)
+    finally:
+        os.close(parent)
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(content)
+
+
+def _remove(checkout: Path, rel: str) -> None:
+    """Remove `rel` if it is there; never through a symlinked directory."""
+    try:
+        parent, name = _parent(checkout, rel)
+    except FileNotFoundError:
+        return
+    try:
+        os.unlink(name, dir_fd=parent)
+    except FileNotFoundError:
+        pass  # already absent: nothing to remove
+    finally:
+        os.close(parent)
 
 
 def changed_files(checkout: Path, base: str) -> list[str]:
@@ -133,8 +209,10 @@ def p5(checkout, files, base, spec, floor, runner, tools, timeout) -> dict:
     targets = spec.get("coverage", [])
     if not targets:
         return verdict("fail", f"Python changed ({', '.join(python)}) but the task names no coverage targets")
-    data = Path(checkout) / "tmp" / "gates"
-    data.mkdir(parents=True, exist_ok=True)
+    try:
+        data = sandbox.real_dir(Path(checkout), "tmp", "gates")
+    except sandbox.SandboxError as exc:
+        return verdict("fail", str(exc))
     env_file, xml = data / ".coverage", data / "coverage.xml"
     logs = []
     for argv in ([tools["python"], "-m", "coverage", "run", f"--data-file={env_file}", "-m", "unittest", *targets], [tools["python"], "-m", "coverage", "xml", f"--data-file={env_file}", "-o", str(xml)]):
@@ -156,22 +234,25 @@ def p6(checkout, files, base, spec, runner, timeout) -> dict:
         return verdict("fail", "a regression check needs both a code change and a test change")
     on_attempt = runner(checkout, ["sh", "-c", command], timeout)
     logs = [_log(on_attempt)]
-    saved = {f: (Path(checkout) / f).read_bytes() if (Path(checkout) / f).exists() else None for f in code}
+    try:
+        saved = {f: _read(checkout, f) for f in code}
+    except OSError as exc:
+        return verdict("fail", f"a changed file is not a real file after the attempt's run: {exc}", "\n".join(logs))
     try:
         for f in code:
             existed = subprocess.run(["git", "-C", str(checkout), "cat-file", "-e", f"{base}:{f}"], capture_output=True).returncode == 0
             if existed:
                 _git(checkout, "checkout", base, "--", f)
-            elif (Path(checkout) / f).exists():
-                (Path(checkout) / f).unlink()
+            else:
+                _remove(checkout, f)
         on_base = runner(checkout, ["sh", "-c", command], timeout)
         logs.append(_log(on_base))
     finally:
         for f, content in saved.items():
             if content is not None:
-                (Path(checkout) / f).write_bytes(content)
-            elif (Path(checkout) / f).exists():
-                (Path(checkout) / f).unlink()  # the attempt deleted it; the base check put it back
+                _write(checkout, f, content)
+            else:
+                _remove(checkout, f)  # the attempt deleted it; the base check put it back
         _git(checkout, "add", "-A")
     if on_attempt.returncode == 0 and on_base.returncode != 0:
         return verdict("pass", "the new test fails on the base code and passes on the attempt", "\n".join(logs))
