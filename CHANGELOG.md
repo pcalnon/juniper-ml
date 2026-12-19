@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **A test pins that a link never protects the run it names** (the Overtoad's ruling S24-Q4 of 2026-12-13).
+  juniper-ml#2956 made `util/experiments/list_runs.py --prune` skip a symbolic-link run id and prune the rest, and left
+  one case open: a link naming a run inside the run root that is a candidate under its own name. The ruling keeps
+  #2956's behavior: the run's own state decides, so that run is pruned as itself, and the link is left, pointing at
+  nothing. `test_a_link_never_protects_the_run_it_names` in `tests/test_list_runs.py` pins it for a `down` and a
+  `stale` run, a relative link sorting after its run and an absolute one sorting before it, under `--yes`,
+  `--yes --json`, `--dry-run` and a prune without `--yes`. Thirteen mutants that let a link protect its run,
+  mislabel the preview, touch the link or prune through it pass every `main` suite and fail it.
+  `docs/REFERENCE.md` 0.6.124 follows.
+
 - **Orchestrator bounds: test pins and the constraints of `juniper-orch`**
   `tests/test_orchestrator_bounds.py` pins what `tests/test_orchestrator.py` leaves open in `util/orchestrator/`: the
   context pack's byte cutoff, excerpt ranking, memory fit, conventions and budget-keyed cache; P3's deleted paths and
