@@ -9,7 +9,7 @@ size:
 
 tiers:
   T0: {max_each: 1, max_total: 3}     # and a mechanical check
-  T1: {max_total: 5, max_criticality: 1}   # and a mechanical check
+  T1: {max_total: 5, max_criticality: 1, max_complexity: 2}   # and a mechanical check; complexity per §11 question 8
   T2: {max_criticality: 2, max_difficulty: 2}
 
 # Effort within a tier follows the highest score, clamped to the tier's allowed efforts (tiers.yaml).
