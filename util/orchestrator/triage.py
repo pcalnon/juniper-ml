@@ -27,7 +27,8 @@ way: a task that changes only documentation has complexity at most 1, whatever s
 How a tier is chosen (§4.2)
 ---------------------------
 In order: a T4 category, difficulty 3 or creativity 3 is T4; criticality 3, or difficulty 2 with complexity 3, is
-T3; then T0, T1 and T2 by the thresholds in triage.yaml, T0 and T1 only with a mechanical check. A local tier runs
+T3; then T0, T1 and T2 by the thresholds in triage.yaml, T0 and T1 only with a mechanical check (T1 also caps
+complexity, so concurrency work never reaches a local model by low criticality alone). A local tier runs
 live only for a certified (tier, category) pair in tiers.yaml; otherwise the task runs on tiers.yaml's
 shadow_route and the local tier attempts it in shadow (§6.3).
 """
@@ -202,8 +203,9 @@ def choose_tier(scores: dict, mechanical_check: bool, category: str | None, cfg:
         return "T3", "difficulty 2 with complexity 3"
     if mechanical_check and max(scores.values()) <= rules["T0"]["max_each"] and total <= rules["T0"]["max_total"]:
         return "T0", f"every score at most {rules['T0']['max_each']}, total {total} at most {rules['T0']['max_total']}, a mechanical check"
-    if mechanical_check and total <= rules["T1"]["max_total"] and scores["criticality"] <= rules["T1"]["max_criticality"]:
-        return "T1", f"total {total} at most {rules['T1']['max_total']}, criticality {scores['criticality']} at most {rules['T1']['max_criticality']}, a mechanical check"
+    t1 = rules["T1"]
+    if mechanical_check and total <= t1["max_total"] and scores["criticality"] <= t1["max_criticality"] and scores["complexity"] <= t1["max_complexity"]:
+        return "T1", f"total {total} at most {t1['max_total']}, criticality {scores['criticality']} at most {t1['max_criticality']}, complexity {scores['complexity']} at most {t1['max_complexity']}, a mechanical check"
     if scores["criticality"] <= rules["T2"]["max_criticality"] and scores["difficulty"] <= rules["T2"]["max_difficulty"]:
         local = "" if mechanical_check else "; no mechanical check, so no local tier"
         return "T2", f"criticality {scores['criticality']} and difficulty {scores['difficulty']} within T2's limits{local}"
