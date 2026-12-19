@@ -1,4 +1,4 @@
-"""Drift gate: security guards that must not silently diverge across the forks.
+"""Drift gate: security and worker-pool guards that must not silently diverge across the forks.
 
 ``juniper-data`` and ``juniper-cascor`` each maintain their own copy of the
 service-tier middleware and security code that ``juniper-service-core`` also
@@ -6,8 +6,8 @@ ships, and ``juniper-canopy`` maintains its own ``APIKeyAuth`` -- a fourth copy 
 the key-handling code, which this gate could not name until ``APD-ECO-008``
 (2026-09-22) -- and its own ``RateLimiter``. Canopy is a site of the two
 key-handling guards and of ``retry-after-rounds-up`` (``APD-ECO-016``), and of
-nothing else. The shared package's own copy is a site of four guards: the two
-key-handling guards (Overtoad ruling 2026-09-23), ``throttle-check-never-inserts``
+nothing else. The shared package's own security module is a site of four guards: the
+two key-handling guards (Overtoad ruling 2026-09-23), ``throttle-check-never-inserts``
 and ``retry-after-rounds-up``. ``juniper-recurrence`` imports it, so a regression
 there reaches a service with no change of its own. That is the single most
 productive defect shape in the 2026-08-14 ecosystem defect register: **a guard
@@ -60,6 +60,30 @@ a scope, because ``int(`` is legitimate elsewhere in these files (juniper-data's
 ``_warn_on_capacity_locked``, canopy's ``int(port)``). So a repo appears there
 once per definition.
 
+The worker pool: two copies, guarded since S24-Q2
+-------------------------------------------------
+``juniper-cascor`` runs its own remote-worker pool (``src/api/workers/coordinator.py``
+and ``src/api/websocket/worker_stream.py``), and the shared package ships a second
+(``workers/coordinator.py`` and ``websocket/worker_stream.py``). Fixes have crossed
+between them by hand in both directions -- the busy-worker refusal and the round
+releases from cascor to the shared pool, R53-F1's keyed release from the shared pool
+to cascor (juniper-cascor#794) -- which is this gate's shape again, so the Overtoad's
+ruling S24-Q2 ("Guard the two pools") made both pools sites. Every pool site is
+scoped except the five that read a module constant's value (the 32-attachment bound
+and the one-retry cap in each pool, and the shared pool's total-byte budget), which
+has no definition to scope to. Those five are deliberately brittle: a trailing
+comment or an annotation on the assignment fails them, as a renamed local fails a
+scoped marker, and the marker then moves with the code. Seven
+guards hold in both pools. Five hold in one pool only, by design differences no
+ruling has settled; each of those is a PAIR of rows, an ENFORCED one naming the pool
+that has it and a KNOWN_GAP one naming the pool that does not, because a guard's
+status covers all its sites. Where the register has no row, a
+pool guard cites the pull request or issue instead. One difference is not a row:
+"a wrong-worker reject frees nothing" holds in the shared pool and not in cascor
+(juniper-cascor#793), but it is a statement about one branch of ``submit_result``,
+and the shared pool's parse-failure branch of the same method frees the worker
+legitimately, so neither a marker nor a forbidden marker over the method can say it.
+
 The KNOWN_GAP ledger is self-maintaining
 ----------------------------------------
 Guards the forks have *not* adopted are recorded with ``status=KNOWN_GAP`` and
@@ -81,6 +105,7 @@ from __future__ import annotations
 
 import ast
 import os
+import re
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
@@ -90,7 +115,8 @@ KNOWN_GAP = "KNOWN_GAP"
 _VALID_STATUSES = frozenset({ENFORCED, KNOWN_GAP})
 
 # Repos a guard site may name. juniper-data and juniper-cascor fork the
-# service-core middleware and security code. The only canopy code this gate checks
+# service-core middleware and security code, and juniper-cascor's worker pool is
+# the other copy of the shared package's. The only canopy code this gate checks
 # is its own ``APIKeyAuth`` (APD-ECO-008) and ``RateLimiter`` (APD-ECO-016), so
 # canopy is a site of the two key-handling guards and of ``retry-after-rounds-up``,
 # and of nothing else. ``juniper-recurrence`` consumes the shared package directly
@@ -116,6 +142,10 @@ _SELF_REPO = "juniper-ml"
 # ``test_fork_files_named_by_the_registry_exist`` rather than skipping every
 # guard. The naive widening was caught by juniper-ml#2032's validation.
 _ROOT_ANCHOR_REPOS = ("juniper-data", "juniper-cascor")
+
+# A ``register_ids`` entry that is not a defect-register row (``APD-...``): a pull request or issue,
+# ``<repo>#<number>``, for the guards the register never filed.
+_PULL_OR_ISSUE_ID = re.compile(r"juniper-[a-z][a-z-]*#[0-9]+")
 
 
 @dataclass(frozen=True)
@@ -149,7 +179,12 @@ class ForkSite:
 
 @dataclass(frozen=True)
 class Guard:
-    """A security guard that should hold identically in every fork."""
+    """A security or worker-pool guard that should hold identically in every site it names.
+
+    ``register_ids`` cites the defect-register rows (``APD-<AREA>-<NNN>``) a guard closes, or, where no
+    row exists -- most worker-pool guards came from pull requests the register never filed -- the pull
+    requests and issues (``<repo>#<number>``) that introduced or keep it.
+    """
 
     guard_id: str
     summary: str
@@ -221,6 +256,27 @@ def _retry_after_sites(repo: str, path: str, throttle: bool) -> tuple[ForkSite, 
     if throttle:
         sites.append(ForkSite(repo, path, _ROUND_UP_MARKERS, scope=_THROTTLE_CHECK_SCOPE, forbidden=_WRONG_ROUNDINGS))
     return tuple(sites)
+
+
+# The worker pool's two copies: juniper-cascor's own and the shared package's (S24-Q2, "Guard the two
+# pools"). A scoped site's markers are matched against ``ast.unparse`` output, which quotes strings
+# with single quotes: ``msg.get('task_id')``, never the source's ``msg.get("task_id")``.
+_CASCOR_COORDINATOR = "src/api/workers/coordinator.py"
+_CASCOR_WORKER_STREAM = "src/api/websocket/worker_stream.py"
+_SERVICE_CORE_COORDINATOR = "juniper-service-core/juniper_service_core/workers/coordinator.py"
+_SERVICE_CORE_WORKER_STREAM = "juniper-service-core/juniper_service_core/websocket/worker_stream.py"
+
+# R53-F1's release compares the id a refused result names by equality, never by hashing it: the id is
+# whatever the worker sent, and an unhashable one must not raise. A lookup keyed on it is the regression.
+_HASHED_TASK_ID_LOOKUPS = ("self._pending_tasks.get(task_id", "self._pending_tasks[task_id", "task_id in self._pending_tasks", "task_id in self._completed_task_ids")
+
+
+def _coordinator_sites(scope: str, markers: tuple[str, ...], ordered: bool = False) -> tuple[ForkSite, ForkSite]:
+    """Both pools' sites for a coordinator guard whose rendered code is the same in each."""
+    return (
+        ForkSite("juniper-cascor", _CASCOR_COORDINATOR, markers, ordered=ordered, scope=scope),
+        ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, markers, ordered=ordered, scope=scope),
+    )
 
 
 GUARDS: tuple[Guard, ...] = (
@@ -422,9 +478,230 @@ GUARDS: tuple[Guard, ...] = (
             ForkSite("juniper-cascor", _CASCOR_APP, ("app.add_middleware(RequestIdMiddleware)", "CORSMiddleware,"), ordered=True),
         ),
     ),
+    # -- the worker pool: juniper-cascor's and the shared package's (S24-Q2, "Guard the two pools") ----
+    #
+    # Seven guards hold in both pools and are ENFORCED at a site in each. Five more hold in one pool only,
+    # by design differences no ruling has settled, so each is a PAIR: an ENFORCED row naming the pool that
+    # has it, and a KNOWN_GAP row naming the one that does not (status is per guard, not per site). The
+    # pool-local markers are ordered where the guard is a sequence: the registry is asked before the
+    # assignment, the busy workers are named before the maps are dropped, a bound is checked before the
+    # first receive(). Where a guard is a call nested under its check, the marker spans both lines with
+    # ast.unparse's indentation, so a call moved out of its ``if`` fails.
+    #
+    # Still structural proxies. What no marker here can say, because it needs branch semantics: that a
+    # refusing branch still RETURNS (the wrong-worker reject in submit_result, the busy refusal in
+    # get_next_assignment, cascor's non-object JSON ``continue``), that cascor's dispatch rollback is
+    # reachable (a ``raise`` before it passes), that cascor's round-boundary loop iterates the captured
+    # workers, and that a module constant is not rebound later in the file. Each fork's own suite pins those
+    # behaviorally.
+    Guard(
+        guard_id="worker-busy-refusal",
+        summary=("get_next_assignment asks the registry (assign_task) BEFORE it marks a task assigned, and on a refusal puts the task back at the head of the queue. The registry keeps one active task per worker; a pool that ignored the refusal handed a busy worker a second task the registry never tracked, and the stale-worker sweep, which requeues only the registry's active task, orphaned it until the reassignment timeout. The shared pool took cascor's refusal under flood-4 ruling 53."),
+        register_ids=("juniper-ml#2773",),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
+        sites=_coordinator_sites("WorkerCoordinator.get_next_assignment", ("if not self._registry.assign_task(worker_id, task_id):", "self._unassigned_tasks.insert(0, task_id)", "task.assigned_worker_id = worker_id"), ordered=True),
+    ),
+    Guard(
+        guard_id="worker-round-boundary-release",
+        summary=("submit_tasks names every worker holding an unfinished task of the previous round BEFORE it drops the round's maps, and frees each one after (complete_task(..., success=False)). Without the release the registry keeps the worker busy for a task nothing tracks any more: get_next_assignment refuses it new work and the reassignment sweep cannot reclaim it, so it leaves the pool until it reconnects."),
+        register_ids=("juniper-cascor#471", "juniper-ml#2723"),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
+        sites=_coordinator_sites("WorkerCoordinator.submit_tasks", ("assigned_worker_id is not None and (not ", "self._pending_tasks.clear()", "self._registry.complete_task(stale_worker_id, success=False)"), ordered=True),
+    ),
+    Guard(
+        guard_id="worker-cancel-round-release",
+        summary=("cancel_round names every worker holding an unfinished task BEFORE it drops the round's maps, and frees each one after, for the same reason as worker-round-boundary-release: a task nothing tracks must not keep its worker busy."),
+        register_ids=("juniper-cascor#472", "juniper-ml#2773"),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
+        sites=_coordinator_sites("WorkerCoordinator.cancel_round", ("assigned_worker_id is not None and (not ", "self._pending_tasks.clear()", "self._registry.complete_task(worker_id, success=False)"), ordered=True),
+    ),
+    Guard(
+        guard_id="worker-result-ownership",
+        summary=("submit_result records a result only from the worker the task is assigned to: a still-unassigned task and another worker's task are refused BEFORE the result is recorded, so a peer that merely knows a task_id cannot complete work it was never given."),
+        register_ids=("juniper-cascor#474", "juniper-ml#984"),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
+        # What the wrong-worker branch then does differs, and no row says so: cascor frees the submitter's
+        # registry slot (juniper-cascor#793, open), the shared pool frees nothing. "Frees nothing" is not a
+        # marker -- the shared pool's submit_result calls complete_task(worker_id, success=False) legitimately
+        # in its parse-failure branch, so a forbidden marker over the method would always fire.
+        sites=_coordinator_sites("WorkerCoordinator.submit_result", ("if task.assigned_worker_id is None:", "if task.assigned_worker_id != worker_id:", "self._completed_task_ids.add(task_id)"), ordered=True),
+    ),
+    Guard(
+        guard_id="worker-stale-round-result-refused",
+        summary=("submit_result refuses a task of another round BEFORE recording it, so a late copy of a previous round's result can never count toward this round's total and unblock collect_results early."),
+        register_ids=("juniper-cascor#471", "juniper-ml#2723"),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
+        sites=_coordinator_sites("WorkerCoordinator.submit_result", ("if self._current_round_id is not None and task.round_id != self._current_round_id:", "self._completed_task_ids.add(task_id)"), ordered=True),
+    ),
+    Guard(
+        guard_id="worker-result-cardinality-bound",
+        summary=("A result declaring more than 32 binary attachments is refused BEFORE the first receive(), so a hostile declaration cannot stall the handler part-way through a binary sequence. The pools name the bound differently -- cascor's _MAX_TENSOR_MANIFEST_ENTRIES over its tensor_manifest, the shared pool's _MAX_ATTACHMENTS over the protocol's attachment list -- and both set it to 32."),
+        register_ids=("juniper-cascor#463", "APD-SVCCORE-001"),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py (the shared package took it in APD-SVCCORE-001's fix)",
+        sites=(
+            ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if len(manifest) > _MAX_TENSOR_MANIFEST_ENTRIES:", "await websocket.receive()"), ordered=True, scope="_handle_task_result"),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("if len(attachment_names) > _MAX_ATTACHMENTS:", "await websocket.receive()"), ordered=True, scope="_handle_task_result"),
+            # The value, whole-file: a module constant has no definition to scope to. The leading
+            # newline keeps a commented-out assignment from matching. Deliberately brittle: a trailing
+            # comment or an annotation on the line fails the guard, and the marker moves with the code.
+            ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("\n_MAX_TENSOR_MANIFEST_ENTRIES = 32\n",)),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("\n_MAX_ATTACHMENTS = 32\n",)),
+        ),
+    ),
+    Guard(
+        guard_id="worker-refused-result-keyed-release",
+        summary=(
+            "R53-F1 (flood-4 rulings S23-Q1, 'Keyed + one retry', and S24-Q1): a result the stream refuses before submit_result frees the worker and requeues its task only when the result names the task the worker holds, at most once per task per round "
+            "(_MAX_FAST_RECLAIMS = 1), under the coordinator lock. A result that names no task, or another one, frees nothing and waits for the reassignment sweep, and the id is compared by equality, never hashed. The shared pool landed it first; juniper-cascor#794 ported it."
+        ),
+        register_ids=("juniper-ml#2963", "juniper-cascor#794"),
+        status=ENFORCED,
+        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
+        sites=(
+            # The stream calls the keyed release in the refusal branch, before the receive loop. The shared
+            # pool has a second refusal, the total-byte budget (worker-result-total-byte-budget), which must
+            # call it too: its marker is the call at the receive loop's indentation (eight spaces in the
+            # rendered code; the first call sits at four), not the error text, which may be reworded. cascor has
+            # no such budget, so its one call is the whole of its stream half.
+            ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if len(manifest) > _MAX_TENSOR_MANIFEST_ENTRIES:", "coordinator.release_refused_result(worker_id, msg.get('task_id'))", "await websocket.receive()"), ordered=True, scope="_handle_task_result"),
+            ForkSite(
+                _SELF_REPO,
+                _SERVICE_CORE_WORKER_STREAM,
+                (
+                    "if len(attachment_names) > _MAX_ATTACHMENTS:",
+                    "coordinator.release_refused_result(worker_id, msg.get('task_id'))",
+                    "await websocket.receive()",
+                    "\n        coordinator.release_refused_result(worker_id, msg.get('task_id'))",
+                ),
+                ordered=True,
+                scope="_handle_task_result",
+            ),
+            # The lookup, the checks, the requeue and the release run in one section of the coordinator lock.
+            *_coordinator_sites("WorkerCoordinator.release_refused_result", ("with self._lock:", "self._release_refused_result_locked(worker_id, task_id)"), ordered=True),
+            # Keyed, then capped, then counted, then released. The pools key differently: cascor's coordinator
+            # and registry can disagree, so its release also requires the worker's registry slot to hold the
+            # named task or nothing; the shared pool requires the named task to be among the tasks it has
+            # assigned to the worker, and frees through its release helper.
+            ForkSite(
+                "juniper-cascor",
+                _CASCOR_COORDINATOR,
+                (".task_id == task_id", "task.assigned_worker_id != worker_id", "current.active_task_id not in (None, task.task_id)", "task.fast_reclaims >= _MAX_FAST_RECLAIMS", "task.fast_reclaims += 1", "task.assigned_worker_id = None", "self._unassigned_tasks.append(task.task_id)", "self._registry.complete_task(worker_id, success=False)"),
+                ordered=True,
+                scope="WorkerCoordinator._release_refused_result_locked",
+                forbidden=_HASHED_TASK_ID_LOOKUPS,
+            ),
+            ForkSite(
+                _SELF_REPO,
+                _SERVICE_CORE_COORDINATOR,
+                ("task.assigned_worker_id == worker_id", ".task_id == task_id", "task.fast_reclaims >= _MAX_FAST_RECLAIMS", "task.fast_reclaims += 1", "self._release_worker_tasks_locked(worker_id, free_worker=True)"),
+                ordered=True,
+                scope="WorkerCoordinator._release_refused_result_locked",
+                forbidden=_HASHED_TASK_ID_LOOKUPS,
+            ),
+            # "One retry": the cap's value, whole-file and deliberately brittle, as for
+            # worker-result-cardinality-bound.
+            ForkSite("juniper-cascor", _CASCOR_COORDINATOR, ("\n_MAX_FAST_RECLAIMS = 1\n",)),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, ("\n_MAX_FAST_RECLAIMS = 1\n",)),
+        ),
+    ),
+    # The pairs. Each KNOWN_GAP row keeps a difference no ruling has settled; closing one fails
+    # test_known_gaps_are_still_open_or_get_promoted (and, for the shared package, SharedPackageGuardTest),
+    # and the row then joins its ENFORCED twin as a second site. A KNOWN_GAP marker detects a fix written
+    # the way the other pool wrote it; one phrased differently (an inverted check that ``continue``s,
+    # swapped operands) leaves the gap reading open until someone promotes the row by hand.
+    Guard(
+        guard_id="worker-sweep-frees-only-the-holder",
+        summary=("The reassignment sweep (_check_task_timeouts) frees a timed-out task's assignee only when the worker's registry slot still holds THAT task, so a stale assigned_worker_id cannot clear a newer active task through complete_task."),
+        register_ids=("juniper-ml#997",),
+        status=ENFORCED,
+        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
+        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, ("reg.active_task_id == task.task_id:\n                self._registry.complete_task(assignee, success=False)", "task.assigned_worker_id = None"), ordered=True, scope="WorkerCoordinator._check_task_timeouts"),),
+    ),
+    Guard(
+        guard_id="worker-sweep-frees-only-the-holder-cascor",
+        summary=("cascor's reassignment sweep frees a timed-out task's assignee whatever its registry slot holds. A design difference between the pools that no ruling has settled."),
+        register_ids=("juniper-ml#997",),
+        status=KNOWN_GAP,
+        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
+        sites=(ForkSite("juniper-cascor", _CASCOR_COORDINATOR, ("active_task_id == task.task_id",), scope="WorkerCoordinator._check_task_timeouts"),),
+    ),
+    Guard(
+        guard_id="worker-sweep-queue-guard",
+        summary=("The reassignment sweep appends a reclaimed task to the queue only when it is not queued already, so one task can never sit in the queue twice."),
+        register_ids=("juniper-ml#997",),
+        status=ENFORCED,
+        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
+        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, ("if task.task_id not in self._unassigned_tasks:\n                self._unassigned_tasks.append(task.task_id)",), scope="WorkerCoordinator._check_task_timeouts"),),
+    ),
+    Guard(
+        guard_id="worker-sweep-queue-guard-cascor",
+        summary=("cascor's reassignment sweep appends a reclaimed task without checking the queue. A design difference between the pools that no ruling has settled."),
+        register_ids=("juniper-ml#997",),
+        status=KNOWN_GAP,
+        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
+        sites=(ForkSite("juniper-cascor", _CASCOR_COORDINATOR, ("not in self._unassigned_tasks",), scope="WorkerCoordinator._check_task_timeouts"),),
+    ),
+    Guard(
+        guard_id="worker-result-total-byte-budget",
+        summary=("APD-SVCCORE-001: one result may not deliver more than _MAX_TOTAL_BINARY_SIZE bytes in total. A bound on each frame is not a bound on the sum, and the handler keeps every frame in memory until the result is submitted."),
+        register_ids=("APD-SVCCORE-001",),
+        status=ENFORCED,
+        canonical="juniper-service-core/juniper_service_core/websocket/worker_stream.py",
+        sites=(
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("total_bytes += len(raw_bytes)", "if total_bytes > _MAX_TOTAL_BINARY_SIZE:"), ordered=True, scope="_handle_task_result"),
+            # The budget's value, whole-file and deliberately brittle, as for worker-result-cardinality-bound.
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("\n_MAX_TOTAL_BINARY_SIZE = _MAX_BINARY_SIZE\n",)),
+        ),
+    ),
+    Guard(
+        guard_id="worker-result-total-byte-budget-cascor",
+        summary=("cascor bounds each tensor frame (_MAX_BINARY_SIZE) and their count (32), not their sum, so one result may deliver 32 frames at the per-frame cap. APD-SVCCORE-001's shape in the other pool; no register row or issue names cascor's copy."),
+        register_ids=("APD-SVCCORE-001",),
+        status=KNOWN_GAP,
+        canonical="juniper-service-core/juniper_service_core/websocket/worker_stream.py",
+        sites=(ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("_MAX_TOTAL_BINARY_SIZE",), scope="_handle_task_result"),),
+    ),
+    Guard(
+        guard_id="worker-non-object-json-refused",
+        summary=("A worker's JSON text that is not an object is answered with an error frame and the session goes on, instead of reaching msg.get(...) as a list or a scalar."),
+        register_ids=("juniper-cascor#463",),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
+        sites=(ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if not isinstance(msg, dict):", "msg_type = msg.get('type')"), ordered=True, scope="_message_loop"),),
+    ),
+    Guard(
+        guard_id="worker-non-object-json-refused-shared",
+        summary=("The shared pool's message loop calls msg.get(...) on whatever JSON arrived, so a list or a scalar raises AttributeError and the session ends (its registration check refuses one; its loop does not). A design difference between the pools that no ruling has settled."),
+        register_ids=("juniper-cascor#463",),
+        status=KNOWN_GAP,
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
+        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("isinstance(msg, dict)",), scope="_message_loop"),),
+    ),
+    Guard(
+        guard_id="worker-dispatch-send-rollback",
+        summary=("A task_assign send that raises frees the worker and requeues the task at once (requeue_after_dispatch_failure), so a worker whose connection still heartbeats is not left busy with an assignment it never received until the reassignment timeout."),
+        register_ids=("juniper-cascor#477",),
+        status=ENFORCED,
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
+        sites=(ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("except Exception:", "coordinator.requeue_after_dispatch_failure(worker_id, task_id)"), ordered=True, scope="_try_dispatch_task"),),
+    ),
+    Guard(
+        guard_id="worker-dispatch-send-rollback-shared",
+        summary=("The shared pool's dispatch has no rollback: a send that raises ends the session, and the stream's finally then requeues the worker's tasks and deregisters it. A design difference between the pools that no ruling has settled."),
+        register_ids=("juniper-cascor#477",),
+        status=KNOWN_GAP,
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
+        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("requeue_after_dispatch_failure(",), scope="_try_dispatch_task"),),
+    ),
 )
 
-# Register §2.3's "OPTIONS bypass in the exempt check" row is the guard above.
+# Register §2.3's "OPTIONS bypass in the exempt check" row is cors-outside-auth, above.
 # It was tracked unencoded while it had landed in *no* copy -- there was no
 # reference implementation to derive a marker from. juniper-data#273 and
 # juniper-cascor#540 fixed both copies (by reordering the middleware rather than
@@ -600,10 +877,22 @@ class GuardRegistryStructureTest(unittest.TestCase):
         self.assertIsNone(_site_path(sibling, here, None))
 
     def test_register_ids_look_like_register_ids(self):
+        """A register row (``APD-<AREA>-<NNN>``) or, where the register has none, a ``<repo>#<number>`` reference."""
         for guard in GUARDS:
             for register_id in guard.register_ids:
                 with self.subTest(guard=guard.guard_id, register_id=register_id):
-                    self.assertTrue(register_id.startswith("APD-"), "register IDs are APD-<AREA>-<NNN>")
+                    if register_id.startswith("APD-"):
+                        continue
+                    self.assertIsNotNone(_PULL_OR_ISSUE_ID.fullmatch(register_id), "register IDs are APD-<AREA>-<NNN>, or juniper-<repo>#<number>")
+
+    def test_pull_or_issue_ids_refuse_malformed_references(self):
+        """Negative control: ``str.isdigit`` accepts ``²``, and a bare ``juniper-`` names no repo."""
+        for good in ("juniper-ml#2963", "juniper-cascor-worker#245"):
+            with self.subTest(register_id=good):
+                self.assertIsNotNone(_PULL_OR_ISSUE_ID.fullmatch(good))
+        for bad in ("juniper-#1", "juniper-ml#\u00b2", "juniper-ml#", "juniper-ml#12a", "ml#12", "juniper-ml#1 ", "juniper-ML#1", "juniper-ml#-1"):
+            with self.subTest(register_id=bad):
+                self.assertIsNone(_PULL_OR_ISSUE_ID.fullmatch(bad))
 
     def test_matcher_requires_every_marker(self):
         """Negative control: the matcher must not pass on a partial match."""
@@ -783,7 +1072,7 @@ class ServiceForkDriftTest(unittest.TestCase):
                         self.skipTest(f"{site.repo}/{site.path} not readable")
                     self.assertFalse(
                         guard_is_present(source, site),
-                        f"Guard '{guard.guard_id}' now appears IMPLEMENTED in {site.repo}/{site.path}, but the registry still lists it as a KNOWN_GAP. If you just fixed it: change that row's status to ENFORCED in this file so the fix is protected against future regression, and close {', '.join(guard.register_ids)} in the defect register.",
+                        f"Guard '{guard.guard_id}' now appears IMPLEMENTED in {site.repo}/{site.path}, but the registry still lists it as a KNOWN_GAP. If you just fixed it: change that row's status to ENFORCED in this file so the fix is protected against future regression (a worker-pool gap joins its ENFORCED twin as a second site), and close any defect-register row among {', '.join(guard.register_ids)}.",
                     )
 
     def test_fork_files_named_by_the_registry_exist(self):
@@ -804,8 +1093,9 @@ class SharedPackageGuardTest(unittest.TestCase):
 
     They need no sibling checkout. Gating them behind ``_require_cross_repo`` with the
     fork sites would make a regression in the canonical copy wait for the weekly
-    ``docs-full-check`` job, and juniper-recurrence imports that copy, so the
-    regression could ship in the meantime.
+    ``docs-full-check`` job, and the shared package is published: juniper-recurrence
+    imports its security module, and any consumer of its worker pool would inherit a
+    pool regression, so either could ship in the meantime.
     """
 
     def test_guards_hold_in_the_shared_package(self):
@@ -820,12 +1110,12 @@ class SharedPackageGuardTest(unittest.TestCase):
                 if guard.status == ENFORCED:
                     self.assertTrue(
                         guard_is_present(source, site),
-                        f"Guard '{guard.guard_id}' is missing from the shared package's {site.path} (required: {site_requirement(site)}). juniper-recurrence imports this copy, so the regression reaches it without any change of its own. Register: {', '.join(guard.register_ids)}. What it protects: {guard.summary}",
+                        f"Guard '{guard.guard_id}' is missing from the shared package's {site.path} (required: {site_requirement(site)}). Every consumer of the shared package inherits the regression without any change of its own (juniper-recurrence imports its security module). Register: {', '.join(guard.register_ids)}. What it protects: {guard.summary}",
                     )
                 else:
                     self.assertFalse(
                         guard_is_present(source, site),
-                        f"Guard '{guard.guard_id}' now appears IMPLEMENTED in the shared package's {site.path}, but the registry still lists it as a KNOWN_GAP. Promote the row to ENFORCED.",
+                        f"Guard '{guard.guard_id}' now appears IMPLEMENTED in the shared package's {site.path}, but the registry still lists it as a KNOWN_GAP. Promote the row to ENFORCED (a worker-pool gap joins its ENFORCED twin as a second site).",
                     )
 
 

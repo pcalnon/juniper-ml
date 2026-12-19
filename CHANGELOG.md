@@ -18,6 +18,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--yes --json`, `--dry-run` and a prune without `--yes`. Thirteen mutants that let a link protect its run,
   mislabel the preview, touch the link or prune through it pass every `main` suite and fail it.
   `docs/REFERENCE.md` 0.6.124 follows.
+- **The fork-drift gate guards both worker pools** (the Overtoad's ruling S24-Q2, "Guard the two pools", after
+  juniper-cascor#794 ported R53-F1). `tests/test_service_fork_drift.py` gains 17 rows at 33 sites in juniper-cascor's
+  pool (`src/api/workers/coordinator.py`, `src/api/websocket/worker_stream.py`) and the shared package's
+  (`workers/coordinator.py`, `websocket/worker_stream.py`), so the gate holds 26 guards at 65 sites. Seven guards hold
+  in both pools and are `ENFORCED` in each: the busy-worker refusal, the round-boundary and `cancel_round` releases,
+  result ownership, the stale-round refusal, the 32-attachment bound, and R53-F1's keyed, once-per-round release of a
+  refused result. Five hold in one pool only, by design differences no ruling has settled; each is a pair of rows, one
+  `ENFORCED` and one `KNOWN_GAP`: the sweep's holder check and queue guard and the total-byte budget
+  (`APD-SVCCORE-001`) in the shared pool, the non-object JSON refusal and the dispatch-send rollback in cascor. Rows
+  without a defect-register row cite `juniper-<repo>#<number>`, which the registry's structural test now accepts (a
+  full match; a negative control refuses `juniper-#1` and `juniper-ml#²`). The module docstring says the gate covers
+  the worker pool, and the shared-package failure message no longer says that juniper-recurrence imports every guarded
+  copy (no Juniper service imports the shared worker pool; juniper-cascor runs its own). Each new row was
+  mutation-checked in copies of both pools: 39 mutants, each failing its own guard; of an independent review's 18
+  marker-preserving regressions, 10 fail the gate and 8 need branch semantics no marker can state (the row comment
+  lists them). `juniper-service-core/CHANGELOG.md`'s `[Unreleased]` busy-refusal entry no longer says cascor's
+  manifest-size refusal does not free the worker; since juniper-cascor#794 it frees it when the result names the task
+  the worker holds, once per task per round. `docs/REFERENCE.md` 0.6.125.
 
 - **Orchestrator bounds: test pins and the constraints of `juniper-orch`**
   `tests/test_orchestrator_bounds.py` pins what `tests/test_orchestrator.py` leaves open in `util/orchestrator/`: the
