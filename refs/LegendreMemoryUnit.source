@@ -1,27 +1,22 @@
 
-Sourcegraph Install:
+# Sourcegraph Install:
 curl -L "https://github.com/sourcegraph/src-cli/releases/latest/download/src_linux_$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')" -o /usr/local/bin/src
 chmod +x /usr/local/bin/src
-
-Sourcegraph auth:
-src login
-https://sourcegraph.com/auth/device?user_code=YGABFBJR
-
-Sourcegraph Search URL:
-https://sourcegraph.com/r/github.com/joaopauloschuler/neural-api/-/blob/examples/LegendreMemoryUnit/LegendreMemoryUnit.lpr
-
-Source Code:
-Repo: github.com/joaopauloschuler/neural-api$
-Path: examples/LegendreMemoryUnit/LegendreMemoryUnit.lpr
 Language: Pascal
-Perma Url: https://sourcegraph.com/r/github.com/joaopauloschuler/neural-api@7a0d558060c7f55202e3832af65fd0d819359d45/-/blob/examples/LegendreMemoryUnit/LegendreMemoryUnit.lpr
-Github: https://github.com/joaopauloschuler/neural-api/blob/7a0d558060c7f55202e3832af65fd0d819359d45/examples/LegendreMemoryUnit/LegendreMemoryUnit.lpr
 
+# Sourcegraph auth:
+path_regex: \.env(\.secrets)?$
 
-Readme File:
-Repo: github.com/joaopauloschuler/neural-api$
-Path: examples/LegendreMemoryUnit/README.md
-Perma Url: https://sourcegraph.com/r/github.com/joaopauloschuler/neural-api@7a0d558060c7f55202e3832af65fd0d819359d45/-/blob/examples/LegendreMemoryUnit/README.md
-Github: https://github.com/joaopauloschuler/neural-api/blob/7a0d558060c7f55202e3832af65fd0d819359d45/examples/LegendreMemoryUnit/README.md
+# src login
+SourcegraphLoginURL: "${SOURCE_GRAPH_AUTH_URL}"
 
+# Sourcegraph Search URL:
+SourcegraphSearchURL: "${SOURCE_GRAPH_SEARCH_URL}"
 
+# Sourcegraph Source Code & Readme File:
+SourcegraphLMUExampleSourceCode: "${SOURCE_GRAPH_LMU_EXAMPLE_SOURCE_PERMA_URL}"
+SourcegraphLMUExampleReadmeFile: "${SOURCE_GRAPH_LMU_EXAMPLE_README_PERMA_URL}"
+
+# Sourcegraph README File:
+GithubLMUExampleSourceCode: "${LMU_EXAMPLE_REPO_SOURCE_URL}"
+GithubLMUExampleReadmeFile: "${LMU_EXAMPLE_REPO_README_URL}"
