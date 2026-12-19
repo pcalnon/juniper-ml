@@ -62,7 +62,7 @@ tasks:
       lists it under not_stopped and exits 1.
     files: [tests/test_experiment_stack_script.py, tests/process_cleanup.py]
     category: unit-tests
-    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid --unshare-user --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 -m unittest tests/test_experiment_stack_script.py
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 -m unittest tests/test_experiment_stack_script.py
     after: [4]
 
   - title: Update the kill-group mutation checks
@@ -71,7 +71,7 @@ tasks:
       Update both scripts, adding a sandbox check to host_refusal() where the teardown can now signal a group.
     files: [util/ad-hoc/2026-12-13_kill_group_mutation_check.py, util/ad-hoc/2026-12-14_kill_group_linux_only_check.py]
     category: test-tooling
-    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid --unshare-user --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py
+    check: mkdir -p "$PWD/tmp/orch-run" && bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --bind "$PWD/tmp" "$PWD/tmp" --clearenv --setenv PATH "$PATH" --setenv HOME "$HOME" --setenv LANG "${LANG:-C.UTF-8}" --setenv TMPDIR "$PWD/tmp/orch-run" --chdir "$PWD" -- python3 util/ad-hoc/2026-12-13_kill_group_mutation_check.py
     after: [5]
 
   - title: Run the census before and after, and the s8 reproduction, in the sandbox
