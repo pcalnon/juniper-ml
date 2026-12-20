@@ -373,6 +373,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orchestrator's deployed copy can queue and launch work, and a clean worker stop no longer reads as a failure.**
+  `util/orchestrator/deploy_services.bash` unpacks a commit to a directory that is not a git repository, so on
+  2026-12-20 `juniper-orch queue add` run from it failed with `no commit 'HEAD'`; `attempt`, `probe` and `dispatch`
+  (whose launcher is not in the copy) failed the same way. The script now writes the copy a `.deployed-from` file
+  naming the primary checkout, and `config.checkout()` resolves revisions, worktrees and the launcher there; config is
+  still read from beside the code. `util/systemd/juniper-orch-worker.service` gains `SuccessExitStatus=143`: the
+  worker's SIGTERM handler exits 128 + 15 after it puts its job back, which systemd logged as `Failed` on every
+  restart. Tests: `tests/test_orchestrator.py`. `docs/REFERENCE.md` 0.6.134.
+
 - **The orchestrator database migrates once when several processes open it together.** O4 is new in this release. Its first deploy
   (2026-12-20) started the worker and the watchdog at the same moment on a version-3 database; both read version 3,
   both ran migration 4, and the watchdog died on `table queue already exists`. `util/orchestrator/db.py`'s `connect()`

@@ -1453,6 +1453,22 @@ class WorkerTests(unittest.TestCase):
         row = db.queue_rows(self.conn)[-1]
         self.assertEqual((row["id"], row["state"], row["leases"], row["leased_by"]), (third, "queued", 0, None))
 
+    def test_queue_add_from_a_deployed_copy_resolves_the_base_in_the_checkout_it_names(self):
+        """deploy_services.bash unpacks a copy that is not a repository; on 2026-12-20 `queue add` run from it found no commit."""
+        self.assertEqual(self.cli("task", "triage", "a", "--seq", "4")[0], 0)
+        app = self.root / "app"
+        for part in ("util/orchestrator", "util/local_llm", "conf/orchestrator"):
+            shutil.copytree(REPO / part, app / part, ignore=shutil.ignore_patterns("__pycache__"))
+        argv = [sys.executable, str(app / "util" / "orchestrator" / "cli.py"), "--db", self.dbpath, "queue", "add", "a", "4", "--kind", "attempt", "--model", "m", "--base", "HEAD"]
+        env = {**os.environ, "GIT_CEILING_DIRECTORIES": str(self.root.parent)}  # TMPDIR may sit in a checkout
+        bare = subprocess.run(argv, capture_output=True, text=True, env=env)
+        self.assertEqual(bare.returncode, 2, bare.stdout + bare.stderr)
+        (app / config.DEPLOYED_FROM).write_text(f"{self.repo}\n")
+        marked = subprocess.run(argv, capture_output=True, text=True, env=env)
+        self.assertEqual(marked.returncode, 0, marked.stdout + marked.stderr)
+        job = db.queue_rows(self.conn)[-1]
+        self.assertEqual((job["repo"], job["base_sha"]), (str(self.repo), self.base))
+
     def test_a_worker_that_lost_its_lease_records_nothing(self):
         task = db.tasks(self.conn, 1)[3]["id"]
         job = db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
