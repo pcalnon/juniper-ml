@@ -1,0 +1,106 @@
+QUESTIONS FOR THE OVERTOAD -- lane L5F3's new points after draft v0.3's revision (lane L5NQ, session 11, 2026-12-20, UTC)
+Plain text, in the format of tmp/reeval/l5/values_triage_check/QUESTIONS_L5V_checked.txt. Lane L5NQ checked lane L5F3's
+NPR-1 to NPR-5 (tmp/reeval/l5/prereg_v0_3_rev/NEW_POINTS_REV.txt; dispositions in findings.txt beside this file). Four
+are settled from the documents (NPR-1, NPR-2, NPR-3, NPR-5: settled_fixes.json and settled_fixes_values_spec.json
+beside this file); one stays open and is asked here: NPR-4, as L5V-Q10.
+
+The draft these texts belong to: line L5's pre-registration v0.3 as revised by lane L5F3
+(tmp/reeval/l5/prereg_v0_3_rev/l5_preregistration_DRAFT_v0_3_rev.md, sha256 85506261538955a4...), with this lane's
+settled fixes applied (settled_draft.md beside this file). Each "Text:" quotes the sentence it changes, and each quoted
+string occurs once both there and in the unpatched revised draft (proved: apply_candidate_<X>_on_settled.out and
+apply_candidate_<X>_on_raw.out beside this file, the arc's applier with --strict). Line numbers are of the unpatched
+revised draft unless another file is named.
+
+What binds: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 837bb5de...), the plan v0.11 where v1.5 does not depart from it, and the Overtoad's rulings L5D-Qn of 2026-12-13
+(validation/l5-prereg-rulings/ANSWERS.txt), L5P-Qn of 2026-12-14 and 2026-12-19 (validation/l5-open-points-rulings/
+ANSWERS.txt) and L5V-Q1 to L5V-Q9 of 2026-12-20 (tmp/reeval/s11/ANSWERS_L5V_dialog1.txt to dialog3.txt).
+Labels: L5V-Q10 continues session 11's L5V series; cited as "L5V-Q10 of <RULINGS-TIME>". It needs no value in view: no
+value of line L5 exists (the values lane has not run), and the figures below are CPU estimates, not study values.
+
+=====================================================================================================================
+THE FITS' ENVIRONMENT
+=====================================================================================================================
+
+L5V-Q10. Where the GARCH(1,1) fits of NF_h and q run, and what the timing probe decides [lane L5F3's NPR-4]
+Question: Ruling L5V-Q1 made M2 line L2's `floor_m2`, whose variance filter compiles only where numba imports, and
+left "a timing probe (or the fits run in JuniperCascor1, a change to G3)" before the values lane. Do the GARCH(1,1) fits
+run where line L2 ran `floor_m2`, or in JuniperRecurrence with a rule for what a long projection leads to?
+Premises (verbatim):
+- tmp/reeval/l5/values_triage_check/QUESTIONS_L5V_checked.txt lines 61-64 (L5V-Q1 A's consequence, ruled at
+  2026-12-20T13:36:23Z): "the JuniperRecurrence environment, where VALUES_SPEC v0.3 G3 runs the GARCH fits, has no
+  numba (JuniperCascor1 has numba 0.67.0 and no arch)" and "so a timing probe (or the fits run in JuniperCascor1, a
+  change to G3) comes before the values lane".
+- the revised draft line 50 (L5-0.7 (2a)): "a timing probe of line L2's `floor_m2` (L5-2.4 (a), ruling L5V-Q1) in the
+  environment where the values lane fits it, `JuniperRecurrence` (L5-1.1 (c)), which holds no numba" and "no value
+  computed, its projection recorded before the values lane runs;" (no document says what a long projection leads to).
+- the draft before lane L5F3's revision, tmp/reeval/l5/values_triage_check/draft_v0_3_pass3_plus_L5T_checked.md line
+  58 (L5-1.1 (c)): "Packages JuniperCascor1 lacks (scikit-learn, LightGBM, arch, statsmodels, pandas: the plan's Part
+  4.4) are used" in JuniperRecurrence; and tmp/reeval/l5/values_triage_check/VALUES_SPEC_plus_L5T_checked.txt (G3):
+  "JuniperRecurrence (... read-only: arch, statsmodels, scipy) for the GARCH and HAR fits". The GARCH fits were
+  placed there for arch, which ruling L5V-Q1 A removed from them.
+- util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py lines 31-32: "import numpy as np" / "from scipy import optimize,
+  special, stats" (no other third-party import at module level); line 416: "sig2 = _garch_filter_fast(omega, alpha,
+  beta, r)" (the likelihood calls the compiled filter where numba imports); line 384, `_garch_filter_fast`; line 369,
+  `garch_t_filter` (the numpy reference loop).
+- reports/2026-12-03_lmu-skill-reevaluation/l2/sims/vol_runA.json and vol_runB.json: "executable":
+  "/opt/miniforge3/envs/JuniperCascor1/bin/python" (line L2's volatility runs, which sized M2 for DR-9, ran in
+  JuniperCascor1, which holds numba-0.67.0.dist-info).
+- tmp/reeval/l5/values_triage/TRIAGE.txt line 173 (item F7): "Whether the values lane's CPU counts against L5's
+  763-hour cap.  FOLLOWS" (it does not: no cap binds the values lane).
+- tmp/reeval/l5/values_prep/ESTIMATE.txt lines 20-21: "At B 2,000 and 84 tickers: 7.7 to 16 CPU hours (max_2_15_bpw,
+  wider_of_b_and_2b)" (lane L5VP's estimate for V10's refits with arch's fits, both paths; a CPU figure).
+What it moves: no value (the estimator is ruled: L5V-Q1, L5V-Q7); where V10's and V11's GARCH(1,1) fits run, the values
+lane's wall time, G3 and G6 of VALUES_SPEC, L5-0.7 (2a), L5-1.1 (c) and L5-2.4 (a).
+Candidates:
+ A (recommended) Where line L2 ran it: the GARCH(1,1) fits of NF_h and q (M2's form, both paths) run in JuniperCascor1,
+   where line L2 ran `floor_m2` to size M2 and its filter compiles; HAR and the train-mean forecast stay in
+   JuniperRecurrence; the probe runs there, its projection recorded, no threshold. Why: it computes the estimator
+   exactly as DR-9 sized it (the compiled filter, in the environment of line L2's runs), so no check of the compiled
+   filter against the numpy loop is needed for fidelity; L5-1.1 (c) put the GARCH fits in JuniperRecurrence for arch,
+   which `floor_m2` does not use (numpy and scipy only, both in JuniperCascor1); and no cap binds the values lane
+   (F7). Consequence: CPU per fit as line L2's compiled runs (unmeasured at this load until the probe); code: the
+   values lane's fit script (l5v_fit_recurrence.py, run as one JuniperRecurrence subprocess: ESTIMATE.txt) splits,
+   its GARCH(1,1) fits run by a JuniperCascor1 process, a change to G3. Text: L5-0.7 (2a): replace "(2a) a timing
+   probe of line L2's `floor_m2` (L5-2.4 (a), ruling L5V-Q1) in the environment where the values lane fits it,
+   `JuniperRecurrence` (L5-1.1 (c)), which holds no numba, so that `floor_m2`'s variance filter runs there as its
+   uncompiled loop and the CPU of its fits" by "(2a) a timing probe of line L2's `floor_m2` (L5-2.4 (a), ruling
+   L5V-Q1) in the environment where the values lane fits it, `JuniperCascor1` (L5-1.1 (a)), where line L2 ran it to
+   size M2 (`reports/2026-12-03_lmu-skill-reevaluation/l2/sims/vol_runA.json` and `vol_runB.json`) and where its
+   variance filter compiles with numba 0.67.0, the GARCH(1,1) fits of NF_h and q running there by both paths and
+   HAR's in `JuniperRecurrence`, no threshold applied to the probe (the Overtoad's ruling L5V-Q10 of <RULINGS-TIME>,
+   before any value: L5-0.4); the CPU of its fits"; L5-1.1 (c): replace "line L2's `floor_m2` among them, which runs
+   there without numba: L5-0.7 (2a)" by "their HAR and train-mean fits only, the GARCH(1,1) fits by line L2's
+   `floor_m2` and its independent maximization running in JuniperCascor1, where line L2 ran them: L5-0.7 (2a),
+   ruling L5V-Q10"; and L5-2.4 (a): replace "whose rate is unmeasured in the environment of L5-1.1 (c), which holds no
+   numba for `floor_m2`'s compiled filter," by "whose rate is unmeasured at the values lane's load in
+   `JuniperCascor1`, where its GARCH(1,1) fits run (ruling L5V-Q10),". (VALUES_SPEC G3 and G6 follow, as
+   consequential edits.)
+ B Probe, move past a threshold (lane L5F3's recommendation, its threshold stated here before the probe): the probe
+   runs in JuniperRecurrence; where its projection for the GARCH(1,1) fits of NF_h and q by both paths exceeds 32 CPU
+   hours, twice the upper figure (16) of lane L5VP's ESTIMATE.txt for those refits at the ruled interval (b = max(2,
+   15, b_PW), the wider of b and 2b), the fits move to JuniperCascor1, after the compiled filter is checked against
+   the numpy loop on synthetic data. Why not first: the threshold's basis is lane L5VP's arch-era estimate, which the
+   driver runs as one subprocess (wall time equals CPU time: ESTIMATE.txt), so 32 hours is a waiting time, not a rule
+   any document states; and below it the fits run in an environment line L2 never ran `floor_m2` in, with an
+   uncompiled filter whose agreement with the compiled one is unmeasured. Consequence: one probe; code: none unless
+   the threshold is passed, then as A plus the filter check. Text: L5-0.7 (2a): replace "no value computed, its
+   projection recorded before the values lane runs;" by "no value computed, its projection recorded before the values
+   lane runs and compared with a threshold of 32 CPU hours for the GARCH(1,1) fits of NF_h and q by both paths, twice
+   the upper figure (16) of lane L5VP's `tmp/reeval/l5/values_prep/ESTIMATE.txt` for those refits at the ruled
+   interval (b = max(2, 15, b_PW), the wider of b and 2b), those fits moving to `JuniperCascor1` where the projection
+   passes it, after `floor_m2`'s compiled filter is checked against its numpy loop on synthetic data (the Overtoad's
+   ruling L5V-Q10 of <RULINGS-TIME>, before any value: L5-0.4);".
+ C Probe, then run anyway (lane L5F3's candidate A): the projection is recorded and the fits run in JuniperRecurrence
+   whatever it is. Why not first: no cap binds the values lane (F7), but an uncompiled filter over about 336,000 refits
+   per path may take far longer than any estimate on record, in an environment line L2 never ran `floor_m2` in.
+   Consequence: no code change beyond L5V-Q1's. Text: L5-0.7 (2a): replace "no value computed, its projection recorded
+   before the values lane runs;" by "no value computed, its projection recorded before the values lane runs, which then
+   runs in `JuniperRecurrence` whatever the probe projects (the Overtoad's ruling L5V-Q10 of <RULINGS-TIME>, before any
+   value: L5-0.4);".
+ D The projection to the Overtoad (lane L5F3's candidate C): the probe's projection is put to the Overtoad, who
+   chooses the environment before the values lane runs. Why not first: one more question and a wait, with a CPU figure
+   (not a study value) in view, for a choice the documents can fix now. Consequence: no code change now. Text: L5-0.7
+   (2a): replace "no value computed, its projection recorded before the values lane runs;" by "no value computed, its
+   projection recorded and put to the Overtoad, who chooses the GARCH(1,1) fits' environment before the values lane
+   runs (the Overtoad's ruling L5V-Q10 of <RULINGS-TIME>, before any value: L5-0.4);".

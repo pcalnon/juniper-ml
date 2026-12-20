@@ -1,0 +1,20 @@
+DIALOG FORMS -- lane L5NQ's question for the Overtoad (session 11, 2026-12-20, UTC). Plain text, one field per line.
+Each form summarizes one question of QUESTIONS_L5V_Q10plus.txt (beside this file), whose candidate texts stay the record;
+option 1 is candidate A, option 2 B, option 3 C, option 4 D. One dialog of one question. Limits checked by
+check_dialog_forms.py beside this file (check_dialog_forms.out): header at most 12 characters; question at most two
+sentences; two to four options; label at most 6 words, the first ending "(Recommended)" and no other; description at
+most 45 words; no study value in view.
+
+##### Dialog 4 (where the volatility fits run)
+
+=== L5V-Q10
+Header: Fit location
+Question: The volatility model you chose last time uses its compiled version, usually far faster, only in the environment where the earlier review ran and checked it; in the planned one its speed is unmeasured. Should its fits run there, or stay in the planned one under a rule for slow runs?
+Option 1 label: Where it was checked (Recommended)
+Option 1 description: Run these fits where the earlier review ran this exact code, in its compiled version: the same estimator it measured, so no extra check. Time them first and record the estimate, with no limit. Small code change; the other fits stay put.
+Option 2 label: Time it, move if slow
+Option 2 description: Time the fits in the planned environment first; if the estimate passes 32 computer hours, twice the earlier estimate, move them to the checked environment after confirming its fast version matches the slow one.
+Option 3 label: Time it, then run anyway
+Option 3 description: Time the fits, record the estimate and run them in the planned environment however long it takes; no cap applies to this step, but the slow version may take far longer than any estimate on record.
+Option 4 label: Show me the estimate
+Option 4 description: Time the fits and bring the estimate back to you before any value is computed; one more question and a wait, with no study result in view.
