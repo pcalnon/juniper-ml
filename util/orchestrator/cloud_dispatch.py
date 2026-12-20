@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-18
-Status:      permanent utility (phase O3)
+Status:      permanent utility (phases O3 and O4)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§5.1, §5.3, §7.1);
              util/orchestrator/handoff.py; scripts/wake_the_claude.bash; tests/test_orchestrator.py
 
@@ -21,9 +21,13 @@ session (Claude Code keeps the id unless --fork-session is passed), and only whe
 session holds the arc and its Claude Code process has exited. --skip-permissions applies to the invocation that passes
 it: a follow-up does not inherit it from the dispatch.
 
-The launched session inherits the operator's environment and works in a linked worktree on purpose: unlike a local
-sandbox (sandbox.py, the plan's §6.3), a cloud session is a trusted Claude Code session that pushes and opens pull
-requests with the operator's credentials, as any session the operator starts does.
+The launched session inherits the operator's environment, less ANTHROPIC_API_KEY unless gates.yaml's
+cloud.keep_anthropic_api_key is true, and works in a linked worktree on purpose: unlike a local sandbox (sandbox.py,
+the plan's §6.3), a cloud session is a trusted Claude Code session that pushes and opens pull requests with the
+operator's credentials, as any session the operator starts does. The launcher's exit only says that it started
+claude under nohup, so cloud.launch_settle_seconds after a dispatch the session must still be running, or the
+launch is recorded failed with what it wrote to the launcher's log (phase O4; the plan's §9.3). A session of kind
+'external' records work done outside the orchestrator and gets no follow-up.
 
 A task routed to a local tier is refused (`juniper-orch attempt` runs those), and so is a launch over gates.yaml's
 cloud caps: running sessions, and T4 sessions per UTC day. A dry run records the session and its handoff and prints
@@ -36,6 +40,7 @@ import hashlib
 import json
 import os
 import subprocess
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -58,15 +63,21 @@ def launcher_cmd(launcher: Path, model: str, effort: str | None, prompt: Path, n
     return cmd + (["--skip-permissions"] if skip_permissions else [])
 
 
+ID_FLAGS = ("--session-id", "--resume", "--id")  # claude's, and wake_the_claude.bash's while it launches
+
+
 def is_running(claude_id: str) -> bool:
-    """Whether any process's command line names this Claude Code session id (Linux /proc)."""
-    needle = claude_id.encode()
+    """Whether a process runs this Claude Code session: its argv holds the id right after a session flag (Linux
+    /proc). Matching the id anywhere in a command line also matched a shell that named the session's log path,
+    which refused a follow-up to a session that had exited (measured 2026-12-20)."""
     for proc in Path("/proc").glob("[0-9]*"):
         try:
-            if needle in (proc / "cmdline").read_bytes():
-                return True
+            argv = (proc / "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
+        args = [a.decode(errors="replace") for a in argv]
+        if any(flag in ID_FLAGS and value == claude_id for flag, value in zip(args, args[1:])):
+            return True
     return False
 
 
@@ -74,7 +85,18 @@ def run_launcher(cmd: list[str], cwd: Path, env: dict) -> subprocess.CompletedPr
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=120)
 
 
-def _launch(conn, session, kind: str, text: str, name: str, cmd_args: dict, skip_permissions: bool, env: dict | None, dry_run: bool, runner, launcher: Path) -> dict:
+def launch_env(env: dict | None, out: Path, keep_api_key: bool) -> dict:
+    """The launcher's environment: the operator's, without ANTHROPIC_API_KEY unless gates.yaml's
+    cloud.keep_anthropic_api_key says so. Claude Code prefers that key to the claude.ai login, and on 2026-12-19
+    an exported key with no credit killed the first real launch at once (the plan's §9.3)."""
+    child = {k: v for k, v in os.environ.items() if keep_api_key or k != "ANTHROPIC_API_KEY"}
+    return {**child, **(env or {}), "WTC_LOGS_DIR": str(out), "WTC_SESSIONS_DIR": str(out), "WTC_DEBUG": "1"}
+
+
+def _launch(conn, session, kind: str, text: str, name: str, cmd_args: dict, skip_permissions: bool, env: dict | None, dry_run: bool, runner, launcher: Path, keep_api_key: bool = False, settle: float = 0, alive=None, sleep=time.sleep) -> dict:
+    """Write the prompt, run the launcher, and record the message. The launcher returns once claude is started
+    under nohup, so its exit says nothing about claude: `settle` seconds later a session whose process is gone
+    is failed, with what the launch added to the launcher's log."""
     out = Path(session["results_dir"])
     out.mkdir(parents=True, exist_ok=True)
     path = out / name
@@ -84,12 +106,19 @@ def _launch(conn, session, kind: str, text: str, name: str, cmd_args: dict, skip
     if dry_run:
         db.add_message(conn, session["id"], kind, str(path), sha, cmd, "dry-run", None)
         return {"session_id": session["id"], "state": "dry-run", "handoff": str(path), "command": cmd}
-    child = {**os.environ, **(env or {}), "WTC_LOGS_DIR": str(out), "WTC_SESSIONS_DIR": str(out), "WTC_DEBUG": "1"}
-    result = runner(cmd, Path(session["cwd"]), child)
+    log = out / "wake_the_claude.nohup.log"
+    offset = log.stat().st_size if log.exists() else 0
+    result = runner(cmd, Path(session["cwd"]), launch_env(env, out, keep_api_key))
     output = (result.stdout or "") + (result.stderr or "")
     state = "sent" if result.returncode == 0 else "failed"
+    if state == "sent" and alive is not None:
+        sleep(settle)
+        if not alive(session["claude_session_id"]):
+            tail = log.read_bytes()[offset:].decode(errors="replace")[-2000:] if log.exists() else ""
+            state = "failed"
+            output += f"\nclaude is not running {settle} s after the launch; its log ({log}) says:\n{tail.strip() or '(nothing)'}"
     db.add_message(conn, session["id"], kind, str(path), sha, cmd, state, output)
-    return {"session_id": session["id"], "state": state, "handoff": str(path), "command": cmd, "output": output, "log": str(out / "wake_the_claude.nohup.log")}
+    return {"session_id": session["id"], "state": state, "handoff": str(path), "command": cmd, "output": output, "log": str(log)}
 
 
 def _route(conn, cfg: dict, arc, task) -> tuple[str, str, str | None]:
@@ -122,10 +151,12 @@ def _check_caps(conn, cfg: dict, tier: str, running) -> None:
             raise DispatchError(f"{used} T4 session(s) today, at gates.yaml's cloud.max_t4_sessions_per_day of {caps['max_t4_sessions_per_day']}")
 
 
-def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = "origin/main", effort: str | None = None, skip_permissions: bool = False, dry_run: bool = False, worktrees: Path | None = None, results: Path | None = None, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER) -> dict:
+def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = "origin/main", effort: str | None = None, skip_permissions: bool = False, dry_run: bool = False, worktrees: Path | None = None, results: Path | None = None, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER, alive=is_running, sleep=time.sleep) -> dict:
     """Start a new session with a full handoff; return what was sent."""
-    if task is not None and task["state"] == "done":
-        raise DispatchError(f"task {task['seq']} is done")
+    if arc["state"] != "open":
+        raise DispatchError(f"arc {arc['slug']} is {arc['state']}")
+    if task is not None and task["state"] in ("done", "verifying"):
+        raise DispatchError(f"task {task['seq']} is {task['state']}")
     tier, model, route_effort = _route(conn, cfg, arc, task)
     effort = effort or route_effort
     if effort not in cfg["tiers"]["tiers"][tier]["efforts"]:
@@ -163,14 +194,17 @@ def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = 
         except sandbox.SandboxError as exc:
             db.set_session_state(conn, sid, "failed")
             raise DispatchError(str(exc)) from exc
-    sent = _launch(conn, session, "full", text, name, {"new_id": claude_id}, skip_permissions, env, dry_run, runner, launcher)
+    caps = cfg["gates"]["cloud"]
+    sent = _launch(conn, session, "full", text, name, {"new_id": claude_id}, skip_permissions, env, dry_run, runner, launcher, caps["keep_anthropic_api_key"], caps["launch_settle_seconds"], alive, sleep)
     if not dry_run:
         db.set_session_state(conn, sid, "active" if sent["state"] == "sent" else "failed")
     return {**sent, "claude_session_id": claude_id, "tier": tier, "model": model, "effort": effort, "cwd": str(cwd), "branch": branch, "base_sha": base_sha}
 
 
-def follow_up(conn, session, task, note: str | None = None, skip_permissions: bool = False, dry_run: bool = False, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER) -> dict:
+def follow_up(conn, session, task, note: str | None = None, skip_permissions: bool = False, dry_run: bool = False, env: dict | None = None, runner=run_launcher, running=is_running, launcher: Path = LAUNCHER, keep_api_key: bool = False, settle: float = 0, alive=is_running, sleep=time.sleep) -> dict:
     """Send a follow-up to a session that holds its arc; refuse when it needs a full handoff or is still running."""
+    if session["kind"] == "external":
+        raise DispatchError(f"session {session['id']} is external: the orchestrator cannot message it")
     if handoff.choose_kind(conn, session) != "follow-up":
         raise DispatchError(f"session {session['id']} ({session['state']}) holds no full handoff: start a new session with `juniper-orch dispatch`")
     if running(session["claude_session_id"]):
@@ -180,4 +214,4 @@ def follow_up(conn, session, task, note: str | None = None, skip_permissions: bo
     arc = conn.execute("SELECT * FROM arcs WHERE id = ?", (session["arc_id"],)).fetchone()
     text = handoff.render_followup(conn, arc, task, session, note, handoff.cli_for(Path(session["repo"]), session))
     n = len(db.messages(conn, session["id"]))
-    return _launch(conn, session, "follow-up", text, f"followup-{n}.md", {"resume": session["claude_session_id"]}, skip_permissions, env, dry_run, runner, launcher)
+    return _launch(conn, session, "follow-up", text, f"followup-{n}.md", {"resume": session["claude_session_id"]}, skip_permissions, env, dry_run, runner, launcher, keep_api_key, settle, alive, sleep)

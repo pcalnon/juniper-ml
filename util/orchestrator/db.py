@@ -4,19 +4,24 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 to O3)
+Status:      permanent utility (phases O1 to O4)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§3, §7.4);
              tests/test_orchestrator.py
 
 The database lives at a fixed path under ~/.local/state/, not tmp/, because other processes (the worker and the
-watchdog of phase O4) must find it (Juniper AGENTS.md § Temporary files). JUNIPER_ORCH_DB or the CLI's --db
-overrides it; tests point it into their own temporary directory.
+watchdog) must find it (Juniper AGENTS.md § Temporary files). JUNIPER_ORCH_DB or the CLI's --db overrides it;
+tests point it into their own temporary directory.
 
 MIGRATIONS is append-only: each entry moves the schema up one version, and a database newer than this code is
 refused rather than guessed at. Phase O1 holds arcs, their tasks and every triage of each task; phase O2 adds each
 task's gate spec, every local attempt with its gate verdicts, and every probe; phase O3 adds the Overtoad's
-decisions, cloud sessions, every handoff sent to a session, and a session's reports (attempts of kind 'cloud').
-Later phases add certifications and the queue as new migrations.
+decisions, cloud sessions, every handoff sent to a session, and a session's reports (attempts of kind 'cloud');
+phase O4 adds the work queue with its leases, each worker's heartbeat, every watchdog run, and sessions of kind
+'external'. Certifications come later as a new migration.
+
+The queue is a table, not a broker (§7.4): a worker leases a row inside one write transaction and renews the lease
+while it works, and the watchdog returns an expired lease to the queue. A lease is held by a worker's name, and
+every update to a leased row names its holder, so a worker that lost its lease records nothing over the next one.
 """
 
 from __future__ import annotations
@@ -148,6 +153,43 @@ MIGRATIONS: list[str] = [
     ALTER TABLE attempts ADD COLUMN session_id INTEGER REFERENCES sessions(id);
     ALTER TABLE tasks ADD COLUMN judged_by INTEGER;
     """,
+    # Phase O4: the work queue with leases (§7.4), each worker's heartbeat, every watchdog run (§7.5), and sessions
+    # of kind 'external' for work done outside the orchestrator.
+    """
+    CREATE TABLE queue (
+        id INTEGER PRIMARY KEY,
+        task_id INTEGER NOT NULL REFERENCES tasks(id),
+        kind TEXT NOT NULL CHECK (kind IN ('attempt', 'probe', 'verify')),
+        tier TEXT,
+        model TEXT,
+        repo TEXT NOT NULL,
+        base_sha TEXT,
+        session_id INTEGER REFERENCES sessions(id),
+        state TEXT NOT NULL CHECK (state IN ('queued', 'leased', 'done', 'failed')),
+        leased_by TEXT,
+        lease_expires TEXT,
+        leases INTEGER NOT NULL DEFAULT 0,
+        result TEXT,
+        created_at TEXT NOT NULL,
+        finished_at TEXT
+    );
+    CREATE TABLE workers (
+        name TEXT PRIMARY KEY,
+        pid INTEGER NOT NULL,
+        started_at TEXT NOT NULL,
+        heartbeat_at TEXT NOT NULL,
+        state TEXT NOT NULL,
+        detail TEXT
+    );
+    CREATE TABLE watchdog_runs (
+        id INTEGER PRIMARY KEY,
+        alerts INTEGER NOT NULL,
+        findings TEXT NOT NULL,
+        metrics TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    ALTER TABLE sessions ADD COLUMN kind TEXT NOT NULL DEFAULT 'cloud';
+    """,
 ]
 
 
@@ -262,11 +304,11 @@ def set_task_gates(conn, task_id: int, gates: dict) -> None:
         conn.execute("UPDATE tasks SET gates = ? WHERE id = ?", (json.dumps(gates), task_id))
 
 
-def start_attempt(conn, task_id: int, kind: str, model: str, base_sha: str, sandbox: str | None, probe_id: int | None = None) -> int:
+def start_attempt(conn, task_id: int, kind: str, model: str, base_sha: str, sandbox: str | None, probe_id: int | None = None, session_id: int | None = None) -> int:
     with conn:
         cur = conn.execute(
-            "INSERT INTO attempts (task_id, probe_id, kind, model, base_sha, sandbox, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (task_id, probe_id, kind, model, base_sha, sandbox, now()),
+            "INSERT INTO attempts (task_id, probe_id, kind, model, base_sha, sandbox, session_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (task_id, probe_id, kind, model, base_sha, sandbox, session_id, now()),
         )
     return cur.lastrowid
 
@@ -317,10 +359,12 @@ def decisions(conn, arc_id: int | None = None, state: str | None = None) -> list
     return conn.execute(sql + " ORDER BY id", args).fetchall()
 
 
-SESSION_KEYS = ("arc_id", "task_id", "tier", "model", "effort", "claude_session_id", "repo", "cwd", "branch", "base_sha", "skip_permissions", "state", "results_dir")
+SESSION_KEYS = ("arc_id", "task_id", "tier", "model", "effort", "claude_session_id", "repo", "cwd", "branch", "base_sha", "skip_permissions", "state", "results_dir", "kind")
 
 
 def add_session(conn, **values) -> int:
+    """A session row; kind is 'cloud' (dispatched) unless given as 'external' (work done outside the orchestrator)."""
+    values.setdefault("kind", "cloud")
     with conn:
         cur = conn.execute(f"INSERT INTO sessions ({', '.join(SESSION_KEYS)}, created_at) VALUES ({', '.join('?' * (len(SESSION_KEYS) + 1))})", [values[k] for k in SESSION_KEYS] + [now()])
     return cur.lastrowid
@@ -359,14 +403,118 @@ def messages(conn, session_id: int) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM messages WHERE session_id = ? ORDER BY id", (session_id,)).fetchall()
 
 
-def add_report(conn, session: sqlite3.Row, task_id: int, state: str, result: dict) -> int:
-    """A cloud session's report on a task: an attempt of kind 'cloud' (§5.3). done and failed finish the task."""
-    passed = {"done": True, "failed": False}.get(state)
+def add_report(conn, session: sqlite3.Row, task_id: int, state: str, result: dict, verify: bool = False) -> int:
+    """A session's report on a task: an attempt of kind 'cloud' (§5.3). done and failed finish the task, except that
+    a done under `verify` leaves it 'verifying', unproven, until the worker's run of its check decides (phase O4)."""
+    passed = None if verify else {"done": True, "failed": False}.get(state)
+    task_state = "verifying" if verify and state == "done" else state
     with conn:
         cur = conn.execute(
             "INSERT INTO attempts (task_id, kind, model, base_sha, sandbox, state, passed, result, session_id, created_at, finished_at) VALUES (?, 'cloud', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (task_id, session["model"], session["base_sha"], session["cwd"], state, None if passed is None else int(passed), json.dumps(result), session["id"], now(), now()),
         )
         if state in ("done", "blocked", "failed"):
-            conn.execute("UPDATE tasks SET state = ? WHERE id = ?", (state, task_id))
+            conn.execute("UPDATE tasks SET state = ? WHERE id = ?", (task_state, task_id))
     return cur.lastrowid
+
+
+def stamp(offset_seconds: float = 0) -> str:
+    """now(), moved by offset_seconds: a lease's expiry. The fixed format compares correctly as text."""
+    return datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() + offset_seconds, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def age_seconds(text: str) -> float:
+    return datetime.now(timezone.utc).timestamp() - datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+
+
+def enqueue(conn, task_id: int, kind: str, repo: str, base_sha: str | None = None, model: str | None = None, tier: str | None = None, session_id: int | None = None) -> int:
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO queue (task_id, kind, tier, model, repo, base_sha, session_id, state, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'queued', ?)",
+            (task_id, kind, tier, model, repo, base_sha, session_id, now()),
+        )
+    return cur.lastrowid
+
+
+def lease(conn, worker: str, seconds: int, local_ok: bool = True, prefer_model: str | None = None) -> sqlite3.Row | None:
+    """Lease the next queued job to `worker` in one write transaction, so two workers never hold one job. A verify
+    job comes first (it holds no model); then a local job for the model Ollama has loaded, to spare a reload (§7.4).
+    Without `local_ok` (the GPU is busy) only verify jobs are leased."""
+    kinds = ("attempt", "probe", "verify") if local_ok else ("verify",)
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        row = conn.execute(
+            f"SELECT id FROM queue WHERE state = 'queued' AND kind IN ({', '.join('?' * len(kinds))}) ORDER BY kind != 'verify', COALESCE(model, '') != ?, id LIMIT 1",
+            (*kinds, prefer_model or ""),
+        ).fetchone()
+        if row:
+            conn.execute("UPDATE queue SET state = 'leased', leased_by = ?, lease_expires = ?, leases = leases + 1 WHERE id = ?", (worker, stamp(seconds), row[0]))
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+    return conn.execute("SELECT * FROM queue WHERE id = ?", (row[0],)).fetchone() if row else None
+
+
+def renew(conn, job_id: int, worker: str, seconds: int) -> bool:
+    """Extend a lease; False when `worker` no longer holds it (the watchdog took it back)."""
+    with conn:
+        return conn.execute("UPDATE queue SET lease_expires = ? WHERE id = ? AND state = 'leased' AND leased_by = ?", (stamp(seconds), job_id, worker)).rowcount == 1
+
+
+def finish_job(conn, job_id: int, worker: str, state: str, result: dict) -> bool:
+    """Record a leased job's end; False, recording nothing, when `worker` no longer holds the lease."""
+    with conn:
+        return conn.execute("UPDATE queue SET state = ?, result = ?, finished_at = ?, lease_expires = NULL WHERE id = ? AND state = 'leased' AND leased_by = ?", (state, json.dumps(result), now(), job_id, worker)).rowcount == 1
+
+
+def release_job(conn, job_id: int, worker: str) -> bool:
+    """Give a job back unfinished on a clean stop; the lease it used does not count toward max_leases."""
+    with conn:
+        return conn.execute("UPDATE queue SET state = 'queued', leased_by = NULL, lease_expires = NULL, leases = leases - 1 WHERE id = ? AND state = 'leased' AND leased_by = ?", (job_id, worker)).rowcount == 1
+
+
+def expire_leases(conn, max_leases: int) -> list[dict]:
+    """Return every expired lease to the queue, or fail its job once it has expired max_leases times."""
+    out = []
+    with conn:
+        for row in conn.execute("SELECT * FROM queue WHERE state = 'leased' AND lease_expires < ?", (now(),)).fetchall():
+            if row["leases"] >= max_leases:
+                conn.execute("UPDATE queue SET state = 'failed', result = ?, finished_at = ?, lease_expires = NULL WHERE id = ?", (json.dumps({"error": f"lease held by {row['leased_by']} expired {row['leases']} time(s)"}), now(), row["id"]))
+                out.append({"job": row["id"], "worker": row["leased_by"], "state": "failed"})
+            else:
+                conn.execute("UPDATE queue SET state = 'queued', leased_by = NULL, lease_expires = NULL WHERE id = ?", (row["id"],))
+                out.append({"job": row["id"], "worker": row["leased_by"], "state": "queued"})
+    return out
+
+
+def queue_rows(conn, state: str | None = None) -> list[sqlite3.Row]:
+    if state is None:
+        return conn.execute("SELECT * FROM queue ORDER BY id").fetchall()
+    return conn.execute("SELECT * FROM queue WHERE state = ? ORDER BY id", (state,)).fetchall()
+
+
+def heartbeat(conn, name: str, pid: int, state: str, detail: str | None = None) -> None:
+    """Record that worker `name` is alive; started_at resets when another process takes the name."""
+    with conn:
+        conn.execute(
+            "INSERT INTO workers (name, pid, started_at, heartbeat_at, state, detail) VALUES (?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT (name) DO UPDATE SET started_at = CASE WHEN workers.pid = excluded.pid THEN workers.started_at ELSE excluded.started_at END, "
+            "pid = excluded.pid, heartbeat_at = excluded.heartbeat_at, state = excluded.state, detail = excluded.detail",
+            (name, pid, now(), now(), state, detail),
+        )
+
+
+def workers(conn) -> list[sqlite3.Row]:
+    return conn.execute("SELECT * FROM workers ORDER BY name").fetchall()
+
+
+def add_watchdog_run(conn, findings: list[dict], metrics: dict) -> int:
+    alerts = sum(1 for f in findings if f["severity"] == "alert")
+    with conn:
+        cur = conn.execute("INSERT INTO watchdog_runs (alerts, findings, metrics, created_at) VALUES (?, ?, ?, ?)", (alerts, json.dumps(findings), json.dumps(metrics), now()))
+    return cur.lastrowid
+
+
+def last_watchdog_run(conn) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM watchdog_runs ORDER BY id DESC LIMIT 1").fetchone()

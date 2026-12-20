@@ -1,10 +1,10 @@
-"""Load and validate conf/orchestrator/{tiers,triage,gates}.yaml.
+"""Load and validate conf/orchestrator/{tiers,triage,gates,services}.yaml.
 
 Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 to O3)
+Status:      permanent utility (phases O1 to O4)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.3);
              tests/test_orchestrator.py
 
@@ -127,13 +127,34 @@ def validate_gates(data: dict) -> None:
     for key in ("min_gate_passes", "min_approved_without_rework"):
         _need(cert[key] <= cert["shadow_attempts"], f"{f}: certification.{key}", "must not exceed certification.shadow_attempts")
     _need(cert["decertify_failures_in_last_10"] <= 10, f"{f}: certification.decertify_failures_in_last_10", "must be at most 10")
+    cloud = data.get("cloud") or {}
     for key in ("max_running_sessions", "max_t4_sessions_per_day"):
-        _positive((data.get("cloud") or {}).get(key), f"{f}: cloud.{key}")
+        _positive(cloud.get(key), f"{f}: cloud.{key}")
+    _need(isinstance(cloud.get("keep_anthropic_api_key"), bool), f"{f}: cloud.keep_anthropic_api_key", "must be true or false")
+    settle = cloud.get("launch_settle_seconds")
+    _need(isinstance(settle, int) and not isinstance(settle, bool) and settle >= 0, f"{f}: cloud.launch_settle_seconds", f"must be an integer of at least 0, got {settle!r}")
     _need(isinstance((data.get("memory") or {}).get("local_models_write"), bool), f"{f}: memory.local_models_write", "must be true or false")
 
 
+SERVICE_KEYS = {
+    "worker": ("poll_seconds", "lease_seconds", "max_leases", "min_free_vram_mib", "verify_timeout_seconds"),
+    "watchdog": ("heartbeat_stale_seconds", "attempt_budget_minutes", "sandbox_max_age_hours", "min_free_disk_gib", "gpu_wait_alert_minutes"),
+}
+
+
+def validate_services(data: dict) -> None:
+    f = "services.yaml"
+    for section, keys in SERVICE_KEYS.items():
+        values = data.get(section)
+        _need(isinstance(values, dict) and set(values) == set(keys), f"{f}: {section}", f"must have exactly {', '.join(keys)}")
+        for key in keys:
+            _positive(values[key], f"{f}: {section}.{key}")
+    _need(data["worker"]["lease_seconds"] >= 60, f"{f}: worker.lease_seconds", "must be at least 60: the worker renews it every third")
+    _need(data["watchdog"]["heartbeat_stale_seconds"] > data["worker"]["poll_seconds"], f"{f}: watchdog.heartbeat_stale_seconds", "must exceed worker.poll_seconds, or an idle worker reads as dead")
+
+
 def load(config_dir: Path | str | None = None) -> dict:
-    """Return {"tiers", "triage", "gates", "hash"}; raise ConfigError on the first invalid value."""
+    """Return {"tiers", "triage", "gates", "services", "hash"}; raise ConfigError on the first invalid value."""
     directory = Path(config_dir) if config_dir else DEFAULT_DIR
     tiers = _read(directory / "tiers.yaml")
     validate_tiers(tiers)
@@ -141,5 +162,7 @@ def load(config_dir: Path | str | None = None) -> dict:
     validate_triage(triage, tiers["tiers"])
     gates = _read(directory / "gates.yaml")
     validate_gates(gates)
-    canonical = json.dumps({"tiers": tiers, "triage": triage, "gates": gates}, sort_keys=True, default=str)
-    return {"tiers": tiers, "triage": triage, "gates": gates, "hash": hashlib.sha256(canonical.encode()).hexdigest()[:16]}
+    services = _read(directory / "services.yaml")
+    validate_services(services)
+    canonical = json.dumps({"tiers": tiers, "triage": triage, "gates": gates, "services": services}, sort_keys=True, default=str)
+    return {"tiers": tiers, "triage": triage, "gates": gates, "services": services, "hash": hashlib.sha256(canonical.encode()).hexdigest()[:16]}

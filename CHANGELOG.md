@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O4: the work queue, the serial worker, the watchdog and its metrics** The `queue` table holds
+  local attempts, probes and verify jobs with leases (`juniper-orch queue add|list`). `juniper-orch worker run` is the
+  serial local worker (`util/orchestrator/worker.py`): it leases one job at a time, renews the lease while it works,
+  waits while free VRAM plus what Ollama holds is under `conf/orchestrator/services.yaml`'s floor, prefers the loaded
+  model, and on SIGTERM puts its job back. A `done` report on a task with a check no longer finishes it on the
+  session's word: the task is `verifying` until the worker runs the check in the session's worktree. `juniper-orch
+  watchdog` (`util/orchestrator/watchdog.py`) returns expired leases, alerts on a silent worker, a dead Ollama, a stuck
+  attempt, a stranded `verifying` task, an orphaned sandbox and low disk, records each pass and writes a Prometheus
+  textfile. `util/orchestrator/deploy_services.bash` installs `util/systemd/juniper-orch-worker.service` and
+  `juniper-orch-watchdog.{service,timer}` as systemd user units running a copy unpacked from a merged commit. From the
+  first real launch (2026-12-19): a launch whose `claude` has died after `gates.yaml`'s `cloud.launch_settle_seconds`
+  is recorded failed with its log's words, `ANTHROPIC_API_KEY` is dropped from launches unless
+  `cloud.keep_anthropic_api_key`, a full handoff quotes the latest note of every finished task its work follows, and
+  `juniper-orch session external` records work done outside the orchestrator. `juniper-orch arc close` closes a
+  finished arc. Fixed from O3's first real follow-up (2026-12-20): a session counted as running when any process named
+  its id, so a shell that named its log path refused the follow-up; and `arc add` stored a handoff under a primary
+  checkout's `tmp/` by a relative path that a dispatch from a worktree resolved to nothing. Tables `queue`, `workers`
+  and `watchdog_runs` and `sessions.kind` are schema version 4. Tests: `tests/test_orchestrator.py`, with 22 mutants of
+  the new code each failing it. `docs/REFERENCE.md` 0.6.126.
+
 - **A test pins that a link never protects the run it names** (the Overtoad's ruling S24-Q4 of 2026-12-13).
   juniper-ml#2956 made `util/experiments/list_runs.py --prune` skip a symbolic-link run id and prune the rest, and left
   one case open: a link naming a run inside the run root that is a candidate under its own name. The ruling keeps

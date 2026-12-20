@@ -1,0 +1,21 @@
+[Unit]
+Description=juniper-orch serial local worker (orchestrator plan, phase O4)
+Documentation=file:///home/pcalnon/Development/python/Juniper/juniper-ml/notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md
+# Install with util/orchestrator/deploy_services.bash, never by copying this file alone: it runs the copy of
+# util/orchestrator/ that script unpacks from a commit, and the env.conf drop-in it writes holds PATH and TMPDIR.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/juniper/orchestrator/runner/bin/python %h/.local/share/juniper/orchestrator/app/current/util/orchestrator/cli.py worker run
+Restart=on-failure
+RestartSec=30
+# SIGTERM to the worker alone: its handler stops the job, whose own cleanup removes a sandbox and kills a check's
+# process group, and puts the job back in the queue. Whatever is left gets SIGKILL after the timeout.
+KillMode=mixed
+TimeoutStopSec=90
+Nice=10
+
+[Install]
+WantedBy=default.target
