@@ -4,7 +4,7 @@
 # Sub-Project:   juniper-ml (workstation backup infrastructure, host yamaguchi)
 # Application:   Option-3 trial read-only check (run as pcalnon)
 # Author:        Paul Calnon (drafted by Amp)
-# Version:       0.1.0
+# Version:       0.2.0
 # License:       MIT License
 # Created:       2026-12-19
 # =============================================================================
@@ -14,12 +14,14 @@ Ad-hoc: serves only the trials of
 notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_BACKUP-OPTION-3-TRIAL-RUNBOOK.md.
 
 It reads, and changes nothing:
-  - every trial folder and canary under /mnt/Backups/Trial/Dropbox/Backups: inode, mode,
+  - every trial folder and canary under /mnt/Backups/Trial/Dropbox/{Backups,T5,T5-renamed}
+    (pcalnon can traverse the client's Dropbox folder but not list it, so the trees are named): inode, mode,
     owner, size, sha256 (where pcalnon can read it), `getfacl` and the names of its xattrs
     (never their values);
   - the transient units' state and the client's /proc status (uid, groups, NoNewPrivs);
   - the client unit's journal since the previous snapshot, with every line holding a URL
-    dropped and only counted (the link URL must never be printed);
+    dropped and only counted (the link URL must never be printed), and every system journal
+    line naming pkexec since then (trial T-6);
   - the exporter's file /var/lib/dbxtrial-export/status.txt and its age;
   - the TCP and UDP listeners whose owner is the trial uid (`ss -e` shows the uid).
 
@@ -40,7 +42,7 @@ import sys
 from pathlib import Path
 
 TRIAL_HOME = Path("/mnt/Backups/Trial")
-TREE = TRIAL_HOME / "Dropbox" / "Backups"
+TREES = tuple(TRIAL_HOME / "Dropbox" / name for name in ("Backups", "T5", "T5-renamed"))
 EXPORT = Path("/var/lib/dbxtrial-export/status.txt")
 CLIENT_UNIT = "dbxtrial-dropbox.service"
 UNITS = (CLIENT_UNIT, "dbxtrial-export.timer", "dbxtrial-export.service")
@@ -93,14 +95,16 @@ def entry(path):
 
 def tree():
     found = {}
-    for path in (TRIAL_HOME, TRIAL_HOME / "Dropbox", TREE):
+    for path in (TRIAL_HOME, TRIAL_HOME / "Dropbox", *TREES):
         found[str(path)] = entry(path)
-    if TREE.is_dir():
+    for tree_root in TREES:
+        if not tree_root.is_dir():
+            continue
         try:
             def walk_error(exc):
                 found[f"walk-error {exc.filename}"] = {"error": exc.strerror}
 
-            for dirpath, dirnames, filenames in os.walk(TREE, onerror=walk_error):
+            for dirpath, dirnames, filenames in os.walk(tree_root, onerror=walk_error):
                 for name in sorted(dirnames + filenames):
                     path = Path(dirpath) / name
                     found[str(path)] = entry(path)
@@ -141,6 +145,15 @@ def journal(since):
     return {"lines": kept[-200:], "kept": len(kept), "dropped_url_lines": dropped, "error": err}
 
 
+def pkexec(since):
+    # Every system journal line naming pkexec, from any unit or uid (pcalnon reads it through adm). journalctl
+    # exits 1 when --grep matches nothing, which is the expected case.
+    argv = ["journalctl", "--grep=pkexec", "--case-sensitive=false", "-o", "short-iso", "--no-pager", "--since", since or "-24h"]
+    code, out, err = run(argv)
+    lines = [line for line in out.splitlines() if line.strip() and not line.startswith("-- ") and not URL.search(line)]
+    return {"lines": lines[-50:], "count": len(lines), "error": err if code not in (0, 1) else ""}
+
+
 def exporter(now):
     try:
         st = EXPORT.stat()
@@ -169,6 +182,12 @@ def changes(prev, cur):
             lines.append(f"NEW      {path}")
         elif b is None:
             lines.append(f"GONE     {path}")
+        elif "error" in a and "error" not in b:
+            lines.append(f"PRESENT  {path} (was: {a['error']})")
+        elif "error" in b and "error" not in a:
+            lines.append(f"MISSING  {path}: {b['error']}")
+        elif "error" in a:
+            continue
         else:
             for key, label in (("ino", "INODE"), ("sha256", "CONTENT"), ("acl", "ACL"), ("xattrs", "XATTRS"), ("mode", "MODE"), ("owner", "OWNER")):
                 if a.get(key) != b.get(key):
@@ -197,7 +216,7 @@ def main():
     if since:
         since = datetime.datetime.fromisoformat(since).astimezone().strftime("%Y-%m-%d %H:%M:%S")
 
-    cur = {"time": now.isoformat(timespec="seconds"), "label": args.label, "tree": tree(), "units": units(), "journal": journal(since), "exporter": exporter(now), "listeners": listeners()}
+    cur = {"time": now.isoformat(timespec="seconds"), "label": args.label, "tree": tree(), "units": units(), "journal": journal(since), "pkexec": pkexec(since), "exporter": exporter(now), "listeners": listeners()}
     target = args.out_dir / f"check_{now.strftime('%Y%m%dT%H%M%S.%fZ')}_{re.sub(r'[^A-Za-z0-9_.-]', '_', args.label)}.json"
     target.write_text(json.dumps(cur, indent=1, sort_keys=True) + "\n")
 
@@ -208,6 +227,10 @@ def main():
     print(f"client {client.get('ActiveState')}/{client.get('SubState')} NRestarts={client.get('NRestarts')} CPUUsageNSec={client.get('CPUUsageNSec')} proc={cur['units']['client_proc']}")
     print(f"journal: {cur['journal']['kept']} lines kept, {cur['journal']['dropped_url_lines']} URL lines dropped")
     for line in cur["journal"]["lines"][-15:]:
+        print(f"  {line[:200]}")
+    pk = cur["pkexec"]
+    print(f"pkexec lines in the system journal: {pk['count']}{' (error: ' + pk['error'] + ')' if pk['error'] else ''}")
+    for line in pk["lines"][-10:]:
         print(f"  {line[:200]}")
     exp = cur["exporter"]
     print(f"exporter: {exp.get('error') or str(exp['age_s']) + ' s old'}")

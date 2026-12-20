@@ -1,14 +1,17 @@
-# Option-3 trial runbook: T-8(a), T-1, T-2, T-3, T-4 and T-13
+# Option-3 trial runbook: T-8(a), T-1 to T-6 and T-13
 
 - **Project**: Juniper (workstation backup infrastructure, host `yamaguchi`)
 - **Repository**: juniper-ml
 - **Author**: Paul Calnon (drafted by Amp)
 - **Document Type**: Runbook: one owner command block per step, its expected output, and a read-only session check
 - **Date**: 2026-12-19
-- **Status**: DRAFT, validated in rounds 1 to 3 (§12). Nothing in it has run.
+- **Status**: DRAFT, validated in rounds 1 to 3 (§14); §10 and §11 (T-5 and T-6) and the rulings of 2026-12-20 added
+  since, validated in rounds 4 and 5 (§14). Nothing in it has run. OI-T4 and OI-T5 are open, and the run waits for them
+  (inf., §2.4).
 
-This runbook runs T-8(a) and the five trials the study's summary names as deciding (T-1, T-2, T-3, T-4 and T-13 [S:48]),
-which ruling 8 ("Trials first") puts before any design for option 3, a dedicated Dropbox user for the backup master. It answers the study's question for each trial, and it decides nothing else: whether option 3
+This runbook runs T-8(a), the five trials the study's summary names as deciding (T-1, T-2, T-3, T-4 and T-13 [S:48]),
+and T-5 and T-6, which the study's bring-up outline also needs to pass [S:241]. Ruling 8 ("Trials first") puts them
+before any design for option 3, a dedicated Dropbox user for the backup master. It answers the study's question for each trial, and it decides nothing else: whether option 3
 goes ahead stays the Overtoad's, after the results. The trials need a test user, a test client and a test Dropbox account,
 and every step that needs `sudo` or the account is the Overtoad's; the session checks the results read-only between steps
 (OQ-5(a) [Q5:3-4]).
@@ -19,10 +22,11 @@ and every step that needs `sudo` or the account is the Overtoad's; the session c
 | --- | --- |
 | `[S:n]` | `notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md` ("the study"), line n (sha256 `e412d114…`, as juniper-ml#2736 landed it) |
 | `[RB:n]` | `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_BACKUP-PHASE-E-RUNBOOK.md` ("the Phase E runbook", this document's model), line n (sha256 `e0e4e76b…`, as juniper-ml#2745 left it) |
+| `[Q6:n]` | `reports/2026-12-19_backup-option3-trials/dialog6_oi_t1_t3.txt`, the Overtoad's answers of 2026-12-20 to OI-T1 to OI-T3, as a verbatim diff of this runbook (sha256 `1dad923d…`) |
 | `[Q5:n]` | `reports/2026-12-19_backup-option3-trials/dialog5_oq5.txt`, the OQ-5 dialog of 2026-12-19, verbatim (sha256 `824c0d0b…`) |
 | `[CLI:n]` | `/usr/bin/dropbox`, the host's Dropbox CLI, read 2026-12-19 |
 | `[CK]` | `util/ad-hoc/2026-12-19_dropbox_option3_trial_check.py`, the session's read-only check; its snapshots go to the primary checkout's `tmp/backup-option3-trials/` |
-| `[EX]` | `util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash`, the trial's status exporter (T-13), sha256 `12c3f259…` |
+| `[EX]` | `util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash`, the trial's status exporter (T-13), sha256 `a297df3c…` |
 | read 2026-12-19 | measured on the host on 2026-12-19 (UTC) by the drafting session |
 
 A bare § number is this document's own. The study's trial table is its §6 [S:417-442], and its rows are cited by trial
@@ -32,8 +36,9 @@ number, as T-1 [S:429].
 
 - **What runs, in order**: setup (§3), T-8(a) at the first start (§4), T-1 (§5), T-2 (§6), T-3 with T-4's single
   deletion in one 24-hour watch (§7), then T-4's folder deletion in a second 24-hour watch (§8). T-13 is judged from the
-  exporter's file during both watches (§9). Teardown follows the Overtoad's reading of the results (§11).
-- **How long**: about three days, mostly the two watches.
+  exporter's file during both watches (§9). T-5 follows on a second tree, ending in a third 24-hour watch (§10), and T-6
+  is judged from everything before it (§11). Teardown follows the Overtoad's reading of the results (§13).
+- **How long**: about five days, mostly the three watches.
 - **What it adds to the host**: a system user `dbxtrial` with its own group, a test group `dbxtrialgrp`, the trial tree
   `/mnt/Backups/Trial`, an empty mount point `/srv/dbxtrial`, the exporter at `/usr/local/libexec/dbxtrial-export`, and its
   output directory `/var/lib/dbxtrial-export`; and, for pcalnon, a copy of the exporter at
@@ -45,13 +50,16 @@ number, as T-1 [S:429].
 ## 1. The rulings this runbook follows
 
 - **Ruling 8, "Trials first"**: the trials run before a design PR for option 3. The study's summary names the five that
-  decide it [S:48]; its bring-up outline also needs T-5 and T-6 to pass [S:241], which this runbook does not run (OI-T3).
+  decide it [S:48]; its bring-up outline also needs T-5 and T-6 to pass [S:241], which §10 and §11 run (OI-T3).
 - **OQ-5** [S:452], asked and answered on 2026-12-19 [Q5:3-8]:
   - (a) "I run sudo and account steps; the agent runs the read-only checks as pcalnon between them";
   - (b) "Start free; upgrade only if a later trial needs it": a free test account. None of these five trials needs a paid
     plan; a Rewind through the client and T-10's remote wipe stay untested [S:423, S:452];
   - (c) "/mnt/Backups/Trial/, reached through BindPaths= (no change to the production directory)".
 - **The study's environment** [S:419-425], with the departures in §2.4.
+- **OI-T1 to OI-T3**, answered on 2026-12-20 [Q6]: departures 1, 2, 4 and 6 to 11 approved, 3 and 5 open [Q6:11-42];
+  "Let's rerun now" [Q6:55], so the trials do not wait for step A or AC-5's next PASS (they still wait for OI-T4 and
+  OI-T5, since departures 3 and 5 shape the unit: inf. from §2.4, not part of the ruling); and "Let's add them to the existing runbook for now" [Q6:59], so T-5 and T-6 are §10 and §11.
 
 ## 2. Shells, rules and the trial units
 
@@ -112,33 +120,46 @@ dbx() { systemd-run --quiet --wait --pipe --collect "${PC[@]}" /usr/bin/dropbox 
 
 ### 2.4 Departures from the study
 
-Each is the Overtoad's to accept or refuse (OI-T1, §10).
+Each is the Overtoad's to accept or refuse (OI-T1, §12). The Overtoad ruled on 2026-12-20, in the lines under each
+departure [Q6:11-42]: approved, all but 3 and 5, which stay open for discussion (OI-T4 and OI-T5, §12.2). Both shape §2.3's
+unit and §3.2's setup, so the run waits until they are settled (inf.; the ruling itself says "Let's rerun now" [Q6:55]).
 
 1. **Transient units, not a copy of the study's unit file** [S:422]: no file, no `daemon-reload`, nothing that a reboot
    restarts (§2.3). A reload also re-reads `duplicati.service`, and AC-1 judges its `NeedDaemonReload` (it read `FAIL
    NeedDaemonReload=yes` on 12-17 and `PASS ... NeedDaemonReload=no` on 12-18; read 2026-12-19), so the trial stays out of
    that check.
+     - Approved: Departure 1.
 2. **`IOSchedulingClass=idle`** instead of best-effort 7 [S:186-188], until step A lands (§2.2).
+     - Approved: Departure 2.
 3. **No `StateDirectory=` for the client**: its home is the bind, so that the Dropbox folder lands on `sda1` (T-8(a)'s first
    variant). The symlinked variant [S:436] runs only if the first is refused (§4).
+     - Undetermined: Departure 3 needs more discussion before it can be decided
 4. **`Restart=no`** instead of `on-failure`: a crash is a result, and a restart would hide it.
+     - Approved: Departure 4.
 5. **`SupplementaryGroups=dbxtrialgrp`** exists only for T-1's control (ii) [S:429]. The design's client has no
    supplementary group [S:68].
+     - Undetermined: Departure 5 needs more discusson about the client's lack of (or lack of the need for) suplementary groups.
 6. **The canary tree is built beside the Dropbox folder and moved in whole** (§5.1), so the client never sees a folder it
    cannot read yet.
+     - Approved: Departure 6.
 7. **T-3 and T-4's single deletion share one 24-hour watch** (§7), on different canaries. T-4's folder deletion waits for
    its end, since it removes T-3's canaries too (§8).
+     - Approved: Departure 7.
 8. **`runuser -u duplicati`** stands for the study's `sudo -u duplicati` [S:424], because the root shell never types `sudo`.
+     - Approved: Departure 8.
 9. **The client's status is read through the exporter** `[EX]`, every 10 minutes, rather than by a CLI command at each
    step [S:425]. The Overtoad still runs `dbx status` at the steps that name it.
+     - Approved: Departure 9.
 10. **The exporter sees the trial tree read-only** (`BindReadOnlyPaths=`, §4.2), as the study's G11 asks of the master
    [S:374]; the client's own bind stays writable. The exporter still reaches the client's socket: connecting needs
    write permission on the socket (unix(7)), which a read-only mount does not remove (inf. from the kernel: the permission check
    connect() makes, `inode_permission`, ignores the mount's read-only flag, and its superblock check exempts sockets). If the exporter's file reads
    `Dropbox isn't running!` while `[CK]` shows the client running, stop and report it.
+     - Approved: Departure 10.
 11. **T-3's second revisions** go to the 64 KiB canaries that write-grant syncs (C1, C3A, C3B, C4), not to CL (its
    600 MiB would be uploaded again), nor to C1R and C1G, which T-1 predicts unsyncable [S:41, S:429], nor to C2N, which T-2 has already used. If §5.2 found C1R
    `up to date`, add it to §7.1's loop [S:431].
+     - Approved: Departure 11.
 
 ## 3. Setup
 
@@ -154,11 +175,11 @@ getent passwd dbxtrial || echo "no user"; getent group dbxtrial || echo "no grou
 stat -c '%a %U:%G %n' /mnt/Backups /srv/dbxtrial /mnt/Backups/Trial /var/lib/dbxtrial-export /usr/local/libexec/dbxtrial-export 2>&1
 #   "770 pcalnon:duplicati /mnt/Backups", then four "No such file or directory" lines; anything else: stop
 getfacl -cp /mnt/Backups
-#   "user::rwx", "group::rwx", "other::---" and no named entry (read 2026-12-19); §11 checks it again
+#   "user::rwx", "group::rwx", "other::---" and no named entry (read 2026-12-19); §13 checks it again
 findmnt -no SOURCE,FSTYPE -T /mnt/Backups; df -h --output=avail /mnt/Backups | tail -1
 #   "/dev/sda1 ext4"; at least 5G available
 cd ~/Development/python/Juniper/juniper-ml && git fetch -q origin && git show origin/main:util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash > ~/.local/state/dbxtrial-export.bash; sha256sum ~/.local/state/dbxtrial-export.bash | cut -c1-8
-#   12c3f259, the prefix in the keys for [EX]; anything else: stop. The fetch leaves the checkout's branch and files as
+#   a297df3c, the prefix in the keys for [EX]; anything else: stop. The fetch leaves the checkout's branch and files as
 #   they are
 ```
 
@@ -175,7 +196,7 @@ install -d -o root -g root -m 0755 /srv/dbxtrial
 install -d -o dbxtrial -g dbxtrial -m 0700 /mnt/Backups/Trial && setfacl -m g:duplicati:--x /mnt/Backups/Trial; echo "dirs exit=$?"
 #   dirs exit=0
 install -o root -g root -m 0755 ~pcalnon/.local/state/dbxtrial-export.bash /usr/local/libexec/dbxtrial-export; sha256sum /usr/local/libexec/dbxtrial-export | cut -c1-8
-#   12c3f259
+#   a297df3c
 ```
 
 `g:duplicati:--x` lets the service's user and pcalnon (a member of group 139) traverse the trial home, as the study's
@@ -289,7 +310,7 @@ cannot read C1G (it is not in `dbxtrialgrp`), so its sha256 reads `unreadable`; 
 
 | Canary | Expected (the study's PASS) | If not |
 | --- | --- | --- |
-| C1, CL | `up to date`; listed on dropbox.com | `unsyncable`: **T-1 FAILS**, and option 3 as put cannot work on this client [S:429]. Stop after §11's teardown |
+| C1, CL | `up to date`; listed on dropbox.com | `unsyncable`: **T-1 FAILS**, and option 3 as put cannot work on this client [S:429]. Stop after §13's teardown |
 | C1R (control i) | predicted `unsyncable` [S:41] | `up to date`: a read-only grant is enough, so grant `r--` and R1 disappears [S:429] |
 | C1G (control ii) | `unsyncable`, as on this host | `up to date`: the trial does not reproduce the host, and none of its results transfers [S:429]. Stop and report |
 
@@ -390,9 +411,89 @@ judges it from the snapshots §7.3 and §8 took.
 - **FAIL**: the refusals are invisible to `filestatus` (each reads `up to date` while dropbox.com differs). G11 then needs
   a cloud listing instead [S:441], which is OQ-12's question [S:459].
 
-## 10. Results and open items
+## 10. T-5: cloud-side renames and a new file
 
-### 10.1 Results (filled in from the run; nothing has run)
+The claim [S:433]: cloud-side renames and new files behave as the study's §2.3 predicts. A canary's rename, its folder's
+rename and a new file need write on the master's folders, which the client lacks, so each is refused [S:281-282, S:285];
+the parent folder's rename needs write only on the client's own Dropbox folder, so it lands locally [S:283]. The trial's
+Dropbox folder is `0700 dbxtrial`, not the study's sticky root (G17), so the parent's rename is expected to land (R11).
+
+It runs on a fresh tree after §8's 24-hour reading, since §8 has deleted `Backups/Yamaguchi/` from the cloud. `[CK]` can
+see only the trees it names (`Backups`, `T5` and `T5-renamed`), because pcalnon can traverse the client's Dropbox folder
+but not list it: use the names below exactly.
+
+### 10.1 Build the second tree (root shell)
+
+```bash
+S=/mnt/Backups/Trial/stage-T5; Y=$S/Yamaguchi
+install -d -o duplicati -g duplicati -m 2750 "$S" "$Y" && setfacl -m u:dbxtrial:r-x "$S" "$Y" && setfacl -d -m u::rwx,g::r-x,u:dbxtrial:rw-,m::rwx,o::--- "$Y"; echo "tree exit=$?"
+#   tree exit=0: §5.1's layout under a new name
+for c in C5A C5B C6; do runuser -u duplicati -- sh -c 'head -c 65536 /dev/urandom > "$1"' sh "$Y/$c"; done
+for c in C5A C5B; do setfacl --set u::rw-,g::r--,o::---,u:dbxtrial:rw-,m::rw- "$Y/$c"; done
+setfacl --set u::rw-,g::r--,o::---,u:dbxtrial:r--,m::r-- "$Y/C6"; echo "c6 exit=$?"
+#   c6 exit=0. The loops report no exit of their own: the stat line below is their check
+stat -c '%a %U:%G %s %n' "$Y"/*
+#   C5A and C5B "660 duplicati:duplicati 65536"; C6 "640 duplicati:duplicati 65536" (T-6's, §11)
+mv "$S" /mnt/Backups/Trial/Dropbox/T5; echo "mv exit=$?"
+#   mv exit=0
+```
+
+**Session check**: `[CK] T5-moved`, then every 15 minutes until C5A and C5B read `up to date` in the exporter's file
+(C6, readable only, is expected to read as C1R did in §5.2). Then take `[CK] T5-base`.
+
+### 10.2 The cloud-side actions (dropbox.com, the test account), one at a time
+
+Take each action, write down its time (UTC), and wait one hour before the next. After each, the session takes `[CK]` at
+once and at 1 h (labels `T5-<n>-0h` and `T5-<n>-1h`), and at 1 h the Overtoad pastes the status words of `dbx status` and
+says what dropbox.com lists in the folder.
+
+1. Rename `T5/Yamaguchi/C5A` to `C5A-renamed`.
+2. Upload a new file of any content, named `C5N`, into `T5/Yamaguchi`.
+3. Rename the folder `T5/Yamaguchi` to `Yamaguchi-renamed`.
+4. Last, rename `T5` to `T5-renamed`.
+
+The upload comes before the folder's rename, so that `C5N` arrives in a folder the client already holds, which is the
+study's "create in the master" case [S:285]; after the rename the client would have to create a new folder instead.
+
+After action 4, the session also takes `[CK] T5-6h` at 6 h and `[CK] T5-24h --against T5-base` at 24 h, since a refused
+change may be retried later; the Overtoad pastes `dbx status` and reads dropbox.com at 24 h.
+
+| Action | PASS (the study's row) | FAIL, and what it means |
+| --- | --- | --- |
+| 1, canary rename | locally C5A keeps its name and inode, and no `C5A-renamed` appears; the refusal shows in `dbx status`, the exporter's `filestatus` or the journal [S:281] | `C5A-renamed` appears locally: a grant is wider than designed [S:433]. If dropbox.com lists `C5A` again beside `C5A-renamed`, the client re-uploaded it: record it, as T-4's re-upload (OQ-4) |
+| 2, new file | no `C5N` appears locally; the refusal shows as in action 1 [S:285] | `C5N` appears locally: the client can create in the master's folder |
+| 3, folder rename | locally the folder stays `Yamaguchi`; the refusal shows as in action 1 [S:282] | the folder is renamed locally: a grant is wider than designed. If dropbox.com lists `Yamaguchi` again beside `Yamaguchi-renamed`, record the re-upload as in action 1 |
+| 4, parent rename | locally `T5` becomes `T5-renamed`, with every entry under it keeping its inode and sha256 [S:283] | none in the study's column. If it does not land, record it: something narrower than §2.3's grants refused it |
+
+A refusal for actions 1 to 3 that shows nowhere is neither PASS nor FAIL: record it, as T-3's row does, for R10 and T-13.
+
+`[CK]` keys entries by path, so after action 4 it lists every entry under `T5` as `GONE` and under `T5-renamed` as
+`NEW`, the root `T5` as `MISSING` and `T5-renamed` as `PRESENT` (`[CK]` records a missing path as an error and compares
+none of its fields). The session judges action 4 by comparing each pair's inode and sha256 in the two snapshots' JSON files.
+
+## 11. T-6: the helper cannot run under the client's uid
+
+The claim [S:434]: with `NoNewPrivileges=yes` and no polkit agent, a canary the client can read but not write does not
+lead to the fix-permissions helper re-owning anything. The study's provocation, a canary with `u:<trial>:r--` only, as the
+`640` volumes were to pcalnon's client, is already in place: C1R from §5.1 on, and C6 from §10.1 on, on a client that has
+by then run for days. T-6 adds no step; the session judges it from the snapshots §5 to §10 took.
+
+- **The evidence**: `[CK]`'s `pkexec` lines (the whole system journal, any uid) and `OWNER` lines in every snapshot from
+  `T1-moved` on, and the client's journal after C1R's and C6's first sync. At §10's end the session also takes
+  `[CK] T6-final --against T1-moved`, which shows any owner that differs from §5's.
+- **Recorded either way**: whether any `pkexec` line appears, and under which uid, and the client's own message about the
+  unwritable canary, if any. Under `NoNewPrivileges=yes`, `pkexec` prints `pkexec must be setuid root` to stderr, exits
+  127 and writes nothing to the journal (meas. 2026-12-20, as pcalnon: `setpriv --no-new-privs pkexec /bin/true`). So a
+  `pkexec` line appears only if the client passes the helper's stderr to its own journal; with no such line and no
+  message of the client's, record "attempt not observable", not "no attempt".
+- **PASS**: no canary's owner changed in any snapshot, and the rest keeps syncing without a retry loop: the write-granted
+  canaries keep reading `up to date`, and `CPUUsageNSec` and the journal stay within §7.3's retry-storm thresholds.
+- **FAIL**: an owner changed. G4 has failed, so option 3 fails R4 [S:343]: stop the client at once with §13's first block,
+  and report it. Or the client stops syncing, or loops, after the refusal.
+
+## 12. Results and open items
+
+### 12.1 Results (filled in from the run; nothing has run)
 
 | Trial | Result | Evidence (`[CK]` snapshots, the Overtoad's pastes) |
 | --- | --- | --- |
@@ -405,21 +506,26 @@ judges it from the snapshots §7.3 and §8 took.
 | T-4, single file | not run | |
 | T-4, folder | not run | |
 | T-13 | not run | |
+| T-5, actions 1 to 4 | not run | |
+| T-6 | not run | |
 
 The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull request under
 `reports/2026-12-19_backup-option3-trials/`. The study's OQ-1 to OQ-4 and OQ-6 [S:448-453] then go to the Overtoad.
 
-### 10.2 Open items
+### 12.2 Open items
 
-- **OI-T1**: §2.4's eleven departures from the study, for the Overtoad to accept or refuse.
-- **OI-T2**: when. §2.2 keeps the trials out of a backup run, but the 12-17 run was still running at 13 h, the 12-18
-  check read `ALERT PAUSED_WITH_QUEUE`, and AC-5 read `FAIL` on 12-18, judging the 12-17 check (read 2026-12-19). The trial client adds idle-class I/O on `sda1` while AC-5 is
-  re-earned. Run now, or after step A and AC-5's next PASS?
+- **OI-T1, ruled 2026-12-20**: §2.4's departures 1, 2, 4 and 6 to 11 approved; 3 and 5 open, as OI-T4 and OI-T5
+  [Q6:11-42, Q6:50].
+- **OI-T2, ruled 2026-12-20**: "Let's rerun now" [Q6:55]. The question was whether to run before step A and AC-5's next
+  PASS (the 12-17 run was still running at 13 h, the 12-18 check read `ALERT PAUSED_WITH_QUEUE`, and AC-5 read `FAIL` on
+  12-18; read 2026-12-19). §2.2's timing rule still holds: start outside a backup run.
+- **OI-T3, ruled 2026-12-20**: "Let's add them to the existing runbook for now" [Q6:59]: T-5 is §10 and T-6 is §11.
+- **OI-T4, open**: departure 3, the client's home on `sda1` through the bind rather than a `StateDirectory=` on the root
+  disk. "Undetermined: Departure 3 needs more discussion before it can be decided" [Q6:16].
+- **OI-T5, open**: departure 5, the test group `dbxtrialgrp` for T-1's control (ii). "Undetermined: Departure 5 needs
+  more discusson about the client's lack of (or lack of the need for) suplementary groups" [Q6:21].
 
-- **OI-T3**: T-5 and T-6, which the study's bring-up outline also needs to pass [S:241], are not in this runbook. They
-  need a fresh canary tree after §8, so they would follow in a second runbook, or be added here before the run.
-
-## 11. Teardown (after the Overtoad has read the results)
+## 13. Teardown (after the Overtoad has read the results)
 
 Stop the client before anything else: removing files under a running client deletes them from the cloud (T-14 [S:442]).
 
@@ -445,7 +551,7 @@ stat -c '%a %U:%G %n' /mnt/Backups; getfacl -cp /mnt/Backups
 No ACL entry naming the trial uid survives the tree's removal, so a later user that is given the freed uid inherits
 nothing.
 
-## 12. Validation rounds
+## 14. Validation rounds
 
 - **Round 1** (2026-12-19), two read-only lanes: TA (commands and safety) and TB (fidelity to the study). 21 findings,
   5 MAJOR: no step read dropbox.com during the watches, so T-4's re-upload and T-3's current revision went unobserved;
@@ -460,8 +566,17 @@ nothing.
   Also: no quiet baseline for T-4's retry-storm test, a stale output path, and OI-T2 repeating the corrected run-length
   claim. All folded. TC confirmed departure 10 from the kernel source (`unix_find_bsd`, `inode_permission`).
 - **Round 3** (2026-12-19), one lane, TD: every round-2 fold present; 4 findings, none MAJOR (T-4's quiet hour had no
-  starting snapshot, C1R's re-add rule sat only in the departures, C2N's omission was unexplained, and §11 compared with a
-  `getfacl` §3.1 never took). All folded. Validation ends here.
+  starting snapshot, C1R's re-add rule sat only in the departures, C2N's omission was unexplained, and §13 compared with a
+  `getfacl` §3.1 never took). All folded.
+- **Round 4** (2026-12-20), one lane, TE, on the addition of §10 and §11 and the rulings of 2026-12-20: 8 findings,
+  1 MAJOR: §10.2 uploaded `C5N` after the folder's cloud-side rename, so it would have tested creating a folder rather than
+  the study's create in the master [S:285]; the actions now run 1 (canary rename), 2 (upload), 3 (folder rename), 4 (parent
+  rename). Also: a zero `pkexec` count could not tell no attempt from an unobservable one (measured and stated in §11),
+  re-uploads after refused renames, and the run's wait for OI-T4 and OI-T5 written as if ruled. All folded.
+- **Round 5** (2026-12-20), one lane, TF: every round-4 fold present; 3 findings, none MAJOR. `[CK]` compared the fields of
+  a path missing on one side, so `T6-final --against T1-moved` would have printed `OWNER …/T5-renamed: None -> …`, which
+  §11 would read as a FAIL; `[CK]` now prints `MISSING` or `PRESENT` for such a path instead. Also the Status line and this
+  section's order. All folded. Validation ends here.
 
 Before round 1 the drafting session checked: every `-p` property parsed in
 `systemd-run` 259; `[CK]` ran against the host with no trial present; `systemd-analyze verify` accepted the client's
