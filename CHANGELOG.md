@@ -264,6 +264,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orchestrator database migrates once when several processes open it together.** O4's first deploy
+  (2026-12-20) started the worker and the watchdog at the same moment on a version-3 database; both read version 3,
+  both ran migration 4, and the watchdog died on `table queue already exists`. `util/orchestrator/db.py`'s `connect()`
+  now holds an exclusive lock on `<db>.migrate.lock` while it switches the file to WAL and migrates. The worker's
+  process-group test also treats a process reaped mid-read as gone. Tests: `tests/test_orchestrator.py`.
+
 - **`util/experiment_stack.bash` runs each service in its own process group, and teardown signals only a group whose
   recorded leader verifies** (juniper-ml#2763; ruling S-Q1, and the Overtoad's ruling of 2026-12-19 for a leader that
   is gone). A server that lost a port race held no socket and was never recorded, so teardown could not reach it, and

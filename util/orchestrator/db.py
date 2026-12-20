@@ -26,6 +26,7 @@ every update to a leased row names its holder, so a worker that lost its lease r
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -211,9 +212,15 @@ def connect(path: str | Path | None = None) -> sqlite3.Connection:
     target.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(target)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
-    migrate(conn)
+    # Processes that open the database together (the deploy starts the worker and the watchdog at once) must not
+    # both read the old version and both migrate, and switching a new file to WAL fails while another connection
+    # holds it. executescript commits any open transaction before it runs, so SQLite's own lock cannot span the
+    # version read and the migration; a file lock beside the database serializes the whole setup.
+    with open(target.with_name(target.name + ".migrate.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        conn.execute("PRAGMA journal_mode=WAL")
+        migrate(conn)
     return conn
 
 
