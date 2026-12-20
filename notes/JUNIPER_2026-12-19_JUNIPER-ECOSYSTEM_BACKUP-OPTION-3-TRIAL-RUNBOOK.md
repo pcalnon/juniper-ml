@@ -118,27 +118,38 @@ Each is the Overtoad's to accept or refuse (OI-T1, §10).
    restarts (§2.3). A reload also re-reads `duplicati.service`, and AC-1 judges its `NeedDaemonReload` (it read `FAIL
    NeedDaemonReload=yes` on 12-17 and `PASS ... NeedDaemonReload=no` on 12-18; read 2026-12-19), so the trial stays out of
    that check.
+     - Approved: Departure 1.
 2. **`IOSchedulingClass=idle`** instead of best-effort 7 [S:186-188], until step A lands (§2.2).
+     - Approved: Departure 2.
 3. **No `StateDirectory=` for the client**: its home is the bind, so that the Dropbox folder lands on `sda1` (T-8(a)'s first
    variant). The symlinked variant [S:436] runs only if the first is refused (§4).
+     - Undetermined: Departure 3 needs more discussion before it can be decided
 4. **`Restart=no`** instead of `on-failure`: a crash is a result, and a restart would hide it.
+     - Approved: Departure 4.
 5. **`SupplementaryGroups=dbxtrialgrp`** exists only for T-1's control (ii) [S:429]. The design's client has no
    supplementary group [S:68].
+     - Undetermined: Departure 5 needs more discusson about the client's lack of (or lack of the need for) suplementary groups.
 6. **The canary tree is built beside the Dropbox folder and moved in whole** (§5.1), so the client never sees a folder it
    cannot read yet.
+     - Approved: Departure 6.
 7. **T-3 and T-4's single deletion share one 24-hour watch** (§7), on different canaries. T-4's folder deletion waits for
    its end, since it removes T-3's canaries too (§8).
+     - Approved: Departure 7.
 8. **`runuser -u duplicati`** stands for the study's `sudo -u duplicati` [S:424], because the root shell never types `sudo`.
+     - Approved: Departure 8.
 9. **The client's status is read through the exporter** `[EX]`, every 10 minutes, rather than by a CLI command at each
    step [S:425]. The Overtoad still runs `dbx status` at the steps that name it.
+     - Approved: Departure 9.
 10. **The exporter sees the trial tree read-only** (`BindReadOnlyPaths=`, §4.2), as the study's G11 asks of the master
    [S:374]; the client's own bind stays writable. The exporter still reaches the client's socket: connecting needs
    write permission on the socket (unix(7)), which a read-only mount does not remove (inf. from the kernel: the permission check
    connect() makes, `inode_permission`, ignores the mount's read-only flag, and its superblock check exempts sockets). If the exporter's file reads
    `Dropbox isn't running!` while `[CK]` shows the client running, stop and report it.
+     - Approved: Departure 10.
 11. **T-3's second revisions** go to the 64 KiB canaries that write-grant syncs (C1, C3A, C3B, C4), not to CL (its
    600 MiB would be uploaded again), nor to C1R and C1G, which T-1 predicts unsyncable [S:41, S:429], nor to C2N, which T-2 has already used. If §5.2 found C1R
    `up to date`, add it to §7.1's loop [S:431].
+     - Approved: Departure 11.
 
 ## 3. Setup
 
@@ -412,12 +423,16 @@ The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull
 ### 10.2 Open items
 
 - **OI-T1**: §2.4's eleven departures from the study, for the Overtoad to accept or refuse.
+  - **T1 Response**: Answered in section 2.4.
+
 - **OI-T2**: when. §2.2 keeps the trials out of a backup run, but the 12-17 run was still running at 13 h, the 12-18
   check read `ALERT PAUSED_WITH_QUEUE`, and AC-5 read `FAIL` on 12-18, judging the 12-17 check (read 2026-12-19). The trial client adds idle-class I/O on `sda1` while AC-5 is
   re-earned. Run now, or after step A and AC-5's next PASS?
+  - **T2 Response**: Let's rerun now.
 
 - **OI-T3**: T-5 and T-6, which the study's bring-up outline also needs to pass [S:241], are not in this runbook. They
   need a fresh canary tree after §8, so they would follow in a second runbook, or be added here before the run.
+  - **T3 Response**: Let's add them to the existing runbook for now.
 
 ## 11. Teardown (after the Overtoad has read the results)
 
