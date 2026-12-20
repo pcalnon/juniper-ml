@@ -219,6 +219,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[recurrence]` admits juniper-recurrence-client 0.4.0: the pin is `juniper-recurrence-client>=0.3.0,<0.5.0`**, from
+  `<0.4.0`. 0.4.0 (cut 2026-12-20) adds `alignment` to `train` and `crossval`, which juniper-recurrence 0.9.0 accepts;
+  0.11.6's cap kept every `juniper-ml[recurrence]` and `[all]` install on 0.3.1. The floor stays at 0.3.0. The pin
+  reaches PyPI with the next juniper-ml release. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables
+  in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.127.
+
 - **Orchestrator: T1 also needs complexity at most 2** (the Overtoad's answer to question 8 of
   `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` §11), so concurrency
   work never reaches a local model by its low criticality alone. `conf/orchestrator/triage.yaml` gains
