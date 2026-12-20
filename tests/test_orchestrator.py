@@ -292,6 +292,20 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(db.tasks(conn, 1)[0]["title"], "first")
             conn.close()
 
+    def test_processes_that_open_an_unmigrated_database_together_migrate_it_once(self):
+        """The deploy starts the worker and the watchdog at once. Both saw version 3 and ran migration 4, and one died on "table queue already exists"."""
+        with tempfile.TemporaryDirectory() as d:
+            path, go = Path(d) / "s.db", Path(d) / "go"
+            code = f"import sys, time\nsys.path.insert(0, {str(REPO / 'util')!r})\nfrom orchestrator import db\nwhile not __import__('os').path.exists({str(go)!r}):\n    time.sleep(0.001)\ndb.connect({str(path)!r}).close()\n"
+            procs = [subprocess.Popen([sys.executable, "-c", code], stderr=subprocess.PIPE, text=True) for _ in range(8)]
+            time.sleep(1)  # every process is importing or polling before the start signal
+            go.touch()
+            errors = [p.communicate(timeout=60)[1] for p in procs]
+            self.assertEqual([p.returncode for p in procs], [0] * 8, "\n".join(e for e in errors if e))
+            conn = sqlite3.connect(path)
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], len(db.MIGRATIONS))
+            conn.close()
+
 
 class CliTests(unittest.TestCase):
     def setUp(self):
@@ -1482,7 +1496,7 @@ class WorkerTests(unittest.TestCase):
         def gone():  # exited, or a zombie awaiting its reaper
             try:
                 return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] == "Z"
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):  # reaped before the open, or between the open and the read
                 return True
 
         for _ in range(50):
