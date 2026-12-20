@@ -65,7 +65,7 @@ def local_tokens(conn) -> int:
     return total
 
 
-def inspect(conn, cfg: dict, worktrees: Path, state_dir: Path, up=ollama_up, gpu=None, disk=shutil.disk_usage) -> tuple[list[dict], dict]:
+def inspect(conn, cfg: dict, worktrees: Path, state_dir: Path, up=None, gpu=None, disk=shutil.disk_usage) -> tuple[list[dict], dict]:
     """One pass: (findings, metrics). Each finding is {check, severity, detail}; metrics map a name to labelled values."""
     spec, wspec = cfg["services"]["watchdog"], cfg["services"]["worker"]
     findings: list[dict] = []
@@ -86,7 +86,7 @@ def inspect(conn, cfg: dict, worktrees: Path, state_dir: Path, up=ollama_up, gpu
 
     queued = db.queue_rows(conn, "queued")
     local_waiting = [j for j in queued if j["kind"] in LOCAL_KINDS]
-    is_up = up()
+    is_up = (up or ollama_up)()
     if not is_up:
         find("ollama", "alert" if local_waiting else "warn", f"Ollama does not answer at {local_attempt.OLLAMA}" + (f"; {len(local_waiting)} local job(s) wait" if local_waiting else ""))
 
