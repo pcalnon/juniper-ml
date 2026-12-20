@@ -145,6 +145,11 @@ def results_root(repo: Path) -> Path:
     return sandbox.primary_checkout(repo) / "tmp" / "orchestrator"
 
 
+def memory_dir(primary: Path) -> Path:
+    """Claude Code's memory directory for a primary checkout, which the context pack draws entries from."""
+    return Path.home() / ".claude" / "projects" / str(primary).replace("/", "-") / "memory"
+
+
 def refuse_reason(triage: dict | None) -> str | None:
     if triage is None:
         return "the task has not been triaged"

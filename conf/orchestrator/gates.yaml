@@ -31,3 +31,8 @@ memory:
 cloud:                                # §11 question 4: kept as proposed until the budget (O9); launches past either cap are refused
   max_running_sessions: 1             # cloud sessions whose Claude Code process is alive
   max_t4_sessions_per_day: 2          # Fable sessions started per UTC day
+  # A launch inherits the operator's environment, and Claude Code prefers ANTHROPIC_API_KEY to the claude.ai login:
+  # on 2026-12-19 an exported key with no credit killed the first real launch at once (§9.3). It is dropped unless
+  # this is true.
+  keep_anthropic_api_key: false
+  launch_settle_seconds: 5            # a launched session whose process is gone this long after the launch is failed

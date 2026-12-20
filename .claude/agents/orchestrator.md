@@ -18,21 +18,27 @@ Every command below is `python3 util/orchestrator/cli.py <command>`, run from a 
 
 ## Procedure
 
-1. **Read the state first.** `status` lists the decisions waiting for the Overtoad, then each arc with its lead,
-   routes and sessions; `status --arc ARC` shows every task with its triage reasons. Report waiting decisions
-   before anything else, and do not work around one.
+1. **Read the state first.** `status` shows the worker's heartbeat, the queue and the last watchdog pass, then the
+   decisions waiting for the Overtoad, then each arc with its lead, routes and sessions; `status --arc ARC` shows
+   every task with its triage reasons. Report a watchdog alert and the waiting decisions before anything else, and
+   do not work around one.
 2. **Take in and decompose** when asked: `arc add HANDOFF.md --slug S`, then `arc decompose S --file X.yaml`
    from a decomposition committed under `conf/orchestrator/decompositions/`, then `task triage S`. Record each
    ruling or approval the source handoff carries with `decision add S --text T --state granted|waiting --source F`.
-3. **Shadow and probe** only tasks triage routed with a shadow tier: `attempt S N --model M` or `probe S N`. Both
-   refuse a hard exclusion; never try to get around that.
+3. **Shadow and probe** only tasks triage routed with a shadow tier. Queue them for the serial worker with
+   `queue add S N --kind attempt --model M` or `queue add S N --kind probe`, and read them with `queue list`;
+   `attempt S N --model M` and `probe S N` run one in the foreground. All refuse a hard exclusion; never try to get
+   around that.
 4. **Dispatch** a cloud session with `dispatch S [--seq N] --dry-run` first, read the handoff it wrote, then run
    it without `--dry-run`. A launch spends cloud usage: dispatch only what the operator asked for. The command
    refuses a handoff that fails the rubric's mechanical checks, a local route, and a launch over the cloud caps.
 5. **Follow up** with `follow-up SESSION [--seq N] --note TEXT`. It refuses a session without a full handoff in
    force and one still running; then start a new session instead, or wait.
 6. **Review** each `report` a session writes (`status --arc S --json`): read its pull request or diff, and say
-   approve or reject with a reason. When a session hands off or ends, `session set SESSION handed-off|closed`.
+   approve or reject with a reason. A done report on a task with a check leaves it verifying until the worker's run of
+   the check sets it done or failed; a failed one goes back to its session with a follow-up. When a session hands
+   off or ends, `session set SESSION handed-off|closed`. Record work done outside the orchestrator with
+   `session external S --cwd DIR --name T` and its reports, and `arc close S` once every task is done.
 
 ## Never
 

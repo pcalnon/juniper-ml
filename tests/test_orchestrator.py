@@ -25,7 +25,9 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import yaml
@@ -35,6 +37,7 @@ sys.path.insert(0, str(REPO / "util"))
 sys.path.insert(0, str(REPO / "tests"))
 from orchestrator import cli, cloud_dispatch, config, context_pack, db, gates, handoff, local_attempt, probe, sandbox  # noqa: E402
 from orchestrator import triage as tri  # noqa: E402
+from orchestrator import watchdog, worker  # noqa: E402
 from redacted_env import RedactedEnv  # noqa: E402
 
 ROW1_HANDOFF = REPO / "prompts" / "thread-handoff_automated-prompts" / "HANDOFF_2026-12-14_lmu-followups-residue-ml2967-ml2968-harcot36-landed-ml2763-next.md"
@@ -226,6 +229,12 @@ class ConfigTests(unittest.TestCase):
             ("gates.yaml", lambda d: d["certification"].update(min_gate_passes=11), "certification.min_gate_passes"),
             ("gates.yaml", lambda d: d["coverage"].update(changed_lines_floor_percent=0), "changed_lines_floor_percent"),
             ("gates.yaml", lambda d: d["cloud"].update(max_running_sessions=0), "cloud.max_running_sessions"),
+            ("gates.yaml", lambda d: d["cloud"].update(keep_anthropic_api_key="no"), "cloud.keep_anthropic_api_key"),
+            ("gates.yaml", lambda d: d["cloud"].update(launch_settle_seconds=-1), "cloud.launch_settle_seconds"),
+            ("services.yaml", lambda d: d["worker"].pop("max_leases"), "services.yaml: worker"),
+            ("services.yaml", lambda d: d["worker"].update(lease_seconds=59), "worker.lease_seconds"),
+            ("services.yaml", lambda d: d["watchdog"].update(heartbeat_stale_seconds=30), "watchdog.heartbeat_stale_seconds"),
+            ("services.yaml", lambda d: d["watchdog"].update(min_free_disk_gib=0), "watchdog.min_free_disk_gib"),
         ]
         for name, change, key in cases:
             with self.subTest(key=key):
@@ -322,6 +331,25 @@ class CliTests(unittest.TestCase):
         shadowed = [t["title"] for t in arc["tasks"] if t["triage"]["shadow_tier"]]
         self.assertEqual(shadowed, ["Document the teardown change"])
         self.assertTrue(all(t["triage"]["hard_exclusions"] for t in arc["tasks"] if t["title"] != "Document the teardown change"))
+
+    def test_a_source_handoff_outside_the_checkout_is_stored_absolute(self):
+        """2026-12-20: a handoff under the primary checkout's tmp/, taken in by a relative path, was resolved
+        against the dispatching worktree, and the session was told its source was missing."""
+        rel = ROW1_HANDOFF.relative_to(REPO)
+        outside = self.dir / "HANDOFF_x.md"
+        outside.write_text("# X\n\nbody\n")
+        cwd = os.getcwd()
+        try:
+            os.chdir(REPO)
+            self.assertEqual(self.run_cli("arc", "add", str(rel), "--slug", "in-repo")[0], 0)
+            os.chdir(self.dir)
+            self.assertEqual(self.run_cli("arc", "add", outside.name, "--slug", "outside")[0], 0)
+        finally:
+            os.chdir(cwd)
+        conn = sqlite3.connect(self.db)
+        self.addCleanup(conn.close)
+        paths = dict(conn.execute("SELECT slug, source_path FROM arcs").fetchall())
+        self.assertEqual(paths, {"in-repo": str(rel), "outside": str(outside.resolve())})
 
     def test_triage_runs_once_per_task_unless_all_is_asked(self):
         self.take_in_row1()
@@ -972,7 +1000,8 @@ class AttemptAndProbeTests(unittest.TestCase):
 # Phase O3: handoffs, cloud dispatch and follow-ups, reports and decisions, the persona.
 # ---------------------------------------------------------------------------------------------------------------------
 
-STUB_CLAUDE = "#!{python}\nimport json, os, sys\nwith open(os.environ['STUB_CLAUDE_LOG'], 'a') as f:\n    f.write(json.dumps({{'argv': sys.argv[1:], 'cwd': os.getcwd()}}) + '\\n')\n"
+# It prints STUB_CLAUDE_SAY to the launcher's log first, flushed, so a test that saw its call also sees what it said.
+STUB_CLAUDE = "#!{python}\nimport json, os, sys\nprint(os.environ.get('STUB_CLAUDE_SAY', ''), flush=True)\nwith open(os.environ['STUB_CLAUDE_LOG'], 'a') as f:\n    f.write(json.dumps({{'argv': sys.argv[1:], 'cwd': os.getcwd(), 'api_key': os.environ.get('ANTHROPIC_API_KEY')}}) + '\\n')\n"
 
 
 class DispatchTests(unittest.TestCase):
@@ -1008,7 +1037,8 @@ class DispatchTests(unittest.TestCase):
         (bindir / "claude").write_text(STUB_CLAUDE.format(python=sys.executable))
         (bindir / "claude").chmod(0o755)
         self.log = self.root / "claude.jsonl"
-        self.kw = {"worktrees": self.root / "worktrees", "results": self.root / "results", "env": {"PATH": f"{bindir}:{os.environ['PATH']}", "STUB_CLAUDE_LOG": str(self.log)}, "running": lambda _: False}
+        # The stub exits at once; `alive` says whether the launch check (cloud.launch_settle_seconds) sees it running.
+        self.kw = {"worktrees": self.root / "worktrees", "results": self.root / "results", "env": {"PATH": f"{bindir}:{os.environ['PATH']}", "STUB_CLAUDE_LOG": str(self.log)}, "running": lambda _: False, "alive": lambda _: True, "sleep": lambda _: None}
 
     def dispatch(self, task=None, **kw):
         return cloud_dispatch.dispatch(self.conn, CFG, self.arc, task, self.repo, self.juniper, **{"base": self.base, **self.kw, **kw})
@@ -1088,7 +1118,7 @@ class DispatchTests(unittest.TestCase):
 
         db.add_report(self.conn, session, self.docs["id"], "done", {"note": "added the entry"})
         db.decide(self.conn, 2, "granted")
-        f = cloud_dispatch.follow_up(self.conn, session, self.design, "Take task 2 next.", **{k: self.kw[k] for k in ("env", "running")})
+        f = cloud_dispatch.follow_up(self.conn, session, self.design, "Take task 2 next.", **{k: self.kw[k] for k in ("env", "running", "alive", "sleep")})
         self.assertEqual(f["state"], "sent", f.get("output"))
         second = self.calls(2)[1]
         self.assertEqual(Path(second["cwd"]).resolve(), cwd.resolve())
@@ -1131,6 +1161,83 @@ class DispatchTests(unittest.TestCase):
         self.assertFalse(any((self.root / "worktrees").glob("*orch-a-t2*")))  # refused before any worktree
         self.assertEqual(len(self.calls(1)), 1)  # only the first launch reached claude
 
+    def test_a_launch_whose_claude_dies_is_failed_from_its_log_and_the_api_key_stays_out(self):
+        """2026-12-19: an exported ANTHROPIC_API_KEY with no credit killed the first real launch at once, and
+        dispatch recorded it sent, because the launcher's exit only says it started claude under nohup."""
+        env = {**self.kw["env"], "STUB_CLAUDE_SAY": "Credit balance is too low"}
+        with unittest.mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-test"}):
+            r = self.dispatch(self.docs, env=env, alive=lambda _: False, sleep=lambda _: self.calls(1))
+            self.assertEqual(r["state"], "failed")
+            self.assertIn("Credit balance is too low", r["output"])
+            self.assertEqual(db.get_session(self.conn, r["session_id"])["state"], "failed")
+            self.assertEqual([m["state"] for m in db.messages(self.conn, r["session_id"])], ["failed"])
+            self.assertIsNone(self.calls(1)[0]["api_key"])
+            # gates.yaml's cloud.keep_anthropic_api_key passes it on; a live claude is sent
+            cfg = copy.deepcopy(CFG)
+            cfg["gates"]["cloud"]["keep_anthropic_api_key"] = True
+            r = cloud_dispatch.dispatch(self.conn, cfg, self.arc, self.design, self.repo, self.juniper, **{"base": self.base, **self.kw})
+        self.assertEqual(r["state"], "sent", r.get("output"))
+        self.assertEqual(self.calls(2)[1]["api_key"], "sk-test")
+
+    def test_a_full_handoff_quotes_every_finished_task_it_follows(self):
+        """Task 4 follows task 3, which follows 1 and 2: the handoff quotes the notes of 1, 2 and 3, not of 5."""
+        arc_id = self.arc["id"]
+        third = db.add_task(self.conn, arc_id, "Wire it in", "x", files=["notes.md"], depends_on=[1, 2])
+        fourth = db.add_task(self.conn, arc_id, "Document the wiring", "x", files=["notes.md"], category="docs", depends_on=[3])
+        fifth = db.add_task(self.conn, arc_id, "Unrelated", "x", files=["notes.md"])
+        for task_id in (third, fourth, fifth):
+            db.record_triage(self.conn, task_id, tri.triage(db.task_input(self.conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()), CFG))
+        r = self.dispatch(self.design, dry_run=True)
+        session = db.get_session(self.conn, r["session_id"])
+        for task_id, note in ((self.docs["id"], "added the entry in `util/nowhere.py`"), (self.design["id"], "settled it"), (third, "wired in 0605ea37"), (fifth, "not quoted")):
+            db.add_report(self.conn, session, task_id, "done", {"note": note})
+        db.add_report(self.conn, session, self.docs["id"], "progress", {})  # a later report without a note
+        r = self.dispatch(db.tasks(self.conn, arc_id)[3], dry_run=True)
+        text = Path(r["handoff"]).read_text()
+        self.assertEqual(handoff.check(text, self.repo, self.base, r["cwd"]), [])  # a quoted path is not asserted
+        self.assertIn(f'- Task 1 (Document the new entry): session {session["id"]} noted "added the entry in \'util/nowhere.py\'"', text)
+        self.assertIn("- Task 2 (Settle the design of the new page): session", text)
+        self.assertIn('noted "wired in 0605ea37"', text)
+        self.assertNotIn("not quoted", text)
+
+    def test_a_closed_arc_a_verifying_task_and_an_external_session_are_refused(self):
+        with self.conn:
+            self.conn.execute("UPDATE tasks SET state = 'verifying' WHERE id = ?", (self.docs["id"],))
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "task 1 is verifying"):
+            self.dispatch(db.tasks(self.conn, self.arc["id"])[0], dry_run=True)
+        sid = db.add_session(self.conn, arc_id=self.arc["id"], task_id=None, tier="external", model="a thread", effort=None, claude_session_id="external-x", repo=str(self.repo), cwd=str(self.repo), branch=None, base_sha=self.base, skip_permissions=0, state="active", results_dir=str(self.root / "ext"), kind="external")
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "is external"):
+            cloud_dispatch.follow_up(self.conn, db.get_session(self.conn, sid), None, running=lambda _: False)
+        with self.conn:
+            self.conn.execute("UPDATE arcs SET state = 'closed' WHERE id = ?", (self.arc["id"],))
+        with self.assertRaisesRegex(cloud_dispatch.DispatchError, "arc a is closed"):
+            cloud_dispatch.dispatch(self.conn, CFG, db.get_arc(self.conn, "a"), self.design, self.repo, self.juniper, **{"base": self.base, **self.kw, "dry_run": True})
+
+    def test_is_running_matches_a_session_flag_not_any_mention_of_the_id(self):
+        sid = "6cb0dd35-8e84-4c63-a648-4df7f74555b4"
+        code = "import time; time.sleep(30)"
+        mention = subprocess.Popen([sys.executable, "-c", code, f"tmp/orchestrator/sessions/{sid}/followup-1.md"])
+        self.addCleanup(mention.wait)
+        self.addCleanup(mention.kill)
+        for _ in range(50):  # until it has exec'd, its argv is this process's
+            if sid.encode() in Path(f"/proc/{mention.pid}/cmdline").read_bytes():
+                break
+            subprocess.run(["sleep", "0.05"])
+        self.assertIn(sid.encode(), Path(f"/proc/{mention.pid}/cmdline").read_bytes())
+        self.assertFalse(cloud_dispatch.is_running(sid))  # a shell naming the session's log path (2026-12-20)
+        for flag in ("--session-id", "--resume"):
+            with self.subTest(flag=flag):
+                proc = subprocess.Popen([sys.executable, "-c", code, flag, sid])
+                try:
+                    for _ in range(50):  # the child's argv appears once it has exec'd
+                        if cloud_dispatch.is_running(sid):
+                            break
+                        subprocess.run(["sleep", "0.05"])
+                    self.assertTrue(cloud_dispatch.is_running(sid))
+                finally:
+                    proc.kill()
+                    proc.wait()
+
     def test_row1s_real_handoff_passes_the_rubric_checks(self):
         conn = db.connect(self.root / "row1.db")
         self.addCleanup(conn.close)
@@ -1172,6 +1279,307 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             db.add_arc(self.conn, "x;$(id)", "t", "d")  # a slug becomes a branch, a directory and a shell word
         self.assertEqual(run("report", "99", "--seq", "1", "--state", "done", "--note", "x")[0], 2)
+
+
+GPU_FREE = {"ok": True, "free_mib": 8000, "available_mib": 8000, "loaded": None}
+GPU_BUSY = {"ok": False, "free_mib": 900, "available_mib": 900, "loaded": None}
+
+
+def quiet(*_):
+    pass
+
+
+class QueueTests(unittest.TestCase):
+    """The queue of §7.4: one holder per lease, renewal and finishing by that holder only, expiry back to the queue."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.conn = db.connect(Path(tmp.name) / "s.db")
+        self.addCleanup(self.conn.close)
+        arc = db.add_arc(self.conn, "a", "A", "text")
+        self.task = db.add_task(self.conn, arc, "t")
+
+    def test_a_lease_has_one_holder_who_alone_renews_or_finishes_it(self):
+        first = db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m1")
+        second = db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m1")
+        self.assertEqual(db.lease(self.conn, "A", 300)["id"], first)
+        self.assertEqual(db.lease(self.conn, "B", 300)["id"], second)
+        self.assertIsNone(db.lease(self.conn, "C", 300))
+        self.assertFalse(db.renew(self.conn, first, "B", 300))
+        self.assertTrue(db.renew(self.conn, first, "A", 300))
+        self.assertFalse(db.finish_job(self.conn, first, "B", "done", {}))
+        self.assertTrue(db.finish_job(self.conn, first, "A", "done", {"ok": 1}))
+        self.assertFalse(db.renew(self.conn, first, "A", 300))  # a finished job holds no lease
+        self.assertEqual([j["state"] for j in db.queue_rows(self.conn)], ["done", "leased"])
+
+    def test_verify_first_then_the_loaded_model_and_only_verify_while_the_gpu_is_busy(self):
+        m1 = db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m1")
+        m2 = db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m2")
+        self.assertIsNone(db.lease(self.conn, "A", 300, local_ok=False))
+        check = db.enqueue(self.conn, self.task, "verify", "/r", "sha")
+        self.assertEqual(db.lease(self.conn, "A", 300, local_ok=False)["id"], check)
+        self.assertEqual(db.lease(self.conn, "A", 300, prefer_model="m2")["id"], m2)
+        self.assertEqual(db.lease(self.conn, "A", 300, prefer_model="m2")["id"], m1)
+
+    def test_an_expired_lease_returns_to_the_queue_until_max_leases_then_fails(self):
+        job = db.enqueue(self.conn, self.task, "probe", "/r", "sha")
+        db.lease(self.conn, "A", -5)
+        self.assertEqual(db.expire_leases(self.conn, 2), [{"job": job, "worker": "A", "state": "queued"}])
+        db.lease(self.conn, "B", 300)
+        self.assertTrue(db.release_job(self.conn, job, "B"))  # a clean stop does not count toward the limit
+        db.lease(self.conn, "B", -5)
+        self.assertEqual(db.expire_leases(self.conn, 2), [{"job": job, "worker": "B", "state": "failed"}])
+        row = db.queue_rows(self.conn)[0]
+        self.assertEqual((row["state"], row["leases"]), ("failed", 2))
+        self.assertIn("expired 2 time(s)", row["result"])
+        self.assertEqual(db.expire_leases(self.conn, 2), [])
+
+    def test_version_3_rows_survive_migration_4_as_cloud_sessions(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.db"
+            conn = sqlite3.connect(path)
+            for script in db.MIGRATIONS[:3]:
+                conn.executescript(script)
+            conn.execute("PRAGMA user_version = 3")
+            conn.execute("INSERT INTO arcs (slug, title, description, created_at) VALUES ('a', 'A', 'text', '2026-12-18T00:00:00Z')")
+            conn.execute("INSERT INTO sessions (arc_id, tier, model, claude_session_id, repo, cwd, base_sha, state, results_dir, created_at) VALUES (1, 'T2', 'opus', 'u', '/r', '/r', 'sha', 'closed', '/x', '2026-12-19T00:00:00Z')")
+            conn.commit()
+            conn.close()
+            conn = db.connect(path)
+            self.addCleanup(conn.close)
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 4)
+            self.assertEqual((db.get_session(conn, 1)["kind"], db.get_session(conn, 1)["state"]), ("cloud", "closed"))
+            self.assertEqual(db.queue_rows(conn), [])
+
+
+class WorkerTests(unittest.TestCase):
+    """The serial worker: a session's `done` waits for the worker's run of the task's check (phase O4)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo, self.base = make_repo(self.root)
+        self.dbpath = str(self.root / "s.db")
+        self.conn = db.connect(self.dbpath)
+        self.addCleanup(self.conn.close)
+        arc = db.add_arc(self.conn, "a", "A", "text")
+        db.add_task(self.conn, arc, "Fix it", check_cmd="grep -q fixed notes.md")
+        db.add_task(self.conn, arc, "Judged later", judged_by=3)
+        db.add_task(self.conn, arc, "The judge", check_cmd='test -f "$PWD/marker"')
+        db.add_task(self.conn, arc, "Unchecked")
+        code, out = self.cli("session", "external", "a", "--cwd", str(self.repo), "--name", "the ml#2763 thread")
+        self.assertEqual(code, 0, out)
+        self.sid = db.sessions(self.conn)[-1]["id"]
+
+    def cli(self, *argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = cli.main(["--db", self.dbpath, *argv])
+        return code, out.getvalue()
+
+    def state(self, seq):
+        return self.conn.execute("SELECT state FROM tasks WHERE seq = ?", (seq,)).fetchone()[0]
+
+    def drain(self, **kw):
+        return worker.serve(self.conn, CFG, "w", drain=True, gpu=lambda: GPU_FREE, log=quiet, **kw)
+
+    def test_a_done_report_on_a_checked_task_waits_for_the_workers_run_of_the_check(self):
+        session = db.get_session(self.conn, self.sid)
+        self.assertEqual((session["kind"], session["state"], session["base_sha"]), ("external", "active", self.base))
+        code, out = self.cli("report", str(self.sid), "--seq", "1", "--state", "done", "--note", "fixed it")
+        self.assertEqual(code, 0, out)
+        self.assertIn("verifying", out)
+        self.assertEqual(self.state(1), "verifying")
+        self.assertEqual(self.drain(), 1)
+        self.assertEqual(self.state(1), "failed")  # the check does not pass on what the session left
+        verify = self.conn.execute("SELECT * FROM attempts WHERE kind = 'verify'").fetchone()
+        self.assertEqual((verify["passed"], verify["session_id"], verify["base_sha"]), (0, self.sid, self.base))
+        self.assertIn("exit 1", json.loads(verify["result"])["note"])
+        self.assertTrue(Path(json.loads(verify["result"])["log"]).is_file())
+
+        (self.repo / "notes.md").write_text("fixed\n")
+        self.cli("report", str(self.sid), "--seq", "1", "--state", "done", "--note", "fixed it, really")
+        self.drain()
+        self.assertEqual(self.state(1), "done")
+        self.assertIn("with uncommitted changes", json.loads(self.conn.execute("SELECT result FROM attempts WHERE kind = 'verify' ORDER BY id DESC").fetchone()[0])["note"])
+
+    def test_judged_by_runs_the_judges_check_and_an_unchecked_done_stands(self):
+        self.cli("report", str(self.sid), "--seq", "4", "--state", "done", "--note", "nothing to check")
+        self.assertEqual(self.state(4), "done")
+        self.assertEqual(db.queue_rows(self.conn), [])
+        (self.repo / "marker").write_text("")
+        self.cli("report", str(self.sid), "--seq", "2", "--state", "done", "--note", "judged by 3")
+        self.assertEqual(self.state(2), "verifying")
+        self.drain()
+        self.assertEqual(self.state(2), "done")
+        self.assertIn("task 3's check", self.conn.execute("SELECT result FROM attempts WHERE kind = 'verify'").fetchone()[0])
+
+    def test_a_raising_job_fails_alone_and_a_stop_puts_its_job_back_uncounted(self):
+        task = db.tasks(self.conn, 1)[3]["id"]
+        first = db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
+        db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
+
+        def run(conn, cfg, job):
+            if job["id"] == first:
+                raise RuntimeError("boom")
+            return "done", {"ok": True}
+
+        self.assertEqual(self.drain(run=run), 2)
+        self.assertEqual([(j["state"], json.loads(j["result"])) for j in db.queue_rows(self.conn)], [("failed", {"error": "RuntimeError: boom"}), ("done", {"ok": True})])
+
+        third = db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
+
+        def stopped(conn, cfg, job):
+            raise SystemExit(143)
+
+        with self.assertRaises(SystemExit):
+            self.drain(run=stopped)
+        row = db.queue_rows(self.conn)[-1]
+        self.assertEqual((row["id"], row["state"], row["leases"], row["leased_by"]), (third, "queued", 0, None))
+
+    def test_a_worker_that_lost_its_lease_records_nothing(self):
+        task = db.tasks(self.conn, 1)[3]["id"]
+        job = db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
+
+        def taken(conn, cfg, j):  # the watchdog expired the lease and another worker leased it meanwhile
+            with conn:
+                conn.execute("UPDATE queue SET leased_by = 'other' WHERE id = ?", (j["id"],))
+            return "done", {"mine": True}
+
+        self.drain(run=taken)
+        row = db.queue_rows(self.conn)[0]
+        self.assertEqual((row["id"], row["state"], row["leased_by"], row["result"]), (job, "leased", "other", None))
+
+    def test_a_busy_gpu_holds_local_jobs_but_not_checks(self):
+        task = db.tasks(self.conn, 1)[3]["id"]
+        db.enqueue(self.conn, task, "attempt", str(self.repo), self.base, "m")
+        (self.repo / "notes.md").write_text("fixed\n")
+        self.cli("report", str(self.sid), "--seq", "1", "--state", "done", "--note", "x")
+        ran = worker.serve(self.conn, CFG, "w", drain=True, gpu=lambda: GPU_BUSY, log=quiet)
+        self.assertEqual(ran, 1)
+        self.assertEqual([(j["kind"], j["state"]) for j in db.queue_rows(self.conn)], [("attempt", "queued"), ("verify", "done")])
+        beat = db.workers(self.conn)[0]
+        self.assertEqual((beat["name"], beat["state"]), ("w", "waiting-gpu"))
+        self.assertIn("900 MiB available", beat["detail"])
+        # what Ollama already holds counts as available: its model is the one the job will use
+        loaded = [{"name": "m", "size_vram": 3000 * 1024 * 1024}]
+        self.assertTrue(worker.gpu_state(5500, free_vram=lambda: 3000, loaded=lambda: loaded)["ok"])
+        self.assertFalse(worker.gpu_state(5500, free_vram=lambda: 3000, loaded=lambda: [])["ok"])
+        self.assertTrue(worker.gpu_state(5500, free_vram=lambda: None, loaded=lambda: None)["ok"])  # no nvidia-smi
+
+    def test_a_check_past_its_timeout_dies_with_its_whole_process_group_and_sees_no_api_key(self):
+        pidfile = self.root / "bg.pid"
+        started = time.monotonic()
+        code, out = worker.run_check(self.root, f"sleep 60 & echo $! > {pidfile}; wait", 1)
+        # Killing only the shell leaves the sleep holding the output pipe, and the worker waits out its 60 s.
+        self.assertLess(time.monotonic() - started, 15)
+        self.assertEqual(code, 124)
+        self.assertIn("timed out after 1s", out)
+        pid = int(pidfile.read_text())
+
+        def gone():  # exited, or a zombie awaiting its reaper
+            try:
+                return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] == "Z"
+            except FileNotFoundError:
+                return True
+
+        for _ in range(50):
+            if gone():
+                break
+            subprocess.run(["sleep", "0.05"])
+        self.assertTrue(gone())  # the background sleep, not only the shell that started it
+        with unittest.mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-test"}):
+            self.assertEqual(worker.run_check(self.root, 'test -z "$ANTHROPIC_API_KEY"', 10)[0], 0)
+
+    def test_external_sessions_arc_close_and_queue_add_through_the_cli(self):
+        self.assertEqual(self.cli("arc", "close", "a"), (2, "juniper-orch: arc a has tasks not done: #1 new, #2 new, #3 new, #4 new\n"))
+        with self.conn:
+            self.conn.execute("UPDATE tasks SET state = 'done'")
+        self.assertEqual(self.cli("arc", "close", "a")[0], 0)
+        self.assertEqual(db.get_arc(self.conn, "a")["state"], "closed")
+        code, out = self.cli("queue", "add", "a", "4", "--kind", "attempt", "--model", "m")
+        self.assertEqual(code, 2)
+        self.assertIn("refused: the task has not been triaged", out)
+        with unittest.mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.root.parent)}):  # TMPDIR may sit in a checkout
+            code, out = self.cli("session", "external", "a", "--cwd", str(self.root), "--name", "x")
+        self.assertEqual(code, 2)
+        self.assertIn("is not a git checkout", out)
+
+
+class WatchdogTests(unittest.TestCase):
+    """One watchdog pass (§7.5): each check fires on its own fault, a healthy state has no finding."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.worktrees = self.root / "worktrees"
+        self.worktrees.mkdir()
+        self.conn = db.connect(self.root / "s.db")
+        self.addCleanup(self.conn.close)
+        arc = db.add_arc(self.conn, "a", "A", "text")
+        self.task = db.add_task(self.conn, arc, "t")
+        self.probes = {"up": lambda: True, "gpu": lambda: GPU_FREE, "disk": lambda p: shutil._ntuple_diskusage(100 * 1024**3, 0, 100 * 1024**3)}
+
+    def inspect(self, **probes):
+        return watchdog.inspect(self.conn, CFG, self.worktrees, self.root, **{**self.probes, **probes})
+
+    def test_a_healthy_state_has_no_finding_and_each_fault_its_own(self):
+        db.heartbeat(self.conn, "w", 1, "idle")
+        findings, metrics = self.inspect()
+        self.assertEqual(findings, [])
+        self.assertEqual(metrics["ollama_up"], [({}, 1)])
+
+        old = "2026-01-01T00:00:00Z"
+        with self.conn:
+            self.conn.execute("UPDATE workers SET heartbeat_at = ?", (old,))
+            self.conn.execute("INSERT INTO attempts (task_id, kind, model, base_sha, created_at) VALUES (?, 'shadow', 'm', 'sha', ?)", (self.task, old))
+            self.conn.execute("UPDATE tasks SET state = 'verifying' WHERE id = ?", (self.task,))
+        db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m")
+        stale = self.worktrees / f"{sandbox.PREFIX}proj--t1--20260101-000000"
+        stale.mkdir()
+        os.utime(stale, (0, 0))
+        (self.worktrees / f"{sandbox.PREFIX}proj--t2--fresh").mkdir()
+        findings, metrics = self.inspect(up=lambda: False, disk=lambda p: shutil._ntuple_diskusage(100 * 1024**3, 99 * 1024**3, 1024**3))
+        got = {(f["check"], f["severity"]) for f in findings}
+        self.assertEqual(got, {("worker", "alert"), ("ollama", "alert"), ("attempts", "alert"), ("verifying", "alert"), ("sandboxes", "alert"), ("disk", "alert")})
+        self.assertEqual(sum(1 for f in findings if f["check"] == "sandboxes"), 1)  # the fresh one is not orphaned
+        self.assertEqual({lab["stale"]: n for lab, n in metrics["sandboxes"]}, {"false": 1, "true": 1})
+
+    def test_expired_leases_are_returned_and_a_gpu_wait_is_reported(self):
+        db.heartbeat(self.conn, "w", 1, "waiting-gpu", "900 MiB available, 5500 needed")
+        job = db.enqueue(self.conn, self.task, "attempt", "/r", "sha", "m")
+        with self.conn:
+            self.conn.execute("UPDATE queue SET created_at = '2026-01-01T00:00:00Z' WHERE id = ?", (job,))
+        db.enqueue(self.conn, self.task, "verify", "/r", "sha")
+        db.lease(self.conn, "w", -5, local_ok=False)
+        findings, _ = self.inspect()
+        self.assertEqual([(f["check"], f["severity"]) for f in findings], [("leases", "warn"), ("gpu", "warn")])
+        self.assertEqual([j["state"] for j in db.queue_rows(self.conn)], ["queued", "queued"])
+
+    def test_the_cli_records_the_pass_writes_the_textfile_and_exits_1_on_an_alert(self):
+        try:
+            import prometheus_client  # noqa: F401
+        except ImportError:
+            self.skipTest("prometheus_client is not installed")
+        textfile = self.root / "metrics" / "juniper_orch.prom"
+        db.enqueue(self.conn, self.task, "verify", "/r", "sha")
+        out = io.StringIO()
+        with unittest.mock.patch.object(watchdog, "ollama_up", lambda: True), unittest.mock.patch.object(watchdog.worker, "gpu_state", lambda _: GPU_FREE), contextlib.redirect_stdout(out):
+            code = cli.main(["--db", str(self.root / "s.db"), "watchdog", "--worktrees", str(self.worktrees), "--textfile", str(textfile)])
+        self.assertEqual(code, 1)  # no worker has run: an alert
+        self.assertIn("alert worker: no worker has ever run", out.getvalue())
+        text = textfile.read_text()
+        self.assertIn('juniper_orch_queue_jobs{kind="verify",state="queued"} 1.0', text)
+        self.assertIn("juniper_orch_ollama_up 1.0", text)
+        self.assertIn('juniper_orch_watchdog_findings{severity="alert"} 1.0', text)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--db", str(self.root / "s.db"), "status"])
+        self.assertIn("queue: queued 1", out.getvalue())
+        self.assertIn("1 alert(s)\n  alert worker: no worker has ever run", out.getvalue())
 
 
 class PersonaTests(unittest.TestCase):
