@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.130
+**Version:** 0.6.131
 **Status:** Active
 **Last Updated:** 2026-12-21
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -10372,7 +10372,7 @@ Source: `workers/coordinator.py` (`submit_tasks`, `get_next_assignment`, `submit
 
 #### `/ws/workers` contracts
 
-The handshake runs **Origin → auth → per-source rate limit → accept → registration → message loop**, so four of the five close codes fire *before* `accept()`:
+The handshake runs **Origin → auth → per-source rate limit → pool check → admission → accept → registration → message loop**, so four of the five close codes fire *before* `accept()`:
 
 | Order | Condition | Close | Reason string |
 |-------|-----------|-------|---------------|
@@ -10380,6 +10380,7 @@ The handshake runs **Origin → auth → per-source rate limit → accept → re
 | 2 | `ws_authenticate` fails (bad or missing `X-API-Key` while `app.state.api_key_auth` is enabled) | **4001** | `Authentication required` |
 | 3 | Optional `worker_rate_limiter` denies the source IP | **4029** | `Rate limited`. [The worker connection bucket](#the-worker-connection-bucket-refills-only-up-to-its-burst) |
 | 4 | `worker_coordinator` or `worker_registry` missing | **4004** | `Worker system not initialized` — the pool never came up; not a client fault |
+| 4a | The optional `admission` hook refuses (`attach_worker_pool(admission=...)`) | the hook's own | The hook closes the socket itself; juniper-cascor's manager closes **1013**. Without a hook every connection is admitted |
 | 5 | *(after accept)* registration shape invalid | **4008** | `Invalid registration` |
 
 - **Auth fail-closed.** The socket is never accepted on an auth failure — the close happens before `accept()`, so a client that sees a connection "open" has already passed auth.
@@ -10390,10 +10391,13 @@ The handshake runs **Origin → auth → per-source rate limit → accept → re
 - **A missing queue id is not put back.** A head id that is not in `_pending_tasks` is popped and dropped with a WARNING, and `get_next_assignment` tries the next id, so the task behind it is assigned in the same call when the registry takes it. [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped).
 - **A message that is not a JSON object is answered and the session goes on.** A list, a scalar or `null` in the message loop gets `error` `Message must be a JSON object`, and the next frame is read, as juniper-cascor does. In 0.7.2 and earlier, `msg.get` raised `AttributeError`, the session ended, and the stream's `finally` requeued the worker's tasks and deregistered it.
 - **A failed `task_assign` send is rolled back at once.** When `send_json` or `send_bytes` raises in `_try_dispatch_task`, `WorkerCoordinator.requeue_after_dispatch_failure(worker_id, task_id)` requeues the task at the tail and frees the worker when its registry slot still holds that task, and the session goes on; a dead socket ends it on the next receive. A task that is gone, finished or no longer assigned to that worker is left alone. In 0.7.2 and earlier the exception ended the session, as above.
+- **Admission is reserved before `accept` and released once.** With `attach_worker_pool(admission=...)`, an object with `async admit(websocket) -> bool` and `async release(websocket)`, the handler calls `admit` after the pool check; a refusal ends the handler with the socket never accepted and nothing released. After an admit, `release` runs exactly once when the session ends, on every path, an exception in `accept` included. This is the hook juniper-cascor's worker-connection cap (SEC-F19 D4) needs (stage 2 of the worker-pool migration, row 14; unreleased, first in juniper-service-core 0.8.0).
+- **The connection bucket is a setting.** `attach_worker_pool(endpoint=...)` names the bucket the `ws_manager` counts a worker socket under and the `channel` of the `connection_established` frame. The default stays `"worker"` (`WORKER_WS_ENDPOINT`); juniper-cascor's is `"workers"`, which its dashboards read (row 19). An empty name raises `ValueError`.
+- **Each collected result can carry its round.** `WorkerCoordinator.collect_round_results(timeout)` waits as `collect_results` does and returns `RoundResult(round_id, task_id, result)` for each accepted result, where `round_id` is the round of the task the coordinator dispatched, recorded server-side, never the round a worker echoes. `collect_results` returns the same results without them (row 3).
 - **A session's end requeues and deregisters in one hold of the lock.** The stream's `finally` calls `WorkerCoordinator.handle_worker_disconnect(worker_id)`, which requeues every unfinished task the coordinator assigned to the worker and deregisters it before the coordinator lock is released, then drops its send callback, so a dispatch beside it cannot land a task between the two (stage 2, row 8). In 0.7.2 and earlier the deregister ran after the lock was released.
 - **A session's end drops the worker's anomaly history.** The stream's `finally` calls the coordinator's anomaly detector's `clear_worker(worker_id)` when the detector has one, so the history cannot grow across churn and a recycled id starts clean. [Worker Result Anomaly Detector](#worker-result-anomaly-detector).
 - **That release shares the coordinator lock.** The holders are named, the round's maps are dropped, and `complete_task(..., success=False)` returns before the same `with self._lock` ends. After the maps are gone the timeout sweep cannot free the worker, and `get_next_assignment` refuses one that is still busy.
-- **Binary frame cap.** Attachments over `_MAX_BINARY_SIZE` (100 MiB) get `Binary frame too large` before `submit_result`. A frame of exactly that many bytes passes the per-frame check; the result is submitted only if all its attachments together stay within 100 MiB. Stock uvicorn closes the connection with **1009** earlier, at `ws_max_size` (default 16 MiB). See [A WebSocket text frame that fills 65536 characters is delivered](#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
+- **Binary frame cap.** Attachments over `_MAX_BINARY_SIZE` (100 MiB) get `Binary frame too large` before `submit_result`. A frame of exactly that many bytes passes the per-frame check; the result is submitted only if all its attachments together stay within the total budget: `attach_worker_pool(max_total_binary_size=...)`, a positive int, when the service sets one (row 12; anything else raises `ValueError`), else `_MAX_TOTAL_BINARY_SIZE` (100 MiB). Stock uvicorn closes the connection with **1009** earlier, at `ws_max_size` (default 16 MiB). See [A WebSocket text frame that fills 65536 characters is delivered](#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 - **Unknown lifecycle frames.** `build_frame_sink` maps unknown or missing frame types onto the generic `event` envelope rather than dropping or raising.
 
 Control receives rejects malformed/non-object JSON with close **1003** rather than an `AttributeError`.
@@ -10774,6 +10778,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.128 | 2026-12-20 | The fork-drift gate after stage 1 of the cascor worker-pool migration (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`): the reassignment sweep's two guards hold in both pools, so the worker-pool bullet counts 15 rows at 33 sites, nine guards in both pools and three pairs, the gate 24 guards at 65 sites, and three `KNOWN_GAP` rows; "a wrong-worker reject frees nothing" holds in both pools (juniper-cascor#793). |
 | 0.6.129 | 2026-12-21 | Stage 2 of the cascor worker-pool migration, its first part (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 9, 10, 11 and 20; unreleased, first in juniper-service-core 0.8.0): [`/ws/workers` contracts](#wsworkers-contracts) gains a non-object message answered without ending the session, a failed `task_assign` send rolled back at once (`WorkerCoordinator.requeue_after_dispatch_failure`), and the anomaly history dropped when a session ends; [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped) says the call skips the missing ids and sends the task behind them in the same call. The fork-drift gate's worker-pool bullet counts 13 rows at 33 sites, eleven guards in both pools and one pair, the gate 22 guards at 65 sites, and one `KNOWN_GAP` row. |
 | 0.6.130 | 2026-12-21 | Stage 2 of the cascor worker-pool migration, its second part (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 4, 8 and 18 and juniper-cascor#792's cap; rulings Q3, Q4 and Q7; unreleased, first in juniper-service-core 0.8.0): [A refused result that names the held task frees its worker once per task per round](#a-refused-result-that-names-the-held-task-frees-its-worker-once-per-task-per-round) covers four refusals, juniper-cascor's key (the named task only, while the registry slot holds it or nothing) and the parse reject's shared cap; [`/ws/workers` contracts](#wsworkers-contracts) gains the disconnect's requeue and deregister in one hold of the lock (`WorkerCoordinator.handle_worker_disconnect`). |
+| 0.6.131 | 2026-12-21 | Stage 2 of the cascor worker-pool migration, its third part (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 3, 12, 14 and 19; rulings Q5, Q9 and Q10; unreleased, first in juniper-service-core 0.8.0): [`/ws/workers` contracts](#wsworkers-contracts) gains the admission hook (a row in the handshake table and a bullet), the connection bucket setting, `collect_round_results` with `RoundResult`, and the configurable total budget in the binary frame cap bullet. The fork-drift gate's budget site reads the configured budget. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11358,5 +11363,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-21
-**Version:** 0.6.130
+**Version:** 0.6.131
 **Maintainer:** Paul Calnon

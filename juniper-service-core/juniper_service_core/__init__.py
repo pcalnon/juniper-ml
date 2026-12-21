@@ -107,6 +107,7 @@ if TYPE_CHECKING:
         JsonTaskProtocol,
         ParsedResult,
         PendingTask,
+        RoundResult,
         TLSConfig,
         WorkerCoordinator,
         WorkerMetrics,
@@ -195,6 +196,7 @@ __all__ = [
     "WorkerTaskProtocol",
     "JsonTaskProtocol",
     "ParsedResult",
+    "RoundResult",
 ]
 
 # Maps each lazily-resolved public name to the submodule that defines it. Keeping
@@ -278,6 +280,7 @@ _LAZY_EXPORTS = {
     "WorkerTaskProtocol": "juniper_service_core.workers",
     "JsonTaskProtocol": "juniper_service_core.workers",
     "ParsedResult": "juniper_service_core.workers",
+    "RoundResult": "juniper_service_core.workers",
 }
 
 

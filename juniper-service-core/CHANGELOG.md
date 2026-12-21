@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Four settings juniper-cascor needs before it can run on the shared worker pool** (stage 2 of the cascor
+  worker-pool migration, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` rows 3, 12,
+  14 and 19; the Overtoad's rulings Q5, Q9 and Q10 of 2026-12-20). New public API, so it ships in the 0.8.0 minor.
+  - **`attach_worker_pool(admission=...)` (row 14).** An object with `async admit(websocket) -> bool` and
+    `async release(websocket)`. The handler calls `admit` after the pool check and before `accept`; on a refusal it
+    returns, and the hook has closed the socket. After an admit, `release` runs exactly once when the session ends, on
+    every path. cascor caps its worker connections this way (SEC-F19 D4). The handler's session body moved into
+    `_run_worker_session` so the reservation wraps all of it.
+  - **`attach_worker_pool(endpoint=...)` (row 19).** The connection bucket the `ws_manager` counts the socket under,
+    and the `connection_established` frame's `channel`. Defaults to `WORKER_WS_ENDPOINT` (`"worker"`); cascor sets
+    `"workers"`, which its dashboards read. An empty name raises `ValueError`.
+  - **`attach_worker_pool(max_total_binary_size=...)` (row 12).** The total attachment budget per result, a positive
+    int; anything else raises `ValueError`. `None`, the default, keeps `_MAX_TOTAL_BINARY_SIZE` (100 MiB), read at
+    each result.
+  - **`WorkerCoordinator.collect_round_results(timeout)` and `RoundResult` (row 3).** Waits as `collect_results` does
+    and returns `RoundResult(round_id, task_id, result)` for each accepted result; `round_id` is the round of the task
+    the coordinator dispatched, recorded at `submit_result` from the task, never a round the worker sends.
+    `collect_results` now returns the same results' `result`s. `RoundResult` is exported from
+    `juniper_service_core.workers` and the package root.
+  - Tests: `tests/test_worker_pool_settings.py` (new; fourteen of its sixteen cases fail on the previous code, and
+    two are controls for the defaults).
+
 - **`WebSocketManager.promote_to_active` takes a keyword-only `replayed_through` and returns a
   `bool`.** This is new public API on an exported class (`WebSocketManager` is in
   `juniper_service_core.__all__`), so the release carrying it is a minor, 0.8.0, not a patch: the

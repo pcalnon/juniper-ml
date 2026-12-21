@@ -631,12 +631,14 @@ GUARDS: tuple[Guard, ...] = (
     ),
     Guard(
         guard_id="worker-result-total-byte-budget",
-        summary=("APD-SVCCORE-001: one result may not deliver more than _MAX_TOTAL_BINARY_SIZE bytes in total. A bound on each frame is not a bound on the sum, and the handler keeps every frame in memory until the result is submitted."),
+        summary=("APD-SVCCORE-001: one result may not deliver more than the total budget (a service's max_total_binary_size, else _MAX_TOTAL_BINARY_SIZE) in bytes. A bound on each frame is not a bound on the sum, and the handler keeps every frame in memory until the result is submitted."),
         register_ids=("APD-SVCCORE-001",),
         status=ENFORCED,
         canonical="juniper-service-core/juniper_service_core/websocket/worker_stream.py",
         sites=(
-            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("total_bytes += len(raw_bytes)", "if total_bytes > _MAX_TOTAL_BINARY_SIZE:"), ordered=True, scope="_handle_task_result"),
+            # The service's budget (attach_worker_pool(max_total_binary_size=...), stage 2's row 12) falls back to the
+            # package's constant, then bounds the running total.
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("max_total = _MAX_TOTAL_BINARY_SIZE", "total_bytes += len(raw_bytes)", "if total_bytes > max_total:"), ordered=True, scope="_handle_task_result"),
             # The budget's value, whole-file and deliberately brittle, as for worker-result-cardinality-bound.
             ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("\n_MAX_TOTAL_BINARY_SIZE = _MAX_BINARY_SIZE\n",)),
         ),
