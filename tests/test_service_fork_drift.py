@@ -275,11 +275,11 @@ _SERVICE_CORE_WORKER_STREAM = "juniper-service-core/juniper_service_core/websock
 _HASHED_TASK_ID_LOOKUPS = ("self._pending_tasks.get(task_id", "self._pending_tasks[task_id", "task_id in self._pending_tasks", "task_id in self._completed_task_ids")
 
 
-def _coordinator_sites(scope: str, markers: tuple[str, ...], ordered: bool = False) -> tuple[ForkSite, ForkSite]:
+def _coordinator_sites(scope: str, markers: tuple[str, ...], ordered: bool = False, forbidden: tuple[str, ...] = ()) -> tuple[ForkSite, ForkSite]:
     """Both pools' sites for a coordinator guard whose rendered code is the same in each."""
     return (
-        ForkSite("juniper-cascor", _CASCOR_COORDINATOR, markers, ordered=ordered, scope=scope),
-        ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, markers, ordered=ordered, scope=scope),
+        ForkSite("juniper-cascor", _CASCOR_COORDINATOR, markers, ordered=ordered, scope=scope, forbidden=forbidden),
+        ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, markers, ordered=ordered, scope=scope, forbidden=forbidden),
     )
 
 
@@ -588,24 +588,14 @@ GUARDS: tuple[Guard, ...] = (
             ),
             # The lookup, the checks, the requeue and the release run in one section of the coordinator lock.
             *_coordinator_sites("WorkerCoordinator.release_refused_result", ("with self._lock:", "self._release_refused_result_locked(worker_id, task_id)"), ordered=True),
-            # Keyed, then capped, then counted, then released. The pools key differently: cascor's coordinator
-            # and registry can disagree, so its release also requires the worker's registry slot to hold the
-            # named task or nothing; the shared pool requires the named task to be among the tasks it has
-            # assigned to the worker, and frees through its release helper.
-            ForkSite(
-                "juniper-cascor",
-                _CASCOR_COORDINATOR,
+            # Keyed, then capped, then counted, then released. Both pools key on cascor's terms since stage 2 of the
+            # migration plan (row 18, ruling Q3): the named task must be assigned to the worker, and the worker's
+            # registry slot must hold it or nothing, since the coordinator and the registry can disagree. Only the
+            # named task is requeued.
+            *_coordinator_sites(
+                "WorkerCoordinator._release_refused_result_locked",
                 (".task_id == task_id", "task.assigned_worker_id != worker_id", "current.active_task_id not in (None, task.task_id)", "task.fast_reclaims >= _MAX_FAST_RECLAIMS", "task.fast_reclaims += 1", "task.assigned_worker_id = None", "self._unassigned_tasks.append(task.task_id)", "self._registry.complete_task(worker_id, success=False)"),
                 ordered=True,
-                scope="WorkerCoordinator._release_refused_result_locked",
-                forbidden=_HASHED_TASK_ID_LOOKUPS,
-            ),
-            ForkSite(
-                _SELF_REPO,
-                _SERVICE_CORE_COORDINATOR,
-                ("task.assigned_worker_id == worker_id", ".task_id == task_id", "task.fast_reclaims >= _MAX_FAST_RECLAIMS", "task.fast_reclaims += 1", "self._release_worker_tasks_locked(worker_id, free_worker=True)"),
-                ordered=True,
-                scope="WorkerCoordinator._release_refused_result_locked",
                 forbidden=_HASHED_TASK_ID_LOOKUPS,
             ),
             # "One retry": the cap's value, whole-file and deliberately brittle, as for

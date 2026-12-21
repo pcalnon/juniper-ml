@@ -15,9 +15,9 @@ these tests replace those two pins. ``tests/test_refused_result_keeps_the_task.p
 keeps the task: a result that names no ``task_id`` or an unknown one (#2788's third pin, unchanged), a
 refused result that names no task or another task, and a second refusal of the same task in a round.
 
-The per-frame oversize and text-for-bytes aborts keep their unconditional
-``release_worker_tasks(..., free_worker=True)`` (``tests/test_worker_stream_edges.py``), and a parse
-failure keeps its own requeue. Neither is keyed or capped.
+Since stage 2 of the cascor worker-pool migration the per-frame oversize and text-for-bytes aborts go
+through the same keyed, capped release, and a parse failure's requeue spends the same cap
+(``tests/test_worker_release_is_keyed_and_capped.py``).
 """
 
 from __future__ import annotations

@@ -40,6 +40,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of the cascor worker-pool
+  migration, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` rows 4, 8 and 18 and
+  §4.3; the Overtoad's rulings Q3, Q4 and Q7 of 2026-12-20).
+  - **`release_refused_result` is keyed on cascor's terms (row 18).** It requeues only the task the result names, and
+    only while the coordinator has that task assigned to the worker and the worker's registry slot holds it or nothing.
+    Before, it requeued every unfinished task the coordinator had assigned to the worker, whatever the slot held. The
+    two agree while the coordinator and the registry do.
+  - **The soft aborts go through it (row 4).** A text frame where an attachment belongs and an attachment over the
+    per-frame cap now call `release_refused_result(worker_id, msg.get("task_id"))`: keyed and capped like R53-F1. A
+    result that names no task, or a task the worker no longer holds, leaves the worker on its task until the sweep.
+    Before, both aborts called `release_worker_tasks(worker_id, free_worker=True)` every time.
+  - **A parse reject spends the same cap (juniper-cascor#792).** `submit_result` requeues a result `parse_result`
+    rejects at once only while `PendingTask.fast_reclaims` is below `_MAX_FAST_RECLAIMS` (1), and spends it; past it
+    the task stays with its busy worker until the sweep, a new round or `cancel_round()`. Before, every reject was
+    requeued at once. juniper-cascor has the same cap since juniper-cascor#803.
+  - **`WorkerCoordinator.handle_worker_disconnect(worker_id)` (row 8).** New public API, so it ships in the 0.8.0
+    minor. It requeues every unfinished task the coordinator assigned to the worker and deregisters it in one hold of
+    the coordinator lock, then drops its send callback, and returns the number requeued. The stream's `finally` calls
+    it; before, it released under the lock and deregistered after.
+  - `release_worker_tasks` keeps its signature; the stream no longer calls it.
+  - Tests: `tests/test_worker_release_is_keyed_and_capped.py` (new; ten of its twelve cases fail on the previous code,
+    and two are controls). `tests/test_refused_result_frees_the_worker.py`'s docstring.
+
 - **Four of juniper-cascor's worker-pool behaviors come to the shared pool** (stage 2 of the cascor worker-pool
   migration, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` rows 9, 10, 11 and 20; the
   Overtoad's ruling Q2 of 2026-12-20). Each was cascor's, and each makes the shared pool keep a worker it used to lose
