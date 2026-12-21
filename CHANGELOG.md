@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/ad-hoc/2026-12-21_verify_juniper_ml_0_11_7_published.py`** checks the release the Overtoad's gate published
+  on 2026-12-21 (07:04Z, publish run 50733051882). It is the 0.11.6 script with 0.11.7's expectation: juniper-ml
+  0.11.7's `requires_dist` and its wheel's `METADATA` carry `juniper-recurrence-client<0.5.0,>=0.3.0` under
+  `extra == "recurrence"`, and PyPI's wheel and sdist carry TestPyPI's sha256. The sdist's 295 source files are
+  blob-identical to the tag `v0.11.7` (`fd18f3d0`). `--resolve` dry-runs `[recurrence]` (33 packages) and `[all]`
+  (97) on Python 3.12, 3.13 and 3.14: each resolves juniper-recurrence-client 0.4.0 with juniper-recurrence 0.9.1 and
+  juniper-recurrence-model 0.8.1. All 27 checks pass. `--version 0.11.6` is the control: it fails exactly the 2 pin
+  checks; its resolve checks pass, because its client 0.3.1 is also inside the new range.
+- **`util/ad-hoc/2026-12-21_parent_agents_released_paragraph_0_11_7.py`** moves the parent `Juniper/AGENTS.md`'s
+  meta-package bullet to 0.11.7, and its `[recurrence]` sub-bullet to the new client cap. That file is unversioned,
+  so this script is its record: four exact-text edits, each of which must match once; applied on 2026-12-21. The
+  paragraph's "re-probed" date stays 2026-11-15, and the parenthesis under it now also names juniper-recurrence-model
+  0.8.1, juniper-recurrence-client 0.4.0 and juniper-recurrence 0.9.1 (all 2026-12-21) as not yet written up.
+
 - **The shared worker pool gains the four settings juniper-cascor needs to run on it** (stage 2 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 3, 12, 14 and 19; the
   Overtoad's rulings Q5, Q9 and Q10 of 2026-12-20). juniper-service-core's `attach_worker_pool` takes `admission`
@@ -36,6 +50,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `WorkerCoordinator.handle_worker_disconnect` requeues and deregisters in one hold of the lock. Its `CHANGELOG.md` has
   the detail. `tests/test_service_fork_drift.py`'s `worker-refused-result-keyed-release` holds both pools to one
   marker set for the locked release (`_coordinator_sites` gains `forbidden=`). `docs/REFERENCE.md` 0.6.130.
+
+### Fixed
+
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.7 resolved to on 2026-12-21** (0.3.48).
+  From the cut, the extras table above it admitted juniper-recurrence-client 0.4.x, which the sample listed as
+  0.3.x. The sample now lists juniper-ml 0.11.7 and juniper-recurrence-client 0.4.x; every other line is unchanged,
+  as `[all]==0.11.7` resolves on Python 3.12, 3.13 and 3.14.
 
 ## [0.11.7] - 2026-12-21
 
