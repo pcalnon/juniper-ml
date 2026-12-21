@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.7] - 2026-12-21
+
 ### Added
 
-- **Orchestrator phase O4: the work queue, the serial worker, the watchdog and its metrics** The `queue` table holds
+- **Orchestrator phase O4: the work queue, the serial worker, the watchdog and its metrics.** The `queue` table holds
   local attempts, probes and verify jobs with leases (`juniper-orch queue add|list`). `juniper-orch worker run` is the
   serial local worker (`util/orchestrator/worker.py`): it leases one job at a time, renews the lease while it works,
   waits while free VRAM plus what Ollama holds is under `conf/orchestrator/services.yaml`'s floor, prefers the loaded
@@ -41,10 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The fork-drift gate guards both worker pools** (the Overtoad's ruling S24-Q2, "Guard the two pools", after
   juniper-cascor#794 ported R53-F1). `tests/test_service_fork_drift.py` gains 17 rows at 33 sites in juniper-cascor's
   pool (`src/api/workers/coordinator.py`, `src/api/websocket/worker_stream.py`) and the shared package's
-  (`workers/coordinator.py`, `websocket/worker_stream.py`), so the gate holds 26 guards at 65 sites. Seven guards hold
-  in both pools and are `ENFORCED` in each: the busy-worker refusal, the round-boundary and `cancel_round` releases,
+  (`workers/coordinator.py`, `websocket/worker_stream.py`), so the gate held 26 guards at 65 sites (22 at this release, under Changed). Seven guards (eleven at this release) held
+  in both pools and were `ENFORCED` in each: the busy-worker refusal, the round-boundary and `cancel_round` releases,
   result ownership, the stale-round refusal, the 32-attachment bound, and R53-F1's keyed, once-per-round release of a
-  refused result. Five hold in one pool only, by design differences no ruling has settled; each is a pair of rows, one
+  refused result. Five held in one pool only (one at this release, cascor's total-byte budget), by design differences the cascor worker-pool migration assigns to its stages (stage 1 and the first part of stage 2, both under Changed, settled the other four); each was a pair of rows, one
   `ENFORCED` and one `KNOWN_GAP`: the sweep's holder check and queue guard and the total-byte budget
   (`APD-SVCCORE-001`) in the shared pool, the non-object JSON refusal and the dispatch-send rollback in cascor. Rows
   without a defect-register row cite `juniper-<repo>#<number>`, which the registry's structural test now accepts (a
@@ -57,6 +59,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   manifest-size refusal does not free the worker; since juniper-cascor#794 it frees it when the result names the task
   the worker holds, once per task per round. `docs/REFERENCE.md` 0.6.125.
 
+- **Orchestrator and local-model test pins merged from the Cursor pull requests juniper-ml#2987, #2989 and #2991.**
+  `tests/test_orchestrator.py` pins gate restore, attempt recording and sandbox ownership (#2987), and gate
+  commands, push URLs and probe estimates (#2989); `tests/test_local_llm.py` pins route refusals, the GPU floor
+  and the context cap (#2991).
+
 - **Orchestrator bounds: test pins and the constraints of `juniper-orch`**
   `tests/test_orchestrator_bounds.py` pins what `tests/test_orchestrator.py` leaves open in `util/orchestrator/`: the
   context pack's byte cutoff, excerpt ranking, memory fit, conventions and budget-keyed cache; P3's deleted paths and
@@ -64,10 +71,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   errored model in the probe's estimate; the output-cap flag; sandbox naming; `sandbox.run`'s bubblewrap command
   (captured, so CI checks it without bubblewrap); `./` prefixes, numeric slugs and boolean raise scores. Each test
   fails under a one-line change the main suite passes. `docs/REFERENCE.md`'s `util/orchestrator/cli.py` entry
-  records the O2 and O3 constraints. Carried from the Cursor pull requests juniper-ml#2988, #2990, #2992, #2993,
+  records the O2 and O3 constraints (0.6.122). Carried from the Cursor pull requests juniper-ml#2988, #2990, #2992, #2993,
   #2995, #2997, #2999, #3002 and #3008, re-derived against `main`.
 - **Ollama test pins: the benchmark's graders and bars, the `--config-only` stage, verify's KV check (flood-5 carrier of
-  juniper-ml#2996, #2998 and #3000)** `tests/test_ollama_bench_grades.py` pins `util/ollama/bench_models.py` against the
+  juniper-ml#2996, #2998 and #3000).** `tests/test_ollama_bench_grades.py` pins `util/ollama/bench_models.py` against the
   Ollama plan's section 5.4 table: each bar at and just past its bound, the 8k row as the only speed figure, a failed tool
   request counted against validity, tool-call validity, and each grader's edges. `tests/test_ollama_config_stage.py` runs
   `util/ollama/install_ollama_verified.bash --config-only` with stand-in `sudo` from a throwaway repository: staged files
@@ -108,9 +115,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `conf/orchestrator/decompositions/2026-12-14_lmu-followups-ml2763.yaml`. Tests: `tests/test_orchestrator.py`.
 
 - **Orchestrator agent design**: `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`
-  (draft for the Overtoad's review). A control plane in code (SQLite state, five-dimension triage, tiers from local Ollama models to
+  (O0 approved: the Overtoad answered its §11 questions on 2026-12-18 and 2026-12-19). A control plane in code (SQLite state, five-dimension triage, tiers from local Ollama models to
   Opus and Fable), compiled context packs because the AGENTS.md chain does not fit a local model's 32k window, shadow-mode
-  certification before any local work on a live repository, and phases O0 to O7. It replaces §7 of the Ollama plan.
+  certification before any local work on a live repository, and phases O0 to O9 (O8 and O9 added under Changed). It replaces §7 of the Ollama plan.
 
 - **Host-state gates on Linux; yamaguchi's `conf/hosts/yamaguchi/expected.yaml`**
   `util/host_state_probe.bash` picks its sections by `uname -s`. On Linux it collects lscpu, lsmem, `/proc/meminfo`,
@@ -139,7 +146,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs/REFERENCE.md` gains § Local Models (Ollama); `tests/test_local_llm.py` pins the triage rules and the server.
 - **Local LLM hosting with Ollama on yamaguchi, phases 0 to 3** (the Overtoad's rulings of 2026-12-15).
   `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` reviews the official
-  installer (`resources/install_ollama.bash`), records the host's hardware, and plans model selection, task triage,
+  installer, records the host's hardware, and plans model selection, task triage,
   routing to local models from Claude Code, Amp and Cursor, and an orchestrator agent.
   `util/ollama/install_ollama_verified.bash` performs the installer's Linux steps from a GitHub release verified
   against its `sha256sum.txt`, refuses archive members outside `bin/` and `lib/ollama/` and links out of the tree,
@@ -165,22 +172,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `extra == "recurrence"`, and PyPI's wheel and sdist carry TestPyPI's sha256. The sdist's 273 source files are
   blob-identical to the tag `v0.11.6` (`bd15d75e`); the wheel's license file and description are that tag's `LICENSE`
   and `README.md`, and its `Requires-Dist` is what that tag's `pyproject.toml` declares. `--resolve` dry-runs `[recurrence]` (33 packages, juniper-ml
-  itself included) and `[all]` (97) on Python 3.12, 3.13 and 3.14: each resolves juniper-recurrence 0.9.0 with
+  itself included) and `[all]` (97) on Python 3.12, 3.13 and 3.14: on 2026-12-12 each resolved juniper-recurrence 0.9.0 with
   juniper-recurrence-model 0.8.0. `--version 0.11.5` is the control, run with 0.11.6's expectations: it fails exactly
   the 16 floor checks and passes the other 18.
 - **`util/ad-hoc/2026-12-11_measure_juniper_ml_0_11_6_upgrade_claims.py`** measures the 0.11.6 notes' claims about
   environments that already hold something, in two throwaway venvs with pip 26.2.1's dry-run reports; all 35
-  expectations hold. Under 0.11.6, `pip install -U "juniper-ml[recurrence]"` and `[all]` move app 0.8.1 to 0.9.0,
+  expectations held on 2026-12-12, before the recurrence releases of 2026-12-21. Then, under 0.11.6, `pip install -U "juniper-ml[recurrence]"` and `[all]` moved app 0.8.1 to 0.9.0,
   model 0.6.0 to 0.8.0 and service-core 0.7.1 to 0.7.2, and `pip install -U juniper-ml` moves none of them. Under
   0.11.5, an environment that holds app 0.9.0 moves back to 0.8.1 with model 0.6.0, and `pip check` passes there.
 - **`util/ad-hoc/2026-12-11_parent_agents_released_paragraph_0_11_6.py`** moves the parent `Juniper/AGENTS.md`'s
   meta-package bullet to 0.11.6 (finding B-09 of the 0.11.6 cut's review). That file is unversioned, so this script is
   its record: four exact-text edits, each of which must match once. The paragraph's "re-probed" date stays
-  2026-11-15: four packages it names have released since and are not written up, and a parenthesis under the date
+  2026-11-15: four packages it names had released since (at the 2026-12-12 re-probe) and were not written up, and a parenthesis under the date
   now names them.
 - **Regression tests carried from the 2026-12-04/05 Cursor flood's test PRs (the Overtoad's ruling S22-Q1, "Hybrid",
   2026-12-10), each mutation-checked against the code it pins.** Eight new suites, wired into `ci.yml`,
-  `main-verify.yml` and `docs/REFERENCE.md` (283 in all): `util/experiments/list_runs.py --prune --yes` leaves a
+  `main-verify.yml` and `docs/REFERENCE.md` (283 in all then; 290 at this release): `util/experiments/list_runs.py --prune --yes` leaves a
   directory outside the run root that a symlinked run id names (#2869), leaves a run id that is not a calendar date
   when it prunes by age (#2875), and is not stopped by a symlinked run that is not a candidate, a dangling symlink or
   a symlink to a file (#2878); `util/experiments/run_suite.py`'s `_keep_stack_log` makes a missing `logs/` under a
@@ -221,7 +228,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The shared worker pool takes four of juniper-cascor's behaviors, and the fork-drift gate joins two pairs** (stage 2
   of `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 9, 10, 11 and 20; the
-  Overtoad's ruling Q2 of 2026-12-20). juniper-service-core rolls a failed `task_assign` send back at once
+  Overtoad's ruling Q2 of 2026-12-20). juniper-service-core (unreleased: first in its 0.8.0, which this release's `[tools]` cap `<0.8.0` excludes) rolls a failed `task_assign` send back at once
   (`WorkerCoordinator.requeue_after_dispatch_failure`), skips an orphaned queue id and sends the task behind it in the
   same call, answers a message that is not a JSON object without ending the session, and drops a worker's anomaly
   history when its session ends; its `CHANGELOG.md` has the detail. `tests/test_service_fork_drift.py` promotes
@@ -232,7 +239,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`[recurrence]` admits juniper-recurrence-client 0.4.0: the pin is `juniper-recurrence-client>=0.3.0,<0.5.0`**, from
   `<0.4.0`. 0.4.0 (cut 2026-12-20) adds `alignment` to `train` and `crossval`, which juniper-recurrence 0.9.0 accepts;
   0.11.6's cap kept every `juniper-ml[recurrence]` and `[all]` install on 0.3.1. The floor stays at 0.3.0. The pin
-  reaches PyPI with the next juniper-ml release. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables
+  reaches PyPI with this release: a new install resolves 0.4.0, while `pip install -U "juniper-ml[recurrence]"` keeps an installed 0.3.1 (see Known Issues). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables
   in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.127.
 
 - **The fork-drift gate's reassignment-sweep guards hold in both worker pools** (stage 1 of
@@ -240,8 +247,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   2026-12-20). juniper-cascor's sweep now frees a worker only while its registry slot holds the timed-out task and
   queues a task only once (juniper-cascor#800), phrased as the shared pool phrases it, so
   `tests/test_service_fork_drift.py` promotes both `KNOWN_GAP` rows: `worker-sweep-frees-only-the-holder` and
-  `worker-sweep-queue-guard` gain cascor as a second site, and their `-cascor` rows go. The gate holds 24 guards at 65
-  sites, three of them `KNOWN_GAP`. Its docstring and the ownership guard's comment say that a wrong-worker reject
+  `worker-sweep-queue-guard` gain cascor as a second site, and their `-cascor` rows go. The gate then held 24 guards at 65
+  sites, three of them `KNOWN_GAP` (22 and one at this release, in the entry above). Its docstring and the ownership guard's comment say that a wrong-worker reject
   frees nothing in either pool since juniper-cascor#793 was fixed (juniper-cascor#799). The plan records stage 1 as
   done (0.3.0). `docs/REFERENCE.md` 0.6.128.
 
@@ -277,7 +284,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   only through a release, which is the Overtoad's.
 
 - **`docs/REFERENCE.md` follows juniper-service-core's R53-F1 change** (the Overtoad's rulings S23-Q1 and
-  S24-Q1): a worker result refused for its attachments frees the worker and requeues its task when it names the
+  S24-Q1; unreleased, first in juniper-service-core 0.8.0, which this release's `[tools]` cap `<0.8.0` excludes): a worker result refused for its attachments frees the worker and requeues its task when it names the
   task the worker holds, once per task per round; one that names no task or another task waits for the
   reassignment sweep, as a result with no `task_id` or an unknown one does. The `/ws/workers` frame table,
   § Shared Service-Core Contracts, the One task per worker bullet and the row for two `task_assign` frames say so,
@@ -290,7 +297,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **The orchestrator database migrates once when several processes open it together.** O4's first deploy
+- **The orchestrator database migrates once when several processes open it together.** O4 is new in this release. Its first deploy
   (2026-12-20) started the worker and the watchdog at the same moment on a version-3 database; both read version 3,
   both ran migration 4, and the watchdog died on `table queue already exists`. `util/orchestrator/db.py`'s `connect()`
   now holds an exclusive lock on `<db>.migrate.lock` while it switches the file to WAL and migrates. The worker's
@@ -317,7 +324,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`util/ad-hoc/2026-12-14_kill_group_linux_only_check.py`'s C5 drives that check); in the sandbox, 8 controls pass,
   20 of 20 mutants are killed, and the Linux-only check holds 6 of 6. REFERENCE 0.6.120.
 - **A command in an orchestrator sandbox can no longer make the host run code or write outside the sandbox**
-  (carries juniper-ml#2994, #3003, #3004, #3007, #3001 and #3005). The gates run git and file I/O on the host between
+  (O2 is new in this release; carries juniper-ml#2994, #3003, #3004, #3007, #3001 and #3005). The gates run git and file I/O on the host between
   sandboxed commands, and bubblewrap left the sandbox's `.git` writable. A gate's test could set `core.fsmonitor`, a
   filter, `core.hooksPath` or a hook, `include.path`, `commondir`, `diff.external` or a textconv driver, or symlink
   an object fan-out directory, and the host's next `git add`, `git checkout` or `git diff` ran it or wrote outside. It
@@ -339,16 +346,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   glibc's `killpg` refuses with `EINVAL` while FreeBSD's and Apple's compute `kill(4242, SIGKILL)`. On Linux it first
   probes `killpg(-4242, 0)`; signal 0 delivers nothing. `util/ad-hoc/2026-12-12_stack_test_leak_census.py` now only
   reports: it scanned every process for its run's `TMPDIR` and SIGKILLed the matches, the shape the module forbids for
-  a cleanup. The mutation check kills 10 of 10 mutants, two of them new for the check's `/proc` read, and
+  a cleanup. The mutation check killed 10 of 10 mutants then, two of them new for the check's `/proc` read, and
   `util/ad-hoc/2026-12-14_kill_group_linux_only_check.py` drives the macOS paths from Linux. REFERENCE 0.6.111.
 - **`tests/test_experiment_stack_script.py` no longer leaves directories and processes behind** (juniper-ml#2947).
   `TestHealthGateLiveness` left nine temporary directories per run in `TMPDIR`, the primary checkout's `tmp/`, which
   nothing ages; each test's directory is now removed whatever its outcome. `TestDoUpFailClosedTeardown` left three
   `sleep 60` stub processes running for up to a minute: the teardown under test kills each stub's bash, and the stub's
   reparented child escaped `force_kill`. The launcher now runs as the leader of its own process group, and a new
-  `tests/process_cleanup.py` helper, `kill_group`, kills what is left of that group at cleanup; `TestKillGroup` pins it.
+  `tests/process_cleanup.py` helper, `kill_group`, killed what was left of that group at cleanup; `TestKillGroup` pins it.
   `util/ad-hoc/2026-12-12_stack_test_leak_census.py` counted 9 directories and 3 processes on `main` and none with the
-  fix, and `util/ad-hoc/2026-12-13_kill_group_mutation_check.py` kills 8 of 8 mutants, each applied to a copy of the
+  fix, and `util/ad-hoc/2026-12-13_kill_group_mutation_check.py` killed 8 of 8 mutants then (20 of 20 at this release), each applied to a copy of the
   tree. The first draft scanned every process for an environment entry; mutation-testing it on 2026-12-12 SIGKILLed
   every process the user owned, twice. So `kill_group` signals only the group it is handed, and the values it must
   refuse are tested through a check that signals nothing. REFERENCE 0.6.106.
@@ -405,7 +412,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     carries `-c maintenance.auto=false -c gc.auto=0` (`git gc --auto` was the trigger before git 2.29).
   - `status`'s first line names the holder from the same scan, instead of saying `not checked out in any worktree`
     above a refusal. The docs carry #2870's hook forms and #2871's 40-commit window.
-  - **Tests.** Seven suites, CI-wired (275 in the regression list): `tests/test_local_main_rebase_repair.py`,
+  - **Tests.** Seven suites, CI-wired (the regression list then held 275; it holds 290 at this release): `tests/test_local_main_rebase_repair.py`,
     `tests/test_local_main_registry_hold.py` and `tests/test_local_main_missing_checkout.py` (the fixes; 66 of their
     88 tests fail against the previous tool on git 2.56.1, 64 on git 2.53.0, three of them only on the
     first line's new wording), and
@@ -432,7 +439,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Overtoad's ruling S23-Q3 of 2026-12-12). `scan` lists such a link, since `Path.is_dir` follows it, so a link to a
   `down` or `stale` run was a prune candidate, and `shutil.rmtree` refuses a symlink: `--prune --yes` stopped at the
   link with an uncaught `OSError` (exit 1), kept every candidate after it, and printed neither its `SKIP` lines nor
-  `--json`, while `--dry-run` had listed the link as `WOULD PRUNE`. Cursor's juniper-ml#2878 pinned that stop as the
+  `--json`, while `--dry-run` had listed the link as `WOULD PRUNE`. Cursor's unmerged juniper-ml#2878 would have pinned that stop as the
   contract. Prune now prints `SKIP (symbolic link, not followed): <run_id>` for the link, leaves it, never follows it,
   prunes the other candidates and exits 0; `--dry-run`, and a prune without `--yes`, print the same line.
   Four tests in `tests/test_list_runs.py` pin it, and fail on the old prune. `docs/REFERENCE.md` 0.6.107 follows.
