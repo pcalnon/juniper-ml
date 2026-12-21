@@ -48,6 +48,7 @@ __all__ = [
     "WorkerTaskProtocol",
     "JsonTaskProtocol",
     "ParsedResult",
+    "RoundResult",
 ]
 
 logger = logging.getLogger("juniper_service_core.workers.coordinator")
@@ -102,6 +103,19 @@ class ParsedResult:
     result: Any
     score: float | None = None
     duration: float | None = None
+
+
+@dataclass(frozen=True)
+class RoundResult:
+    """One accepted result with the round and task it answers, as :meth:`WorkerCoordinator.collect_round_results` returns it.
+
+    ``round_id`` is the round of the task the coordinator dispatched, recorded server-side, never a value the
+    worker sent. A consumer that drops results of another round (juniper-cascor's cascade does) reads it here.
+    """
+
+    round_id: str
+    task_id: str
+    result: Any
 
 
 @runtime_checkable
@@ -244,6 +258,7 @@ class WorkerCoordinator:
         self._pending_tasks: dict[str, PendingTask] = {}  # task_id -> PendingTask
         self._unassigned_tasks: list[str] = []  # task_ids waiting for workers
         self._results: dict[str, Any] = {}  # task_id -> parsed result object
+        self._result_rounds: dict[str, str] = {}  # task_id -> round of the dispatched task, recorded server-side
         self._completed_task_ids: set[str] = set()  # for duplicate detection
         self._lock = Lock()
 
@@ -480,6 +495,7 @@ class WorkerCoordinator:
             self._current_round_task_count = len(payloads)
             self._results_ready.clear()
             self._results.clear()
+            self._result_rounds.clear()
             self._completed_task_ids.clear()
             task_ids = []
 
@@ -634,8 +650,9 @@ class WorkerCoordinator:
                 if anomalies:
                     logger.warning("Anomalies detected for worker %s on task %s: %s", worker_id, task_id, anomalies)
 
-            # Accept the result.
-            self._results[task_id] = parsed.result
+            # Accept the result, with the round of the task it answers.
+            self._results[task.task_id] = parsed.result
+            self._result_rounds[task.task_id] = task.round_id
             self._completed_task_ids.add(task_id)
             task.completed = True
             self._registry.complete_task(worker_id, success=parsed.success)
@@ -665,7 +682,19 @@ class WorkerCoordinator:
         Returns:
             The parsed result objects received (may be fewer than submitted on timeout / loss of all
             workers). **Reduction is the caller's job** -- cascor's ``TaskDistributor`` selects the
-            winning candidate from this list.
+            winning candidate from this list. :meth:`collect_round_results` returns the same results with
+            the round and task each answers.
+        """
+        return [collected.result for collected in self.collect_round_results(timeout)]
+
+    def collect_round_results(self, timeout: float = 120.0) -> list[RoundResult]:
+        """Wait as :meth:`collect_results` does, and return each result with its round and task.
+
+        Each :class:`RoundResult` carries the ``round_id`` of the task the coordinator dispatched, recorded
+        when :meth:`submit_tasks` made it, so a consumer can drop a result of another round without trusting a
+        round the worker echoes (stage 2 of the cascor worker-pool migration, row 3, ruling Q10). A new round
+        already drops the previous round's results, and :meth:`submit_result` refuses a task of another round,
+        so every result returned here belongs to the current round; the round id lets a consumer check it.
         """
         deadline = time.monotonic() + max(0.0, timeout)
         while True:
@@ -687,7 +716,7 @@ class WorkerCoordinator:
             self._results_ready.wait(timeout=min(_RESULT_COLLECTION_POLL_INTERVAL, remaining))
 
         with self._lock:
-            results = list(self._results.values())
+            results = [RoundResult(round_id=self._result_rounds[task_id], task_id=task_id, result=result) for task_id, result in self._results.items()]
             logger.info(
                 "Collected %d/%d results for round %s",
                 len(results),
@@ -732,6 +761,7 @@ class WorkerCoordinator:
             self._pending_tasks.clear()
             self._unassigned_tasks.clear()
             self._results.clear()
+            self._result_rounds.clear()
             self._completed_task_ids.clear()
             self._current_round_id = None
             self._current_round_task_count = 0

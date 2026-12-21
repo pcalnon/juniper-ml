@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The shared worker pool gains the four settings juniper-cascor needs to run on it** (stage 2 of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 3, 12, 14 and 19; the
+  Overtoad's rulings Q5, Q9 and Q10 of 2026-12-20). juniper-service-core's `attach_worker_pool` takes `admission`
+  (a hook admitted before `accept` and released once after), `endpoint` (the connection bucket and channel name) and
+  `max_total_binary_size` (the total attachment budget), and `WorkerCoordinator.collect_round_results` returns each
+  result with the round of the task the coordinator dispatched (`RoundResult`). Its `CHANGELOG.md` has the detail.
+  `tests/test_service_fork_drift.py`'s `worker-result-total-byte-budget` reads the configured budget's fallback to
+  the constant. `docs/REFERENCE.md` 0.6.131.
+
 ### Changed
 
 - **The shared worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of

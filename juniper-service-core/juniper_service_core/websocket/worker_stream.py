@@ -57,8 +57,10 @@ __all__ = [
 
 logger = logging.getLogger("juniper_service_core.websocket.worker_stream")
 
-#: The per-endpoint connection bucket name used for ``WebSocketManager`` accounting. Matches the
-#: ``"worker"`` entry added to ``DEFAULT_WS_ENDPOINTS`` so the gauge is tracked, not silently dropped.
+#: The default per-endpoint connection bucket name used for ``WebSocketManager`` accounting, and the
+#: ``channel`` of the ``connection_established`` frame. Matches the ``"worker"`` entry added to
+#: ``DEFAULT_WS_ENDPOINTS`` so the gauge is tracked, not silently dropped. ``attach_worker_pool(endpoint=...)``
+#: sets another (juniper-cascor's is ``"workers"``, which its dashboards read; migration plan row 19).
 WORKER_WS_ENDPOINT = "worker"
 
 #: Generic worker-protocol message types (inbound, worker -> server). The wire values match cascor's
@@ -157,13 +159,28 @@ async def worker_stream_handler(websocket: WebSocket) -> None:
         await websocket.close(code=4004, reason="Worker system not initialized")
         return
 
+    # Optional admission control (migration plan row 14): the hook reserves a slot before accept, closes the
+    # socket itself when it refuses, and is released exactly once on every path after a reservation.
+    admission = getattr(websocket.app.state, "worker_admission", None)
+    if admission is not None and not await admission.admit(websocket):
+        return
+    try:
+        await _run_worker_session(websocket, coordinator, registry)
+    finally:
+        if admission is not None:
+            await admission.release(websocket)
+
+
+async def _run_worker_session(websocket: WebSocket, coordinator: WorkerCoordinator, registry: WorkerRegistry) -> None:
+    """Accept an admitted ``/ws/workers`` connection and run its session (registration, then the message loop)."""
+    endpoint = getattr(websocket.app.state, "worker_ws_endpoint", WORKER_WS_ENDPOINT)
     await websocket.accept()
-    await websocket.send_json({"type": "connection_established", "data": {"channel": WORKER_WS_ENDPOINT}})
+    await websocket.send_json({"type": "connection_established", "data": {"channel": endpoint}})
 
     # Per-endpoint connection accounting (best-effort; the gauge only exists if a manager is wired).
     ws_manager = getattr(websocket.app.state, "ws_manager", None)
     if ws_manager is not None:
-        ws_manager.register_endpoint_connection(websocket, WORKER_WS_ENDPOINT)
+        ws_manager.register_endpoint_connection(websocket, endpoint)
 
     worker_id: str | None = None
     audit_logger = getattr(websocket.app.state, "audit_logger", None)
@@ -362,6 +379,11 @@ async def _handle_task_result(websocket: WebSocket, worker_id: str, msg: dict[st
 
     frames: dict[str, bytes] = {}
     total_bytes = 0
+    # The service's budget when it set one (attach_worker_pool(max_total_binary_size=...), migration plan row 12),
+    # else the package default, read here so it is the value in force at the call.
+    max_total = getattr(getattr(getattr(websocket, "app", None), "state", None), "worker_max_total_binary_size", None)
+    if max_total is None:
+        max_total = _MAX_TOTAL_BINARY_SIZE
 
     # Receive one binary frame per attachment, in protocol-declared order.
     for name in attachment_names:
@@ -382,8 +404,8 @@ async def _handle_task_result(websocket: WebSocket, worker_id: str, msg: dict[st
         # Cumulative budget: the per-frame cap above bounds each item, not the sum, and every frame
         # accepted here is retained in ``frames`` until the submission completes.
         total_bytes += len(raw_bytes)
-        if total_bytes > _MAX_TOTAL_BINARY_SIZE:
-            logger.error("Attachments from worker %s exceed the total budget at %s (%d > %d bytes) -- rejected", worker_id, name, total_bytes, _MAX_TOTAL_BINARY_SIZE)
+        if total_bytes > max_total:
+            logger.error("Attachments from worker %s exceed the total budget at %s (%d > %d bytes) -- rejected", worker_id, name, total_bytes, max_total)
             await websocket.send_json(_error_frame("Binary attachments exceed total size limit"))
             # The same keyed, once-per-round release; the frames still to come arrive as strays.
             coordinator.release_refused_result(worker_id, msg.get("task_id"))
@@ -447,6 +469,9 @@ def attach_worker_pool(
     audit_logger: Any | None = None,
     worker_metrics: Any | None = None,
     ws_manager: Any | None = None,
+    admission: Any | None = None,
+    endpoint: str = WORKER_WS_ENDPOINT,
+    max_total_binary_size: int | None = None,
 ) -> WorkerCoordinator:
     """Wire the worker pool onto a FastAPI app's ``state`` for the ``/ws/workers`` handler.
 
@@ -457,9 +482,34 @@ def attach_worker_pool(
     ``getattr(..., None)`` reads them. Idempotent on ``app.state``. The worker **router** is mounted
     separately via :func:`~juniper_service_core.websocket.router.build_worker_router`.
 
+    Three settings carry juniper-cascor's pool through the migration (stage 2 of
+    ``notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md``):
+
+    * ``admission`` (row 14): an object with ``async admit(websocket) -> bool`` and ``async release(websocket)``.
+      The handler calls ``admit`` after the origin, auth, rate-limit and pool checks and before ``accept``. A
+      refusal (``False``) ends the handler; the hook closes the socket itself, with the code it chooses (cascor's
+      manager closes 1013). After an admit, ``release`` runs exactly once when the session ends, on every path.
+      ``None`` admits every connection.
+    * ``endpoint`` (row 19): the connection bucket the ``ws_manager`` counts the socket under, and the
+      ``channel`` of the ``connection_established`` frame. Defaults to ``"worker"``; cascor sets ``"workers"``.
+    * ``max_total_binary_size`` (row 12): the most bytes one result's attachments may add up to, a positive
+      int. ``None`` keeps the package default, ``_MAX_TOTAL_BINARY_SIZE`` (100 MiB).
+
+    Raises:
+        ValueError: ``max_total_binary_size`` is not a positive int, or ``endpoint`` is empty.
+
     Returns:
         The wired :class:`~juniper_service_core.workers.coordinator.WorkerCoordinator`.
     """
+    if max_total_binary_size is not None and (isinstance(max_total_binary_size, bool) or not isinstance(max_total_binary_size, int) or max_total_binary_size <= 0):
+        raise ValueError(f"max_total_binary_size must be a positive int, got {max_total_binary_size!r}")
+    if not isinstance(endpoint, str) or not endpoint:
+        raise ValueError(f"endpoint must be a non-empty string, got {endpoint!r}")
+    app.state.worker_ws_endpoint = endpoint
+    if admission is not None:
+        app.state.worker_admission = admission
+    if max_total_binary_size is not None:
+        app.state.worker_max_total_binary_size = max_total_binary_size
     app.state.worker_registry = registry
     app.state.worker_coordinator = coordinator
     app.state.worker_task_protocol = coordinator.protocol
