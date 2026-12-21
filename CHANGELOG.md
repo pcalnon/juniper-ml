@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.7] - 2026-12-21
+
 ### Added
 
 - **Orchestrator phase O4: the work queue, the serial worker, the watchdog and its metrics** The `queue` table holds
