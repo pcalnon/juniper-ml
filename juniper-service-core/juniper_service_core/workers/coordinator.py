@@ -350,6 +350,35 @@ class WorkerCoordinator:
             self._registry.complete_task(worker_id, success=False)
         return requeued
 
+    def requeue_after_dispatch_failure(self, worker_id: str, task_id: Any) -> int:
+        """Undo an assignment whose ``task_assign`` could not be sent, and keep the session.
+
+        The ``/ws/workers`` stream calls this when a send raises after :meth:`get_next_assignment`
+        has assigned ``task_id`` to ``worker_id``. The task goes to the tail of the queue at once, and
+        the worker is freed when its registry slot still holds that task, so it can be handed work on
+        its next heartbeat instead of waiting out ``task_reassignment_timeout`` busy with an assignment
+        it never received. juniper-cascor's dispatch rollback (migration plan row 9).
+
+        A task that is gone, finished, or no longer assigned to ``worker_id`` (the sweep or a round
+        boundary got there first) is left alone.
+
+        Returns:
+            The number of tasks requeued: 1, or 0 when nothing changed.
+        """
+        with self._lock:
+            task = self._pending_tasks.get(task_id) if isinstance(task_id, str) else None
+            if task is None or task.completed or task.assigned_worker_id != worker_id:
+                return 0
+            current = self._registry.get(worker_id)
+            if current is not None and current.active_task_id == task.task_id:
+                self._registry.complete_task(worker_id, success=False)
+            task.assigned_worker_id = None
+            task.dispatched_at = time.time()
+            if task.task_id not in self._unassigned_tasks:
+                self._unassigned_tasks.append(task.task_id)
+            logger.info("Task %s requeued after dispatch send failure to worker %s", task.task_id, worker_id)
+            return 1
+
     def release_refused_result(self, worker_id: str, task_id: Any) -> int:
         """Free ``worker_id`` and requeue its task after its result was refused, once per task per round.
 
@@ -462,11 +491,16 @@ class WorkerCoordinator:
             # -- otherwise the task waits the full reassignment timeout before the next reaper sweep.
             if self._registry.get(worker_id) is None:
                 return None
-            if not self._unassigned_tasks:
-                return None
-
-            task_id = self._unassigned_tasks.pop(0)
-            task = self._pending_tasks.get(task_id)
+            # Skip queue ids whose task is gone and keep looking, so one orphaned id costs nothing:
+            # the task behind it goes out in this call (juniper-cascor's loop, migration plan row 10).
+            task_id = None
+            task = None
+            while self._unassigned_tasks:
+                task_id = self._unassigned_tasks.pop(0)
+                task = self._pending_tasks.get(task_id)
+                if task is not None:
+                    break
+                logger.warning("Orphaned unassigned task id %s -- skipping", task_id)
             if task is None:
                 return None
 

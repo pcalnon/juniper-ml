@@ -40,6 +40,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Four of juniper-cascor's worker-pool behaviors come to the shared pool** (stage 2 of the cascor worker-pool
+  migration, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` rows 9, 10, 11 and 20; the
+  Overtoad's ruling Q2 of 2026-12-20). Each was cascor's, and each makes the shared pool keep a worker it used to lose
+  or lose time on.
+  - **A failed `task_assign` send is rolled back at once (row 9).** `_try_dispatch_task` catches an exception from
+    `send_json` or `send_bytes` and calls the new `WorkerCoordinator.requeue_after_dispatch_failure(worker_id, task_id)`:
+    the task goes to the tail of the queue, the worker is freed when its registry slot still holds that task, and the
+    session goes on. A task that is gone, finished or no longer assigned to the worker is left alone, and the method
+    returns the number of tasks requeued (1 or 0). It is new public API on an exported class, so it ships in the 0.8.0
+    minor. Before, the exception ended the session, and the stream's `finally` requeued and deregistered.
+  - **An orphaned queue id costs nothing (row 10).** `get_next_assignment` drops a queue id whose task is gone, logs a
+    WARNING, and tries the next one, so the task behind it goes out in the same call. Before, the call returned `None`
+    after dropping one id. The registry is still asked about the task it finds, so a busy worker is still refused.
+  - **A message that is not a JSON object is answered and the session goes on (row 11).** The message loop sends
+    `error` `Message must be a JSON object` and reads the next frame. Before, `msg.get` raised `AttributeError` and
+    the session ended.
+  - **A session's end drops the worker's anomaly history (row 20).** The stream's `finally` calls
+    `clear_worker(worker_id)` on the coordinator's anomaly detector when it has one, so the history cannot grow
+    across churn and a recycled id cannot inherit it. `AnomalyDetector.clear_worker` existed and nothing called it.
+  - Tests: `tests/test_worker_stream_keeps_the_session.py` (new) and `tests/test_orphan_queue_id_is_dropped.py`, whose
+    first case now asserts the same-call dispatch. Each fails on 0.7.2's code.
+
 - **`create_app` switches FastAPI's native telemetry off.** FastAPI 0.142 added OpenTelemetry
   instrumentation (tracing, metrics, logs and operation spans), on by default, and the factory passed
   no `telemetry=`. On FastAPI 0.142 or later an app it built stayed dormant only until something

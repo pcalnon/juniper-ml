@@ -219,6 +219,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The shared worker pool takes four of juniper-cascor's behaviors, and the fork-drift gate joins two pairs** (stage 2
+  of `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 9, 10, 11 and 20; the
+  Overtoad's ruling Q2 of 2026-12-20). juniper-service-core rolls a failed `task_assign` send back at once
+  (`WorkerCoordinator.requeue_after_dispatch_failure`), skips an orphaned queue id and sends the task behind it in the
+  same call, answers a message that is not a JSON object without ending the session, and drops a worker's anomaly
+  history when its session ends; its `CHANGELOG.md` has the detail. `tests/test_service_fork_drift.py` promotes
+  `worker-non-object-json-refused-shared` and `worker-dispatch-send-rollback-shared`: their `ENFORCED` twins gain the
+  shared pool as a second site, so the gate holds 22 guards at 65 sites, one of them `KNOWN_GAP` (cascor's total-byte
+  budget). `docs/REFERENCE.md` 0.6.129.
+
 - **`[recurrence]` admits juniper-recurrence-client 0.4.0: the pin is `juniper-recurrence-client>=0.3.0,<0.5.0`**, from
   `<0.4.0`. 0.4.0 (cut 2026-12-20) adds `alignment` to `train` and `crossval`, which juniper-recurrence 0.9.0 accepts;
   0.11.6's cap kept every `juniper-ml[recurrence]` and `[all]` install on 0.3.1. The floor stays at 0.3.0. The pin
