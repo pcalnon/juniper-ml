@@ -500,7 +500,8 @@ class WorkerCoordinator:
                 task = self._pending_tasks.get(task_id)
                 if task is not None:
                     break
-                logger.warning("Orphaned unassigned task id %s -- skipping", task_id)
+                # The id is not logged: CodeQL traces queue ids to worker-supplied task_id values (py/log-injection).
+                logger.warning("Orphaned unassigned task id skipped (no pending task)")
             if task is None:
                 return None
 
