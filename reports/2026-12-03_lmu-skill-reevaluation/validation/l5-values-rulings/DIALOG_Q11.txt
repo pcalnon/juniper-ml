@@ -1,0 +1,21 @@
+CHECKED COPY by lane L5Q11C (session 11, 2026-12-20, UTC) of lane L5RC's tmp/reeval/l5/v0_3_rev2_check/DIALOG_FORMS.txt, findings
+L5Q11C-5 and L5Q11C-6 applied (tmp/reeval/l5/q11_check/findings.txt); the question file it summarizes is
+QUESTIONS_L5V_Q11_checked.txt beside this file; limits checked by check_dialog_forms_checked.py (check_dialog_forms_checked.out).
+DIALOG FORMS -- lane L5RC's question for the Overtoad (session 11, 2026-12-20, UTC). Plain text, one field per line.
+Each form summarizes one question of QUESTIONS_L5V_Q11plus.txt (beside this file), whose candidate texts stay the record;
+option 1 is candidate A, option 2 B, option 3 C. One dialog of one question. Limits checked by check_dialog_forms.py
+beside this file (check_dialog_forms.out): header at most 12 characters; question at most two sentences; two to four
+options; label at most 6 words, the first ending "(Recommended)" and no other; description at most 45 words; no study
+value in view.
+
+##### Dialog 5 (how the volatility baseline forecasts)
+
+=== L5V-Q11
+Header: Vol forecast
+Question: The volatility model you chose is fixed as a fit, but nothing says how it forecasts the coming days' variance on the scored rows. Should its update run on from training into the scored days, and should its forecast include the average return's square?
+Option 1 label: Run on, add the mean (Recommended)
+Option 1 description: Run the variance update from the first training day through the scored days, sum its forecasts over the horizon and add the average return's square for each day, so it forecasts the same raw squared returns the other two baselines do. Small code change.
+Option 2 label: Run on, no mean term
+Option 2 description: As option 1 without the average return's square: the prepared code's form, only its starting point changed. It forecasts the variance alone, so it falls short of the raw squared returns the other two baselines forecast by that square each day.
+Option 3 label: Restart at the scored days
+Option 3 description: Start the update afresh at each fold's first scored day from the training variance, adding the average return's square as option 1 does. It ignores what the days just before say about current volatility, so the first scored days get a near-average forecast.

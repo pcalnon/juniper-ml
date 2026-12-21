@@ -1,0 +1,377 @@
+QUESTIONS FOR THE OVERTOAD -- line L5's values preparation, after draft v0.3 (lane L5T, session 11, 2026-12-19, UTC)
+Prepared by lane L5T for an independent premise check and then for the orchestrator, who asks the Overtoad. Plain text.
+CHECKED COPY (lane L5TQ, 2026-12-19/20 UTC): lane L5T's QUESTIONS_L5V.txt with lane L5TQ's corrections
+(tmp/reeval/l5/values_triage_check/findings.txt, L5TQ-1 to L5TQ-15) and two added questions, L5V-Q8 and L5V-Q9. Texts
+are written against tmp/reeval/l5/values_triage_check/draft_v0_3_pass3_plus_L5T_checked.md (v0.3 pass 3 with
+v0_3_fixes_checked.json applied) and VALUES_SPEC_plus_L5T_checked.txt beside it; every quoted "old" string occurs
+once there (checked: check_candidate_olds.out beside this file).
+
+What binds now: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 837bb5de...), the plan v0.11 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md,
+sha256 fe7ab9bf...) where v1.5 does not depart from it, and the Overtoad's rulings on line L5's questions:
+reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/ANSWERS.txt (L5D-Qn of 2026-12-13) and
+reports/2026-12-03_lmu-skill-reevaluation/validation/l5-open-points-rulings/ANSWERS.txt (L5P-Qn of 2026-12-14 and
+2026-12-19). The draft these questions belong to: line L5's pre-registration v0.3
+(tmp/reeval/l5/prereg_v0_3_pass2/l5_preregistration_DRAFT_v0_3_pass3.md, sha256 cc117242...), with lane L5T's fixes
+applied (tmp/reeval/l5/values_triage/v0_3_fixes.json, which writes v0_3_pass3_plus_L5T_fixes.md beside this file).
+Each "Text:" below is written against that patched file: it quotes the sentence it changes, and each quoted sentence
+occurs once there (checked: candidates_dry_run.out beside this file). Line numbers in premises are of the unpatched
+v0.3 (cc117242...) unless another file is named.
+
+Where the questions come from: lane L5VP's values preparation (tmp/reeval/l5/values_prep/DESIGN.md, "The option
+registry" and "Findings of the preparation") left 28 options with no default; lane L5T's TRIAGE.txt
+(tmp/reeval/l5/values_triage/) classes each against v0.3. Nine choices are left that no document fixes: gaps L5VP-G1,
+G2 (its h-1 target), G3, G4 (a), G4 (c), G8 and finding 4, and two lane L5TQ found (whether the duplication reaches
+NF_h's interval, left open by VALUES_SPEC v0.3 line 267; the table read below its smallest nu, 2.5). Each is asked before any SESOI, PES, NF_h or q value is computed, and none needs a value in view:
+no value of line L5 exists (the values lane has not run). Each is post hoc only relative to the study's results, which
+every line has read (PR-0.5's label applies to those).
+Labels: L5V-Q1 to L5V-Q9 (V for the values triage), cited outside this file as "L5V-Qn of <RULINGS-TIME>", a ruled text
+carrying "(the Overtoad's ruling L5V-Qn of <RULINGS-TIME>, before any value: L5-0.4)". They are neither L5D-Qn, L5P-Qn,
+the plan's Part 13 questions Q1 to Q7, nor any earlier ruling's labels. Every recommended candidate is A.
+Order: NF_h's fit first (L5V-Q1, Q7, Q9, Q8), then q's HAR (L5V-Q2, Q3), then the signals (L5V-Q4, Q5) and the
+tier-3 lists (L5V-Q6); DIALOG_FORMS_checked.txt beside this file gives three dialogs in that order.
+
+=====================================================================================================================
+THE FITS (NF_h and q)
+=====================================================================================================================
+
+L5V-Q1. M2's likelihood: where its variance recursion starts, and nu's range [gap L5VP-G1]
+Question: NF_h's estimator M2 is "as line L2 sized" it, but L2's function and lane L5VP's code start the GARCH variance
+recursion differently and bound nu differently. Which likelihood is M2?
+Premises (verbatim):
+- v0.3 line 128 (L5-2.4 (a)): "NF_h's estimator: M2, the per-ticker GARCH(1,1) fit with unit-variance Student-t
+  innovations by maximum likelihood" ... "As line L2 sized M2 (`util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py`,
+  its floor runs; `util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py`, `floor_from_table`): one fit per (dataset, ticker)".
+- util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py line 370: "Conditional variances of a GARCH(1,1), started at the sample
+  variance."; line 427: "r = r - r.mean()"; line 430: "bounds=[(1e-6, 2.0), (1e-6, 0.5), (0.0, 0.9998), (2.1, 200.0)]".
+- tmp/reeval/l5/values_prep/DESIGN.md line 161: "Line L2's `floor_m2` (which sized M2, DR-9) demeans and starts sigma2
+  at the sample variance, which arch cannot express; arch starts the recursion from a backcast."
+- tmp/reeval/l5/prereg_v0_3_pass2/VALUES_SPEC_v0_3_pass3.txt line 273: "Duplicate: arch's fit against an independent
+  maximization of the same Student-t GARCH(1,1) likelihood (scipy)".
+What it moves: every NF_h (V10) and, through V11's GARCH(1,1) baseline ("GARCH as V10"), every q and m_U3.
+Candidates:
+ A (recommended) Line L2's form: the returns demeaned by their sample mean, the recursion started at their sample
+   variance, alpha + beta below 0.9999, nu between 2.1 and 200, alpha at most 0.5 and omega at most twice the sample
+   variance, from `floor_m2`'s three fixed starts, computed by `floor_m2` itself and by an independent maximization of
+   the same likelihood over the same bounds. Why: L5-2.4 (a) takes M2 "As line L2 sized M2", and DR-9's error figures
+   for M2 (root mean squared error of F_1 0.178, quoted in L5-2.4 (a)) are this function's (line L2's size runs call
+   it: `util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py` line 904); its nu bound of 200 also caps the flat likelihood
+   ridge at large nu (lane L5VP's finding 4). Consequence: CPU NOT MEASURED and possibly far above lane L5VP's estimate
+   (ESTIMATE.txt, made with arch): `floor_m2`'s variance filter is compiled only where numba imports (l2_stats.py
+   `_garch_filter_fast`), and the JuniperRecurrence environment, where VALUES_SPEC v0.3 G3 runs the GARCH fits, has no
+   numba (JuniperCascor1 has numba 0.67.0 and no arch), so each likelihood evaluation runs a Python loop over the
+   series; about 336,000 bootstrap refits depend on it, so a timing probe (or the fits run in JuniperCascor1, a change
+   to G3) comes before the values lane; code: l5v_fit_recurrence.py's path A (_nf_path_a and the GARCH baseline fit)
+   moves from arch to floor_m2's likelihood, path B's likelihood takes L2's start and bounds, NU_HI 500 -> 200. Text:
+   L5-2.4 (a): replace "fit with unit-variance Student-t innovations by maximum likelihood;" by "fit with
+   unit-variance Student-t innovations by maximum likelihood, in line L2's form (`floor_m2` of
+   `util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py`: the returns demeaned by their sample mean, the variance recursion
+   started at their sample variance, alpha + beta below 0.9999, nu between 2.1 and 200, alpha at most 0.5, omega at
+   most twice the sample variance, from its three fixed starts), computed by that function and by an independent
+   maximization of the same likelihood over the same bounds (the Overtoad's ruling L5V-Q1 of <RULINGS-TIME>, before
+   any value: L5-0.4);"; and VALUES_SPEC V10: replace "Duplicate: arch's fit against an independent maximization" by
+   "Duplicate: line L2's `floor_m2` (L5-2.4 (a), ruling L5V-Q1) against an independent maximization".
+ B arch's own form: `arch_model(mean="Zero", vol="GARCH", dist="studentst")` on the demeaned returns, the recursion
+   started from arch 9.0.0's default backcast, nu up to 500. Why not first: what lane L5VP built and tested, the
+   standard library's estimator, but not the estimator whose error DR-9 measured, and nu up to 500 leaves the flat
+   ridge wide. Consequence: no code change. Text: L5-2.4 (a): replace "fit with unit-variance Student-t innovations by
+   maximum likelihood;" by "fit with unit-variance Student-t innovations by maximum likelihood, as arch 9.0.0 fits it
+   (`arch_model(mean="Zero", vol="GARCH", dist="studentst")` on the returns demeaned by their sample mean, the
+   recursion started from arch's default backcast, nu up to 500), and by an independent maximization of the same
+   likelihood (the Overtoad's ruling L5V-Q1 of <RULINGS-TIME>, before any value: L5-0.4);".
+ C arch with the sample variance as its backcast: as B, the backcast set to the demeaned returns' sample variance
+   (the first variance then omega + (alpha + beta) times it). Why not first: close to line L2's start but not equal to
+   it, and still nu up to 500; it matches neither the sized estimator nor arch's default. Consequence: no code change.
+   Text: L5-2.4 (a): replace "fit with unit-variance Student-t innovations by maximum likelihood;" by "fit with
+   unit-variance Student-t innovations by maximum likelihood, as arch 9.0.0 fits it (`arch_model(mean="Zero",
+   vol="GARCH", dist="studentst")` on the returns demeaned by their sample mean, the recursion's backcast set to their
+   sample variance, nu up to 500), and by an independent maximization of the same likelihood (the Overtoad's ruling
+   L5V-Q1 of <RULINGS-TIME>, before any value: L5-0.4);".
+
+L5V-Q7. When the two paths' maximum-likelihood fits disagree [lane L5VP's finding 4]
+Question: For NF_h's and q's likelihood fits, the two independent paths can stop at different maxima of the same
+function (short series), or at different nu on a flat ridge. Is such a disagreement explained by checking that both
+compute the same function and taking the higher maximum?
+Premises (verbatim):
+- v0.3 line 85 (L5-1.11): "a deterministic statistic (a test statistic, a Delta, a ratio) by two implementations, or by
+  the harness and the model API (two processes on one seed prove determinism, not correctness), agreeing exactly or
+  within 1e-8 relative (proposed ...)" and "A failed duplication is reported and blocks the verdicts that read the
+  number until explained."
+- VALUES_SPEC_v0_3_pass3.txt lines 60-61: "A disagreement blocks the value until explained (L5-1.11)."
+- tmp/reeval/l5/values_prep/DESIGN.md line 475 (finding 4): "**Short series stay multimodal**: on the GARCH-t synthetic
+  root the revised paths agree on every V10 value, but one fold-0 GARCH baseline fit (about 250 training rows) reached
+  a higher maximum in path A (beta at its 0 bound) than in path B (log-likelihood 0.10 lower)"; and lines 489-493:
+  "whether such a disagreement may be explained by taking the higher of two maxima of the SAME function (each path's
+  likelihood checked at the other's estimate) is a rule L5-1.11 does not state" and "whether a flat ridge is reported
+  as "weakly identified" instead is for the review round".
+What it moves: which NF_h and q values are printed or blocked (V10, V11), and so which U3 verdicts can be read.
+Candidates:
+ A (recommended) Higher maximum, checked: where each path's log-likelihood at the other's estimate reproduces the
+   other's reported maximum within the fit's stated tolerance (the same function), both take the estimate with the
+   higher maximum, both maxima recorded; where the maxima agree within it and the estimates differ (a flat ridge), the
+   value is computed at the higher maximum and reported weakly identified, both estimates beside it; where the check
+   fails, the number stays blocked. Why: L5-1.11 blocks "until explained"; the same-function check proves both paths
+   implement the likelihood, so what remains is one optimizer stopping short, and a maximum-likelihood estimate is the
+   higher maximum. Consequence: CPU negligible (two likelihood evaluations a fit; lane L5VP's fit script already runs
+   them: cross_check_same_function); code: l5v_driver.py _compare_fit and _same_function accept the higher maximum and
+   record the weakly identified mark. Text: L5-1.11: replace "A failed duplication is reported and blocks the verdicts
+   that read the number until explained." by "A failed duplication is reported and blocks the verdicts that read the
+   number until explained. For a maximum-likelihood fit (NF_h's M2, q's GARCH(1,1): L5-2.4) the explanation is fixed
+   here: where each implementation's log-likelihood at the other's estimate reproduces the other's reported maximum
+   within the fit's stated tolerance, both take the estimate with the higher maximum, both maxima recorded; where the
+   maxima agree within it and the estimates differ, the value is computed at the higher maximum and reported weakly
+   identified, both estimates beside it; where the check fails, the number stays blocked (the Overtoad's ruling L5V-Q7
+   of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Block, as written: the value is written null, every verdict that reads it blocked until the orchestrator explains
+   it in the deviation log, and the values lane lists each one. Why not first: no new rule, but on fold-0 baselines of
+   about 250 training rows and near-Gaussian tickers it can block q or NF_h on several datasets, and with them their
+   U3 verdicts, for a cause the same-function check already identifies. Consequence: no code change. Text: L5-1.11:
+   replace "A failed duplication is reported and blocks the verdicts that read the number until explained." by "A
+   failed duplication is reported and blocks the verdicts that read the number until explained; for a
+   maximum-likelihood fit (L5-2.4) the number is written null and listed, whatever its cause (the Overtoad's ruling
+   L5V-Q7 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C More starts, then block: both paths refit a disagreeing fit from a fixed grid of starts (nu 4, 8, 16, 32, 64 and
+   128, each with three (alpha, beta) pairs: proposed) and keep their own best; a disagreement after that is blocked
+   as in B. Why not first: it may still disagree on a flat ridge, where more starts do not settle nu, and it costs 18
+   starts per disagreeing fit. Consequence: CPU up to about 18 times the disagreeing fits' share (a minority of fits);
+   code: l5v_fit_recurrence.py gains the grid. Text: L5-1.11: replace "A failed duplication is reported and blocks the
+   verdicts that read the number until explained." by "A failed duplication is reported and blocks the verdicts that
+   read the number until explained; a maximum-likelihood fit (L5-2.4) whose two implementations disagree is refitted by
+   both from a fixed grid of starts (nu 4, 8, 16, 32, 64 and 128, each with three pairs of alpha and beta: proposed),
+   each keeping its best, and stays blocked if they still disagree (the Overtoad's ruling L5V-Q7 of <RULINGS-TIME>,
+   before any value: L5-0.4)."
+
+L5V-Q2. The volatility proxy HAR is fitted to at h 1 [gap L5VP-G2, its h-1 target]
+Question: At h 1 the Phase-1 file gives two volatility targets, the squared return RV_1 and the absolute return. Which
+one is HAR fitted to for q (and so for U3's threshold at h 1, which q's margin serves)?
+Premises (verbatim):
+- preregistration_phase1.md lines 163-164 (PR-1.2c): "RV_h(t) = y_1(t)^2 + ... + y_1(t+h-1)^2 (realised variance from
+  daily returns); at h 1 also |y_1(t)|, the study's positive-control target."
+- preregistration_phase1.md line 192 (PR-1.3, U3 row): "RV_h, per ticker; every h".
+- preregistration_phase1.md lines 247-248 (U3 metric): "A forecast g of the absolute return (the study's volatility
+  cells) enters as k g^2, k the fold's train mean of y_1^2 over its train mean of g^2."
+- v0.3 line 240 (L5-7.2): "Targets: |y_1| at h 1 and RV_h at every h of the grid (PR-1.2c)".
+- tmp/reeval/l5/values_prep/DESIGN.md line 163: "q's proxy at h 1 (RV_1 = y_1^2, or the absolute-return target abs(y_1)
+  with forecasts entering as k g^2: PR-1.3's U3 metric)".
+What it moves: q and m_U3 at h 1 on every dataset (V11), among them the q E2's share margin reads (ruling L5D-Q20).
+Candidates:
+ A (recommended) RV_1: HAR fitted to RV_h at every h, RV_1 = y_1^2 at h 1; the |y_1| target stays T3.2's, beside. Why:
+   PR-1.3's U3 row scores RV_h "every h"; PR-1.2c's |y_1| is "also" there, the positive control's target; and k g^2
+   maps a forecast of the absolute return (PR-1.3: "the study's volatility cells"), which a baseline fitted to the
+   variance proxy is not. Consequence: no CPU change; no code change (--g2-h1-target rv1). Text: L5-2.4 (b): replace
+   "q needs the baselines' forecasts on the study's eval rows (not a model under test: PR-2.1)." by "q needs the
+   baselines' forecasts on the study's eval rows (not a model under test: PR-2.1), HAR fitted to RV_h at every h, RV_1 =
+   y_1^2 at h 1, the HAR that U3's threshold also reads at h 1 (the Overtoad's ruling L5V-Q2 of <RULINGS-TIME>, before any
+   value: L5-0.4)."
+ B |y_1|: at h 1 HAR is fitted to the absolute return and its forecast g enters as k g^2, as the LMU's volatility
+   cells do. Why not first: like for like with the study's positive-control target (and with E2's comparison, whose
+   C5 (ii) task runs on the absolute-return target: ruling L5D-Q20, L5-6.5, and reads this q at h 1), but it puts
+   PR-1.3's map for "the study's volatility cells" on a baseline. Consequence: no code change (--g2-h1-target absret_k_g2). Text: L5-2.4 (b):
+   replace "q needs the baselines' forecasts on the study's eval rows (not a model under test: PR-2.1)." by "q needs
+   the baselines' forecasts on the study's eval rows (not a model under test: PR-2.1), HAR fitted to RV_h at h 2 to 63
+   and at h 1 to |y_1|, its forecast g entering as k g^2 (PR-1.3's U3 metric), the HAR that U3's threshold also reads at h 1
+   (the Overtoad's ruling L5V-Q2 of <RULINGS-TIME>, before any value: L5-0.4)."
+ C Both, the stronger kept: HAR fitted both ways at h 1 and the one with the lower mean QLIKE taken as HAR. Why not
+   first: it chooses a baseline by its losses on the eval rows (baselines only, no model under test, but a third
+   choice no document names). Consequence: code: a new choice in l5v_fit_recurrence.py and l5v_common.py OPTIONS.
+   Text: L5-2.4 (b): replace "q needs the baselines' forecasts on the study's eval rows (not a model under test:
+   PR-2.1)." by "q needs the baselines' forecasts on the study's eval rows (not a model under test: PR-2.1), HAR fitted
+   to RV_h at every h and at h 1 also to |y_1| (its forecast g entering as k g^2), the one with the lower mean QLIKE
+   being HAR at h 1 for q and for U3's threshold (the Overtoad's ruling L5V-Q2 of <RULINGS-TIME>, before any value:
+   L5-0.4)."
+
+L5V-Q3. HAR per ticker or pooled over a dataset's tickers [gap L5VP-G3]
+Question: On a five-ticker or pooled dataset, is HAR fitted per ticker or once on the pool, for q and for U3's
+threshold?
+Premises (verbatim):
+- preregistration_phase1.md line 192 (PR-1.3, U3 row): "RV_h, per ticker; every h" and "each of HAR (1-, 5- and
+  22-session averages) and GARCH(1,1) on the same folds (T3.2), and the per-ticker train mean".
+- v0.3 line 128 (L5-2.4 (a)): "M2, the per-ticker GARCH(1,1) fit"; line 129 (L5-2.4 (b)): "L_trainmean the per-ticker
+  train-mean variance forecast's".
+- tmp/reeval/l5/values_prep/DESIGN.md line 164: "HAR per ticker or pooled over the dataset's tickers (the train-mean is
+  per ticker; GARCH is per ticker in every reading)".
+What it moves: q and m_U3 on the 16 five-ticker study datasets and the two pooled datasets (V11), and T3.2's HAR.
+Candidates:
+ A (recommended) Per ticker: each ticker's HAR fitted on its own training rows in each fold, as its train mean and its
+   GARCH(1,1) are. Why: PR-1.3 states U3's target per ticker and its train-mean baseline per ticker; a pooled least
+   squares fit on raw RV weights the most volatile tickers. Consequence: no CPU change of note; no code change
+   (--g3-har-pooling per_ticker). Text: L5-7.2: replace "GARCH(1,1) and the per-ticker train mean as baselines (the
+   study's I.3 item 8)." by "GARCH(1,1) and the per-ticker train mean as baselines (the study's I.3 item 8), HAR and
+   GARCH(1,1) each fitted per ticker on each fold's training rows, as q's are (L5-2.4 (b)) (the Overtoad's ruling
+   L5V-Q3 of <RULINGS-TIME>, before any value: L5-0.4)."
+ B Pooled: one HAR per fold and dataset, fitted on all its tickers' training rows, as the LMU's readout is fitted on
+   the pool. Why not first: it matches how the model under test is fitted, but not the per-ticker baselines PR-1.3
+   names beside HAR. Consequence: no code change (--g3-har-pooling pooled_over_tickers). Text: L5-7.2: replace
+   "GARCH(1,1) and the per-ticker train mean as baselines (the study's I.3 item 8)." by "GARCH(1,1) and the per-ticker
+   train mean as baselines (the study's I.3 item 8), GARCH(1,1) fitted per ticker and HAR once per fold on all the
+   dataset's tickers' training rows, as the LMU's readout is, for U3's threshold and for q (L5-2.4 (b)) (the
+   Overtoad's ruling L5V-Q3 of <RULINGS-TIME>, before any value: L5-0.4)."
+
+L5V-Q9. NF_h at h > 1 when the fitted nu lies below the table's smallest nu [lane L5TQ's L5TQ-2; added by lane L5TQ]
+Question: F_h for h > 1 is read from line L2's table by interpolation "between the table's grid points", whose smallest
+nu is 2.5, but M2's fit admits nu down to 2.1 (line L2's bound), so a ticker's fit or its bootstrap refits can fall
+below the table. What is read there?
+Premises (verbatim):
+- v0.3 line 128 (L5-2.4 (a)): "read at the fitted nu by linear interpolation in 1/nu between the table's grid points
+  (the Gaussian at 1/nu = 0)".
+- reports/2026-12-03_lmu-skill-reevaluation/l2/sims/vol_truth.json, floor_table.nu: [2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0,
+  7.0, 8.0, 10.0, 15.0, 20.0, 30.0, 50.0, inf] (the grid only; no table value read).
+- util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py line 430: "(2.1, 200.0)" (nu's bound in `floor_m2`).
+- tmp/reeval/l5/values_prep/code/l5v_fit_recurrence.py line 128: "Table reads outside the grid: linear_in_inv_nu clamps
+  at the end points (numpy.interp's rule; the Gaussian is 1/nu = 0)".
+What it moves: NF_h at h 2 to 63 (and their intervals' endpoints) for any ticker whose fit, or any bootstrap refit,
+stops below nu 2.5 (V10), and through NF_h q and m_U3 (V11). F_1 is closed-form at any nu and is not affected.
+Candidates:
+ A (recommended) Clamp: below nu 2.5, F_h for h > 1 is the table's value at 2.5, F_1 still in closed form at the
+   fitted nu; each clamped read counted and listed per (dataset, ticker), refits included. Why: it reads only values
+   the table measured (no extrapolation past line L2's simulations), it is lane L5VP's built and tested rule, and an
+   error e in NF_h moves U3's boundary by delta_3 e only (D4-R3, quoted in L5-2.4 (a)). Consequence: no CPU change; no
+   code change beyond the count. Text: L5-2.4 (a): replace "read at the fitted nu by linear interpolation in 1/nu
+   between the table's grid points (the Gaussian at 1/nu = 0)" by "read at the fitted nu by linear interpolation in
+   1/nu between the table's grid points (the Gaussian at 1/nu = 0), a fitted nu below the table's smallest (2.5) read
+   at that smallest grid point for h > 1 and counted, F_1 in closed form at the fitted nu (the Overtoad's ruling L5V-Q9
+   of <RULINGS-TIME>, before any value: L5-0.4)".
+ B Extrapolate: below nu 2.5, F_h extended linearly in 1/nu from the table's two smallest-nu points. Why not first: it
+   keeps F_h moving with nu as F_1 does, but past the range line L2 simulated. Consequence: code: a new table-read rule
+   in both paths. Text: L5-2.4 (a): replace "read at the fitted nu by linear interpolation in 1/nu between the table's
+   grid points (the Gaussian at 1/nu = 0)" by "read at the fitted nu by linear interpolation in 1/nu between the
+   table's grid points (the Gaussian at 1/nu = 0), and below the table's smallest nu (2.5) by the line through its two
+   smallest-nu points, counted (the Overtoad's ruling L5V-Q9 of <RULINGS-TIME>, before any value: L5-0.4)".
+ C Withhold: a point fit below nu 2.5 leaves that ticker's NF_h at h > 1 null (its dataset's q and U3 verdicts at those
+   h blocked, listed); a refit below it is dropped from the interval and counted. Why not first: nothing read outside
+   the table, but it can block U3 at h > 1 on a whole dataset for one heavy-tailed ticker. Consequence: code: a
+   withholding path in both paths and the driver. Text: L5-2.4 (a): replace "read at the fitted nu by linear
+   interpolation in 1/nu between the table's grid points (the Gaussian at 1/nu = 0)" by "read at the fitted nu by
+   linear interpolation in 1/nu between the table's grid points (the Gaussian at 1/nu = 0); a fit below the table's
+   smallest nu (2.5) leaves NF_h at h > 1 null, its verdicts blocked and listed, and a refit below it is dropped from
+   the interval and counted (the Overtoad's ruling L5V-Q9 of <RULINGS-TIME>, before any value: L5-0.4)".
+
+L5V-Q8. Whether NF_h's bootstrap interval is computed by both paths [lane L5TQ's L5TQ-1; added by lane L5TQ]
+Question: NF_h's value is computed by two independent paths; its bootstrap interval (2 x 2,000 refits a ticker) is
+printed beside it but read by no verdict. Is the interval computed by both paths too?
+Premises (verbatim):
+- v0.3 line 85 (L5-1.11): "Every number a verdict reads is computed twice by independent paths".
+- v0.3 line 72 (L5-1.5 (c), U3): "D = mean L_model - (1 + delta_3) mean L_baseline + delta_3 NF_h" (the point value).
+- VALUES_SPEC_v0_3_pass3.txt lines 58 and 267: "every value is computed twice by independent paths"; "(twice that if
+  G2's duplication is read to reach the interval: lane L5PQ's L5PQ-19)".
+- tmp/reeval/l5/points_check/findings.txt line 301-302 (L5PQ-19): "(twice that if the duplication rule, L5-1.11 and
+  VALUES_SPEC.txt G2, is read to reach the interval)".
+What it moves: no value; whether the interval's endpoints are checked by a second path, what an endpoint disagreement
+blocks, and the fits' CPU (path B's refits cost about a sixth of a refit pair: ESTIMATE.txt).
+Candidates:
+ A (recommended) Both paths, the interval too; an endpoint disagreement withholds that interval only (no verdict reads
+   it), NF_h's point still decided by its own comparison. Why: VALUES_SPEC v0.3 G2 duplicates "every value", the
+   interval's endpoints are printed values (L5-2.4 (a)'s table: "each with its interval in `values.json`"), and lane
+   L5VP's code already refits by both paths. Consequence: CPU as lane L5VP estimated (ESTIMATE.txt counts A + B per
+   refit); code: l5v_driver.py's comparison withholds the interval, not NF_h, on an endpoint disagreement. Text:
+   L5-2.4 (a): replace "pooled ticker fitted on its own rows, a cost of the values lane" by "pooled ticker fitted on
+   its own rows, every one of these fits made by both paths of L5-1.11, an endpoint that disagrees withholding that
+   interval only, since no verdict reads it (the Overtoad's ruling L5V-Q8 of <RULINGS-TIME>, before any value:
+   L5-0.4), a cost of the values lane"; and VALUES_SPEC V10: replace "twice that if
+   G2's duplication is read to reach the interval" by "twice that: G2's duplication reaches the interval, ruling L5V-Q8".
+ B The point only: NF_h's point by both paths, its interval by path A alone. Why not first: L5-1.11 asks only what a
+   verdict reads, and it saves path B's refits, but a printed interval then has no independent check. Consequence:
+   CPU about a sixth less in the refits; code: path B skips the refits. Text: L5-2.4 (a): replace "pooled ticker
+   fitted on its own rows, a cost of the values lane" by "pooled ticker fitted on its own rows, every one of these
+   refits made by one path, NF_h's point by both (L5-1.11 reaching what a verdict reads; the Overtoad's ruling L5V-Q8
+   of <RULINGS-TIME>, before any value: L5-0.4), a cost of the values lane"; and VALUES_SPEC
+   V10: replace "twice that if G2's duplication is read to reach the interval" by "the interval by one path: ruling
+   L5V-Q8".
+
+=====================================================================================================================
+THE SIGNALS (p_h)
+=====================================================================================================================
+
+L5V-Q4. The in-span signal's standardization: per ticker or over the dataset [gap L5VP-G4 (a)]
+Question: The in-span signal is "standardized over the whole series". On a multi-ticker dataset, is it standardized per
+ticker or over all the dataset's rows together?
+Premises (verbatim):
+- v0.3 line 171 (L5-4.4 (b)): "drawn uniformly on the unit sphere over the columns LD has not found defective on that
+  dataset (...), standardized over the whole series;".
+- the plan, line 732 (T1.2 row): "a random direction of the configuration's own memory columns, standardized over the
+  whole series".
+- v0.3 line 168 (L5-4.3): "R2 is scaled per ticker (each ticker's eval-row variance of y)"; L5-4.4 (a): "an independent standard
+  normal signal per ticker and date" (line 170).
+- tmp/reeval/l5/values_prep/DESIGN.md line 165: ""standardized over the whole series" (L5-4.4 (b)): per ticker over its
+  pool rows, or over the dataset's pool rows".
+What it moves: the sign of each scored block's summed signal, so p_h (V3) on the 16 five-ticker study datasets and the
+pooled datasets, and through p_h every SESOI_U1,h and T1.2 level there (V4, V6, V13); and the signal T1.2 injects.
+Candidates:
+ A (recommended) Per ticker, over its pool's rows, train and eval: each ticker's signal has mean 0 and standard
+   deviation 1. Why: L5-4.3 scales R2 per ticker and the i.i.d. structure is standard normal per ticker (L5-4.4 (a)),
+   so each structure enters every ticker alike; over the dataset, a ticker's signal keeps its own mean, a constant the
+   per-ticker train mean partly absorbs. Consequence: no CPU change; no code change (--g4-signal-standardization
+   per_ticker_pool_rows). Text: L5-4.4 (b): replace "standardized over the whole series;" by "standardized over the
+   whole series, per ticker over its pool's rows, train and eval (the Overtoad's ruling L5V-Q4 of <RULINGS-TIME>,
+   before any value: L5-0.4);".
+ B Over the dataset: one mean and one standard deviation over all the dataset's pool rows. Why not first: one scale
+   for the dataset, the literal "one series" of the pool, but each ticker's signal then keeps its own mean.
+   Consequence: no code change (dataset_pool_rows). Text: L5-4.4 (b): replace "standardized over the whole series;" by
+   "standardized over the whole series, over all the dataset's pool rows, train and eval, together (the Overtoad's
+   ruling L5V-Q4 of <RULINGS-TIME>, before any value: L5-0.4);".
+
+L5V-Q5. The pooled design's common in-span signal [gap L5VP-G4 (c)]
+Question: The pooled design's common arm needs one in-span signal identical across its 20 tickers, but each ticker has
+its own memory columns. How is that signal built?
+Premises (verbatim):
+- v0.3 line 250 (L5-7.9 (c)): "T1.2 runs two arms there, each for the in-span structure: an idiosyncratic signal
+  (independent across tickers) and a common one (identical across tickers)".
+- the plan, line 754: "an idiosyncratic signal (independent across tickers) and a common one (identical across
+  tickers)".
+- tmp/reeval/l5/values_prep/DESIGN.md line 167: "`xs_mean_memory` (a direction of the cross-sectional mean of the
+  tickers' memory columns, identical for every ticker; equal to the memory of the mean input, the memory being
+  linear)".
+What it moves: p_h of the common arm (V3: blocks P and G, both pooled datasets, both pooled configurations), and the
+signal T1.2's common arm injects.
+Candidates:
+ A (recommended) The mean memory: a random direction of the cross-sectional mean of the 20 tickers' memory columns (the
+   memory of their equal-weighted input, the memory being linear in it), standardized, the same series for every
+   ticker. Why: identical across tickers (L5-7.9 (c)) and treating the 20 alike, a direction of memory columns as
+   L5-4.4 (b) draws; lane L5VP built and tested it. Consequence: no code change (--g4-common-arm xs_mean_memory).
+   With L5V-Q4 A, lane L5VP's code (l5v_signals.py in_span_signal) standardizes the common series per ticker after
+   averaging, so the 20 copies are identical exactly where the tickers' pool rows hold the same dates (on a shared
+   calendar); the values lane records any ticker whose dates differ.
+   Text: L5-7.9 (c): replace "and a common one (identical across tickers)," by "and a common one (identical across
+   tickers: a random direction of the cross-sectional mean of the 20 tickers' memory columns, standardized, the same
+   series for every ticker) (the Overtoad's ruling L5V-Q5 of <RULINGS-TIME>, before any value: L5-0.4),".
+ B One ticker's signal, shared: in each repetition one ticker, drawn by the repetition's key, has its in-span signal
+   drawn as L5-4.4 (b) draws it, and that series is used for all 20. Why not first: exactly in span for one ticker,
+   a different one each repetition, and outside the others' spans. Consequence: code: a new choice in l5v_signals.py
+   and l5v_common.py OPTIONS. Text: L5-7.9 (c): replace "and a common one (identical across tickers)," by "and a
+   common one (identical across tickers: in each repetition the in-span signal of one ticker, drawn by the
+   repetition's key, used for all 20) (the Overtoad's ruling L5V-Q5 of <RULINGS-TIME>, before any value: L5-0.4),".
+
+=====================================================================================================================
+THE TIER-3 LISTS (V12)
+=====================================================================================================================
+
+L5V-Q6. Matching catalog effects to T3.1's predictors and T3.3's statistics [gap L5VP-G8]
+Question: The tier-3 lists match catalog effects to each predictor on "universe, horizon and metric" only, and the
+catalog has no predictor field, so lists of predictors sharing a metric would coincide. Should the match also use the
+predictor, through a checked table?
+Premises (verbatim):
+- v0.3 line 143 (L5-2.7): "For each of T3.1's predictors and T3.3's statistics, the values lane extracts from line
+  L1's catalog (way (iv)) the screened effects (PR-5.2) whose universe, horizon and metric match the predictor's".
+- VALUES_SPEC_v0_3_pass3.txt line 297: "V12 THE LITERATURE'S EXPECTED OUTCOMES FOR TIER 3 (L5-2.7)  [ARITH: an
+  extraction, no value]  6 x 8 = 48 lists".
+- tmp/reeval/l5/values_prep/DESIGN.md lines 392-394 (V12): "The catalog has no field naming T3.1's predictors (historical
+  mean, AR(1), short-term reversal, ridge on lags) or T3.3's statistics, so the match needs a reviewed table".
+What it moves: the 48 lists of V12 (no value: an extraction), printed in v0.4 beside Part 2.
+Candidates:
+ A (recommended) Match the predictor too, by a checked table: before the values lane, one lane drafts from the
+   catalog's records a table of the screened effects whose predictor is each T3.1 predictor or T3.3 statistic (each by
+   catalog id, with its reason), an independent lane checks it, and the values lane extracts the lists from the checked
+   table ("none detectable" where it lists none). Why: L5-2.7 asks a list "For each of T3.1's predictors and T3.3's
+   statistics", and the plan's T3.1 row expects "the sign and size the L1 sources report" for the predictor; on
+   universe, horizon and metric alone the lists stop being per predictor. Consequence: no CPU of note; two lanes'
+   work before the values lane; code: none (--g8-v12-match manual_table:<path>). Text: L5-2.7: replace "whose
+   universe, horizon and metric match the predictor's" by "whose predictor, universe, horizon and metric match the
+   predictor's, the predictor matched by a table of catalog effect ids that a lane drafts from the catalog's records
+   before the values lane runs and an independent lane checks (the Overtoad's ruling L5V-Q6 of <RULINGS-TIME>, before
+   any value: L5-0.4)".
+ B As written: universe, horizon and metric only, each list naming every matching effect with its predictor as the
+   catalog's record describes it. Why not first: no table, but the four T3.1 lists then coincide wherever the
+   predictors share a metric. Consequence: code: l5v_driver.py stage_v12 gains a no-table path. Text: L5-2.7: replace
+   "whose universe, horizon and metric match the predictor's" by "whose universe, horizon and metric match the
+   predictor's, the predictor itself unmatched, each effect listed with its predictor as the catalog's record
+   describes it (the Overtoad's ruling L5V-Q6 of <RULINGS-TIME>, before any value: L5-0.4)".

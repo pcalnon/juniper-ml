@@ -1,0 +1,96 @@
+DIALOG FORMS -- line L5's values-triage questions for the Overtoad, in asking order
+Lane L5T, session 11, 2026-12-19 (UTC). Plain text, one field per line.
+CHECKED COPY (lane L5TQ, 2026-12-20 UTC): lane L5T's DIALOG_FORMS.txt (tmp/reeval/l5/values_triage/) with lane L5TQ's
+corrections (findings.txt beside this file: L5TQ-3, L5TQ-13) and forms for the two added questions L5V-Q8 and L5V-Q9.
+Each form summarizes one question of QUESTIONS_L5V_checked.txt (beside this file), whose candidate texts stay the
+record; each option keeps its candidate's meaning (option 1 is candidate A, option 2 B, option 3 C). Three dialogs of
+at most four questions: NF_h's fit, then q's HAR baseline, then the injected signals and the literature lists. Limits
+checked by check_forms.py beside this file (check_forms.out): header at most 12 characters; question at most two
+sentences; two to four options; label at most 6 words, the first ending "(Recommended)" and no other; description at
+most 45 words.
+
+##### Dialog 1 (the noise-floor fit)
+
+=== L5V-Q1
+Header: GARCH start
+Question: The volatility noise floor uses a GARCH model fitted the way an earlier review measured its accuracy, but that review's code and the new code start the model differently and cap its tail-heaviness setting differently. Which form should be used?
+Option 1 label: The measured form (Recommended)
+Option 1 description: Start at the sample variance and cap the tail setting at 200: exactly the estimator whose accuracy was measured, and the cap narrows the flat stretch where two fits disagree. Needs a code change; its run time is unmeasured and may be much longer.
+Option 2 label: Library default
+Option 2 description: The standard library's fit, as built and tested: the variance started from its default smoothed estimate, the tail setting up to 500. No code change, but not the estimator whose accuracy was measured.
+Option 3 label: Library, sample-variance start
+Option 3 description: The library's fit with its starting value set to the sample variance: close to the measured estimator but not equal to it, the tail setting still up to 500. No code change.
+
+=== L5V-Q7
+Header: Two maxima
+Question: Two independent fits of the same likelihood can stop at different peaks on short series, or at different tail values on a flat stretch. Should the higher peak settle it, once each fit is checked to compute the same function?
+Option 1 label: Higher peak, checked (Recommended)
+Option 1 description: If each fit's likelihood at the other's answer reproduces the other's peak, both take the higher peak; on a flat stretch the value is marked weakly identified with both answers beside it; otherwise it stays blocked.
+Option 2 label: Block as written
+Option 2 description: Leave the value blank and block every verdict that reads it until the orchestrator explains it: safe, but it may block several datasets' volatility verdicts for a cause the check already identifies.
+Option 3 label: More starts, then block
+Option 3 description: Refit both from a fixed grid of 18 starting points and keep each one's best; block if they still disagree. It costs more and may still disagree on a flat stretch.
+
+=== L5V-Q9
+Header: Below table
+Question: For multi-day horizons the noise floor is read from a precomputed table whose heaviest tail setting is 2.5, but a fit can land between 2.1 and 2.5. What should be read there?
+Option 1 label: Use the table's edge (Recommended)
+Option 1 description: Read the table's value at 2.5 and count each such case: it uses only values the table measured, and an error here moves the volatility threshold very little. The one-day floor is exact at any setting. No code change.
+Option 2 label: Extend the table's line
+Option 2 description: Continue the table's last segment past 2.5, so the floor keeps changing with the setting, but beyond what the earlier simulations measured. Needs a code change.
+Option 3 label: Leave it blank
+Option 3 description: Leave that stock's multi-day floor blank and block the verdicts that read it: nothing read outside the table, but one heavy-tailed stock can block a whole dataset's multi-day volatility verdicts. Needs a code change.
+
+=== L5V-Q8
+Header: Check range
+Question: The noise floor's value is computed twice, by two independent methods, but its uncertainty range, which is printed and read by no verdict, needs 4,000 refits per stock. Should the range be computed by both methods too?
+Option 1 label: Both methods (Recommended)
+Option 1 description: Compute the range both ways, as every printed value is and as the code already does; a disagreement hides that range only, never the value or a verdict. No extra cost over the current estimate.
+Option 2 label: One method for the range
+Option 2 description: Compute the value both ways and the range one way: the duplication rule asks only for what a verdict reads, and it saves about a sixth of the refitting time, but the printed range then has no independent check.
+
+##### Dialog 2 (the volatility baseline)
+
+=== L5V-Q2
+Header: 1-day proxy
+Question: At one day the Phase-1 file gives two volatility targets, the squared return and the absolute return. Which one should the standard benchmark model (HAR) be fitted to, for the margin of the volatility tests and for the one-day volatility verdict?
+Option 1 label: Squared return (Recommended)
+Option 1 description: Fit HAR to realized variance at every horizon, the squared return at one day, which the volatility verdict scores; the absolute-return target stays a reported extra, as the Phase-1 file's "also" has it.
+Option 2 label: Absolute return
+Option 2 description: At one day fit HAR to the absolute return and convert its forecast to a variance as the model's volatility forecasts are: like for like with the study's control target and the architecture comparison's, but the model's conversion on a benchmark.
+Option 3 label: Both, keep the stronger
+Option 3 description: Fit HAR both ways at one day and keep whichever has the lower loss on the evaluation rows: a benchmark chosen by its losses, a third choice no document names. Needs a code change.
+
+=== L5V-Q3
+Header: HAR pooling
+Question: On the five-stock and twenty-stock datasets, should the HAR benchmark be fitted separately for each stock or once on all the stocks together?
+Option 1 label: Each stock separately (Recommended)
+Option 1 description: As the per-stock training mean and GARCH model that the Phase-1 file names beside HAR are; one pooled fit on raw variance would be dominated by the most volatile stocks.
+Option 2 label: Once on all stocks
+Option 2 description: One fit per fold on every stock's training rows, as the model under test is fitted; but unlike the per-stock benchmarks named beside HAR.
+
+##### Dialog 3 (the injected signals and the literature lists)
+
+=== L5V-Q4
+Header: Signal scale
+Question: The injected test signal is "standardized over the whole series", but a multi-stock dataset has one series per stock. Should it be standardized per stock or over all the stocks together?
+Option 1 label: Per stock (Recommended)
+Option 1 description: Each stock's signal gets average 0 and spread 1, matching how the signal's strength is set per stock and the per-stock random signal; otherwise each stock keeps its own offset, which changes how often the signal's sign flips.
+Option 2 label: All stocks together
+Option 2 description: One average and one spread over the whole dataset: a single scale, but each stock's signal keeps its own average level.
+
+=== L5V-Q5
+Header: Common arm
+Question: The twenty-stock design needs one test signal, identical for every stock, that lies in the model's memory, but each stock has its own memory. How should it be built?
+Option 1 label: Average memory direction (Recommended)
+Option 1 description: A random direction of the twenty stocks' averaged memory, the same series for all: it treats every stock alike and is what was built and tested. No code change.
+Option 2 label: One stock's signal, shared
+Option 2 description: Each repetition takes one stock's own memory signal and gives it to all twenty: exact for that stock, outside the other stocks' memories. Needs a code change.
+
+=== L5V-Q6
+Header: Lit. match
+Question: Each standard predictor's list of published results matches on market, horizon and measure only, and the literature catalog does not record the predictor, so predictors sharing a measure get the same list. Should a checked table also match the predictor?
+Option 1 label: Match by checked table (Recommended)
+Option 1 description: One review lane drafts a table of which cataloged results test each predictor, a second lane checks it, and the lists come from it, as the rule asks for a list per predictor. No computing cost; two review steps first.
+Option 2 label: As written
+Option 2 description: Match on market, horizon and measure only, naming each result's own predictor beside it: no table, but the four return predictors' lists may coincide.
