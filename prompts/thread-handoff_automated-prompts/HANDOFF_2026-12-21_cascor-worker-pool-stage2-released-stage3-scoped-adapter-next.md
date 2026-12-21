@@ -23,13 +23,15 @@ end to end under both values. Report honestly whichever of these could not be ru
   run 50749917248; wheel + sdist in the simple index; the wheel exports `RoundResult`). Stage 2 PRs, all merged:
   juniper-ml#3042 (`31287531`), #3043 (`fc523bfd`), #3047 (`9f9acb25`), #3048 (`e4e850bc`; also widened juniper-ml's
   `[tools]` pin to `>=0.7.2,<0.9.0`).
-- **Open, auto-merge armed** (both juniper-ml): #3050 (release-train archive of
-  `notes/releases/RELEASE_NOTES_juniper-service-core_v0.8.0.md`) and #3051 (branch
-  `docs/cascor-worker-pool-plan-stage2-done`: the plan note's stage 2 update, plus this handoff file). Confirm both
-  merged; if one is BEHIND, use the server-side update-branch API, never a force-push.
-- **cascor worktree created, no changes yet**:
-  `/home/pcalnon/Development/python/Juniper/worktrees/juniper-cascor--feature--worker-pool-stage3-shared-adapter--20261221-0134--39f0e3b5`,
-  branch `feature/worker-pool-stage3-shared-adapter` off juniper-cascor `origin/main` `39f0e3b5`.
+- **Merged** (both juniper-ml): #3050 (`a6ba7270`, the release-train archive of
+  `notes/releases/RELEASE_NOTES_juniper-service-core_v0.8.0.md`) and #3051 (`9653e66a`: the plan note's stage 2
+  update, plus this handoff file).
+- **No cascor worktree exists yet.** The one made while scoping was empty and was removed (with its unpushed local
+  branch) when the Overtoad deferred stage 3 on 2026-12-21. Create a fresh one off juniper-cascor `origin/main` (it was
+  `39f0e3b5` at deferral; take whatever `main` is when you resume) under the centralized `worktrees/` directory, named
+  per `Juniper/AGENTS.md` § Worktree Procedures, on branch `feature/worker-pool-stage3-shared-adapter`. The Verification
+  block below does this. If `main` moved past `39f0e3b5`, re-read the anchors in the design section before relying on
+  them.
 - **Environment hazard**: `JuniperCascor1` has juniper-service-core **0.7.1**, and juniper-recurrence (which caps
   `<0.8.0`) has been run from that env. Do NOT `pip install -U` 0.8.0 into it. Build a throwaway venv under the cascor
   worktree's `tmp/` (never `/tmp`) from `JuniperCascor1`'s Python 3.14 with `juniper-service-core==0.8.0` plus cascor's
@@ -85,10 +87,13 @@ end to end under both values. Report honestly whichever of these could not be ru
 ## Verification to run first
 
 ```bash
-gh pr view 3050 -R pcalnon/juniper-ml --json state,mergeCommit
-gh pr view 3051 -R pcalnon/juniper-ml --json state,mergeCommit
-pip download juniper-service-core==0.8.0 --no-deps -d <cascor-worktree>/tmp/sc080 -q && ls <cascor-worktree>/tmp/sc080
-cd /home/pcalnon/Development/python/Juniper/worktrees/juniper-cascor--feature--worker-pool-stage3-shared-adapter--20261221-0134--39f0e3b5 && git status -sb && git log -1 --oneline
+J=/home/pcalnon/Development/python/Juniper
+cd $J/juniper-cascor && git fetch -q origin && git status -sb | head -1 && git log -1 --oneline origin/main
+git diff --stat 39f0e3b5 origin/main -- src/api/workers src/api/websocket src/api/app.py src/cascade_correlation/cascade_correlation.py pyproject.toml
+sha=$(git rev-parse origin/main)
+WT=$J/worktrees/juniper-cascor--feature--worker-pool-stage3-shared-adapter--$(date +%Y%m%d-%H%M)--${sha:0:8}
+git worktree add -b feature/worker-pool-stage3-shared-adapter "$WT" origin/main && cd "$WT" && git status -sb
+pip download juniper-service-core==0.8.0 --no-deps -d "$WT/tmp/sc080" -q && ls "$WT/tmp/sc080"
 ```
 
 ## Rules that bite here
