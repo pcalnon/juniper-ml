@@ -1,0 +1,138 @@
+CHECKED COPY by lane L5Q11C (session 11, 2026-12-20, UTC) of lane L5RC's tmp/reeval/l5/v0_3_rev2_check/QUESTIONS_L5V_Q11plus.txt,
+with findings L5Q11C-1 to L5Q11C-7 (tmp/reeval/l5/q11_check/findings.txt) applied. The candidate texts are now those of
+tmp/reeval/l5/q11_check/candidate_fixes_checked.json (proved there: apply_<X>_draft_raw.out, apply_<X>_draft_on_fixed.out,
+apply_<X>_vs_raw.out, apply_<X>_vs_on_fixed.out, the arc's applier with --strict); every quotation is checked verbatim by
+tmp/reeval/l5/q11_check/verify_quotes.py (verify_quotes.out). Lane L5RC's text below is otherwise unchanged; where this
+header and the text below disagree about which files hold the candidate texts, this header governs.
+
+QUESTIONS FOR THE OVERTOAD -- lane L5F3's second-pass new points after draft v0.3 rev2 (lane L5RC, session 11, 2026-12-20, UTC)
+Plain text, in the format of tmp/reeval/l5/npr_check/QUESTIONS_L5V_Q10plus.txt. Lane L5RC checked lane L5F3's NPR2-1
+to NPR2-3 (tmp/reeval/l5/prereg_v0_3_rev/NEW_POINTS_REV2.txt; dispositions in findings.txt beside this file). Two are
+settled from the documents (NPR2-2, NPR2-3: fixes_proposed.json and fixes_values_spec.json beside this file); one stays
+open and is asked here: NPR2-1, as L5V-Q11.
+
+The draft these texts belong to: line L5's pre-registration v0.3 rev2
+(tmp/reeval/l5/prereg_v0_3_rev/l5_preregistration_DRAFT_v0_3_rev2.md, sha256 8c7368762e3737f8...) and
+VALUES_SPEC_v0_3_rev2.txt beside it (sha256 4d97af941f4a2d4d...). Each "Text:" quotes the sentence it changes, and each
+quoted string occurs once in the unpatched rev2 file and once after this lane's settled fixes (proved:
+apply_cand_<X>_draft_raw.out, apply_cand_<X>_draft_on_fixed.out, apply_cand_<X>_vs_raw.out and
+apply_cand_<X>_vs_on_fixed.out beside this file, the arc's applier with --strict; the fix files candidate_fixes_<X>_draft.json
+and candidate_fixes_<X>_vs.json, all six in candidate_fixes.json). Line numbers are of the unpatched rev2 files unless
+another file is named; every quoted premise is checked verbatim by verify_premises.py (verify_premises.out).
+
+What binds: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 837bb5de...), the plan v0.11 where v1.5 does not depart from it, and the Overtoad's rulings L5D-Qn of 2026-12-13,
+L5P-Qn of 2026-12-14 and 2026-12-19, and L5V-Q1 to L5V-Q10 of 2026-12-20 (tmp/reeval/s11/ANSWERS_L5V_dialog1.txt to
+dialog4.txt). Labels: L5V-Q11 continues session 11's L5V series; cited as "L5V-Q11 of <RULINGS-TIME>". It needs no value
+in view: no value of line L5 exists (the values lane has not run).
+
+=====================================================================================================================
+THE GARCH BASELINE'S FORECAST
+=====================================================================================================================
+
+L5V-Q11. How the fold-trained GARCH(1,1) forecasts RV_h on the eval rows [lane L5F3's NPR2-1, from lane L5NQ's L5NQ-O1]
+Question: Ruling L5V-Q1 fixed q's GARCH(1,1) fit as line L2's `floor_m2`, a fit with no forecaster, and neither file
+says how that fit forecasts RV_h on the eval rows. From which start does its variance recursion run, and does its
+forecast of RV_h, a sum of raw squared returns, carry the training mean's square?
+Premises (verbatim):
+- the draft, line 130 (L5-2.4 (b)): "and GARCH(1,1) (fitted in M2's form, (a), by both its paths: ruling L5V-Q1" and
+  "q needs the baselines' forecasts on the study's eval rows (not a model under test: PR-2.1)" (no sentence says how).
+- VALUES_SPEC_v0_3_rev2.txt line 335 (V11): "GARCH(1,1) in V10's form (ruled: L5V-Q1 A)".
+- util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py line 370: "Conditional variances of a GARCH(1,1), started at the sample
+  variance."; line 412: "omega = theta[0] * scale"; line 427: "r = r - r.mean()"; line 435: "\"omega_over_var\":
+  float(best.x[0])" (floor_m2 returns the parameters, omega as a ratio to the sample variance, and no filtered state).
+- util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py line 824: "E_t RV_h under the GARCH design: h var + (s2_{t+1} - var)
+  (1 - rho^h) / (1 - rho)." (line L2's size runs: the analytic h-step sum, at the true parameters of a zero-mean design).
+- tmp/reeval/l5/values_prep/code/l5v_fit_recurrence.py line 124: "its training mean (the g1 demeaning) is subtracted from
+  every row of the ticker before the filter" and "the filter starts from the training series' backcast (per g1) at the
+  ticker's first row"; line 613: "the forecast of sum_{j<h} sigma2_{t+j} at each position t (t >= 1) from origin t - 1"
+  (lane L5VP's built design: the filter continued from the first row, no mean term; its backcast is arch's, which
+  ruling L5V-Q1 replaced).
+- preregistration_phase1.md line 159 (PR-1.2b): "window end t (the log ratio of the next session's close to t's";
+  line 163 (PR-1.2c): "RV_h(t) = y_1(t)^2 + ... + y_1(t+h-1)^2"; line 192 (PR-1.3, U3 row): "GARCH(1,1) on the same
+  folds (T3.2), and the per-ticker train mean"; line 414 (PR-2.1): "q the stronger baseline's (HAR's or GARCH(1,1)'s)
+  mean QLIKE less NF_h".
+- notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md line 85 (the noise floor):
+  "for every forecast f made at t" (a forecast made at the window end); and the same line: "E[RV_h | IV_h] = IV_h" (the
+  noise floor's identity, stated for returns with no mean term).
+- How the other two baselines treat the mean (lane L5VP's built code, tmp/reeval/l5/values_prep/code/l5v_fit_recurrence.py):
+  line 652: "Path A: RV_h(t) = y1(t)^2 + ... + y1(t+h-1)^2" (raw squares); line 768: "tm = np.array([float(np.mean(rv[tr[tr_code == j]]))"
+  (the train-mean forecast is the training rows' mean of raw RV_h, so its level carries the mean's square), and HAR is
+  fitted to the same raw RV_h (ruling L5V-Q2). PR-1.3's U3 row floors every forecast at "1% of its fold's per-ticker
+  train-mean proxy" (preregistration_phase1.md line 247), the training mean of the proxy RV_h itself.
+- Zero returns: VALUES_SPEC_v0_3_rev2.txt V10, whose form V11's GARCH(1,1) takes, fits M2 "per ticker on the daily
+  returns of the rows whose losses it corrects, zero returns dropped and counted"; lane L5VP's NF_h fit drops them
+  (l5v_fit_recurrence.py line 1421: "nonzero = y != 0.0"), its GARCH baseline fit does not (line 828: m2_fit_a(y1[rows_j], conv)).
+  A recursion that forecasts "from the returns through y_1(t-1)" must read every return, zero or not.
+What it moves: q and m_U3 at every h on every dataset where GARCH(1,1) is the stronger baseline (V11), E2's share margin
+among them (L5-6.5); U3's threshold against GARCH(1,1) in T3.2 (L5-7.2) and its negative controls' GARCH forecasts; at h
+1 the start and the mean term matter, the h-step sum does not. No NF_h value moves (V10 forecasts nothing).
+Candidates:
+ A (recommended) Continued from the first training row, the mean's square added: the recursion runs at the fold's
+   fitted parameters over the ticker's demeaned returns from its first training row, started at the training returns'
+   sample variance as `floor_m2` fits it, through the training rows, the embargo and the eval rows, zero returns kept
+   in the fit and the recursion alike; the forecast made at window end t is the sum of its h analytic variance
+   forecasts, plus h times the training mean squared. Why: it is the fitted model's own forecast of what RV_h sums (the
+   model is y_1 = mean + a GARCH(1,1) error, so E y_1^2 is the variance plus the mean's square), so GARCH forecasts
+   the same raw squared returns that HAR, fitted to RV_h (ruling L5V-Q2), and the train-mean variance forecast (the
+   training rows' mean of raw RV_h, lane L5VP's line 768) do; since the losses q and U3 read are taken against raw
+   RV_h, less NF_h, this is the forecast that minimizes them under the fitted model; the continued recursion is the
+   conditional variance a GARCH forecast exists to supply, in the form of line L2's E_t RV_h, and it is lane L5VP's
+   built recursion with ruling L5V-Q1's start in place of arch's backcast. Consequence: no CPU of note (one pass of the
+   recursion per fold fit); code: garch_forecast_a and garch_forecast_b take floor_m2's start and parameters (omega
+   the ratio times the sample variance) in place of arch's backcast and add h times the training mean squared; under
+   every candidate garch_forecast_a is rewritten without arch, which JuniperCascor1 lacks and whose forecast cannot
+   take floor_m2's start (tmp/reeval/l5/prereg_v0_3_rev/REPIN_LIST_rev2.txt R10, R17). Text: L5-2.4 (b): replace "HAR
+   and GARCH(1,1) are each fitted per ticker on each fold's training rows (L5-7.2, ruling L5V-Q3)." by "HAR and
+   GARCH(1,1) are each fitted per ticker on each fold's training rows (L5-7.2, ruling L5V-Q3). GARCH(1,1)'s forecast
+   of RV_h(t) on an eval row is made at window end t from the returns through y_1(t-1): its variance recursion runs at
+   the fold's fitted parameters (omega the fitted ratio times the training returns' sample variance), every return
+   demeaned by the training returns' mean, as `floor_m2` fits them, zero returns kept in the fit and the recursion
+   alike (the zero drop of (a) is NF_h's), from the ticker's first training row, started there at the training
+   returns' sample variance, through the training rows, the embargo and the eval rows; the forecast is the sum of its h
+   analytic variance forecasts for y_1(t) to y_1(t+h-1), h s + (sigma2_t - s) (1 - (alpha + beta)^h) / (1 - alpha -
+   beta) with sigma2_t the recursion's variance for y_1(t) and s = omega / (1 - alpha - beta), the form in which line
+   L2's size runs compute E_t RV_h (`_garch_et_rv` of `util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py`), plus h
+   times the square of the training returns' mean, so that it forecasts the raw squared returns RV_h sums; both paths
+   of L5-1.11 compute it, one summing the recursion's expectations term by term and one by the closed form (the
+   Overtoad's ruling L5V-Q11 of <RULINGS-TIME>, before any value: L5-0.4)."; and VALUES_SPEC V11: replace
+   "GARCH(1,1) in V10's form (ruled: L5V-Q1 A);" by "GARCH(1,1) in V10's form (ruled: L5V-Q1 A), its forecast of
+   RV_h(t) the sum of its h analytic variance forecasts from window end t, its recursion run at the fold's parameters
+   from the ticker's first training row (started at the training returns' sample variance, every return demeaned by
+   their mean, zero returns kept in the fit and the recursion) through the eval rows, plus h times the training mean
+   squared (ruled: L5V-Q11 A);" (the full texts: tmp/reeval/l5/q11_check/candidate_fixes_checked_A_draft.json and
+   candidate_fixes_checked_A_vs.json).
+ B Continued, no mean term (lane L5F3's candidate A, which names no mean term, in the form lane L5VP's code builds):
+   as A, the forecast the sum of the variance forecasts alone. Why not first: it is lane L5VP's code with only the
+   start changed, and it forecasts the latent variance IV_h, the quantity the noise floor's identity is stated for
+   (the L2 note, line 85: "E[RV_h | IV_h] = IV_h"), as line L2's E_t RV_h does; but line L2's design has zero mean, and
+   here the losses are taken against raw RV_h, which HAR and the train mean forecast, so it sits low by h times the
+   mean's square, a bias the other two baselines do not carry. Consequence: code: the start only (R10). Text: L5-2.4
+   (b): as A, with ", plus h times the square of the training returns' mean, so that it forecasts the raw squared
+   returns RV_h sums;" replaced by ", with no mean term (the variance of the demeaned returns, as lane L5VP's code forms
+   it);" (the full text: tmp/reeval/l5/q11_check/candidate_fixes_checked_B_draft.json); and VALUES_SPEC V11: as A,
+   with ", plus h times the training mean squared (ruled: L5V-Q11 A);" replaced by ", with no mean term (ruled:
+   L5V-Q11 B);" (candidate_fixes_checked_B_vs.json).
+ C Restarted at the eval rows, the mean's square added (lane L5F3's candidate B, which names no mean term, with A's
+   mean term): as A, the recursion restarted at each fold's first eval row at the training returns' sample variance
+   and run through the eval rows only. Why not first: it discards what the training and embargo returns say about the
+   current variance, so the first eval rows of each fold get a forecast near the training average rather than GARCH's
+   conditional one, and no document or built code forms it so. Consequence: code: a restart in both paths. Text:
+   L5-2.4 (b): as A, with "from the ticker's first training row, started there at the training returns' sample
+   variance, through the training rows, the embargo and the eval rows;" replaced by "restarted at each fold's first
+   eval row at the training returns' sample variance and run through the eval rows;"
+   (candidate_fixes_checked_C_draft.json); and VALUES_SPEC V11: as A, with "from the ticker's first training row
+   (started at the training returns' sample variance, every return demeaned by their mean, zero returns kept in the fit
+   and the recursion) through the eval rows," replaced by "from each fold's first eval row (restarted at the training
+   returns' sample variance, every return demeaned by their mean, zero returns kept in the fit and the recursion)," and
+   "(ruled: L5V-Q11 A)" by "(ruled: L5V-Q11 C)" (candidate_fixes_checked_C_vs.json).
+Not a candidate: lane L5F3's C ("the review round or the values lane's brief decides"). The values lane computes q
+before the review round reads v0.4 (L5-0.7 (2), (4)), so the review round cannot decide it first; L5-0.7 (1c) has the
+values lane's open choices settled "otherwise by the Overtoad on candidate texts before any value is computed", and a
+brief is not a ruling: the values lane would make the choice itself while computing q.
+Not candidates either (lane L5Q11C): (i) a recursion on the raw, undemeaned returns, which would carry the mean
+inside the variance as HAR and the train mean carry it inside RV_h: ruling L5V-Q1 A fixed q's GARCH(1,1) as
+`floor_m2`'s fit, which demeans, and parameters fitted to demeaned returns do not describe raw ones; (ii) restarted
+with no mean term: it carries both defects named under B and C; (iii) zero returns dropped from the baseline's fit or
+its recursion: a recursion that forecasts from the returns through y_1(t-1) reads every return, and lane L5VP's
+baseline keeps them (line 828), so each candidate keeps them.

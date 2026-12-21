@@ -1,0 +1,53 @@
+The Overtoad's answers to the questions from triaging line L5's values preparation (L5V-Q1 to L5V-Q11), asked in five
+dialogs on 2026-12-20 (UTC) in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206, before any SESOI or PES value was
+computed. Amp's dialog tool reports no answer time, so each time below is when the orchestrator recorded the answers.
+Each section is the verbatim record made when its answers arrived.
+
+Summary: candidate A for all eleven. Dialog 1 (2026-12-20T13:36:23Z) L5V-Q1, Q7, Q9, Q8; dialog 2 (13:51:31Z) L5V-Q2,
+Q3; dialog 3 (13:54:17Z) L5V-Q4, Q5, Q6; dialog 4 (20:45:42Z) L5V-Q10; dialog 5 (22:51:37Z) L5V-Q11.
+
+Candidate texts: QUESTIONS_L5V_Q1_Q9.txt (lane L5T's questions as checked by lane L5TQ), QUESTIONS_L5V_Q10.txt (lane
+L5NQ), QUESTIONS_L5V_Q11.txt (lane L5RC's question as checked by lane L5Q11C). Dialog forms as asked: DIALOG_Q1_Q9.txt,
+DIALOG_Q10.txt, DIALOG_Q11.txt.
+
+################ ANSWERS_L5V_dialog1.txt
+Values dialog 1 of session 11 (L5V-Q1, Q7, Q9, Q8), asked in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from
+tmp/reeval/l5/values_triage_check/DIALOG_FORMS_checked.txt unchanged (copy s11/DIALOGS_L5V_ASKED_forms.txt); answers
+recorded at 2026-12-20T13:36:23Z (Amp's dialog tool reports no answer time of its own). Verbatim tool results:
+
+L5V-Q1 ANSWER: User selected option 1: The measured form (Recommended): Start at the sample variance and cap the tail setting at 200: exactly the estimator whose accuracy was measured, and the cap narrows the flat stretch where two fits disagree. Needs a code change; its run time is unmeasured and may be much longer.
+L5V-Q7 ANSWER: User selected option 1: Higher peak, checked (Recommended): If each fit's likelihood at the other's answer reproduces the other's peak, both take the higher peak; on a flat stretch the value is marked weakly identified with both answers beside it; otherwise it stays blocked.
+L5V-Q9 ANSWER: User selected option 1: Use the table's edge (Recommended): Read the table's value at 2.5 and count each such case: it uses only values the table measured, and an error here moves the volatility threshold very little. The one-day floor is exact at any setting. No code change.
+L5V-Q8 ANSWER: User selected option 1: Both methods (Recommended): Compute the range both ways, as every printed value is and as the code already does; a disagreement hides that range only, never the value or a verdict. No extra cost over the current estimate.
+
+################ ANSWERS_L5V_dialog2.txt
+Values dialog 2 of session 11 (L5V-Q2, Q3), asked in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from
+s11/DIALOGS_L5V_ASKED_forms.txt unchanged; answers recorded at 2026-12-20T13:51:31Z (no answer time from the dialog tool). Verbatim:
+
+L5V-Q2 ANSWER: User selected option 1: Squared return (Recommended): Fit HAR to realized variance at every horizon, the squared return at one day, which the volatility verdict scores; the absolute-return target stays a reported extra, as the Phase-1 file's "also" has it.
+L5V-Q3 ANSWER: User selected option 1: Each stock separately (Recommended): As the per-stock training mean and GARCH model that the Phase-1 file names beside HAR are; one pooled fit on raw variance would be dominated by the most volatile stocks.
+
+################ ANSWERS_L5V_dialog3.txt
+Values dialog 3 of session 11 (L5V-Q4, Q5, Q6), asked in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from
+s11/DIALOGS_L5V_ASKED_forms.txt unchanged; answers recorded at 2026-12-20T13:54:17Z (no answer time from the dialog tool). Verbatim:
+
+L5V-Q4 ANSWER: User selected option 1: Per stock (Recommended): Each stock's signal gets average 0 and spread 1, matching how the signal's strength is set per stock and the per-stock random signal; otherwise each stock keeps its own offset, which changes how often the signal's sign flips.
+L5V-Q5 ANSWER: User selected option 1: Average memory direction (Recommended): A random direction of the twenty stocks' averaged memory, the same series for all: it treats every stock alike and is what was built and tested. No code change.
+L5V-Q6 ANSWER: User selected option 1: Match by checked table (Recommended): One review lane drafts a table of which cataloged results test each predictor, a second lane checks it, and the lists come from it, as the rule asks for a list per predictor. No computing cost; two review steps first.
+
+################ ANSWERS_L5V_dialog4.txt
+Values dialog 4 of session 11 (L5V-Q10, from lane L5F3's NPR-4 as checked by lane L5NQ), asked in Amp thread
+T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from tmp/reeval/l5/npr_check/DIALOG_FORMS.txt unchanged (copy
+s11/DIALOG4_L5V_ASKED_forms.txt; candidate texts QUESTIONS_L5V_Q10plus.txt there); answer recorded at 2026-12-20T20:45:42Z (no answer
+time from the dialog tool). Verbatim:
+
+L5V-Q10 ANSWER: User selected option 1: Where it was checked (Recommended): Run these fits where the earlier review ran this exact code, in its compiled version: the same estimator it measured, so no extra check. Time them first and record the estimate, with no limit. Small code change; the other fits stay put.
+
+################ ANSWERS_L5V_dialog5.txt
+Values dialog 5 of session 11 (L5V-Q11, from lane L5F3's NPR2-1 via lane L5RC, checked by lane L5Q11C), asked in Amp
+thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from tmp/reeval/l5/q11_check/DIALOG_FORMS_checked.txt unchanged (copy
+s11/DIALOG5_L5V_ASKED_forms.txt; candidate texts QUESTIONS_L5V_Q11_checked.txt there); answer recorded at 2026-12-20T22:51:37Z (no answer
+time from the dialog tool). Verbatim:
+
+L5V-Q11 ANSWER: User selected option 1: Run on, add the mean (Recommended): Run the variance update from the first training day through the scored days, sum its forecasts over the horizon and add the average return's square for each day, so it forecasts the same raw squared returns the other two baselines do. Small code change.
+
