@@ -208,6 +208,12 @@ async def worker_stream_handler(websocket: WebSocket) -> None:
                 audit_logger.log(AuditEventType.WORKER_DEREGISTER, worker_id=worker_id)
             if worker_metrics is not None:
                 worker_metrics.on_deregister(worker_id)
+            # Drop the worker's anomaly history, so it cannot grow without bound across churn and a
+            # recycled worker_id cannot inherit a previous occupant's history (juniper-cascor's
+            # clear_worker call, migration plan row 20). A detector without clear_worker is left alone.
+            clear_worker = getattr(coordinator.anomaly_detector, "clear_worker", None)
+            if clear_worker is not None:
+                clear_worker(worker_id)
             logger.info("Worker %s cleaned up", worker_id)
 
 
@@ -294,6 +300,12 @@ async def _message_loop(websocket: WebSocket, worker_id: str, registry: WorkerRe
                 msg = json.loads(raw)
             except json.JSONDecodeError:
                 await websocket.send_json(_error_frame("Invalid JSON"))
+                continue
+
+            # Non-object JSON (a list, a scalar, null) must not reach ``msg.get``: the AttributeError
+            # would end the session. Answer it and go on, as juniper-cascor does (migration plan row 11).
+            if not isinstance(msg, dict):
+                await websocket.send_json(_error_frame("Message must be a JSON object"))
                 continue
 
             msg_type = msg.get("type")
@@ -395,10 +407,20 @@ async def _try_dispatch_task(websocket: WebSocket, worker_id: str, coordinator: 
     if assignment is None:
         return
     msg, frames = assignment
-    await websocket.send_json(msg)
-    for frame in frames:
-        await websocket.send_bytes(frame)
-    logger.debug("Dispatched task %s to worker %s", msg.get("task_id"), worker_id)
+    task_id = msg.get("task_id")
+    try:
+        await websocket.send_json(msg)
+        for frame in frames:
+            await websocket.send_bytes(frame)
+    except Exception:
+        # get_next_assignment already assigned the task and marked the worker busy: roll that back at
+        # once, so a socket that fails one send does not pin the assignment until the reassignment
+        # timeout (juniper-cascor's rollback, migration plan row 9). The session goes on; a dead socket
+        # ends it on the next receive, and the finally releases what is left.
+        logger.warning("Dispatch send failed for task %s to worker %s -- requeueing", task_id, worker_id, exc_info=True)
+        coordinator.requeue_after_dispatch_failure(worker_id, task_id)
+        return
+    logger.debug("Dispatched task %s to worker %s", task_id, worker_id)
 
 
 def _make_send_callback(websocket: WebSocket):

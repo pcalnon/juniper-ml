@@ -1,20 +1,19 @@
-"""A queue id with no pending task is dropped, and the task behind it still goes out.
+"""A queue id with no pending task is skipped, and the task behind it goes out in the same call.
 
 ``get_next_assignment`` pops the head of ``_unassigned_tasks`` and looks it up in
-``_pending_tasks``. When the id is not there, the call returns ``None`` and the id stays
-popped. The task behind it is not assigned during that call, and its dispatch stamp is left alone.
+``_pending_tasks``. A missing id is dropped and the next one is tried, so an orphaned id costs
+nothing: juniper-cascor's loop, brought to the shared pool by stage 2 of the worker-pool migration
+(``notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md``, row 10).
+Before, the call returned ``None`` after dropping the id, and the task behind it waited for the next
+call.
 
-``test_get_next_assignment_none_when_task_missing_from_pending``
-(``juniper-service-core/tests/test_workers_coverage.py``) checks one such call: it returns
-``None`` and the worker stays idle. Putting the missing id back at the head, the way a busy
-refusal puts a real task back (``test_coordinator_busy_refusal_and_cancel_release.py``), leaves
-that test green. Every later call pops the same id, puts it back, and returns ``None``, so the
-real task behind it never goes out.
+Putting the missing id back at the head, the way a busy refusal puts a real task back
+(``test_coordinator_busy_refusal_and_cancel_release.py``), would make every later call pop the
+same id and return ``None``, so the real task behind it would never go out.
 
 A worker that already holds a task must not be handed the one behind the missing id.
-The missing-id return happens before ``assign_task``. A loop that skips a missing id and
-assigns the next one without asking the registry would hand that task to a worker that
-already holds one.
+The loop must still ask the registry (``assign_task``) about the task it found; one that
+assigned it without asking would hand that task to a worker that already holds one.
 """
 
 from __future__ import annotations
@@ -29,22 +28,14 @@ def _coordinator(*workers: str) -> tuple[WorkerCoordinator, WorkerRegistry]:
     return WorkerCoordinator(registry, JsonTaskProtocol()), registry
 
 
-def test_a_missing_queue_id_is_dropped_and_the_task_behind_it_is_assigned_next() -> None:
+def test_a_missing_queue_id_is_skipped_and_the_task_behind_it_goes_out_in_the_same_call() -> None:
     coord, registry = _coordinator("w1")
     (real,) = coord.submit_tasks("round-1", [{"n": 0}])
-    coord._pending_tasks[real].dispatched_at = 0.0
     coord._unassigned_tasks.insert(0, "orphan-task-id")
-
-    assert coord.get_next_assignment("w1") is None
-
-    assert coord._unassigned_tasks == [real]
-    assert "orphan-task-id" not in coord._pending_tasks
-    assert coord._pending_tasks[real].assigned_worker_id is None
-    assert coord._pending_tasks[real].dispatched_at == 0.0
-    assert registry.get("w1").active_task_id is None
-    assert registry.get("w1").idle is True
+    coord._unassigned_tasks.insert(0, "another-orphan")
 
     assignment = coord.get_next_assignment("w1")
+
     assert assignment is not None
     message, frames = assignment
     assert message["task_id"] == real

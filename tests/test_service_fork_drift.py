@@ -73,12 +73,14 @@ scoped except the five that read a module constant's value (the 32-attachment bo
 and the one-retry cap in each pool, and the shared pool's total-byte budget), which
 has no definition to scope to. Those five are deliberately brittle: a trailing
 comment or an annotation on the assignment fails them, as a renamed local fails a
-scoped marker, and the marker then moves with the code. Nine
+scoped marker, and the marker then moves with the code. Eleven
 guards hold in both pools: the reassignment sweep's two joined them when stage 1 of
-the migration plan brought cascor's sweep to the shared pool's. Three hold in one
-pool only, by design differences the migration's stage 2 settles; each of those is a
-PAIR of rows, an ENFORCED one naming the pool that has it and a KNOWN_GAP one naming
-the pool that does not, because a guard's status covers all its sites. Where the
+the migration plan brought cascor's sweep to the shared pool's, and the non-object
+JSON refusal and the dispatch-send rollback when stage 2 brought cascor's to the
+shared pool. One holds in one pool only, the total-byte budget, which cascor gets
+from the migration itself; it is a PAIR of rows, an ENFORCED one naming the pool
+that has it and a KNOWN_GAP one naming the pool that does not, because a guard's
+status covers all its sites. Where the
 register has no row, a pool guard cites the pull request or issue instead. One
 behavior is not a row: "a wrong-worker reject frees nothing" holds in both pools
 since juniper-cascor#793 was fixed, but it is a statement about one branch of
@@ -482,9 +484,9 @@ GUARDS: tuple[Guard, ...] = (
     ),
     # -- the worker pool: juniper-cascor's and the shared package's (S24-Q2, "Guard the two pools") ----
     #
-    # Nine guards hold in both pools and are ENFORCED at a site in each. Three more hold in one pool only,
-    # by design differences the migration's stage 2 settles, so each is a PAIR: an ENFORCED row naming the pool that
-    # has it, and a KNOWN_GAP row naming the one that does not (status is per guard, not per site). The
+    # Eleven guards hold in both pools and are ENFORCED at a site in each. One more holds in one pool only (the
+    # total-byte budget, which cascor gets from the migration itself), so it is a PAIR: an ENFORCED row naming the
+    # pool that has it, and a KNOWN_GAP row naming the one that does not (status is per guard, not per site). The
     # pool-local markers are ordered where the guard is a sequence: the registry is asked before the
     # assignment, the busy workers are named before the maps are dropped, a bound is checked before the
     # first receive(). Where a guard is a call nested under its check, the marker spans both lines with
@@ -619,6 +621,8 @@ GUARDS: tuple[Guard, ...] = (
     # swapped operands) leaves the gap reading open until someone promotes the row by hand.
     # The reassignment sweep's two guards were a pair until stage 1 of the migration plan (row 6) brought
     # cascor's sweep to the shared pool's, phrased as the shared pool phrases it, so one marker set serves both.
+    # The non-object JSON refusal and the dispatch-send rollback were pairs until stage 2 (rows 11 and 9) brought
+    # cascor's to the shared pool, phrased as cascor phrases them.
     Guard(
         guard_id="worker-sweep-frees-only-the-holder",
         summary=("The reassignment sweep (_check_task_timeouts) frees a timed-out task's assignee only when the worker's registry slot still holds THAT task, so a stale assigned_worker_id cannot clear a newer active task through complete_task."),
@@ -657,35 +661,25 @@ GUARDS: tuple[Guard, ...] = (
     ),
     Guard(
         guard_id="worker-non-object-json-refused",
-        summary=("A worker's JSON text that is not an object is answered with an error frame and the session goes on, instead of reaching msg.get(...) as a list or a scalar."),
+        summary=("A worker's JSON text that is not an object is answered with an error frame and the session goes on, instead of reaching msg.get(...) as a list or a scalar. The shared pool took cascor's guard in stage 2 of the migration plan (row 11)."),
         register_ids=("juniper-cascor#463",),
         status=ENFORCED,
-        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
-        sites=(ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if not isinstance(msg, dict):", "msg_type = msg.get('type')"), ordered=True, scope="_message_loop"),),
-    ),
-    Guard(
-        guard_id="worker-non-object-json-refused-shared",
-        summary=("The shared pool's message loop calls msg.get(...) on whatever JSON arrived, so a list or a scalar raises AttributeError and the session ends (its registration check refuses one; its loop does not). A design difference between the pools that no ruling has settled."),
-        register_ids=("juniper-cascor#463",),
-        status=KNOWN_GAP,
-        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
-        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("isinstance(msg, dict)",), scope="_message_loop"),),
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py (the shared package carries it too)",
+        sites=(
+            ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if not isinstance(msg, dict):", "msg_type = msg.get('type')"), ordered=True, scope="_message_loop"),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("if not isinstance(msg, dict):", "msg_type = msg.get('type')"), ordered=True, scope="_message_loop"),
+        ),
     ),
     Guard(
         guard_id="worker-dispatch-send-rollback",
-        summary=("A task_assign send that raises frees the worker and requeues the task at once (requeue_after_dispatch_failure), so a worker whose connection still heartbeats is not left busy with an assignment it never received until the reassignment timeout."),
+        summary=("A task_assign send that raises frees the worker and requeues the task at once (requeue_after_dispatch_failure), so a worker whose connection still heartbeats is not left busy with an assignment it never received until the reassignment timeout. The shared pool took cascor's rollback in stage 2 of the migration plan (row 9)."),
         register_ids=("juniper-cascor#477",),
         status=ENFORCED,
-        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
-        sites=(ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("except Exception:", "coordinator.requeue_after_dispatch_failure(worker_id, task_id)"), ordered=True, scope="_try_dispatch_task"),),
-    ),
-    Guard(
-        guard_id="worker-dispatch-send-rollback-shared",
-        summary=("The shared pool's dispatch has no rollback: a send that raises ends the session, and the stream's finally then requeues the worker's tasks and deregisters it. A design difference between the pools that no ruling has settled."),
-        register_ids=("juniper-cascor#477",),
-        status=KNOWN_GAP,
-        canonical="juniper-cascor/src/api/websocket/worker_stream.py",
-        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("requeue_after_dispatch_failure(",), scope="_try_dispatch_task"),),
+        canonical="juniper-cascor/src/api/websocket/worker_stream.py (the shared package carries it too)",
+        sites=(
+            ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("except Exception:", "coordinator.requeue_after_dispatch_failure(worker_id, task_id)"), ordered=True, scope="_try_dispatch_task"),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("except Exception:", "coordinator.requeue_after_dispatch_failure(worker_id, task_id)"), ordered=True, scope="_try_dispatch_task"),
+        ),
     ),
 )
 
