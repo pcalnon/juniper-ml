@@ -1,0 +1,9 @@
+Dialog 7 (OI-T4 and OI-T5: departures 3 and 5 of notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_BACKUP-OPTION-3-TRIAL-RUNBOOK.md), answered by the Overtoad on 2026-12-21 in thread T-01a28e52-04ac-739b-a3e9-70beb281144b, read at 07:33:38Z.
+
+The options put (the thread's message after juniper-ml#3031 opened):
+  Departure 3: (a) keep it as written, the symlink variant runs only if the first is refused; (b) run the design's layout first: home in /var/lib, with ~/Dropbox a symlink into sda1; (c) run the trials as (a), then check the symlink variant briefly at the end. Recommended: (c).
+  Departure 5: (a) keep dbxtrialgrp; (b) use the client's primary group, with no supplementary group; (c) do both, with one more canary. Recommended: (a).
+
+The answer, verbatim:
+i concur with recommendation (c) for departure 3.
+i concur with recommendation (a) for departure 5.
