@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The shared worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 4, 8 and 18 and
+  juniper-cascor#792; the Overtoad's rulings Q3, Q4 and Q7 of 2026-12-20). juniper-service-core's
+  `release_refused_result` requeues only the named task while the worker's registry slot holds it or nothing; the two
+  soft aborts go through it; a parse reject spends the same once-per-round count; and the new
+  `WorkerCoordinator.handle_worker_disconnect` requeues and deregisters in one hold of the lock. Its `CHANGELOG.md` has
+  the detail. `tests/test_service_fork_drift.py`'s `worker-refused-result-keyed-release` holds both pools to one
+  marker set for the locked release (`_coordinator_sites` gains `forbidden=`). `docs/REFERENCE.md` 0.6.130.
+
 ## [0.11.7] - 2026-12-21
 
 ### Added
@@ -225,15 +236,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     fails exactly those two), so that a wheel whose `Name` is `JUNIPER.DATA` reads as a soft `MISSING`.
 
 ### Changed
-
-- **The shared worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of
-  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 4, 8 and 18 and
-  juniper-cascor#792; the Overtoad's rulings Q3, Q4 and Q7 of 2026-12-20). juniper-service-core's
-  `release_refused_result` requeues only the named task while the worker's registry slot holds it or nothing; the two
-  soft aborts go through it; a parse reject spends the same once-per-round count; and the new
-  `WorkerCoordinator.handle_worker_disconnect` requeues and deregisters in one hold of the lock. Its `CHANGELOG.md` has
-  the detail. `tests/test_service_fork_drift.py`'s `worker-refused-result-keyed-release` holds both pools to one
-  marker set for the locked release (`_coordinator_sites` gains `forbidden=`). `docs/REFERENCE.md` 0.6.130.
 
 - **The shared worker pool takes four of juniper-cascor's behaviors, and the fork-drift gate joins two pairs** (stage 2
   of `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 9, 10, 11 and 20; the
