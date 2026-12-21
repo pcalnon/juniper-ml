@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.131
+**Version:** 0.6.132
 **Status:** Active
 **Last Updated:** 2026-12-21
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -136,7 +136,7 @@
 |             | `juniper-doc-tools`                                                                      | `>=0.1.0,<0.2.0`  |
 |             | `juniper-model-core`                                                                     | `>=0.1.0,<0.4.0`  |
 |             | `juniper-observability`                                                                  | `>=0.4.2`         |
-|             | `juniper-service-core`                                                                   | `>=0.7.2,<0.8.0`  |
+|             | `juniper-service-core`                                                                   | `>=0.7.2,<0.9.0`  |
 | `doc-tools` | `juniper-doc-tools` (back-compat alias for the doc-tools entry in `tools`)               | `>=0.1.0,<0.2.0`  |
 | `recurrence`| `juniper-recurrence-model`                                                               | `>=0.8.0,<0.9.0`  |
 |             | `juniper-recurrence`                                                                     | `>=0.9.0,<0.10.0` |
@@ -10011,10 +10011,10 @@ python3 -m unittest -v tests/test_subpackage_py_typed.py
 | Field                 | Value                                                                    |
 |-----------------------|--------------------------------------------------------------------------|
 | **PyPI Name**         | `juniper-service-core`                                                   |
-| **Current Version**   | `0.7.2`                                                                  |
+| **Current Version**   | `0.8.0`                                                                  |
 | **Python**            | `>=3.12`                                                                 |
 | **Importable Module** | `juniper_service_core`                                                   |
-| **Meta pin**          | `juniper-service-core>=0.7.2,<0.8.0` under `[tools]` / `[all]`            |
+| **Meta pin**          | `juniper-service-core>=0.7.2,<0.9.0` under `[tools]` / `[all]`            |
 | **Package Docs**      | [`../juniper-service-core/README.md`](../juniper-service-core/README.md) |
 
 #### HTTP middleware contracts

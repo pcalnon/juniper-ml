@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[tools]` admits juniper-service-core 0.8.0: its pin widens from `>=0.7.2,<0.8.0` to `>=0.7.2,<0.9.0`.**
+  juniper-service-core goes to 0.8.0 (stage 2 of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`), and
+  `tests/test_service_core_drift.py` requires the `[tools]` pin to admit the in-repo version. The floor stays, so
+  `pip install -U juniper-ml[tools]` moves no environment off 0.7.2 by itself, and `[all]` still resolves 0.7.x
+  while juniper-cascor and juniper-recurrence cap service-core `<0.8.0`. `README.md`, `docs/QUICK_START.md`,
+  `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md`, `AGENTS.md` and `docs/REFERENCE.md` 0.6.132 state the new pin.
+
 - **The shared worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 4, 8 and 18 and
   juniper-cascor#792; the Overtoad's rulings Q3, Q4 and Q7 of 2026-12-20). juniper-service-core's
