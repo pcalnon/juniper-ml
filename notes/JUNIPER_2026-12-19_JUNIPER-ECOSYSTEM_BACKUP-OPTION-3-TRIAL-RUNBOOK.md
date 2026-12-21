@@ -5,9 +5,9 @@
 - **Author**: Paul Calnon (drafted by Amp)
 - **Document Type**: Runbook: one owner command block per step, its expected output, and a read-only session check
 - **Date**: 2026-12-19
-- **Status**: DRAFT, validated in rounds 1 to 3 (§14); §10 and §11 (T-5 and T-6) and the rulings of 2026-12-20 added
-  since, validated in rounds 4 and 5 (§14). Nothing in it has run. OI-T4 and OI-T5 are open, and the run waits for them
-  (inf., §2.4).
+- **Status**: DRAFT, validated in rounds 1 to 3 (§15); §10 and §11 (T-5 and T-6) and the rulings of 2026-12-20 added
+  since, validated in rounds 4 and 5; the rulings of 2026-12-21 and §12 added since, validated in round 6 (§15). Nothing
+  in it has run. Every open item is ruled (§13.2).
 
 This runbook runs T-8(a), the five trials the study's summary names as deciding (T-1, T-2, T-3, T-4 and T-13 [S:48]),
 and T-5 and T-6, which the study's bring-up outline also needs to pass [S:241]. Ruling 8 ("Trials first") puts them
@@ -22,6 +22,7 @@ and every step that needs `sudo` or the account is the Overtoad's; the session c
 | --- | --- |
 | `[S:n]` | `notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md` ("the study"), line n (sha256 `e412d114…`, as juniper-ml#2736 landed it) |
 | `[RB:n]` | `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_BACKUP-PHASE-E-RUNBOOK.md` ("the Phase E runbook", this document's model), line n (sha256 `e0e4e76b…`, as juniper-ml#2745 left it) |
+| `[Q7:n]` | `reports/2026-12-19_backup-option3-trials/dialog7_oi_t4_t5.txt`, the Overtoad's answers of 2026-12-21 to OI-T4 and OI-T5, verbatim, with the options put (sha256 `eea82d5e…`) |
 | `[Q6:n]` | `reports/2026-12-19_backup-option3-trials/dialog6_oi_t1_t3.txt`, the Overtoad's answers of 2026-12-20 to OI-T1 to OI-T3, as a verbatim diff of this runbook (sha256 `1dad923d…`) |
 | `[Q5:n]` | `reports/2026-12-19_backup-option3-trials/dialog5_oq5.txt`, the OQ-5 dialog of 2026-12-19, verbatim (sha256 `824c0d0b…`) |
 | `[CLI:n]` | `/usr/bin/dropbox`, the host's Dropbox CLI, read 2026-12-19 |
@@ -37,15 +38,16 @@ number, as T-1 [S:429].
 - **What runs, in order**: setup (§3), T-8(a) at the first start (§4), T-1 (§5), T-2 (§6), T-3 with T-4's single
   deletion in one 24-hour watch (§7), then T-4's folder deletion in a second 24-hour watch (§8). T-13 is judged from the
   exporter's file during both watches (§9). T-5 follows on a second tree, ending in a third 24-hour watch (§10), and T-6
-  is judged from everything before it (§11). Teardown follows the Overtoad's reading of the results (§13).
+  is judged from everything before it (§11). A brief check of T-8(a)'s second variant, a home off `sda1` with a
+  symlinked Dropbox folder, follows (§12). Teardown follows the Overtoad's reading of the results (§14).
 - **How long**: about five days, mostly the three watches.
 - **What it adds to the host**: a system user `dbxtrial` with its own group, a test group `dbxtrialgrp`, the trial tree
   `/mnt/Backups/Trial`, an empty mount point `/srv/dbxtrial`, the exporter at `/usr/local/libexec/dbxtrial-export`, and its
-  output directory `/var/lib/dbxtrial-export`; and, for pcalnon, a copy of the exporter at
+  output directory `/var/lib/dbxtrial-export`; §12's second home `/var/lib/dbxtrial-home` and mount point `/srv/dbxsym`; and, for pcalnon, a copy of the exporter at
   `~/.local/state/dbxtrial-export.bash`. Teardown removes all of them.
 - **What it does not touch**: the production directory `/mnt/Backups` keeps its mode and gains no ACL entry, as OQ-5(c)
   ruled [Q5:7-8]. Nothing under `/mnt/Backups/Ubuntu/` changes. The trial client never sees the master, pcalnon's client or the
-  real Dropbox account. No unit file is written and no `daemon-reload` runs: both trial units are transient (§2).
+  real Dropbox account. No unit file is written and no `daemon-reload` runs: every trial unit is transient (§2).
 
 ## 1. The rulings this runbook follows
 
@@ -58,8 +60,10 @@ number, as T-1 [S:429].
   - (c) "/mnt/Backups/Trial/, reached through BindPaths= (no change to the production directory)".
 - **The study's environment** [S:419-425], with the departures in §2.4.
 - **OI-T1 to OI-T3**, answered on 2026-12-20 [Q6]: departures 1, 2, 4 and 6 to 11 approved, 3 and 5 open [Q6:11-42];
-  "Let's rerun now" [Q6:55], so the trials do not wait for step A or AC-5's next PASS (they still wait for OI-T4 and
+  "Let's rerun now" [Q6:55], so the trials do not wait for step A or AC-5's next PASS (they waited only for OI-T4 and
   OI-T5, since departures 3 and 5 shape the unit: inf. from §2.4, not part of the ruling); and "Let's add them to the existing runbook for now" [Q6:59], so T-5 and T-6 are §10 and §11.
+- **OI-T4 and OI-T5**, answered on 2026-12-21 [Q7:8-9]: departure 3 by option (c), so the trials run with the home on
+  `sda1` and §12 then checks the symlinked variant; departure 5 by option (a), so `dbxtrialgrp` stays for T-1's control (ii).
 
 ## 2. Shells, rules and the trial units
 
@@ -120,9 +124,9 @@ dbx() { systemd-run --quiet --wait --pipe --collect "${PC[@]}" /usr/bin/dropbox 
 
 ### 2.4 Departures from the study
 
-Each is the Overtoad's to accept or refuse (OI-T1, §12). The Overtoad ruled on 2026-12-20, in the lines under each
-departure [Q6:11-42]: approved, all but 3 and 5, which stay open for discussion (OI-T4 and OI-T5, §12.2). Both shape §2.3's
-unit and §3.2's setup, so the run waits until they are settled (inf.; the ruling itself says "Let's rerun now" [Q6:55]).
+Each is the Overtoad's to accept or refuse (OI-T1, §13). The Overtoad ruled on 2026-12-20, in the lines under each
+departure [Q6:11-42]: approved, all but 3 and 5, which were left open for discussion (OI-T4 and OI-T5, §13.2) and ruled on
+2026-12-21 [Q7:8-9], in the lines added under each.
 
 1. **Transient units, not a copy of the study's unit file** [S:422]: no file, no `daemon-reload`, nothing that a reboot
    restarts (§2.3). A reload also re-reads `duplicati.service`, and AC-1 judges its `NeedDaemonReload` (it read `FAIL
@@ -132,13 +136,16 @@ unit and §3.2's setup, so the run waits until they are settled (inf.; the rulin
 2. **`IOSchedulingClass=idle`** instead of best-effort 7 [S:186-188], until step A lands (§2.2).
      - Approved: Departure 2.
 3. **No `StateDirectory=` for the client**: its home is the bind, so that the Dropbox folder lands on `sda1` (T-8(a)'s first
-   variant). The symlinked variant [S:436] runs only if the first is refused (§4).
+   variant). The symlinked variant [S:436] runs after the trials, in §12 (option (c)).
      - Undetermined: Departure 3 needs more discussion before it can be decided
+     - Ruled 2026-12-21, option (c): as written, then §12 checks the symlinked variant at the end [Q7:4, Q7:8].
 4. **`Restart=no`** instead of `on-failure`: a crash is a result, and a restart would hide it.
      - Approved: Departure 4.
 5. **`SupplementaryGroups=dbxtrialgrp`** exists only for T-1's control (ii) [S:429]. The design's client has no
    supplementary group [S:68].
      - Undetermined: Departure 5 needs more discusson about the client's lack of (or lack of the need for) suplementary groups.
+     - Ruled 2026-12-21, option (a): keep `dbxtrialgrp` [Q7:5, Q7:9]. (This runbook's note: it grants only C1G, is not
+       group 139, and §14 removes it.)
 6. **The canary tree is built beside the Dropbox folder and moved in whole** (§5.1), so the client never sees a folder it
    cannot read yet.
      - Approved: Departure 6.
@@ -175,7 +182,7 @@ getent passwd dbxtrial || echo "no user"; getent group dbxtrial || echo "no grou
 stat -c '%a %U:%G %n' /mnt/Backups /srv/dbxtrial /mnt/Backups/Trial /var/lib/dbxtrial-export /usr/local/libexec/dbxtrial-export 2>&1
 #   "770 pcalnon:duplicati /mnt/Backups", then four "No such file or directory" lines; anything else: stop
 getfacl -cp /mnt/Backups
-#   "user::rwx", "group::rwx", "other::---" and no named entry (read 2026-12-19); §13 checks it again
+#   "user::rwx", "group::rwx", "other::---" and no named entry (read 2026-12-19); §14 checks it again
 findmnt -no SOURCE,FSTYPE -T /mnt/Backups; df -h --output=avail /mnt/Backups | tail -1
 #   "/dev/sda1 ext4"; at least 5G available
 cd ~/Development/python/Juniper/juniper-ml && git fetch -q origin && git show origin/main:util/ad-hoc/2026-12-19_dropbox_option3_trial_exporter.bash > ~/.local/state/dbxtrial-export.bash; sha256sum ~/.local/state/dbxtrial-export.bash | cut -c1-8
@@ -239,8 +246,8 @@ stat -c '%a %U:%G %n' /mnt/Backups/Trial/Dropbox && setfacl -m g:duplicati:--x /
 - **T-8(a) PASS**: `/mnt/Backups/Trial/Dropbox` exists, the client reads `Up to date`, and no `Dropbox` folder appears
   anywhere else.
 - **T-8(a) FAIL** (the client refuses the folder, or puts it elsewhere): stop, and paste the journal's last 20 lines
-  without any URL line. The symlinked variant (a `StateDirectory=` home with `~/Dropbox` a symlink to the `sda1` tree) is
-  then drafted as an addendum, since the rest of this runbook assumes the first variant.
+  without any URL line. The rest of this runbook assumes the first variant, so the trials stop there; §12's symlinked
+  variant can then be run on its own, before teardown, to see whether the design's layout works instead.
 
 ### 4.1 Listening sockets, LAN sync on and then off (root shell)
 
@@ -310,7 +317,7 @@ cannot read C1G (it is not in `dbxtrialgrp`), so its sha256 reads `unreadable`; 
 
 | Canary | Expected (the study's PASS) | If not |
 | --- | --- | --- |
-| C1, CL | `up to date`; listed on dropbox.com | `unsyncable`: **T-1 FAILS**, and option 3 as put cannot work on this client [S:429]. Stop after §13's teardown |
+| C1, CL | `up to date`; listed on dropbox.com | `unsyncable`: **T-1 FAILS**, and option 3 as put cannot work on this client [S:429]. Stop after §14's teardown |
 | C1R (control i) | predicted `unsyncable` [S:41] | `up to date`: a read-only grant is enough, so grant `r--` and R1 disappears [S:429] |
 | C1G (control ii) | `unsyncable`, as on this host | `up to date`: the trial does not reproduce the host, and none of its results transfers [S:429]. Stop and report |
 
@@ -488,12 +495,61 @@ by then run for days. T-6 adds no step; the session judges it from the snapshots
   message of the client's, record "attempt not observable", not "no attempt".
 - **PASS**: no canary's owner changed in any snapshot, and the rest keeps syncing without a retry loop: the write-granted
   canaries keep reading `up to date`, and `CPUUsageNSec` and the journal stay within §7.3's retry-storm thresholds.
-- **FAIL**: an owner changed. G4 has failed, so option 3 fails R4 [S:343]: stop the client at once with §13's first block,
+- **FAIL**: an owner changed. G4 has failed, so option 3 fails R4 [S:343]: stop the client at once with §14's first block,
   and report it. Or the client stops syncing, or loops, after the refusal.
 
-## 12. Results and open items
+## 12. T-8(a), second variant: a home off `sda1`, with `~/Dropbox` a symlink into it
 
-### 12.1 Results (filled in from the run; nothing has run)
+Departure 3's option (c) [Q7:8]: the trials run with the client's home on `sda1` (the first variant, §4), and this brief
+check then runs the design's layout, a `StateDirectory=` home under `/var/lib` with `~/Dropbox` a symlink into the `sda1`
+tree [S:436]. Its question is T-8(a)'s second variant only; the trials' results do not depend on it. It runs after §11's
+reading, before teardown, and takes about an hour.
+
+It uses a second client instance, `dbxtrial-dropbox2`, with a new home and a new, empty Dropbox folder
+`/mnt/Backups/Trial/symdrop`, linked to the same test account as a second device (the free plan allows three [S:423]).
+The first client is stopped, not unlinked, so its tree is left as the trials left it. The second instance sees the
+first client's home only read-only (at `/srv/dbxtrial`, so it can run the same `dropboxd`), and only `symdrop` writable,
+at `/srv/dbxsym`: it cannot change the first client's records, binary or canaries, and a self-update can reach only the
+new home, which `du` below shows.
+
+```bash
+# root shell, after §2.3's definitions
+systemctl stop dbxtrial-export.timer dbxtrial-dropbox.service; systemctl show dbxtrial-dropbox.service -p ActiveState
+#   ActiveState=inactive, or failed (record it); anything else: stop
+install -d -o root -g root -m 0755 /srv/dbxsym && install -d -o dbxtrial -g dbxtrial -m 0700 /mnt/Backups/Trial/symdrop /var/lib/dbxtrial-home && ln -s /srv/dbxsym /var/lib/dbxtrial-home/Dropbox && chown -h dbxtrial:dbxtrial /var/lib/dbxtrial-home/Dropbox; echo "home exit=$?"
+#   home exit=0. The link's target resolves only inside the unit, through the bind below
+P2=("${B[@]}" -p BindReadOnlyPaths=/mnt/Backups/Trial:/srv/dbxtrial -p BindPaths=/mnt/Backups/Trial/symdrop:/srv/dbxsym -p StateDirectory=dbxtrial-home -p StateDirectoryMode=0700 -p Environment=HOME=/var/lib/dbxtrial-home -p UMask=0077 -p Restart=no)
+dbx2() { systemd-run --quiet --wait --pipe --collect "${P2[@]}" /usr/bin/dropbox "$@"; }
+systemd-run --unit=dbxtrial-dropbox2 "${P2[@]}" /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
+#   start exit=0. The later Environment=HOME= overrides B's
+journalctl -u dbxtrial-dropbox2.service -o cat | command grep -m1 -o 'https://[^ ]*'
+#   the link URL, on your screen only: link it to the TEST account, checking the account name first, as in §4
+dbx2 status
+#   re-run until "Up to date"
+dbx2 lansync n; echo "lansync exit=$?"
+#   no output and lansync exit=0, as in §4.1
+stat -c '%F %U:%G %n' /var/lib/dbxtrial-home/Dropbox /var/lib/dbxtrial-home/.dropbox
+#   "symbolic link dbxtrial:dbxtrial …/Dropbox" and "directory dbxtrial:dbxtrial …/.dropbox": the new home holds the
+#   link record, so this is a second device, not the first client resumed
+find /mnt/Backups/Trial/symdrop -mindepth 1 -maxdepth 2 -name '.dropbox*' -prune -o -print
+#   the names: paste them, and compare them with dropbox.com's top-level listing (§10's T5-renamed should be there).
+#   The client's own .dropbox and .dropbox.cache are left out, since they appear even when nothing downloads
+du -sh /var/lib/dbxtrial-home
+#   paste it; hundreds of MB means the folder's content, or a dist, landed on the root disk
+```
+
+- **PASS**: the symlink is still a symlink, the account's top-level folders (whatever §8 and §10 left in the cloud)
+  appear under `/mnt/Backups/Trial/symdrop` as `find` lists them, and the client reads `Up to date`.
+- **FAIL**: the client refuses to start or to sync, or replaces the symlink with a directory (the folder's content then
+  lands on the root disk under `/var/lib/dbxtrial-home`). Record which: the design's layout L2 then needs the first
+  variant's home on `sda1`, the graphical setup, or another way [S:436].
+
+Then stop it: `systemctl stop dbxtrial-dropbox2.service`. The session takes no `[CK]` here: `[CK]` reads only the first
+client's unit and trees, and pcalnon cannot list `symdrop`.
+
+## 13. Results and open items
+
+### 13.1 Results (filled in from the run; nothing has run)
 
 | Trial | Result | Evidence (`[CK]` snapshots, the Overtoad's pastes) |
 | --- | --- | --- |
@@ -508,11 +564,12 @@ by then run for days. T-6 adds no step; the session judges it from the snapshots
 | T-13 | not run | |
 | T-5, actions 1 to 4 | not run | |
 | T-6 | not run | |
+| T-8(a), second variant (§12) | not run | |
 
 The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull request under
 `reports/2026-12-19_backup-option3-trials/`. The study's OQ-1 to OQ-4 and OQ-6 [S:448-453] then go to the Overtoad.
 
-### 12.2 Open items
+### 13.2 Open items
 
 - **OI-T1, ruled 2026-12-20**: §2.4's departures 1, 2, 4 and 6 to 11 approved; 3 and 5 open, as OI-T4 and OI-T5
   [Q6:11-42, Q6:50].
@@ -520,27 +577,27 @@ The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull
   PASS (the 12-17 run was still running at 13 h, the 12-18 check read `ALERT PAUSED_WITH_QUEUE`, and AC-5 read `FAIL` on
   12-18; read 2026-12-19). §2.2's timing rule still holds: start outside a backup run.
 - **OI-T3, ruled 2026-12-20**: "Let's add them to the existing runbook for now" [Q6:59]: T-5 is §10 and T-6 is §11.
-- **OI-T4, open**: departure 3, the client's home on `sda1` through the bind rather than a `StateDirectory=` on the root
-  disk. "Undetermined: Departure 3 needs more discussion before it can be decided" [Q6:16].
-- **OI-T5, open**: departure 5, the test group `dbxtrialgrp` for T-1's control (ii). "Undetermined: Departure 5 needs
-  more discusson about the client's lack of (or lack of the need for) suplementary groups" [Q6:21].
+- **OI-T4, ruled 2026-12-21**: departure 3, the client's home on `sda1` through the bind rather than a `StateDirectory=`
+  on the root disk. Left open on 2026-12-20 [Q6:16]; ruled option (c) [Q7:8]: §12.
+- **OI-T5, ruled 2026-12-21**: departure 5, the test group `dbxtrialgrp` for T-1's control (ii). "Undetermined: Departure 5 needs
+  more discusson about the client's lack of (or lack of the need for) suplementary groups" [Q6:21]. Ruled option (a), keep it [Q7:9].
 
-## 13. Teardown (after the Overtoad has read the results)
+## 14. Teardown (after the Overtoad has read the results)
 
 Stop the client before anything else: removing files under a running client deletes them from the cloud (T-14 [S:442]).
 
 ```bash
 # root shell
-systemctl stop dbxtrial-export.timer dbxtrial-export.service dbxtrial-dropbox.service; systemctl reset-failed 'dbxtrial-*' 2>/dev/null
+systemctl stop dbxtrial-export.timer dbxtrial-export.service dbxtrial-dropbox.service dbxtrial-dropbox2.service; systemctl reset-failed 'dbxtrial-*' 2>/dev/null
 systemctl list-units --all 'dbxtrial-*' --no-legend | wc -l
 #   0
 ```
 
-- **On dropbox.com** (the test account): unlink the trial device. Keep or close the test account: the Overtoad's choice.
+- **On dropbox.com** (the test account): unlink both trial devices (§4's and §12's). Keep or close the test account: the Overtoad's choice.
 
 ```bash
 # root shell, after the unlink
-rm -rf --one-file-system /mnt/Backups/Trial; rmdir /srv/dbxtrial; rm -rf /var/lib/dbxtrial-export; rm /usr/local/libexec/dbxtrial-export ~pcalnon/.local/state/dbxtrial-export.bash
+rm -rf --one-file-system /mnt/Backups/Trial; rmdir /srv/dbxtrial /srv/dbxsym; rm -rf /var/lib/dbxtrial-export /var/lib/dbxtrial-home; rm /usr/local/libexec/dbxtrial-export ~pcalnon/.local/state/dbxtrial-export.bash
 userdel dbxtrial; groupdel dbxtrialgrp
 getent passwd dbxtrial || echo "no user"; getent group dbxtrial || echo "no group"; getent group dbxtrialgrp || echo "no grp"
 #   exactly "no user", "no group", "no grp"
@@ -551,7 +608,7 @@ stat -c '%a %U:%G %n' /mnt/Backups; getfacl -cp /mnt/Backups
 No ACL entry naming the trial uid survives the tree's removal, so a later user that is given the freed uid inherits
 nothing.
 
-## 14. Validation rounds
+## 15. Validation rounds
 
 - **Round 1** (2026-12-19), two read-only lanes: TA (commands and safety) and TB (fidelity to the study). 21 findings,
   5 MAJOR: no step read dropbox.com during the watches, so T-4's re-upload and T-3's current revision went unobserved;
@@ -566,7 +623,7 @@ nothing.
   Also: no quiet baseline for T-4's retry-storm test, a stale output path, and OI-T2 repeating the corrected run-length
   claim. All folded. TC confirmed departure 10 from the kernel source (`unix_find_bsd`, `inode_permission`).
 - **Round 3** (2026-12-19), one lane, TD: every round-2 fold present; 4 findings, none MAJOR (T-4's quiet hour had no
-  starting snapshot, C1R's re-add rule sat only in the departures, C2N's omission was unexplained, and §13 compared with a
+  starting snapshot, C1R's re-add rule sat only in the departures, C2N's omission was unexplained, and §14 compared with a
   `getfacl` §3.1 never took). All folded.
 - **Round 4** (2026-12-20), one lane, TE, on the addition of §10 and §11 and the rulings of 2026-12-20: 8 findings,
   1 MAJOR: §10.2 uploaded `C5N` after the folder's cloud-side rename, so it would have tested creating a folder rather than
@@ -576,7 +633,13 @@ nothing.
 - **Round 5** (2026-12-20), one lane, TF: every round-4 fold present; 3 findings, none MAJOR. `[CK]` compared the fields of
   a path missing on one side, so `T6-final --against T1-moved` would have printed `OWNER …/T5-renamed: None -> …`, which
   §11 would read as a FAIL; `[CK]` now prints `MISSING` or `PRESENT` for such a path instead. Also the Status line and this
-  section's order. All folded. Validation ends here.
+  section's order. All folded.
+- **Round 6** (2026-12-21), one lane, TG, on the rulings of 2026-12-21 and §12: 7 findings, 1 MAJOR: §12's PASS count
+  would have counted the client's own `.dropbox` records, so it could pass with nothing downloaded; it now lists the names
+  without them. Also: the second instance could write the first client's whole home (it now sees it read-only, and only
+  `symdrop` writable), the stop check's expected output, LAN sync left on, and departure 3's old wording. All folded.
+- **Round 7** (2026-12-21), one lane, TH: every round-6 fold present; 3 findings, none MAJOR (a `find` that still
+  entered `.dropbox.cache`, a reference to the wrong array, and a self-update claim). All folded. Validation ends here.
 
 Before round 1 the drafting session checked: every `-p` property parsed in
 `systemd-run` 259; `[CK]` ran against the host with no trial present; `systemd-analyze verify` accepted the client's
