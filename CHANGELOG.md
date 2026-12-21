@@ -219,6 +219,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[recurrence]` admits juniper-recurrence-client 0.4.0: the pin is `juniper-recurrence-client>=0.3.0,<0.5.0`**, from
+  `<0.4.0`. 0.4.0 (cut 2026-12-20) adds `alignment` to `train` and `crossval`, which juniper-recurrence 0.9.0 accepts;
+  0.11.6's cap kept every `juniper-ml[recurrence]` and `[all]` install on 0.3.1. The floor stays at 0.3.0. The pin
+  reaches PyPI with the next juniper-ml release. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables
+  in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.127.
+
+- **The fork-drift gate's reassignment-sweep guards hold in both worker pools** (stage 1 of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, the Overtoad's rulings Q2 and Q7 of
+  2026-12-20). juniper-cascor's sweep now frees a worker only while its registry slot holds the timed-out task and
+  queues a task only once (juniper-cascor#800), phrased as the shared pool phrases it, so
+  `tests/test_service_fork_drift.py` promotes both `KNOWN_GAP` rows: `worker-sweep-frees-only-the-holder` and
+  `worker-sweep-queue-guard` gain cascor as a second site, and their `-cascor` rows go. The gate holds 24 guards at 65
+  sites, three of them `KNOWN_GAP`. Its docstring and the ownership guard's comment say that a wrong-worker reject
+  frees nothing in either pool since juniper-cascor#793 was fixed (juniper-cascor#799). The plan records stage 1 as
+  done (0.3.0). `docs/REFERENCE.md` 0.6.128.
+
 - **Orchestrator: T1 also needs complexity at most 2** (the Overtoad's answer to question 8 of
   `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` §11), so concurrency
   work never reaches a local model by its low criticality alone. `conf/orchestrator/triage.yaml` gains

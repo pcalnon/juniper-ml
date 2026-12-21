@@ -73,16 +73,18 @@ scoped except the five that read a module constant's value (the 32-attachment bo
 and the one-retry cap in each pool, and the shared pool's total-byte budget), which
 has no definition to scope to. Those five are deliberately brittle: a trailing
 comment or an annotation on the assignment fails them, as a renamed local fails a
-scoped marker, and the marker then moves with the code. Seven
-guards hold in both pools. Five hold in one pool only, by design differences no
-ruling has settled; each of those is a PAIR of rows, an ENFORCED one naming the pool
-that has it and a KNOWN_GAP one naming the pool that does not, because a guard's
-status covers all its sites. Where the register has no row, a
-pool guard cites the pull request or issue instead. One difference is not a row:
-"a wrong-worker reject frees nothing" holds in the shared pool and not in cascor
-(juniper-cascor#793), but it is a statement about one branch of ``submit_result``,
-and the shared pool's parse-failure branch of the same method frees the worker
-legitimately, so neither a marker nor a forbidden marker over the method can say it.
+scoped marker, and the marker then moves with the code. Nine
+guards hold in both pools: the reassignment sweep's two joined them when stage 1 of
+the migration plan brought cascor's sweep to the shared pool's. Three hold in one
+pool only, by design differences the migration's stage 2 settles; each of those is a
+PAIR of rows, an ENFORCED one naming the pool that has it and a KNOWN_GAP one naming
+the pool that does not, because a guard's status covers all its sites. Where the
+register has no row, a pool guard cites the pull request or issue instead. One
+behavior is not a row: "a wrong-worker reject frees nothing" holds in both pools
+since juniper-cascor#793 was fixed, but it is a statement about one branch of
+``submit_result``, and the shared pool's parse-failure branch of the same method
+frees the worker legitimately, so neither a marker nor a forbidden marker over the
+method can say it. Each pool's own suite pins it.
 
 The KNOWN_GAP ledger is self-maintaining
 ----------------------------------------
@@ -480,8 +482,8 @@ GUARDS: tuple[Guard, ...] = (
     ),
     # -- the worker pool: juniper-cascor's and the shared package's (S24-Q2, "Guard the two pools") ----
     #
-    # Seven guards hold in both pools and are ENFORCED at a site in each. Five more hold in one pool only,
-    # by design differences no ruling has settled, so each is a PAIR: an ENFORCED row naming the pool that
+    # Nine guards hold in both pools and are ENFORCED at a site in each. Three more hold in one pool only,
+    # by design differences the migration's stage 2 settles, so each is a PAIR: an ENFORCED row naming the pool that
     # has it, and a KNOWN_GAP row naming the one that does not (status is per guard, not per site). The
     # pool-local markers are ordered where the guard is a sequence: the registry is asked before the
     # assignment, the busy workers are named before the maps are dropped, a bound is checked before the
@@ -496,7 +498,7 @@ GUARDS: tuple[Guard, ...] = (
     # behaviorally.
     Guard(
         guard_id="worker-busy-refusal",
-        summary=("get_next_assignment asks the registry (assign_task) BEFORE it marks a task assigned, and on a refusal puts the task back at the head of the queue. The registry keeps one active task per worker; a pool that ignored the refusal handed a busy worker a second task the registry never tracked, and the stale-worker sweep, which requeues only the registry's active task, orphaned it until the reassignment timeout. The shared pool took cascor's refusal under flood-4 ruling 53."),
+        summary=("get_next_assignment asks the registry (assign_task) BEFORE it marks a task assigned, and on a refusal puts the task back at the head of the queue. The registry keeps one active task per worker; a pool that ignored the refusal handed a busy worker a second task the registry never tracked, and cascor's stale-worker sweep, which then requeued only the registry's active task, orphaned it until the reassignment timeout. The shared pool took cascor's refusal under flood-4 ruling 53."),
         register_ids=("juniper-ml#2773",),
         status=ENFORCED,
         canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
@@ -524,10 +526,10 @@ GUARDS: tuple[Guard, ...] = (
         register_ids=("juniper-cascor#474", "juniper-ml#984"),
         status=ENFORCED,
         canonical="juniper-cascor/src/api/workers/coordinator.py (the shared package carries it too)",
-        # What the wrong-worker branch then does differs, and no row says so: cascor frees the submitter's
-        # registry slot (juniper-cascor#793, open), the shared pool frees nothing. "Frees nothing" is not a
-        # marker -- the shared pool's submit_result calls complete_task(worker_id, success=False) legitimately
-        # in its parse-failure branch, so a forbidden marker over the method would always fire.
+        # The wrong-worker branch then frees nothing in either pool (cascor since juniper-cascor#793 was fixed),
+        # and no row says so: "frees nothing" is not a marker -- the shared pool's submit_result calls
+        # complete_task(worker_id, success=False) legitimately in its parse-failure branch, so a forbidden marker
+        # over the method would always fire. Each pool's own suite pins it.
         sites=_coordinator_sites("WorkerCoordinator.submit_result", ("if task.assigned_worker_id is None:", "if task.assigned_worker_id != worker_id:", "self._completed_task_ids.add(task_id)"), ordered=True),
     ),
     Guard(
@@ -615,21 +617,15 @@ GUARDS: tuple[Guard, ...] = (
     # and the row then joins its ENFORCED twin as a second site. A KNOWN_GAP marker detects a fix written
     # the way the other pool wrote it; one phrased differently (an inverted check that ``continue``s,
     # swapped operands) leaves the gap reading open until someone promotes the row by hand.
+    # The reassignment sweep's two guards were a pair until stage 1 of the migration plan (row 6) brought
+    # cascor's sweep to the shared pool's, phrased as the shared pool phrases it, so one marker set serves both.
     Guard(
         guard_id="worker-sweep-frees-only-the-holder",
         summary=("The reassignment sweep (_check_task_timeouts) frees a timed-out task's assignee only when the worker's registry slot still holds THAT task, so a stale assigned_worker_id cannot clear a newer active task through complete_task."),
         register_ids=("juniper-ml#997",),
         status=ENFORCED,
         canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
-        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, ("reg.active_task_id == task.task_id:\n                self._registry.complete_task(assignee, success=False)", "task.assigned_worker_id = None"), ordered=True, scope="WorkerCoordinator._check_task_timeouts"),),
-    ),
-    Guard(
-        guard_id="worker-sweep-frees-only-the-holder-cascor",
-        summary=("cascor's reassignment sweep frees a timed-out task's assignee whatever its registry slot holds. A design difference between the pools that no ruling has settled."),
-        register_ids=("juniper-ml#997",),
-        status=KNOWN_GAP,
-        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
-        sites=(ForkSite("juniper-cascor", _CASCOR_COORDINATOR, ("active_task_id == task.task_id",), scope="WorkerCoordinator._check_task_timeouts"),),
+        sites=_coordinator_sites("WorkerCoordinator._check_task_timeouts", ("reg.active_task_id == task.task_id:\n                self._registry.complete_task(assignee, success=False)", "task.assigned_worker_id = None"), ordered=True),
     ),
     Guard(
         guard_id="worker-sweep-queue-guard",
@@ -637,15 +633,7 @@ GUARDS: tuple[Guard, ...] = (
         register_ids=("juniper-ml#997",),
         status=ENFORCED,
         canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
-        sites=(ForkSite(_SELF_REPO, _SERVICE_CORE_COORDINATOR, ("if task.task_id not in self._unassigned_tasks:\n                self._unassigned_tasks.append(task.task_id)",), scope="WorkerCoordinator._check_task_timeouts"),),
-    ),
-    Guard(
-        guard_id="worker-sweep-queue-guard-cascor",
-        summary=("cascor's reassignment sweep appends a reclaimed task without checking the queue. A design difference between the pools that no ruling has settled."),
-        register_ids=("juniper-ml#997",),
-        status=KNOWN_GAP,
-        canonical="juniper-service-core/juniper_service_core/workers/coordinator.py",
-        sites=(ForkSite("juniper-cascor", _CASCOR_COORDINATOR, ("not in self._unassigned_tasks",), scope="WorkerCoordinator._check_task_timeouts"),),
+        sites=_coordinator_sites("WorkerCoordinator._check_task_timeouts", ("if task.task_id not in self._unassigned_tasks:\n                self._unassigned_tasks.append(task.task_id)",)),
     ),
     Guard(
         guard_id="worker-result-total-byte-budget",
