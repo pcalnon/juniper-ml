@@ -174,6 +174,13 @@ jobs:
         # A file may hold no more lines carrying a system temp-dir path literal than the baseline allows it.
         run: python3 util/tmp_path_literal_check.py
 
+      - name: Check lockfile snapshots are unchanged since added
+        # conf/requirements_ci_<stamp>.txt / conf/conda_environment_ci_<stamp>.yaml are historical records of
+        # past CI environments. Each must still hold the content it was added with; Dependabot rewrote all 30 pip
+        # snapshots between juniper-ml#899 and #2971 before .github/dependabot.yml excluded them. Lives here, not in
+        # the tests job, because it reads the add commits and so needs this job's fetch-depth: 0.
+        run: python3 util/lockfile_snapshot_check.py
+
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
   # Tests: Run regression tests for scripts and tooling
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
@@ -857,6 +864,11 @@ jobs:
           # inline dep-docs shell script), SHA-pinned create-pull-request, branch/labels/
           # permissions. Companion to test_ci_tools_drift (pin range only).
           python3 -m unittest -v tests/test_lockfile_update_workflow.py
+          # tests/test_lockfile_snapshot_check.py: the timestamped conf/*_ci_<stamp> lockfile snapshots
+          # are historical records. util/lockfile_snapshot_check.py must fail a snapshot that differs from
+          # the blob it was added with (and refuse a shallow HEAD history); .github/dependabot.yml must
+          # exclude every pip snapshot while keeping conf/requirements_ci.txt in scope.
+          python3 -m unittest -v tests/test_lockfile_snapshot_check.py
           # tests/test_security_scan_workflow.py: structural + hermetic rehearsal for
           # the scheduled security-scan.yml — pins pip-audit --strict --desc on after
           # pip install -e . (distinct from ci.yml's per-PR security job, which

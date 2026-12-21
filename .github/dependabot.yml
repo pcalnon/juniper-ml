@@ -5,7 +5,7 @@
 # Author:        Paul Calnon
 #
 # Date Created:  2026-02-26
-# Last Modified: 2026-02-26
+# Last Modified: 2026-12-21
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -19,6 +19,13 @@ version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/"
+    # The timestamped lockfile snapshots are historical records of past CI environments and must
+    # never be updated. Without this exclusion the pip updater treats each one as a live requirements
+    # file: juniper-ml#899 through #2971 rewrote all 30 of them. util/lockfile_snapshot_check.py
+    # (ci.yml pre-commit job) fails a PR that edits one; tests/test_lockfile_snapshot_check.py pins
+    # this list. conf/requirements_ci.txt itself stays in scope.
+    exclude-paths:
+      - "conf/requirements_ci_*.txt"
     schedule:
       interval: "weekly"
       day: "monday"
