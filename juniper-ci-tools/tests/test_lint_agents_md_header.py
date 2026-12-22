@@ -25,6 +25,8 @@ from juniper_ci_tools.lint_agents_md_header import (
     lint_agents_md_header,
 )
 
+from ._fs_fence import fenced
+
 
 def _write_repo(
     root: Path,
@@ -88,12 +90,12 @@ class FindAgentsMdHeaderRepoRootTest(unittest.TestCase):
             self.assertEqual(find_agents_md_header_repo_root(file_path), root)
 
     def test_raises_when_no_repo_root(self) -> None:
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             with self.assertRaises(RepoRootNotFoundError):
                 find_agents_md_header_repo_root(Path(td))
 
     def test_requires_dot_github_directory(self) -> None:
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             root = Path(td)
             (root / "AGENTS.md").write_text("# stub\n", encoding="utf-8")
             # No .github/ directory.
@@ -310,7 +312,7 @@ class CliExitCodeMatrixTest(unittest.TestCase):
         # No --repo-root and a cwd with no AGENTS.md/.github ancestor makes
         # auto-discovery raise RepoRootNotFoundError; the text reporter writes
         # the message to stderr and returns exit code 2.
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             import os
 
             here = Path.cwd()
@@ -325,7 +327,7 @@ class CliExitCodeMatrixTest(unittest.TestCase):
     def test_autodiscovery_failure_json_exits_two(self) -> None:
         # Same RepoRootNotFoundError path with --json emits the structured
         # error payload (to stderr) instead of the text message.
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             import os
 
             here = Path.cwd()
