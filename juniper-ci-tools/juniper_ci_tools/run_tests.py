@@ -71,8 +71,9 @@ event, and steps whose name starts with "Report" (the informational Python 3.15 
 How it runs a command
 ---------------------
 - Each command is its own process, as in CI, started in the directory CI starts it in. ``python``, ``python3`` and
-  ``pytest`` in a workflow command become the selected interpreter (``--python``; default: the one running this
-  script). A console script is looked for next to that interpreter, then on PATH.
+  ``pytest`` in a workflow command become the selected interpreter (``--python``; default: the lane's own one when
+  the spec's ``lane_python`` names it, else the one running this script). A console script is looked for next to that
+  interpreter, then on PATH.
 - Every child gets stdin from /dev/null and its own session and process group. The group is killed on a timeout,
   on Ctrl-C, and when a step ends with processes still in it. ``DBUS_SESSION_BUS_ADDRESS`` names a socket that
   does not exist, so no test can raise a desktop notification (juniper-ml#2559). ``DISPLAY``,
@@ -1503,6 +1504,10 @@ class RepoSpec:
     - ``marker``: a workflow glob every checkout of the repo has (the checkout check).
     - ``pyproject``: whether the checkout's root pyproject.toml must name ``project`` (False for a repo without one).
     - ``opt_in``: lane name -> why ``all`` leaves it out. A name no lane has is a usage error.
+    - ``lane_python``: lane name -> the interpreter that lane runs under, when no ``--python`` is given; a relative
+      path is resolved against the primary checkout. For a lane whose CI job installs what the default interpreter
+      cannot hold (a major version the other lanes do not take). A path that is not there leaves the lane on the
+      default interpreter, with a note. A name no lane has is a usage error.
     - ``strip_suffix``: a lane-name suffix whose absence also names the lane (``-tests``: ``unit`` is ``unit-tests``).
     - ``docs``: where the operator documentation is, for the preflight's refusals.
     - ``description`` / ``epilog``: ``--help``'s text, which the repo's docs test pins.
@@ -1516,6 +1521,7 @@ class RepoSpec:
     marker: str = "ci.yml"
     pyproject: bool = True
     opt_in: Mapping[str, str] = dataclasses.field(default_factory=dict)
+    lane_python: Mapping[str, str] = dataclasses.field(default_factory=dict)
     strip_suffix: str = ""
     docs: str = "docs/REFERENCE.md, 'Running Tests Locally'"
     description: str = ""
@@ -1527,6 +1533,7 @@ class RepoSpec:
         object.__setattr__(self, "lanes", tuple(self.lanes))
         object.__setattr__(self, "flags", tuple(self.flags))
         object.__setattr__(self, "opt_in", dict(self.opt_in))
+        object.__setattr__(self, "lane_python", dict(self.lane_python))
         if not self.project:
             raise ValueError("RepoSpec: project is empty")
         if not self.lanes:
@@ -1563,6 +1570,9 @@ def discover(checkout: Path, spec: RepoSpec) -> dict[str, Lane]:
     stale = sorted(set(spec.opt_in) - set(lanes))
     if stale:
         raise UsageError(f"the spec's opt_in names {', '.join(stale)}, which no lane has: rename or remove it in util/run_tests.py in the same change")
+    stale = sorted(set(spec.lane_python) - set(lanes))
+    if stale:
+        raise UsageError(f"the spec's lane_python names {', '.join(stale)}, which no lane has: rename or remove it in util/run_tests.py in the same change")
     return lanes
 
 
@@ -1973,6 +1983,30 @@ def choose_tmpdir(requested: str | None, primary: Path, create: bool = True) -> 
     return path, f"TMPDIR was {why}; the children get {path}"
 
 
+def resolve_lane_python(spec: RepoSpec, lanes: list[Lane], primary: Path, requested: str | None, default: str, notes: list[str]) -> tuple[dict[str, str], dict[str, str]]:
+    """The selected lanes' own interpreters (RepoSpec.lane_python) and their versions. ``--python`` overrides them all;
+    a lane whose interpreter is missing or broken runs under the default one, and ``notes`` says so."""
+    found: dict[str, str] = {}
+    versions: dict[str, str] = {}
+    if requested:
+        return found, versions
+    for lane in lanes:
+        text = spec.lane_python.get(lane.name)
+        if not text:
+            continue
+        path = Path(text).expanduser()
+        path = path if path.is_absolute() else primary / path
+        try:
+            if not (path.is_file() and os.access(path, os.X_OK)):
+                raise UsageError(f"{path}: not an executable file")
+            executable, version = resolve_python(str(path))
+        except UsageError as exc:
+            notes.append(f"the {lane.name} lane runs under {default}: its own interpreter is unusable ({exc}; see {spec.docs})")
+            continue
+        found[lane.name], versions[lane.name] = executable, version
+    return found, versions
+
+
 def resolve_python(requested: str | None) -> tuple[str, str]:
     """(interpreter path, its version). The path is not resolved, so a venv's interpreter stays the venv's."""
     if requested:
@@ -2120,7 +2154,16 @@ def lane_env(lane: Lane, base_env: _Env) -> tuple[_Env, dict[str, str]]:
     return env, delta
 
 
-def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") -> dict[str, LaneCheck]:
+def lane_python_env(env: _Env, python: str, default: str) -> dict[str, str]:
+    """PATH with a lane interpreter's activation directory first, when it is not the default interpreter."""
+    bindir = activation_dir(python) if python != default else None
+    path = env.get("PATH", "")
+    if bindir is None or path.split(os.pathsep)[0] == str(bindir):
+        return {}
+    return {"PATH": str(bindir) + os.pathsep + path}
+
+
+def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "", lane_python: Mapping[str, str] | None = None) -> dict[str, LaneCheck]:
     """Ask the interpreter what each lane needs: its requirements, and where its packages import from. A lane of
     commands only (a bash step) needs its programs on PATH.
 
@@ -2132,6 +2175,7 @@ def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") ->
 
     def check(lane: Lane) -> LaneCheck:
         verdict = LaneCheck(lane.name)
+        python_ = (lane_python or {}).get(lane.name, python)
         if lane.jobs and all(job.kind == "command" for job in lane.jobs):
             programs = _dedupe(job.steps[0].argv[0] for job in lane.jobs)
             missing = [program for program in programs if not _PYTHON_NAME.fullmatch(program) and "/" not in program and not shutil.which(program, path=base_env.get("PATH"))]
@@ -2147,10 +2191,11 @@ def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") ->
                 verdict.notes.append(f"{len(withheld)} not checked")
             return verdict
         env, _ = lane_env(lane, base_env)
+        env.update(lane_python_env(env, python_, python))
         cwd = next((step.cwd for step in lane.jobs[0].steps if _is_pytest(step.argv)), lane.jobs[0].steps[0].cwd)
         payload = json.dumps({"requirements": checkable, "packages": sorted(lane.packages)})
         try:
-            proc = subprocess.run([python, "-c", _PROBE], input=payload, capture_output=True, text=True, env=env, cwd=cwd, check=False, timeout=120)
+            proc = subprocess.run([python_, "-c", _PROBE], input=payload, capture_output=True, text=True, env=env, cwd=cwd, check=False, timeout=120)
         except (OSError, subprocess.TimeoutExpired) as exc:
             verdict.notes.append(f"preflight could not run ({exc}); nothing was checked")
             return verdict
@@ -2178,7 +2223,7 @@ def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") ->
         if not report.get("packaging"):
             verdict.notes.append("versions not compared: packaging is not installed in this interpreter")
         if found:
-            verdict.install = shlex.join([python, "-m", "pip", "install", *(item["requirement"] for item in found)])
+            verdict.install = shlex.join([python_, "-m", "pip", "install", *(item["requirement"] for item in found)])
         return verdict
 
     with ThreadPoolExecutor(max_workers=max(1, min(8, len(lanes)))) as pool:
@@ -2303,11 +2348,17 @@ class Options:
     no_coverage: bool
     python: str
     run_dir: Path
+    lane_python: dict[str, str] = dataclasses.field(default_factory=dict)  # lane -> its own interpreter (RepoSpec.lane_python)
 
 
 def plan_job(job: Job, lane: Lane, base_env: _Env, opts: Options, suffix: str = "") -> list[Planned]:
     lane_dir = opts.run_dir / job.lane
     env, delta = lane_env(lane, base_env)
+    python = opts.lane_python.get(lane.name, opts.python)
+    path = lane_python_env(env, python, opts.python)
+    if path:
+        delta = {**delta, **path}
+        env.update(path)
     coverage = job.kind == "pytest" and not (opts.no_coverage or job.targets or opts.keywords)
     if coverage:
         delta = {**delta, "COVERAGE_FILE": str(lane_dir / ".coverage")}
@@ -2321,10 +2372,10 @@ def plan_job(job: Job, lane: Lane, base_env: _Env, opts: Options, suffix: str = 
         step_delta = {**delta, **own}
         if job.kind == "unittest":
             keyword_args = [part for keyword in opts.keywords for part in ("-k", keyword)]
-            argv = [opts.python, "-m", "unittest", *job.unittest_options, *keyword_args, *opts.passthrough, *(job.targets or [job.id])]
+            argv = [python, "-m", "unittest", *job.unittest_options, *keyword_args, *opts.passthrough, *(job.targets or [job.id])]
             planned.append(Planned(step.label, argv, step.cwd, step_env, step_delta, log))
             continue
-        argv, missing = resolve_program(step.argv, opts.python, step_env)
+        argv, missing = resolve_program(step.argv, python, step_env)
         withheld = getattr(step.hints, "withheld", [])
         if missing and (step.hints or withheld):
             told = ["the workflow installs it with: pip install " + " ".join(shlex.quote(hint) for hint in step.hints)] if step.hints else []
@@ -3104,16 +3155,18 @@ def _main(args: argparse.Namespace, passthrough: list[str], out: Output, spec: R
     workers = 1 if stream else min(args.jobs, len(jobs))
     timeout = args.timeout or None
     run_dir = make_run_dir(log_root) if not args.dry_run else log_root / "<UTC stamp>"
-    opts = Options(args.keywords, passthrough, args.no_coverage, python, run_dir)
-
     selected_lanes = [lanes[name] for name in dict.fromkeys(job.lane for job in jobs)]
-    checks = preflight(selected_lanes, python, base_env, spec.docs)
+    lane_python, lane_versions = resolve_lane_python(spec, selected_lanes, primary, args.python, python, notes)
+    opts = Options(args.keywords, passthrough, args.no_coverage, python, run_dir, lane_python)
+    checks = preflight(selected_lanes, python, base_env, spec.docs, lane_python)
     git = git_state(checkout)
     lane_counts = Counter(job.lane for job in jobs)
     out.line(out.paint(f"{spec.project} tests", "head") + f": {len(jobs)} job(s) -- " + ", ".join(f"{name} {count}" for name, count in lane_counts.items()))
     where = f"  ({git.get('branch')} @ {str(git.get('head'))[:10]}, {git.get('uncommitted')} uncommitted)" if git else ""
     out.line(f"  checkout  {checkout}{where}")
     out.line(f"  python    {version}  {python}")
+    for name, executable in lane_python.items():
+        out.line(f"  python    {lane_versions[name]}  {executable}  (the {name} lane)")
     out.line(f"  TMPDIR    {tmpdir}" + (out.paint(f"  ({tmp_note})", "warn") if tmp_note else ""))
     changes = ", ".join(f"{key}={value}" for key, value in env_set.items() if key not in ("TMPDIR", "GIT_CEILING_DIRECTORIES"))
     out.line(f"  env       set {changes}; removed {', '.join(env_removed) or 'nothing'}")
@@ -3255,6 +3308,7 @@ def _main(args: argparse.Namespace, passthrough: list[str], out: Output, spec: R
         "checkout": str(checkout),
         "git": git,
         "python": {"executable": python, "version": version},
+        "lane_python": {name: {"executable": executable, "version": lane_versions[name]} for name, executable in lane_python.items()},
         "argv": raw,
         "selectors": selectors,
         "keywords": args.keywords,

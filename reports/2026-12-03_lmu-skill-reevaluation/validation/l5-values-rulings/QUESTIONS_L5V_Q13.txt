@@ -1,0 +1,139 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q13, the pooled design's idiosyncratic arm, as lane L5Q13C checked lane L5ES's draft
+(tmp/reeval/l5/e5_span/QUESTIONS_L5V_Q13.txt) (session 12, 2026-12-21, UTC). Plain text. Changes from lane L5ES's
+draft: candidate D added (lane L5Q12C's own suggested mix, missing: L5Q13C-1); candidate B's consequence completed
+(L5Q13C-2); each candidate's effect on E4's share and on the plan's oracle prior stated (L5Q13C-2); L5V-Q12 is now
+RULED (candidate A, recorded 2026-12-21T14:18:32Z: tmp/reeval/s12/ANSWERS_L5V_dialog6.txt) (L5Q13C-5); wording
+(L5Q13C-7, L5Q13C-8). The findings: tmp/reeval/l5/q13_check/findings.txt.
+
+The draft these texts belong to: tmp/reeval/s12/l5_preregistration_DRAFT_v0_3_rev5.md (sha256 ef5540d7...) and
+tmp/reeval/s12/VALUES_SPEC_v0_3_rev5.txt (0f6bcce6...). Each candidate's texts (candidate_fixes_checked_<X>_draft.json
+and _values_spec.json beside this file; all four in candidate_fixes_checked.json) apply with the arc's applier
+(util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py), --strict, exit 0, no OVERLAP, on rev5 plus, in order, lane
+L5Q12C's checked fixes (tmp/reeval/l5/q12_check/settled_fixes_draft_checked.json; for VALUES_SPEC
+settled_fixes_values_spec_checked.json and fixes_values_spec_U1_checked.json), the ruled L5V-Q12 A
+(tmp/reeval/l5/q12_check/candidate_fixes_checked_A_*.json), lane L5ES's fixes as corrected here
+(fixes_draft_checked.json, fixes_values_spec_checked.json) and lane L5Q13C's settlements of O1 and O2
+(fixes_O1_O2_draft_checked.json); also beside L5V-Q12's B and C texts in that place, and on rev5 alone
+(prove_checked.bash, prove_checked.out: 38 runs, every one exit 0). Line numbers are of the unpatched rev5 files.
+
+What binds: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+837bb5de...), the plan v0.11 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md,
+fe7ab9bf...) where v1.5 does not depart from it, and the Overtoad's rulings L5D-Qn of 2026-12-13, L5P-Qn of 2026-12-14
+and 2026-12-19, L5V-Q1 to L5V-Q11 of 2026-12-20
+(reports/2026-12-03_lmu-skill-reevaluation/validation/l5-values-rulings/ANSWERS.txt) and L5V-Q12 of
+2026-12-21T14:18:32Z. Cite as "L5V-Q13 of <RULINGS-TIME>". It needs no value in view: no value of line L5 exists.
+
+=====================================================================================================================
+L5V-Q13. How the pooled design's idiosyncratic arm draws its direction, for a configuration or predictor fitted with
+one coefficient set (or read with one sign on a date) across the pool [lane L5Q12C's L5Q12C-1]
+=====================================================================================================================
+Question: The draft's idiosyncratic arm draws one random direction per ticker. A configuration or predictor fitted with
+one coefficient set across the 20 tickers (the LMU's two pooled configurations, T3.1's (ii) to (iv), T3.4's seven
+arms) can fit only the mean of those 20 directions, about 1/20 of the injected variance in expectation, and T3.3's
+cross-sectional reversal, one sign per date, only their mean sign. Is that arm's direction drawn per ticker, shared on
+each ticker's own columns, shared on those columns less the date's cross-sectional mean, or shared raw for the fitted
+predictors and demeaned for the reversal?
+
+Not settled by a document (each checked): the plan (line 754) and L5-7.9 (c) say "independent across tickers" (read
+literally: C); L5-4.4 (b) and L5-7.7's per-ticker wording comes from lane L5VP's design (DESIGN.md line 427), not a
+ruling; rulings L5V-Q4 (standardization) and L5V-Q5 (the common arm) do not name it; PR-3.2 (lines 584 to 587) asks for
+"each standard predictor's own" structure (read strictly, a fit's own span: A, or D); PR-2.2 (lines 434 and 435) makes
+the pooled idiosyncratic arm the cross-sectional kind's floor and PR-2.3 (lines 505 to 507) reads a cross-sectional
+effect on the cross-sectionally demeaned target (read strictly: B or C); PR-5.5 (line 820) and L5-9.4 (b) (line 278)
+read the floors without naming the arm's construction. The documents' requirements compete; none chooses.
+
+Premises (verbatim; as in lane L5ES's draft, all re-read): the draft line 172 (L5-4.4 (b)) "its idiosyncratic arm
+draws one per ticker"; line 246 (L5-7.7) "in the idiosyncratic arm one direction per ticker"; line 251 (L5-7.9 (c))
+and the plan line 754 "an idiosyncratic signal (independent across tickers)"; PR-3.2 "and for E5 each standard
+predictor's own (PR-5.5)"; PR-2.2 "each kind's floor is T1.2's single-ticker in-span arm, its pooled idiosyncratic arm
+and its pooled common arm, in that order"; PR-2.3 "as the R2 of the cross-sectionally demeaned target (kind k
+cross-sectional), multiplied by the target's idiosyncratic share of variance"; the harness's run_crossval
+(util/ad-hoc/2026-12-01_lmu_equities_harness.py line 753) "model.fit(X[train_idx], y2[train_idx]", one fit per fold on
+a pool's training rows.
+
+Synthetic evidence (mechanism only, no value of record): lane L5ES's probe_arms.out (equal volatilities, the signal
+fitted noise-free: pooled reach C 0.052, A 0.999, B 0.53; correlation with the common arm A 0.68, B 0.000) and lane
+L5Q13C's own probe_q13.out (20 tickers whose volatilities differ by a factor of up to 3.3, pairwise correlation 0.44,
+the signal scaled per ticker to one synthetic R2 and fitted through noise, 40 draws, means):
+  - a pooled least-squares fit's squared correlation with the signal: C 0.019, A 0.88, B 0.47;
+  - its per-date-summed test statistic against the pooled train mean (the harness's dm_t): C -0.69, A 2.12, B 1.34;
+  - an oracle's (the injected signal as the forecast; the plan's prior at L5-7.9 (c) is an oracle's): C 4.82, A 2.66,
+    B 5.89, because the per-date sum's noise is 0.99 (C), 4.36 (A) and 0.56 (B) times that of an independent signal;
+  - T3.3's per-date rank correlation of the one-column feature with the signal: C 0.17, A 0.92, B 0.98, absolute
+    values over draws of a random sign (probe_q13.py's per_date_rank_corr). With lane L5TS's settlement of T3.3's sign
+    (tmp/reeval/l5/t33_sign/fixes_draft.json, L5TS-1: the reversal's sign, drawn for no arm), the sign is the
+    forecast's in every draw, so these reaches hold with their sign, and C's equals A's (0.92): with one column and a
+    fixed sign, one direction per ticker and one shared by the tickers are the same signal.
+D is A for the fitted predictors and the LMU, B for the reversal.
+
+What it moves: p_h, and with it SESOI_U1,h and the value levels, of the idiosyncratic arm for the 13 configurations
+and predictors fitted with one coefficient set or read with one sign per date (the LMU's 2 and E5's 11) on both
+pooled datasets at every h: 13 x P_L 2 x 8 horizons = 208 units of V3, V4, V6 and V13 under A, B or D (blocks P and
+G; VALUES_SPEC rev5 lines 207 to 214), none under C. And the T1.2 floors on that arm, which E4's share (L5-9.4 (b))
+and E5's share (PR-5.5) read and the values lane does not compute:
+  - E4's share (REFUTED needs the LMU's pooled idiosyncratic floor below SESOI_u,h): under C that floor is measured
+    on a structure the readout reaches about 1/20 of, so REFUTED is near unreachable and the share NOT MEASURABLE
+    where the floor is censored; under A the readout reaches the signal but the arm moves with the market, so the
+    per-date sum's noise rises (4.4 times) and the floor sits nearer the common arm's; under B the readout reaches
+    about half of the signal, and its forecast's common part is pure error in the per-date sum, but that sum's noise
+    falls (0.56 times); D is A here.
+  - The plan's oracle prior (0.32 rising to 0.89 for an idiosyncratic signal, "independent across tickers"): it is
+    C's case; under B an oracle's power would exceed it, under A (and D for the LMU) fall below it, toward the
+    common arm's 0.12 to 0.19. No candidate makes the prior a check of the arm as built.
+T3.1's (i) and T3.3's lag-1 autocorrelation keep one direction per ticker under every candidate, with their forecast's
+sign (T3.1 (i): lane L5Q13C's O1 settlement, fixes_O1_O2_draft_checked.json; T3.3's two statistics, the reversal's:
+lane L5TS's L5TS-1, tmp/reeval/l5/t33_sign/fixes_draft.json). A one-column direction with a fixed sign has no freedom
+left, so for these three the per-ticker signal is each ticker's own column with that sign: the same signal as A's
+shared raw arm, which correlates across the tickers as their columns do, under every candidate. Under B (and D) the
+two per-ticker ones are therefore not cross-sectional, as B's other 13 are; B's grounds (PR-2.2) would reach them,
+but B's text keeps them per ticker. Under C, T3.3's cross-sectional reversal (one column) is built as under A. The
+sign moves no p_h (tmp/reeval/l5/t33_sign/probe_sign_and_fold.out). No value exists yet.
+
+Candidates:
+ B (recommended) Shared, on the columns less the date's mean, for every configuration or predictor fitted with one
+   coefficient set or read with one sign per date; per ticker for one fitted per ticker. Why: PR-2.2 binds the pooled
+   idiosyncratic arm as the cross-sectional kind's floor and PR-2.3 reads that kind on the cross-sectionally demeaned
+   target, so the arm's signal must be cross-sectional to be compared with SESOI of its kind like for like: B's sums
+   to zero across the tickers on each date (before the per-ticker standardization), so it is free of every common
+   series, the common arm's included (correlation 0.000 in probe_arms.out, -0.08 in probe_q13.out after per-ticker
+   scaling), while A's correlates 0.68 with the common arm. Of the candidates that keep the kind (B, C), B alone puts
+   the signal largely in each predictor's own span (PR-3.2): a pooled fit reaches about half of it (0.47 to 0.53),
+   against about 1/20 under C, and T3.3's per-date rank statistic nearly all of it (0.98). Consequence: for the 11
+   pooled E5 predictors and the LMU's two pooled configurations the floor is measured on a structure about half
+   outside the fit's span, and the fit's forecast carries its features' common part, which in the per-date sum is
+   pure error, so at the same injected R2 their statistic is lower than under A (synthetic 1.34 against 2.12): their
+   floors are higher than A's and are stated with this beside them; T3.3's cross-sectional reversal is served best
+   (its statistic reads per-date ranks). Columns identical across the tickers on a date (T3.4's day of week; arm (iv)'s
+   20-ticker mean) carry nothing into this arm; arm (iv)'s pool means, which differ across the four source pools,
+   carry only their differences from the 20-ticker mean. No CPU change; code: a demeaned shared arm in
+   l5v_signals.py's in_span_signal, chosen per configuration's fit (tmp/reeval/l5/e5_span/CODE_IMPACT.txt, item 4).
+   Text: candidate_fixes_checked_B_draft.json (L5-7.7, L5-4.4 (b), L5-7.9 (c)) and _values_spec.json (V3).
+ A Shared, on the raw own columns, for the same configurations and predictors; per ticker for one fitted per ticker.
+   Why not first: exactly the fit's own span (PR-3.2 read strictly; pooled fit 0.88 through noise, the highest
+   statistic of the arms probed, 2.12, which D shares) and the structure of every other multi-ticker dataset's in-span arm (L5-4.4 (b)), but
+   the 20 signals move as the tickers' columns do (pairwise correlation 0.44, 0.68 with the common arm), so the floor
+   read as the cross-sectional kind's (PR-2.2) is measured on a mostly market-wide signal, and an oracle's power on
+   it falls below the plan's prior. Consequence: no CPU change; code: the driver passes the existing shared arm for
+   those cells (CODE_IMPACT.txt, item 5). Text: candidate_fixes_checked_A_*.json.
+ D Shared raw for the fitted predictors and the LMU, shared on the date-demeaned column for T3.3's cross-sectional
+   reversal; per ticker for one fitted per ticker. (Lane L5Q12C's own suggested candidate (B), findings.txt L5Q12C-1,
+   which lane L5ES's draft dropped.) Why not first: each predictor's own reach is the most it can be (PR-3.2 read
+   strictly: A's for the 12 fitted ones, B's for the reversal), but 12 of the 13 then share A's defect, a
+   cross-sectional floor measured on a mostly market-wide signal (PR-2.2), and the arm is built two ways in one
+   family (L5-8.4). Consequence: no CPU change; code: both arms of items 4 and 5 of CODE_IMPACT.txt, chosen per
+   predictor. Text: candidate_fixes_checked_D_*.json.
+ C Per ticker, as drafted, the consequence stated. Why not first: the plan's "independent across tickers" taken
+   literally, its oracle prior applying as computed, and no code change, but a fit with one coefficient set reaches
+   only the mean of the 20 directions (0.052 noise-free, 0.019 through noise), its synthetic statistic is below zero,
+   (T3.3's per-date statistic would reach only the mean sign, 0.17, with random signs, but with the reversal's sign
+   fixed, lane L5TS's L5TS-1, its one column is built as under A), so for 12 of the 15 the idiosyncratic floor is
+   measured mostly outside
+   their span (against PR-3.2), may lie above T1.2's top level by design, and leaves E4's share and E5's supporting
+   branch NOT MEASURABLE wherever it does. Consequence: no code change. Text: candidate_fixes_checked_C_*.json.
+Not candidates: fitting the pooled predictors per ticker in this arm alone (a predictor would then be a different model
+in its two arms, and T3.4's arms and the LMU's configurations change one thing against the LMU as the harness fits it:
+L5ES-1b, L5ES-1c); adding the date's cross-sectional mean to every pooled predictor's inputs (it changes the
+predictors PR-5.5 judges).
+With L5V-Q12 (RULED A, 2026-12-21T14:18:32Z): arms (iii) and (iv) draw their direction over columns standardized on
+the fold's training rows. Subtracting a date's mean commutes with one per-column affine map shared by every ticker, so
+B and D compose with it; every candidate applies after it (prove_checked.out).
