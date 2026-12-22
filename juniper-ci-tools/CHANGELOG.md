@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Notes
 
+- **Tests only: the nine "no repo root above the fixture" cases pass wherever `TMPDIR` is.** On a Juniper host
+  `TMPDIR` is a checkout's `tmp/`, so the walk climbed out of the fixture and found the checkout. The cases in
+  `tests/test_lint_agents_md_header.py`, `tests/test_lint_agents_md_version.py` and `tests/test_lint_workflow_paths.py`
+  now run inside `tests/_fs_fence.py`'s `fenced()`, which hides every path outside the fixture. The package is
+  unchanged.
 - **README: which installed copy `juniper-env-drift-check` compares, and how it folds a distribution name**
   (juniper-ml#2844 and #2856, carried by the flood-4 docs carrier). The lowest copy is kept, in either path order,
   ordered by PEP 440 (`0.9.0` below `0.10.0`, `1.0.0a1` below `1.0.0`, `1.0.0.post1` above it); a floor, a lock pin
