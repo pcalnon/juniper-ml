@@ -24,6 +24,8 @@ from juniper_ci_tools.lint_agents_md_version import (
     lint_agents_md_version,
 )
 
+from ._fs_fence import fenced
+
 
 def _write_repo(root: Path, *, pyproject_version: str = "1.2.3", agents_md_version: str | None = "1.2.3", agents_md_extra: str = "") -> None:
     """Write a minimal pyproject.toml + AGENTS.md pair to ``root``."""
@@ -57,12 +59,12 @@ class FindAgentsMdRepoRootTest(unittest.TestCase):
             self.assertEqual(find_agents_md_repo_root(file_path), root)
 
     def test_raises_when_no_repo_root(self) -> None:
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             with self.assertRaises(RepoRootNotFoundError):
                 find_agents_md_repo_root(Path(td))
 
     def test_requires_both_pyproject_and_agents_md(self) -> None:
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             root = Path(td)
             (root / "pyproject.toml").write_text('[project]\nname = "x"\nversion = "0.0.1"\n', encoding="utf-8")
             # No AGENTS.md.
@@ -199,7 +201,7 @@ class CliTest(unittest.TestCase):
 
     def test_exit_two_when_autodiscovery_fails(self) -> None:
         # Default repo-root discovery from a temp cwd with no marker files.
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             cwd = Path(td)
             import os
 
@@ -262,7 +264,7 @@ class CliTest(unittest.TestCase):
 
     def test_autodiscovery_failure_json_exits_two(self) -> None:
         # RepoRootNotFoundError with --json emits the structured error payload.
-        with TemporaryDirectory() as td:
+        with TemporaryDirectory() as td, fenced(td):
             import os
 
             here = Path.cwd()
