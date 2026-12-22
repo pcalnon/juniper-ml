@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.133
+**Version:** 0.6.134
 **Status:** Active
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-22
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -3766,14 +3766,14 @@ The first full run, on 2026-11-23 on the Linux workstation (`JuniperCascor1`, Py
 
 | Job | Failed | Cause | Measured remedy |
 |-----|--------|-------|-----------------|
-| `tests/test_workflow_script_paths.py` | 1 of 13 | `TMPDIR`, the primary's `tmp/`, is inside a checkout: the fixture walks up from a temp directory and finds the enclosing one | `--tmpdir` outside every checkout and outside the Juniper tree: passed |
-| `tests/test_e2e_f037_render_census.py` | 1 of 13 | the same: `FindJuniperRootTest`'s sibling walk | the same: passed |
-| `tests/test_replay_redrive_stack_refusal.py` | 13 of 17 | the same | the same: passed |
-| `ci-tools` | 9 of 309 | the same: the repo-root finders' "no root above a temp directory" tests | the same: passed |
+| `tests/test_workflow_script_paths.py` | 1 of 13 | `TMPDIR`, the primary's `tmp/`, is inside a checkout: the fixture walks up from a temp directory and finds the enclosing one | **fixed** on 2026-12-22 (juniper-ml#3063): the case hides every path outside its fixture |
+| `tests/test_e2e_f037_render_census.py` | 1 of 13 | the same: `FindJuniperRootTest`'s sibling walk | **fixed** the same way (juniper-ml#3063) |
+| `tests/test_replay_redrive_stack_refusal.py` | 13 of 17 | the same: the wrapper refused every fixture as inside the real Juniper tree | **fixed** (juniper-ml#3063): every case runs a copy rooted at a fixture directory |
+| `ci-tools` | 9 of 309 | the same: the repo-root finders' "no root above a temp directory" tests | **fixed** (juniper-ml#3063): `juniper-ci-tools/tests/_fs_fence.py` |
 | `tests/test_a0_restore_scripts.py` | 10 of 17 | its `install` stub refused every argument under `/home/`, and `TMPDIR` is under `/home` here, whichever directory is used | **fixed** on 2026-11-24: the stub refuses a path that resolves under `/home` or the real home unless it is inside the test's scratch directory; 21 of 21 pass here |
-| `observability` | its first step | ci-observability.yml's `Check the installed sentry-sdk is 3.x` (since juniper-ml#2647, 2026-11-25) exits 1: `JuniperCascor1` has sentry-sdk 2.58.0, so the lane's 3.x wire tests would skip. The runner keeps that step on purpose: it is CI's guard against exactly that | an interpreter with sentry-sdk 3.x, through `--python`; not measured here |
+| `observability` | its first step | ci-observability.yml's `Check the installed sentry-sdk is 3.x` (since juniper-ml#2647, 2026-11-25) exits 1: `JuniperCascor1` has sentry-sdk 2.58.0, so the lane's 3.x wire tests would skip. The runner keeps that step on purpose: it is CI's guard against exactly that | **fixed** on 2026-12-22: the spec runs this lane in [its own venv](#the-observability-lanes-own-venv), sentry-sdk 3.1.0; 329 passed, 7 skipped |
 
-Five remain: the four `TMPDIR` rows, and `observability`'s sentry-sdk. `tests/test_a0_restore_scripts.py` passes here since 2026-11-24; its [Test Suite Reference entry](#test-suite-reference) describes the fix. A run on 2026-11-26 through the shared engine (`juniper_ci_tools.run_tests`): 272 jobs in 5m48s at `-j 8`, with those five failures, each again when re-run alone.
+None remain on a host that has built [the observability lane's venv](#the-observability-lanes-own-venv): on 2026-12-22, after juniper-ml#3063, the full run passed 298 of 299 jobs, and the observability lane passed in that venv. `tests/test_a0_restore_scripts.py` passes here since 2026-11-24; its [Test Suite Reference entry](#test-suite-reference) describes the fix. A run on 2026-11-26 through the shared engine (`juniper_ci_tools.run_tests`): 272 jobs in 5m48s at `-j 8`, with those five failures, each again when re-run alone.
 
 The repo's `tmp/` is the Overtoad's rule for temp files. Pointing `--tmpdir` elsewhere is a per-run choice for a parity check, not a new default.
 
@@ -3781,6 +3781,20 @@ A second run the same day, with `tests/test_run_tests.py` wired in: 270 jobs in 
 
 - `tests/test_release_train_registry.py` failed 2 of 27 alongside the other jobs and passed alone (`RERUN-PASS`). Its `pyproject.toml` walk counted this suite's fixture package, which lives under `tmp/` while it runs, so the re-run did what it is for.
 - The walk now skips `tmp/`: section 11 of `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md` had listed it as owed. The two suites then pass side by side with `--no-rerun`.
+
+#### The observability lane's own venv
+
+`ci-observability.yml`'s test job installs sentry-sdk 3.x, and its `Check the installed sentry-sdk is 3.x` step fails on 2.x. Every shared conda env on the Linux workstation holds 2.x (2.42 to 2.62), and none is changed for one lane. So `util/run_tests.py`'s spec gives the lane its own interpreter (`RepoSpec.lane_python`): `tmp/pyvenv/observability-py3.14/bin/python` under the **primary** checkout, beside the venvs `util/python_version_check.py` keeps in `tmp/pyvenv/`. The header names it (`python ... (the observability lane)`), the lane's preflight asks it, its `bin/` goes first on the lane's `PATH`, and `summary.json` records it under `lane_python`. The other lanes keep the default interpreter. `--python` names the interpreter for every lane, this one included. A host without the venv runs the lane on the default interpreter and says so in a note; the sentry-sdk check then fails as CI would.
+
+Build it once per host, from the primary checkout (the same installs as the CI job):
+
+```bash
+/usr/bin/python3.14 -m venv tmp/pyvenv/observability-py3.14
+tmp/pyvenv/observability-py3.14/bin/pip install --upgrade "pip>=26.1.1"
+(cd juniper-observability && ../tmp/pyvenv/observability-py3.14/bin/pip install -e ".[test]" "juniper-ci-tools>=0.9.0,<0.11.0")
+```
+
+The editable install points at the primary's `juniper-observability/`, but the lane puts the checkout under test first on `PYTHONPATH`, and the preflight refuses the lane if the package would import from anywhere else. Rebuild it when `juniper-observability`'s `test` extra changes.
 
 #### Related
 
@@ -10790,6 +10804,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.130 | 2026-12-21 | Stage 2 of the cascor worker-pool migration, its second part (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 4, 8 and 18 and juniper-cascor#792's cap; rulings Q3, Q4 and Q7; unreleased, first in juniper-service-core 0.8.0): [A refused result that names the held task frees its worker once per task per round](#a-refused-result-that-names-the-held-task-frees-its-worker-once-per-task-per-round) covers four refusals, juniper-cascor's key (the named task only, while the registry slot holds it or nothing) and the parse reject's shared cap; [`/ws/workers` contracts](#wsworkers-contracts) gains the disconnect's requeue and deregister in one hold of the lock (`WorkerCoordinator.handle_worker_disconnect`). |
 | 0.6.131 | 2026-12-21 | Stage 2 of the cascor worker-pool migration, its third part (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, rows 3, 12, 14 and 19; rulings Q5, Q9 and Q10; unreleased, first in juniper-service-core 0.8.0): [`/ws/workers` contracts](#wsworkers-contracts) gains the admission hook (a row in the handshake table and a bullet), the connection bucket setting, `collect_round_results` with `RoundResult`, and the configurable total budget in the binary frame cap bullet. The fork-drift gate's budget site reads the configured budget. |
 | 0.6.133 | 2026-12-21 | Lockfile snapshots are immutable ([Lockfile Update](#lockfile-update-lockfile-updateyml)): Dependabot's pip updater had rewritten all 30 `conf/requirements_ci_<stamp>.txt` snapshots (juniper-ml#899 through #2971). `.github/dependabot.yml` now excludes them, `util/lockfile_snapshot_check.py` (Pre-commit job step; `--restore` repaired the 30) fails a snapshot that differs from its add commit, and `tests/test_lockfile_snapshot_check.py` joins the Test Suite Reference and "Running every suite" (**291**). |
+| 0.6.134 | 2026-12-22 | [The observability lane's own venv](#the-observability-lanes-own-venv): `util/run_tests.py` runs that lane under `tmp/pyvenv/observability-py3.14/bin/python` (the engine's new `RepoSpec.lane_python`), with how to build it. [Known local-only failures](#known-local-only-failures): all five fixed, the four `TMPDIR` rows by juniper-ml#3063. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
