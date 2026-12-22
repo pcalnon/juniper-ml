@@ -1,0 +1,20 @@
+DIALOG FORMS -- L5V-Q13 as lane L5Q13C checked it (session 12, 2026-12-21, UTC). Plain text, one field per line. The
+form summarizes L5V-Q13 of QUESTIONS_L5V_Q13_checked.txt (beside this file), whose candidate texts stay the record;
+option 1 is candidate B (recommended), option 2 A, option 3 D (added: L5Q13C-1), option 4 C. One dialog of one
+question. Limits checked by check_forms_checked.py beside this file (check_forms_checked.out): header at most 12
+characters; question at most two sentences; two to four options; label at most 6 words, the first ending
+"(Recommended)" and no other; description at most 45 words; no digit in any field; no study value in view.
+
+##### Dialog (how the stock-specific test signal is drawn in the twenty-stock design)
+
+=== L5V-Q13
+Header: Stock signal
+Question: In the twenty-stock test the stock-specific signal gets its own random mix for each stock, but most benchmark models fit one rule shared by all stocks, so they can reach only about a twentieth of it. How should that signal be drawn for those models?
+Option 1 label: Shared mix, daily average removed (Recommended)
+Option 1 description: One random mix for all stocks, applied to each stock's inputs minus that day's average. It stays purely stock-specific, the kind its limits are judged against, but shared-rule models reach only about half of it, so their limits sit somewhat higher.
+Option 2 label: Shared mix on raw inputs
+Option 2 description: One random mix for all stocks on their own inputs: exactly what shared-rule models fit, so their limits are lowest. But the stocks move together, so much of this signal is market-wide, not the stock-specific kind it is judged against.
+Option 3 label: Raw for models, removed for ranking
+Option 3 description: Raw inputs for the shared-rule models and the daily average removed for the day-by-day stock ranking test. Each model reaches the most it can, but most of these signals are then largely market-wide, as in the second option.
+Option 4 label: Keep one mix per stock
+Option 4 description: Keep the draft as written: each stock gets its own random mix. Truly independent, but shared-rule models reach only a small part of it, so their stock-level detection limits may be unmeasurable by design.

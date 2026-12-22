@@ -1,0 +1,19 @@
+DIALOG FORMS -- lane L5NT's question for the Overtoad (session 12, 2026-12-21, UTC). Plain text, one field per line.
+The form summarizes L5V-Q12 of QUESTIONS_L5V_Q12_checked.txt (beside this file), whose candidate texts stay the record;
+option 1 is candidate A, option 2 B, option 3 C. One dialog of one question. Limits checked by check_checked.py
+beside this file (check_checked.out): header at most 12 characters; question at most two sentences; two to four
+options; label at most 6 words, the first ending "(Recommended)" and no other; description at most 45 words; no study
+value in view. CHECKED by lane L5Q12C (findings.txt, L5Q12C-5): "almost all" softened to "most" in options 1 and
+2 (the weekday's coding is not yet fixed: L5Q12C-2); nothing else changed.
+
+##### Dialog (how a benchmark arm's test signal is drawn)
+
+=== L5V-Q12
+Header: Arm scaling
+Question: Two of the benchmark arms mix inputs of very different sizes, such as daily returns, volume changes and the weekday. When their test signal is drawn as a random mix of those inputs, should each input first be put on a common scale?
+Option 1 label: Scale the mixed sets (Recommended)
+Option 1 description: The two mixed arms put each input on a common scale, using training days only, before the random mix is drawn. The other two arms keep raw sizes, as the main model's signal does. Otherwise the widest inputs carry most of the signal.
+Option 2 label: Raw sizes for every arm
+Option 2 description: Every arm draws its mix from the inputs as they are, the rule the main model's signal uses. No new rule, but in the mixed arms the volume change and the weekday would carry most of the signal.
+Option 3 label: Scale every arm's inputs
+Option 3 description: Every arm, the one built on the main model's memory included, puts its inputs on a common scale first. One rule for all arms, but the memory arm's signal then differs from the main model's, so comparing them mixes two signals.
