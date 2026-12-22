@@ -14,6 +14,9 @@ RestartSec=30
 # SIGTERM to the worker alone: its handler stops the job, whose own cleanup removes a sandbox and kills a check's
 # process group, and puts the job back in the queue. Whatever is left gets SIGKILL after the timeout.
 KillMode=mixed
+# The worker's SIGTERM handler puts the job back and exits 128 + 15 (cli.py's `worker run`). That is a clean stop,
+# which systemd would otherwise log as Failed.
+SuccessExitStatus=143
 TimeoutStopSec=90
 Nice=10
 
