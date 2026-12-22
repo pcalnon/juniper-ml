@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import tempfile
 import unittest
+import unittest.mock as mock
 from pathlib import Path
 
 import yaml
@@ -242,10 +243,19 @@ class RepoRootDiscoveryTest(unittest.TestCase):
             self.assertEqual(_find_repo_root(nested / "more"), fake)
 
     def test_raises_when_no_dot_github_workflows_in_ancestors(self):
+        # TMPDIR is a checkout's tmp/ on a Juniper host, so the walk would climb out of the
+        # fixture and find that checkout. Hide every directory outside the fixture.
         with tempfile.TemporaryDirectory() as tmp:
+            fence = Path(tmp).resolve()
+            real_is_dir = Path.is_dir
+
+            def is_dir(path, *args, **kwargs):
+                resolved = path.resolve()
+                return (resolved == fence or fence in resolved.parents) and real_is_dir(path, *args, **kwargs)
+
             isolated = Path(tmp) / "isolated"
             isolated.mkdir()
-            with self.assertRaises(RuntimeError):
+            with mock.patch.object(Path, "is_dir", is_dir), self.assertRaises(RuntimeError):
                 _find_repo_root(isolated)
 
 
