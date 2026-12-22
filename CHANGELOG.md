@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O5, its first half: local attempts check themselves.** A local attempt
+  (`util/orchestrator/local_attempt.py`) now runs up to `retry.max_local_attempts` rounds
+  (`conf/orchestrator/gates.yaml`, 2). When a round's reply is malformed or fails a gate, the same model gets that
+  reply back in the same conversation with the reason: the parse error, or each failed gate's reason and log tail.
+  The sandbox is reset to the base commit, and the model answers again in full. All 15 local runs of O4's 48-hour run
+  were malformed, so the malformed case goes back too, not only gate failures. A SEARCH the file lacks is answered with
+  the file's own lines around its likeliest match: told only what was wrong, qwen2.5-coder:7b and qwen3:8b repeated
+  their reply word for word, and shown the text, qwen2.5-coder passed the gates in round 2 in 2 of 3 runs on row 1's
+  task 8 (the orchestrator plan's §9.5). One `attempts` row records every round
+  (`result.rounds`), with the last round's verdict; a probe (`probe.py`) still runs one round per model. Tests:
+  `tests/test_orchestrator.py`; `util/ad-hoc/2026-12-22_orch_o5_self_check_mutants.py` runs 12 mutants of the loop,
+  and the suite fails each.
+
 - **`util/ad-hoc/2026-12-22_parent_agents_released_paragraph_writeup_and_reprobe.py`** writes up, in the parent
   `Juniper/AGENTS.md`'s RELEASED paragraph, the ten releases since its 2026-11-15 re-probe: juniper-observability 0.4.3
   and 0.4.4, juniper-data 0.18.0, juniper-recurrence-model 0.7.0, 0.8.0 and 0.8.1, juniper-recurrence 0.9.0 and 0.9.1,

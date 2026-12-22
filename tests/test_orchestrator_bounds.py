@@ -289,7 +289,7 @@ class AttemptTests(unittest.TestCase):
         """
         task_id = self.task("Document the new entry")
 
-        def chat(model, system, user, num_ctx, timeout):
+        def chat(model, messages, num_ctx, timeout):
             if model.startswith("down"):
                 raise OSError("connection refused")
             return {"message": {"content": GOOD}, "eval_count": 50}

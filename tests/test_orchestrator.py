@@ -878,9 +878,10 @@ class AttemptAndProbeTests(unittest.TestCase):
     def chat(self, replies):
         calls = []
 
-        def fake(model, system, user, num_ctx, timeout):
-            calls.append((model, system, user))
-            return {"message": {"content": replies[model]}, "eval_count": 50, "prompt_eval_count": 900}
+        def fake(model, messages, num_ctx, timeout):
+            calls.append((model, messages[0]["content"], messages[-1]["content"], list(messages)))
+            reply = replies[model]
+            return {"message": {"content": reply.pop(0) if isinstance(reply, list) else reply}, "eval_count": 50, "prompt_eval_count": 900}
 
         return fake, calls
 
@@ -895,7 +896,7 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertEqual((result["state"], result["passed"]), ("passed", True), result)
         self.assertIn("Cross-Project Conventions", calls[0][1])  # the pack is the system prompt
         self.assertTrue(calls[0][2].rstrip().endswith("edit blocks only."))
-        self.assertIn("+- new entry", (Path(result["results_dir"]) / "attempt.diff").read_text())
+        self.assertIn("+- new entry", (Path(result["results_dir"]) / "round-1" / "attempt.diff").read_text())
         self.assertFalse(Path(result["sandbox"]).exists())
         self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")  # the repository never moved
         bad, _ = self.attempt("I updated the notes.")
@@ -928,7 +929,7 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertEqual(failed["gates"]["P4"]["status"], "fail")
         self.assertFalse(Path(failed["sandbox"]).exists())
         self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")
-        self.assertTrue((Path(failed["results_dir"]) / "attempt.diff").is_file())
+        self.assertTrue((Path(failed["results_dir"]) / "round-2" / "attempt.diff").is_file())
         stored = db.attempts(self.conn, self.docs["id"])[-1]
         self.assertEqual((stored["state"], stored["passed"]), ("failed", 0))
 
@@ -939,6 +940,63 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertIn("hazard source", errored["error"])
         self.assertFalse(Path(errored["sandbox"]).exists())
         self.assertEqual(db.attempts(self.conn, self.docs["id"])[-1]["state"], "error")
+
+    def test_a_malformed_reply_goes_back_to_the_model_with_its_reason(self):
+        """O5's self-checking: the second round sees the first reply and why it was malformed; one attempt is recorded."""
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        dotted = "FILE: notes.md\n<<<<<<< SEARCH\n...\n3: - old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt([dotted, good])
+        self.assertEqual((result["state"], result["passed"], len(calls)), ("passed", True, 2), result)
+        history = calls[1][3]
+        self.assertEqual([m["role"] for m in history], ["system", "user", "assistant", "user"])
+        self.assertEqual(history[2]["content"], dotted)
+        self.assertIn("SEARCH text found 0 times in notes.md", history[3]["content"])
+        self.assertIn("holds a `...` line", history[3]["content"])
+        self.assertIn("1 of its 2 lines starts with an excerpt's line number (`3:`)", history[3]["content"])
+        self.assertIn("to copy exactly, is:\n\n- old entry\nCopy SEARCH", history[3]["content"])  # the file's lines 2 and 3, no period after
+        self.assertEqual([r["state"] for r in result["rounds"]], ["malformed", "passed"])
+        self.assertNotIn("malformed", result)  # the verdict is the last round's
+        self.assertEqual(result["ollama"]["eval_count"], 100)
+        out = Path(result["results_dir"])
+        self.assertTrue((out / "round-1" / "feedback.txt").is_file())
+        self.assertFalse((out / "round-2" / "feedback.txt").exists())
+        rows = db.attempts(self.conn, self.docs["id"])
+        self.assertEqual([(r["state"], r["passed"]) for r in rows], [("passed", 1)])
+        self.assertEqual(len(json.loads(rows[0]["result"])["rounds"]), 2)
+
+    def test_a_failed_gate_goes_back_with_its_log_and_the_sandbox_is_reset_first(self):
+        """Round 2's SEARCH text is the base's, which round 1 replaced: it applies only if the sandbox was reset."""
+        wrong = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- still old\n>>>>>>> REPLACE\n"
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt([wrong, good])
+        self.assertEqual((result["state"], result["passed"]), ("passed", True), result)
+        feedback = calls[1][2]
+        self.assertIn("## P4:", feedback)
+        self.assertIn("grep -q 'new entry' notes.md", feedback)
+        self.assertNotIn("## P3:", feedback)  # only failed gates go back
+        self.assertEqual(result["rounds"][0]["gates"]["P4"]["status"], "fail")
+        self.assertIn("+- still old", (Path(result["results_dir"]) / "round-1" / "attempt.diff").read_text())
+        self.assertNotIn("still old", (Path(result["results_dir"]) / "round-2" / "attempt.diff").read_text())
+
+    def test_rounds_stop_at_the_cap_and_a_dead_model_keeps_the_rounds_it_ran(self):
+        bad, calls = self.attempt("I updated the notes.")
+        self.assertEqual((bad["state"], len(calls), len(bad["rounds"])), ("malformed", CFG["gates"]["retry"]["max_local_attempts"], 2))
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        _, calls = self.attempt(good)
+        self.assertEqual(len(calls), 1)  # a passing round ends the attempt
+
+        replies = iter([{"message": {"content": "no blocks"}, "eval_count": 50, "prompt_eval_count": 900}])
+
+        def dies(*_args):
+            try:
+                return next(replies)
+            except StopIteration:
+                raise OSError("ollama unreachable") from None
+
+        result = local_attempt.run(self.conn, CFG, self.docs, "m", chat=dies, **self.kw)
+        self.assertEqual((result["state"], len(result["rounds"]), result["ollama"]["eval_count"]), ("error", 2, 50), result)
+        self.assertEqual(result["rounds"][0]["state"], "malformed")
+        self.assertFalse(Path(result["sandbox"]).exists())
 
     def test_a_single_model_is_refused_and_a_skip_is_not_partway(self):
         with self.assertRaisesRegex(probe.ProbeError, "at least two models"):
