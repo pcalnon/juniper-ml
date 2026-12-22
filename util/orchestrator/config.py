@@ -22,6 +22,16 @@ from pathlib import Path
 import yaml
 
 DEFAULT_DIR = Path(__file__).resolve().parents[2] / "conf" / "orchestrator"
+DEPLOYED_FROM = ".deployed-from"
+
+
+def checkout() -> Path:
+    """The git checkout this code belongs to: the one it sits in, or, for the copy util/orchestrator/deploy_services.bash
+    unpacks (not a repository), the primary checkout named in its DEPLOYED_FROM file. The CLI resolves revisions,
+    worktrees and the launcher there; configuration still comes from beside the code (DEFAULT_DIR)."""
+    here = Path(__file__).resolve().parents[2]
+    marker = here / DEPLOYED_FROM
+    return Path(marker.read_text(encoding="utf-8").strip()) if marker.is_file() else here
 TIERS = ("T0", "T1", "T2", "T3", "T4")
 EFFORTS = ("medium", "high", "max")
 DIMENSIONS = ("size", "complexity", "criticality", "difficulty", "creativity")
