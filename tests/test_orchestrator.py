@@ -1460,7 +1460,7 @@ class WorkerTests(unittest.TestCase):
         for part in ("util/orchestrator", "util/local_llm", "conf/orchestrator"):
             shutil.copytree(REPO / part, app / part, ignore=shutil.ignore_patterns("__pycache__"))
         argv = [sys.executable, str(app / "util" / "orchestrator" / "cli.py"), "--db", self.dbpath, "queue", "add", "a", "4", "--kind", "attempt", "--model", "m", "--base", "HEAD"]
-        env = {**os.environ, "GIT_CEILING_DIRECTORIES": str(self.root.parent)}  # TMPDIR may sit in a checkout
+        env = RedactedEnv(os.environ, GIT_CEILING_DIRECTORIES=str(self.root.parent))  # TMPDIR may sit in a checkout
         bare = subprocess.run(argv, capture_output=True, text=True, env=env)
         self.assertEqual(bare.returncode, 2, bare.stdout + bare.stderr)
         (app / config.DEPLOYED_FROM).write_text(f"{self.repo}\n")
