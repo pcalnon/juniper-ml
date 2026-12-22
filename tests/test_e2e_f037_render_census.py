@@ -130,7 +130,17 @@ class FindJuniperRootTest(unittest.TestCase):
             (root / "juniper-canopy").mkdir()
             start = root / "w" / "x" / "y" / "z"
             start.mkdir(parents=True)
-            found = mod._find_juniper_root(str(start))
+            # TMPDIR is a checkout's tmp/ on a Juniper host, so the 12-level walk would climb out
+            # of the fixture and find the real ecosystem root. Hide every directory outside it.
+            fence = os.path.realpath(root)
+            real_isdir = os.path.isdir
+
+            def isdir(path):
+                resolved = os.path.realpath(path)
+                return (resolved == fence or resolved.startswith(fence + os.sep)) and real_isdir(path)
+
+            with mock.patch("os.path.isdir", isdir):
+                found = mod._find_juniper_root(str(start))
             self.assertNotEqual(found, str(root))
             self.assertFalse(os.path.isdir(os.path.join(found, "juniper-cascor")))
             self.assertEqual(found, os.path.dirname(os.path.dirname(os.path.dirname(str(start)))))

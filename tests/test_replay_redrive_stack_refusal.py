@@ -56,6 +56,8 @@ class ReplayRedriveStackRefusalTest(unittest.TestCase):
         self.ss_config = self.root / "ss.conf"
         self.ss_config.write_text("", encoding="utf-8")
         self._write_ss_stub()
+        # Every case runs a copy whose primary tree is a fixture directory that holds no eco.
+        self.script = self._script_rooted_at(self.root / "primaries", name="replay-redrive-stack.default.bash")
         with self.assertRaises(ProcessLookupError):
             os.kill(int(DEAD_PID), 0)
 
@@ -105,8 +107,9 @@ class ReplayRedriveStackRefusalTest(unittest.TestCase):
         eco: str | None = "",
         cwd: Path | None = None,
         extra: dict[str, str] | None = None,
-        script: Path = SCRIPT,
+        script: Path | None = None,
     ) -> subprocess.CompletedProcess[str]:
+        script = script or self.script
         env = RedactedEnv(
             os.environ,
             PATH=f"{self.stub_bin}{os.pathsep}{os.environ.get('PATH', '')}",
@@ -131,19 +134,24 @@ class ReplayRedriveStackRefusalTest(unittest.TestCase):
         for marker in STACK_NOT_REACHED:
             self.assertNotIn(marker, blob)
 
-    def _script_rooted_at(self, ecosystem_root: Path) -> Path:
-        """The real wrapper with only its primary-tree constant pointed at a temp dir.
+    def _script_rooted_at(self, ecosystem_root: Path, name: str = "replay-redrive-stack.bash") -> Path:
+        """The real wrapper with its primary-tree constant pointed at a temp dir.
 
-        ``/home/pcalnon/...`` is not creatable here, and the refusal happens before the
-        wrapper execs ``isolated_stack.bash``, so the copy's own path does not matter.
-        The comparison itself is the committed one.
+        ``/home/pcalnon/...`` is not creatable on CI, and on a Juniper host TMPDIR is a
+        checkout's ``tmp/``, inside that tree, so every fixture would be refused as a
+        primary. ``ML_ROOT`` is pinned to this checkout so the copy still execs the real
+        ``util/isolated_stack.bash``. The comparison itself is the committed one.
         """
         canonical = "/home/pcalnon/Development/python/Juniper"
         text = SCRIPT.read_text(encoding="utf-8")
         needle = f'ECOSYSTEM_ROOT="{canonical}"'
+        ml_root = 'ML_ROOT="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../.." && pwd)"'
         self.assertEqual(text.count(needle), 1)
-        copy = self.root / "replay-redrive-stack.bash"
-        copy.write_text(text.replace(needle, f'ECOSYSTEM_ROOT="{ecosystem_root}"', 1), encoding="utf-8")
+        self.assertEqual(text.count(ml_root), 1)
+        text = text.replace(needle, f'ECOSYSTEM_ROOT="{ecosystem_root}"', 1)
+        text = text.replace(ml_root, f'ML_ROOT="{SCRIPT.parent.parent.parent}"', 1)
+        copy = self.root / name
+        copy.write_text(text, encoding="utf-8")
         return copy
 
     def test_an_empty_eco_refuses_before_any_port_work(self) -> None:
