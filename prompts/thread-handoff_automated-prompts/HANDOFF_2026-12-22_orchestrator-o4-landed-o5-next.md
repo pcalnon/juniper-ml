@@ -62,7 +62,7 @@ python3 -m unittest tests.test_orchestrator
 - **The local models fail row 1's task 8 every time** (probes: difficulty 3, "no model got partway"; 7 of 8 malformed on
   2026-12-17, 15 of 15 in the run). That is certification data, not a worker fault.
 - **`docs/REFERENCE.md` moves fast**: it went 0.6.127 to 0.6.133 on `main` during the run, and this handoff's PR
-  rebased onto 0.6.133 and took 0.6.134. Rebase or update-branch before stamping, and stamp both places.
+  rebased onto 0.6.133, took 0.6.134, lost it to juniper-ml#3064 and became 0.6.135. Rebase or update-branch before stamping, and stamp both places.
 - The predecessor's findings still hold: launches run with `env -u ANTHROPIC_API_KEY` and `--skip-permissions` (both
   granted), `~/.bashrc` stays as it is, tests run with `TMPDIR` at the **primary** checkout's `tmp/`, event
   subscriptions do not work for pcalnon repos (use `gh pr checks`), and never `pkill -f`.
@@ -76,7 +76,7 @@ python3 -m unittest tests.test_orchestrator
   `conf/python_versions.yaml`, `docs/REFERENCE.md` (0.6.126), `CHANGELOG.md`, the orchestrator plan (0.7.0).
 - juniper-ml#3029: `util/orchestrator/db.py`, `tests/test_orchestrator.py`, `CHANGELOG.md`.
 - This handoff's PR: `util/orchestrator/{config,cli,cloud_dispatch}.py`, `util/orchestrator/deploy_services.bash`,
-  `util/systemd/juniper-orch-worker.service`, `tests/test_orchestrator.py`, `docs/REFERENCE.md` (0.6.134),
+  `util/systemd/juniper-orch-worker.service`, `tests/test_orchestrator.py`, `docs/REFERENCE.md` (0.6.135),
   `CHANGELOG.md`, the orchestrator plan (0.8.0: Status, §9.4 "The 48-hour run") and this handoff.
 
 ## Git state at handoff

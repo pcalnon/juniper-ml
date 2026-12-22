@@ -34,6 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`python3 util/run_tests.py` runs the observability lane in its own venv,
+  `tmp/pyvenv/observability-py3.14/bin/python` under the primary checkout, so a full local run needs no `--python`.**
+  `ci-observability.yml` wants sentry-sdk 3.x and every shared conda env here holds 2.x. The spec names the venv
+  through the engine's new `RepoSpec.lane_python` (`juniper-ci-tools/CHANGELOG.md`); the other lanes keep the default
+  interpreter, `--python` still overrides every lane, and a host without the venv runs the lane on the default one
+  with a note. `docs/REFERENCE.md` 0.6.134 says how to build the venv and marks all five known local-only failures
+  fixed.
 - **`[tools]` admits juniper-service-core 0.8.0: its pin widens from `>=0.7.2,<0.8.0` to `>=0.7.2,<0.9.0`.**
   juniper-service-core goes to 0.8.0 (stage 2 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`), and
@@ -380,7 +387,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   naming the primary checkout, and `config.checkout()` resolves revisions, worktrees and the launcher there; config is
   still read from beside the code. `util/systemd/juniper-orch-worker.service` gains `SuccessExitStatus=143`: the
   worker's SIGTERM handler exits 128 + 15 after it puts its job back, which systemd logged as `Failed` on every
-  restart. Tests: `tests/test_orchestrator.py`. `docs/REFERENCE.md` 0.6.134.
+  restart. Tests: `tests/test_orchestrator.py`. `docs/REFERENCE.md` 0.6.135.
 
 - **The orchestrator database migrates once when several processes open it together.** O4 is new in this release. Its first deploy
   (2026-12-20) started the worker and the watchdog at the same moment on a version-3 database; both read version 3,

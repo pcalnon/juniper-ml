@@ -73,6 +73,9 @@ PACKAGE_JOB = "test"
 # Runs although it runs no test: without it, a 2.x resolution would skip every 3.x wire test and still pass.
 KEPT_STEPS = ("Check the installed sentry-sdk is 3.x",)
 DRIFT_FLAG = "JUNIPER_DRIFT_TEST_FORCE_LOCAL"
+# ci-observability.yml's test job wants sentry-sdk 3.x and no shared conda env holds it, so that lane runs in its own
+# venv under the primary checkout's tmp/ (docs/REFERENCE.md, "Running tests locally", builds it). --python overrides it.
+LANE_PYTHON = {"observability": "tmp/pyvenv/observability-py3.14/bin/python"}
 
 _DESCRIPTION = """\
 Run any subset of juniper-ml's tests locally, with the commands CI runs.
@@ -135,6 +138,7 @@ SPEC = rt.RepoSpec(
         rt.job_lanes(workflows=PACKAGE_WORKFLOWS, jobs=(PACKAGE_JOB,), name=rt.workflow_stem("ci-"), directory="juniper-{name}", keep=KEPT_STEPS, groups=("packages",)),
     ),
     marker=CI_WORKFLOW,
+    lane_python=LANE_PYTHON,
     docs="docs/REFERENCE.md, 'Running tests locally'",
     description=_DESCRIPTION,
     epilog=_EPILOG,

@@ -445,6 +445,8 @@ PYTEST_STUB = """\
         "PYTHONPATH": os.environ.get("PYTHONPATH"),
         "COVERAGE_FILE": os.environ.get("COVERAGE_FILE"),
         "module": {module}.__file__,
+        "executable": sys.executable,
+        "PATH": os.environ.get("PATH"),
         "env": {{key: os.environ.get(key) for key in keys}},
     }}
     Path(os.environ["FAKE_STATE"], os.environ.get("FAKE_PYTEST_RECORD", "pytest") + ".json").write_text(json.dumps(record))
@@ -2269,6 +2271,39 @@ def test_an_activation_directory_goes_first_on_path(ml: Repo, scratch: Path, mon
 
     monkeypatch.setattr(rt.os.path, "samefile", broken)
     assert rt.activation_dir(str(venv / "python")) is None
+
+
+def test_a_spec_lane_runs_under_its_own_interpreter_and_the_rest_do_not(ml: Repo) -> None:
+    venv = ml.root / "tmp" / "pyvenv" / "demo" / "bin"  # relative to the primary checkout, which this one is
+    venv.mkdir(parents=True)
+    for name in ("python", "python3"):
+        (venv / name).symlink_to(sys.executable)
+    own = str(venv / "python")
+    ml.spec = ml_spec(ml.root, lane_python={"demo": "tmp/pyvenv/demo/bin/python"})
+    dry = ml.run("--dry-run", "demo", "alpha").out
+    assert "(the demo lane)" in dry and own in dry
+    commands = [line for line in dry.splitlines() if line.strip().startswith("$ ")]
+    assert any("-m pytest" in line and f"{own} -m pytest" in line for line in commands), commands
+    unittest_line = next(line for line in commands if "-m unittest" in line)
+    assert own not in unittest_line and f"{sys.executable} -m unittest" in unittest_line
+    ran = ml.run("demo", "alpha")
+    assert ran.code == 0, ran
+    record = ml.read_state("pytest.json")
+    assert record["executable"] == own and record["PATH"].split(os.pathsep)[0] == str(venv)
+    assert ml.summary()["lane_python"] == {"demo": {"executable": own, "version": "%d.%d.%d" % sys.version_info[:3]}}
+    # --python names the interpreter for every lane, this one included.
+    ran = ml.run("--dry-run", "--python", sys.executable, "demo")
+    assert "(the demo lane)" not in ran.out and own not in ran.out
+    # A missing interpreter leaves the lane on the default one, and says so.
+    for name in ("python", "python3"):
+        (venv / name).unlink()
+    ran = ml.run("demo")
+    assert ran.code == 0, ran
+    assert f"the demo lane runs under {sys.executable}: its own interpreter is unusable ({own}: not an executable file" in ran.out
+    assert ml.read_state("pytest.json")["executable"] == sys.executable and ml.summary()["lane_python"] == {}
+    ml.spec = ml_spec(ml.root, lane_python={"no-such-lane": "x"})
+    ran = ml.run("--dry-run", "demo")
+    assert ran.code == 2 and "the spec's lane_python names no-such-lane, which no lane has" in ran.err
 
 
 def test_usage_errors_exit_2(ml: Repo, monkeypatch: pytest.MonkeyPatch) -> None:
