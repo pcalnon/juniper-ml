@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`run_tests.RepoSpec.lane_python`: a lane can run under its own interpreter.** Lane name -> interpreter path, a
+  relative one resolved against the primary checkout. That interpreter answers the lane's preflight and runs its
+  commands, its `bin/` goes first on the lane's `PATH`, the header names it and `summary.json` records it under
+  `lane_python`; the other lanes keep the default one. `--python` still names the interpreter for every lane. A path
+  that is missing or does not run as Python leaves the lane on the default interpreter, with a note; a name no lane has
+  is a usage error. For a lane whose CI job installs what the shared interpreter cannot hold: juniper-ml's
+  observability lane, which needs sentry-sdk 3.x.
+
 ### Notes
 
 - **Tests only: the nine "no repo root above the fixture" cases pass wherever `TMPDIR` is.** On a Juniper host
