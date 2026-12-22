@@ -230,7 +230,7 @@ def cmd_task_triage(conn, cfg, args) -> int:
     return 0
 
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = config.checkout()
 
 
 def get_task(conn, arc, seq: int):

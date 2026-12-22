@@ -80,6 +80,11 @@ if [[ ! -d "${DEST}" ]]; then
         printf '+ git archive %s util/orchestrator util/local_llm conf/orchestrator <units> | tar -x -C %s\n' "${SHA:0:12}" "${DEST}"
     fi
 fi
+# The copy is not a repository: name the primary checkout so its CLI resolves --base, worktrees and the launcher there.
+if ((DRY_RUN == 0)); then
+    printf '%s\n' "${PRIMARY}" >"${DEST}/.deployed-from"
+fi
+printf '+ write %s\n' "${DEST}/.deployed-from"
 run ln -sfn "${DEST}" "${APP}/current"
 
 if ! "${RUNNER}/bin/python" -c "import prometheus_client" 2>/dev/null; then
