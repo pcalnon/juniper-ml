@@ -53,6 +53,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The 30 timestamped pip lockfile snapshots hold the environments they are named for again, and Dependabot can no
+  longer rewrite them.** `conf/requirements_ci_<stamp>.txt` is a historical record of a past CI environment, but
+  Dependabot's pip updater scanned the snapshots as live requirements files: eleven merged PRs, #899 (2026-08-04)
+  through #2971 (2026-12-15), bumped pins inside all 30, and #3054 was set to do it again. `.github/dependabot.yml`
+  now lists `conf/requirements_ci_*.txt` under the pip entry's `exclude-paths`; `conf/requirements_ci.txt` stays in
+  scope. The new `util/lockfile_snapshot_check.py` fails when any pip or conda snapshot differs from the blob of the
+  commit that added it, and runs in ci.yml's Pre-commit job (full history). Its `--restore` put the 30 snapshots
+  back; the 23 conda snapshots were never touched. Tests: `tests/test_lockfile_snapshot_check.py`.
+  `docs/REFERENCE.md` 0.6.133.
 - **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.7 resolved to on 2026-12-21** (0.3.48).
   From the cut, the extras table above it admitted juniper-recurrence-client 0.4.x, which the sample listed as
   0.3.x. The sample now lists juniper-ml 0.11.7 and juniper-recurrence-client 0.4.x; every other line is unchanged,
