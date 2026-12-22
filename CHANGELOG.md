@@ -53,6 +53,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Six test files no longer depend on where `TMPDIR` is, so they pass under `python3 util/run_tests.py` on a
+  Juniper host.** The runner and the session hooks put `TMPDIR` in the primary checkout's `tmp/` (the 2026-10-26 repo
+  `tmp/` rule), and each suite's fixture looked past itself at its surroundings, so the result depended on the host
+  rather than on the code under test.
+  - `tests/test_workflow_script_paths.py` and the nine root-discovery cases in `juniper-ci-tools/tests/`
+    (`test_lint_agents_md_header.py`, `test_lint_agents_md_version.py`, `test_lint_workflow_paths.py`) expect no repo
+    above their fixture, and the walk found `juniper-ml`. The cases now hide every path outside the fixture
+    (`juniper-ci-tools/tests/_fs_fence.py`; an inline patch in the juniper-ml suite).
+  - `tests/test_e2e_f037_render_census.py`'s one-sibling case walked up to the real `Juniper/`, which holds both
+    sibling repos. The walk is fenced the same way.
+  - `tests/test_replay_redrive_stack_refusal.py` ran the wrapper with its literal `ECOSYSTEM_ROOT`, so every fixture
+    under `juniper-ml/tmp/` was refused as a primary and 13 of 17 cases failed. Every case now runs the copy
+    `_script_rooted_at()` already made for the guard test, rooted at a fixture directory, with `ML_ROOT` pinned to the
+    checkout so the pass-through cases still reach `util/isolated_stack.bash`.
+
+  No production code changed. Each fence was checked against a broken finder or guard, and the suite still fails.
+- **The 30 timestamped pip lockfile snapshots hold the environments they are named for again, and Dependabot can no
+  longer rewrite them.** `conf/requirements_ci_<stamp>.txt` is a historical record of a past CI environment, but
+  Dependabot's pip updater scanned the snapshots as live requirements files: eleven merged PRs, #899 (2026-08-04)
+  through #2971 (2026-12-15), bumped pins inside all 30, and #3054 was set to do it again. `.github/dependabot.yml`
+  now lists `conf/requirements_ci_*.txt` under the pip entry's `exclude-paths`; `conf/requirements_ci.txt` stays in
+  scope. The new `util/lockfile_snapshot_check.py` fails when any pip or conda snapshot differs from the blob of the
+  commit that added it, and runs in ci.yml's Pre-commit job (full history). Its `--restore` put the 30 snapshots
+  back; the 23 conda snapshots were never touched. Tests: `tests/test_lockfile_snapshot_check.py`.
+  `docs/REFERENCE.md` 0.6.133.
 - **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.11.7 resolved to on 2026-12-21** (0.3.48).
   From the cut, the extras table above it admitted juniper-recurrence-client 0.4.x, which the sample listed as
   0.3.x. The sample now lists juniper-ml 0.11.7 and juniper-recurrence-client 0.4.x; every other line is unchanged,

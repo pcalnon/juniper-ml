@@ -27,6 +27,8 @@ from juniper_ci_tools.lint_workflow_paths import (
     lint_workflow_paths,
 )
 
+from ._fs_fence import fenced
+
 
 def _make_repo(tmp: Path, workflows: dict[str, str], files: list[str]) -> Path:
     """Build a synthetic repo with the given workflow files (filename ->
@@ -111,7 +113,7 @@ class FindRepoRootTest(unittest.TestCase):
             self.assertEqual(find_repo_root(nested / "more"), fake)
 
     def test_raises_when_no_dot_github_workflows_in_ancestors(self):
-        with TemporaryDirectory() as tmp:
+        with TemporaryDirectory() as tmp, fenced(tmp):
             isolated = Path(tmp) / "isolated"
             isolated.mkdir()
             with self.assertRaises(RuntimeError):
