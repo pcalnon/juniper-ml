@@ -305,6 +305,7 @@ SPEC = rt.RepoSpec(
     script=__file__,                         # its checkout is the default --checkout
     lanes=(rt.unittest_lane(), rt.job_lanes()),
     opt_in={"security": "needs the gitleaks binary on PATH"},
+    lane_python={"observability": "tmp/pyvenv/observability-py3.14/bin/python"},  # a lane's own interpreter; --python overrides it
     strip_suffix="-tests",                   # unit-tests is also "unit"
     docs="docs/REFERENCE.md, 'Running Tests Locally'",
     description="...", epilog="...",        # --help
