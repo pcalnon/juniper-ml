@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/ad-hoc/2026-12-22_parent_agents_released_paragraph_writeup_and_reprobe.py`** writes up, in the parent
+  `Juniper/AGENTS.md`'s RELEASED paragraph, the ten releases since its 2026-11-15 re-probe: juniper-observability 0.4.3
+  and 0.4.4, juniper-data 0.18.0, juniper-recurrence-model 0.7.0, 0.8.0 and 0.8.1, juniper-recurrence 0.9.0 and 0.9.1,
+  juniper-recurrence-client 0.4.0 and juniper-service-core 0.8.0. The paragraph's parenthesis named the first nine;
+  the re-probe of 2026-12-22 (`util/ad-hoc/2026-11-07_parent_agents_released_paragraph_reprobe.py`, exit 0) found
+  service-core 0.8.0 (PyPI 2026-12-21 07:25Z) and nothing else. So the paragraph's date moves to 2026-12-22 and the
+  parenthesis goes. Three exact-text edits, each of which must match once; applied on 2026-12-22, and `--check` exits
+  0. The 0.11.7 script's `--check` now exits 1, because `**Last Updated**` moved past its target.
 - **`util/ad-hoc/2026-12-21_verify_juniper_ml_0_11_7_published.py`** checks the release the Overtoad's gate published
   on 2026-12-21 (07:04Z, publish run 50733051882). It is the 0.11.6 script with 0.11.7's expectation: juniper-ml
   0.11.7's `requires_dist` and its wheel's `METADATA` carry `juniper-recurrence-client<0.5.0,>=0.3.0` under
