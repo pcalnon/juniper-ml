@@ -550,7 +550,7 @@ GUARDS: tuple[Guard, ...] = (
         canonical="juniper-cascor/src/api/websocket/worker_stream.py (the shared package took it in APD-SVCCORE-001's fix)",
         sites=(
             ForkSite("juniper-cascor", _CASCOR_WORKER_STREAM, ("if len(manifest) > _MAX_TENSOR_MANIFEST_ENTRIES:", "await websocket.receive()"), ordered=True, scope="_handle_task_result"),
-            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("if len(attachment_names) > _MAX_ATTACHMENTS:", "await websocket.receive()"), ordered=True, scope="_handle_task_result"),
+            ForkSite(_SELF_REPO, _SERVICE_CORE_WORKER_STREAM, ("if len(attachment_names) > _MAX_ATTACHMENTS:", "await _receive(websocket)"), ordered=True, scope="_handle_task_result"),
             # The value, whole-file: a module constant has no definition to scope to. The leading
             # newline keeps a commented-out assignment from matching. Deliberately brittle: a trailing
             # comment or an annotation on the line fails the guard, and the marker moves with the code.
@@ -580,7 +580,7 @@ GUARDS: tuple[Guard, ...] = (
                 (
                     "if len(attachment_names) > _MAX_ATTACHMENTS:",
                     "coordinator.release_refused_result(worker_id, msg.get('task_id'))",
-                    "await websocket.receive()",
+                    "await _receive(websocket)",
                     "\n        coordinator.release_refused_result(worker_id, msg.get('task_id'))",
                 ),
                 ordered=True,
