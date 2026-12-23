@@ -1,0 +1,4 @@
+OK   2026-10-03_logging-arc.yaml#1: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#5: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#1: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+3 of 3 references behave as wanted
