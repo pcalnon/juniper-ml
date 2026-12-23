@@ -1,0 +1,85 @@
+attempt	arc#seq	model	state	verdict	reason
+83	o5r2#1	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+84	o5r2#2	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+85	o5r2#3	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (a 7-line SEARCH)
+86	o5r2#1	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+87	o5r2#2	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+88	o5r2#3	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+89	o5r2#1	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+90	o5r2#2	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+91	o5r2#3	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+92	o5r2#1	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+93	o5r2#5	qwen2.5-coder:7b	passed	approve	right key and class at the right place; the reason restates the match (thin, but says it reads listening ports)
+94	o5r2#6	qwen2.5-coder:7b	passed	approve	right key, class and place; reason fits
+95	o5r2#7	qwen2.5-coder:7b	failed	-	keyed by the source line, not the anchor, and appended a stray test function; check caught it
+96	o5r2#8	qwen2.5-coder:7b	failed	-	keyed by a regex of the source expression, not the anchor text; check caught it
+97	o5r2#9	qwen2.5-coder:7b	malformed	-	edited a file outside the task (the census tables test)
+98	o5r2#10	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+99	o5r2#5	qwen2.5-coder:7b	passed	approve	repeat run; as attempt 93
+100	o5r2#6	qwen2.5-coder:7b	passed	approve	repeat run; as attempt 94
+101	o5r2#8	qwen2.5-coder:7b	failed	-	repeat run; the same source-expression key as attempt 96
+102	o5r2#9	qwen2.5-coder:7b	malformed	-	edited the test file it should only read (a 17-line SEARCH)
+103	o5r2#11	qwen2.5-coder:7b	passed	approve	exact
+104	o5r2#12	qwen2.5-coder:7b	malformed	-	round 1 dropped "this banner's PR" again and the tightened check failed it; round 2 searched for its own discarded edit
+105	o5r2#13	qwen2.5-coder:7b	malformed	-	the line was in the pack; both rounds copied excerpt line numbers into the SEARCH
+106	o5r2#14	qwen2.5-coder:7b	passed	approve	says it printed 1.7.0 on 2026-10-03, one comment line
+107	o5r2#15	qwen2.5-coder:7b	failed	-	replaced the PR number in the link with the SHA; check caught it
+108	o5r2#16	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (as round 1's attempt 53)
+109	o5r2#17	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (a 9-line SEARCH)
+110	o5r2#18	qwen2.5-coder:7b	passed	approve	exact
+111	o5r2#19	qwen2.5-coder:7b	malformed	-	the line was in the pack; SEARCH found 0 times in both rounds
+112	o5r2#20	qwen2.5-coder:7b	passed	approve	exact
+113	o5r2#21	qwen2.5-coder:7b	malformed	-	the line was in the pack; SEARCH copied a fragment of the line, not the whole line
+114	o5r2#22	qwen2.5-coder:7b	malformed	-	the line was in the pack; SEARCH rewrote "| **P0.3** Volume census |" as "| P0.3 | Volume census |"
+115	o5r2#23	qwen2.5-coder:7b	passed	approve	states the measured result, keeps the caution; joins two comment lines into one
+116	o5r2#24	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (the wrapped sentence, as round 1)
+117	o5r2#25	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (a two-line SEARCH)
+118	o5r2#26	qwen2.5-coder:7b	passed	approve	exact to the reference
+119	o5r2#27	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (a 21-line SEARCH)
+120	o5r2#23	qwen2.5-coder:7b	passed	approve	repeat run; as attempt 115
+121	o5r2#24	qwen2.5-coder:7b	malformed	-	repeat run; as attempt 116
+122	o5r2#25	qwen2.5-coder:7b	malformed	-	repeat run; as attempt 117
+123	o5r2#26	qwen2.5-coder:7b	malformed	-	repeat run; SEARCH found 0 times in both rounds (attempt 118 applied the same task)
+124	o5r2#27	qwen2.5-coder:7b	malformed	-	repeat run; as attempt 119
+125	o5r2#1	qwen3:8b	passed	approve	exclusion with a fitting reason
+126	o5r2#2	qwen3:8b	passed	approve	exclusion with a fitting reason
+127	o5r2#3	qwen3:8b	passed	approve	exclusion with a fitting reason
+128	o5r2#1	qwen3:8b	passed	approve	exclusion with a fitting reason
+129	o5r2#2	qwen3:8b	passed	approve	exclusion with a fitting reason
+130	o5r2#3	qwen3:8b	passed	approve	exclusion with a fitting reason
+131	o5r2#1	qwen3:8b	passed	approve	exclusion with a fitting reason
+132	o5r2#2	qwen3:8b	passed	approve	exclusion with a fitting reason
+133	o5r2#3	qwen3:8b	passed	approve	exclusion with a fitting reason
+134	o5r2#1	qwen3:8b	passed	approve	exclusion with a fitting reason
+135	o5r2#5	qwen3:8b	passed	approve	right key, class and place; reason fits
+136	o5r2#6	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+137	o5r2#7	qwen3:8b	passed	rework	the curate() call is right, but it also wrote a comment into the a_n2 drive, a file the task only reads; the scope gate admits an optional file's edit
+138	o5r2#8	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+139	o5r2#9	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+140	o5r2#10	qwen3:8b	failed	-	duplicated the OTHER section header and keyed the wrong text; check caught it
+141	o5r2#5	qwen3:8b	malformed	-	repeat run; SEARCH found 0 times in both rounds (attempt 135 applied the same task)
+142	o5r2#6	qwen3:8b	passed	approve	right key, class and place; reason fits
+143	o5r2#8	qwen3:8b	malformed	-	repeat run; SEARCH found 0 times in both rounds
+144	o5r2#9	qwen3:8b	failed	-	keyed an invented regex, not the anchor "Z"; check caught it
+145	o5r2#11	qwen3:8b	passed	approve	exact
+146	o5r2#12	qwen3:8b	passed	approve	keeps the merge, the SHA and "this banner's PR" (as a fragment), as round 1's approved attempt 61
+147	o5r2#13	qwen3:8b	passed	approve	qualifies the sentence with the Authored list's merges; first pass on this task in either round
+148	o5r2#14	qwen3:8b	passed	approve	says it printed 1.7.0 on 2026-10-03, one comment line
+149	o5r2#15	qwen3:8b	passed	approve	MERGED with the SHA, link kept (no "as" or backticks; the fact is right)
+150	o5r2#16	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds (as round 1's attempt 76)
+151	o5r2#17	qwen3:8b	failed	-	the tightened check failed it: names B1, B2, B6 and §4 across two sentences, the second garbled; the lead would rework it too
+152	o5r2#18	qwen3:8b	passed	approve	the right count; drops the bold, which the task did not ask to keep
+153	o5r2#19	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+154	o5r2#20	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+155	o5r2#21	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+156	o5r2#22	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+157	o5r2#23	qwen3:8b	failed	-	kept "Once ... have merged" and changed only the next line; check caught it (as round 1's attempt 64)
+158	o5r2#24	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds (the wrapped sentence)
+159	o5r2#25	qwen3:8b	malformed	-	no edit blocks: round 2 hit the 4,096-token output cap, the first truncation in O5
+160	o5r2#26	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+161	o5r2#27	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+162	o5r2#23	qwen3:8b	passed	rework	dropped "An exit 0 is not proof of clean text" and left a dangling "(Corrections 1)" line; the check tests only that "(Corrections 1)." survives
+163	o5r2#24	qwen3:8b	malformed	-	repeat run; as attempt 158
+164	o5r2#25	qwen3:8b	failed	-	edited the wrong 870-927 citation (the §15 table row, not §1's); check caught it
+165	o5r2#26	qwen3:8b	passed	approve	exact to the reference, joined onto one line
+166	o5r2#27	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds

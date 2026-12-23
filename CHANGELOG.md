@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O5, shadow round 2: categories by edit shape.** On the Overtoad's no-go for round 1's four
+  pairs, `util/ad-hoc/2026-12-23_orch_o5_round2_build.py` writes
+  `conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml`: 27 tasks in four shapes (dict-entry,
+  call-insert, line-edit, wrapped-edit). They are round 1's shadowable tasks, three with checks tightened against the
+  rework they admitted, and eight new single-fact fixes from the logging handoff's B-findings, all run from round 1's
+  base. Each check fails on the base and passes on the lead's reference
+  (`util/ad-hoc/2026-12-23_orch_o5_round2_references.yaml`), and the tightened ones reject round 1's reworked replies
+  (`util/ad-hoc/2026-12-23_orch_o5_round2_controls.yaml`): 32 of 32. In 84 attempts, qwen2.5-coder:7b and qwen3:8b
+  reached 9 and 10 of 10 lead-approved dict-entry edits, over the bar of 8; no other shape came close.
+  `util/ad-hoc/2026-12-23_orch_o5_round2_loose_match_replay.py` shows a looser SEARCH match would have turned 10 of
+  the 26 all-malformed attempts into approvable ones. §9.7 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` (0.11.0) reports it;
+  the evidence is in `reports/orchestrator-o5-shadow-round2-2026-12-23/`.
+
 - **Orchestrator phase O5, its second half: shadow mode on rows 10, 17, 11 and 22.** Four hand decompositions
   (`conf/orchestrator/decompositions/2026-11-16_python-3-15-phase-3.yaml`, `2026-10-03_ci-tools-reevaluation.yaml`,
   `2026-11-12_incomplete-work-arc-inventory.yaml`, `2026-10-03_logging-arc.yaml`) give 61 tasks; triage sends 22 to a
@@ -100,6 +114,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   marker set for the locked release (`_coordinator_sites` gains `forbidden=`). `docs/REFERENCE.md` 0.6.130.
 
 ### Fixed
+
+- **The orchestrator's context pack now shows a local model the lines its task names.** In O5's first shadow round,
+  20 of the 46 packs (§9.6 of `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`)
+  left out the lines the lead's reference answer copies its SEARCH from, so those attempts failed for want of text to
+  copy rather than for their edit. Every attempt at row 22's `curate()` tasks (4 to 10) was one of them.
+  `util/orchestrator/context_pack.py` now ranks two more things in a task's prose as identifiers: a call name written
+  `name()`, matched as `name(`, and a quoted phrase, matched whole. It drops the words of the file's own directory
+  path, which tied with the target on every line naming a sibling handoff. When no line names an
+  identifier (a phrase a line wrap splits), it falls back to prose matches. Rebuilt from round 1's bases,
+  46 of 46 packs show the reference's lines (`util/ad-hoc/2026-12-23_orch_o5_pack_anchor_census.py`). The pack cache
+  key carries a `PACK_VERSION`, so packs cached by the old selection are not served again. Four tests in
+  `tests/test_orchestrator_bounds.py` pin it, each failing on the mutant it names.
 
 - **Six test files no longer depend on where `TMPDIR` is, so they pass under `python3 util/run_tests.py` on a
   Juniper host.** The runner and the session hooks put `TMPDIR` in the primary checkout's `tmp/` (the 2026-10-26 repo
