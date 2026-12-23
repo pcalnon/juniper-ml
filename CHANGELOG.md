@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O5, its second half: shadow mode on rows 10, 17, 11 and 22.** Four hand decompositions
+  (`conf/orchestrator/decompositions/2026-11-16_python-3-15-phase-3.yaml`, `2026-10-03_ci-tools-reevaluation.yaml`,
+  `2026-11-12_incomplete-work-arc-inventory.yaml`, `2026-10-03_logging-arc.yaml`) give 61 tasks; triage sends 22 to a
+  local shadow. Each shadowed task's check tests what it asks for, and
+  `util/ad-hoc/2026-12-23_orch_o5_shadow_check_validation.py` shows each fails on its base and passes on the lead's
+  reference answer (`util/ad-hoc/2026-12-23_orch_o5_shadow_references.yaml`), 24 of 24.
+  `util/ad-hoc/2026-12-23_orch_o5_shadow_intake.bash` took the arcs in and queued 46 attempts. qwen2.5-coder:7b and
+  qwen3:8b each reached 7 of 13 lead-approved attempts in docs and 5 of 10 in test-tooling, under the certification bar
+  of 8 of 10; the lead's verdicts are in `reports/orchestrator-o5-shadow-2026-12-23/lead-verdicts.tsv` and the results
+  in the orchestrator plan's §9.6. New suite `tests/test_p04_log_marker_census_tables.py` pins
+  `util/ad-hoc/2026-09-22_p04_log_marker_census.py`'s `EXCLUDED_FILES` and `CURATED` tables.
+
 - **Orchestrator: a `scope` gate fails a local attempt that leaves one of its task's files unchanged.**
   `util/orchestrator/gates.py` judges it before P3 and names each untouched file, so a self-checking round's feedback
   says what is still missing. Both gate passes on row 1's task 8 (the orchestrator plan's §9.5) changed
