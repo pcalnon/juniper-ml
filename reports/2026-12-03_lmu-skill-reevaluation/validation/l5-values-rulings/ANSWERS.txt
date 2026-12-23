@@ -1,14 +1,19 @@
 The Overtoad's answers to the questions from triaging line L5's values preparation (L5V-Q1 to L5V-Q11), asked in five
-dialogs on 2026-12-20 (UTC) in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206, before any SESOI or PES value was
-computed. Amp's dialog tool reports no answer time, so each time below is when the orchestrator recorded the answers.
+dialogs on 2026-12-20 (UTC) in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206, and to the two questions from
+re-pinning the values code (L5V-Q12 and L5V-Q13), asked in two dialogs on 2026-12-21 (UTC) in Amp thread
+T-01a296b9-2162-7260-b8f6-732299a1da9f, all before any SESOI or PES value was computed. Amp's dialog tool reports no answer time, so each time below is when the orchestrator recorded the answers.
 Each section is the verbatim record made when its answers arrived.
 
 Summary: candidate A for all eleven. Dialog 1 (2026-12-20T13:36:23Z) L5V-Q1, Q7, Q9, Q8; dialog 2 (13:51:31Z) L5V-Q2,
 Q3; dialog 3 (13:54:17Z) L5V-Q4, Q5, Q6; dialog 4 (20:45:42Z) L5V-Q10; dialog 5 (22:51:37Z) L5V-Q11.
+Session 12: candidate A for L5V-Q12 (dialog 6, 2026-12-21T14:18:32Z) and candidate B for L5V-Q13 (dialog 7,
+2026-12-21T21:17:15Z).
 
 Candidate texts: QUESTIONS_L5V_Q1_Q9.txt (lane L5T's questions as checked by lane L5TQ), QUESTIONS_L5V_Q10.txt (lane
 L5NQ), QUESTIONS_L5V_Q11.txt (lane L5RC's question as checked by lane L5Q11C). Dialog forms as asked: DIALOG_Q1_Q9.txt,
-DIALOG_Q10.txt, DIALOG_Q11.txt.
+DIALOG_Q10.txt, DIALOG_Q11.txt. Session 12: QUESTIONS_L5V_Q12.txt (lane L5NT's question as checked by lane L5Q12C),
+QUESTIONS_L5V_Q13.txt (lane L5ES's question as checked by lane L5Q13C, with lane L5TS's question-text fixes);
+DIALOG_Q12.txt, DIALOG_Q13.txt.
 
 ################ ANSWERS_L5V_dialog1.txt
 Values dialog 1 of session 11 (L5V-Q1, Q7, Q9, Q8), asked in Amp thread T-01a28e4c-da26-7687-8bdf-4a87afe4a206 from
@@ -51,3 +56,21 @@ time from the dialog tool). Verbatim:
 
 L5V-Q11 ANSWER: User selected option 1: Run on, add the mean (Recommended): Run the variance update from the first training day through the scored days, sum its forecasts over the horizon and add the average return's square for each day, so it forecasts the same raw squared returns the other two baselines do. Small code change.
 
+################ ANSWERS_L5V_dialog6.txt
+ANSWERS -- L5V dialog 6 (session 12, Amp thread T-01a296b9-2162-7260-b8f6-732299a1da9f). Recording time 2026-12-21T14:18:32Z (UTC; the Amp
+dialog tool gives none). Form asked: s12/DIALOG_L5V_Q12_ASKED_forms.txt (= l5/q12_check/DIALOG_FORMS_checked.txt, da01c7be...).
+Candidate texts of record: l5/q12_check/QUESTIONS_L5V_Q12_checked.txt (e4727014...), candidate A.
+
+L5V-Q12 (Arm scaling)
+ANSWER: option 1 = candidate A
+Verbatim: "User selected option 1: Scale the mixed sets (Recommended): the two mixed arms put each input on a common scale, using training days only, before the random mix is drawn. The other two arms keep raw sizes, as the main model's signal does. Otherwise the widest inputs carry most of the signal."
+
+################ ANSWERS_L5V_dialog7.txt
+ANSWERS -- L5V dialog 7 (session 12, Amp thread T-01a296b9-2162-7260-b8f6-732299a1da9f). Recording time 2026-12-21T21:17:15Z (UTC; the Amp
+dialog tool gives none). Form asked: s12/DIALOG_L5V_Q13_ASKED_forms.txt (= l5/q13_check/DIALOG_FORMS_checked.txt, 7cbe1ac7...;
+option 1 = candidate B, 2 = A, 3 = D, 4 = C). Candidate texts of record: s12/QUESTIONS_L5V_Q13_asked.txt (d4f15a1f...:
+l5/q13_check/QUESTIONS_L5V_Q13_checked.txt with lane L5TS's question_text_fixes.json), candidate B.
+
+L5V-Q13 (Stock signal)
+ANSWER: option 1 = candidate B
+Verbatim: "User selected option 1: Shared mix, daily average removed (Recommended): one random mix for all stocks, applied to each stock's inputs minus that day's average. It stays purely stock-specific, the kind its limits are judged against, but shared-rule models reach only about half of it, so their limits sit somewhat higher."

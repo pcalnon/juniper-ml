@@ -45,9 +45,9 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from orchestrator import db, handoff, sandbox
+from orchestrator import config, db, handoff, sandbox
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = config.checkout()
 LAUNCHER = REPO / "scripts" / "wake_the_claude.bash"
 
 

@@ -1,0 +1,123 @@
+QUESTIONS FOR THE OVERTOAD -- lane L5NT's triage of lane L5VC's new points L5VC-N1 to N3 (session 12, 2026-12-21, UTC)
+Plain text, in the format of tmp/reeval/l5/q11_check/QUESTIONS_L5V_Q11_checked.txt. Lane L5NT checked lane L5VC's
+L5VC-N1 to N3 (tmp/reeval/l5/values_code/NEW_POINTS.txt; dispositions in TRIAGE.txt beside this file). Two are settled
+from the documents (N1, and N2's choice between L5VC's options (a) and (b): settled_fixes_draft.json,
+settled_fixes_values_spec.json and settled_fixes_code.txt beside this file); N3 is governed by ruling L5V-Q7's text as
+printed and needs no fix. One sub-choice of N2 stays open and is asked here: L5V-Q12. CHECKED by lane L5Q12C
+(tmp/reeval/l5/q12_check/findings.txt, L5Q12C-5): this is the checked version; its changes from lane L5NT's file are
+listed at its end.
+
+The draft these texts belong to: line L5's pre-registration v0.3 rev5 (tmp/reeval/s12/l5_preregistration_DRAFT_v0_3_rev5.md,
+sha256 ef5540d7...) and tmp/reeval/s12/VALUES_SPEC_v0_3_rev5.txt (sha256 0f6bcce6...). Each "Text:" quotes the sentence it
+changes, and each quoted string occurs once in the unpatched rev5 file and once after this lane's settled fixes (proved:
+apply_cand_<X>_draft_raw.out, apply_cand_<X>_draft_on_settled.out, apply_cand_<X>_vs_raw.out and
+apply_cand_<X>_vs_on_settled.out in tmp/reeval/l5/vc_points/, the arc's applier with --strict; the fix files
+candidate_fixes_<X>_draft.json and candidate_fixes_<X>_values_spec.json, all six in candidate_fixes.json, there; lane
+L5Q12C re-proved them, unchanged, as candidate_fixes_checked.json and candidate_fixes_checked_<X>_*.json beside this
+file, on rev5, on rev5 plus its corrected settled fixes and on the orchestrator's tmp/reeval/s12/rev6_trial/ files:
+prove_checked.out). Line numbers
+are of the unpatched rev5 files unless another file is named.
+
+What binds: the Phase-1 pre-registration v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+sha256 837bb5de...), the plan v0.11 where v1.5 does not depart from it, and the Overtoad's rulings L5D-Qn of 2026-12-13,
+L5P-Qn of 2026-12-14 and 2026-12-19, and L5V-Q1 to L5V-Q11 of 2026-12-20
+(reports/2026-12-03_lmu-skill-reevaluation/validation/l5-values-rulings/ANSWERS.txt). Label: L5V-Q12 continues the L5V
+series (L5V-Q12 to L5V-Q19 are this lane's; another lane uses L5V-Q20 onward); cited as "L5V-Q12 of <RULINGS-TIME>". It
+needs no value in view: no value of line L5 exists (the values lane has not run).
+
+=====================================================================================================================
+E5'S STANDARD PREDICTORS: T3.4'S ARMS' IN-SPAN STRUCTURE
+=====================================================================================================================
+
+L5V-Q12. The coordinates in which a T3.4 arm's random direction is drawn [lane L5VC's L5VC-N2, its option (c), narrowed
+by lane L5NT]
+Question: Each of T3.4's arms is judged for E5 at its own floor, on "a random direction of its own feature vector", and
+arms (iii) and (iv) mix columns of different kind and scale (lagged returns, high-low range, volume change, distance to
+the 52-week high, day of week, market returns). Is that direction drawn over the raw columns, as L5-4.4 (b) draws the
+LMU's over its memory, or over columns first standardized?
+Premises (verbatim):
+- the draft, line 172 (L5-4.4 (b)): "a random direction of the configuration's own memory columns in raw coordinates
+  (as the plan's T1.2 row and this rule's parenthesis presume)" and "(in raw coordinates the direction would otherwise
+  be the market-cap column's, which carries juniper-data#562's steps)".
+- the draft, line 240 (L5-7.1): "each predictor's floor measured by T1.2 (its own in-span structure: a random direction
+  of its own feature vector)".
+- the draft, line 243 (L5-7.4): "(iii) a linear model and gradient-boosted trees on a standard engineered own-ticker set
+  built from days up to t - 1, as `previous` sees them (lagged returns 2 to 21, realized high-low range, volume change,
+  distance to the 52-week high, day of week: E3's representation); (iv) the same plus market and sector inputs built in
+  process from the pooled design's other tickers on the same dates (equal-weighted 20-stock and pool returns, their lags
+  2 to 6: E3's information set)" and "each arm's floor is stated (T1.2 per arm, PR-5.5)."
+- the draft, line 246 (L5-7.7): "T3.1's (i) to (iv), T3.3's two statistics (mapped by PR-2.3) and T3.4's arms are E5's
+  standard predictors, each judged at its own floor and m_u from T1.2 run for it on the pooled design".
+- VALUES_SPEC rev5, line 208 (V3, block P, E5's 13 standard predictors): "T3.1's four, T3.3's two statistics, T3.4's
+  seven arms" (one line there), and line 209: "own in-span structure".
+- preregistration_phase1.md line 587 (PR-3.2): "and for E5 each standard predictor's own (PR-5.5)"; and PR-2.1 (line
+  381): p_h "fixed with that structure before any result".
+- lane L5VC's code (tmp/reeval/l5/values_code/code/l5v_common.py line 254): "\"g4_column_scaling\": (\"raw_columns\",
+  \"L5-4.4 (b): raw coordinates\")," and l5v_driver.py line 486, which passes that one option to every E5 predictor's
+  in_span_signal; l5v_signals.py scale_columns offers "standardized_columns" ("each column to the fold's training mean 0
+  and sd 1, a constant column left at 0").
+- No document fixes the coordinates of an E5 predictor's direction: L5-4.4 (b)'s raw coordinates are stated for "the
+  configuration's own memory columns". T3.1's four and T3.3's two feature vectors are one column or one kind of column
+  (lagged returns), where the choice hardly matters. T3.4's arms (i) and (ii) read the LMU's own inputs and memory
+  block, which L5-4.4 (b) draws raw for the LMU; on the volatility control's `ret_range` inputs those mix returns and
+  ranges, as the LMU's own memory does. Arms (iii) and (iv) alone add columns of other kinds and scales (volume
+  change, distance to the 52-week high, day of week).
+- the draft, line 165 (L5-4.2 (c)): "the volatility control's readout on the return target: `ret_range` inputs"; and
+  line 250 (L5-7.9 (b)): "Its LMU configurations: `returns_min` at linear ridge 1,000 and the volatility control's
+  readout on the return target".
+- the draft, line 89 (L5-1.14): "Every configuration on the study's data is fixed in this file (L5-4.2, L5-7.x), none
+  chosen on any data L5 reads."
+What it moves: p_h, and with it SESOI_U1,h and the value levels, of T3.4's arms (iii) and (iv) (linear and trees) on
+the pooled design in both arms at every h: 4 predictors x 2 arms x P_L 2 x 8 horizons = 128 units of V3, V4, V6 and V13
+(VALUES_SPEC rev5); and the T1.2 floors E5's share reads for those arms (PR-5.5), which the values lane does not
+compute. Candidate C also moves arms (i) and (ii); A and B leave them raw. No value exists yet.
+Candidates:
+ A (recommended) Standardized for the mixed sets: arms (iii) and (iv) draw their direction over their columns each
+   standardized to mean 0 and standard deviation 1 on the fold's training rows; arm (i)'s lagged inputs and arm (ii)'s
+   memory block keep raw coordinates, as L5-4.4 (b) draws the LMU's. Why: in raw coordinates a uniform direction over
+   columns of very different spread puts almost all of the signal on the widest columns (the effect L5-4.4 (b) names
+   for the market-cap column), so arms (iii) and (iv) would be judged on a volume or calendar signal rather than on "a
+   random direction of its own feature vector"; standardizing on the training rows only adds no look-ahead and is a
+   choice lane L5VC's signal code already offers; arm (ii)'s structure stays the LMU's own, so its contrast with the
+   LMU (E2) is drawn on one structure. Consequence: no CPU change; code: a per-predictor column scaling for T3.4's
+   (iii) and (iv) (standardized_columns) in the driver and a RULED entry, when T3.4's builders are written (L5VC-N2).
+   Text: L5-7.4: replace "each arm's floor is stated (T1.2 per arm, PR-5.5)." by "each arm's floor is stated (T1.2 per
+   arm, PR-5.5), its in-span structure a random direction of the arm's own feature vector (L5-7.7), drawn for arms
+   (iii) and (iv), whose columns differ in kind and scale, over their columns each standardized to mean 0 and standard
+   deviation 1 on the fold's training rows, and for arm (i)'s lagged inputs and arm (ii)'s memory block in raw
+   coordinates, as L5-4.4 (b) draws the LMU's (the Overtoad's ruling L5V-Q12 of <RULINGS-TIME>, before any value:
+   L5-0.4)."; and VALUES_SPEC V3: after "(ruled: L5P-Q4 A): 5 sessions, its in-span structure a random direction of
+   that feature (L5-7.1 (iii))." add "T3.4's arms (iii) and (iv) draw their direction over their feature columns each
+   standardized on the fold's training rows, arms (i) and (ii) in raw coordinates (ruled: L5V-Q12 A)." (the full
+   texts: candidate_fixes_A_draft.json and candidate_fixes_A_values_spec.json).
+ B Raw coordinates for every arm, as L5-4.4 (b) draws the LMU's and as lane L5VC's code applies its one ruled scaling
+   to every E5 predictor. Why not first: one rule for every structure and no new option, but for arms (iii) and (iv)
+   the direction then lies mostly on the widest columns (volume change, the day of week as coded), so those arms'
+   floors measure such a signal. Consequence: no code change beyond T3.4's builders. Text: L5-7.4: replace the same
+   sentence by "each arm's floor is stated (T1.2 per arm, PR-5.5), its in-span structure a random direction of the
+   arm's own feature vector (L5-7.7) in raw coordinates for every arm, as L5-4.4 (b) draws the LMU's (the Overtoad's
+   ruling L5V-Q12 of <RULINGS-TIME>, before any value: L5-0.4)."; and VALUES_SPEC V3: after the same sentence add
+   "T3.4's arms draw their direction in raw coordinates, as L5-4.4 (b) draws the LMU's (ruled: L5V-Q12 B)."
+   (candidate_fixes_B_draft.json, candidate_fixes_B_values_spec.json).
+ C Standardized for every arm, the memory block included. Why not first: one rule for all of T3.4, but arm (ii)'s
+   structure then differs from the LMU's in-span structure on the same memory, so its contrast with the LMU (E2) is
+   drawn on two structures. Consequence: code as A, for all seven arms. Text: L5-7.4: replace the same sentence by
+   "each arm's floor is stated (T1.2 per arm, PR-5.5), its in-span structure a random direction of the arm's own
+   feature vector (L5-7.7), drawn for every arm over its columns each standardized to mean 0 and standard deviation 1
+   on the fold's training rows, arm (ii)'s memory block included (the Overtoad's ruling L5V-Q12 of <RULINGS-TIME>,
+   before any value: L5-0.4)."; and VALUES_SPEC V3: after the same sentence add "T3.4's arms draw their direction over
+   their feature columns each standardized on the fold's training rows, arm (ii)'s memory block included (ruled:
+   L5V-Q12 C)." (candidate_fixes_C_draft.json, candidate_fixes_C_values_spec.json).
+Not candidates: lane L5VC's option (b) for N2 (the values lane runs without T3.4's cells): VALUES_SPEC V3 counts them
+and asks that the signal generator be written before the values lane runs, and PR-2.1 fixes p_h "with that structure
+before any result" (TRIAGE.txt, N2: settled). Not asked here either: the encodings and windows of T3.4's engineered
+columns (the day of week's coding, the range's and the volume change's windows) and which pooled configuration's
+inputs and memory arms (i) and (ii) read. They are T3.4's configuration on the study's data, which L5-1.14 fixes
+"in this file", so they are written into L5-7.4 before the values lane runs, as a separate point of the draft (lane
+L5Q12C's L5Q12C-2), proposed there and checked, and asked only where no document settles them; this question's
+candidates hold whatever those choices are.
+
+Changes from lane L5NT's file (lane L5Q12C, findings.txt L5Q12C-5): the check line above; the premise on which
+vectors mix kinds (arm (i) on `ret_range` mixes returns and ranges; the two premises added beside it); "Candidate C
+also moves arms (i) and (ii)" (B does not); the paragraph above (L5-1.14 puts T3.4's encodings in this file, not in
+its builders). The question, the candidates, their texts and the recommendation are unchanged.

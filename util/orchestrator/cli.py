@@ -230,7 +230,7 @@ def cmd_task_triage(conn, cfg, args) -> int:
     return 0
 
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = config.checkout()
 
 
 def get_task(conn, arc, seq: int):
@@ -247,7 +247,7 @@ def attempt_kw(args) -> dict:
 
 
 def print_attempt(r: dict) -> None:
-    print(f"attempt {r['attempt_id']} {r['model']}: {r['state']}" + (f" ({r.get('model_seconds')} s in the model)" if r.get("model_seconds") is not None else ""))
+    print(f"attempt {r['attempt_id']} {r['model']}: {r['state']} after {len(r.get('rounds') or [])} round(s)" + (f" ({r.get('model_seconds')} s in the model)" if r.get("model_seconds") is not None else ""))
     for name, v in (r.get("gates") or {}).items():
         print(f"  {name} {v['status']}: {v['reason']}")
     for key in ("malformed", "error", "note"):
