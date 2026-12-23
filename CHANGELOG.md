@@ -101,6 +101,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orchestrator's context pack now shows a local model the calls its task names.** A task that says "add a
+  `curate()` call" got none of the census's 21 `curate(` lines in its excerpts: `util/orchestrator/context_pack.py`
+  counted a call name as a prose word, and while a task names any path it excerpts only lines naming an identifier.
+  So every shadow attempt at row 22's tasks 4 to 10 (attempts 45 to 49 and 68 to 72, §9.6 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`) had nothing to copy
+  a SEARCH from, and failed for that rather than for its edit. A `name()` in the task's title or description is now an
+  identifier matched as `name(`; rebuilt for task 9 at round 1's base, the pack shows all 21 lines. The pack cache key
+  carries a `PACK_VERSION`, so packs cached by the old selection are not served again.
+  `tests/test_orchestrator_bounds.py` pins it.
+
 - **Six test files no longer depend on where `TMPDIR` is, so they pass under `python3 util/run_tests.py` on a
   Juniper host.** The runner and the session hooks put `TMPDIR` in the primary checkout's `tmp/` (the 2026-10-26 repo
   `tmp/` rule), and each suite's fixture looked past itself at its surroundings, so the result depended on the host

@@ -158,6 +158,19 @@ class PackTests(unittest.TestCase):
         self.assertLessEqual(tight["tokens"], 4000)
         self.assertNotIn(WIDE, tight["text"])
 
+    def test_a_call_the_task_names_is_excerpted_beside_an_identifier(self):
+        """A task that says "add a curate() call" gets the file's curate( lines, though it also names a path.
+
+        Kills: a call name left a prose word, so no line naming only it is a hit while a path is in play (§9.6:
+        the census's curate() lines never reached attempts 45 to 49).
+        """
+        lines = [f"zzzz filler {i}" for i in range(context_pack.EXCERPT_HEAD)]
+        lines += [f"xxxx filler {i}" for i in range(40)] + ['curate("util/old_tool.bash", "LIVE", "OTHER", "a verdict string")']
+        lines += [f"xxxx filler {i}" for i in range(400)]
+        (self.checkout / "census.py").write_text("\n".join(lines) + "\n")
+        self.task = {"title": "Classify a pattern", "description": "Add a curate() call for util/new_drive.py after the existing ones.", "files": ["census.py"], "check": "true"}
+        self.assertIn('curate("util/old_tool.bash"', self.build(budget=6000)["text"])
+
     def test_conventions_are_included_when_present_and_optional(self):
         """The Conventions section goes into the pack when present, and the pack builds without it.
 

@@ -34,6 +34,9 @@ import re
 from pathlib import Path
 
 BYTES_PER_TOKEN = 3.5
+# Hashed into the cache key: a pack cached by an earlier version of this module's selection is not served after it
+# changes. Bump it with any change to what build() or excerpt() select.
+PACK_VERSION = 2
 
 # (label, file relative to the Juniper directory, heading line that opens the section). A section runs to the
 # next heading of the same or a higher level. The parent file applies to every repository.
@@ -120,10 +123,11 @@ def excerpt(text: str, keys: set[str], budget: int) -> str:
         return text
     lines = text.splitlines()
     keep = set(range(min(EXCERPT_HEAD, len(lines))))
-    # Identifiers (a `_`, `.` or digit in them, or quoted in backticks) say far more than prose words, so a line
-    # naming one ranks above any line that only shares prose with the task.
-    specific = {k for k in keys if re.search(r"[_.\d]", k)}
-    rank = {i: (len(specific & words(line)) + sum(k in line.lower() for k in specific if "." in k), len(keys & words(line))) for i, line in enumerate(lines)}
+    # Identifiers (a `_`, `.` or digit in them, a call name `f(`, or quoted in backticks) say far more than prose
+    # words, so a line naming one ranks above any line that only shares prose with the task. Dotted names and call
+    # names are matched as substrings, because words() splits them.
+    specific = {k for k in keys if re.search(r"[_.\d(]", k)}
+    rank = {i: (len(specific & words(line)) + sum(k in line.lower() for k in specific if "." in k or k.endswith("(")), len(keys & words(line))) for i, line in enumerate(lines)}
     hits = [i for i in rank if (rank[i][0] if specific else rank[i][1])]
     hits.sort(key=lambda i: (-rank[i][0], -rank[i][1], i))
     out = ""
@@ -170,7 +174,7 @@ def build(task: dict, repo: str, juniper: Path, checkout: Path, budget: int, tie
         contents[rel] = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else None
     memories = memory_entries(memory_dir)
 
-    key_src = json.dumps({"task": task, "repo": repo, "budget": budget, "tier": tier, "model": model, "hazards": hazards, "conventions": conventions, "files": contents, "memory": [(m["file"], hashlib.sha256(m["text"].encode()).hexdigest()) for m in memories]}, sort_keys=True)
+    key_src = json.dumps({"pack_version": PACK_VERSION, "task": task, "repo": repo, "budget": budget, "tier": tier, "model": model, "hazards": hazards, "conventions": conventions, "files": contents, "memory": [(m["file"], hashlib.sha256(m["text"].encode()).hexdigest()) for m in memories]}, sort_keys=True)
     key = hashlib.sha256(key_src.encode()).hexdigest()[:20]
     cache = Path(cache_dir) / f"{key}.json" if cache_dir else None
     if cache and cache.is_file():
@@ -189,6 +193,9 @@ def build(task: dict, repo: str, juniper: Path, checkout: Path, budget: int, tie
 
     prose = f"{task.get('title', '')} {task.get('description') or ''}"
     keys = words(prose) | {t.lower() for t in re.findall(r"`([^`\s]+)`", prose)} | {t.lower() for t in re.findall(r"\b[\w-]+\.(?:bash|py|ya?ml|toml|json|sh)\b", prose)}
+    # "Add a curate() call": the lines to copy are the calls, `curate(`. Without this a call name is a prose word,
+    # and no line naming only it is excerpted while the task names any identifier (attempts 45 to 49 and 68 to 72, §9.6).
+    keys |= {f"{t.lower()}(" for t in re.findall(r"\b([A-Za-z_]\w*)\(\)", prose)}
     keys -= {w for f in files for w in words(Path(f).name)}  # a file's own name says nothing about where in it to look
     left = budget - required
     excerpt_text, excerpt_files = "", []
