@@ -1,0 +1,64 @@
+# Hand decomposition of row 11 (Work Arc Name "Incomplete Work Arcs"): the incomplete work-arc inventory.
+#
+# Source: Remaining work of
+# prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-12_incomplete-work-arc-inventory-not-started-paused.md
+# (row 11 of prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md, matched by Work Arc
+# Name). Phase O5 of notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md
+# takes it in (§9.6 there). No inventory document exists on main as of 2026-12-23.
+#
+# The work is reading and judging: which handoffs head an arc, what remains, how big and how urgent. Only the
+# mechanical pass (task 1) is code, and it is a new script whose output the later tasks depend on, so it has no
+# check a local attempt could be held to before the design exists. The arc offers no local shadow candidate. Step 1
+# of the source (ask the Overtoad for merge approval) is a decision, not a task.
+tasks:
+  - title: Write the archive's mechanical pass
+    description: >-
+      A util/ad-hoc/ script that walks prompts/thread-handoff_automated-prompts/ recursively (its month directories
+      hold most of it) and records each handoff's date, slug, first heading, Supersedes field in both forms, the
+      HANDOFF_*.md and notes/*.md names it cites, and its PR and issue references, writing to the repo's tmp/.
+    files: [util/ad-hoc/]
+    category: test-tooling
+    raises: {creativity: {score: 2, reason: "the table's design is the script's first decision"}}
+
+  - title: Build the supersession graph and group its heads into arcs
+    description: >-
+      From the pass's table, an arc's heads are the handoffs no later handoff supersedes or continues. Supersession is
+      mostly prose, so cited names count too.
+    files: [tmp/]
+    category: research
+    raises: {difficulty: {score: 2, reason: "supersession is mostly written in prose"}}
+    after: [1]
+
+  - title: Read each head and verify what it says remains
+    description: >-
+      Read each head in full, nothing older unless it defers. Check every remaining item against its source: PR and
+      issue state through gh, files on main, and the consolidated development plan. A handoff's own status table is not
+      a source.
+    files: [tmp/]
+    category: research
+    raises: {difficulty: {score: 2, reason: "each item's state is unknown until probed"}}
+    after: [2]
+
+  - title: Define the provisional size and priority schemes
+    description: >-
+      Size and priority labelled provisional at the document's top; each arc gets a work category and a tier, which
+      covers both readings of "relative priority by category". State the two scope choices the Overtoad has not ruled
+      on: notes/ subdirectories, and arcs with a notes document but no handoff.
+    files: []
+    category: design-review
+    after: [3]
+
+  - title: Write the inventory and check its paths
+    description: >-
+      notes/JUNIPER_<date>_JUNIPER-ECOSYSTEM_INCOMPLETE-WORK-ARC-INVENTORY.md with the eight fields per incomplete arc,
+      and a script check that every path it lists exists.
+    files: [notes/]
+    category: docs
+    after: [4]
+
+  - title: Open the inventory PR and merge it under the Overtoad's approval
+    description: >-
+      Through util/open_signed_pr.py and util/safe_merge.py; the approval comes from the session doing it.
+    files: []
+    category: delivery
+    after: [5]
