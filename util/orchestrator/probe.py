@@ -70,7 +70,8 @@ def run(conn, cfg: dict, task_row, models: list[str], clock=time.monotonic, **at
         if left <= 0:
             skipped.append(model)
             continue
-        results.append(local_attempt.run(conn, cfg, task_row, model, kind="probe", probe_id=probe_id, timeout=left, **attempt_kw))
+        # One round each: §4.4's table reads a first reply, and three self-checking models would not fit the cap.
+        results.append(local_attempt.run(conn, cfg, task_row, model, kind="probe", probe_id=probe_id, timeout=left, rounds=1, **attempt_kw))
     level, why = difficulty(results)
     summary = {"models": models, "skipped": skipped, "difficulty": level, "reason": why, "attempts": [{k: r.get(k) for k in ("attempt_id", "model", "state", "passed", "diff_sha", "gates", "malformed", "error", "model_seconds")} for r in results]}
     db.finish_probe(conn, probe_id, level, summary)
