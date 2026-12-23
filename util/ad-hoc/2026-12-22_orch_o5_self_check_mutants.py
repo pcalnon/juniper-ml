@@ -1,4 +1,4 @@
-"""Mutants of O5's self-checking loop in util/orchestrator/local_attempt.py and probe.py; each must fail AttemptAndProbeTests.
+"""Mutants of O5's self-checking loop (local_attempt.py, probe.py) and scope gate (gates.py); each must fail the suite.
 
 Project:     juniper-ml
 Sub-Project: orchestrator
@@ -13,7 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-LA, PR = Path("util/orchestrator/local_attempt.py"), Path("util/orchestrator/probe.py")
+LA, PR, GA = Path("util/orchestrator/local_attempt.py"), Path("util/orchestrator/probe.py"), Path("util/orchestrator/gates.py")
+TESTS = ["tests.test_orchestrator.AttemptAndProbeTests", "tests.test_orchestrator.GateTests"]
 MUTANTS = [
     ("no reset between rounds", LA, "                reset(box, base_sha)\n", "                pass\n"),
     ("verdict from the first round", LA, 'result["rounds"][-1].items()', 'result["rounds"][0].items()'),
@@ -27,6 +28,12 @@ MUTANTS = [
     ("no quote of the file's own text", LA, "    near = nearest(text, search)\n", "    near = None\n"),
     ("a period after the quote", LA, "{reason.rstrip()}{cut}", "{reason.rstrip()}.{cut}"),
     ("no line-number hint", LA, "    if numbered:\n", "    if False:\n"),
+    ("scope not judged", GA, '        "scope": scope(task, spec, files),\n', ""),
+    ("optional files ignored", GA, 'if f not in optional]', ']'),
+    ("a directory entry matches as a bare prefix", GA, 'c.startswith(f))', 'c.startswith(f.rstrip("/")))'),
+    ("a directory entry never matches", GA, ' or (f.endswith("/") and c.startswith(f))', ''),
+    ("a scope pass counts as partway", PR, ' if name != "scope"', ''),
+    ("scope does not name the file", GA, ": {', '.join(untouched)}", ""),
 ]
 survived = []
 for name, path, old, new in MUTANTS:
@@ -34,7 +41,7 @@ for name, path, old, new in MUTANTS:
     assert text.count(old) == 1, name
     path.write_text(text.replace(old, new))
     try:
-        r = subprocess.run([sys.executable, "-m", "unittest", "tests.test_orchestrator.AttemptAndProbeTests"], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-m", "unittest", *TESTS], capture_output=True, text=True)
     finally:
         path.write_text(text)
     print(f"{'killed' if r.returncode else 'SURVIVED'}: {name}")
