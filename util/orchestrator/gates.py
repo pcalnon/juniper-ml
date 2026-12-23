@@ -1,10 +1,10 @@
-"""Run gates P3 to P7 on an attempt's checkout and return a verdict per gate with its log.
+"""Run the scope gate and gates P3 to P7 on an attempt's checkout and return a verdict per gate with its log.
 
 Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phase O2)
+Status:      permanent utility (phases O2 and O5)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§6.1, §6.2);
              conf/orchestrator/gates.yaml; tests/test_orchestrator.py
 
@@ -12,6 +12,10 @@ The checkout holds the attempt's change uncommitted on top of the base commit; `
 files count) and judges it. One runner serves shadow attempts, probes and, later, live work, so certification
 evidence and live checks are the same checks (§6.2).
 
+  scope  every one of the task's `files` changed, except its `optional_files`; an entry ending in `/` is a
+         directory, changed when anything under it is. Skipped for a task that names no files. Measured
+         2026-12-22 (the orchestrator plan's §9.5): both gate passes on row 1's task 8 left CHANGELOG.md, one of its
+         two files, untouched, and every other gate passed them
   P3  the repository's pre-commit hooks on the changed files; a hook that fails or rewrites a file fails it
   P4  the task's mechanical check and its `tests` commands (flake8, mypy and bandit run as P3's hooks)
   P5  `diff-cover` at gates.yaml's floor on the changed Python lines, from coverage of the task's `coverage`
@@ -40,7 +44,7 @@ from pathlib import Path
 
 from orchestrator import sandbox
 
-GATE_KEYS = {"tests", "coverage", "regression", "integration", "timeout_seconds"}
+GATE_KEYS = {"tests", "coverage", "regression", "integration", "timeout_seconds", "optional_files"}
 RUNNER_DIR = Path(os.environ.get("JUNIPER_ORCH_RUNNER") or Path.home() / ".local" / "share" / "juniper" / "orchestrator" / "runner")
 LOG_TAIL = 4000
 
@@ -65,7 +69,7 @@ def check_spec(spec: dict, where: str) -> dict:
     unknown = set(spec) - GATE_KEYS
     if unknown:
         raise ValueError(f"{where}: gates: unknown key(s) {sorted(unknown)}")
-    for key in ("tests", "coverage", "integration"):
+    for key in ("tests", "coverage", "integration", "optional_files"):
         value = spec.get(key, [])
         if not (isinstance(value, list) and all(isinstance(v, str) and v.strip() for v in value)):
             raise ValueError(f"{where}: gates.{key} must be a list of non-empty strings")
@@ -176,6 +180,17 @@ def verdict(status: str, reason: str, log: str = "") -> dict:
     return {"status": status, "reason": reason, "log": log}
 
 
+def scope(task, spec, files) -> dict:
+    optional = set(spec.get("optional_files", []))
+    wanted = [f for f in task.get("files") or [] if f not in optional]
+    if not wanted:
+        return verdict("skip", "the task names no file it must change")
+    untouched = [f for f in wanted if not any(c == f or (f.endswith("/") and c.startswith(f)) for c in files)]
+    if untouched:
+        return verdict("fail", f"the attempt left {len(untouched)} of the task's {len(wanted)} file(s) unchanged: {', '.join(untouched)}; the task needs a change to each")
+    return verdict("pass", f"every one of the task's {len(wanted)} file(s) changed")
+
+
 def p3(checkout, files, runner, tools, timeout) -> dict:
     present = [f for f in files if (Path(checkout) / f).exists()]
     if not present:
@@ -268,7 +283,7 @@ def p7(checkout, spec, runner, timeout) -> dict:
 
 
 def run_gates(checkout: Path, base: str, task: dict, cfg: dict, runner=plain_runner, tools: dict | None = None) -> dict:
-    """Return {"passed", "changed", "gates": {"P3".."P7": verdict}}. An empty change fails."""
+    """Return {"passed", "changed", "gates": {"scope", "P3".."P7": verdict}}. An empty change fails."""
     tools = tools or default_tools()
     spec = check_spec(task.get("gates") or {}, "task")
     timeout = spec.get("timeout_seconds", 600)
@@ -277,6 +292,7 @@ def run_gates(checkout: Path, base: str, task: dict, cfg: dict, runner=plain_run
         return {"passed": False, "changed": [], "gates": {}, "reason": "the attempt changed nothing"}
     floor = cfg["gates"]["coverage"]["changed_lines_floor_percent"]
     gates = {
+        "scope": scope(task, spec, files),
         "P3": p3(checkout, files, runner, tools, timeout),
         "P4": p4(checkout, task, spec, runner, timeout),
         "P5": p5(checkout, files, base, spec, floor, runner, tools, timeout),

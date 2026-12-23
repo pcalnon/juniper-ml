@@ -3,7 +3,7 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.9.0 (2026-12-22)
+- **Version**: 0.9.1 (2026-12-22)
 - **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5's first half, self-checking, is built (§9.5); its second half, shadow mode across rows 1, 10, 17, 11 and 22, is next.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
@@ -400,6 +400,8 @@ A local attempt now checks itself (§11.2 item 2). `util/orchestrator/local_atte
 So a SEARCH found 0 times now names its faults and quotes the file's own lines around the longest of its lines that matches exactly one line of the file, and one found more than once says to add a neighbouring line. Nothing follows the quote: a period after it was copied into the next SEARCH (attempt 40). qwen3:8b's failure was the other kind, a `**Version:**` stamp that occurs twice in `docs/REFERENCE.md`, which the second hint addresses; it was not re-run.
 
 **The two passes are what the lead's review is for.** Both diffs add a `--teardown` flag to an `--up` example line, which the task did not ask for, and neither moves the version stamps or writes the CHANGELOG entry that task 8 names. Task 8's check is structural (the Markdown structure check and the link checker), so P4 passed. Certification counts a shadow attempt only when it passes every gate **and** the lead approves it without rework (§6.3), and these would not be approved. A gate pass on a docs task with a structural check is weak evidence. The second half should give each measured task a check that tests what it asks for where one can be written, and record the lead's verdict on every pass.
+
+**A scope gate now fails both of those passes.** Each left `CHANGELOG.md`, one of task 8's two files, unchanged, which needs no review to see. `util/orchestrator/gates.py`'s `scope` verdict, judged before P3, fails an attempt that leaves any of the task's `files` unchanged, and names them, so the next round's feedback says which file still needs a change. A file the task only reads goes in its gate spec's `optional_files`; an entry ending in `/` is a directory, changed when anything under it is; a task that names no files skips the gate. The probe does not count a `scope` pass as getting partway (§4.4's "some tests green"). Six mutants of the gate and of that probe rule fail `tests/test_orchestrator.py` (`util/ad-hoc/2026-12-22_orch_o5_self_check_mutants.py`, 18 of 18 killed in all).
 
 Round 2 costs as much as round 1 and sometimes more: 3 of the 7 qwen2.5-coder runs hit the 4,096-token output cap, at about 90 s a round, and Ollama reloads the model when `num_ctx` grows between rounds (about 5 s).
 

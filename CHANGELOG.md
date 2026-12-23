@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator: a `scope` gate fails a local attempt that leaves one of its task's files unchanged.**
+  `util/orchestrator/gates.py` judges it before P3 and names each untouched file, so a self-checking round's feedback
+  says what is still missing. Both gate passes on row 1's task 8 (the orchestrator plan's §9.5) changed
+  `docs/REFERENCE.md` and left `CHANGELOG.md` alone, and every other gate passed them. A task's gate spec may list
+  files it only reads in `optional_files`; an entry ending in `/` is a directory; a task naming no files skips the
+  gate. `probe.py` does not count a `scope` pass as partway. Tests: `tests/test_orchestrator.py`, with six more
+  mutants in `util/ad-hoc/2026-12-22_orch_o5_self_check_mutants.py`.
+
 - **Orchestrator phase O5, its first half: local attempts check themselves.** A local attempt
   (`util/orchestrator/local_attempt.py`) now runs up to `retry.max_local_attempts` rounds
   (`conf/orchestrator/gates.yaml`, 2). When a round's reply is malformed or fails a gate, the same model gets that
