@@ -1,0 +1,102 @@
+# Hand decomposition of row 10 (Work Arc Name "Python 3.15 Integration"): phase 3 of the Python 3.15 migration.
+#
+# Source: Remaining work of
+# prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-16_python-3-15-phase-3-soak-cascor-model-required-checks.md
+# (row 10 of prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md, matched by Work Arc
+# Name). Phase O5 of notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md
+# takes it in (§9.6 there). The soak ended 2026-11-23; no juniper-ml pyproject.toml carries the 3.15 classifier on
+# main as of 2026-12-23, so phase 3 has not started.
+#
+# Every task edits CI workflows, rulesets or package metadata in other repositories, which the hard exclusions keep
+# from local models, or reads CI state. The arc offers no local shadow candidate.
+tasks:
+  - title: Fix juniper-recurrence's four fail-open change detectors
+    description: >-
+      Ruling 7, item A. In ci-recurrence-{app,bench,client,model}.yml, job changes, step filter, capture git diff's
+      file list into a variable before grep -q, in cascor#771's form, keeping each pattern byte-identical, with a
+      CHANGELOG Fixed entry.
+    repos: [juniper-recurrence]
+    files: [.github/workflows/ci-recurrence-app.yml, .github/workflows/ci-recurrence-bench.yml, .github/workflows/ci-recurrence-client.yml, .github/workflows/ci-recurrence-model.yml, CHANGELOG.md]
+    category: code-change
+
+  - title: A gate-logic check for the recurrence detectors
+    description: >-
+      Model it on util/ad-hoc/2026-11-16_cascor_model_gate_logic_check.py: extract each workflow's filter step and run
+      it against a stub git, with a touched and an untouched path per workflow and the long-list case that failed open.
+    repos: [juniper-ml]
+    files: [util/ad-hoc/]
+    category: test-tooling
+    after: [1]
+
+  - title: Add an informational Python 3.15 Pre-commit leg in eight repositories
+    description: >-
+      Ruling 8, item B, one PR per repo (ml, cascor, canopy, data, deploy, data-client, cascor-client,
+      cascor-worker): a 3.15 include with experimental true, job-level continue-on-error, then
+      2026-11-15_py315_informational_green_legs.py. Check the leg reads green while a hook fails and every job that
+      needs pre-commit still runs. juniper-ml's tests/test_python_version_matrix_drift.py pins its matrices.
+    repos: [juniper-ml, juniper-cascor, juniper-canopy, juniper-data, juniper-deploy, juniper-data-client, juniper-cascor-client, juniper-cascor-worker]
+    files: [.github/workflows/ci.yml, tests/test_python_version_matrix_drift.py]
+    category: code-change
+
+  - title: Re-count the 3.15 legs' warnings since the soak began
+    description: >-
+      python3 util/ad-hoc/2026-11-16_py315_leg_warning_history.py --since 2026-11-16T08:00:00Z, then read every
+      warning it lists, since a PR run's warning can be that PR's own defect. Phase 3 starts only if none is a real
+      3.15 failure.
+    files: []
+    category: verification
+
+  - title: Make the PR-path 3.15 legs blocking and require their 11 contexts
+    description: >-
+      Phase 3, PR legs and rulesets: drop experimental and the report step on each PR-path 3.15 leg, then add the 11
+      contexts to the 8 rulesets through a generalized cascor_ruleset_require_model_checks.py. The legs the Overtoad
+      left out stay informational, so conf/python_versions.yaml and tests/test_python_version_matrix_drift.py learn a
+      per-workflow distinction.
+    repos: [juniper-ml, juniper-cascor, juniper-canopy, juniper-data, juniper-deploy, juniper-data-client, juniper-cascor-client, juniper-cascor-worker]
+    files: [.github/workflows/ci.yml, conf/python_versions.yaml, tests/test_python_version_matrix_drift.py]
+    category: code-change
+    after: [3, 4]
+
+  - title: Add the Python 3.15 classifier to every published package
+    description: >-
+      Programming Language :: Python :: 3.15 in each published package's pyproject.toml, next to the 3.14 one. It
+      ships with each package's next release.
+    repos: [juniper-ml, juniper-cascor, juniper-canopy, juniper-data, juniper-data-client, juniper-cascor-client, juniper-cascor-worker, juniper-recurrence]
+    files: [pyproject.toml]
+    category: package-metadata
+    after: [4]
+
+  - title: Make the 3.15 Pre-commit leg blocking and require it
+    description: >-
+      Add 3.15 to the eight pre-commit matrices and Pre-commit (Python 3.15) to each ruleset (8 more contexts). A
+      failed pre-commit leg skips every job that needs it.
+    repos: [juniper-ml, juniper-cascor, juniper-canopy, juniper-data, juniper-deploy, juniper-data-client, juniper-cascor-client, juniper-cascor-worker]
+    files: [.github/workflows/ci.yml]
+    category: code-change
+    after: [3, 4]
+
+  - title: Bring juniper-recurrence and juniper-harcot in line
+    description: >-
+      Rulings 5 and 6. recurrence: unique leg names per lane and the changes skip moved into the steps, then require
+      the 16 contexts once they post on main. harcot: its 3.15 leg blocks in its required-checks gate, unenforced, since
+      its plan answers 403 to rulesets.
+    repos: [juniper-recurrence, juniper-harcot]
+    files: [.github/workflows/]
+    category: code-change
+    after: [1, 4]
+
+  - title: Read cascor's model-gate skip path on a PR that touches no package path
+    description: >-
+      Dependabot's #770 once updated onto cf5566e1 or later must show cascor-model package changed false, the test
+      leg skipped and Model required checks success; otherwise roll ruleset 15081045 back.
+    repos: [juniper-cascor]
+    files: []
+    category: verification
+
+  - title: Raise the dill floors when dill ships 3.15 support
+    description: >-
+      cascor's and cascor-model's dill floors move when a release after 0.4.1 supports 3.15. Blocked upstream; do not
+      cite the upstream PR number in a PR body.
+    repos: [juniper-cascor]
+    files: [pyproject.toml, juniper-cascor-model/pyproject.toml]
+    category: package-metadata

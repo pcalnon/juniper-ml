@@ -525,7 +525,7 @@ class GateTests(unittest.TestCase):
         (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
         result = self.run_gates({"check": "grep -q 'new entry' notes.md"})
         self.assertTrue(result["passed"], result)
-        self.assertEqual({k: v["status"] for k, v in result["gates"].items()}, {"P3": "pass", "P4": "pass", "P5": "skip", "P6": "skip", "P7": "skip"})
+        self.assertEqual({k: v["status"] for k, v in result["gates"].items()}, {"scope": "skip", "P3": "pass", "P4": "pass", "P5": "skip", "P6": "skip", "P7": "skip"})
         self.assertEqual(result["changed"], ["notes.md"])
 
     def test_bad_changes_fail_the_gate_that_owns_them(self):
@@ -545,6 +545,25 @@ class GateTests(unittest.TestCase):
                 result = self.run_gates(task, tools)
                 self.assertFalse(result["passed"])
                 self.assertEqual([k for k, v in result["gates"].items() if v["status"] == "fail"], [gate], result["gates"])
+
+    def test_scope_fails_a_task_file_left_unchanged(self):
+        """§9.5's two passes changed docs/REFERENCE.md and left CHANGELOG.md, the task's other file, alone."""
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        task = {"check": "true", "files": ["notes.md", "mod.py"]}
+        result = self.run_gates(task)
+        self.assertFalse(result["passed"])
+        self.assertEqual([k for k, v in result["gates"].items() if v["status"] == "fail"], ["scope"], result["gates"])
+        self.assertIn("left 1 of the task's 2 file(s) unchanged: mod.py", result["gates"]["scope"]["reason"])
+        optional = self.run_gates({**task, "gates": {"optional_files": ["mod.py"]}})
+        self.assertEqual((optional["passed"], optional["gates"]["scope"]["status"]), (True, "pass"), optional["gates"])
+        (self.repo / "docs").mkdir()
+        (self.repo / "docs" / "new.md").write_text("# New\n")
+        under = self.run_gates({"check": "true", "files": ["notes.md", "docs/"]})
+        self.assertEqual(under["gates"]["scope"]["status"], "pass", under["gates"])
+        absent = self.run_gates({"check": "true", "files": ["notes.md", "doc/"]})  # a prefix, not a directory
+        self.assertEqual(absent["gates"]["scope"]["status"], "fail", absent["gates"])
+        with self.assertRaisesRegex(ValueError, "gates.optional_files must be a list"):
+            gates.check_spec({"optional_files": "mod.py"}, "task")
 
     def test_p5_needs_coverage_targets_when_python_changes(self):
         (self.repo / "mod.py").write_text(FIXED)
@@ -1006,6 +1025,7 @@ class AttemptAndProbeTests(unittest.TestCase):
         failed = {"passed": False, "gates": {"P3": {"status": "fail"}}}
         self.assertFalse(probe.partway(skipped))
         self.assertTrue(probe.partway({"passed": False, "gates": {"P4": {"status": "pass"}}}))
+        self.assertFalse(probe.partway({"passed": False, "gates": {"scope": {"status": "pass"}, "P4": {"status": "fail"}}}))
         self.assertEqual(probe.difficulty([skipped, failed])[0], 3)
 
     def test_a_dead_model_is_recorded_as_an_error_and_the_sandbox_is_removed(self):

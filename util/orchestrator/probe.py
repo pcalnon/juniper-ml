@@ -34,7 +34,8 @@ class ProbeError(Exception):
 
 
 def partway(result: dict) -> bool:
-    return any(g["status"] == "pass" for g in (result.get("gates") or {}).values())
+    """§4.4's "some tests green": a passing check gate. Touching every file (the scope gate) is not progress."""
+    return any(g["status"] == "pass" for name, g in (result.get("gates") or {}).items() if name != "scope")
 
 
 def difficulty(results: list[dict]) -> tuple[int | None, str]:
