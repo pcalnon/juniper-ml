@@ -2,7 +2,7 @@
 #
 # notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §4.4, §4.5, §6.1 and
 # §6.3. The values are the ones the Overtoad accepted in §11 (§11.3 there). Phase O2's gate runner
-# (util/orchestrator/gates.py) and probe (util/orchestrator/probe.py) read it; phase O3's cloud dispatch
+# (util/orchestrator/gates.py), local attempt (util/orchestrator/local_attempt.py) and probe (util/orchestrator/probe.py) read it; phase O3's cloud dispatch
 # (util/orchestrator/cloud_dispatch.py) reads `cloud`.
 schema_version: 1
 
@@ -10,7 +10,10 @@ coverage:
   changed_lines_floor_percent: 95     # P5, diff-cover on the lines an attempt changed (§11 question 2)
 
 retry:
-  max_local_attempts: 2               # then escalate one tier (§4.5)
+  # Rounds in one local attempt (O5's self-checking, util/orchestrator/local_attempt.py): a malformed or failed
+  # round goes back to the same model with its reason, and it answers again; after the last, escalate one tier
+  # (§4.5). A probe runs one round.
+  max_local_attempts: 2
 
 probe:
   max_models: 3
