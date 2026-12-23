@@ -101,6 +101,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The orchestrator's context pack now shows a local model the lines its task names.** In O5's first shadow round,
+  20 of the 46 packs (§9.6 of `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`)
+  left out the lines the lead's reference answer copies its SEARCH from, so those attempts failed for want of text to
+  copy rather than for their edit. Every attempt at row 22's `curate()` tasks (4 to 10) was one of them.
+  `util/orchestrator/context_pack.py` now ranks two more things in a task's prose as identifiers: a call name written
+  `name()`, matched as `name(`, and a quoted phrase, matched whole. It drops the words of the file's own directory
+  path, which tied with the target on every line naming a sibling handoff. When no line names an
+  identifier (a phrase a line wrap splits), it falls back to prose matches. Rebuilt from round 1's bases,
+  46 of 46 packs show the reference's lines (`util/ad-hoc/2026-12-23_orch_o5_pack_anchor_census.py`). The pack cache
+  key carries a `PACK_VERSION`, so packs cached by the old selection are not served again. Four tests in
+  `tests/test_orchestrator_bounds.py` pin it, each failing on the mutant it names.
+
 - **Six test files no longer depend on where `TMPDIR` is, so they pass under `python3 util/run_tests.py` on a
   Juniper host.** The runner and the session hooks put `TMPDIR` in the primary checkout's `tmp/` (the 2026-10-26 repo
   `tmp/` rule), and each suite's fixture looked past itself at its surroundings, so the result depended on the host
