@@ -115,6 +115,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **juniper-service-core: a worker that disconnects is logged as a disconnect, not as an unexpected error**
+  (#3072). The `/ws/workers` message loop and attachment-frame loop called Starlette's `receive()` again after the
+  peer's `websocket.disconnect` message, so every disconnect ended in `RuntimeError` and an `ERROR` with a traceback.
+  Both loops now raise `WebSocketDisconnect` on that message (`_receive` in `worker_stream.py`). Unreleased; the
+  `juniper-service-core/CHANGELOG.md` entry has the detail. `tests/test_service_fork_drift.py`: the shared pool's two
+  `_handle_task_result` sites now mark `await _receive(websocket)`, the call that replaced `await websocket.receive()`.
 - **The orchestrator's context pack now shows a local model the lines its task names.** In O5's first shadow round,
   20 of the 46 packs (§9.6 of `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md`)
   left out the lines the lead's reference answer copies its SEARCH from, so those attempts failed for want of text to
