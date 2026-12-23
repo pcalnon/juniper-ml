@@ -1,0 +1,47 @@
+attempt	arc#seq	model	state	verdict	reason
+37	row17#1	qwen2.5-coder:7b	passed	approve	exact match to the reference
+38	row17#2	qwen2.5-coder:7b	passed	rework	dropped "It was this banner's PR", which the task said to keep; the check does not test that phrase
+39	row17#3	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+40	row17#5	qwen2.5-coder:7b	passed	rework	"while this prints 1.6.0, 1.7.0 on 2026-10-03" does not say it printed 1.7.0; the check's regex is too loose
+41	row17#7	qwen2.5-coder:7b	passed	approve	states the measured result, keeps the caution line
+42	row22#1	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+43	row22#2	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+44	row22#3	qwen2.5-coder:7b	passed	approve	exclusion with a fitting reason
+45	row22#5	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+46	row22#6	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+47	row22#8	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+48	row22#9	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+49	row22#10	qwen2.5-coder:7b	failed	-	curate() pasted inside the EXCLUDED_FILES dict with keyword args: SyntaxError, caught by P3/P4
+50	row22#15	qwen2.5-coder:7b	failed	-	MERGED without 6276c459; check caught it
+51	row22#16	qwen2.5-coder:7b	passed	approve	exact
+52	row22#17	qwen2.5-coder:7b	passed	approve	exact
+53	row22#18	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds
+54	row22#19	qwen2.5-coder:7b	passed	approve	round 2; states round 3 is warranted and why (wordier than the reference, does not cite the procedure's §4)
+55	row22#20	qwen2.5-coder:7b	passed	approve	exact
+56	row22#21	qwen2.5-coder:7b	passed	approve	exact
+57	row22#22	qwen2.5-coder:7b	malformed	-	SEARCH found 0 times in both rounds (a two-line SEARCH across a wrapped sentence)
+58	row22#1	qwen2.5-coder:7b	passed	approve	repeat run; exclusion with a fitting reason
+59	row22#2	qwen2.5-coder:7b	passed	approve	repeat run, round 2; exclusion with a fitting reason
+60	row17#1	qwen3:8b	passed	approve	exact
+61	row17#2	qwen3:8b	passed	approve	keeps the merge, the SHA and "this banner's PR" (as a sentence fragment)
+62	row17#3	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+63	row17#5	qwen3:8b	passed	rework	"prints 1.6.0 1.7.0 on 2026-10-03": the same garble as attempt 40; the check's regex accepts it
+64	row17#7	qwen3:8b	failed	-	kept "Once ... have merged" and dropped the line after it; check caught it (294 s of model time)
+65	row22#1	qwen3:8b	passed	approve	exclusion with a fitting reason
+66	row22#2	qwen3:8b	passed	approve	round 2; exclusion with a fitting (long) reason
+67	row22#3	qwen3:8b	passed	approve	exclusion with a fitting reason
+68	row22#5	qwen3:8b	failed	-	wrote CURATED[...] = ... inside the report function: IndentationError, caught by P3/P4
+69	row22#6	qwen3:8b	failed	-	wrote CURATED[...] inside a function with a module path as the key; the census still lists the anchor UNCLASSIFIED, caught by the check
+70	row22#8	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+71	row22#9	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+72	row22#10	qwen3:8b	failed	-	appended a tuple entry after the EXCLUDED_FILES dict's closing brace, keyed by the wrong text: SyntaxError, caught by P3/P4
+73	row22#15	qwen3:8b	passed	approve	MERGED with the SHA and the link (no "as" or backticks; the fact is right)
+74	row22#16	qwen3:8b	passed	approve	exact
+75	row22#17	qwen3:8b	passed	approve	exact
+76	row22#18	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds
+77	row22#19	qwen3:8b	passed	rework	says the findings alter "numbers or actions in the consensus procedure's §4"; they change the roadmap's numbers, and §4 is what requires round 3
+78	row22#20	qwen3:8b	passed	approve	exact
+79	row22#21	qwen3:8b	passed	approve	exact
+80	row22#22	qwen3:8b	malformed	-	SEARCH found 0 times in both rounds (the same two-line sentence as attempt 57)
+81	row22#1	qwen3:8b	passed	approve	repeat run; exclusion with a fitting reason
+82	row22#2	qwen3:8b	passed	approve	repeat run; exclusion with a fitting reason

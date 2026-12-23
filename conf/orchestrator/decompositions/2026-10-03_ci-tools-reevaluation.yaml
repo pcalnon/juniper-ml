@@ -1,0 +1,165 @@
+# Hand decomposition of row 17 (Work Arc Name "CI Tools Reevaluation"): the ci-tools re-evaluation arc.
+#
+# Source: the goal statement's Remaining work of
+# prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_ci-tools-reevaluation-consolidated.md
+# (row 17 of prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md, matched by Work Arc
+# Name). Phase O5 of notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md
+# takes it in (§9.6 there).
+#
+# Item 1 is the post-merge edit of the 09-11 banner, which juniper-ml#2117 moved into the archive's month directory:
+# prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md.
+# The source's line numbers are about 9 lower than the file's today; each task quotes its line's text instead. The
+# merge facts are the source's (VERIFIED 2026-10-03 there). One task per anchor, so each is a local shadow candidate
+# with a check that its old text is gone and its new fact present. Anchors whose text names juniper-deploy or the
+# release-and-distribution handoff meet the route-B hard exclusions on deployment and release wording, and stay with
+# the cloud tier.
+tasks:
+  - title: Record cascor#673's merge in the 09-11 banner's Authored list
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the Authored list line "  - juniper-cascor#673: open." is stale: it merged as e7c24896. Make it read
+      "  - juniper-cascor#673: merged, `e7c24896`." like the merged lines above it. Change nothing else.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      ! grep -qF 'juniper-cascor#673: open.' "$F" && grep -qx -- '  - juniper-cascor#673: merged, `e7c24896`.' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Record juniper-ml#2020's merge in the 09-11 banner's Authored list
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the Authored list line "  - juniper-ml#2020: this banner's PR. It also rewrites the "Expected output" block of"
+      is stale: the PR merged as b6580529. Make it begin "  - juniper-ml#2020: merged, `b6580529`." and keep the rest
+      of the item (that it was this banner's PR and that it rewrites docs/QUICK_START.md's block). Change nothing else.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      grep -q '^  - juniper-ml#2020: merged, `b6580529`\.' "$F" && grep -qF 'Expected output' "$F" && grep -qF 'docs/QUICK_START.md' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Qualify the 09-11 banner's "Later moves are not reflected"
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the sentence "Later moves are not reflected." in the paragraph that begins "Every repository fact below was
+      re-probed" must say the merges recorded in the Authored list are the exception. Change that sentence only.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      ! grep -qF 'Later moves are not reflected. ' "$F" && grep -q 'Later moves are not reflected, except .*Authored list' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Correct the 09-11 banner's newest starlette version
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the bullet "- **Still blocked.** PyPI's newest starlette is still `1.6.0` (uploaded 2026-08-08)." is stale:
+      PyPI's newest starlette was `1.7.0` on 2026-10-03, so 6f is likely unblocked. Rewrite that one bullet to say so,
+      keeping its bold label form. Change nothing else.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      ! grep -qF 'newest starlette is still `1.6.0`' "$F" && grep -q '^- \*\*.*\*\*.*starlette.*`1\.7\.0`.*2026-10-03' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Record the starlette probe's later reading in the 09-11 banner's note d comment
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the verification comment "# note d: 6f stays blocked while this prints 1.6.0" must also say that it printed
+      1.7.0 on 2026-10-03. Keep it one comment line. Change nothing else.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      grep -q '^# note d: 6f stays blocked while this prints 1\.6\.0.*1\.7\.0 on 2026-10-03' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Point the 09-11 banner at the arc's current tip
+    description: >-
+      The line "verification commands, the pin greps, measure the wrong thing (Corrections 1). Continue the arc from"
+      and the next line name HANDOFF_2026-09-22_ten-prs-landed-and-the-published-worker-still-reports-0-4-0.md; the
+      arc's tip is now P4's HANDOFF_2026-10-03_release-and-distribution-consolidated.md.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+
+  - title: Record the census's post-merge result in the 09-11 banner's verification comment
+    description: >-
+      In prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md,
+      the comment lines "#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it"
+      and "#   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text" predict a result
+      that is now measured: both PRs merged, and on 2026-10-03 the census exited 0 with 54 live pins and two AMBIGUOUS
+      lines that pass. Reword those comment lines to state that result. Keep every line a `#` comment, and keep the
+      "(Corrections 1)" caution. Change nothing else.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    check: >-
+      F=prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md;
+      ! grep -qF 'Once juniper-ml#2020 and juniper-cascor#673 have merged' "$F" && grep -q '^#.*2026-10-03.*exited 0' "$F"
+      && grep -qF '(Corrections 1).' "$F"
+      && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F"
+    gates: {timeout_seconds: 300}
+
+  - title: Update the 09-11 banner's in-flight block and the repin's status lines
+    description: >-
+      The "In flight when this was written" block lists juniper-cascor#673, juniper-deploy#229 and juniper-ml#2020,
+      all merged (e7c24896, d589dd95, b6580529). Note b's "(juniper-deploy#229, open)", the Startable bullet "is open as
+      juniper-deploy#229" (drop it) and the Authored list's "juniper-deploy#229 (worker 0.6.1): open." change with it,
+      and "This is the state at 2026-09-23 01:50 UTC" is qualified. Word the merge claim as "each merge commit's files
+      are byte-identical to that PR's final head", never "reviewed head".
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+
+  - title: Drop the four closed items from the 09-11 banner's Startable and Owner-gated lists
+    description: >-
+      data#427 (closed by data#430), the dockerhub drift gate (ml#2056), the serve and version check (five image
+      repos), and the juniper-data 0.16.0 release carrying data#420 and data#421 have all closed; the source's
+      Dispositioned table holds the evidence.
+    files: [prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md]
+    category: docs
+    after: [8]
+
+  - title: Open the banner PR and merge it under the Overtoad's approval
+    description: >-
+      Validate the pushed branch before opening the PR, since the Overtoad's sweeper may merge it unseen. Handoff PRs
+      carry no CHANGELOG entry.
+    files: []
+    category: delivery
+    after: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+  - title: Diagnose X7 (canopy#661) before changing any bound
+    description: >-
+      test_initialize_sync_does_not_block_the_loop flakes on CI (0.586 to 0.807 s against a 0.2 s bound). Record
+      where in the timeline the worst gap falls: before the stub starts, while it runs, or after it returns. Change
+      no bound until diagnosed.
+    repos: [juniper-canopy]
+    files: [src/tests/regression/test_x7_sites_outside_main_gate.py]
+    category: root-cause
+
+  - title: Close 6f (recurrence#182) once starlette 1.7.0 is the floor
+    description: >-
+      Add a starlette>=1.7.0 floor to juniper-recurrence's test and dev dependencies (or confirm its lock pins it),
+      then drop the anyio BlockingPortal filterwarnings ignore from juniper-recurrence/juniper-recurrence/pyproject.toml,
+      run the suite under filterwarnings=error, and close #182.
+    repos: [juniper-recurrence]
+    files: [juniper-recurrence/pyproject.toml]
+    category: code-change
+
+  - title: Record the container-registry PR outcomes in the rollout memory file
+    description: >-
+      Optional item 4: project_container_registry_rollout_2026-09-08.md's "PRs opened" line records the merges.
+      Memory lives outside git, and local models only propose memory entries (§6.1 P2).
+    files: []
+    category: memory
+
+  - title: Remove the arc's worktrees on the Overtoad's signal
+    description: >-
+      Item 5: jolly-wibbling-pearl and the 09-11 banner's note g set. git worktree remove deletes ignored files.
+    files: []
+    category: cleanup
