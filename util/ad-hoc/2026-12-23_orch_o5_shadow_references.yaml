@@ -1,0 +1,201 @@
+# The lead's reference answers for phase O5's shadow tasks, in the edit-block form a local model replies in.
+#
+# Project:     juniper-ml
+# Sub-Project: orchestrator (phase O5, second half)
+# Author:      Paul Calnon (authored via Amp)
+# Created:     2026-12-23
+# Status:      ad-hoc -- evidence for notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §9.6
+#
+# Keyed "<decomposition file name>#<task number>". util/ad-hoc/2026-12-23_orch_o5_shadow_check_validation.py applies
+# each one in a sandbox and runs the task's gates (they must pass), and runs the task's check on the untouched base
+# (it must fail). The lead reviews each shadow attempt against the task and against this answer; an attempt may word a
+# reason or a sentence differently and still be approved.
+2026-10-03_logging-arc.yaml#1: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+  }
+  =======
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+      "util/ad-hoc/2026-09-22_p04_harness_mutation_check.py": "P0.4 harness mutation check: greps the harness's pytest output for FAILED, reads no record",
+  }
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#2: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+  }
+  =======
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+      "util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py": "P0.4 fixture generator: builds envelope regexes for the reference capture, consumes no record",
+  }
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#3: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+  }
+  =======
+      "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+      "util/ad-hoc/2026-09-23_logconfig_custom_level_binding_repro.py": "cascor#679 reproduction: checks its own captured stderr, reads no log file",
+  }
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#4: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("util/ad-hoc/2026-09-23_a_n2_drive.py", r"(?i)(x-api-key['\"]?\s*[:=]\s*['\"]?)[^'\"\s,}]+", "OTHER", "redacts the drive's own transcript, reads no cascor record")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#5: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("util/ad-hoc/2026-09-23_a_n2_drive.py", r"f':{p}\\b'", "OTHER", "matches listening ports in `ss -tlnpH` output, not a cascor record")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#6: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("util/ad-hoc/2026-09-23_a_n2_drive.py", r"[^a-z0-9]+", "OTHER", "slugs a canopy route into a step name")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#7: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("util/ad-hoc/2026-09-23_a_n2_drive.py", "r2", "OTHER", "a dict-key test on cascor's API metrics (`'r2' in m`)")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#8: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("tests/test_replay_redrive_control_accounting.py", "\n", "OTHER", "checks verdicts.json ends with a newline, not a cascor record")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#9: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("tests/test_replay_redrive_control_accounting.py", "Z", "OTHER", "checks a verdict row's UTC timestamp suffix, not a cascor record")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#10: |
+  FILE: util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  <<<<<<< SEARCH
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  =======
+  curate("util/ad-hoc/2026-08-10_ea_aggregate_clean.py", "pattern", "OTHER", "field(text, pattern): every call site passes a summary.md pattern (hidden_units / train_accuracy / val_accuracy / completion reason)")
+  curate("util/ad-hoc/2026-10-04_replay_redrive.py", "[", "OTHER", "reads canopy's range readout from the page, not a cascor record")
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#15: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+  <<<<<<< SEARCH
+  > **STATUS 2026-09-23 — BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+  =======
+  > **STATUS 2026-09-23 — MERGED as `6276c459`: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#16: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+  <<<<<<< SEARCH
+  > - **(c)** the inventory is 35 markers from 18 consumer scripts, generated by juniper-ml
+  =======
+  > - **(c)** the inventory is 35 markers from 14 consumer scripts, generated by juniper-ml
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#17: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md
+  <<<<<<< SEARCH
+  > - **The message-text row is 35 markers from 18 scripts**, 10 of whose anchors are already GONE
+  =======
+  > - **The message-text row is 35 markers from 14 scripts**, 10 of whose anchors are already GONE
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#18: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+  <<<<<<< SEARCH
+  `isEnabledFor` is a `@classmethod` (`logger.py:1026`) and every level knob — `_log_level`,
+  =======
+  `isEnabledFor` is a `@classmethod` (`logger.py:1085`) and every level knob — `_log_level`,
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#19: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+  <<<<<<< SEARCH
+  disposition or action — the procedure's stopping condition. Round 3 is not warranted.
+  =======
+  disposition or action — the procedure's stopping condition. Round 3 is warranted: findings B1, B2 and B6 change
+  a number or an action, which the consensus procedure's §4 says requires another round.
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#20: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+  <<<<<<< SEARCH
+  - **Last Updated**: 2026-09-02
+  =======
+  - **Last Updated**: 2026-12-23
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#21: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md
+  <<<<<<< SEARCH
+  - **Last Updated**: 2026-09-02
+  =======
+  - **Last Updated**: 2026-12-23
+  >>>>>>> REPLACE
+2026-10-03_logging-arc.yaml#22: |
+  FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md
+  <<<<<<< SEARCH
+  Note also that Path A and Path B/C emit **different timestamp formats into the same file**, and 3 of
+  the 6 parsers cannot read the millisecond form.
+  =======
+  Note also that Paths A and B emit seconds while Path C emits `,mmm` milliseconds **into the same file**, and 3 of
+  the 6 parsers cannot read Path C's form.
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#1: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+    - juniper-cascor#673: open.
+  =======
+    - juniper-cascor#673: merged, `e7c24896`.
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#2: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+    - juniper-ml#2020: this banner's PR. It also rewrites the "Expected output" block of
+  =======
+    - juniper-ml#2020: merged, `b6580529`. It was this banner's PR. It also rewrites the "Expected output" block of
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#3: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+  through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected. The Pi probe, the worktree directories, the conda environments and the
+  =======
+  through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected, except the merges the Authored list records. The Pi probe, the worktree directories, the conda environments and the
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#4: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+  - **Still blocked.** PyPI's newest starlette is still `1.6.0` (uploaded 2026-08-08).
+  =======
+  - **Likely unblocked.** PyPI's newest starlette was `1.7.0` on 2026-10-03.
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#5: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+  # note d: 6f stays blocked while this prints 1.6.0
+  =======
+  # note d: 6f stays blocked while this prints 1.6.0; it printed 1.7.0 on 2026-10-03
+  >>>>>>> REPLACE
+2026-10-03_ci-tools-reevaluation.yaml#7: |
+  FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+  <<<<<<< SEARCH
+  #   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it
+  #   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text
+  =======
+  #   live pins: 54, one distinct range. Both PRs have merged, and on 2026-10-03 it exited 0 and
+  #   listed two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text
+  >>>>>>> REPLACE
