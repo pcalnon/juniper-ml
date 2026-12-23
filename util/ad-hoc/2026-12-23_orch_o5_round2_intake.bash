@@ -9,10 +9,15 @@
 #              notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §9.7
 # Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record
 #
-# Usage: bash util/ad-hoc/2026-12-23_orch_o5_round2_intake.bash intake|queue
+# Usage: bash util/ad-hoc/2026-12-23_orch_o5_round2_intake.bash intake|queue|queue-rest
 #
-#   intake  arc add, arc decompose and task triage --all for conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml
-#   queue   queue each model's attempts from round 1's base, so every shape gets at least 10 per model (§6.3)
+#   intake      arc add, arc decompose and task triage --all for conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml
+#   queue       queue each model's attempts from round 1's base, so every shape gets at least 10 per model (§6.3)
+#   queue-rest  what `queue` had not queued when it stopped (below)
+#
+# The first `queue` run (2026-12-23 14:13 UTC) queued jobs 57 to 66, qwen2.5-coder:7b's ten dict-entry attempts, then
+# stopped: `queue add` refused task 4 under the secrets hard exclusion, because its description names an x-api-key
+# redaction pattern. Round 1 never shadowed it either. CALL_INSERT below no longer names it; queue-rest queues the rest.
 #
 # Runs the DEPLOYED CLI with ANTHROPIC_API_KEY unset, as util/ad-hoc/2026-12-23_orch_o5_shadow_intake.bash does.
 # The base a3a34f0b6 is on no branch of origin's main: the primary's local branch orch/o5-round1-base holds it, because
@@ -30,7 +35,7 @@ MODELS=(qwen2.5-coder:7b qwen3:8b)
 
 # Task numbers in the decomposition, by shape; a repeat brings a shape with fewer than 10 tasks to 10 attempts.
 DICT_ENTRY=(1 2 3 1 2 3 1 2 3 1)
-CALL_INSERT=(4 5 6 7 8 9 10 5 8 9)
+CALL_INSERT=(5 6 7 8 9 10 5 6 8 9)
 LINE_EDIT=(11 12 13 14 15 16 17 18 19 20 21 22)
 WRAPPED_EDIT=(23 24 25 26 27 23 24 25 26 27)
 
@@ -50,8 +55,16 @@ case "${1:-}" in
             done
         done
         ;;
+    queue-rest)
+        for seq in "${CALL_INSERT[@]}" "${LINE_EDIT[@]}" "${WRAPPED_EDIT[@]}"; do
+            orch queue add o5r2 "${seq}" --kind attempt --model "${MODELS[0]}" --base "${BASE}"
+        done
+        for seq in "${DICT_ENTRY[@]}" "${CALL_INSERT[@]}" "${LINE_EDIT[@]}" "${WRAPPED_EDIT[@]}"; do
+            orch queue add o5r2 "${seq}" --kind attempt --model "${MODELS[1]}" --base "${BASE}"
+        done
+        ;;
     *)
-        echo "usage: $0 intake|queue" >&2
+        echo "usage: $0 intake|queue|queue-rest" >&2
         exit 2
         ;;
 esac

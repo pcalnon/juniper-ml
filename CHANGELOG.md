@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O5, shadow round 2: categories by edit shape.** On the Overtoad's no-go for round 1's four
+  pairs, `util/ad-hoc/2026-12-23_orch_o5_round2_build.py` writes
+  `conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml`: 27 tasks in four shapes (dict-entry,
+  call-insert, line-edit, wrapped-edit). They are round 1's shadowable tasks, three with checks tightened against the
+  rework they admitted, and eight new single-fact fixes from the logging handoff's B-findings, all run from round 1's
+  base. Each check fails on the base and passes on the lead's reference
+  (`util/ad-hoc/2026-12-23_orch_o5_round2_references.yaml`), and the tightened ones reject round 1's reworked replies
+  (`util/ad-hoc/2026-12-23_orch_o5_round2_controls.yaml`): 32 of 32. In 84 attempts, qwen2.5-coder:7b and qwen3:8b
+  reached 9 and 10 of 10 lead-approved dict-entry edits, over the bar of 8; no other shape came close.
+  `util/ad-hoc/2026-12-23_orch_o5_round2_loose_match_replay.py` shows a looser SEARCH match would have turned 10 of
+  the 26 all-malformed attempts into approvable ones. §9.7 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` (0.11.0) reports it;
+  the evidence is in `reports/orchestrator-o5-shadow-round2-2026-12-23/`.
+
 - **Orchestrator phase O5, its second half: shadow mode on rows 10, 17, 11 and 22.** Four hand decompositions
   (`conf/orchestrator/decompositions/2026-11-16_python-3-15-phase-3.yaml`, `2026-10-03_ci-tools-reevaluation.yaml`,
   `2026-11-12_incomplete-work-arc-inventory.yaml`, `2026-10-03_logging-arc.yaml`) give 61 tasks; triage sends 22 to a
