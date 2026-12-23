@@ -10,7 +10,7 @@ Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record
 Output: reports/orchestrator-o5-shadow-2026-12-23/validation-census-pre.txt. Run from the repository root.
 """
 
-import importlib.util, json, sys
+import importlib.util, json
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("v", "util/ad-hoc/2026-12-23_orch_o5_shadow_check_validation.py")
 v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v)
