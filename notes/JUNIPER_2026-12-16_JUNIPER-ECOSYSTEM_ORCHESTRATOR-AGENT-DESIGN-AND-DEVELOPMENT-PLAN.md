@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.9.1 (2026-12-22)
-- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5's first half, self-checking, is built (§9.5); its second half, shadow mode across rows 1, 10, 17, 11 and 22, is next.
+- **Version**: 0.10.0 (2026-12-23)
+- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5 is built and has its data (§9.5, §9.6): 46 shadow attempts by two local models in two categories, none of the four (model, category) pairs at the certification bar. O5's done-when waits on the Overtoad's go or no-go per pair; O6 has nothing to run live until a pair is certified.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -404,6 +404,37 @@ So a SEARCH found 0 times now names its faults and quotes the file's own lines a
 **A scope gate now fails both of those passes.** Each left `CHANGELOG.md`, one of task 8's two files, unchanged, which needs no review to see. `util/orchestrator/gates.py`'s `scope` verdict, judged before P3, fails an attempt that leaves any of the task's `files` unchanged, and names them, so the next round's feedback says which file still needs a change. A file the task only reads goes in its gate spec's `optional_files`; an entry ending in `/` is a directory, changed when anything under it is; a task that names no files skips the gate. The probe does not count a `scope` pass as getting partway (§4.4's "some tests green"). Six mutants of the gate and of that probe rule fail `tests/test_orchestrator.py` (`util/ad-hoc/2026-12-22_orch_o5_self_check_mutants.py`, 18 of 18 killed in all).
 
 Round 2 costs as much as round 1 and sometimes more: 3 of the 7 qwen2.5-coder runs hit the 4,096-token output cap, at about 90 s a round, and Ollama reloads the model when `num_ctx` grows between rounds (about 5 s).
+
+### 9.6 O5 result, second half: shadow mode (2026-12-23)
+
+**No model is certified for any category.** 46 shadow attempts, by qwen2.5-coder:7b and qwen3:8b, in two categories, gave each (model, category) pair 5 of 10 or 7 of 13 attempts the lead would approve, against §6.3's bar of 8 of 10. That is the data O5's done-when asks for; the go or no-go per pair is the Overtoad's.
+
+| Model            | Category                          | Attempts | Passed every gate | Lead approves without rework | Malformed | Failed a gate |
+|------------------|-----------------------------------|----------|-------------------|------------------------------|-----------|---------------|
+| qwen2.5-coder:7b | docs (single-fact edits)          | 13       | 9                 | 7                            | 3         | 1             |
+| qwen2.5-coder:7b | test-tooling (census curation)    | 10       | 5                 | 5                            | 4         | 1             |
+| qwen3:8b         | docs                              | 13       | 9                 | 7                            | 3         | 1             |
+| qwen3:8b         | test-tooling                      | 10       | 5                 | 5                            | 2         | 3             |
+
+Every attempt self-checked (up to 2 rounds, §9.5) and passed the `scope` gate of juniper-ml#3074 before P3. They ran on the deployed worker from `a3a34f0b6` between 02:23 and 03:33 UTC; the lead's verdict on each, with its reason, is in `reports/orchestrator-o5-shadow-2026-12-23/lead-verdicts.tsv`, and each attempt's rounds are under the primary checkout's `tmp/orchestrator/attempts/37` to `82`.
+
+**The tasks.** Rows 10, 17, 11 and 22 of `prompts/latest-handoff-prompts/handoff_2026-12-12_latest-handoff-prompts-list-1.md` were taken in as arcs `row10`, `row17`, `row11` and `row22` from hand decompositions in `conf/orchestrator/decompositions/` (`2026-11-16_python-3-15-phase-3.yaml`, `2026-10-03_ci-tools-reevaluation.yaml`, `2026-11-12_incomplete-work-arc-inventory.yaml`, `2026-10-03_logging-arc.yaml`), 61 tasks in all, and triaged. Triage routed 22 to a local shadow, 21 of them shadowed:
+
+- **Row 17** (ci-tools banner): 5 one-line edits to a status banner (docs).
+- **Row 22** (cascor logging): 8 one-fact corrections to the logging roadmap and reconciliation notes (docs), and 8 curations of the P0.4 marker census's two tables (test-tooling): 3 add an `EXCLUDED_FILES` entry, 5 add a `curate()` call. Two exclusion tasks ran twice per model, so each model has 10 test-tooling attempts. Row 22's task 11 scores T1 too but was not shadowed: it judges tasks 1 to 10 together, so it fails on any base without them.
+- **Rows 10 and 11 offer none.** Row 10's tasks edit CI workflows, rulesets and package metadata in nine repositories, all under the hard exclusions. Row 11's are research and document design.
+
+**Each shadowed task has a check that tests what it asks for** (§9.5's lesson). A docs check requires the old text gone and the new fact present; a census check runs the census against cascor `e052ef8` and requires the anchor's row reclassified, or the file's rows gone and the exclusion count moved; both also run the structure screen and link checker, or the census tables' new suite `tests/test_p04_log_marker_census_tables.py` with P5 coverage on it. `util/ad-hoc/2026-12-23_orch_o5_shadow_check_validation.py` showed, through the real sandbox and gate runner, that each check fails on the base and that the lead's reference answer (`util/ad-hoc/2026-12-23_orch_o5_shadow_references.yaml`) passes every gate: 24 of 24, three of them again under the `scope` gate and `optional_files` (`reports/orchestrator-o5-shadow-2026-12-23/validation-*.txt`).
+
+What the run found:
+
+- **A gate pass is still not approval, but it is much closer.** 28 attempts passed every gate and the lead would approve 24. All four rework verdicts are docs tasks: two replies garbled the same note into "prints 1.6.0, 1.7.0 on 2026-10-03" (row 17's task 5, both models), one dropped a phrase the task said to keep, one misattributed what the consensus procedure's §4 says. Each passed because its check tested a pattern the wrong text also matched. Under §9.5's structural checks the lead would have had to read every diff to tell; here every gate failure was a real fault: a `curate()` call written into a function or dict (a SyntaxError or IndentationError), a MERGED label without its SHA, a stale clause kept.
+- **Copying the SEARCH text is still the main failure.** 27 rounds across 15 malformed attempts said a SEARCH was found 0 times, even with §9.5's quote of the file's own lines. Both models failed every time on two places: a two-line sentence that wraps (row 22's task 22) and the `curate()` block of the census (12 rounds in 6 attempts; qwen3:8b's other 3 `curate()` attempts applied but wrote the call in the wrong place). No reply hit the 4,096-token cap.
+- **Self-checking rescued little.** 21 of the 46 attempts went to round 2, and 3 of those passed there (2 for qwen2.5-coder, 1 for qwen3:8b). The other 18 failed again the same way.
+- **The categories are too broad to certify as they stand.** Both models passed and the lead approved 10 of 10 `EXCLUDED_FILES` additions (a dict entry after a quoted neighbour) and 0 of 10 `curate()` additions (a call among long calls). "test-tooling" spans both. A category drawn by the shape of the edit (a dict entry, a one-line text fix) would certify on less data, and the same is true of docs: one-line fixes passed far more often than two-line ones.
+- **qwen3:8b is 4.5 times slower for the same yield**: 103 s of model time per attempt against qwen2.5-coder's 23 s (48.5 minutes for all 46), with the same approvals in both categories. Nothing here argues for it over qwen2.5-coder.
+
+**For the Overtoad: a go or no-go per (model, category).** The data says no-go for all four pairs. What would move them, in the order the data points: draw categories by edit shape, tighten the four checks that admitted rework, and give the edit format a way to address a line without copying it (a line number, or an insert-after anchor).
 
 ## 10. Risks
 

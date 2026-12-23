@@ -1,0 +1,11 @@
+# validation-census-pre: run on 2026-12-23 before juniper-ml#3074 deployed, through util/ad-hoc/2026-12-23_orch_o5_census_prevalidate.py, which drops gates.optional_files (the gate runner of that day rejected the key)
+OK   2026-10-03_logging-arc.yaml#1 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#2 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#3 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#4 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#5 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#6 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#7 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#8 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#9 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""
+OK   2026-10-03_logging-arc.yaml#10 1 {'P3': 'pass', 'P4': 'pass', 'P5': 'pass', 'P6': 'skip', 'P7': 'skip'} ""

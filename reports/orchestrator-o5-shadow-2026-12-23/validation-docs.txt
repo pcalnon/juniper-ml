@@ -1,0 +1,15 @@
+OK   2026-10-03_logging-arc.yaml#15: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#16: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#17: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#18: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#19: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#20: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#21: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_logging-arc.yaml#22: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#1: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#2: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#3: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#4: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#5: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-10-03_ci-tools-reevaluation.yaml#7: base check exit 1, reference passed {'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+14 of 14 references behave as wanted
