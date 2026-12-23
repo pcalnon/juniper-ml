@@ -123,12 +123,13 @@ def excerpt(text: str, keys: set[str], budget: int) -> str:
         return text
     lines = text.splitlines()
     keep = set(range(min(EXCERPT_HEAD, len(lines))))
-    # Identifiers (a `_`, `.` or digit in them, a call name `f(`, or quoted in backticks) say far more than prose
-    # words, so a line naming one ranks above any line that only shares prose with the task. Dotted names and call
-    # names are matched as substrings, because words() splits them.
-    specific = {k for k in keys if re.search(r"[_.\d(]", k)}
-    rank = {i: (len(specific & words(line)) + sum(k in line.lower() for k in specific if "." in k or k.endswith("(")), len(keys & words(line))) for i, line in enumerate(lines)}
-    hits = [i for i in rank if (rank[i][0] if specific else rank[i][1])]
+    # Identifiers (a `_`, `.` or digit in them, a call name `f(`, a quoted phrase, or quoted in backticks) say far
+    # more than prose words, so a line naming one ranks above any line that only shares prose with the task. Dotted
+    # names, call names and phrases are matched as substrings, because words() splits them.
+    specific = {k for k in keys if re.search(r"[_.\d( ]", k)}
+    rank = {i: (len(specific & words(line)) + sum(k in line.lower() for k in specific if "." in k or " " in k or k.endswith("(")), len(keys & words(line))) for i, line in enumerate(lines)}
+    # When no line names an identifier (a phrase a line wrap splits), the prose matches are all there is to show.
+    hits = [i for i in rank if rank[i][0]] or [i for i in rank if rank[i][1]]
     hits.sort(key=lambda i: (-rank[i][0], -rank[i][1], i))
     out = ""
     for i in hits:
@@ -196,7 +197,10 @@ def build(task: dict, repo: str, juniper: Path, checkout: Path, budget: int, tie
     # "Add a curate() call": the lines to copy are the calls, `curate(`. Without this a call name is a prose word,
     # and no line naming only it is excerpted while the task names any identifier (attempts 45 to 49 and 68 to 72, §9.6).
     keys |= {f"{t.lower()}(" for t in re.findall(r"\b([A-Za-z_]\w*)\(\)", prose)}
-    keys -= {w for f in files for w in words(Path(f).name)}  # a file's own name says nothing about where in it to look
+    # "the sentence "Later moves are not reflected."": a quoted phrase is the text to change, so the line holding it
+    # must be shown. Matched whole, as a substring; one that a line wrap splits matches neither line (attempt 39).
+    keys |= {p.lower() for p in re.findall(r'"([^"\n]+)"', prose) if " " in p.strip() and len(p.strip()) >= 8}
+    keys -= {w for f in files for w in words(f)}  # a file's own path says nothing about where in it to look
     left = budget - required
     excerpt_text, excerpt_files = "", []
     share = (left * 3 // 4) // max(1, len(files))
