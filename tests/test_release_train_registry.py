@@ -177,15 +177,17 @@ def _in_repo_pyprojects(ml_root: Path) -> list:
     Excludes build/dist/egg-info/node_modules, nested .claude worktree checkouts, and every tmp/ directory: scratch,
     by the 2026-10-26 counting-scope ruling (notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md
     section 11 listed this walk as owed). A full-tree copy kept in tmp/, or a fixture another suite writes there while
-    util/run_tests.py runs suites in parallel, is not an in-repo package."""
+    util/run_tests.py runs suites in parallel, is not an in-repo package.
+    The walk prunes those directories before entering them: a filter applied after rglob still visits every file in
+    tmp/ and .git, which on a busy disk took this suite past run_tests.py's 15-minute timeout."""
     skip_parts = {".claude", "build", "dist", "node_modules", ".git", ".tox", ".venv", "tmp"}
     out = []
-    for pp in ml_root.rglob("pyproject.toml"):
-        rel_parts = pp.relative_to(ml_root).parts
-        if any(part in skip_parts or part.endswith(".egg-info") for part in rel_parts):
-            continue
-        if _has_project_table(pp):
-            out.append(pp)
+    for dirpath, dirnames, filenames in os.walk(ml_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip_parts and not d.endswith(".egg-info"))
+        if "pyproject.toml" in filenames:
+            pp = Path(dirpath) / "pyproject.toml"
+            if _has_project_table(pp):
+                out.append(pp)
     return out
 
 
