@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phase O1)
+Status:      permanent utility (phases O1 and O6)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§4);
              util/local_llm/triage.py (the hard exclusions imported here); conf/orchestrator/triage.yaml;
              tests/test_orchestrator.py
@@ -29,8 +29,10 @@ How a tier is chosen (§4.2)
 In order: a T4 category, difficulty 3 or creativity 3 is T4; criticality 3, or difficulty 2 with complexity 3, is
 T3; then T0, T1 and T2 by the thresholds in triage.yaml, T0 and T1 only with a mechanical check (T1 also caps
 complexity, so concurrency work never reaches a local model by low criticality alone). A local tier runs
-live only for a certified (tier, category) pair in tiers.yaml; otherwise the task runs on tiers.yaml's
-shadow_route and the local tier attempts it in shadow (§6.3).
+live only for a certified (tier, category) pair in tiers.yaml, on the model the certification names, and only
+until that model fails decertify_failures_in_last_10 of its last 10 live attempts in the category (phase O6);
+otherwise the task runs on tiers.yaml's shadow_route and the local tier attempts it in shadow (§6.3). A live
+attempt that fails escalates its task to the shadow_route's tier (§4.5, escalate()).
 """
 
 from __future__ import annotations
@@ -225,21 +227,48 @@ def choose_effort(tier: str, scores: dict, cfg: dict) -> tuple[str | None, str |
     return got, f"highest score {top} -> {want}, clamped to {tier}'s {got}"
 
 
-def triage(task: dict, cfg: dict) -> dict:
-    """Triage one task: {"tier", "route_tier", "shadow_tier", "mode", "model", "effort", "scores", "reasons", ...}."""
+def certification(cfg: dict, tier: str, category: str | None) -> dict | None:
+    """tiers.yaml's certification that covers a task of `category` triaged to local `tier`: {tier, category, model,
+    since}, or None. One at `tier` or a local tier above it covers it, the lowest first: a model trusted with
+    a category's T1 tasks is trusted with its easier T0 ones, and runs them as it ran its evidence, at its own tier."""
+    covering = [c for c in cfg["tiers"]["certified"] if c["category"] == category and TIERS.index(c["tier"]) >= TIERS.index(tier)]
+    return min(covering, key=lambda c: TIERS.index(c["tier"]), default=None)
+
+
+def decertified(record: list[bool], cfg: dict) -> str | None:
+    """Why a certification is lost, or None: `record` is the model's live verdicts in the category since the
+    certification, newest first, and failing gates.yaml's decertify_failures_in_last_10 of the last 10 loses it
+    (§6.3). A lost certification stays lost: its model makes no more live attempts, so only the Overtoad's new
+    certification, with a later `since`, starts a new record."""
+    limit = cfg["gates"]["certification"]["decertify_failures_in_last_10"]
+    last = record[:10]
+    fails = last.count(False)
+    return f"failed {fails} of its last {len(last)} live attempts, at or over gates.yaml's limit of {limit}" if fails >= limit else None
+
+
+def triage(task: dict, cfg: dict, live_record=None) -> dict:
+    """Triage one task: {"tier", "route_tier", "shadow_tier", "mode", "model", "effort", "scores", "reasons", ...}.
+    `live_record(model, category, since)` returns a certified model's live verdicts, newest first (db.live_record);
+    without it a certification counts as having no live attempts yet."""
     scores, reasons, excluded, ambiguous = score(task, cfg)
     mechanical = bool((task.get("check") or "").strip())
     category = task.get("category")
     tier, why = choose_tier(scores, mechanical, category, cfg)
     tiers = cfg["tiers"]
     route, shadow, mode = tier, None, "live"
+    model = tiers["tiers"][tier]["model"]
     tier_reasons = [why]
     if tiers["tiers"][tier]["executor"] == "local":
-        if {"tier": tier, "category": category} in tiers["certified"]:
-            tier_reasons.append(f"{tier} is certified for category {category}")
+        cert = certification(cfg, tier, category)
+        lost = cert and decertified(live_record(cert["model"], category, cert["since"]) if live_record else [], cfg)
+        if cert and not lost:
+            route, model = cert["tier"], cert["model"]
+            tier_reasons.append(f"{route} is certified for category {category} with {model} since {cert['since']}" + (f", which covers {tier}" if route != tier else ""))
         else:
             route, shadow, mode = tiers["shadow_route"], tier, "shadow"
-            tier_reasons.append(f"{tier} is not certified for category {category or '(none)'}: {route} does the work, {tier} attempts it in shadow")
+            model = tiers["tiers"][route]["model"]
+            status = f"de-certified for category {category}: {cert['model']} {lost}" if lost else f"not certified for category {category or '(none)'}"
+            tier_reasons.append(f"{tier} is {status}: {route} does the work, {tier} attempts it in shadow")
     effort, effort_why = choose_effort(route, scores, cfg)
     if effort_why:
         tier_reasons.append(effort_why)
@@ -249,7 +278,7 @@ def triage(task: dict, cfg: dict) -> dict:
         "route_tier": route,
         "shadow_tier": shadow,
         "mode": mode,
-        "model": tiers["tiers"][route]["model"],
+        "model": model,
         "effort": effort,
         "scores": scores,
         "total": sum(scores.values()),
@@ -258,6 +287,15 @@ def triage(task: dict, cfg: dict) -> dict:
         "difficulty_ambiguous": ambiguous,
         "config_hash": cfg["hash"],
     }
+
+
+def escalate(result: dict, cfg: dict, why: str) -> dict:
+    """A live task's triage after its local attempt failed: the same scores, routed one tier up to tiers.yaml's
+    shadow_route, the cloud tier that does the work while a local tier cannot (§4.5)."""
+    route = cfg["tiers"]["shadow_route"]
+    effort, effort_why = choose_effort(route, result["scores"], cfg)
+    reasons = {**result["reasons"], "tier": [*result["reasons"]["tier"], f"escalated to {route}: {why}", *([effort_why] if effort_why else [])]}
+    return {**result, "route_tier": route, "shadow_tier": None, "mode": "escalated", "model": cfg["tiers"]["tiers"][route]["model"], "effort": effort, "reasons": reasons, "config_hash": cfg["hash"]}
 
 
 def triage_arc(arc: dict, cfg: dict) -> dict:

@@ -1,0 +1,27 @@
+DIALOG FORM -- L5V-Q16 (lane L5QZ, session 14, 2026-12-24 UTC; checked by lane L5Q16C, findings.txt beside this file).
+The question and four option labels the Overtoad sees, recommended first; options in candidate order A, B, C, D (option
+1 = candidate A). Full texts and evidence: QUESTIONS_L5V_Q16_checked.txt beside this file (the candidate files it names
+are the record). No value of record; no real-run number.
+
+Header: q near zero
+
+Question: q is checked by comparing its two computed values relative to q itself. When the best standard model's loss
+sits close to the noise floor, q is near zero, and a tiny loss difference that every other check accepts fails q's
+check. That showed in one synthetic test, with no error in either path; how many real units it affects is unknown
+until a rerun.
+How should q be checked? (Post hoc: decided after the real values run; no real value was read.)
+
+Options:
+1. Check q by its parts (Recommended)
+   q passes when its parts pass their own checks (same best model, its loss, the training-average loss, the same noise
+   floor, and the same formula result). No new tolerance number, but existing ones gain new checks after the real run;
+   q's own gap is recorded.
+2. Parts, and the same sign
+   As option 1, but the two values of q must also agree in sign, since the sign decides whether a "no effect" verdict
+   is reachable.
+3. Add a fixed floor
+   Keep q's check, and also pass two values within a fixed gap set at q's own scale. A tolerance number added after
+   the real run.
+4. Rule as written, stay null
+   No change; a unit near zero that fails stays null, its margin withheld until explained. How many fail is unknown
+   until a rerun.

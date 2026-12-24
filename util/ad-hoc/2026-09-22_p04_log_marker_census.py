@@ -92,8 +92,11 @@ EXCLUDED_FILES: dict[str, str] = {
     "tests/test_experiment_stack_script.py": "tests experiment_stack.bash's own text; names the log only in a comment",
     "util/experiments/run_suite.py": "names the log in docstrings/error text only; its patterns read its own banner, pyproject.toml and override keys",
     "util/ad-hoc/2026-09-22_p01_logging_corpus_run.bash": "P0.1 corpus launcher: counts .prof files, reads no record",
+    "util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py": "fixture generator, not a consumer of cascor's records",
     "util/ad-hoc/2026-09-22_p04_log_marker_census.py": "this tool",
     "util/ad-hoc/2026-09-22_p04_log_shape_survey.py": "P0.4 shape survey: classifies envelopes, anchors on no marker",
+    "util/ad-hoc/2026-09-22_p04_harness_mutation_check.py": "mutates cascor's source and greps the harness's pytest output for FAILED; reads no cascor log record",
+    "util/ad-hoc/2026-09-23_logconfig_custom_level_binding_repro.py": "reproduces cascor#679; reads no cascor log file",
 }
 
 # Anchors that are extracted but are NOT a cascor-record anchor, or whose text is not cascor's.
