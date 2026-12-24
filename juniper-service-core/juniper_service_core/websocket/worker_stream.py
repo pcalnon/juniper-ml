@@ -125,6 +125,19 @@ def _error_frame(error: str, details: str | None = None) -> dict[str, Any]:
     return frame
 
 
+async def _receive(websocket: WebSocket) -> dict[str, Any]:
+    """``websocket.receive()``, raising :class:`WebSocketDisconnect` on the peer's disconnect message.
+
+    Starlette's ``receive()`` returns the ``websocket.disconnect`` message rather than raising, and the next call
+    raises ``RuntimeError``. Without this check every worker disconnect reached the session's ``except Exception``
+    and was logged as an unexpected error (juniper-ml#3072).
+    """
+    message = await websocket.receive()
+    if message.get("type") == "websocket.disconnect":
+        raise WebSocketDisconnect(message.get("code", 1000), message.get("reason"))
+    return message
+
+
 def _heartbeat_ack(worker_id: str) -> dict[str, Any]:
     """Build a heartbeat acknowledgement frame."""
     return {"type": MSG_HEARTBEAT, "worker_id": worker_id, "timestamp": time.time()}
@@ -303,7 +316,7 @@ async def _message_loop(websocket: WebSocket, worker_id: str, registry: WorkerRe
     await _try_dispatch_task(websocket, worker_id, coordinator)
 
     while True:
-        message = await websocket.receive()
+        message = await _receive(websocket)
 
         if "text" in message:
             raw = message["text"]
@@ -387,7 +400,7 @@ async def _handle_task_result(websocket: WebSocket, worker_id: str, msg: dict[st
 
     # Receive one binary frame per attachment, in protocol-declared order.
     for name in attachment_names:
-        frame_msg = await websocket.receive()
+        frame_msg = await _receive(websocket)
         if "bytes" not in frame_msg:
             logger.error("Expected binary frame for %s, got text from worker %s", name, worker_id)
             await websocket.send_json(_error_frame(f"Expected binary frame for: {name}"))

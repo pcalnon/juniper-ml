@@ -158,6 +158,62 @@ class PackTests(unittest.TestCase):
         self.assertLessEqual(tight["tokens"], 4000)
         self.assertNotIn(WIDE, tight["text"])
 
+    def test_a_call_the_task_names_is_excerpted_beside_an_identifier(self):
+        """A task that says "add a curate() call" gets the file's curate( lines, though it also names a path.
+
+        Kills: a call name left a prose word, so no line naming only it is a hit while a path is in play (§9.6:
+        the census's curate() lines never reached attempts 45 to 49).
+        """
+        lines = [f"zzzz filler {i}" for i in range(context_pack.EXCERPT_HEAD)]
+        lines += [f"xxxx filler {i}" for i in range(40)] + ['curate("util/old_tool.bash", "LIVE", "OTHER", "a verdict string")']
+        lines += [f"xxxx filler {i}" for i in range(400)]
+        (self.checkout / "census.py").write_text("\n".join(lines) + "\n")
+        self.task = {"title": "Classify a pattern", "description": "Add a curate() call for util/new_drive.py after the existing ones.", "files": ["census.py"], "check": "true"}
+        self.assertIn('curate("util/old_tool.bash"', self.build(budget=6000)["text"])
+
+    def test_a_quoted_phrase_the_task_names_is_excerpted(self):
+        """A task that quotes the sentence to change gets that sentence's line, over lines sharing more prose words.
+
+        Kills: a quoted phrase left as prose words, so the window goes to the line sharing most words (attempt 39).
+        """
+        lines = [f"zzzz filler {i}" for i in range(context_pack.EXCERPT_HEAD)]
+        for i in range(80):  # more windows sharing prose words than the budget holds
+            lines += [f"xxxx filler {i}.{j}" for j in range(14)] + [f"Every merge recorded in the Authored list, every repository fact probed ({i})."]
+        lines += [f"xxxx filler {i}" for i in range(14)] + ["through the API. Later moves are not reflected. The Pi probe and"]
+        (self.checkout / "handoff.md").write_text("\n".join(lines) + "\n")
+        self.task = {"title": "Qualify a sentence", "description": 'The sentence "Later moves are not reflected." must say every merge recorded in the Authored list is the exception for every repository fact probed.', "files": ["handoff.md"], "check": "true"}
+        pack = self.build(budget=4000)
+        self.assertIn("Later moves are not reflected. The Pi probe", pack["text"])
+
+    def test_a_quoted_list_line_is_excerpted_over_lines_naming_the_files_directories(self):
+        """Row 17 task 1's shape: two quoted list lines, and a path whose directory words fill the file.
+
+        Kills: quotes paired across phrases ('" is stale: ... read "'), so the line to change is no key; the words of
+        the file's directories kept as keys, so the many lines naming them tie with it and come first (attempt 37).
+        """
+        lines = [f"zzzz filler {i}" for i in range(context_pack.EXCERPT_HEAD)]
+        for _ in range(400):  # more one-line windows than the budget holds, each sharing the task's prose words
+            lines += ["xxxx filler", "xxxx filler"] + ["handoff_automated handoff_2026 juniper cascor open stale"]
+        # Longer than a decoy, so the budget a decoy no longer fits in cannot hold it either.
+        lines += [f"xxxx filler {i}" for i in range(14)] + ["  - juniper-cascor#673: open. (docs; auto-merge is armed, so an update-branch merges it)"]
+        rel = "prompts/thread-handoff_automated/HANDOFF_2026-09/HANDOFF_2026-09-11_banner.md"
+        (self.checkout / rel).parent.mkdir(parents=True)
+        (self.checkout / rel).write_text("\n".join(lines) + "\n")
+        self.task = {"title": "Record a merge", "description": f'In {rel}, the line "  - juniper-cascor#673: open." is stale. Make it read "  - juniper-cascor#673: merged, `e7c24896`." Change nothing else.', "files": [rel], "check": "true"}
+        self.assertIn(f"{len(lines)}:   - juniper-cascor#673: open. (docs", self.build(budget=4000)["text"])  # the excerpt's line, not the task's quote
+
+    def test_a_phrase_no_line_holds_falls_back_to_prose_matches(self):
+        """A quoted phrase a line wrap splits matches no line; the lines sharing prose words are shown instead.
+
+        Kills: the phrase making the excerpt identifier-only, so only the file's head is shown.
+        """
+        lines = [f"zzzz filler {i}" for i in range(context_pack.EXCERPT_HEAD)]
+        lines += [f"xxxx filler {i}" for i in range(40)] + ["The probes are re-run at", "a later revision, said the banner."]
+        lines += [f"xxxx filler {i}" for i in range(400)]
+        (self.checkout / "handoff.md").write_text("\n".join(lines) + "\n")
+        self.task = {"title": "Reword the banner", "description": 'Change "re-run at a later revision" in the banner.', "files": ["handoff.md"], "check": "true"}
+        self.assertIn("a later revision, said the banner.", self.build(budget=4000)["text"])
+
     def test_conventions_are_included_when_present_and_optional(self):
         """The Conventions section goes into the pack when present, and the pack builds without it.
 

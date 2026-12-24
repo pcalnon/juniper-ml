@@ -1,0 +1,11 @@
+| Model | Shape | Attempts | Passed every gate | Lead approves | Malformed | Failed a gate | Malformed rounds | Model s per attempt |
+|---|---|---|---|---|---|---|---|---|
+| qwen2.5-coder:7b | dict-entry | 10 | 9 | 9 | 1 | 0 | 2 | 25 |
+| qwen2.5-coder:7b | call-insert | 10 | 4 | 4 | 3 | 3 | 7 | 35 |
+| qwen2.5-coder:7b | line-edit | 12 | 4 | 4 | 7 | 1 | 12 | 27 |
+| qwen2.5-coder:7b | wrapped-edit | 10 | 3 | 3 | 7 | 0 | 12 | 34 |
+| qwen3:8b | dict-entry | 10 | 10 | 10 | 0 | 0 | 3 | 92 |
+| qwen3:8b | call-insert | 10 | 3 | 2 | 5 | 2 | 13 | 189 |
+| qwen3:8b | line-edit | 12 | 6 | 6 | 5 | 1 | 10 | 129 |
+| qwen3:8b | wrapped-edit | 10 | 2 | 1 | 6 | 2 | 12 | 180 |
+84 attempts: failed 9, malformed 34, passed 41
