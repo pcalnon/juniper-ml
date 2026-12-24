@@ -7,6 +7,7 @@ Author: Paul Calnon (authored via Amp)
 Created: 2026-12-21
 Status: permanent utility
 Related: .github/dependabot.yml (exclude-paths); .github/workflows/ci.yml (pre-commit job step);
+         .pre-commit-config.yaml (lockfile-snapshots hook);
          tests/test_lockfile_snapshot_check.py; docs/REFERENCE.md § Lockfile Update
 
 Why this exists
@@ -81,7 +82,7 @@ def history_is_truncated(root: Path) -> bool:
 
 def added_blobs(root: Path) -> dict[str, str]:
     """Map each snapshot ever added on HEAD's history to the blob sha it was first added with."""
-    out = _git(root, "log", "--no-renames", "--diff-filter=A", "--format=%x00%H", "--name-only", "HEAD", "--", *SNAPSHOT_PATHSPECS)
+    out = _git(root, "log", "--no-show-signature", "--no-renames", "--diff-filter=A", "--format=%x00%H", "--name-only", "HEAD", "--", *SNAPSHOT_PATHSPECS)
     first_add: dict[str, str] = {}
     commit = ""
     for line in out.splitlines():
