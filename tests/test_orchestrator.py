@@ -194,7 +194,7 @@ class RouteTests(unittest.TestCase):
         r = tri.triage({**self.TASK, "files": ["notes/a.md", "notes/b.md"]}, CFG)
         self.assertEqual((r["tier"], r["shadow_tier"], r["effort"]), ("T1", "T1", "high"))  # size 2: not T0, and T2 works at high
 
-    def test_a_certified_pair_runs_live_on_its_model_and_only_for_its_category(self):
+    def test_a_certified_pair_runs_live_and_only_for_its_category(self):
         cfg = copy.deepcopy(CFG)
         cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs", "model": "m7", "since": "2026-12-23"}]
         r = tri.triage(self.TASK, cfg)
