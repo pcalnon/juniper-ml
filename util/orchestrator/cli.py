@@ -5,7 +5,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O1 to O4)
+Status:      permanent utility (phases O1 to O4, O6)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§7.2, §7.4, §7.5, §9);
              conf/orchestrator/; tests/test_orchestrator.py
 
@@ -25,7 +25,7 @@ Usage:
   python3 util/orchestrator/cli.py decision set ID granted|refused   (the operator's; `add` records only waiting)
   python3 util/orchestrator/cli.py session set SESSION handed-off|closed
   python3 util/orchestrator/cli.py session external ARC --cwd DIR --name TEXT
-  python3 util/orchestrator/cli.py queue add ARC SEQ --kind attempt|probe [--model M ...] [--base REV]
+  python3 util/orchestrator/cli.py queue add ARC SEQ --kind attempt|probe [--model M ...] [--base REV]   (no --model: a live task's)
   python3 util/orchestrator/cli.py queue list [--state queued|leased|done|failed]
   python3 util/orchestrator/cli.py worker run [--drain] [--name N]
   python3 util/orchestrator/cli.py watchdog [--textfile PATH | --no-textfile] [--worktrees DIR] [--json]
@@ -41,7 +41,10 @@ change); every result keeps its reasons and the config hash it was made under.
 
 `attempt` runs one local model on a task in a sandbox from REV and judges it with gates P3 to P7; `probe` runs
 two or three models in turn and records a difficulty estimate (gates.yaml's probe caps and default models). Both
-refuse a task that triage put under a hard exclusion. Nothing either does is pushed.
+refuse a task that triage put under a hard exclusion. Nothing either does is pushed. A task triaged live to a
+certified model (tiers.yaml's `certified`, phase O6) gets a live attempt from that model: a pass leaves it `review`
+for the lead to land, a failure escalates it to the cloud (local_attempt.py). `status` lists each certification
+with its live record, and a de-certified one says so; `task triage --all` then routes its tasks to the cloud.
 
 `dispatch` starts a cloud session on a task, or on the whole arc as its lead without --seq: a worktree from REV
 (default origin/main), a full handoff that must pass the rubric's mechanical checks, and a headless launch through
@@ -81,6 +84,7 @@ import yaml  # noqa: E402
 
 from orchestrator import cloud_dispatch, config, db, gates, handoff, local_attempt, probe, watchdog, worker  # noqa: E402
 from orchestrator.config import DIMENSIONS  # noqa: E402
+from orchestrator import triage as triage_mod  # noqa: E402
 from orchestrator.triage import triage, triage_arc  # noqa: E402
 
 TASK_KEYS = {"title", "description", "files", "repos", "category", "check", "raises", "after", "gates", "judged_by"}
@@ -223,7 +227,7 @@ def cmd_task_triage(conn, cfg, args) -> int:
     elif not args.all:
         rows = [r for r in rows if r["state"] == "new"]
     for row in rows:
-        result = triage(db.task_input(row), cfg)
+        result = triage(db.task_input(row), cfg, lambda model, category, since: db.live_record(conn, model, category, since))
         db.record_triage(conn, row["id"], result)
         print(f"#{row['seq']} {row['title']}: {describe(result)}")
     print(f"arc {arc['slug']}: {len(rows)} task(s) triaged")
@@ -392,8 +396,11 @@ def cmd_queue(conn, cfg, args) -> int:
     reason = local_attempt.refuse_reason(db.latest_triage(conn, task["id"]))
     if reason:
         raise UsageError(f"refused: {reason}")
+    tri = db.latest_triage(conn, task["id"])
+    if args.kind == "attempt" and not args.model and tri["mode"] == "live":
+        args.model = [tri["model"]]  # a live task's certified model
     if args.kind == "attempt" and len(args.model) != 1:
-        raise UsageError("an attempt names exactly one --model")
+        raise UsageError("an attempt names exactly one --model, or none for a task triaged live")
     if args.kind == "probe" and args.model and not 2 <= len(args.model) <= cfg["gates"]["probe"]["max_models"]:
         raise UsageError(f"a probe names 2 to {cfg['gates']['probe']['max_models']} models, or none for gates.yaml's default")
     try:
@@ -401,7 +408,7 @@ def cmd_queue(conn, cfg, args) -> int:
     except subprocess.CalledProcessError as exc:
         raise UsageError(f"no commit {args.base!r}") from exc
     model = args.model[0] if args.kind == "attempt" else (json.dumps(args.model) if args.model else None)
-    tier = (db.latest_triage(conn, task["id"]) or {}).get("shadow_tier")
+    tier = tri.get("shadow_tier") or (tri["route_tier"] if tri["mode"] == "live" else None)
     job = db.enqueue(conn, task["id"], args.kind, str(local_attempt.sandbox.primary_checkout(REPO)), base, model, tier)
     print(f"job {job}: {args.kind} on task {task['seq']} at {base[:8]} queued")
     return 0
@@ -461,12 +468,21 @@ def services_report(conn) -> dict:
     return {"workers": workers, "queue": queue, "watchdog": last}
 
 
+def certifications(conn, cfg) -> list[dict]:
+    """Each certification in tiers.yaml with its live record since `since`, newest first, and why it is lost, if it is."""
+    out = []
+    for c in cfg["tiers"]["certified"]:
+        record = db.live_record(conn, c["model"], c["category"], c["since"])
+        out.append({**c, "record": record, "lost": triage_mod.decertified(record, cfg)})
+    return out
+
+
 def cmd_status(conn, cfg, args) -> int:
     arcs = [get_arc(conn, args.arc)] if args.arc else conn.execute("SELECT * FROM arcs ORDER BY id").fetchall()
     reports = [arc_report(conn, arc) for arc in arcs]
     services = services_report(conn)
     if args.json:
-        print(json.dumps({"config_hash": cfg["hash"], "services": services, "arcs": reports}, indent=2))
+        print(json.dumps({"config_hash": cfg["hash"], "services": services, "certifications": certifications(conn, cfg), "arcs": reports}, indent=2))
         return 0
     for w in services["workers"]:
         print(f"worker {w['name']} [{w['state']}] pid {w['pid']}, last beat {w['age_seconds']} s ago" + (f": {w['detail']}" if w["detail"] else ""))
@@ -477,6 +493,9 @@ def cmd_status(conn, cfg, args) -> int:
         print(f"watchdog run {last['id']} at {last['created_at']}: {last['alerts']} alert(s)")
         for f in last["findings"]:
             print(f"  {f['severity']} {f['check']}: {f['detail']}")
+    for c in certifications(conn, cfg):
+        lost = f"; DE-CERTIFIED: {c['lost']}" if c["lost"] else ""
+        print(f"certified: {c['tier']} {c['category']} with {c['model']} since {c['since']}: {c['record'].count(True)} of the last {len(c['record'])} live attempt(s) passed{lost}")
     if not reports:
         print("no arcs")
     waiting = [(rep["slug"], d) for rep in reports for d in rep["decisions"] if d["state"] == "waiting"]

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -87,9 +88,13 @@ def validate_tiers(data: dict) -> None:
     _need(isinstance(certified, list), f"{f}: certified", "must be a list")
     for i, entry in enumerate(certified):
         where = f"{f}: certified[{i}]"
-        _need(isinstance(entry, dict) and set(entry) == {"tier", "category"}, where, "must be a mapping with exactly tier and category")
+        _need(isinstance(entry, dict) and set(entry) == {"tier", "category", "model", "since"}, where, "must be a mapping with exactly tier, category, model and since")
         _need(entry["tier"] in TIERS and tiers[entry["tier"]]["executor"] == "local", f"{where}.tier", "must name a local tier")
-        _need(isinstance(entry["category"], str) and entry["category"].strip() != "", f"{where}.category", "must be a non-empty string")
+        for key in ("category", "model"):
+            _need(isinstance(entry[key], str) and entry[key].strip() != "", f"{where}.{key}", "must be a non-empty string")
+        _need(isinstance(entry["since"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["since"]) is not None, f"{where}.since", "must be a quoted YYYY-MM-DD date")
+    pairs = [(e["tier"], e["category"]) for e in certified]
+    _need(len(pairs) == len(set(pairs)), f"{f}: certified", "must certify each (tier, category) at most once")
 
 
 def validate_triage(data: dict, tiers: dict) -> None:

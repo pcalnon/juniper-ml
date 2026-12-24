@@ -4,7 +4,7 @@ Project:     juniper-ml
 Sub-Project: orchestrator
 Author:      Paul Calnon (authored via Amp)
 Created:     2026-12-17
-Status:      permanent utility (phases O2 and O5)
+Status:      permanent utility (phases O2, O5 and O6)
 Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md (§4.5, §5.2, §6.2, §6.3, §9.5);
              util/orchestrator/sandbox.py, context_pack.py, gates.py; tests/test_orchestrator.py
 
@@ -34,6 +34,15 @@ Results (the pack, and per round the raw reply, the feedback sent, the diff and 
 the primary checkout's tmp/orchestrator/attempts/<id>/ (round-<n>/ for each round) and the verdicts into the
 attempts table. The sandbox is removed afterwards unless `keep` is set. A task under a hard exclusion is refused:
 no local model works on it, even in shadow.
+
+Live attempts (phase O6, §6.3): when the task's triage routed it live to a certified model and that model makes the
+attempt, the attempt is of kind 'live'. It still runs in a sandbox, and nothing from it is pushed: a pass leaves
+the task `review`, its diff under the results directory for the lead to land (apply it in a worktree, commit it
+signed, and `report` the task done, which queues the worker's run of its check). A failed or malformed live attempt
+escalates the task to the shadow_route's tier with a new triage (§4.5) and leaves it `escalated`; an error, which
+is not the model's, leaves it as it was. Before a live attempt starts, the certification is read again: a model
+that has failed gates.yaml's decertify_failures_in_last_10 of its last 10 live attempts in the category since its
+certification is refused, and a re-triage routes the task to the cloud.
 """
 
 from __future__ import annotations
@@ -47,6 +56,7 @@ import urllib.request
 from pathlib import Path
 
 from orchestrator import context_pack, db, gates, sandbox
+from orchestrator import triage as triage_mod
 
 OLLAMA = "http://127.0.0.1:11434"
 OUTPUT_TOKENS = 4096
@@ -225,6 +235,16 @@ def memory_dir(primary: Path) -> Path:
     return Path.home() / ".claude" / "projects" / str(primary).replace("/", "-") / "memory"
 
 
+def live_refusal(conn, cfg: dict, task_row, model: str, tri: dict) -> str | None:
+    """Why a live attempt may not start now, or None: the certification its triage relied on is gone, names
+    another model, or has been lost since."""
+    cert = triage_mod.certification(cfg, tri["route_tier"], task_row["category"])
+    if cert is None or cert["model"] != model:
+        return f"{tri['route_tier']} is no longer certified for category {task_row['category']} with {model}: re-triage the task"
+    lost = triage_mod.decertified(db.live_record(conn, model, task_row["category"], cert["since"]), cfg)
+    return f"{model} is de-certified for category {task_row['category']}: it {lost}; re-triage the task" if lost else None
+
+
 def refuse_reason(triage: dict | None) -> str | None:
     if triage is None:
         return "the task has not been triaged"
@@ -233,13 +253,20 @@ def refuse_reason(triage: dict | None) -> str | None:
     return None
 
 
-def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: str = "HEAD", kind: str = "shadow", probe_id: int | None = None, memory_dir: Path | None = None, sandbox_root: Path | None = None, results: Path | None = None, chat=ollama_chat, runner=None, tools: dict | None = None, timeout: float = 900, keep: bool = False, rounds: int | None = None) -> dict:
+def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: str = "HEAD", kind: str | None = None, probe_id: int | None = None, memory_dir: Path | None = None, sandbox_root: Path | None = None, results: Path | None = None, chat=ollama_chat, runner=None, tools: dict | None = None, timeout: float = 900, keep: bool = False, rounds: int | None = None) -> dict:
     """Run one attempt end to end, self-checking for up to `rounds` rounds, and return its recorded result. The
-    result's top-level verdict fields are the last round's; `rounds` lists each round's."""
+    result's top-level verdict fields are the last round's; `rounds` lists each round's. Without `kind`, the
+    attempt is 'live' when the task's triage routed it live to `model`, and 'shadow' otherwise."""
     rounds = rounds or cfg["gates"]["retry"]["max_local_attempts"]
-    reason = refuse_reason(db.latest_triage(conn, task_row["id"]))
+    tri = db.latest_triage(conn, task_row["id"])
+    reason = refuse_reason(tri)
     if reason:
         raise AttemptError(f"refused: {reason}")
+    kind = kind or ("live" if tri["mode"] == "live" and tri["model"] == model else "shadow")
+    if kind == "live":
+        reason = live_refusal(conn, cfg, task_row, model, tri)
+        if reason:
+            raise AttemptError(f"refused: {reason}")
     task = {**db.task_input(task_row), "gates": json.loads(task_row["gates"])}
     gates.check_spec(task["gates"], f"task {task_row['seq']}")
     repo = Path(repo).resolve()
@@ -255,7 +282,7 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
         problems = sandbox.verify(box, root)
         if problems:
             raise AttemptError("refused: not a sandbox: " + "; ".join(problems))
-        tier = (db.latest_triage(conn, task_row["id"]) or {}).get("shadow_tier") or "T1"
+        tier = tri.get("shadow_tier") or (tri["route_tier"] if kind == "live" else "T1")
         budget = cfg["tiers"]["tiers"][tier].get("context_budget_tokens") or cfg["tiers"]["tiers"]["T1"]["context_budget_tokens"]
         repo_name = sandbox.primary_checkout(repo).name
         pack = context_pack.build(task, repo_name, juniper, box, budget, tier, model, memory_dir, out.parent.parent / "packs")
@@ -312,7 +339,12 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
     finally:
         (out / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         db.finish_attempt(conn, attempt_id, state, passed if state in ("passed", "failed") else False, result, str(out))
-        result.update({"attempt_id": attempt_id, "state": state, "passed": passed, "results_dir": str(out), "sandbox": str(box)})
+        result.update({"attempt_id": attempt_id, "kind": kind, "state": state, "passed": passed, "results_dir": str(out), "sandbox": str(box)})
+        if kind == "live" and state == "passed":
+            db.set_task_state(conn, task_row["id"], "review")
+        elif kind == "live" and state in ("failed", "malformed"):
+            db.record_triage(conn, task_row["id"], triage_mod.escalate(tri, cfg, f"live attempt {attempt_id} by {model} was {state}"))
+            db.set_task_state(conn, task_row["id"], "escalated")
         if not keep:
             sandbox.remove(box, root)
 
