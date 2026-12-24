@@ -25,7 +25,7 @@ tasks:
       That script mutates cascor's source and greps the harness's pytest output for FAILED: it reads no cascor log
       record. Change nothing else.
     files: [util/ad-hoc/2026-09-22_p04_log_marker_census.py, util/ad-hoc/2026-09-22_p04_harness_mutation_check.py]
-    category: test-tooling
+    category: dict-entry
     check: >-
       python3 util/ad-hoc/2026-09-22_p04_log_marker_census.py --rev e052ef8 > "$TMPDIR/census.txt"; rc=$?;
       [ "$rc" -le 1 ] && grep -q '^census: by class' "$TMPDIR/census.txt" && grep -q '; 8 excluded by rule;' "$TMPDIR/census.txt"
@@ -44,7 +44,7 @@ tasks:
       dynamic patterns it cannot resolve; it is a fixture generator, not a consumer of cascor's records. Change
       nothing else.
     files: [util/ad-hoc/2026-09-22_p04_log_marker_census.py, util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py]
-    category: test-tooling
+    category: dict-entry
     check: >-
       python3 util/ad-hoc/2026-09-22_p04_log_marker_census.py --rev e052ef8 > "$TMPDIR/census.txt"; rc=$?;
       [ "$rc" -le 1 ] && grep -q '^census: by class' "$TMPDIR/census.txt" && grep -q '; 8 excluded by rule;' "$TMPDIR/census.txt"
@@ -62,7 +62,7 @@ tasks:
       cascor#679 in-process and checks the text of its own captured stderr: it reads no cascor log file. Change
       nothing else.
     files: [util/ad-hoc/2026-09-22_p04_log_marker_census.py, util/ad-hoc/2026-09-23_logconfig_custom_level_binding_repro.py]
-    category: test-tooling
+    category: dict-entry
     check: >-
       python3 util/ad-hoc/2026-09-22_p04_log_marker_census.py --rev e052ef8 > "$TMPDIR/census.txt"; rc=$?;
       [ "$rc" -le 1 ] && grep -q '^census: by class' "$TMPDIR/census.txt" && grep -q '; 8 excluded by rule;' "$TMPDIR/census.txt"
