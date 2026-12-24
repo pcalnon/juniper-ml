@@ -16,6 +16,7 @@ decomposition and check the routing the plan's §8 predicts. Stdlib plus PyYAML;
 import argparse
 import contextlib
 import copy
+import datetime
 import io
 import json
 import os
@@ -195,10 +196,31 @@ class RouteTests(unittest.TestCase):
 
     def test_a_certified_pair_runs_live_and_only_for_its_category(self):
         cfg = copy.deepcopy(CFG)
-        cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs"}]
+        cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs", "model": "m7", "since": "2026-12-23"}]
         r = tri.triage(self.TASK, cfg)
-        self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"], r["effort"]), ("T0", None, "live", None))
+        self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"], r["model"], r["effort"]), ("T0", None, "live", "m7", None))  # not T0's alias
         self.assertEqual(tri.triage({**self.TASK, "category": "unit-tests"}, cfg)["mode"], "shadow")
+        two = {**self.TASK, "files": ["notes/a.md", "notes/b.md"]}  # T1: a T0 certification does not reach up
+        self.assertEqual(tri.triage(two, cfg)["mode"], "shadow")
+        cfg["tiers"]["certified"] = [{"tier": "T1", "category": "docs", "model": "m7", "since": "2026-12-23"}]
+        r = tri.triage(self.TASK, cfg)  # a T1 certification covers the category's T0 tasks, run at T1 as its evidence was
+        self.assertEqual((r["tier"], r["route_tier"], r["mode"], r["model"]), ("T0", "T1", "live", "m7"))
+        self.assertEqual(tri.triage(two, cfg)["mode"], "live")
+
+    def test_three_failures_in_the_last_ten_live_attempts_lose_the_certification(self):
+        cfg = copy.deepcopy(CFG)
+        cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs", "model": "m7", "since": "2026-12-23"}]
+        asked = []
+
+        def record(verdicts):
+            return lambda model, category, since: asked.append((model, category, since)) or verdicts
+
+        kept = tri.triage(self.TASK, cfg, record([True] * 8 + [False] * 2 + [False] * 5))  # the older 5 are outside the window
+        self.assertEqual(kept["mode"], "live")
+        self.assertEqual(asked, [("m7", "docs", "2026-12-23")])
+        lost = tri.triage(self.TASK, cfg, record([False, True, True, False, True, True, True, True, True, False]))
+        self.assertEqual((lost["route_tier"], lost["shadow_tier"], lost["mode"], lost["model"]), ("T2", "T0", "shadow", "opus"))
+        self.assertIn("de-certified for category docs: m7 failed 3 of its last 10 live attempts", " ".join(lost["reasons"]["tier"]))
 
     def test_an_arc_lead_is_never_below_t2_and_t4_decomposes_creative_arcs(self):
         r = tri.triage_arc({"title": "Add a docstring to parse_env", "files": ["util/a.py"], "check": "flake8"}, CFG)
@@ -222,7 +244,10 @@ class ConfigTests(unittest.TestCase):
         cases = [
             ("tiers.yaml", lambda d: d["tiers"]["T1"].update(executor="cloud", efforts=["high"]), "tiers.T1.executor"),
             ("tiers.yaml", lambda d: d.update(shadow_route="T0"), "shadow_route"),
-            ("tiers.yaml", lambda d: d["certified"].append({"tier": "T3", "category": "docs"}), "certified[0].tier"),
+            ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T3", "category": "docs", "model": "m", "since": "2026-12-23"}]), "certified[0].tier"),
+            ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs"}]), "certified[0]"),  # a certification names its model
+            ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs", "model": "m", "since": datetime.date(2026, 12, 23)}]), "certified[0].since"),  # YAML's unquoted date
+            ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs", "model": m, "since": "2026-12-23"} for m in ("m", "n")]), "certified: must certify each"),
             ("triage.yaml", lambda d: d["effort_by_max_score"].update({2: "max", 3: "high"}), "effort_by_max_score"),
             ("triage.yaml", lambda d: d["tiers"]["T0"].update(max_total=6), "tiers.T0.max_total"),
             ("triage.yaml", lambda d: d["tiers"]["T1"].pop("max_complexity"), "tiers.T1"),
@@ -556,6 +581,13 @@ class GateTests(unittest.TestCase):
         self.assertIn("left 1 of the task's 2 file(s) unchanged: mod.py", result["gates"]["scope"]["reason"])
         optional = self.run_gates({**task, "gates": {"optional_files": ["mod.py"]}})
         self.assertEqual((optional["passed"], optional["gates"]["scope"]["status"]), (True, "pass"), optional["gates"])
+        # §9.6's attempt 137: an edit to a file the task only reads passed every gate. It fails scope now, alone.
+        (self.repo / "mod.py").write_text(MODULE + "# a comment the task did not ask for\n")
+        read_only = self.run_gates({**task, "gates": {"optional_files": ["mod.py"]}, "files": ["notes.md", "mod.py"]})
+        self.assertEqual(read_only["gates"]["scope"]["status"], "fail", read_only["gates"])
+        self.assertIn("changed 1 file(s) the task only reads: mod.py", read_only["gates"]["scope"]["reason"])
+        self.assertNotIn("unchanged", read_only["gates"]["scope"]["reason"])
+        (self.repo / "mod.py").write_text(MODULE)
         (self.repo / "docs").mkdir()
         (self.repo / "docs" / "new.md").write_text("# New\n")
         under = self.run_gates({"check": "true", "files": ["notes.md", "docs/"]})
@@ -564,6 +596,27 @@ class GateTests(unittest.TestCase):
         self.assertEqual(absent["gates"]["scope"]["status"], "fail", absent["gates"])
         with self.assertRaisesRegex(ValueError, "gates.optional_files must be a list"):
             gates.check_spec({"optional_files": "mod.py"}, "task")
+
+    def test_scope_with_three_required_files_and_a_read_only_directory(self):
+        """Each required file is judged on its own: two of three changed is a fail naming the third."""
+        task = {"check": "true", "files": ["notes.md", "CHANGES.md", "docs/", "ref/"], "gates": {"optional_files": ["ref/"]}}
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        (self.repo / "CHANGES.md").write_text("# Changes\n")
+        partial = self.run_gates(task)
+        self.assertEqual(partial["gates"]["scope"]["reason"], "the attempt left 1 of the task's 3 file(s) unchanged: docs/; the task needs a change to each")
+        (self.repo / "docs").mkdir()
+        (self.repo / "docs" / "a.md").write_text("# A\n")
+        whole = self.run_gates(task)
+        self.assertEqual((whole["passed"], whole["gates"]["scope"]["status"]), (True, "pass"), whole["gates"])
+        self.assertIn("none of the 1 it only reads", whole["gates"]["scope"]["reason"])
+        (self.repo / "CHANGES.md").unlink()
+        (self.repo / "ref").mkdir()
+        (self.repo / "ref" / "x.md").write_text("# X\n")
+        both = self.run_gates(task)["gates"]["scope"]["reason"]  # a missing file and a read-only edit, both named
+        self.assertIn("unchanged: CHANGES.md", both)
+        self.assertIn("only reads: ref/x.md", both)
+        only_reads = self.run_gates({"check": "true", "files": ["ref/"], "gates": {"optional_files": ["ref/"]}})
+        self.assertEqual(only_reads["gates"]["scope"]["status"], "fail")  # no required file is no exemption
 
     def test_p5_needs_coverage_targets_when_python_changes(self):
         (self.repo / "mod.py").write_text(FIXED)
@@ -923,6 +976,62 @@ class AttemptAndProbeTests(unittest.TestCase):
         rows = db.attempts(self.conn, self.docs["id"])
         self.assertEqual([(r["state"], r["passed"], r["base_sha"]) for r in rows], [("passed", 1, self.base), ("malformed", 0, self.base)])
 
+    def live(self, task) -> dict:
+        """A config that certifies docs at T1 for model "m", with `task` triaged under it (phase O6's live route)."""
+        cfg = copy.deepcopy(CFG)
+        cfg["tiers"]["certified"] = [{"tier": "T1", "category": "docs", "model": "m", "since": "2000-01-01"}]
+        db.record_triage(self.conn, task["id"], tri.triage(db.task_input(task), cfg, lambda *a: db.live_record(self.conn, *a)))
+        return cfg
+
+    def task_state(self, task) -> str:
+        return self.conn.execute("SELECT state FROM tasks WHERE id = ?", (task["id"],)).fetchone()[0]
+
+    def test_a_live_pass_waits_for_the_lead_and_a_live_failure_escalates_to_the_cloud(self):
+        cfg = self.live(self.docs)
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        fake, _ = self.chat({"m": good, "n": good})
+        passed = local_attempt.run(self.conn, cfg, self.docs, "m", chat=fake, **self.kw)
+        self.assertEqual((passed["kind"], passed["state"], self.task_state(self.docs)), ("live", "passed", "review"), passed)
+        self.assertIn("+- new entry", (Path(passed["results_dir"]) / "round-1" / "attempt.diff").read_text())  # the lead lands this
+        self.assertEqual((self.repo / "notes.md").read_text(), "# Notes\n\n- old entry\n")  # nothing reached the repository
+        other = local_attempt.run(self.conn, cfg, self.docs, "n", chat=fake, **self.kw)  # not the certified model: shadow
+        self.assertEqual((other["kind"], self.task_state(self.docs)), ("shadow", "review"))
+
+        task_id = db.add_task(self.conn, self.docs["arc_id"], "Document the other entry", files=["notes.md"], category="docs", check_cmd="grep -q 'new entry' notes.md")
+        task = next(t for t in db.tasks(self.conn, self.docs["arc_id"]) if t["id"] == task_id)
+        self.live(task)
+        wrong = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- still old\n>>>>>>> REPLACE\n"
+        fake, _ = self.chat({"m": wrong})
+        failed = local_attempt.run(self.conn, cfg, task, "m", chat=fake, **self.kw)
+        self.assertEqual((failed["kind"], failed["state"], self.task_state(task)), ("live", "failed", "escalated"))
+        now = db.latest_triage(self.conn, task_id)
+        self.assertEqual((now["route_tier"], now["shadow_tier"], now["mode"], now["model"]), ("T2", None, "escalated", "opus"))
+        self.assertIn(f"escalated to T2: live attempt {failed['attempt_id']} by m was failed", now["reasons"]["tier"])
+        arc = self.conn.execute("SELECT * FROM arcs WHERE id = ?", (task["arc_id"],)).fetchone()
+        self.assertEqual(cloud_dispatch._route(self.conn, cfg, arc, task)[:2], ("T2", "opus"))  # dispatch takes it from here
+        self.assertEqual(db.live_record(self.conn, "m", "docs", "2000-01-01"), [False, True])
+
+    def test_a_de_certified_model_is_refused_live_and_a_retriage_sends_the_task_to_the_cloud(self):
+        cfg = self.live(self.docs)
+
+        def add(state, created):
+            self.conn.execute("INSERT INTO attempts (task_id, kind, model, base_sha, state, passed, created_at) VALUES (?, 'live', 'm', 'sha', ?, ?, ?)", (self.docs["id"], state, int(state == "passed"), created))
+            self.conn.commit()
+
+        def boom(*_a, **_k):
+            raise AssertionError("model called")
+
+        for state, created in (("failed", "2026-12-24T01:00:00Z"), ("error", "2026-12-24T02:00:00Z"), ("malformed", "1999-12-31T23:00:00Z"), ("malformed", "2026-12-24T03:00:00Z")):
+            add(state, created)
+        # The error is not the model's, and the 1999 failure predates the certification: two count.
+        self.assertEqual(db.live_record(self.conn, "m", "docs", "2000-01-01"), [False, False])
+        self.assertEqual(db.live_record(self.conn, "m", "unit-tests", "2000-01-01"), [])
+        add("failed", "2026-12-24T04:00:00Z")
+        with self.assertRaisesRegex(local_attempt.AttemptError, "m is de-certified for category docs: it failed 3 of its last 3 live attempts"):
+            local_attempt.run(self.conn, cfg, self.docs, "m", chat=boom, **self.kw)
+        r = tri.triage(db.task_input(self.docs), cfg, lambda *a: db.live_record(self.conn, *a))
+        self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"]), ("T2", "T1", "shadow"))
+
     def test_a_hard_exclusion_is_refused_before_any_sandbox_or_model(self):
         with self.assertRaisesRegex(local_attempt.AttemptError, "hard exclusion: process signaling"):
             self.attempt("unused", task=self.kill)
@@ -1016,6 +1125,21 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertEqual((result["state"], len(result["rounds"]), result["ollama"]["eval_count"]), ("error", 2, 50), result)
         self.assertEqual(result["rounds"][0]["state"], "malformed")
         self.assertFalse(Path(result["sandbox"]).exists())
+
+    def test_a_task_with_two_required_files_is_told_which_one_it_missed(self):
+        """Round 1 changes one of two required files; scope names the other, and round 2 changes both."""
+        task_id = db.add_task(self.conn, self.docs["arc_id"], "Document the new entry and log it", files=["notes.md", "CHANGES.md", "mod.py"], category="docs", check_cmd="grep -q 'new entry' notes.md")
+        db.set_task_gates(self.conn, task_id, {"optional_files": ["mod.py"]})
+        row = next(t for t in db.tasks(self.conn, self.docs["arc_id"]) if t["id"] == task_id)
+        db.record_triage(self.conn, task_id, tri.triage(db.task_input(row), CFG))
+        notes = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        changes = "FILE: CHANGES.md\n<<<<<<< SEARCH\n=======\n# Changes\n\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt([notes, notes + changes], task=row)
+        self.assertEqual((result["state"], result["passed"], len(calls)), ("passed", True, 2), result)
+        self.assertIn("Files you must change, each of them: notes.md, CHANGES.md\nFiles to read but not change", calls[0][2])
+        self.assertIn("## scope: the attempt left 1 of the task's 2 file(s) unchanged: CHANGES.md", calls[1][2])
+        self.assertEqual([r["gates"]["scope"]["status"] for r in result["rounds"]], ["fail", "pass"])
+        self.assertEqual(result["changed"], ["CHANGES.md", "notes.md"])
 
     def test_a_single_model_is_refused_and_a_skip_is_not_partway(self):
         with self.assertRaisesRegex(probe.ProbeError, "at least two models"):

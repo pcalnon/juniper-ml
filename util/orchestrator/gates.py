@@ -12,10 +12,11 @@ The checkout holds the attempt's change uncommitted on top of the base commit; `
 files count) and judges it. One runner serves shadow attempts, probes and, later, live work, so certification
 evidence and live checks are the same checks (§6.2).
 
-  scope  every one of the task's `files` changed, except its `optional_files`; an entry ending in `/` is a
-         directory, changed when anything under it is. Skipped for a task that names no files. Measured
-         2026-12-22 (the orchestrator plan's §9.5): both gate passes on row 1's task 8 left CHANGELOG.md, one of its
-         two files, untouched, and every other gate passed them
+  scope  every one of the task's `files` changed, and none of its `optional_files`, which the task only reads; an
+         entry ending in `/` is a directory, changed when anything under it is. A task naming no files and no
+         optional files skips it. Measured: both gate passes on row 1's task 8 left CHANGELOG.md, one of its two
+         files, untouched (2026-12-22, the orchestrator plan's §9.5), and qwen3:8b's attempt 137 wrote a comment into
+         a file its task only reads (2026-12-23, §9.6); every other gate passed all three
   P3  the repository's pre-commit hooks on the changed files; a hook that fails or rewrites a file fails it
   P4  the task's mechanical check and its `tests` commands (flake8, mypy and bandit run as P3's hooks)
   P5  `diff-cover` at gates.yaml's floor on the changed Python lines, from coverage of the task's `coverage`
@@ -180,15 +181,25 @@ def verdict(status: str, reason: str, log: str = "") -> dict:
     return {"status": status, "reason": reason, "log": log}
 
 
+def _covers(entry: str, path: str) -> bool:
+    return path == entry or (entry.endswith("/") and path.startswith(entry))
+
+
 def scope(task, spec, files) -> dict:
-    optional = set(spec.get("optional_files", []))
+    optional = list(spec.get("optional_files", []))
     wanted = [f for f in task.get("files") or [] if f not in optional]
-    if not wanted:
-        return verdict("skip", "the task names no file it must change")
-    untouched = [f for f in wanted if not any(c == f or (f.endswith("/") and c.startswith(f)) for c in files)]
+    if not wanted and not optional:
+        return verdict("skip", "the task names no file")
+    untouched = [f for f in wanted if not any(_covers(f, c) for c in files)]
+    edited = [c for c in files if any(_covers(f, c) for f in optional)]
+    problems = []
     if untouched:
-        return verdict("fail", f"the attempt left {len(untouched)} of the task's {len(wanted)} file(s) unchanged: {', '.join(untouched)}; the task needs a change to each")
-    return verdict("pass", f"every one of the task's {len(wanted)} file(s) changed")
+        problems.append(f"the attempt left {len(untouched)} of the task's {len(wanted)} file(s) unchanged: {', '.join(untouched)}; the task needs a change to each")
+    if edited:
+        problems.append(f"the attempt changed {len(edited)} file(s) the task only reads: {', '.join(edited)}; leave each exactly as it is")
+    if problems:
+        return verdict("fail", "; ".join(problems))
+    return verdict("pass", f"every one of the task's {len(wanted)} file(s) changed" + (f", and none of the {len(optional)} it only reads" if optional else ""))
 
 
 def p3(checkout, files, runner, tools, timeout) -> dict:

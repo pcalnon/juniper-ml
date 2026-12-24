@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O6 met its done-when: the first certified category ran live.** Row 22's tasks 1 to 3 were
+  moved to the dict-entry category (`util/ad-hoc/2026-12-24_orch_o6_row22_dict_entry.py`,
+  `conf/orchestrator/decompositions/2026-10-03_logging-arc.yaml`) and run live by qwen2.5-coder:7b. All three passed
+  every gate and the lead's review, and landed as one commit that adds three `EXCLUDED_FILES` entries to
+  `util/ad-hoc/2026-09-22_p04_log_marker_census.py`. The worker's run of each task's check then passed. §9.8 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` (0.12.0) reports it.
+
+- **Orchestrator: the `scope` gate fails an edit to a file the task only reads.** A file in a task's
+  `gates.optional_files` is now read-only: `util/orchestrator/gates.py` fails an attempt that changes it, naming it,
+  as well as one that leaves a required file unchanged, and a local model's prompt (`local_attempt.user_message`)
+  lists such files as ones to read but not change. qwen3:8b's attempt 137 wrote a comment into a read-only file and
+  passed every gate (the orchestrator plan's §9.6). Tests: `tests/test_orchestrator.py`, with a task of three
+  required files and a self-checking attempt told which of its two files it missed; seven more mutants in
+  `util/ad-hoc/2026-12-22_orch_o5_self_check_mutants.py`.
+
+- **Orchestrator phase O6: qwen2.5-coder:7b is certified for dict-entry edits, and certified tasks run live.** On the
+  Overtoad's go, `conf/orchestrator/tiers.yaml` certifies `{tier: T1, category: dict-entry}` for qwen2.5-coder:7b
+  since 2026-12-23. A certification now names its model and start date, because T1's alias is gpt-oss:20b: triage
+  routes a matching task live to that model, and a T1 certification covers the category's T0 tasks too. A live
+  attempt still runs in a sandbox and pushes nothing. A pass leaves its task `review`, with its diff for the lead to
+  land; a failure escalates the task to T2 with a new triage. A model that fails 3 of its last 10 live attempts in the
+  category since its certification loses it: the next live attempt is refused, a re-triage sends the task to the
+  cloud, and `juniper-orch status` lists each certification with its live record (`util/orchestrator/triage.py`,
+  `local_attempt.py`, `db.py`, `cli.py`, `config.py`).
+
 - **Orchestrator phase O5, shadow round 2: categories by edit shape.** On the Overtoad's no-go for round 1's four
   pairs, `util/ad-hoc/2026-12-23_orch_o5_round2_build.py` writes
   `conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml`: 27 tasks in four shapes (dict-entry,
