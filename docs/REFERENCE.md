@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.138
+**Version:** 0.6.139
 **Status:** Active
-**Last Updated:** 2026-12-23
+**Last Updated:** 2026-12-24
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -10037,7 +10037,7 @@ python3 -m unittest -v tests/test_subpackage_py_typed.py
 | Field                 | Value                                                                    |
 |-----------------------|--------------------------------------------------------------------------|
 | **PyPI Name**         | `juniper-service-core`                                                   |
-| **Current Version**   | `0.8.0`                                                                  |
+| **Current Version**   | `0.8.1`                                                                  |
 | **Python**            | `>=3.12`                                                                 |
 | **Importable Module** | `juniper_service_core`                                                   |
 | **Meta pin**          | `juniper-service-core>=0.7.2,<0.9.0` under `[tools]` / `[all]`            |
