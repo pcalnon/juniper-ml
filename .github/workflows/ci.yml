@@ -1874,7 +1874,8 @@ jobs:
           # criticality 3 from a sample while near misses stay low; an invalid conf/orchestrator/ file or a newer
           # database schema exits 2; row 1's handoff and committed decomposition route as the plan's §8 predicts.
           # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
-          # blocks (all or none, in scope, a block missing its end is malformed), sandboxes (a shared clone whose
+          # blocks (all or none, in scope, a block missing its end is malformed; a SEARCH the file lacks applies
+          # only as a unique fragment or wrapped Markdown sentence), sandboxes (a shared clone whose
           # push URL alone is DISABLED; a real URL, or DISABLED plus another URL, is rejected), the context pack
           # (hazards verbatim within budget), a local attempt and the probe with a scripted model. A passing
           # command does not carry a failing one (P4, P7). P5 does not call diff-cover when the coverage xml step
