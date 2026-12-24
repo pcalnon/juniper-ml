@@ -121,9 +121,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `juniper-data[api]>=0.18.1` (was `>=0.17.1`), and `[recurrence]` floors `juniper-recurrence>=0.9.2,<0.10.0` (was
   `>=0.9.0`). juniper-cascor 0.15.0 and later require `juniper-service-core>=0.8.0,<0.9.0`, and these three are the
   first releases of their packages that admit it. A fresh `juniper-ml[all]` 0.11.7 resolves juniper-cascor 0.14.0 and
-  service-core 0.7.2 without an error, because its `[tools]` caps service-core `<0.8.0`. With this release's pins, a
-  new `[servers]` or `[all]` install resolves juniper-cascor 0.15.1 and service-core 0.8.1 on Python 3.12, 3.13 and
-  3.14 (2026-12-24). In an existing environment, `pip install -U` moves the three floored packages and keeps an
+  service-core 0.7.2 without an error, because its `[tools]` caps service-core `<0.8.0`; a fresh `[servers]` 0.11.7
+  has reached 0.15.1 since the three were published on 2026-12-24. With this release's pins, a new `[servers]` or
+  `[all]` install resolves juniper-cascor 0.15.1 and service-core 0.8.1 on Python 3.12, 3.13 and 3.14 (2026-12-24).
+  In an existing environment, `pip install -U` moves the three floored packages and keeps an
   installed juniper-cascor 0.14.0 and service-core 0.7.2, which the pins still allow; add
   `--upgrade-strategy eager` to move them too (juniper-canopy#875, juniper-data#577, juniper-recurrence#279).
 - **`python3 util/run_tests.py` runs the observability lane in its own venv,

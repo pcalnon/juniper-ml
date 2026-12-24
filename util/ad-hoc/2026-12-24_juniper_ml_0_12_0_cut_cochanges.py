@@ -102,9 +102,10 @@ _EDITS: dict[str, list[tuple[str, str]]] = {
             f"  `juniper-data[api]>=0.18.1` (was `>=0.17.1`), and `[recurrence]` floors `{_REC_NEW}` (was\n"
             "  `>=0.9.0`). juniper-cascor 0.15.0 and later require `juniper-service-core>=0.8.0,<0.9.0`, and these three are the\n"
             "  first releases of their packages that admit it. A fresh `juniper-ml[all]` 0.11.7 resolves juniper-cascor 0.14.0 and\n"
-            "  service-core 0.7.2 without an error, because its `[tools]` caps service-core `<0.8.0`. With this release's pins, a\n"
-            "  new `[servers]` or `[all]` install resolves juniper-cascor 0.15.1 and service-core 0.8.1 on Python 3.12, 3.13 and\n"
-            "  3.14 (2026-12-24). In an existing environment, `pip install -U` moves the three floored packages and keeps an\n"
+            "  service-core 0.7.2 without an error, because its `[tools]` caps service-core `<0.8.0`; a fresh `[servers]` 0.11.7\n"
+            "  has reached 0.15.1 since the three were published on 2026-12-24. With this release's pins, a new `[servers]` or\n"
+            "  `[all]` install resolves juniper-cascor 0.15.1 and service-core 0.8.1 on Python 3.12, 3.13 and 3.14 (2026-12-24).\n"
+            "  In an existing environment, `pip install -U` moves the three floored packages and keeps an\n"
             "  installed juniper-cascor 0.14.0 and service-core 0.7.2, which the pins still allow; add\n"
             "  `--upgrade-strategy eager` to move them too (juniper-canopy#875, juniper-data#577, juniper-recurrence#279).\n"
             "- **`python3 util/run_tests.py` runs the observability lane in its own venv,\n",
