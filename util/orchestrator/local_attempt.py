@@ -83,7 +83,10 @@ FILE: notes/x.md
 def user_message(task: dict) -> str:
     """The instructions, then the task again: a small model follows what it read last, which would otherwise be
     the excerpts it then copies back."""
-    return f"{INSTRUCTIONS}\n# Your task\n\n{task.get('title', '')}: {task.get('description') or ''}\nFiles you may change: {', '.join(task.get('files') or [])}\n\nReply now with edit blocks only.\n"
+    read_only = list((task.get("gates") or {}).get("optional_files", []))
+    change = [f for f in task.get("files") or [] if f not in read_only]
+    reads = f"\nFiles to read but not change (the scope check fails any edit to them): {', '.join(read_only)}" if read_only else ""
+    return f"{INSTRUCTIONS}\n# Your task\n\n{task.get('title', '')}: {task.get('description') or ''}\nFiles you must change, each of them: {', '.join(change)}{reads}\n\nReply now with edit blocks only.\n"
 
 BLOCK = re.compile(r"^FILE:\s*(?P<file>\S+)\s*\n<<<<<<< SEARCH\n(?P<search>.*?)^=======\n(?P<replace>.*?)^>>>>>>> REPLACE\s*$", re.S | re.M)
 NUMBERED = re.compile(r"^\d+: ?")
