@@ -1,0 +1,23 @@
+DIALOG FORM -- L5V-Q15 (lane L5Q15C, session 14, 2026-12-23 UTC). The question and four option labels the Overtoad
+sees, recommended first. Full texts and evidence: QUESTIONS_L5V_Q15_checked_v2.txt (the candidate files there are the
+record). No value, difference or tolerance number.
+
+Header: q's noise floor
+
+Question: q is computed twice, and each path uses its own noise floor. The two floors agree within their own check,
+but q's formula can magnify that small accepted gap past q's check. That happened once (aapl 2015-2022, look-back 32,
+h 2), with no error in either path. After the noise-floor fix it can also happen in the 125 units that fix moved. Which
+noise floor should the second path use? (Post hoc: decided after that failure was seen; no value was read.)
+
+Options:
+1. Printed floor, both paths (Recommended)
+   Both paths read the printed noise floor; the floor's own gap is checked once, where it is computed. No tolerance
+   changes. On the fixed code, no written q moves beyond the fix itself.
+2. Own floors, explain a failure
+   Each path keeps its own floor; a failure is cleared if both paths agree at the printed floor, as with fits (L5V-Q7).
+3. Widen q's check
+   Each path keeps its own floor, and q's tolerance is widened to carry the floor's gap. A tolerance changed after a
+   real run.
+4. Rule as written, stay null
+   No change; any unit that fails stays null, its U3 margin withheld until explained. How many fail is unknown until a
+   rerun.
