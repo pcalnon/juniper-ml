@@ -93,5 +93,6 @@
       "specHash": "c375b14752694bbaedc2abbe85a5ad2f016afe718fd0e77faeb8c60773908f9a",
       "allow": true
     }
-  ]
+  ],
+  "amp.terminal.vimMode": true
 }
