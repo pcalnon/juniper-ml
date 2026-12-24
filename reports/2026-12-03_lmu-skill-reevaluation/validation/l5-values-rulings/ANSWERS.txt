@@ -74,3 +74,12 @@ l5/q13_check/QUESTIONS_L5V_Q13_checked.txt with lane L5TS's question_text_fixes.
 L5V-Q13 (Stock signal)
 ANSWER: option 1 = candidate B
 Verbatim: "User selected option 1: Shared mix, daily average removed (Recommended): one random mix for all stocks, applied to each stock's inputs minus that day's average. It stays purely stock-specific, the kind its limits are judged against, but shared-rule models reach only about half of it, so their limits sit somewhat higher."
+
+################ ANSWERS_L5V_dialog8.txt
+L5V-Q15 (dialog 8), session 14, Amp thread T-01a29fb2-c472-7022-9168-b34ce20f2686.
+Question as asked: tmp/reeval/l5/q15_check/QUESTIONS_L5V_Q15_checked_v2.txt (sha256 4184d118600ae94813acab16ce4dc0a3b356a5f07cfb582180a6fbdd28ac95e5); form shown: tmp/reeval/l5/q15_check/DIALOG_FORM.txt (sha256 72bb11c831d45d370edf8d214f717525f970735fa693caf4e09fe73b61a286ed), options listed in candidate order A, D, B, C (option 1 = candidate A, recommended).
+Asked as a thread message (not the dialog tool), listing the four options as in DIALOG_FORM.txt.
+Answer, verbatim: "option A"
+Candidate: A (Printed floor, both paths), the recommended one.
+Recording time (orchestrator, date -u; the thread gives no answer time): 2026-12-24T00:54:06Z
+Record of the ruled text: tmp/reeval/l5/q15_check/settled_fixes_draft_checked.json and settled_fixes_values_spec_checked.json (the settled fix, applied first), then candidate_fixes_checked_v2_A_draft.json and candidate_fixes_checked_v2_A_values_spec.json; their <RULINGS-TIME> takes the recording time above.

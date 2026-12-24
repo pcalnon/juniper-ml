@@ -242,6 +242,16 @@ class _Tier2Fixture:
             """,
         )
         _write_executable(
+            self.stub_bin / "sync",
+            """\
+            #!/usr/bin/env bash
+            # The runner syncs after every archive it writes. The real sync flushes the whole host's page cache, which on a
+            # busy disk takes tens of seconds a call and pushed the full lane's dozen-repository run past TIMEOUT_SECONDS.
+            printf '%s\\n' "$*" >> "${SYNC_LOG:-/dev/null}"
+            exit 0
+            """,
+        )
+        _write_executable(
             self.stub_bin / "uuidgen",
             f"""\
             #!/usr/bin/env bash
