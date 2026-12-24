@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
 ### Added
 
 - **Orchestrator phase O6 met its done-when: the first certified category ran live.** Row 22's tasks 1 to 3 were
