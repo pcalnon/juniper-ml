@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O6: qwen2.5-coder:7b is certified for dict-entry edits, and certified tasks run live.** On the
+  Overtoad's go, `conf/orchestrator/tiers.yaml` certifies `{tier: T1, category: dict-entry}` for qwen2.5-coder:7b
+  since 2026-12-23. A certification now names its model and start date, because T1's alias is gpt-oss:20b: triage
+  routes a matching task live to that model, and a T1 certification covers the category's T0 tasks too. A live
+  attempt still runs in a sandbox and pushes nothing. A pass leaves its task `review`, with its diff for the lead to
+  land; a failure escalates the task to T2 with a new triage. A model that fails 3 of its last 10 live attempts in the
+  category since its certification loses it: the next live attempt is refused, a re-triage sends the task to the
+  cloud, and `juniper-orch status` lists each certification with its live record (`util/orchestrator/triage.py`,
+  `local_attempt.py`, `db.py`, `cli.py`, `config.py`).
+
 - **Orchestrator phase O5, shadow round 2: categories by edit shape.** On the Overtoad's no-go for round 1's four
   pairs, `util/ad-hoc/2026-12-23_orch_o5_round2_build.py` writes
   `conf/orchestrator/decompositions/2026-12-23_o5-shadow-round2.yaml`: 27 tasks in four shapes (dict-entry,
