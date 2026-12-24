@@ -167,8 +167,44 @@ def search_hints(search: str, text: str = "") -> list[str]:
     return hints
 
 
+LOOSE_MIN_CHARS = 20  # a shorter fragment or sentence too easily matches once by chance
+BLOCK_START = re.compile(r"(>\s*)*([-*+]\s|\d+[.)]\s|#|\||```|~~~|$)")  # a Markdown line that is not a paragraph's continuation
+
+
+def loose_match(text: str, search: str, replace: str, rel: str) -> tuple[str, str] | None:
+    """The text after one edit whose SEARCH the file lacks, by a rule accepted only where it matches exactly once:
+
+    - fragment: a one-line SEARCH that is part of a line, replaced in place;
+    - wrapped: in Markdown only, a one-line SEARCH that is a sentence the file wraps over two to five lines (runs of
+      whitespace collapsed); the lines that hold it become one line, which renders the same in a paragraph.
+
+    Both want a one-line REPLACE. Returns (rule, new text) or None. Measured 2026-12-23 on shadow round 2's 26
+    all-malformed attempts (plan §9.7): these two rules rescued 10 that passed every gate and the lead approved, and
+    a whitespace-insensitive rule's one rescue re-nested a bullet, so there is none."""
+    want, new = search.rstrip("\n"), replace.rstrip("\n")
+    if "\n" in want or "\n" in new or len(want.strip()) < LOOSE_MIN_CHARS:
+        return None
+    if text.count(want) == 1:
+        return "fragment", text.replace(want, new, 1)
+    if not rel.endswith(".md"):
+        return None
+    sentence = " ".join(want.split())
+    rows = text.splitlines(keepends=True)
+    flat = [" ".join(row.split()) for row in rows]
+    # the runs of two to five lines that hold the sentence and would not without their first or their last line, and
+    # whose later lines continue the first one's paragraph rather than start a list item, heading, table row or fence
+    found = [(i, k) for k in range(2, 6) for i in range(len(rows) - k + 1) if sentence in " ".join(flat[i : i + k]) and sentence not in " ".join(flat[i : i + k - 1]) and sentence not in " ".join(flat[i + 1 : i + k]) and not any(BLOCK_START.match(f) for f in flat[i + 1 : i + k])]
+    if len(found) != 1:
+        return None
+    i, k = found[0]
+    indent = re.match(r"[ \t>]*", rows[i]).group(0)
+    joined = indent + " ".join(flat[i : i + k]).replace(sentence, " ".join(new.split()), 1) + "\n"
+    return "wrapped", "".join(rows[:i]) + joined + "".join(rows[i + k :])
+
+
 def apply_edits(checkout: Path, edits: list[dict], allowed: list[str]) -> list[str]:
-    """Apply every edit or none; return the files changed. Raise AttemptError naming the first bad block."""
+    """Apply every edit or none; return the files changed. Raise AttemptError naming the first bad block. An edit
+    applied by loose_match() gets its rule as `match`."""
     staged: dict[str, str] = {}
     for i, e in enumerate(edits, 1):
         rel = e["file"]
@@ -186,6 +222,10 @@ def apply_edits(checkout: Path, edits: list[dict], allowed: list[str]) -> list[s
         if current is None:
             raise AttemptError(f"block {i}: {rel} does not exist")
         count = current.count(e["search"])
+        loose = loose_match(current, e["search"], e["replace"], rel) if count == 0 else None
+        if loose is not None:
+            e["match"], staged[rel] = loose
+            continue
         if count != 1:
             hints = search_hints(e["search"], current) if count == 0 else ["add a line before or after it so it matches once; to change each copy, give each its own block"]
             raise AttemptError(f"block {i}: SEARCH text found {count} times in {rel}, want exactly 1" + "".join(f"; {h}" for h in hints))
@@ -309,7 +349,10 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
             step["truncated"] = (reply.get("eval_count") or 0) >= OUTPUT_TOKENS
             step["note"] = next((line[5:].strip() for line in content.splitlines() if line.startswith("NOTE:")), None)
             try:
-                step["applied"] = apply_edits(box, parse_edits(content), task["files"])
+                edits = parse_edits(content)
+                step["applied"] = apply_edits(box, edits, task["files"])
+                if any("match" in e for e in edits):
+                    step["loose_match"] = [e.get("match", "exact") for e in edits]
             except AttemptError as exc:
                 step["malformed"] = str(exc)
                 state, feedback = "malformed", malformed_feedback(str(exc), step["truncated"])

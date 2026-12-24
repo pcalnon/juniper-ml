@@ -1,0 +1,27 @@
+{'attempt': 85, 'task': 3, 'category': 'dict-entry', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1; it is 10 lines lo'}
+{'attempt': 105, 'task': 13, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 108, 'task': 16, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 111, 'task': 19, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 113, 'task': 21, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 114, 'task': 22, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 116, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['wrapped'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 119, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 121, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['wrapped'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 123, 'task': 26, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 124, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 136, 'task': 6, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1'}
+{'attempt': 138, 'task': 8, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1'}
+{'attempt': 139, 'task': 9, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': "still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1; the file's own te"}
+{'attempt': 141, 'task': 5, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1; 2 of its 3 lines '}
+{'attempt': 143, 'task': 8, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': "still malformed: block 1: SEARCH text found 0 times in util/ad-hoc/2026-09-22_p04_log_marker_census.py, want exactly 1; the file's own te"}
+{'attempt': 150, 'task': 16, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 153, 'task': 19, 'category': 'line-edit', 'model': 'qwen3:8b', 'rules': ['fragment'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 154, 'task': 20, 'category': 'line-edit', 'model': 'qwen3:8b', 'rules': ['fragment'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 155, 'task': 21, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 156, 'task': 22, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 158, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['wrapped'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 160, 'task': 26, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['wrapped'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 161, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+{'attempt': 163, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['wrapped'], 'same_as_prototype': True, 'outcome': 'applies: gates pass'}
+{'attempt': 166, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'outcome': 'still malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md, want exactly '}
+26 all-malformed attempts; 10 apply under the loose match; 10 of those pass every gate
