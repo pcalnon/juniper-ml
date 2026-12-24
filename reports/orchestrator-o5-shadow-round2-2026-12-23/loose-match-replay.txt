@@ -1,0 +1,29 @@
+{'attempt': 85, 'task': 3, 'category': 'dict-entry', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 105, 'task': 13, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'outcome': 'rescued: gates pass'}
+{'attempt': 108, 'task': 16, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'outcome': 'rescued: gates pass'}
+{'attempt': 111, 'task': 19, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 113, 'task': 21, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['fragment'], 'outcome': 'rescued: gates pass'}
+{'attempt': 114, 'task': 22, 'category': 'line-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 116, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['unwrapped'], 'outcome': 'rescued: gates pass'}
+{'attempt': 119, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 121, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'rules': ['unwrapped'], 'outcome': 'rescued: gates pass'}
+{'attempt': 123, 'task': 26, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 124, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen2.5-coder:7b', 'outcome': 'unresolved'}
+{'attempt': 136, 'task': 6, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 138, 'task': 8, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 139, 'task': 9, 'category': 'call-insert', 'model': 'qwen3:8b', 'rules': ['whitespace'], 'outcome': "resolved, gates fail: {'scope': 'pass', 'P3': 'fail', 'P4': 'fail', 'P5': 'fail', 'P6': 'skip', 'P7': 'skip'}"}
+{'attempt': 141, 'task': 5, 'category': 'call-insert', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 143, 'task': 8, 'category': 'call-insert', 'model': 'qwen3:8b', 'rules': ['whitespace', 'strict'], 'outcome': "resolved, gates fail: {'scope': 'pass', 'P3': 'fail', 'P4': 'fail', 'P5': 'fail', 'P6': 'skip', 'P7': 'skip'}"}
+{'attempt': 150, 'task': 16, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 153, 'task': 19, 'category': 'line-edit', 'model': 'qwen3:8b', 'rules': ['fragment'], 'outcome': 'rescued: gates pass'}
+{'attempt': 154, 'task': 20, 'category': 'line-edit', 'model': 'qwen3:8b', 'rules': ['fragment'], 'outcome': 'rescued: gates pass'}
+{'attempt': 155, 'task': 21, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 156, 'task': 22, 'category': 'line-edit', 'model': 'qwen3:8b', 'outcome': 'unresolved'}
+{'attempt': 158, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['unwrapped'], 'outcome': 'rescued: gates pass'}
+{'attempt': 160, 'task': 26, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['unwrapped'], 'outcome': 'rescued: gates pass'}
+{'attempt': 161, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['whitespace'], 'outcome': "resolved, gates fail: {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}"}
+{'attempt': 163, 'task': 24, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['unwrapped'], 'outcome': 'rescued: gates pass'}
+{'attempt': 166, 'task': 27, 'category': 'wrapped-edit', 'model': 'qwen3:8b', 'rules': ['whitespace'], 'outcome': 'rescued: gates pass'}
+26 all-malformed attempts; 11 would pass every gate under the looser match
+
+Lead verdicts on the 11 rescued replies: approve 105, 108, 113, 116, 121, 153, 154, 158, 160, 163; rework 166 (re-nests the bullet: ">   -" for "> -").
