@@ -169,6 +169,7 @@ class _Tier2Fixture:
         self.gpg_log = self.root / "gpg.log"
         self.systemctl_log = self.root / "systemctl.log"
         self.notify_log = self.root / "notify-send.log"
+        self.sync_log = self.root / "sync.log"
         self.stub_bin.mkdir()
         self.home.mkdir()
         self.drives.mkdir()
@@ -347,6 +348,7 @@ class _Tier2Fixture:
         env["GPG_LOG"] = str(self.gpg_log)
         env["SYSTEMCTL_LOG"] = str(self.systemctl_log)
         env["NOTIFY_LOG"] = str(self.notify_log)
+        env["SYNC_LOG"] = str(self.sync_log)
         for key, value in overrides.items():
             if value is None:
                 env.pop(key, None)
@@ -716,6 +718,9 @@ class TestSchedulerRunnerAgreement(unittest.TestCase):
                 result = fx.run_installed_scheduler("--source", str(fx.source), "--repos", REPO, env=env)
                 out = _out(result)
                 self.assertEqual(result.returncode, expected_rc, msg=out)
+                # The runner flushes to disk once after building the archive and once after each verified copy.
+                syncs = fx.sync_log.read_text(encoding="utf-8").splitlines() if fx.sync_log.exists() else []
+                self.assertEqual(len(syncs), len(drives), msg=out)
                 status = _parse_status(fx.state_dir / "last-run.status")
                 stamps = sorted(p.name for p in fx.state_dir.glob("last-success.*"))
                 for drive in drives:

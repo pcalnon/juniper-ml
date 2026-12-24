@@ -2422,6 +2422,28 @@ def test_a_checkout_that_is_a_linked_worktree_logs_under_its_primary(ml: Repo) -
     assert rt.primary_checkout(ml.root.parent / "state") == ml.root.parent / "state"
 
 
+def test_a_linked_worktree_runs_a_lane_under_the_primary_checkouts_interpreter(ml: Repo) -> None:
+    """lane_python resolves against the primary checkout, so a worktree uses the per-host venv the primary holds."""
+    needs_git()
+    ml.git("init", "-q", "-b", "main")
+    ml.commit("base")
+    linked = ml.root.parent / "linked"
+    ml.git("worktree", "add", "-q", "--detach", str(linked))
+    venv = ml.root / "tmp" / "pyvenv" / "demo" / "bin"  # only the primary has it, as a gitignored per-host venv would be
+    venv.mkdir(parents=True)
+    for name in ("python", "python3"):
+        (venv / name).symlink_to(sys.executable)
+    assert not (linked / "tmp" / "pyvenv").exists()
+    spec = ml_spec(linked, lane_python={"demo": "tmp/pyvenv/demo/bin/python"})
+    with ml.monkeypatch.context() as patch:
+        patch.setenv("GIT_CEILING_DIRECTORIES", str(ml.root.parent))
+        ml.capsys.readouterr()
+        code = rt.main(spec, ["--checkout", str(linked), "--dry-run", "--color", "never", "demo"])
+        out = ml.capsys.readouterr().out
+    assert code == 0, out
+    assert "(the demo lane)" in out and f"{venv / 'python'} -m pytest" in out, out
+
+
 def test_git_that_cannot_run_is_no_checkout(monkeypatch: pytest.MonkeyPatch, scratch: Path) -> None:
     def refuse(*args, **kwargs):
         raise OSError("no git")
