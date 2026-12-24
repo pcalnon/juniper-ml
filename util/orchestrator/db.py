@@ -339,6 +339,23 @@ def finish_probe(conn, probe_id: int, difficulty: int, result: dict) -> None:
         conn.execute("UPDATE probes SET difficulty = ?, result = ?, finished_at = ? WHERE id = ?", (difficulty, json.dumps(result), now(), probe_id))
 
 
+def live_record(conn, model: str, category: str, since: str, limit: int = 10) -> list[bool]:
+    """A certified model's last `limit` live verdicts in a category, newest first, from attempts started on or after
+    `since` (YYYY-MM-DD). An 'error' attempt (Ollama down, a pack or sandbox fault) is not the model's and does not
+    count; neither does one still running (phase O6, §6.3)."""
+    rows = conn.execute(
+        "SELECT a.passed FROM attempts a JOIN tasks t ON t.id = a.task_id WHERE a.kind = 'live' AND a.model = ? AND t.category = ?"
+        " AND a.state IN ('passed', 'failed', 'malformed') AND a.created_at >= ? ORDER BY a.id DESC LIMIT ?",
+        (model, category, since, limit),
+    ).fetchall()
+    return [bool(r[0]) for r in rows]
+
+
+def set_task_state(conn, task_id: int, state: str) -> None:
+    with conn:
+        conn.execute("UPDATE tasks SET state = ? WHERE id = ?", (state, task_id))
+
+
 def attempts(conn, task_id: int) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM attempts WHERE task_id = ? ORDER BY id", (task_id,)).fetchall()
 

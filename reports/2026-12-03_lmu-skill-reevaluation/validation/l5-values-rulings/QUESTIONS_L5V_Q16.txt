@@ -1,0 +1,161 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q16 as DRAFTED by lane L5QZ (session 14, 2026-12-24, UTC) and CHECKED by lane
+L5Q16C (tmp/reeval/l5/q16_check/findings.txt, findings L5Q16C-1 to L5Q16C-9 applied).
+The point: lane L5VC6B's round-6 new point (tmp/reeval/l5/values_code_rev6b/CHANGES_REV6B.txt item 9, LOG.md step 42,
+DESIGN.md "New point (round 6, for the orchestrator)"). The dialog form: DIALOG_FORM_checked.txt beside this file. Plain text.
+Every number below is a tolerance or a SYNTHETIC number from the values code's synthetic driver suite
+(tmp/reeval/l5/values_code_rev6b/tests/driver_runs/e2e/values.json): no value of record and no real-run value was read.
+
+The draft these texts belong to: tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev7.md (sha256 3c9f07be...) and
+tmp/reeval/s14/VALUES_SPEC_v0_3_rev7.txt (4106235a...). Apply with util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py
+--strict: for A and B, tmp/reeval/l5/q16_check/candidate_fixes_checked_<X>_draft.json and
+candidate_fixes_checked_<X>_values_spec.json; for C, tmp/reeval/l5/q_near_zero/candidate_fixes_C_draft.json and
+candidate_fixes_C_values_spec.json; for D, candidate_fixes_D_draft.json there (no VALUES_SPEC text). Proved on rev7,
+which already carries lane L5N6's fixes (rev7's L5-2.7 and V12): tmp/reeval/l5/q16_check/prove_checked.out, every run
+exit 0, no OVERLAP. Each text carries <RULINGS-TIME>, to be replaced by the recording time.
+
+What binds: v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, 837bb5de...), the plan v0.11
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) where v1.5 does not depart from it,
+and the rulings in reports/2026-12-03_lmu-skill-reevaluation/validation/ (l5-prereg-rulings/, l5-open-points-rulings/,
+l5-values-rulings/, the last with ruling L5V-Q15 recorded in tmp/reeval/s14/ANSWERS_L5V_dialog8.txt and in its
+ANSWERS.txt). Cite as "L5V-Q16 of <RULINGS-TIME>".
+
+POST HOC (PR-0.5, as ruling L5V-Q15 was labeled). Asked AFTER the values run of session 14 on real inputs
+(tmp/reeval/l5/values_run/, exit 3) and after ruling L5V-Q15. What was read before it: (1) everything L5V-Q15's question
+lists as read; (2) the values code's synthetic driver suite on round 6's code: 2425 comparisons, one failing, V11
+aapl_2015-2022_lb32|h1|q under V11_q, on SYNTHETIC data, with its synthetic numbers (below). No real q, NF_h, loss,
+m_U3 or difference was read. How many real units fail by this cause is unknown: the real run's outputs carry no per-fit
+loss sums, so its reach is unmeasured until the GARCH half is rerun on round 6's code (CHANGES_REV6B.txt item 9). One
+real unit is known to be exposed: L5V-Q15's unit at issue (aapl_2015-2022_lb32, h 2) failed q's check through the same
+factor, the stronger baseline's loss close to NF_h (QUESTIONS_L5V_Q15.txt's mechanism), so L5V-Q15's "expected, not
+shown, to pass" under its ruling also depends on this question. No value of it was read.
+
+=====================================================================================================================
+L5V-Q16. How V11's q comparison treats a q near 0 [lane L5VC6B's round-6 new point]
+=====================================================================================================================
+Question: V11_q and V11_m_u3 (tmp/reeval/l5/values_code_rev6b/TOLERANCES.json) are relative tolerances with no absolute
+floor. When the stronger baseline's mean QLIKE lies close to NF_h, q is near 0 and a loss difference that every other
+comparison accepts fails q's. Should q be judged by its parts (A); by its parts with its two values of one sign (B);
+with an absolute floor at q's unit scale (C); or as written, the unit staying null (D)?
+
+Mechanism (synthetic numbers quoted; they are not values of record). Under ruling L5V-Q15 A both paths read one noise
+floor N (NF_h's printed value; in a five-ticker or pooled dataset each path forms its own row-weighted mean of the
+printed values, equal up to summation order when both paths are right), and L_trainmean agrees within
+V11_trainmean_qlike (1e-12 relative), so
+  q_A - q_B = (L_strong,A - L_strong,B) / (L_trainmean - N)   (to that 1e-12),
+and q's relative difference is L_strong's relative difference times |L_strong| / |L_strong - N|, a factor that grows
+without limit as q nears 0. In the synthetic unit (one ticker, five folds; fold 1's baseline fit resolved by L5-1.11's
+same-function check, folds 0, 2, 3 and 4 agreeing and keeping each path's own estimate, as round 6 reads them):
+L_trainmean 2.22588515160196 in both paths; L_garch_per_fit 1.603006338661185 against 1.6030037794964245 (1.6e-6
+relative, passing V11_q); q -0.0023591347671194 against -0.0023632530676970 (4.12e-6 absolute, 1.74e-3 relative,
+failing V11_q's 1e-3); the N implied by each path's own (q, L_garch, L_trainmean) is the same in both paths
+(1.60447233524100, equal to 2e-16), |L_garch| / |L_garch - N| is about 1093, and 1.6e-6 x 1093 = 1.74e-3. The identity
+above reproduces the q difference to 3e-18 absolute (6e-13 relative). Round 5's dataset-wide
+higher-maximum set had given the two paths identical L_garch and hid it. Not an arithmetic fault (CHANGES_REV6B.txt
+item 9: the per-fit sums reproduce each path's written losses within 1e-12 relative in 32 of 32 path-units).
+
+Where q's precision matters (v1.5 PR-2.1, PR-3.1 to PR-3.3; draft L5-2.4 (b), L5-6.5, L5-1.13, and L5-9.3's
+"F_U3 below delta_3 q", also an absolute comparison). q enters every verdict only
+through m_U3 = delta_3 q on theta's own scale: SUPPORTED needs Delta's lower bound above 0 and its point at least m_U3;
+REFUTED needs Delta's 1 - 2 alpha interval inside (-m_U3, +m_U3) (e_U3 = m_U3) and F_U3 below SESOI_U3 = delta_3 q;
+otherwise INCONCLUSIVE or NOT MEASURABLE. Every one is an ABSOLUTE comparison. Near q = 0 the margin is near 0: REFUTED
+needs F_U3, a positive multiple of a bootstrap standard error, below delta_3 |q|, and at q <= 0 it is unreachable
+(an empty interval; F_U3 >= SESOI_U3, so NOT MEASURABLE unless SUPPORTED); SUPPORTED is decided by the lower bound
+alone once m_U3 <= 0. So near 0, q's RELATIVE precision decides nothing; its absolute precision matters only where
+Delta's point lies within the accepted error of m_U3, and its sign decides only whether REFUTED is reachable. A
+relative test asks for an absolute precision that shrinks with |q| and that no verdict reads.
+
+Not settled by a document:
+- TOLERANCES.json fixed V11_q "BEFORE either path runs on real inputs" (2026-12-13T23:55:00Z, revision 4 of
+  2026-12-21T04:14:44Z adding "also compares the two paths' L_garch"). Its header knows the device ("abs guards values
+  near 0") and applies it to V8, V8_effect_r2, V9 and V11_garch_params, not to V11_q or V11_m_u3. That is a lane's
+  statement under VALUES_SPEC V11 ("q within a tolerance the lane states first (proposed ... 1e-3 for the likelihood
+  fits)"); no document says a tolerance takes the precision a value needs, nor that a relative test takes a floor.
+- VALUES_SPEC G2: "compared exactly or within the tolerance stated for it below, the tolerance fixed before either
+  path runs"; "A disagreement blocks the value until explained (L5-1.11)". Draft L5-1.11: a deterministic statistic
+  "exactly or within 1e-8 relative (proposed ...)"; "A failed duplication is reported and blocks the verdicts that read
+  the number until explained"; the explanation is fixed only for a maximum-likelihood fit whose implementations
+  disagree (the Overtoad's ruling L5V-Q7 of 2026-12-20T13:36:23Z). Here every fit agrees or is resolved; no explanation
+  is fixed for q, nor anyone named to give one before the push (L5V-Q15's candidate C said the same).
+- Ruling L5V-Q15 A (draft L5-2.4 (b)): "q's comparison judges what q adds (the baselines' losses, the
+  stronger-baseline choice and q's arithmetic) and NF_h's accepted difference is judged once, in NF_h's own
+  comparison". It leans to judging q by its parts; it does not state the form of q's tolerance.
+- The plan's Part 4.4: "compared exactly or within a stated tolerance"; no form.
+- L5V-Q15's own question listed "an absolute floor on V11_q" as NOT a candidate ("a number chosen after the failure");
+  the earlier failure had another cause (NF_h's accepted difference), which ruling L5V-Q15 A removed.
+So any change is a change after a run on real inputs, post hoc, as L5V-Q15's was; D changes nothing.
+
+What it moves: q and m_U3 of every unit whose stronger baseline's loss lies near NF_h, null under the rule as written;
+on the record, how many such units the rerun has is unknown. NF_h (V10), the fits and every other value move under
+none. E2's share margin reads q of sector5 2015-2022 at look-back 64 at h 1 (L5-6.5): whether it is near 0 is unknown
+and not looked up.
+
+Candidates:
+ A (recommended) Judge q by its parts: q's duplicate passes where the stronger baseline is the same in both paths
+   (V11_strong_choice, exact); L_garch agrees under V11_q's 1e-3 relative in every unit, as TOLERANCES.json revision 4
+   already compares it, and L_har, where HAR is the stronger, under V11_har's 1e-6 relative (the least-squares parts');
+   L_trainmean within V11_trainmean_qlike; the noise floor each path's q reads (its row-weighted mean of NF_h's printed
+   values, ruling L5V-Q15 A) within 1e-12 relative, the same values averaged in another order; and the two paths' q
+   formulas, applied to the same inputs, agree within 1e-12 relative (q's arithmetic, a few operations, as V1's
+   tolerance has it); the two q and m_U3 and their relative differences are recorded, not blocking; m_U3 follows q.
+   Why: it is ruling L5V-Q15 A's own list of what q's comparison judges, each part at a tolerance number fixed before
+   any real input; q's arithmetic and the noise floor it reads are still checked; near 0 it asks only the absolute
+   precision the losses carry, which is what the verdicts read. No tolerance number is new, but three checks (L_har,
+   the noise floor q reads, q's formulas) take existing numbers for new subjects, and q's own difference stops
+   blocking, after a run on real inputs: post hoc, and G2 names the exception, as it would for C.
+   Consequence: a unit passes where its parts pass. q's effective bound becomes L_strong's propagated through q's
+   form, |q_A - q_B| <= 1e-3 |L_strong| / |L_trainmean - N| for a GARCH-strong unit (2.6e-3 absolute in the synthetic
+   unit). Today a GARCH-strong unit must meet both that bound and V11_q's 1e-3 |q|, so A loosens it by the factor
+   |L_strong| / |L_strong - N| where that factor exceeds 1 (0 < N < 2 L_strong) and leaves it as it is elsewhere; no
+   GARCH-strong unit that passes now fails. A HAR-strong unit gains a direct L_har comparison at 1e-6 relative (none
+   today; har_coef only), so one may newly fail on it. The synthetic unit passes. Code: code/l5v_driver.py
+   Runner._compare_q (block on the parts; L_har compared; the two paths' noise floors as passed to q_combine_a and
+   q_combine_b compared; a cross-application check of q_combine_a and q_combine_b on one path's inputs; q and m_u3
+   recorded as non-blocking diagnostics), TOLERANCES.json (a revision entry: V11_q's subject restated, the new
+   noise-floor and arithmetic entries, real_inputs_read true), code/l5v_synthetic.py tests (the near-zero case passes;
+   a q arithmetic fault, an L_har fault and a path reading the wrong noise floor still fail: tests/scratch/
+   rev6b_q15_check.py's mutants MA1 to MA3, of which a real run catches every one only through q's own comparison
+   today). Text:
+   tmp/reeval/l5/q16_check/candidate_fixes_checked_A_draft.json and candidate_fixes_checked_A_values_spec.json (G2, V11).
+ B Judge q by its parts, and its two values of one sign: A, and the two paths' q of the same sign or both 0.
+   Why not first: m_U3's sign decides whether REFUTED is reachable at all (PR-3.3: e_U3 = m_U3), so B withholds a q
+   whose sign the paths do not agree on; but two q of different signs both lie within the accepted loss error of 0,
+   where REFUTED would need F_U3 below delta_3 |q|, so B withholds for a distinction the verdicts can hardly resolve.
+   Consequence: as A, except a unit whose two q straddle 0 stays null (the synthetic unit passes: both negative). Code:
+   as A plus one sign check. Text: tmp/reeval/l5/q16_check/candidate_fixes_checked_B_draft.json and
+   candidate_fixes_checked_B_values_spec.json (G2, V11).
+ C An absolute floor on V11_q and V11_m_u3, sized at q's unit scale: q passes also within 1e-3 absolute, m_U3 within
+   delta_3 x 1e-3 = 2e-5 absolute. Principle: V11_q's relative tolerance applied at q's unit (q = 1 where the stronger
+   baseline's loss less NF_h equals the train-mean forecast's, q's denominator), the "abs guards values near 0" device
+   TOLERANCES.json uses for V8, V9 and V11_garch_params. No real value sizes it.
+   Why not first: a new tolerance number added after a run on real inputs (G2 must name the exception, as for A and B,
+   but here for a number no earlier entry fixed; L5V-Q15's question listed this form as no candidate for that reason);
+   the floor binds wherever |q| < 1, which is every unit whose stronger baseline beats the
+   train mean (PR-1.3's premise), so in practice it replaces q's relative test by an absolute one everywhere; and it is
+   tied to no part's tolerance: q's accepted absolute error is the same whatever the losses' scale and q's denominator.
+   Consequence: every unit judged at max(1e-3 |q|, 1e-3) absolute; the synthetic unit passes (4.1e-6). Code and
+   tolerance: TOLERANCES.json (abs fields on V11_q and V11_m_u3; a revision entry, real_inputs_read true); the driver's
+   L_garch comparison, which reads the V11_q entry today, moved to its own entry at the same 1e-3 relative so that the
+   floor reaches q alone (C.compare already honors "abs"). Text: tmp/reeval/l5/q_near_zero/candidate_fixes_C_draft.json
+   and candidate_fixes_C_values_spec.json there (G2 and V11).
+ D The rule as written: V11_q and V11_m_u3 relative only; a unit whose q check fails stays null, q and m_U3 reported
+   withheld with their cause, every comparison that reads them withheld until explained in the deviation log (L5-9.11).
+   Why not first: no rule changes, but U3 margins (and E2's share, if its unit is one) are withheld for a cause the
+   documents' own definitions explain, with no defect in either path, and no explanation is fixed before the push.
+   Consequence: no code or tolerance change; the synthetic suite keeps its one failure (as recorded, not weakened); how
+   many real units fail is unknown until the rerun. Text: tmp/reeval/l5/q_near_zero/candidate_fixes_D_draft.json; no
+   VALUES_SPEC text.
+Not candidates: loosening V11_q's relative tolerance (it would loosen every unit and still fail as q nears 0); fitting
+or forcing the two paths' L_garch to equality (no longer two paths; round 5's dataset-wide set did this and was
+replaced by the settled per-fit rule, lane L5R7C's L5R7C-6); a floor sized from the real run's q (a number chosen from
+a value); a threshold naming "near 0" (no document sizes one; A, B and C need none).
+
+Recommendation: A. It judges each accepted difference once, in the comparison whose tolerance was stated for it before
+any real input, as ruling L5V-Q15 A already says q's comparison should; it keeps q's arithmetic and the noise floor q
+reads checked; and near 0 it asks for the absolute precision the verdicts read, not a relative one they do not. Like B
+and C it changes q's check after the run (post hoc), but with numbers fixed before it. B is the closest alternative, at
+a cost only near q = 0. C adds a new number after the run and binds everywhere. D withholds margins for no defect, in a number
+of units unknown until the rerun.
+
+What a rerun needs (every candidate): the GARCH half (V10 and V11) on round 6's code (values_code_rev6b), whose fit
+outputs carry the per-fit loss sums; under A, B or C first the candidate's code and TOLERANCES.json revision, written
+and tested on synthetic data before the rerun, with the revision entry marked post hoc and real_inputs_read true.
