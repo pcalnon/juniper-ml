@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.11.1 (2026-12-24)
-- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5 is built and has its data (§9.5 to §9.7). Round 1's 46 shadow attempts left no (model, category) pair at the certification bar, and the Overtoad ruled no-go on all four. Round 2 re-cut the categories by edit shape: in 84 attempts, both models clear the bar for dict-entry edits (qwen2.5-coder:7b 9 of 10, qwen3:8b 10 of 10) and no other shape does. O5's done-when waits on the Overtoad's go or no-go per (model, shape); O6 has nothing to run live until a pair is certified.
+- **Version**: 0.12.0 (2026-12-24)
+- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5 is built and has its data (§9.5 to §9.7). Round 1's 46 shadow attempts left no (model, category) pair at the certification bar, and the Overtoad ruled no-go on all four. Round 2 re-cut the categories by edit shape: in 84 attempts, both models clear the bar for dict-entry edits (qwen2.5-coder:7b 9 of 10, qwen3:8b 10 of 10) and no other shape does. On 2026-12-23 the Overtoad ruled go for dict-entry on qwen2.5-coder:7b and no-go on every other pair, which met O5's done-when. O6 is built and met its done-when on 2026-12-24 (§9.8): the certification is in `conf/orchestrator/tiers.yaml`, automatic de-certification is active, and the first three live dict-entry attempts (row 22's tasks 1 to 3) passed every gate and the lead's review, and are landed and verified.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -475,6 +475,33 @@ What the run found:
 - **qwen3:8b is still the slower model, now at 3.5 to 5.5 times the model time per attempt**, and its one edge (10 of 10 against 9 of 10 on dict-entry) is within one attempt. Its first output truncation at the 4,096-token cap came on a wrapped edit (attempt 159).
 
 **For the Overtoad: a go or no-go per (model, shape).** The data supports a go for dict-entry on both models, and qwen2.5-coder:7b is the one to use, for its speed. It supports a no-go for every other pair. A go certifies the shape in `conf/orchestrator/tiers.yaml` (§6.3: the Overtoad confirms each certification before live use), and O6 can then run dict-entry tasks live. What would move the other shapes, in the order the data points: accept a fragment and a wrapped sentence as a unique SEARCH match in `local_attempt.apply_edits` (measured above; a code change with its own PR and redeploy), and tell a call-insert task which anchor text to key by.
+
+### 9.8 O6 result: dict-entry runs live (2026-12-24)
+
+**qwen2.5-coder:7b now does dict-entry tasks live, and its first three live attempts all landed.** On the Overtoad's go of 2026-12-23, juniper-ml#3088 certified dict-entry for that model and built the live path. Row 22's tasks 1 to 3 then ran live: each passed every gate, the lead approved each diff without rework, and the worker's run of each task's check passed on the landed commit.
+
+What O6 built (juniper-ml#3088, deployed from `2e7e21b3d` with #3098 on top):
+
+- **A certification names its model.** T1's alias, `juniper-local-quality`, is gpt-oss:20b, and the evidence of §9.7 is qwen2.5-coder:7b's, so `certified:` entries are now `{tier, category, model, since}`. The first is `{T1, dict-entry, qwen2.5-coder:7b, 2026-12-23}`. Triage routes a matching task live to that model, and a T1 certification covers the category's T0 tasks, run at T1 as the evidence was.
+- **A live attempt is still a sandbox attempt.** §6.3's rule that nothing from a sandbox is pushed stands. A live attempt is recorded as kind `live`. A pass leaves its task `review`, and the lead lands the diff: applies it, commits it signed, and reports the task `done`, which queues the worker's run of its check. A failed or malformed live attempt escalates the task to T2 with a new triage (§4.5); an `error`, which is not the model's, leaves the task as it was.
+- **De-certification is automatic.** A model that fails 3 of its last 10 live attempts in its category since `since` loses the certification. Its next live attempt is refused before any sandbox or model call, `task triage` routes the task to the cloud, and `juniper-orch status` lists each certification with its live record. Only the Overtoad's new certification, with a later `since`, restores it.
+
+The first live run (attempts 167 to 169, from `2e7e21b3d`):
+
+| Task (row 22) | Entry added to `EXCLUDED_FILES`                      | Rounds | Model time | Lead    |
+|---------------|------------------------------------------------------|--------|------------|---------|
+| 1             | `2026-09-22_p04_harness_mutation_check.py`           | 1      | 24.7 s     | approve |
+| 2             | `2026-09-22_p04_reference_capture_excerpt.py`        | 2      | 39.6 s     | approve |
+| 3             | `2026-09-23_logconfig_custom_level_binding_repro.py` | 1      | 24.3 s     | approve |
+
+- **These are round 2's dict-entry tasks, on real work.** Round 2 cut o5r2 #1 to #3 from row 22's tasks 1 to 3 with the same description, check and gates, so `util/ad-hoc/2026-12-24_orch_o6_row22_dict_entry.py --step live` only moved their category from test-tooling to dict-entry, and `conf/orchestrator/decompositions/2026-10-03_logging-arc.yaml` now says so. One input did change: #3098 now lists required and read-only files apart in the prompt.
+- **Self-checking earned its keep once.** Task 2's first reply copied 8 lines into its SEARCH; the feedback showed the file's own lines, and the second reply applied.
+- **The lead landed the three as one commit**, `52103143`, in the docs branch of this section's PR. Attempts 167 and 169 add after the same line, so the lead merged them by hand. The census then excludes 10 files at cascor `e052ef8` and still exits 1, because row 22's tasks 4 to 10 are open.
+- **The tasks needed a landing check.** Each check asks for exactly "8 excluded by rule", true for one task on its base and false for all three landed together. The context pack shows the model its check, so the live attempts kept round 2's. After them, `--step landing` gave each task a check that holds in any order: the census no longer lists its file, the seven original entries remain, nothing but the three is added, and its own entry is there. Validated before use: it fails on the base, passes on each entry alone and on all three, fails a task whose entry is missing, and rejects an unrelated extra entry. The worker's verify runs (attempts 173 to 175) passed.
+
+`juniper-orch status` now reads "certified: T1 dict-entry with qwen2.5-coder:7b since 2026-12-23: 3 of the last 3 live attempt(s) passed".
+
+**Next.** No other open task is in the dict-entry category except o5r2's #1 to #3, round 2's evidence copies of the three tasks now done; they hold their shadow triage and should not be queued. More live work of this shape has to come from arcs decomposed later. Widening live work needs a new certification, and §9.7 lists what would move the other shapes, starting with a looser SEARCH match. O7 (a dedicated repository) is next in §9's table.
 
 ## 10. Risks
 
