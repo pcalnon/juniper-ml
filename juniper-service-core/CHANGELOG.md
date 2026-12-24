@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-24
+
+### Fixed
+
+- **A worker that disconnects is logged as a disconnect, not as an unexpected error** (juniper-ml#3072). The
+  `/ws/workers` message loop and its attachment-frame loop read with Starlette's raw `receive()`, which returns the
+  peer's `websocket.disconnect` message instead of raising; the loop then called `receive()` again, and Starlette's
+  `RuntimeError` reached the session's `except Exception`. So every disconnect was logged at `ERROR` (`Unexpected error
+  in worker stream for <id>`, with a traceback), and one that came mid-result, where an attachment frame was due, was
+  first logged as `Expected binary frame for <name>, got text`. Both loops now read through `_receive`, which raises
+  `WebSocketDisconnect` on that message, so the session logs INFO `Worker <id> disconnected`. The cleanup is unchanged:
+  it already ran in `finally`, requeuing the worker's tasks and deregistering it. Found by the stage 4 soak of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, which logged 42 such `ERROR`s per
+  run. `tests/test_worker_disconnect_is_not_an_error.py` drives both cases through Starlette's `TestClient`, since the
+  scripted sockets of the other stream tests raise `WebSocketDisconnect` themselves.
+
 ## [0.8.0] - 2026-12-21
 
 ### Added

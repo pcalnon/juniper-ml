@@ -1,0 +1,122 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q15 as CHECKED by lane L5Q15C, VERSION 2 (session 14, 2026-12-23, UTC). It replaces
+QUESTIONS_L5V_Q15_checked.txt (kept beside it) now that the settled fix is implemented and counted. Drafted by lane
+L5QP (tmp/reeval/l5/v11q_point/QUESTIONS_L5V_Q15.txt) from lane L5VD's cause C3 (tmp/reeval/l5/values_run_diag/
+FINDINGS.md, question 3). Corrections and evidence: tmp/reeval/l5/q15_check/findings.txt (L5Q15C-1 to -12) and
+findings_round2.txt (L5Q15C-13 to -18). The dialog form: DIALOG_FORM.txt. Plain text; no value, difference or
+tolerance number: tolerances are named as tmp/reeval/l5/values_code_rev6b/TOLERANCES.json names them (unchanged from
+values_code_rev6's).
+
+The draft these texts belong to: tmp/reeval/s13/l5_preregistration_DRAFT_v0_3_rev6.md (sha256 db2313ac...) and
+tmp/reeval/s13/VALUES_SPEC_v0_3_rev6.txt (9fe39620...). Order of application, all with
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict: first the settled fix (settled_fixes_draft_checked.json,
+settled_fixes_values_spec_checked.json), then the ruled candidate's texts (candidate_fixes_checked_v2_<X>_draft.json,
+and candidate_fixes_checked_v2_<X>_values_spec.json for A, D and B). Proved on rev6 alone and on rev6 with lane L5N6's
+held fixes (tmp/reeval/l5/vc6_points/fixes_*.json): prove_checked_v2.out, 32 runs, every one exit 0, no OVERLAP.
+
+What binds: v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, 837bb5de...), the plan v0.11
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md, fe7ab9bf...) where v1.5 does not
+depart from it, and the rulings in the three archives under reports/2026-12-03_lmu-skill-reevaluation/validation/
+(l5-prereg-rulings/, l5-open-points-rulings/, l5-values-rulings/). Cite as "L5V-Q15 of <RULINGS-TIME>".
+
+SETTLED AND IMPLEMENTED (not asked; lane L5Q15C's L5Q15C-1, confirmed by the orchestrator). Each path's q reads,
+ticker by ticker, NF_h as NF_h's own comparison (V10) decided it, whatever q's own GARCH(1,1) baseline fits needed, and
+a q that reads a withheld NF_h is withheld (PR-2.1, VALUES_SPEC V10 and G2, L5-1.11). Implemented by lane L5VC6B in
+tmp/reeval/l5/values_code_rev6b/ (CHANGES_REV6B.txt item 5): code/l5v_driver.py Runner._q_nf_as_decided (new) and
+Runner._compare_q (which calls it); code/l5v_fit_garch.py _q_losses_a, _q_losses_b and _q_dataset_h (new output
+fields: per-ticker NF_h at each estimate and kept-row counts). No candidate below is implemented. Its count on the
+real run (tests/q15_real_run_counts.json; booleans and counts only): of 176 q units, 125 had read, on path A, an NF_h
+other than the one V10 decided (829 ticker-units), path B none, and 0 units an NF_h V10 withheld. So a rerun on the
+fixed code moves path A's written q in those 125 units, under every candidate. Before the fix those 125 units' two
+paths read NF_h at ONE estimate (path B's, whose maximum was the higher in all 124 NF fit units); after it each path
+reads its own fit's NF_h there, so their q checks newly carry NF_h's accepted difference, the cause of the one failure.
+
+POST HOC (PR-0.5). Asked AFTER a result of the values run (tmp/reeval/l5/values_run/, exit 3) was read: (1) that V11's
+q comparison for aapl_2015-2022_lb32 at h 2 disagreed and blocked; (2) lane L5VD's probes' booleans and counts (no
+decimal number): every fit q reads agreed, the two NF_mean differ within V10_F, swapping NF_mean ALONE between the
+paths moves one path's q to the other's, and 175 of 176 q comparisons passed; (3) lane L5VC6B's counts above. No value
+of q, NF_h, a loss or m_U3, no difference and no tolerance number was read. The 175 passes test the comparison with
+each path's own NF_h in only 51 units (50 passed); in the other 125 the two paths then shared an estimate. No candidate
+chooses among numbers; A, D and B choose that the unit's q and m_U3, null under the rule as run, are written, and the
+swap tests made that outcome likely for A and D. Every candidate text says what was read.
+
+=====================================================================================================================
+L5V-Q15. Which noise floor q's SECOND path reads, and what a failed q comparison then means [lane L5VD's C3]
+=====================================================================================================================
+Question: q = (L_strong - NF_h) / (L_trainmean - NF_h) is computed by two paths, each with its own NF_h, which agree
+within V10_F but are not equal; q's form can magnify that accepted difference past V11_q, as it did for one unit
+(aapl_2015-2022_lb32, h 2) with no defect in either path, and on the fixed code it now enters all 176 units. Should
+both paths read NF_h's printed value (A); each keep its own, a failure explained where both agree at the printed
+value (D); q's tolerance carry NF_h's accepted difference (B); or the rule stand and failing units stay null (C)?
+
+Mechanism (no number): a relative difference e in NF_h moves q, relative to q, by about
+|1 - q| |NF_h| e / |L_strong - NF_h|: large wherever the stronger baseline's loss lies near NF_h. V11_q's reason in
+TOLERANCES.json covers the likelihood fits and the stronger-baseline choice; it names neither NF_h nor V10_F.
+
+Not settled by a document (beyond the settled fix): v1.5 PR-2.1 (one recorded NF_h; silent on a duplicate's second
+path); the plan's Part 4.4 ("two implementations, or the harness and the model API"; leans to two implementations of q
+from one set of decided inputs, does not say so); draft L5-1.11 (blocked "until explained"; ruling L5V-Q7 A's fixed
+explanation reaches only a fit whose implementations disagree); draft L5-2.4 (b); VALUES_SPEC G2, V10 and V11 (V11's
+"Duplicate:" list names no NF_h); rulings L5V-Q7 A (one ESTIMATE, each path's own formulas) and L5V-Q8 A (NF_h's point
+"decided by its own comparison"). The design of record chose "each path its own" (values_code_rev6b/DESIGN.md, V11), a
+lane's choice. The documents lean to A or D; none states either.
+
+What it moves: q and m_U3 of the unit at issue (null now); and, on the fixed code, whether the 125 units whose NF_h the
+fix moved pass q's check (A: as before, no NF_h difference; D, B, C: judged with it for the first time). NF_h's own
+values (V10) move under none.
+
+The unit at issue under the settled fix: it is not among the 125 (its q fits and NF_h fits all agreed, so both paths
+read their own NF_h before and after the fix). Its inputs are unchanged, so a rerun on the fixed code is expected (not
+shown) to reproduce its disagreement; the candidate decides what then follows.
+
+Candidates (each Text applies after the settled fix):
+ A (recommended) Both paths at NF_h's printed value: both paths' q read, ticker by ticker, NF_h's printed value (V10's
+   point); NF_h's accepted difference is judged once, in V10 under V10_F; each path's own NF_h recorded beside q.
+   Why: PR-2.1's q reads the NF_h L5's pre-registration records, as U3's statistic does (L5-1.5 (c); "an error e in NF_h
+   moves U3's boundary by delta_3 e only": L5-2.4 (a)); L5V-Q8 A puts NF_h's point in "its own comparison"; V11's
+   duplicate still checks everything q adds. It goes one step past L5V-Q7 A (which shares an estimate; A shares the
+   value). No tolerance changes.
+   Consequence: on the fixed code, path A already reads NF_h's printed value, so A changes no written q beyond the
+   settled fix's 125 units; it changes only path B's input. q's check then carries no NF_h difference in any unit, so
+   the 125 units cannot newly fail for that cause, and the unit at issue is expected, not shown, to pass. Code: the
+   driver's _compare_q, path B's combine taking path A's NF from _q_nf_as_decided, path B's own recorded beside q.
+   Text: candidate_fixes_checked_v2_A_draft.json, candidate_fixes_checked_v2_A_values_spec.json.
+ D Each path its own NF_h, a failure explained as L5V-Q7 explains a fit's: where q's comparison fails while every fit q
+   reads agrees or is resolved, the failure is explained, and q and m_U3 printed at NF_h's printed value (marked, both
+   paths' NF_h beside them), where both paths' q at NF_h's printed value agree within V11_q; otherwise withheld.
+   Why not first: it uses the documents' own route ("until explained") in the Overtoad's L5V-Q7 shape, but q's check
+   keeps judging NF_h's difference a second time, two-staged, and an NF_h difference that offsets a loss difference
+   passes unseen.
+   Consequence: it keeps the judgment of only the 50 passing paths_agree units; the 125 units are judged anew with their
+   NF_h difference, and any that fails goes to the second comparison. No tolerance change. Code: the driver's
+   _compare_q (a second comparison only where the first fails). Text: candidate_fixes_checked_v2_D_draft.json,
+   candidate_fixes_checked_v2_D_values_spec.json.
+ B Restate V11_q to carry NF_h's accepted difference: |q_A - q_B| at most V11_q's relative tolerance times the larger
+   |q|, plus |1 - q| N r_F / |L_trainmean - N| (r_F V10_F's relative tolerance, N the noise floor q reads; |1 - q| and N
+   at the larger of the two paths' values, |L_trainmean - N| at the smaller).
+   Why not first: it restates a tolerance after a real-input run, against G2's "fixed before either path runs" (so G2
+   names the exception) and TOLERANCES.json's "BEFORE either path runs on real inputs"; the bound grows without limit
+   where L_trainmean nears NF_h, loosest where q is least stable.
+   Consequence: the wider bound applies in all 176 units, the 125 included. Code and tolerance: a TOLERANCES.json
+   revision and _compare_q's own bound. Text: candidate_fixes_checked_v2_B_draft.json,
+   candidate_fixes_checked_v2_B_values_spec.json (G2, V11).
+ C The rule as written: each path its own NF_h; a unit whose q check fails stays null, q and m_U3 reported withheld
+   with their cause (L5-11.1), every comparison that reads them withheld until explained in the deviation log (L5-9.11).
+   Why not first: no rule changes, but U3 margins are withheld for a cause the documents' definitions explain, with no
+   defect in either path, and no explanation is fixed, nor anyone named to give one, before the push.
+   Consequence: no code or tolerance change beyond the settled fix. The unit at issue is expected to stay null; how many
+   of the 125 units also fail is unknown until a rerun. Text: candidate_fixes_checked_v2_C_draft.json; no VALUES_SPEC
+   text.
+Not candidates: comparing NF_mean in V11 as a blocking check (V10 repeated; A and D record it); fitting the two NF_h to
+equality (no longer two paths); path B's q at V10's decided ESTIMATE by its own formulas (adds nothing V10_F1_from_nu
+and V10_table_from_nu do not judge); an absolute floor on V11_q (a number chosen after the failure; B is the derived
+form).
+
+Recommendation: A. It is the reading the binding texts lean to, it judges each accepted difference once, in the
+comparison whose tolerance was set for it, it changes no tolerance after the result, and on the fixed code it is the
+only candidate under which the 125 units the settled fix moved are not judged against a difference V10 already
+accepted. D is the closest alternative. C withholds margins for no defect, in a number of units unknown until a rerun.
+
+What a rerun needs (every candidate): the GARCH half (V10 and V11) on the fixed code (values_code_rev6b, plus the
+ruled candidate's code under A, D or B), since the settled fix moved 125 units and this run's garch_outputs.json lacks
+the per-ticker fields the fixed driver reads; no rule or tolerance change under A, D or C. Lane L5VD's C1 and C2
+(FINDINGS.md section 4) are fixed in the same code (CHANGES_REV6B.txt items 1 to 4).
