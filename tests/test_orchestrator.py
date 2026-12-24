@@ -581,6 +581,13 @@ class GateTests(unittest.TestCase):
         self.assertIn("left 1 of the task's 2 file(s) unchanged: mod.py", result["gates"]["scope"]["reason"])
         optional = self.run_gates({**task, "gates": {"optional_files": ["mod.py"]}})
         self.assertEqual((optional["passed"], optional["gates"]["scope"]["status"]), (True, "pass"), optional["gates"])
+        # §9.6's attempt 137: an edit to a file the task only reads passed every gate. It fails scope now, alone.
+        (self.repo / "mod.py").write_text(MODULE + "# a comment the task did not ask for\n")
+        read_only = self.run_gates({**task, "gates": {"optional_files": ["mod.py"]}, "files": ["notes.md", "mod.py"]})
+        self.assertEqual(read_only["gates"]["scope"]["status"], "fail", read_only["gates"])
+        self.assertIn("changed 1 file(s) the task only reads: mod.py", read_only["gates"]["scope"]["reason"])
+        self.assertNotIn("unchanged", read_only["gates"]["scope"]["reason"])
+        (self.repo / "mod.py").write_text(MODULE)
         (self.repo / "docs").mkdir()
         (self.repo / "docs" / "new.md").write_text("# New\n")
         under = self.run_gates({"check": "true", "files": ["notes.md", "docs/"]})
@@ -589,6 +596,27 @@ class GateTests(unittest.TestCase):
         self.assertEqual(absent["gates"]["scope"]["status"], "fail", absent["gates"])
         with self.assertRaisesRegex(ValueError, "gates.optional_files must be a list"):
             gates.check_spec({"optional_files": "mod.py"}, "task")
+
+    def test_scope_with_three_required_files_and_a_read_only_directory(self):
+        """Each required file is judged on its own: two of three changed is a fail naming the third."""
+        task = {"check": "true", "files": ["notes.md", "CHANGES.md", "docs/", "ref/"], "gates": {"optional_files": ["ref/"]}}
+        (self.repo / "notes.md").write_text("# Notes\n\n- old entry\n- new entry\n")
+        (self.repo / "CHANGES.md").write_text("# Changes\n")
+        partial = self.run_gates(task)
+        self.assertEqual(partial["gates"]["scope"]["reason"], "the attempt left 1 of the task's 3 file(s) unchanged: docs/; the task needs a change to each")
+        (self.repo / "docs").mkdir()
+        (self.repo / "docs" / "a.md").write_text("# A\n")
+        whole = self.run_gates(task)
+        self.assertEqual((whole["passed"], whole["gates"]["scope"]["status"]), (True, "pass"), whole["gates"])
+        self.assertIn("none of the 1 it only reads", whole["gates"]["scope"]["reason"])
+        (self.repo / "CHANGES.md").unlink()
+        (self.repo / "ref").mkdir()
+        (self.repo / "ref" / "x.md").write_text("# X\n")
+        both = self.run_gates(task)["gates"]["scope"]["reason"]  # a missing file and a read-only edit, both named
+        self.assertIn("unchanged: CHANGES.md", both)
+        self.assertIn("only reads: ref/x.md", both)
+        only_reads = self.run_gates({"check": "true", "files": ["ref/"], "gates": {"optional_files": ["ref/"]}})
+        self.assertEqual(only_reads["gates"]["scope"]["status"], "fail")  # no required file is no exemption
 
     def test_p5_needs_coverage_targets_when_python_changes(self):
         (self.repo / "mod.py").write_text(FIXED)
@@ -1097,6 +1125,21 @@ class AttemptAndProbeTests(unittest.TestCase):
         self.assertEqual((result["state"], len(result["rounds"]), result["ollama"]["eval_count"]), ("error", 2, 50), result)
         self.assertEqual(result["rounds"][0]["state"], "malformed")
         self.assertFalse(Path(result["sandbox"]).exists())
+
+    def test_a_task_with_two_required_files_is_told_which_one_it_missed(self):
+        """Round 1 changes one of two required files; scope names the other, and round 2 changes both."""
+        task_id = db.add_task(self.conn, self.docs["arc_id"], "Document the new entry and log it", files=["notes.md", "CHANGES.md", "mod.py"], category="docs", check_cmd="grep -q 'new entry' notes.md")
+        db.set_task_gates(self.conn, task_id, {"optional_files": ["mod.py"]})
+        row = next(t for t in db.tasks(self.conn, self.docs["arc_id"]) if t["id"] == task_id)
+        db.record_triage(self.conn, task_id, tri.triage(db.task_input(row), CFG))
+        notes = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- old entry\n- new entry\n>>>>>>> REPLACE\n"
+        changes = "FILE: CHANGES.md\n<<<<<<< SEARCH\n=======\n# Changes\n\n- new entry\n>>>>>>> REPLACE\n"
+        result, calls = self.attempt([notes, notes + changes], task=row)
+        self.assertEqual((result["state"], result["passed"], len(calls)), ("passed", True, 2), result)
+        self.assertIn("Files you must change, each of them: notes.md, CHANGES.md\nFiles to read but not change", calls[0][2])
+        self.assertIn("## scope: the attempt left 1 of the task's 2 file(s) unchanged: CHANGES.md", calls[1][2])
+        self.assertEqual([r["gates"]["scope"]["status"] for r in result["rounds"]], ["fail", "pass"])
+        self.assertEqual(result["changed"], ["CHANGES.md", "notes.md"])
 
     def test_a_single_model_is_refused_and_a_skip_is_not_partway(self):
         with self.assertRaisesRegex(probe.ProbeError, "at least two models"):
