@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Orchestrator phase O6 met its done-when: the first certified category ran live.** Row 22's tasks 1 to 3 were
+  moved to the dict-entry category (`util/ad-hoc/2026-12-24_orch_o6_row22_dict_entry.py`,
+  `conf/orchestrator/decompositions/2026-10-03_logging-arc.yaml`) and run live by qwen2.5-coder:7b. All three passed
+  every gate and the lead's review, and landed as one commit that adds three `EXCLUDED_FILES` entries to
+  `util/ad-hoc/2026-09-22_p04_log_marker_census.py`. The worker's run of each task's check then passed. §9.8 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` (0.12.0) reports it.
+
 - **Orchestrator: the `scope` gate fails an edit to a file the task only reads.** A file in a task's
   `gates.optional_files` is now read-only: `util/orchestrator/gates.py` fails an attempt that changes it, naming it,
   as well as one that leaves a required file unchanged, and a local model's prompt (`local_attempt.user_message`)
