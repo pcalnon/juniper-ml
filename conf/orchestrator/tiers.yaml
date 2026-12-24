@@ -32,6 +32,12 @@ tiers:
 # The cloud tier that does the real work while a local tier is uncertified (§6.3: shadow mode).
 shadow_route: T2
 
-# Certified (local tier, category) pairs that may run live. Empty until the Overtoad confirms a certification
-# from shadow data (§6.3, §11 question 1).
-certified: []
+# Certified (local tier, category) pairs that run live, each on the model the Overtoad certified (§6.3, §11
+# question 1). `model` is an Ollama name, not a role alias: certification is of a model, and an alias can move. A
+# task the tier and category match runs on that model, not on the tier's alias. `since` is the UTC date the
+# certification starts counting live attempts: a model that fails gates.yaml's decertify_failures_in_last_10 of
+# its last 10 live attempts in the category since then loses it, and only a new `since` restores it (phase O6).
+certified:
+  # Round 2 of O5's shadow mode: 9 of 10 dict-entry attempts passed every gate and the lead's review (plan §9.7).
+  # The Overtoad's go, 2026-12-23: dict-entry on qwen2.5-coder:7b, no-go on every other (model, shape).
+  - {tier: T1, category: dict-entry, model: "qwen2.5-coder:7b", since: "2026-12-23"}
