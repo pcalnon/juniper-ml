@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (every repo that logs; the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-24
-- **Version**: 0.2.0
-- **Status**: Proposed, rulings in progress. 64 requirements. Of the 11 conflicts in §5, the Overtoad ruled nine on 2026-12-24 and C10 in part (§5.1); C7 waits for further discussion. This note moves no code.
+- **Version**: 0.3.0
+- **Status**: Proposed; every conflict ruled. 64 requirements. The Overtoad ruled all 11 conflicts in §5 on 2026-12-24 (§5.1). This note moves no code.
 - **Measured at**: juniper-cascor `2cd89ac` (`origin/main`), juniper-canopy `27a53431`, juniper-data `7e0eed3`, juniper-recurrence `cd67807`, juniper-cascor-worker `82e5454`, juniper-deploy `44d3130`, juniper-ml `e9d94c9c9`, and the PyPI wheel `juniper_cascor_model-0.1.0-py3-none-any.whl` (uploaded 2026-06-14), which is byte-identical to what `JuniperCascor1` imports.
 - **Related**: [cascor#814](https://github.com/pcalnon/juniper-cascor/issues/814) (the package logger defect), [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573) (the redesign arc), [cascor#679](https://github.com/pcalnon/juniper-cascor/issues/679); [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (below: ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-REDESIGN-DESIGN.md`](JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-REDESIGN-DESIGN.md) (DESIGN), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN); the work order is `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-24_cascor-logging-requirements-and-model-copy-level-bug.md` (HANDOFF).
 - **Evidence**: [`util/ad-hoc/2026-12-24_cascor_logger_three_copies_probe.py`](../util/ad-hoc/2026-12-24_cascor_logger_three_copies_probe.py), output archived as [`reports/2026-12-24_logging-requirements/cascor_logger_three_copies_probe.json`](../reports/2026-12-24_logging-requirements/cascor_logger_three_copies_probe.json).
@@ -173,10 +173,10 @@ The cascor docs are wrong where they describe the logger: `docs/source/REFERENCE
 
 | ID | Requirement | | Source | State |
 |---|---|---|---|---|
-| LR-50 | cascor's file record stays compatible with its consumers: the `+` sentinel, the `(YYYY-MM-DD HH:MM:SS)` timestamp, anchored message text and the `juniper_cascor.log*` names, unless the same change updates every consumer. The envelope harness enforces it. | MUST | RECON N-4; DESIGN §6; cascor#680 | met in `src/` (harness on `main`) |
+| LR-50 | cascor's file record stays compatible with its consumers: the `+` sentinel, the timestamp (today `(YYYY-MM-DD HH:MM:SS)`; LR-53 sets its successor), anchored message text and the `juniper_cascor.log*` names, unless the same change updates every consumer. The envelope harness enforces it. | MUST | RECON N-4; DESIGN §6; cascor#680 | met in `src/` (harness on `main`) |
 | LR-51 | Structured JSON is available as a second format through juniper-observability's `JuniperJsonFormatter`, never a repo-local formatter. Format (`text` or `json`) is a setting separate from mode (LR-01). 12-factor mode defaults to `text`; `json` is opt-in where an aggregator reads it, such as production k8s. Custom mode is the default on-host; 12-factor is the default under compose, k8s and systemd (ruling C3). | SHOULD | DESIGN decision 6; ROADMAP decision 3; Overtoad 2026-12-24 (C3) | partly met: services use it; cascor's Path A and canopy's own `JsonFormatter` do not; no repo separates format from mode |
 | LR-52 | A record names its real call site, not the logger's own file. | MUST | `JR-CAN-OBS-019`; cascor#563 | partly met: all three cascor copies resolve the caller (the old two at high cost); canopy not met (catalogued) |
-| LR-53 | Timestamps say their time zone. Cascor's file timestamp changes in the same PR that updates all six of its parsers, with a test that each parser reads the new shape (ruling C10). The new shape needs the Overtoad's approval first. | SHOULD | `JR-CAN-OBS-018`; Overtoad 2026-12-24 (C10, in part) | not met; the shape is open (§5.1) |
+| LR-53 | Every timestamp, in every repo and both modes, is ISO 8601 in UTC with milliseconds, inside parentheses: `(2026-09-01T10:35:59.045Z)`. Cascor's file timestamp changes in the same PR that updates all six of its parsers, with a test that each parser reads the new shape (ruling C10). | SHOULD | `JR-CAN-OBS-018`; Overtoad 2026-12-24 (C10) | not met: cascor's Path A writes local whole seconds `(2026-09-01 05:35:59)` and Path B/C local milliseconds `(2026-09-01 05:35:56,045)`, neither with a zone |
 
 ### 3.7 Performance
 
@@ -194,7 +194,7 @@ The cascor docs are wrong where they describe the logger: `docs/source/REFERENCE
 | ID | Requirement | | Source | State |
 |---|---|---|---|---|
 | LR-70 | Each logger implementation has one source. Copies are generated from it and byte-gated in both directions, with no allowlisted divergence; a module added on one side fails the gate until the other has it. | MUST | ROADMAP decision 4 (ruled 2026-09-09); ROADMAP §2.2 traps 2 and 5 | not met: cascor#814; `test_drift.py:31` |
-| LR-71 | Behaviour that only a copy has, and that a deployment needs, moves into the source before or in the same change as the re-extract: the package's best-effort file write (LR-42) and its env-relative directory override. A verbatim re-extract alone regresses the worker. | MUST | Probe (`src/` raises on a read-only directory) | not met; conflicts: C7 |
+| LR-71 | Behaviour that only a copy has, and that a deployment needs, moves into the source **in its own PR, before** the re-extract: the package's best-effort file write (LR-42) and its env-relative directory override. In `src/`, a failed file write falls back to the console, says so once on stderr, and training continues, in the service and the CLI alike. The decision-4 re-extract then stays a pure copy (ruling C7). | MUST | Probe (`src/` raises on a read-only directory); Overtoad 2026-12-24 (C7) | not met: `src/` raises on any write failure but a missing directory |
 | LR-72 | A logging fix counts as delivered when the artifact consumers install carries it: a `juniper-cascor-model` release, and the worker's locks moved to it. | MUST | HANDOFF §4 ("a checkout is not a deployment"); PyPI probe | not met: 0.1.0 (2026-06-14) is the only release; the worker locks pin it. A release needs the Overtoad |
 | LR-73 | Logging tests run against the built wheel in CI, not only an editable install. | MUST | This evaluation | not met: `ci-cascor-model.yml` tests `pip install -e .` |
 
@@ -265,10 +265,10 @@ The Overtoad ruled these in thread T-01a2a678-3b17-7293-8d34-c1aeae2d3da5, accep
 | C4 | "Object" means each instance: an object binds a child logger whose parameters default to its named parent's. This fits within ROADMAP decision 5 (A2-bind). | LR-21 |
 | C5 | In custom mode each process writes its own file, with the PID in its name. This replaces DESIGN decision 3's shared file. | LR-43 |
 | C6 | STATUS is 22, below AUDIT (25). | LR-12 |
-| C7 | **Open.** The Overtoad wants further discussion before ruling how the package's best-effort file write reaches `src/` relative to the decision-4 re-extract. | LR-71 |
+| C7 | **Port first** (option A). A small cascor PR makes `src/`'s file write best-effort: on any write failure it falls back to the console, says so once on stderr, and **training continues**, in the service and the CLI alike. The decision-4 re-extract follows as a pure copy, then the 0.1.1 release. | LR-42, LR-71 |
 | C8 | Cascor's rotating file handler (Path C) is off in 12-factor mode. | LR-02 |
 | C9 | Confirmed: the console sink can be turned off in custom mode, and stays on by default. | LR-46 |
-| C10 | **In part.** Cascor's file timestamp changes in the same PR that updates all six of its parsers, with a test that each parser reads the new shape. **The new shape itself needs further clarification and the Overtoad's approval** before any change. | LR-53, LR-50 |
+| C10 | **ISO 8601 UTC with milliseconds, in parentheses**: `(2026-09-01T10:35:59.045Z)`, in every repo and both modes. Cascor's file timestamp changes in the same PR that updates all six of its parsers, with a test that each parser reads the new shape. | LR-53, LR-50 |
 | C11 | Audit records are kept 30 days in development and 90 days in production (R3-02 D-28). | LR-90 |
 
 ## 6. Findings outside logging
@@ -279,6 +279,6 @@ The Overtoad ruled these in thread T-01a2a678-3b17-7293-8d34-c1aeae2d3da5, accep
 
 ## 7. Next steps
 
-These need the Overtoad: ruling C7 and approving C10's timestamp shape (§5.1); a `juniper-cascor-model` 0.1.x release; code changes in juniper-cascor and the other repos; filing the reseeding issue; and deleting or truncating `/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/logs/juniper_cascor.log` (304,735,740 bytes).
+These need the Overtoad: a `juniper-cascor-model` 0.1.x release; code changes in juniper-cascor and the other repos; filing the reseeding issue; and deleting or truncating `/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/logs/juniper_cascor.log` (304,735,740 bytes).
 
-For #814 itself, the smallest change that meets LR-22, LR-42, LR-70, LR-71 and LR-23 is: move the package's best-effort write into `src/` (C7), re-extract the logger into `juniper-cascor-model`, retire `_INTENTIONAL_DIVERGENCE` and `test_intentional_divergences_actually_differ`, add LR-33's #814 case run against the built wheel (LR-73), and release 0.1.1, then move the worker's locks (LR-72). ROADMAP §2.2 trap 2 serializes it against any other work in the four byte-gated trees.
+For #814 itself, the smallest change that meets LR-22, LR-42, LR-70, LR-71 and LR-23 is: first, in its own PR, make `src/`'s write best-effort with a one-time stderr notice (C7); then re-extract the logger into `juniper-cascor-model`, retire `_INTENTIONAL_DIVERGENCE` and `test_intentional_divergences_actually_differ`, add LR-33's #814 case run against the built wheel (LR-73), and release 0.1.1, then move the worker's locks (LR-72). ROADMAP §2.2 trap 2 serializes it against any other work in the four byte-gated trees.
