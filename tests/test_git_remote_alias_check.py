@@ -923,9 +923,10 @@ class PreCommitHookConfigTest(unittest.TestCase):
         # whole commit suite, and ci.yml's pre-push smoke step would lint the whole tree.
         default = self.config.get("default_stages")
         self.assertEqual(default, ["pre-commit"])
-        # default_stages cannot narrow a hook whose upstream manifest declares `stages`; these two list pre-push
-        # (pre-commit-hooks v6.0.0, isort), so the config narrows them itself.
-        manifest_staged = {"check-added-large-files", "isort"}
+        # default_stages cannot narrow a hook whose upstream manifest declares `stages`; these four list pre-push
+        # (pre-commit-hooks v6.0.0's end-of-file-fixer, trailing-whitespace and check-added-large-files; isort), so
+        # the config narrows them itself. Re-derive the set from the pinned manifests when a rev moves.
+        manifest_staged = {"check-added-large-files", "end-of-file-fixer", "isort", "trailing-whitespace"}
         at_push = sorted(hook["id"] for repo in self.config["repos"] for hook in repo["hooks"] if "pre-push" in hook.get("stages", ["pre-push"] if hook["id"] in manifest_staged else default))
         # lockfile-snapshots-push joins the stage on purpose: one check of the pushed commit, no files, no lint.
         self.assertEqual(at_push, ["git-remote-alias", "lockfile-snapshots-push"])
