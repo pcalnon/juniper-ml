@@ -388,6 +388,24 @@ class CliTests(unittest.TestCase):
         self.assertEqual(shadowed, ["Document the teardown change"])
         self.assertTrue(all(t["triage"]["hard_exclusions"] for t in arc["tasks"] if t["title"] != "Document the teardown change"))
 
+    def test_an_arcs_target_decides_where_its_jobs_run(self):
+        """Plan §9.9: the orchestrator's own checkout was the only repository it worked on."""
+        home, _ = make_repo(self.dir / "Juniper", "juniper-ml")
+        other, other_base = make_repo(self.dir / "Juniper", "juniper-other")
+        handoff_file = self.dir / "HANDOFF_x.md"
+        handoff_file.write_text("# X\n\nbody\n")
+        with unittest.mock.patch.object(cli, "REPO", home):
+            self.assertEqual(self.run_cli("arc", "add", str(handoff_file), "--slug", "missing", "--target", "juniper-gone")[0], 2)
+            self.assertEqual(self.run_cli("arc", "add", str(handoff_file), "--slug", "dots", "--target", "../juniper-other")[0], 2)
+            self.assertEqual(self.run_cli("arc", "add", str(handoff_file), "--slug", "x", "--target", "juniper-other")[0], 0)
+            self.assertEqual(self.run_cli("task", "add", "x", "--title", "Document the new entry", "--file", "notes.md", "--category", "docs", "--check", "grep -q 'new entry' notes.md")[0], 0)
+            self.assertEqual(self.run_cli("task", "triage", "x")[0], 0)
+            self.assertEqual(self.run_cli("queue", "add", "x", "1", "--kind", "attempt", "--model", "m", "--base", "HEAD")[0], 0)
+        conn = sqlite3.connect(self.db)
+        self.addCleanup(conn.close)
+        self.assertEqual(conn.execute("SELECT slug, target FROM arcs").fetchall(), [("x", "juniper-other")])
+        self.assertEqual(conn.execute("SELECT repo, base_sha FROM queue").fetchall(), [(str(other), other_base)])  # not home's
+
     def test_a_source_handoff_outside_the_checkout_is_stored_absolute(self):
         """2026-12-20: a handoff under the primary checkout's tmp/, taken in by a relative path, was resolved
         against the dispatching worktree, and the session was told its source was missing."""
@@ -472,7 +490,7 @@ def write_agents(juniper: Path) -> None:
 def make_repo(root: Path, name: str = "proj") -> tuple[Path, str]:
     """A scratch repository: a buggy module, a docs file, one commit."""
     repo = root / name
-    repo.mkdir(parents=True)
+    repo.mkdir(parents=True, exist_ok=True)  # write_agents may have made it, holding AGENTS.md
     git(repo, "init", "-q", "-b", "main")
     for key, value in (("user.email", "test@example.invalid"), ("user.name", "t"), ("commit.gpgsign", "false")):
         git(repo, "config", key, value)
@@ -1313,7 +1331,7 @@ class DispatchTests(unittest.TestCase):
         self.root = Path(tmp.name)
         self.juniper = self.root / "Juniper"
         write_agents(self.juniper)
-        self.repo, _ = make_repo(self.juniper, "proj")
+        self.repo, _ = make_repo(self.juniper, "juniper-ml")  # the repository the standing references live in
         for ref in handoff.STANDING_REFS:  # the paths every full handoff cites
             path = self.repo / ref / "README.md" if ref.endswith("/") else self.repo / ref
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -1342,6 +1360,17 @@ class DispatchTests(unittest.TestCase):
 
     def dispatch(self, task=None, **kw):
         return cloud_dispatch.dispatch(self.conn, CFG, self.arc, task, self.repo, self.juniper, **{"base": self.base, **self.kw, **kw})
+
+    def test_a_handoff_for_another_target_cites_juniper_mls_files_by_absolute_path(self):
+        """Plan §9.9: the plan, open_signed_pr.py and the handoff directory are juniper-ml's, and another target's
+        base commit has none of them, so a relative citation failed the rubric's path check."""
+        other, base = make_repo(self.juniper, "juniper-other")
+        r = cloud_dispatch.dispatch(self.conn, CFG, self.arc, self.docs, other, self.juniper, **{**self.kw, "base": base, "dry_run": True})
+        text = Path(r["handoff"]).read_text()
+        for ref in (handoff.PLAN, handoff.SIGNED_PR):
+            self.assertIn(f"`{self.juniper / 'juniper-ml' / ref}`", text)
+        self.assertIn(f"`{self.juniper / 'juniper-ml' / handoff.HANDOFFS.rstrip('/')}/`", text)
+        self.assertIn(f"`{handoff.PLAN}`", Path(self.dispatch(self.docs, dry_run=True)["handoff"]).read_text())  # juniper-ml's own: relative
 
     def calls(self, n):
         """The stub's first n invocations; nohup runs it in the background, so wait for them."""
@@ -1648,7 +1677,7 @@ class QueueTests(unittest.TestCase):
             conn.close()
             conn = db.connect(path)
             self.addCleanup(conn.close)
-            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 4)
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], len(db.MIGRATIONS))
             self.assertEqual((db.get_session(conn, 1)["kind"], db.get_session(conn, 1)["state"]), ("cloud", "closed"))
             self.assertEqual(db.queue_rows(conn), [])
 
@@ -1660,7 +1689,7 @@ class WorkerTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.repo, self.base = make_repo(self.root)
+        self.repo, self.base = make_repo(self.root, "juniper-ml")  # `queue add` resolves an arc's target, juniper-ml by default
         self.dbpath = str(self.root / "s.db")
         self.conn = db.connect(self.dbpath)
         self.addCleanup(self.conn.close)
