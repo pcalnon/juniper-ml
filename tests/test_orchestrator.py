@@ -562,6 +562,23 @@ class EditBlockTests(unittest.TestCase):
         self.assertEqual(local_attempt.parse_edits(mixed)[0]["search"], "1: one\nplain\n")
         self.assertEqual(local_attempt.parse_edits("FILE: `a.md`\n<<<<<<< SEARCH\none\n=======\nTWO\n>>>>>>> REPLACE\n")[0]["file"], "a.md")
 
+    def test_excerpt_line_numbers_never_reach_the_file_through_a_replace(self):
+        """Shadow round 3's attempt 182: a numbered SEARCH was stripped and its numbered REPLACE was written as is."""
+        block = "FILE: a.md\n<<<<<<< SEARCH\n{s}=======\n{r}>>>>>>> REPLACE\n"
+        both = local_attempt.parse_edits(block.format(s="942: one\n943: two\n", r="942: one\n943: TWO\n"))
+        self.assertEqual((both[0]["search"], both[0]["replace"]), ("one\ntwo\n", "one\nTWO\n"))
+        refused = [
+            ("942: one\n943: two\n", "942: one\nTWO\n"),  # some REPLACE lines numbered after a numbered SEARCH
+            ("one\ntwo\n", "942: one\n943: TWO\n"),  # a fully numbered REPLACE after a plain SEARCH
+        ]
+        for search, replace in refused:
+            with self.subTest(replace=replace):
+                with self.assertRaisesRegex(local_attempt.AttemptError, r"REPLACE lines start with an excerpt's line number \(`942:`\)"):
+                    local_attempt.parse_edits(block.format(s=search, r=replace))
+        # A plain SEARCH keeps a REPLACE whose content only partly looks numbered, such as a YAML mapping.
+        kept = local_attempt.parse_edits(block.format(s="codes:\n", r="codes:\n  8: eight\n"))
+        self.assertEqual(kept[0]["replace"], "codes:\n  8: eight\n")
+
 
 class GateTests(unittest.TestCase):
     """The gate runner against known-good and known-bad diffs, with a stand-in pre-commit (CI has none)."""
