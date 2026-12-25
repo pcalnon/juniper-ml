@@ -19,6 +19,9 @@ Created: 2026-12-21
 from __future__ import annotations
 
 import fnmatch
+import os
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -155,6 +158,50 @@ class LockfileSnapshotCheckTest(unittest.TestCase):
         self.assert_exit(_run(clone), 0)
         _write(clone, PIP_A, "tampered\n")
         self.assert_exit(_run(clone), 1)
+
+    def test_ref_judges_the_commit_not_the_working_tree(self) -> None:
+        clean = _git(self.repo, "rev-parse", "HEAD").strip()
+        content = (self.repo / PIP_B).read_bytes()
+        (self.repo / PIP_B).unlink()
+        _commit(self.repo, "delete a snapshot")
+        (self.repo / PIP_B).write_bytes(content)  # put back in the working tree only
+        self.assert_exit(_run(self.repo), 0)
+        cp = _run(self.repo, "--ref", "HEAD")
+        self.assert_exit(cp, 1)
+        self.assertIn(f"MISSING: {PIP_B} was added on this history and no longer exists in HEAD", cp.stdout)
+        self.assert_exit(_run(self.repo, "--ref", clean), 0)
+        _write(self.repo, PIP_A, "tampered\n")
+        self.assert_exit(_run(self.repo, "--ref", clean), 0)  # an edited working tree does not move a commit's verdict
+
+    def test_ref_refuses_restore(self) -> None:
+        cp = _run(self.repo, "--ref", "HEAD", "--restore")
+        self.assert_exit(cp, 2)
+        self.assertIn("cannot be combined with --ref", cp.stderr)
+
+    def test_the_pre_push_hook_entry_fails_a_pushed_commit_that_deletes_a_snapshot(self) -> None:
+        """The hook as configured: its entry run as pre-commit runs it (shlex-split, no shell) with PRE_COMMIT_TO_REF."""
+        doc = yaml.safe_load((REPO_ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8"))
+        hooks = {h["id"]: h for repo in doc["repos"] for h in repo["hooks"]}
+        hook = hooks["lockfile-snapshots-push"]
+        self.assertEqual((hook["stages"], hook["pass_filenames"], hook["always_run"]), (["pre-push"], False, True))
+        (self.repo / "util").mkdir()
+        shutil.copy2(SCRIPT, self.repo / "util" / SCRIPT.name)  # the entry runs util/lockfile_snapshot_check.py of the checkout
+        _commit(self.repo, "add the check")
+        clean = _git(self.repo, "rev-parse", "HEAD").strip()
+        content = (self.repo / PIP_B).read_bytes()
+        (self.repo / PIP_B).unlink()
+        _commit(self.repo, "delete a snapshot")
+        (self.repo / PIP_B).write_bytes(content)
+
+        def push(ref: str) -> subprocess.CompletedProcess:
+            env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "PRE_COMMIT_"))}
+            env["PRE_COMMIT_TO_REF"] = ref
+            return subprocess.run(shlex.split(hook["entry"]), cwd=self.repo, env=env, capture_output=True, text=True, timeout=120)
+
+        cp = push(_git(self.repo, "rev-parse", "HEAD").strip())
+        self.assert_exit(cp, 1)
+        self.assertIn(f"MISSING: {PIP_B}", cp.stdout)
+        self.assert_exit(push(clean), 0)
 
 
 class DependabotExcludesSnapshotsTest(unittest.TestCase):
