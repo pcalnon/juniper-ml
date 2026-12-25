@@ -866,9 +866,14 @@ jobs:
           python3 -m unittest -v tests/test_lockfile_update_workflow.py
           # tests/test_lockfile_snapshot_check.py: the timestamped conf/*_ci_<stamp> lockfile snapshots
           # are historical records. util/lockfile_snapshot_check.py must fail a snapshot that differs from
-          # the blob it was added with (and refuse a shallow HEAD history); .github/dependabot.yml must
-          # exclude every pip snapshot while keeping conf/requirements_ci.txt in scope.
+          # the blob it was added with (and refuse a shallow HEAD history), --ref and the pre-push hook must
+          # judge a commit rather than the working tree; .github/dependabot.yml must exclude every pip
+          # snapshot while keeping conf/requirements_ci.txt in scope.
           python3 -m unittest -v tests/test_lockfile_snapshot_check.py
+          # tests/test_build_observability_venv.py: util/build_observability_venv.py builds the venv util/run_tests.py
+          # runs the observability lane in. Its pip specs and sentry-sdk check must be ci-observability.yml's, a
+          # linked worktree must build under the primary checkout, and a non-venv directory is never removed.
+          python3 -m unittest -v tests/test_build_observability_venv.py
           # tests/test_p04_log_marker_census_tables.py: the p04 marker census's hand-kept tables. Every
           # EXCLUDED_FILES and CURATED entry must name a tracked file and give a reason, CURATED must never
           # assign UNCLASSIFIED, and no file may be both curated and excluded. CI cannot run the census itself.
