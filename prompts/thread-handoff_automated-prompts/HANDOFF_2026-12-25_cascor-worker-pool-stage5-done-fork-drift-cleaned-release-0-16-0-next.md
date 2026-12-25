@@ -3,16 +3,16 @@
 **Date**: 2026-12-25
 **From thread**: https://ampcode.com/threads/T-01a29fb4-0999-70e0-8261-5b7414426054
 **Supersedes**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-25_cascor-worker-pool-0-15-2-released-worker-251-fixed-stage5-started.md`
-**Plan**: `juniper-ml/notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` (the plan, v0.10.0 once juniper-ml#PRNUM merges)
+**Plan**: `juniper-ml/notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` (the plan, v0.10.0 once juniper-ml#3122 merges)
 
 ## Goal
 
 Every stage of the plan (§4.1, stages 0 to 5) has landed. juniper-cascor `main` serves `/ws/v1/workers` from
 juniper-service-core's pool only: pcalnon/juniper-cascor#824 (merge `815b36cf`, 2026-12-25) deleted cascor's own pool,
-and juniper-ml#PRNUM drops its sites from the fork-drift gate. **Nothing in the arc is running.** What remains, each
+and juniper-ml#3122 drops its sites from the fork-drift gate. **Nothing in the arc is running.** What remains, each
 waiting on the Overtoad:
 
-1. **Confirm juniper-ml#PRNUM merged** (auto-merge on). It must land before the weekly `docs-full-check.yml` run on
+1. **Confirm juniper-ml#3122 merged** (auto-merge on). It must land before the weekly `docs-full-check.yml` run on
    **Monday 2026-12-28 06:00Z** (cron `0 6 * * 1`), which otherwise fails
    `test_fork_files_named_by_the_registry_exist` on every file #824 deleted. Measured locally against the primary
    juniper-cascor checkout at `815b36cf`: unchanged `main` fails 16 subtests; the branch passes all 18 tests. If it is
@@ -43,7 +43,7 @@ waiting on the Overtoad:
   now `test_worker_pool.py`. A real juniper-cascor-worker 0.6.1 trained 3 of 3 in each of two remote rounds
   (`util/ad-hoc/2026-12-22_worker_pool_real_worker_e2e.py --pool shared`). Sequence Safety was waived by an empty signed
   commit with enumerated `Allow-Symbol-Loss:` and `Allow-Docs-Rewrite:` trailers. **Unreleased.**
-- **Stage 5, juniper-ml half**: juniper-ml#PRNUM. `tests/test_service_fork_drift.py` drops the 16 cascor worker-pool
+- **Stage 5, juniper-ml half**: juniper-ml#3122. `tests/test_service_fork_drift.py` drops the 16 cascor worker-pool
   sites and the `KNOWN_GAP` row `worker-result-total-byte-budget-cascor`; the 12 worker-pool rows keep their shared
   package sites, so the gate holds 21 guards at 49 sites and no `KNOWN_GAP` row. Also in it: `docs/REFERENCE.md` 0.6.143,
   a CHANGELOG `[Unreleased]` entry, the plan at v0.10.0 (status line, §4.1 row 5, §6.1, §6.3), and this handoff.
@@ -59,7 +59,7 @@ waiting on the Overtoad:
   to update.
 - **Worktrees on disk from this arc** (check each `tmp/` against the retention rule in `Juniper/AGENTS.md` before
   removing): the two earlier handoffs' lists, plus
-  `juniper-ml--chore--fork-drift-drop-cascor-pool--20261225-1650--6d96e4e3` (juniper-ml#PRNUM; its `tmp/` holds the
+  `juniper-ml--chore--fork-drift-drop-cascor-pool--20261225-1650--6d96e4e3` (juniper-ml#3122; its `tmp/` holds the
   guard-count script `count_guards.py`, the REFERENCE rewrite helper and the `[all]` dry-run report). The stage 5
   cascor worktree `juniper-cascor--feature--worker-pool-stage5-delete-fork--20261225-0909--b5f43b76` holds the #824
   test logs and `e2e-stage5.log`. Merged PRs' remote branches remain; deleting them needs the Overtoad's approval.
@@ -68,7 +68,7 @@ waiting on the Overtoad:
 
 ```bash
 J=/home/pcalnon/Development/python/Juniper
-gh pr view PRNUM -R pcalnon/juniper-ml --json state,mergedAt,mergeStateStatus
+gh pr view 3122 -R pcalnon/juniper-ml --json state,mergedAt,mergeStateStatus
 cd $J/juniper-cascor && git fetch -q origin && git log -3 --oneline origin/main     # 815b36cf or later
 git grep -n "remote_workers_pool:" origin/main -- src/api/settings.py              # Literal["shared"]
 curl -s https://pypi.org/pypi/juniper-cascor/json | python3 -c "import json,sys;print(json.load(sys.stdin)['info']['version'])"   # 0.15.2 until 0.16.0 ships
