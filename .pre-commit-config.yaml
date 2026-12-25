@@ -81,12 +81,14 @@ repos:
         # corrupt the final hunk -- so "tidying" one silently produces a patch that no longer
         # applies. Observed 2026-08-20 on util/ad-hoc/*_diag.patch.
         exclude: '\.(patch|diff)$'
+        stages: [pre-commit]  # its manifest adds pre-push, which default_stages cannot narrow (G6)
       - id: trailing-whitespace
         name: Trim trailing whitespace
         args: [--markdown-linebreak-ext=md]
         # Same reason as end-of-file-fixer above: this hook strips the single leading space that
         # marks a blank CONTEXT line, which is exactly the byte `git apply` needs.
         exclude: '\.(patch|diff)$'
+        stages: [pre-commit]  # its manifest adds pre-push, which default_stages cannot narrow (G6)
       - id: check-merge-conflict
         name: Check for merge conflicts
       - id: check-added-large-files
