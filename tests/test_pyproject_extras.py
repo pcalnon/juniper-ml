@@ -179,9 +179,9 @@ EXPECTED_EXTRAS = {
         "juniper-cascor-worker>=0.4.0",
     },
     "servers": {
-        "juniper-canopy[juniper-cascor,juniper-data]>=0.9.0",
+        "juniper-canopy[juniper-cascor,juniper-data]>=0.11.0",
         "juniper-cascor[api,juniper-data]>=0.12.0",
-        "juniper-data[api]>=0.17.1",
+        "juniper-data[api]>=0.18.1",
     },
     "tools": {
         "juniper-ci-tools>=0.1.0",
@@ -196,7 +196,7 @@ EXPECTED_EXTRAS = {
     },
     "recurrence": {
         "juniper-recurrence-model>=0.8.0,<0.9.0",
-        "juniper-recurrence>=0.9.0,<0.10.0",
+        "juniper-recurrence>=0.9.2,<0.10.0",
         "juniper-recurrence-client>=0.3.0,<0.5.0",
     },
     "all": {
