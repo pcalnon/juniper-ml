@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The fork-drift gate's worker-pool guards hold in the shared pool alone** (stage 5 of
+  `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`). juniper-cascor#824 deleted
+  cascor's own pool, so `tests/test_service_fork_drift.py` drops its 16 cascor worker-pool sites and the `KNOWN_GAP`
+  row `worker-result-total-byte-budget-cascor`. The 12 worker-pool rows keep their shared-package sites, which
+  juniper-cascor and juniper-recurrence both import; the gate holds 21 guards at 49 sites, none `KNOWN_GAP`. Without
+  this, the weekly `docs-full-check.yml` run failed `test_fork_files_named_by_the_registry_exist` on every deleted
+  cascor file. `docs/REFERENCE.md` (0.6.143) has the counts.
+
 ## [0.12.0] - 2026-12-24
 
 ### Added
