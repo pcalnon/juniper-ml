@@ -7,7 +7,7 @@ Author: Paul Calnon (authored via Amp)
 Created: 2026-12-21
 Status: permanent utility
 Related: .github/dependabot.yml (exclude-paths); .github/workflows/ci.yml (pre-commit job step);
-         .pre-commit-config.yaml (lockfile-snapshots hook);
+         .pre-commit-config.yaml (lockfile-snapshots and lockfile-snapshots-push hooks);
          tests/test_lockfile_snapshot_check.py; docs/REFERENCE.md § Lockfile Update
 
 Why this exists
@@ -28,7 +28,9 @@ What it checks
 --------------
 For every file matching ``SNAPSHOT_PATHSPECS`` that was ever added on ``HEAD``'s history, the
 working-tree file must exist and hash to the blob of the commit that first added it. A snapshot
-the current tree adds (not yet committed) is not checked. The check needs full history: when a
+the current tree adds (not yet committed) is not checked. With ``--ref REF`` it checks the files in commit REF
+against REF's history instead, which is how the pre-push hook judges the commit being pushed: pre-commit passes
+no deleted file to a pre-commit-stage hook, so a commit that only deletes a snapshot is caught at push time. The check needs full history: when a
 shallow boundary is an ancestor of ``HEAD`` it exits 2 rather than pass on a partial view. A
 shallow graft off ``HEAD``'s history (a stray depth-limited fetch of some other branch) is ignored.
 
@@ -36,6 +38,7 @@ Usage
 -----
     python3 util/lockfile_snapshot_check.py [--root DIR]
     python3 util/lockfile_snapshot_check.py [--root DIR] --restore
+    python3 util/lockfile_snapshot_check.py [--root DIR] --ref REF
 
 ``--restore`` rewrites each changed or missing snapshot with the content it was added with, then
 checks again. Commit the result.
@@ -68,21 +71,21 @@ def _git(root: Path, *args: str, stdin: str | None = None) -> str:
     return cp.stdout
 
 
-def history_is_truncated(root: Path) -> bool:
-    """True when a shallow boundary sits on HEAD's history (a graft elsewhere does not matter)."""
+def history_is_truncated(root: Path, ref: str = "HEAD") -> bool:
+    """True when a shallow boundary sits on ``ref``'s history (a graft elsewhere does not matter)."""
     shallow = Path(_git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()) / "shallow"
     if not shallow.is_file():
         return False
     for sha in shallow.read_text().split():
-        cp = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True)
+        cp = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", sha, ref], capture_output=True)
         if cp.returncode == 0:
             return True
     return False
 
 
-def added_blobs(root: Path) -> dict[str, str]:
-    """Map each snapshot ever added on HEAD's history to the blob sha it was first added with."""
-    out = _git(root, "log", "--no-show-signature", "--no-renames", "--diff-filter=A", "--format=%x00%H", "--name-only", "HEAD", "--", *SNAPSHOT_PATHSPECS)
+def added_blobs(root: Path, ref: str = "HEAD") -> dict[str, str]:
+    """Map each snapshot ever added on ``ref``'s history to the blob sha it was first added with."""
+    out = _git(root, "log", "--no-show-signature", "--no-renames", "--diff-filter=A", "--format=%x00%H", "--name-only", ref, "--", *SNAPSHOT_PATHSPECS)
     first_add: dict[str, str] = {}
     commit = ""
     for line in out.splitlines():
@@ -97,12 +100,20 @@ def added_blobs(root: Path) -> dict[str, str]:
     return dict(zip(paths, batch.split()))
 
 
-def find_drift(root: Path, expected: dict[str, str]) -> tuple[list[str], list[str]]:
-    """Return (changed, missing) snapshot paths."""
-    present = [p for p in expected if (root / p).is_file()]
-    missing = [p for p in expected if p not in present]
-    actual = _git(root, "hash-object", "--", *present).split() if present else []
-    changed = [p for p, sha in zip(present, actual) if sha != expected[p]]
+def find_drift(root: Path, expected: dict[str, str], ref: str | None = None) -> tuple[list[str], list[str]]:
+    """Return (changed, missing) snapshot paths: in the working tree, or in commit ``ref`` when one is given."""
+    if ref is None:
+        present = [p for p in expected if (root / p).is_file()]
+        actual = dict(zip(present, _git(root, "hash-object", "--", *present).split())) if present else {}
+    else:
+        actual = {}
+        # ls-tree reads its paths as literal prefixes, not globs: list conf/ and keep the expected paths.
+        for line in _git(root, "ls-tree", "-r", "--full-tree", ref, "--", "conf/").splitlines():
+            meta, _, path = line.partition("\t")
+            if path in expected:
+                actual[path] = meta.split()[2]
+    missing = [p for p in expected if p not in actual]
+    changed = [p for p in expected if p in actual and actual[p] != expected[p]]
     return changed, missing
 
 
@@ -118,15 +129,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="repository root (default: this checkout)")
     parser.add_argument("--restore", action="store_true", help="rewrite changed or missing snapshots with the content they were added with")
+    parser.add_argument("--ref", help="check the snapshots in this commit and its history instead of the working tree and HEAD's (the pre-push hook's mode)")
     args = parser.parse_args(argv)
+    if args.ref is not None and args.restore:
+        parser.error("--restore writes the working tree; it cannot be combined with --ref")
     root = args.root.resolve()
 
     try:
-        if history_is_truncated(root):
-            print("ERROR: HEAD's history is shallow; this check needs full history (actions/checkout fetch-depth: 0).", file=sys.stderr)
+        ref = args.ref or "HEAD"
+        if history_is_truncated(root, ref):
+            print(f"ERROR: {ref}'s history is shallow; this check needs full history (actions/checkout fetch-depth: 0).", file=sys.stderr)
             return 2
-        expected = added_blobs(root)
-        changed, missing = find_drift(root, expected)
+        expected = added_blobs(root, ref)
+        changed, missing = find_drift(root, expected, args.ref)
         if args.restore and (changed or missing):
             restore(root, expected, changed + missing)
             for path in changed + missing:
@@ -139,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     for path in changed:
         print(f"CHANGED: {path} differs from the content it was added with")
     for path in missing:
-        print(f"MISSING: {path} was added on this history and no longer exists")
+        print(f"MISSING: {path} was added on this history and no longer exists" + (f" in {args.ref}" if args.ref else ""))
     if changed or missing:
         print(
             "Lockfile snapshots are historical records and must never be edited. "

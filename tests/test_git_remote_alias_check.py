@@ -927,7 +927,8 @@ class PreCommitHookConfigTest(unittest.TestCase):
         # (pre-commit-hooks v6.0.0, isort), so the config narrows them itself.
         manifest_staged = {"check-added-large-files", "isort"}
         at_push = sorted(hook["id"] for repo in self.config["repos"] for hook in repo["hooks"] if "pre-push" in hook.get("stages", ["pre-push"] if hook["id"] in manifest_staged else default))
-        self.assertEqual(at_push, ["git-remote-alias"])
+        # lockfile-snapshots-push joins the stage on purpose: one check of the pushed commit, no files, no lint.
+        self.assertEqual(at_push, ["git-remote-alias", "lockfile-snapshots-push"])
 
     def test_the_minimum_pre_commit_version_knows_the_pre_push_stage(self) -> None:
         # pre-commit 3.2.0 renamed the stages (push became pre-push); an older release rejects this config.
