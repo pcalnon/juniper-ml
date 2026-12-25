@@ -524,12 +524,60 @@ class EditBlockTests(unittest.TestCase):
             self.assertEqual(local_attempt.apply_edits(root, [{"file": "docs/new.md", "search": "", "replace": "body\n"}], ["docs/new.md"]), ["docs/new.md"])
             self.assertEqual((root / "docs" / "new.md").read_text(), "body\n")
 
+    def test_a_search_the_file_lacks_applies_as_a_unique_fragment_or_wrapped_sentence(self):
+        """Plan §9.7's replay: a one-line SEARCH that is part of one line, or (Markdown only) a sentence the file wraps, applies
+        when it matches exactly once; anything ambiguous, short, multi-line or outside those rules stays malformed."""
+        doc = "# T\n\n| **P0.3** Volume census | open since 2026-09-02 |\n\nThe reconciliation ran at 09:14 UTC and\n  found seven stale rows in the table.\n- The census holds forty entries today.\n- The census holds forty entries today.\n"
+        sentence = "ran at 09:14 UTC and found seven stale rows"
+        cases = [
+            ("a.md", "Volume census | open since 2026-09-02\n", "Volume census | closed 2026-12-24\n", "fragment", doc.replace("open since 2026-09-02", "closed 2026-12-24")),
+            ("a.md", sentence + "\n", "ran at 10:02 UTC and found six stale rows\n", "wrapped", doc.replace("ran at 09:14 UTC and\n  found seven", "ran at 10:02 UTC and found six")),
+            ("a.md", "holds forty entries today\n", "holds forty-one entries\n", None, None),  # matches twice
+            ("a.md", "Volume census\n", "Size census\n", None, None),  # under 20 characters
+            ("a.md", "Volume census | open since 2026-09-02\n", "x\ny\n", None, None),  # a REPLACE of two lines
+            ("a.py", sentence + "\n", "ran later\n", None, None),  # wrapped rule is Markdown only
+            ("a.md", "stale rows in the table. - The census holds\n", "x\n", None, None),  # runs into a list item
+        ]
+        for rel, search, replace, rule, want in cases:
+            with self.subTest(rel=rel, search=search):
+                with tempfile.TemporaryDirectory() as d:
+                    (Path(d) / rel).write_text(doc)
+                    edit = {"file": rel, "search": search, "replace": replace}
+                    if rule is None:
+                        with self.assertRaisesRegex(local_attempt.AttemptError, "found 0 times"):
+                            local_attempt.apply_edits(Path(d), [edit], [rel])
+                        self.assertEqual((Path(d) / rel).read_text(), doc)
+                    else:
+                        local_attempt.apply_edits(Path(d), [edit], [rel])
+                        self.assertEqual(((Path(d) / rel).read_text(), edit["match"]), (want, rule))
+        # A sentence wrapped in two places, over two lines in one and three in the other, is ambiguous.
+        twice = "Alpha beta gamma\ndelta epsilon zeta.\n\nAlpha beta\ngamma delta\nepsilon zeta.\n"
+        self.assertIsNone(local_attempt.loose_match(twice, "beta gamma delta epsilon\n", "x\n", "b.md"))
+        self.assertEqual(local_attempt.loose_match(twice.split("\n\n")[1], "beta gamma delta epsilon\n", "B G D E\n", "b.md"), ("wrapped", "Alpha B G D E zeta.\n"))
+
     def test_line_numbers_are_stripped_only_from_a_fully_numbered_search(self):
         numbered = "FILE: a.md\r\n<<<<<<< SEARCH\r\n1: one\r\n2: two\r\n=======\r\nboth\r\n>>>>>>> REPLACE\r\n"
         self.assertEqual(local_attempt.parse_edits(numbered), [{"file": "a.md", "search": "one\ntwo\n", "replace": "both\n"}])
         mixed = "FILE: a.md\n<<<<<<< SEARCH\n1: one\nplain\n=======\nx\n>>>>>>> REPLACE\n"
         self.assertEqual(local_attempt.parse_edits(mixed)[0]["search"], "1: one\nplain\n")
         self.assertEqual(local_attempt.parse_edits("FILE: `a.md`\n<<<<<<< SEARCH\none\n=======\nTWO\n>>>>>>> REPLACE\n")[0]["file"], "a.md")
+
+    def test_excerpt_line_numbers_never_reach_the_file_through_a_replace(self):
+        """Shadow round 3's attempt 182: a numbered SEARCH was stripped and its numbered REPLACE was written as is."""
+        block = "FILE: a.md\n<<<<<<< SEARCH\n{s}=======\n{r}>>>>>>> REPLACE\n"
+        both = local_attempt.parse_edits(block.format(s="942: one\n943: two\n", r="942: one\n943: TWO\n"))
+        self.assertEqual((both[0]["search"], both[0]["replace"]), ("one\ntwo\n", "one\nTWO\n"))
+        refused = [
+            ("942: one\n943: two\n", "942: one\nTWO\n"),  # some REPLACE lines numbered after a numbered SEARCH
+            ("one\ntwo\n", "942: one\n943: TWO\n"),  # a fully numbered REPLACE after a plain SEARCH
+        ]
+        for search, replace in refused:
+            with self.subTest(replace=replace):
+                with self.assertRaisesRegex(local_attempt.AttemptError, r"REPLACE lines start with an excerpt's line number \(`942:`\)"):
+                    local_attempt.parse_edits(block.format(s=search, r=replace))
+        # A plain SEARCH keeps a REPLACE whose content only partly looks numbered, such as a YAML mapping.
+        kept = local_attempt.parse_edits(block.format(s="codes:\n", r="codes:\n  8: eight\n"))
+        self.assertEqual(kept[0]["replace"], "codes:\n  8: eight\n")
 
 
 class GateTests(unittest.TestCase):

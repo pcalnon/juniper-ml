@@ -1,0 +1,11 @@
+attempt	model	task	shape	verdict	note
+220	qwen2.5-coder:7b	11	line-edit	approve	
+221	qwen2.5-coder:7b	12	line-edit	-	round 2's SEARCH quotes its own rewritten text
+222	qwen2.5-coder:7b	13	line-edit	approve	
+223	qwen2.5-coder:7b	14	line-edit	approve	
+224	qwen2.5-coder:7b	15	line-edit	-	MERGED without the `6276c459` the task names; P4 failed
+225	qwen2.5-coder:7b	16	line-edit	-	searched the P1.1 row, not the isEnabledFor line
+226	qwen2.5-coder:7b	17	line-edit	approve	
+227	qwen2.5-coder:7b	18	line-edit	approve	
+228	qwen2.5-coder:7b	19	line-edit	-	added a closing ` |` the row lacks, so no fragment match
+229	qwen2.5-coder:7b	20	line-edit	approve	

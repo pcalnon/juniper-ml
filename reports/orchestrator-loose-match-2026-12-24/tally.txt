@@ -1,0 +1,49 @@
+176	qwen2.5-coder:7b	11	line-edit	passed	rounds=1	loose=-	verdict=approve
+177	qwen2.5-coder:7b	12	line-edit	malformed	rounds=2	loose=-	verdict=-
+178	qwen2.5-coder:7b	13	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+179	qwen2.5-coder:7b	14	line-edit	passed	rounds=1	loose=-	verdict=approve
+180	qwen2.5-coder:7b	15	line-edit	malformed	rounds=2	loose=-	verdict=-
+181	qwen2.5-coder:7b	16	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+182	qwen2.5-coder:7b	17	line-edit	passed	rounds=1	loose=-	verdict=rework
+183	qwen2.5-coder:7b	18	line-edit	passed	rounds=1	loose=-	verdict=approve
+184	qwen2.5-coder:7b	19	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+185	qwen2.5-coder:7b	20	line-edit	passed	rounds=1	loose=-	verdict=approve
+186	qwen2.5-coder:7b	21	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+187	qwen2.5-coder:7b	22	line-edit	passed	rounds=1	loose=-	verdict=approve
+188	qwen2.5-coder:7b	23	wrapped-edit	passed	rounds=1	loose=-	verdict=approve
+189	qwen2.5-coder:7b	24	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=approve
+190	qwen2.5-coder:7b	25	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+191	qwen2.5-coder:7b	26	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+192	qwen2.5-coder:7b	27	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+193	qwen2.5-coder:7b	23	wrapped-edit	passed	rounds=1	loose=-	verdict=approve
+194	qwen2.5-coder:7b	24	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=approve
+195	qwen2.5-coder:7b	25	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+196	qwen2.5-coder:7b	26	wrapped-edit	passed	rounds=1	loose=-	verdict=approve
+197	qwen2.5-coder:7b	27	wrapped-edit	failed	rounds=2	loose=-	verdict=-
+198	qwen3:8b	11	line-edit	passed	rounds=1	loose=-	verdict=approve
+199	qwen3:8b	12	line-edit	malformed	rounds=2	loose=-	verdict=-
+200	qwen3:8b	13	line-edit	passed	rounds=1	loose=-	verdict=approve
+201	qwen3:8b	14	line-edit	passed	rounds=1	loose=-	verdict=approve
+202	qwen3:8b	15	line-edit	failed	rounds=2	loose=-	verdict=-
+203	qwen3:8b	16	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+204	qwen3:8b	17	line-edit	failed	rounds=2	loose=-	verdict=-
+205	qwen3:8b	18	line-edit	passed	rounds=1	loose=-	verdict=approve
+206	qwen3:8b	19	line-edit	passed	rounds=1	loose=fragment	verdict=approve
+207	qwen3:8b	20	line-edit	passed	rounds=1	loose=-	verdict=approve
+208	qwen3:8b	21	line-edit	malformed	rounds=2	loose=-	verdict=-
+209	qwen3:8b	22	line-edit	malformed	rounds=2	loose=-	verdict=-
+210	qwen3:8b	23	wrapped-edit	passed	rounds=1	loose=-	verdict=rework
+211	qwen3:8b	24	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=rework
+212	qwen3:8b	25	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+213	qwen3:8b	26	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=approve
+214	qwen3:8b	27	wrapped-edit	error	rounds=1	loose=-	verdict=-
+215	qwen3:8b	23	wrapped-edit	passed	rounds=1	loose=-	verdict=rework
+216	qwen3:8b	24	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=approve
+217	qwen3:8b	25	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+218	qwen3:8b	26	wrapped-edit	passed	rounds=1	loose=wrapped	verdict=approve
+219	qwen3:8b	27	wrapped-edit	malformed	rounds=2	loose=-	verdict=-
+model	shape	attempts	passed every gate	lead approves	malformed	failed a gate	passed by a loose rule (fragment, wrapped)	model s per attempt
+qwen2.5-coder:7b	line-edit	12	10	9	2	0	4 (4, 0)	43
+qwen2.5-coder:7b	wrapped-edit	10	5	5	4	1	2 (0, 2)	42
+qwen3:8b	line-edit	12	7	7	3	2	2 (2, 0)	94
+qwen3:8b	wrapped-edit	10	6	3	3	0	4 (0, 4)	76
