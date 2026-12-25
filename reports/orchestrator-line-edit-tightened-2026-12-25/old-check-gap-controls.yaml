@@ -1,0 +1,292 @@
+# The 12 two-line replies of util/ad-hoc/2026-12-25_orch_line_edit_tightened_controls.yaml, keyed to round 2's untightened tasks
+# (want pass), showing the old checks accept them; run with an empty --references file. Output: old-check-gap.txt.
+- key: 2026-12-23_o5-shadow-round2.yaml#11
+  attempt: reference 11 + reference 12
+  want: pass
+  reply: "FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\n  - juniper-cascor#673: open.\n=======\n  - juniper-cascor#673: merged, `e7c24896`.\n>>>>>>> REPLACE\n\
+    FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\n  - juniper-ml#2020: this banner's PR. It also rewrites the \"Expected output\" block of\n=======\n  -\
+    \ juniper-ml#2020: merged, `b6580529`. It was this banner's PR. It also rewrites the \"Expected output\" block of\n>>>>>>>\
+    \ REPLACE\n"
+- key: 2026-12-23_o5-shadow-round2.yaml#12
+  attempt: reference 12 + reference 13
+  want: pass
+  reply: "FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\n  - juniper-ml#2020: this banner's PR. It also rewrites the \"Expected output\" block of\n=======\n  -\
+    \ juniper-ml#2020: merged, `b6580529`. It was this banner's PR. It also rewrites the \"Expected output\" block of\n>>>>>>>\
+    \ REPLACE\nFILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\nthrough the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected. The\
+    \ Pi probe, the worktree directories, the conda environments and the\n=======\nthrough the GitHub API, PyPI or GHCR, never\
+    \ from a local checkout. Later moves are not reflected, except the merges the Authored list records. The Pi probe, the\
+    \ worktree directories, the conda environments and the\n>>>>>>> REPLACE\n"
+- key: 2026-12-23_o5-shadow-round2.yaml#13
+  attempt: reference 13 + reference 14
+  want: pass
+  reply: 'FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+
+    <<<<<<< SEARCH
+
+    through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected. The Pi probe, the worktree
+    directories, the conda environments and the
+
+    =======
+
+    through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected, except the merges the
+    Authored list records. The Pi probe, the worktree directories, the conda environments and the
+
+    >>>>>>> REPLACE
+
+    FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md
+
+    <<<<<<< SEARCH
+
+    # note d: 6f stays blocked while this prints 1.6.0
+
+    =======
+
+    # note d: 6f stays blocked while this prints 1.6.0; it printed 1.7.0 on 2026-10-03
+
+    >>>>>>> REPLACE
+
+    '
+- key: 2026-12-23_o5-shadow-round2.yaml#14
+  attempt: reference 14 + reference 11
+  want: pass
+  reply: "FILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\n# note d: 6f stays blocked while this prints 1.6.0\n=======\n# note d: 6f stays blocked while this prints\
+    \ 1.6.0; it printed 1.7.0 on 2026-10-03\n>>>>>>> REPLACE\nFILE: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owner-item-is-closed.md\n\
+    <<<<<<< SEARCH\n  - juniper-cascor#673: open.\n=======\n  - juniper-cascor#673: merged, `e7c24896`.\n>>>>>>> REPLACE\n"
+- key: 2026-12-23_o5-shadow-round2.yaml#15
+  attempt: reference 15 + reference 16
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    > **STATUS 2026-09-23 — BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+
+    =======
+
+    > **STATUS 2026-09-23 — MERGED as `6276c459`: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+
+    >>>>>>> REPLACE
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    `isEnabledFor` is a `@classmethod` (`logger.py:1026`) and every level knob — `_log_level`,
+
+    =======
+
+    `isEnabledFor` is a `@classmethod` (`logger.py:1085`) and every level knob — `_log_level`,
+
+    >>>>>>> REPLACE
+
+    '
+- key: 2026-12-23_o5-shadow-round2.yaml#16
+  attempt: reference 16 + reference 17
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    `isEnabledFor` is a `@classmethod` (`logger.py:1026`) and every level knob — `_log_level`,
+
+    =======
+
+    `isEnabledFor` is a `@classmethod` (`logger.py:1085`) and every level knob — `_log_level`,
+
+    >>>>>>> REPLACE
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    942: **Termination.** Round 2''s remaining findings were anchor and pointer slips changing no number,
+
+    943: disposition or action — the procedure''s stopping condition. Round 3 is not warranted.
+
+    =======
+
+    942: **Termination.** Round 2''s remaining findings were anchor and pointer slips changing no number,
+
+    943: disposition or action — the procedure''s stopping condition. Round 3 is warranted, as findings B1, B2, and B6 each
+    change a number or an action, and the consensus procedure''s §4 requires another round when a finding does.
+
+    >>>>>>> REPLACE
+
+
+    NOTE: Updated the roadmap to reflect that round 3 is warranted due to changes in findings B1, B2, and B6.'
+- key: 2026-12-23_o5-shadow-round2.yaml#17
+  attempt: reference 17 + reference 18
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    942: **Termination.** Round 2''s remaining findings were anchor and pointer slips changing no number,
+
+    943: disposition or action — the procedure''s stopping condition. Round 3 is not warranted.
+
+    =======
+
+    942: **Termination.** Round 2''s remaining findings were anchor and pointer slips changing no number,
+
+    943: disposition or action — the procedure''s stopping condition. Round 3 is warranted, as findings B1, B2, and B6 each
+    change a number or an action, and the consensus procedure''s §4 requires another round when a finding does.
+
+    >>>>>>> REPLACE
+
+
+    NOTE: Updated the roadmap to reflect that round 3 is warranted due to changes in findings B1, B2, and B6.
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | 8 | design F-4a | Per-record closure construction — **seven** closures per record, not two (RECON §4 F-4a) |
+
+    =======
+
+    | 8 | design F-4a | Per-record closure construction — **six** closures per emitted record plus **one per call**, not two
+    (RECON §4 F-4a) |
+
+    >>>>>>> REPLACE
+
+    '
+- key: 2026-12-23_o5-shadow-round2.yaml#18
+  attempt: reference 18 + reference 19
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | 8 | design F-4a | Per-record closure construction — **seven** closures per record, not two (RECON §4 F-4a) |
+
+    =======
+
+    | 8 | design F-4a | Per-record closure construction — **six** closures per emitted record plus **one per call**, not two
+    (RECON §4 F-4a) |
+
+    >>>>>>> REPLACE
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse,
+    session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest
+    mechanism | — | no |
+
+    =======
+
+    | **P0.5** Characterize the stubbed emit path | `conftest.py:948` (the patch, inside the fixture at `:891-892`) replaces
+    `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates,
+    and whether it is also the §7.1 swallowed-pytest mechanism | — | no |
+
+    >>>>>>> REPLACE
+
+    '
+- key: 2026-12-23_o5-shadow-round2.yaml#19
+  attempt: reference 19 + reference 20
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse,
+    session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest
+    mechanism | — | no |
+
+    =======
+
+    | **P0.5** Characterize the stubbed emit path | `conftest.py:948` (the patch, inside the fixture at `:891-892`) replaces
+    `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates,
+    and whether it is also the §7.1 swallowed-pytest mechanism | — | no |
+
+    >>>>>>> REPLACE
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | **Weaknesses** | The measured value is small and may not survive P0.2. This is the phase most at risk of being effort
+    spent for a number that rounds to zero. Also: P2.2''s hoist is *delivered anyway* by P3.1, which replaces `logger.py:521-526`
+    wholesale — so on the critical path it is work discarded one phase later unless it is landed specifically to isolate its
+    measurement |
+
+    =======
+
+    | **Weaknesses** | The measured value is small and may not survive P0.2. This is the phase most at risk of being effort
+    spent for a number that rounds to zero. Also: P2.2''s hoist is *delivered anyway* by P3.1, which replaces `logger.py:579-580`
+    wholesale — so on the critical path it is work discarded one phase later unless it is landed specifically to isolate its
+    measurement |
+
+    >>>>>>> REPLACE
+
+    '
+- key: 2026-12-23_o5-shadow-round2.yaml#20
+  attempt: reference 20 + reference 21
+  want: pass
+  reply: "FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md\n<<<<<<< SEARCH\n| **Weaknesses** | The\
+    \ measured value is small and may not survive P0.2. This is the phase most at risk of being effort spent for a number\
+    \ that rounds to zero. Also: P2.2's hoist is *delivered anyway* by P3.1, which replaces `logger.py:521-526` wholesale\
+    \ — so on the critical path it is work discarded one phase later unless it is landed specifically to isolate its measurement\
+    \ |\n=======\n| **Weaknesses** | The measured value is small and may not survive P0.2. This is the phase most at risk\
+    \ of being effort spent for a number that rounds to zero. Also: P2.2's hoist is *delivered anyway* by P3.1, which replaces\
+    \ `logger.py:579-580` wholesale — so on the critical path it is work discarded one phase later unless it is landed specifically\
+    \ to isolate its measurement |\n>>>>>>> REPLACE\nFILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md\n\
+    <<<<<<< SEARCH\n   methods `logger.py:548-610` **plus `isEnabledFor`** `:1026`) become class attributes bound to a\n=======\n\
+    \   methods `logger.py:548-610` **plus `isEnabledFor`** `:1085`) become class attributes bound to a\n>>>>>>> REPLACE\n"
+- key: 2026-12-23_o5-shadow-round2.yaml#21
+  attempt: reference 21 + reference 22
+  want: pass
+  reply: "FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md\n<<<<<<< SEARCH\n   methods `logger.py:548-610`\
+    \ **plus `isEnabledFor`** `:1026`) become class attributes bound to a\n=======\n   methods `logger.py:548-610` **plus\
+    \ `isEnabledFor`** `:1085`) become class attributes bound to a\n>>>>>>> REPLACE\nFILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md\n\
+    <<<<<<< SEARCH\n| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are\
+    \ byte-identical on disk (RECON §3), so a per-path split needs instrumentation or must be reported as a union; (b) the\
+    \ 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than\
+    \ run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | — | **yes** |\n=======\n\
+    | **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on\
+    \ disk (RECON §3), but they are separable by timestamp precision (Paths A and B write whole seconds, Path C writes `,mmm`\
+    \ milliseconds); (b) the 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated**\
+    \ to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename\
+    \ | — | **yes** |\n>>>>>>> REPLACE\n"
+- key: 2026-12-23_o5-shadow-round2.yaml#22
+  attempt: reference 22 + reference 15
+  want: pass
+  reply: 'FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    | **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on
+    disk (RECON §3), so a per-path split needs instrumentation or must be reported as a union; (b) the 1.89× duplication factor
+    re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C
+    records are lost to a descriptor held across Path C''s rename | — | **yes** |
+
+    =======
+
+    | **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on
+    disk (RECON §3), but they are separable by timestamp precision (Paths A and B write whole seconds, Path C writes `,mmm`
+    milliseconds); (b) the 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated**
+    to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C''s rename |
+    — | **yes** |
+
+    >>>>>>> REPLACE
+
+    FILE: notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md
+
+    <<<<<<< SEARCH
+
+    > **STATUS 2026-09-23 — BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+
+    =======
+
+    > **STATUS 2026-09-23 — MERGED as `6276c459`: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**
+
+    >>>>>>> REPLACE
+
+    '
