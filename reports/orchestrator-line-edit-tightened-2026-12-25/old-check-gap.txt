@@ -1,0 +1,13 @@
+OK   2026-12-23_o5-shadow-round2.yaml#11 (attempt reference 11 + reference 12, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#12 (attempt reference 12 + reference 13, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#13 (attempt reference 13 + reference 14, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#14 (attempt reference 14 + reference 11, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#15 (attempt reference 15 + reference 16, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#16 (attempt reference 16 + reference 17, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#17 (attempt reference 17 + reference 18, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#18 (attempt reference 18 + reference 19, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#19 (attempt reference 19 + reference 20, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#20 (attempt reference 20 + reference 21, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#21 (attempt reference 21 + reference 22, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-23_o5-shadow-round2.yaml#22 (attempt reference 22 + reference 15, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+12 of 12 references and controls behave as wanted

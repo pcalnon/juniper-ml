@@ -1,0 +1,57 @@
+OK   2026-12-25_line-edit-tightened.yaml#1: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#2: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#5: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#6: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#7: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#9: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#11: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#12: base check exit 1, reference passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt 103, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt 106, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt 110, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10 (attempt 112, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt 145, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#2 (attempt 146, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3 (attempt 147, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt 148, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#5 (attempt 149, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt 152, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt 176, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3 (attempt 178, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt 179, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#6 (attempt 181, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt 183, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#9 (attempt 184, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10 (attempt 185, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#11 (attempt 186, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#12 (attempt 187, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt 198, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3 (attempt 200, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt 201, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#6 (attempt 203, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt 205, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#9 (attempt 206, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10 (attempt 207, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt 220, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3 (attempt 222, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt 223, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#7 (attempt 226, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt 227, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10 (attempt 229, want pass): gates passed {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#1 (attempt reference 11 + reference 12, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#2 (attempt reference 12 + reference 13, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#3 (attempt reference 13 + reference 14, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#4 (attempt reference 14 + reference 11, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#5 (attempt reference 15 + reference 16, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#6 (attempt reference 16 + reference 17, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#7 (attempt reference 17 + reference 18, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#8 (attempt reference 18 + reference 19, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#9 (attempt reference 19 + reference 20, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#10 (attempt reference 20 + reference 21, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#11 (attempt reference 21 + reference 22, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+OK   2026-12-25_line-edit-tightened.yaml#12 (attempt reference 22 + reference 15, want fail): gates failed {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} 
+56 of 56 references and controls behave as wanted
