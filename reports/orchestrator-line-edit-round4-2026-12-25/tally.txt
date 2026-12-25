@@ -1,0 +1,12 @@
+220	qwen2.5-coder:7b	11	line-edit	passed	rounds=1	loose=-	verdict=approve
+221	qwen2.5-coder:7b	12	line-edit	malformed	rounds=2	loose=-	verdict=-
+222	qwen2.5-coder:7b	13	line-edit	passed	rounds=1	loose=-	verdict=approve
+223	qwen2.5-coder:7b	14	line-edit	passed	rounds=1	loose=-	verdict=approve
+224	qwen2.5-coder:7b	15	line-edit	failed	rounds=2	loose=-	verdict=-
+225	qwen2.5-coder:7b	16	line-edit	malformed	rounds=2	loose=-	verdict=-
+226	qwen2.5-coder:7b	17	line-edit	passed	rounds=1	loose=-	verdict=approve
+227	qwen2.5-coder:7b	18	line-edit	passed	rounds=1	loose=-	verdict=approve
+228	qwen2.5-coder:7b	19	line-edit	malformed	rounds=2	loose=-	verdict=-
+229	qwen2.5-coder:7b	20	line-edit	passed	rounds=1	loose=-	verdict=approve
+model	shape	attempts	passed every gate	lead approves	malformed	failed a gate	passed by a loose rule (fragment, wrapped)	model s per attempt
+qwen2.5-coder:7b	line-edit	10	6	6	3	1	0 (0, 0)	22
