@@ -45,7 +45,8 @@
 ## Known Issues
 
 - **The `own` pool keeps the bug.** With `JUNIPER_CASCOR_REMOTE_WORKERS_POOL=own`, cascor serves workers from its own copy of the stream, which still logs each disconnect at ERROR; stage 5 of juniper-ml's `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md` deletes that copy.
-- **No published juniper-ml extra reaches 0.15.x yet.** As with 0.15.0, the `juniper-service-core>=0.8.0,<0.9.0` floor cannot share an environment with juniper-canopy 0.10.0, juniper-data 0.18.0 or juniper-recurrence 0.9.1, which cap `<0.8.0`, so `juniper-ml[servers]` and `[all]` still resolve cascor 0.14.0. `pip install juniper-cascor[api]` alone resolves 0.15.1.
+- **A pip install can still resolve the juniper-service-core that has the bug.** 0.15.1 moved only the locks to 0.8.1, so the image carries the fix, but its floor stays `juniper-service-core>=0.8.0,<0.9.0` (its `requires_dist` equals 0.15.0's). `pip install juniper-cascor` into an environment that already holds 0.8.0, or `pip install -U juniper-cascor` over one, keeps 0.8.0 and its ERROR on every disconnect. Install `juniper-service-core>=0.8.1` alongside it. pcalnon/juniper-cascor#818 raises the floor to `>=0.8.1` for the next release.
+- **`juniper-ml[servers]` reaches 0.15.1; `juniper-ml[all]` does not.** Measured on 2026-12-24 with a fresh `pip install --dry-run` on Python 3.14: since juniper-canopy 0.11.0, juniper-data 0.18.1 and juniper-recurrence 0.9.2 (all on PyPI 2026-12-24) admit service-core 0.8, `juniper-ml[servers]==0.11.7` resolves cascor 0.15.1 with service-core 0.8.1. `juniper-ml[all]==0.11.7` still resolves cascor 0.14.0, because 0.11.7's `[tools]` caps service-core `<0.8.0`. When 0.15.1 was cut, neither extra reached it. `pip install juniper-cascor[api]` alone resolves 0.15.1.
 
 ---
 
