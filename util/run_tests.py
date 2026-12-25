@@ -74,7 +74,7 @@ PACKAGE_JOB = "test"
 KEPT_STEPS = ("Check the installed sentry-sdk is 3.x",)
 DRIFT_FLAG = "JUNIPER_DRIFT_TEST_FORCE_LOCAL"
 # ci-observability.yml's test job wants sentry-sdk 3.x and no shared conda env holds it, so that lane runs in its own
-# venv under the primary checkout's tmp/ (docs/REFERENCE.md, "Running tests locally", builds it). --python overrides it.
+# venv under the primary checkout's tmp/ (util/build_observability_venv.py builds it). --python overrides it.
 LANE_PYTHON = {"observability": "tmp/pyvenv/observability-py3.14/bin/python"}
 
 _DESCRIPTION = """\
