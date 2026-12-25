@@ -34,9 +34,8 @@ except Exception as e:  # noqa: BLE001
     print("Logger.info: RAISED", type(e).__name__, e)
 if "--network" in sys.argv:
     try:
-        import torch
         from cascade_correlation.cascade_correlation import CascadeCorrelationNetwork
-        net = CascadeCorrelationNetwork()
+        CascadeCorrelationNetwork()
         print("network: built")
     except Exception as e:  # noqa: BLE001
         print("network: RAISED", type(e).__name__, str(e)[:300])
