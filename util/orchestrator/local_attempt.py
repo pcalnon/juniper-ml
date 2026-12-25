@@ -131,8 +131,19 @@ def parse_edits(reply: str) -> list[dict]:
         if stray:
             raise AttemptError(f"block {i}: its text holds a block marker ({stray.group(1)!r}): a block is missing its end")
         lines = e["search"].splitlines(keepends=True)
-        if lines and all(NUMBERED.match(line) for line in lines):
+        numbered_search = bool(lines) and all(NUMBERED.match(line) for line in lines)
+        if numbered_search:
             e["search"] = "".join(NUMBERED.sub("", line, count=1) for line in lines)
+        # A REPLACE copied from the excerpts carries their line numbers too, and they would be written into the file.
+        # Measured 2026-12-24 (shadow round 3, attempt 182): a numbered SEARCH was stripped, its numbered REPLACE was
+        # not, and the result passed every gate. Strip them only alongside a stripped SEARCH, from every line; refuse
+        # any other REPLACE that carries them.
+        rlines = e["replace"].splitlines(keepends=True)
+        numbered = [line for line in rlines if NUMBERED.match(line)]
+        if numbered_search and rlines and len(numbered) == len(rlines):
+            e["replace"] = "".join(NUMBERED.sub("", line, count=1) for line in rlines)
+        elif numbered and (numbered_search or len(numbered) == len(rlines)):
+            raise AttemptError(f"block {i}: {len(numbered)} of its {len(rlines)} REPLACE lines start with an excerpt's line number (`{NUMBERED.match(numbered[0]).group(0).strip()}`), which would be written into the file")
     return edits
 
 
