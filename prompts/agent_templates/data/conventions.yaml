@@ -3,7 +3,8 @@
 # threshold) fails the rubric. Keep current; the resolver test guards a few against reality.
 version: 1
 
-line_length: 512
+line_length: 512              # code linters (black, isort, flake8)
+markdown_line_length: 1024    # markdownlint MD013 (.markdownlint.yaml); the resolver test guards it
 handoff_threshold: "95-99%"   # thread handoff fires within 1-5% of the compaction threshold
 python_min: ">=3.12"
 formatting: "black + isort (profile black) at line-length 512; juniper-data uses ruff"
