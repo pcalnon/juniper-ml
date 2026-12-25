@@ -42,7 +42,8 @@ signed, and `report` the task done, which queues the worker's run of its check).
 escalates the task to the shadow_route's tier with a new triage (§4.5) and leaves it `escalated`; an error, which
 is not the model's, leaves it as it was. Before a live attempt starts, the certification is read again: a model
 that has failed gates.yaml's decertify_failures_in_last_10 of its last 10 live attempts in the category since its
-certification is refused, and a re-triage routes the task to the cloud.
+certification is refused, and a re-triage routes the task to the cloud. Under a certification that requires
+`names-line`, a live attempt is also refused when the line the task names is not that line at the base.
 """
 
 from __future__ import annotations
@@ -293,7 +294,23 @@ def live_refusal(conn, cfg: dict, task_row, model: str, tri: dict) -> str | None
     if cert is None or cert["model"] != model:
         return f"{tri['route_tier']} is no longer certified for category {task_row['category']} with {model}: re-triage the task"
     lost = triage_mod.decertified(db.live_record(conn, model, task_row["category"], cert["since"]), cfg)
-    return f"{model} is de-certified for category {task_row['category']}: it {lost}; re-triage the task" if lost else None
+    if lost:
+        return f"{model} is de-certified for category {task_row['category']}: it {lost}; re-triage the task"
+    short = triage_mod.unmet(cert, db.task_input(task_row))
+    return f"the certification for category {task_row['category']} requires more: {short}; re-triage the task" if short else None
+
+
+def stale_line(repo: Path, base_sha: str, task: dict) -> str | None:
+    """Why the line a task names is not that line at `base_sha`, or None: a live attempt on a `names-line`
+    certification must not start from a line number or text that has moved since the task was written."""
+    path, number, text = triage_mod.named_line(task)
+    try:
+        lines = subprocess_out(repo, "show", f"{base_sha}:{path}").split("\n")
+    except subprocess.CalledProcessError:
+        return f"{path} does not exist at {base_sha[:9]}"
+    if number > len(lines) or lines[number - 1] != text:
+        return f"line {number} of {path} at {base_sha[:9]} is not the line the task quotes"
+    return None
 
 
 def refuse_reason(triage: dict | None) -> str | None:
@@ -323,6 +340,10 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
     repo = Path(repo).resolve()
     root = Path(sandbox_root or sandbox.default_root(repo)).resolve()
     base_sha = subprocess_sha(repo, base)
+    if kind == "live" and "names-line" in (triage_mod.certification(cfg, tri["route_tier"], task_row["category"]) or {}).get("requires", []):
+        reason = stale_line(repo, base_sha, task)
+        if reason:
+            raise AttemptError(f"refused: {reason}; correct the task and re-triage it")
     box = sandbox.create(repo, f"t{task_row['seq']}-{model}", base_sha, root)
     attempt_id = db.start_attempt(conn, task_row["id"], kind, model, base_sha, str(box), probe_id)
     out = Path(results or results_root(repo)) / "attempts" / str(attempt_id)

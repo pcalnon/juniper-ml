@@ -207,6 +207,22 @@ class RouteTests(unittest.TestCase):
         self.assertEqual((r["tier"], r["route_tier"], r["mode"], r["model"]), ("T0", "T1", "live", "m7"))
         self.assertEqual(tri.triage(two, cfg)["mode"], "live")
 
+    def test_a_names_line_certification_runs_live_only_a_task_that_names_its_one_line(self):
+        cfg = copy.deepcopy(CFG)
+        cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs", "model": "m7", "since": "2026-12-25", "requires": ["names-line"]}]
+        named = "Fix it.\n\nThe one line to change is line 12 of notes/a.md, which reads exactly:\n\n  - teh entry\n\nCopy that whole line."
+        r = tri.triage({**self.TASK, "description": named}, cfg)
+        self.assertEqual((r["mode"], r["model"]), ("live", "m7"))
+        self.assertEqual(tri.named_line({**self.TASK, "description": named}), ("notes/a.md", 12, "  - teh entry"))
+        for description in (
+            "Fix the spelling on line 12 of notes/a.md.",  # a number without the quoted line
+            named.replace("notes/a.md", "notes/b.md"),  # a line in a file the task does not name
+            named + "\nAnd line 14 of notes/a.md, which reads exactly:\n\n  - adn more\n",  # two lines
+        ):
+            r = tri.triage({**self.TASK, "description": description}, cfg)
+            self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"]), ("T2", "T0", "shadow"), description)
+            self.assertIn("T0 is certified for category docs with m7, but its description does not name its one line", " ".join(r["reasons"]["tier"]))
+
     def test_three_failures_in_the_last_ten_live_attempts_lose_the_certification(self):
         cfg = copy.deepcopy(CFG)
         cfg["tiers"]["certified"] = [{"tier": "T0", "category": "docs", "model": "m7", "since": "2026-12-23"}]
@@ -248,6 +264,7 @@ class ConfigTests(unittest.TestCase):
             ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs"}]), "certified[0]"),  # a certification names its model
             ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs", "model": "m", "since": datetime.date(2026, 12, 23)}]), "certified[0].since"),  # YAML's unquoted date
             ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs", "model": m, "since": "2026-12-23"} for m in ("m", "n")]), "certified: must certify each"),
+            ("tiers.yaml", lambda d: d.update(certified=[{"tier": "T1", "category": "docs", "model": "m", "since": "2026-12-23", "requires": ["names-file"]}]), "certified[0].requires"),
             ("triage.yaml", lambda d: d["effort_by_max_score"].update({2: "max", 3: "high"}), "effort_by_max_score"),
             ("triage.yaml", lambda d: d["tiers"]["T0"].update(max_total=6), "tiers.T0.max_total"),
             ("triage.yaml", lambda d: d["tiers"]["T1"].pop("max_complexity"), "tiers.T1"),
@@ -1079,6 +1096,25 @@ class AttemptAndProbeTests(unittest.TestCase):
             local_attempt.run(self.conn, cfg, self.docs, "m", chat=boom, **self.kw)
         r = tri.triage(db.task_input(self.docs), cfg, lambda *a: db.live_record(self.conn, *a))
         self.assertEqual((r["route_tier"], r["shadow_tier"], r["mode"]), ("T2", "T1", "shadow"))
+
+    def test_a_names_line_live_attempt_is_refused_when_its_line_has_moved(self):
+        def task_naming(number, title):
+            description = f"The one line to change is line {number} of notes.md, which reads exactly:\n\n- old entry\n"
+            task_id = db.add_task(self.conn, self.docs["arc_id"], title, description=description, files=["notes.md"], category="docs", check_cmd="grep -q 'new entry' notes.md")
+            return next(t for t in db.tasks(self.conn, self.docs["arc_id"]) if t["id"] == task_id)
+
+        cfg = copy.deepcopy(CFG)
+        cfg["tiers"]["certified"] = [{"tier": "T1", "category": "docs", "model": "m", "since": "2000-01-01", "requires": ["names-line"]}]
+        good = "FILE: notes.md\n<<<<<<< SEARCH\n- old entry\n=======\n- new entry\n>>>>>>> REPLACE\n"
+        for task, want in ((task_naming(3, "Rename the entry"), None), (task_naming(2, "Rename the entry again"), "line 2 of notes.md at")):
+            db.record_triage(self.conn, task["id"], tri.triage(db.task_input(task), cfg))
+            fake, calls = self.chat({"m": good})
+            if want is None:
+                self.assertEqual(local_attempt.run(self.conn, cfg, task, "m", chat=fake, **self.kw)["state"], "passed")
+            else:  # line 2 is blank at the base: refused before any sandbox or model call
+                with self.assertRaisesRegex(local_attempt.AttemptError, want):
+                    local_attempt.run(self.conn, cfg, task, "m", chat=fake, **self.kw)
+                self.assertEqual(calls, [])
 
     def test_a_hard_exclusion_is_refused_before_any_sandbox_or_model(self):
         with self.assertRaisesRegex(local_attempt.AttemptError, "hard exclusion: process signaling"):
