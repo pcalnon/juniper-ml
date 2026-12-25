@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
 ### Added
 
 - **Orchestrator phase O6 met its done-when: the first certified category ran live.** Row 22's tasks 1 to 3 were
@@ -114,6 +116,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[servers]` and `[all]` install juniper-cascor 0.15 with juniper-service-core 0.8, and `[recurrence]` admits it.**
+  `[servers]` floors `juniper-canopy[juniper-cascor,juniper-data]>=0.11.0` (was `>=0.9.0`) and
+  `juniper-data[api]>=0.18.1` (was `>=0.17.1`), and `[recurrence]` floors `juniper-recurrence>=0.9.2,<0.10.0` (was
+  `>=0.9.0`). juniper-cascor 0.15.0 and later require `juniper-service-core>=0.8.0,<0.9.0`, and these three are the
+  first releases of their packages that admit it. A fresh `juniper-ml[all]` 0.11.7 resolves juniper-cascor 0.14.0 and
+  service-core 0.7.2 without an error, because its `[tools]` caps service-core `<0.8.0`; a fresh `[servers]` 0.11.7
+  has reached 0.15.1 since the three were published on 2026-12-24. With this release's pins, a new `[servers]` or
+  `[all]` install resolves juniper-cascor 0.15.1 and service-core 0.8.1 on Python 3.12, 3.13 and 3.14 (2026-12-24).
+  In an existing environment, `pip install -U` moves the three floored packages and keeps an
+  installed juniper-cascor 0.14.0 and service-core 0.7.2, which the pins still allow; add
+  `--upgrade-strategy eager` to move them too (juniper-canopy#875, juniper-data#577, juniper-recurrence#279).
 - **`python3 util/run_tests.py` runs the observability lane in its own venv,
   `tmp/pyvenv/observability-py3.14/bin/python` under the primary checkout, so a full local run needs no `--python`.**
   `ci-observability.yml` wants sentry-sdk 3.x and every shared conda env here holds 2.x. The spec names the venv
@@ -125,8 +138,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   juniper-service-core goes to 0.8.0 (stage 2 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`), and
   `tests/test_service_core_drift.py` requires the `[tools]` pin to admit the in-repo version. The floor stays, so
-  `pip install -U juniper-ml[tools]` moves no environment off 0.7.2 by itself, and `[all]` still resolves 0.7.x
-  while juniper-cascor and juniper-recurrence cap service-core `<0.8.0`. `README.md`, `docs/QUICK_START.md`,
+  `pip install -U juniper-ml[tools]` moves no environment off 0.7.2 by itself. When the pin widened, `[all]` still
+  resolved 0.7.x, because juniper-cascor and juniper-recurrence capped service-core `<0.8.0`; a new install of this
+  release resolves 0.8.1 (the entry above). `README.md`, `docs/QUICK_START.md`,
   `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md`, `AGENTS.md` and `docs/REFERENCE.md` 0.6.132 state the new pin.
 
 - **The shared worker pool's releases take juniper-cascor's key and a shared cap** (stage 2 of
@@ -143,7 +157,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **juniper-service-core: a worker that disconnects is logged as a disconnect, not as an unexpected error**
   (#3072). The `/ws/workers` message loop and attachment-frame loop called Starlette's `receive()` again after the
   peer's `websocket.disconnect` message, so every disconnect ended in `RuntimeError` and an `ERROR` with a traceback.
-  Both loops now raise `WebSocketDisconnect` on that message (`_receive` in `worker_stream.py`). Unreleased; the
+  Both loops now raise `WebSocketDisconnect` on that message (`_receive` in `worker_stream.py`). Released in 0.8.1; the
   `juniper-service-core/CHANGELOG.md` entry has the detail. `tests/test_service_fork_drift.py`: the shared pool's two
   `_handle_task_result` sites now mark `await _receive(websocket)`, the call that replaced `await websocket.receive()`.
 - **The orchestrator's context pack now shows a local model the lines its task names.** In O5's first shadow round,
