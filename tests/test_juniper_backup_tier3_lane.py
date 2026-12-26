@@ -1,6 +1,6 @@
 """Hermetic coverage for the tier-3 full-set lane (backup design §7.9; Overtoad ruling D-5, 2026-10-25).
 
-Tier 3 writes a monthly ``full`` set -- the ten application repos, ``juniper-legacy`` and the parent-level
+Tier 3 writes a monthly ``full`` set -- the eleven application repos, ``juniper-legacy`` and the parent-level
 ``notes prompts util backups`` directories -- to the offline drive "Blackbox Part 1" (fstab UUID
 dee46823-4119-4914-ac15-08194ee27d81) under ``Juniper/Backups/``. It runs tier 2's runner and scheduler from its
 own units, ``util/systemd/juniper-backup-full.{timer,path,service}`` and ``juniper-backup-full-failure.service``,
@@ -403,10 +403,10 @@ class TestFullUnits(unittest.TestCase):
         self.assertEqual(len(argv), 5)
         self.assertEqual(argv[4].split(" "), list(FULL_CONTENT))
 
-    def test_the_content_is_the_runners_ten_repos_and_the_five_parent_entries(self) -> None:
-        self.assertEqual(len(_runner_application_repos()), 10)
+    def test_the_content_is_the_runners_eleven_repos_and_the_five_parent_entries(self) -> None:
+        self.assertEqual(len(_runner_application_repos()), 11)  # juniper-orchestrator joined on 2026-12-26
         self.assertEqual(FULL_CONTENT[-5:], EXTRA_CONTENT)
-        self.assertEqual(len(set(FULL_CONTENT)), 15)
+        self.assertEqual(len(set(FULL_CONTENT)), 16)
 
     def test_stale_days_is_at_least_period_days_in_both_lanes(self) -> None:
         env = _unit_environment(FULL_SERVICE_TEXT, "%h")
