@@ -138,7 +138,7 @@ FALSE="1"
 DEVELOPMENT_NAME="Development"
 LANGUAGE_NAME="python"
 PROJECT_NAME="Juniper"
-APPLICATION_REPOS=( "juniper-canopy" "juniper-cascor" "juniper-cascor-client" "juniper-cascor-worker" "juniper-data" "juniper-data-client" "juniper-deploy" "juniper-ml" "juniper-recurrence" "juniper-slacker" )
+APPLICATION_REPOS=( "juniper-canopy" "juniper-cascor" "juniper-cascor-client" "juniper-cascor-worker" "juniper-data" "juniper-data-client" "juniper-deploy" "juniper-ml" "juniper-orchestrator" "juniper-recurrence" "juniper-slacker" )
 
 #######################################################################################################################################################################################################################################################
 # Exclude directories from the backup

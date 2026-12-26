@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.145
+**Version:** 0.6.146
 **Status:** Active
 **Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -1063,7 +1063,7 @@ Where the drives are is read from the environment, under the **same names and de
 | `JUNIPER_BACKUP_DEVICES` | `EBC5-F0A3 DFF3-2782` | Space-separated, in build order, on **one line**: a newline is exit 2, because `read -r -a` keeps only the first line and the scheduler would silently skip the rest. A name (`[A-Za-z0-9._-]+`) is a directory under the root. An entry beginning with `/` is its own mount root (an fstab drive under `/mnt/`); the scheduler does **not** take that form. Either way the mount root must lie strictly under `/mnt`, `/media` or `/run/media`, written plainly, or the run exits 2 before probing anything. |
 | `JUNIPER_BACKUP_DIR` | `Juniper-8.0.0.python` | Directory on each drive that receives the archives, as a path relative to the drive: one or more `[A-Za-z0-9._-]+` components joined by single slashes, none of them `.` or `..`, so no leading, trailing or doubled `/`. Tier 3 uses `Juniper/Backups`. The scheduler applies the same check (one function, its body byte-identical) and records `FAILED`, exit 2. |
 
-Default `APPLICATION_REPOS`: `juniper-canopy`, `juniper-cascor`, `juniper-cascor-client`, `juniper-cascor-worker`, `juniper-data`, `juniper-data-client`, `juniper-deploy`, `juniper-ml`, `juniper-recurrence`, `juniper-slacker`. A missing leaf is a WARNING skip; zero found is FATAL. `juniper-legacy` is **not** in the default list. Tier 3 archives it, with the parent-level `notes`, `prompts`, `util` and `backups`, through `--repos`: [Scheduled lane (tier 3, full set)](#scheduled-lane-tier-3-full-set).
+Default `APPLICATION_REPOS`: `juniper-canopy`, `juniper-cascor`, `juniper-cascor-client`, `juniper-cascor-worker`, `juniper-data`, `juniper-data-client`, `juniper-deploy`, `juniper-ml`, `juniper-orchestrator`, `juniper-recurrence`, `juniper-slacker`. A missing leaf is a WARNING skip; zero found is FATAL. `juniper-legacy` is **not** in the default list. Tier 3 archives it, with the parent-level `notes`, `prompts`, `util` and `backups`, through `--repos`: [Scheduled lane (tier 3, full set)](#scheduled-lane-tier-3-full-set).
 
 ### Restore
 
@@ -1149,7 +1149,7 @@ The lane is tier 2's scheduler and runner with its own environment, set in `juni
 | `JUNIPER_BACKUP_PERIOD_DAYS` | `30` | Monthly. |
 | `JUNIPER_BACKUP_STALE_DAYS` | `45` | The period plus two weeks. It must be at least the period, or a drive connected before its set is due reads `FAILED`. |
 
-Its `ExecStart=` passes `--label full --repos "<the runner's ten APPLICATION_REPOS> juniper-legacy notes prompts util backups"`, and the scheduler hands both to the runner unchanged; the runner validates them before it probes anything. Each archive is `Juniper_full_<entry>_<uuid>_<stamp>.tbz2.gpg`, encrypted to the same two `ENCRYPT_KEYS` recipients. The timer fires on the 1st of each month at 04:00. With the drive kept offline it usually finds the drive detached, so it is the lane's staleness check; the run that writes a set is the path unit's, on connection.
+Its `ExecStart=` passes `--label full --repos "<the runner's eleven APPLICATION_REPOS> juniper-legacy notes prompts util backups"`, and the scheduler hands both to the runner unchanged; the runner validates them before it probes anything. Each archive is `Juniper_full_<entry>_<uuid>_<stamp>.tbz2.gpg`, encrypted to the same two `ENCRYPT_KEYS` recipients. The timer fires on the 1st of each month at 04:00. With the drive kept offline it usually finds the drive detached, so it is the lane's staleness check; the run that writes a set is the path unit's, on connection.
 
 **The two lanes do not interfere.** Both path units watch `/run/media/pcalnon`, so every mount or unmount starts both services. Each scheduler judges only its own drive, from its own state directory and under its own `flock` (`<state dir>/run.lock`). So one lane's held lock never makes the other skip, and one lane's success never resets the other's staleness. The device lists are disjoint, so each lane writes only its own drives. `install(1)` replaces an installed script with a new inode, so installing one lane during the other's run does not change that run.
 
@@ -4151,7 +4151,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   - **Fidelity.** Scratch drives need a staged copy of the lane whose `DRIVE_PARENTS` gains one scratch directory. A test pins that the stage differs from the repository by exactly that line, and the bound itself is tested against the repository's runner. The PATH-stubbed `mountpoint` answers from a list of scratch paths, so no drive is probed. `util/ad-hoc/2026-10-03_juniper_backup_tier2_mutation_check.py` kills 30 of 30 mutants, including the pre-change runner itself, and runs its control under both uutils and GNU coreutils.
 - `tests/test_juniper_backup_tier3_lane.py` -- The tier-3 full-set lane (§7.9 and D-5 of the backup design). It imports the tier-2 suite's fixture and stages the four full units beside it, unchanged. It pins:
   - **The backup-dir rule.** `JUNIPER_BACKUP_DIR` may be a relative path. Fifteen malformed forms (a leading, trailing or doubled `/`, `.` or `..` components, a space, a newline, glob and shell characters) are exit 2 in the runner and `FAILED`, exit 2, in the scheduler, before any drive is probed. One-component values are judged exactly as before. `is_backup_dir`'s body is byte-identical in the two scripts, and they agree on every case.
-  - **The units as written.** The service's Environment= (its own state dir, the fstab UUID, `Juniper/Backups`, 30 and 45 days, no media-root override) and its `--label full --repos` list, which is the runner's ten `APPLICATION_REPOS` plus `juniper-legacy notes prompts util backups`. The failure unit routes the shared reporter to the lane's state dir, the path unit watches tier 2's directory with `PathChanged=`, and the timer is monthly and persistent.
+  - **The units as written.** The service's Environment= (its own state dir, the fstab UUID, `Juniper/Backups`, 30 and 45 days, no media-root override) and its `--label full --repos` list, which is the runner's eleven `APPLICATION_REPOS` plus `juniper-legacy notes prompts util backups`. The failure unit routes the shared reporter to the lane's state dir, the path unit watches tier 2's directory with `PathChanged=`, and the timer is monthly and persistent.
   - **End to end, as systemd runs the installed unit.** The OK run writes one `Juniper_full_<entry>_…` archive per entry into the nested directory and stamps only this lane. Unplugged is `FAILED` until the first success and `SKIPPED` after it; a 45.5-day stamp is `SKIPPED` and a 46.5-day one `FAILED`; a 29.5-day stamp is not due and a 30.5-day one is. The failure unit, executed as written, records into this lane and titles `Backup FAILED: juniper-backup-full.service`.
   - **Lane independence.** Holding one lane's lock never makes the other skip, one lane's success never hides the other's staleness, and with every drive mounted each lane writes only its own.
   - **The installer's `--lane`.** `--lane full`'s dry run, copies, enable line, acceptance notes and refusals, and that it leaves tier 2's units alone. No `--lane` equals `--lane usb`, and an unknown or missing lane is exit 2 and writes nothing. `util/ad-hoc/2026-10-25_juniper_backup_tier3_mutation_check.py` kills 46 of 46 mutants, the three pre-change scripts among them, and runs its control under both uutils and GNU coreutils.
@@ -10801,6 +10801,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.143 | 2026-12-25 | The fork-drift gate after stage 5 of the cascor worker-pool migration (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`; juniper-cascor#824 deleted cascor's pool): the `tests/test_service_fork_drift.py` entry counts 12 worker-pool rows at 17 sites, all on the shared pool, the gate 21 guards at 49 sites, and no `KNOWN_GAP` row. |
 | 0.6.144 | 2026-12-26 | juniper-service-core's Current Version row reads 0.8.2, the patch whose `ConnectionRateLimiter` admits a new source `burst` times, not one fewer (juniper-ml#3125). |
 | 0.6.145 | 2026-12-26 | The orchestrator moved to its own repository, juniper-orchestrator (phase O7; plan §9.15): the `util/local_llm/` and `util/orchestrator/cli.py` entries of the Utility Script Reference, with the cli entry's constraints, become one pointer, and those entries move to juniper-orchestrator's `docs/REFERENCE.md`; the Test Suite Reference and "Running every suite" drop `tests/test_orchestrator.py`, `tests/test_orchestrator_bounds.py`, `tests/test_orchestrator_git_containment.py` and `tests/test_local_llm.py` (**289**); [Local Models (Ollama)](#local-models-ollama) says its `util/local_llm/` paths are juniper-orchestrator's. |
+| 0.6.146 | 2026-12-26 | The backups cover juniper-orchestrator: the runner's default `APPLICATION_REPOS` and tier 3's `--repos` list name it, so the full set is eleven application repositories and sixteen entries. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11385,5 +11386,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-26
-**Version:** 0.6.145
+**Version:** 0.6.146
 **Maintainer:** Paul Calnon

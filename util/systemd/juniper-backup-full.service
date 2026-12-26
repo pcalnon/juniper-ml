@@ -25,11 +25,11 @@ Environment=JUNIPER_BACKUP_DIR=Juniper/Backups
 Environment=JUNIPER_BACKUP_PERIOD_DAYS=30
 Environment=JUNIPER_BACKUP_STALE_DAYS=45
 
-# The content: the ten application repos (the runner's APPLICATION_REPOS), juniper-legacy, and
+# The content: the eleven application repos (the runner's APPLICATION_REPOS), juniper-legacy, and
 # the parent-level notes, prompts, util and backups directories, all children of the Juniper
 # parent, labelled full. The scheduler hands its arguments to the runner unchanged, and the
 # runner validates both before it probes anything.
-ExecStart=%h/.local/bin/juniper-backup-scheduled.bash --label full --repos "juniper-canopy juniper-cascor juniper-cascor-client juniper-cascor-worker juniper-data juniper-data-client juniper-deploy juniper-ml juniper-recurrence juniper-slacker juniper-legacy notes prompts util backups"
+ExecStart=%h/.local/bin/juniper-backup-scheduled.bash --label full --repos "juniper-canopy juniper-cascor juniper-cascor-client juniper-cascor-worker juniper-data juniper-data-client juniper-deploy juniper-ml juniper-orchestrator juniper-recurrence juniper-slacker juniper-legacy notes prompts util backups"
 TimeoutStartSec=infinity
 Nice=10
 IOSchedulingClass=best-effort
