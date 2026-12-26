@@ -11,6 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The two modes and their sinks (PR 1.4; LR-01 to LR-03, LR-05 to LR-07, LR-14, LR-40 to LR-43, LR-45, LR-46,
+  LR-51, LR-53, LR-90's channel, LR-C5). `configure(app)` resolves mode (`custom`, `12factor`), format (`text`,
+  `json`), level, console, directory and file name through the resolver and installs the sinks. 12-factor writes
+  every record, one line each, to stdout and opens no file. Custom writes the process's own file
+  (`<app>.{pid}.log`, ruling C5) and, unless console is off, the console, colouring the level only on a TTY. Both
+  modes emit the same records. The default mode is 12-factor under k8s, systemd or a container and custom elsewhere
+  (ruling C3); the default directory is `$XDG_STATE_HOME/juniper/<app>/logs`, or `~/Library/Logs/Juniper/<app>`
+  on macOS, and a directory inside the interpreter's prefix, site-packages, `/tmp` or `/var/tmp` is refused. The
+  first record names mode, format, level, directory and file. An unknown value raises `ValueError` naming its
+  source.
+- `TextFormatter`: cascor's field order with the ruled timestamp,
+  `[trainer.py: fit:212] (2026-09-01T10:35:59.045Z) [STATUS] message`, an optional prefix such as cascor's `+`,
+  and newlines escaped in 12-factor. `JsonFormatter`: `level`, `level_no`, OpenTelemetry `severity_number` and
+  `severity_text`, `syslog_severity`, the call site, and `channel` for a dedicated channel.
+- `BestEffortFileHandler`: opens its per-process file at the first record and again in a forked child, creates a
+  missing directory, flushes each record, and never raises: an unwritable file is reported once on stderr and its
+  records go to stderr unless the console already carries them. `StdoutHandler` writes to the current `sys.stdout`.
+- The audit channel, `juniper.audit.<app>`: it does not propagate and its threshold is TRACE, so the application
+  level cannot filter it. 12-factor writes it to stdout with an `[audit]` marker (`"channel": "audit"` in JSON);
+  custom writes its own file, `<app>.audit.{pid}.log`. Retention (ruling C11) is not part of this change.
 - `juniper_logging.resolve`, the precedence resolver (PR 1.3; LR-30 to LR-32, LR-34): `resolve(param, app=...)`
   decides a logging parameter through LR-31's eight layers, highest first: the object setting, the class setting,
   `JUNIPER_<APP>_LOG_<PARAM>`, `JUNIPER_LOG_<PARAM>`, the application config mapping, the project config mapping,

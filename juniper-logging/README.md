@@ -28,7 +28,8 @@ and re-export it.
 
 **In development; not yet on PyPI.** The level table (`juniper_logging.levels`),
 the resolver (`juniper_logging.resolve`) and the LR-33 precedence table
-(`juniper_logging.testing.precedence_cases`) are in; the sinks arrive in PR 1.4.
+(`juniper_logging.testing.precedence_cases`) and the two modes with their sinks
+(`juniper_logging.configure`) are in.
 0.1.0 is published to PyPI only when Phase 1 is complete.
 
 `resolve("level", app="cascor", class_value=..., app_config=..., legacy_env=("CASCOR_LOG_LEVEL",))`
@@ -37,6 +38,14 @@ checks, highest first: the object setting, the class setting,
 mapping, the project config mapping, the application constant and the project
 constant. Call it each time the value is used, so nothing read at import can
 outrank a later setter (LR-32).
+
+`configure("cascor")` resolves the mode, format, level, console, directory and
+file the same way and installs the sinks: in 12-factor mode one line per record
+on stdout and no file; in custom mode the process's own file
+(`cascor.<pid>.log`) plus the console. Each setting has the variables
+`JUNIPER_CASCOR_LOG_<PARAM>` and `JUNIPER_LOG_<PARAM>` (`MODE`, `FORMAT`,
+`LEVEL`, `CONSOLE`, `DIR`, `FILE`). Audit records go to `juniper.audit.cascor`,
+which the application level cannot filter.
 
 ## Install
 
