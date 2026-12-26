@@ -17,18 +17,26 @@ agree on:
   itself);
 - the sinks.
 
-It depends on the standard library only (decision D1 of the plan below). The
-CasCor worker and the accelerator boards import juniper-cascor-model, which
+It depends on the standard library and juniper-config-tools, which is
+stdlib-only too and supplies the legacy env-name read (decision D1 of the plan
+below). The CasCor worker and the accelerator boards import juniper-cascor-model, which
 must import the level table and the resolver, so the foundation cannot pull in
 pydantic or a web stack. juniper-observability will depend on juniper-logging
 and re-export it.
 
 ## Status
 
-**Scaffold, no API yet.** Version 0.1.0 exports `__version__` and nothing else,
-and `python -m juniper_logging --version` prints it. The level table, the
-resolver and the sinks arrive in the next pull requests of Phase 1. 0.1.0 is
-published to PyPI only when Phase 1 is complete.
+**In development; not yet on PyPI.** The level table (`juniper_logging.levels`),
+the resolver (`juniper_logging.resolve`) and the LR-33 precedence table
+(`juniper_logging.testing.precedence_cases`) are in; the sinks arrive in PR 1.4.
+0.1.0 is published to PyPI only when Phase 1 is complete.
+
+`resolve("level", app="cascor", class_value=..., app_config=..., legacy_env=("CASCOR_LOG_LEVEL",))`
+checks, highest first: the object setting, the class setting,
+`JUNIPER_CASCOR_LOG_LEVEL`, `JUNIPER_LOG_LEVEL`, the application config
+mapping, the project config mapping, the application constant and the project
+constant. Call it each time the value is used, so nothing read at import can
+outrank a later setter (LR-32).
 
 ## Install
 

@@ -24,7 +24,9 @@ classifiers = [
     "Topic :: System :: Logging",
     "Typing :: Typed",
 ]
-dependencies = []
+# juniper-config-tools is stdlib-only too, so the package stays free of any web stack (D1); it supplies the
+# legacy-name read with its DeprecationWarning (LR-34).
+dependencies = ["juniper-config-tools>=0.1.0,<0.2.0"]
 
 [project.optional-dependencies]
 test = [
