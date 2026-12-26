@@ -41,3 +41,7 @@ certified:
   # Round 2 of O5's shadow mode: 9 of 10 dict-entry attempts passed every gate and the lead's review (plan §9.7).
   # The Overtoad's go, 2026-12-23: dict-entry on qwen2.5-coder:7b, no-go on every other (model, shape).
   - {tier: T1, category: dict-entry, model: "qwen2.5-coder:7b", since: "2026-12-23"}
+  # The tightened line-edit round: 9 of 11 passed every gate and the lead's review, each on its first round (plan
+  # §9.13). The Overtoad's go, 2026-12-25, for tasks that name their line: `requires: [names-line]` sends a line-edit
+  # task whose description does not give its line's number and exact text to the cloud, with this model in shadow.
+  - {tier: T1, category: line-edit, model: "qwen2.5-coder:7b", since: "2026-12-25", requires: [names-line]}
