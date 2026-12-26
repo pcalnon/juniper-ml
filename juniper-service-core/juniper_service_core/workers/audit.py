@@ -6,7 +6,8 @@ authentication attempts, task assignment/result submission, rate limiting, anoma
 TLS handshakes. Events are logged through Python's logging framework at a dedicated ``AUDIT`` level
 (between INFO and WARNING) for easy filtering, and :class:`WorkerMetrics` keeps per-worker counters.
 
-Pure stdlib -- no third-party import, safe on the dependency-free import path.
+Imports the stdlib and juniper-logging (itself stdlib-only), whose table defines ``AUDIT``. The module
+loads lazily, so the dependency-free top-level ``import juniper_service_core`` is unaffected.
 """
 
 from __future__ import annotations
@@ -18,13 +19,15 @@ from enum import StrEnum
 from threading import Lock
 from typing import Any
 
+from juniper_logging import AUDIT
+
 __all__ = ["AuditEventType", "AuditLogger", "WorkerMetrics", "AUDIT_LEVEL"]
 
 logger = logging.getLogger("juniper_service_core.workers.audit")
 
-#: Custom log level for audit events (between INFO=20 and WARNING=30).
-AUDIT_LEVEL = 25
-logging.addLevelName(AUDIT_LEVEL, "AUDIT")
+#: The audit level (25, between INFO=20 and WARNING=30): juniper-logging's ``AUDIT``, the one shared definition
+#: (LR-91). Importing juniper-logging registers its name.
+AUDIT_LEVEL = AUDIT
 
 
 class AuditEventType(StrEnum):

@@ -31,6 +31,8 @@ dependencies = [
     # juniper-service-core is published; in the monorepo, CI installs it editable from the
     # sibling subdir first (see .github/workflows/ci-service-core.yml).
     "juniper-model-core>=0.1.0",
+    # workers.audit's AUDIT_LEVEL is juniper-logging's AUDIT (LR-91). PUBLISH-FIRST, like model-core.
+    "juniper-logging>=0.1.0,<0.2.0",
     # The generic routes (juniper_service_core.routes) convert inline request arrays to numpy
     # at the model boundary (model-core D2 -- numpy at the interface); model-core's conformance
     # kit (used by the contract tests) also imports numpy. numpy loads only when `.routes` is
