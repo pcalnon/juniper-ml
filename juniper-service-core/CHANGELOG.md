@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`ConnectionRateLimiter` admits a new source `burst` times, not one fewer** (juniper-ml#3125). `allow` read `now`
+  before it built a new source's `_TokenBucket`, whose dataclass default stamped `last_refill` with a later clock
+  reading, so the first `consume(now)` saw a negative elapsed time and slightly fewer than `burst` tokens. At
+  `burst_size=1` the first connection from every new source was refused (an immediate retry was admitted). The bucket
+  is now stamped with the same `now`. juniper-cascor's own copy had the same bug (pcalnon/juniper-cascor#827).
+
 ## [0.8.1] - 2026-12-24
 
 ### Fixed

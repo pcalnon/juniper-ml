@@ -135,7 +135,10 @@ class ConnectionRateLimiter:
         with self._lock:
             self._maybe_cleanup(now)
             if source_id not in self._buckets:
-                self._buckets[source_id] = _TokenBucket(rate=self._max_rate / 60.0, burst=self._burst)
+                # Stamp the bucket with this call's ``now``: the dataclass default reads the clock again,
+                # later, so ``consume(now)`` would see a negative elapsed time and fewer than ``burst``
+                # tokens (at burst 1, a new source's first attempt refused; juniper-ml#3125).
+                self._buckets[source_id] = _TokenBucket(rate=self._max_rate / 60.0, burst=self._burst, last_refill=now, last_access=now)
             bucket = self._buckets[source_id]
             allowed = bucket.consume(now)
             if not allowed:
