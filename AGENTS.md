@@ -5,7 +5,7 @@
 **Author**: Paul Calnon
 **License**: MIT License
 **Version**: 0.12.0
-**Last Updated**: 2026-12-25
+**Last Updated**: 2026-12-26
 
 ---
 
@@ -110,7 +110,7 @@ immutable TestPyPI upload in juniper-ml#555). Full steps:
 [`notes/JUNIPER_2026-06-18_JUNIPER-ECOSYSTEM_PYPI-PUBLISH-PROCEDURE.md` §11](notes/JUNIPER_2026-06-18_JUNIPER-ECOSYSTEM_PYPI-PUBLISH-PROCEDURE.md). (This convention drifted
 during rapid concurrent refactoring — several sub-packages shipped tag-only — and is being restored.)
 
-Per-package publish pipelines for the six in-repo shared packages (`juniper-ci-tools`, `juniper-config-tools`, `juniper-doc-tools`, `juniper-model-core`, `juniper-observability`, `juniper-service-core`) -- the release tag prefix, workflow and build directory for each, and the contracts they share -- are in [`docs/REFERENCE.md` § Independent Sibling Package Publish Pipelines](docs/REFERENCE.md#independent-sibling-package-publish-pipelines) — read it when working on this area.
+Per-package publish pipelines for the seven in-repo shared packages (`juniper-ci-tools`, `juniper-config-tools`, `juniper-doc-tools`, `juniper-logging`, `juniper-model-core`, `juniper-observability`, `juniper-service-core`) -- the release tag prefix, workflow and build directory for each, and the contracts they share -- are in [`docs/REFERENCE.md` § Independent Sibling Package Publish Pipelines](docs/REFERENCE.md#independent-sibling-package-publish-pipelines) — read it when working on this area.
 
 ## Shared Observability Helpers
 
@@ -133,6 +133,7 @@ juniper-ml/
 ├── juniper-ci-tools/          # Published sub-package: CI tooling + sequence-safety screens
 ├── juniper-config-tools/      # Published sub-package: env-prefix migration helpers
 ├── juniper-doc-tools/         # Published sub-package: markdown link validator
+├── juniper-logging/           # Sub-package (unpublished scaffold): stdlib logging base
 ├── juniper-model-core/        # Published sub-package: model conformance kit
 ├── juniper-observability/     # Published sub-package: prometheus/middleware/logging
 ├── juniper-service-core/      # Published sub-package: shared FastAPI service tier

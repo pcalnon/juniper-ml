@@ -24,12 +24,12 @@ alone. Ruling 1: a dispatch from the release tag with ``republish_from_testpypi`
 rung of the recovery ladder (2026-11-15), which copies TestPyPI's files for the version to PyPI and builds nothing,
 and refuses unless the tag's newest release run passed its TestPyPI jobs in their latest attempt.
 
-The static cases pin, in all seven workflows: the wiring; each job's keys, runner and exact steps, with no ``if:`` but
+The static cases pin, in all eight workflows: the wiring; each job's keys, runner and exact steps, with no ``if:`` but
 the listed ones and no ``continue-on-error``; each build step's commands; the install job's exact commands, from
 outside any checkout, which nothing can switch off; the workflow and job names the release train reads; what each
 workflow kept (``TestUnchanged``); and every template block juniper-cascor's byte for byte, once each ``uses:`` line
 is reduced to its action's name, with each action pinned to one ref. Every ``publish*.yml``, and every workflow that
-uploads to an index, must be one of the seven, so an eighth publisher cannot go unchecked. The rehearsals run each
+uploads to an index, must be one of the eight, so a ninth publisher cannot go unchecked. The rehearsals run each
 template step's own Python, extracted from ``publish.yml``, in a scratch workspace, against a stand-in index and a
 stand-in GitHub API on 127.0.0.1, the republish job's refusal among them, and each install check's own shell under
 ``bash -e`` against stand-in ``pip``, ``python`` and ``sleep``. (The bounds the docs state are pinned in
@@ -73,6 +73,7 @@ PUBLISHERS = {
     "publish-ci-tools.yml": ("juniper-ci-tools", "juniper-ci-tools/dist", "publish-testpypi", "publish-pypi"),
     "publish-config-tools.yml": ("juniper-config-tools", "juniper-config-tools/dist", "publish-testpypi", "publish-pypi"),
     "publish-doc-tools.yml": ("juniper-doc-tools", "juniper-doc-tools/dist", "publish-testpypi", "publish-pypi"),
+    "publish-logging.yml": ("juniper-logging", "juniper-logging/dist", "publish-testpypi", "publish-pypi"),
     "publish-model-core.yml": ("juniper-model-core", "juniper-model-core/dist", "publish-testpypi", "publish-pypi"),
     "publish-observability.yml": ("juniper-observability", "juniper-observability/dist", "publish-testpypi", "publish-pypi"),
     "publish-service-core.yml": ("juniper-service-core", "juniper-service-core/dist", "publish-testpypi", "publish-pypi"),
@@ -123,7 +124,7 @@ INDEX_CHECKS = {TESTPYPI_AFTER: "https://test.pypi.org", TESTPYPI_BEFORE: "https
 #: juniper-cascor's .github/workflows/publish.yml at main 5e3d9801, byte-identical to juniper-cascor#777's merge
 #: f5ed3017. Each is taken with every ``uses:`` line reduced to the action's name, its ``@ref`` and trailing
 #: ``# vX.Y.Z`` dropped, so a Dependabot bump of an action moves no digest here; TestTemplate pins each action to one ref
-#: across the seven files, and juniper-ml's cross-repository checker pins every ref to the template's. The keys name
+#: across the eight files, and juniper-ml's cross-repository checker pins every ref to the template's. The keys name
 #: each block by its job's role, so a sub-package's ``publish-testpypi/...`` block is the template's ``testpypi/...``.
 #: Change the template there first, then copy it here.
 CASCOR_TEMPLATE_SHA256 = {
@@ -322,6 +323,7 @@ INSTALL_COMMANDS = {
     ],
     "publish-ci-tools.yml": _sub_install("juniper-ci-tools", [_package_check("juniper-ci-tools", "juniper_ci_tools")]),
     "publish-config-tools.yml": _sub_install("juniper-config-tools", ["python -m juniper_config_tools --version", """python -c "import juniper_config_tools; print('TestPyPI install OK', juniper_config_tools.__version__)\""""]),
+    "publish-logging.yml": _sub_install("juniper-logging", ["python -m juniper_logging --version", """python -c "import juniper_logging; print('TestPyPI install OK', juniper_logging.__version__)\""""]),
     "publish-doc-tools.yml": _sub_install("juniper-doc-tools", ["juniper-check-doc-links --version", "python -m juniper_doc_tools --version", """python -c "import juniper_doc_tools; print('TestPyPI install OK', juniper_doc_tools.__version__)\""""]),
     MODEL_CORE: _sub_install(
         "juniper-model-core",
@@ -1176,8 +1178,8 @@ class TestTemplate(unittest.TestCase):
                         self.assertEqual(step.get("shell"), "python3 {0}")
                         copies[kind].append(step["run"])
         # Per workflow: one reuse step and one record step; a dist check before each of three uploads; three JSON checks
-        # in the release jobs and one in the republish job; one of each republish step. Seven workflows.
-        self.assertEqual({kind: len(runs) for kind, runs in copies.items()}, {REUSE: 7, RECORD: 7, VERIFY_DIST: 21, "index": 28, FIND: 7, FETCH: 7})
+        # in the release jobs and one in the republish job; one of each republish step. Eight workflows.
+        self.assertEqual({kind: len(runs) for kind, runs in copies.items()}, {REUSE: 8, RECORD: 8, VERIFY_DIST: 24, "index": 32, FIND: 8, FETCH: 8})
         self.assertEqual({kind: len(set(runs)) for kind, runs in copies.items()}, {REUSE: 1, RECORD: 1, VERIFY_DIST: 1, "index": 1, FIND: 1, FETCH: 1})
 
     def test_the_template_steps_are_juniper_cascors_byte_for_byte(self) -> None:
@@ -1201,7 +1203,7 @@ class TestTemplate(unittest.TestCase):
             self.assertEqual(job, jobs[0])
 
     def test_each_action_is_pinned_to_one_ref_in_every_publisher(self) -> None:
-        # Dependabot bumps an action in all seven files at once; a hand edit that bumps one copy fails here, wherever it is.
+        # Dependabot bumps an action in all eight files at once; a hand edit that bumps one copy fails here, wherever it is.
         refs: dict[str, set[str]] = {}
         for workflow in PUBLISHERS:
             for job in _workflow(workflow)["jobs"].values():

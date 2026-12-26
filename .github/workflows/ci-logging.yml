@@ -1,0 +1,169 @@
+---
+#####################################################################################################################################################################################################
+# Project:       Juniper
+# Application:   juniper-logging (subdirectory of juniper-ml)
+# File Name:     ci-logging.yml
+# Author:        Paul Calnon
+#
+# Date Created:  2026-12-26
+#
+# License:       MIT License
+# Copyright:     Copyright (c) 2024-2026 Paul Calnon
+#
+# Description:
+#    CI pipeline for the juniper-logging package, the ecosystem's shared
+#    stdlib-only logging foundation (PR 1.1 of
+#    notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md).
+#    Runs on PRs and pushes that touch the package or this workflow.
+#    Mirrors ci-config-tools.yml with one difference (LR-73): the test
+#    job builds the wheel and runs the tests against the INSTALLED wheel,
+#    never against the source tree, so a file missing from the wheel
+#    fails CI instead of shipping.
+#
+#####################################################################################################################################################################################################
+
+name: CI — juniper-logging
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "juniper-logging/**"
+      - ".github/workflows/ci-logging.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "juniper-logging/**"
+      - ".github/workflows/ci-logging.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    # Python 3.15 is INFORMATIONAL (phase 1 of the 3.15 migration, 2026-11-14): its leg reports, but a
+    # failure there fails neither this job nor the run. Same pattern as ci.yml's `tests` job.
+    continue-on-error: ${{ matrix.experimental == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - python-version: "3.15"
+            experimental: true
+    defaults:
+      run:
+        working-directory: juniper-logging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        id: checkout
+        continue-on-error: ${{ matrix.experimental == true }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        id: setup-python
+        continue-on-error: ${{ matrix.experimental == true }}
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # LR-73: the tests run against the built wheel. The first install takes juniper-logging from dist/ alone
+      # (--no-index), so it is exactly the wheel just built; the second adds the test extras and keeps that install.
+      # JUNIPER_LOGGING_REQUIRE_WHEEL goes to $GITHUB_ENV, not to the pytest step's env:, because util/run_tests.py
+      # runs that step locally with its env: block (and skips this one), where the source tree is what is tested.
+      - name: Install the built wheel + test extras
+        id: install-built-wheel-test-extras
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: |
+          python -m pip install --upgrade "pip>=26.1.1"
+          pip install build
+          python -m build --wheel
+          pip install --no-index --no-deps --find-links dist juniper-logging
+          pip install --find-links dist "juniper-logging[test]"
+          echo "JUNIPER_LOGGING_REQUIRE_WHEEL=1" >> "$GITHUB_ENV"
+
+      # The `pytest` console script, not `python -m pytest`: `-m` puts the working directory (this package's source
+      # root) first on sys.path, so the source tree would shadow the wheel. tests/conftest.py fails the session when
+      # JUNIPER_LOGGING_REQUIRE_WHEEL is set and juniper_logging still imports from the source tree. A bare --cov
+      # reads `source_pkgs = ["juniper_logging"]` from pyproject.toml: `--cov=juniper_logging` would name the source
+      # DIRECTORY here and measure the tree the tests do not import (pyproject.toml's [tool.coverage.run] says more).
+      - name: Run unit tests with coverage
+        id: run-unit-tests-with-coverage
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: |
+          pytest \
+            --import-mode=importlib \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=json:coverage.json \
+            --cov-fail-under=85
+
+      - name: Enforce per-file coverage gate (blocking)
+        id: enforce-per-file-coverage-gate-blocking
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: |
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
+          juniper-coverage-gap-map --coverage-json coverage.json --enforce
+
+      - name: Report the informational Python 3.15 result
+        # Python 3.15 is INFORMATIONAL (phase 1 of the 3.15 migration). On the 3.15 leg every step above
+        # carries `continue-on-error: ${{ matrix.experimental == true }}`, so a failing step neither stops
+        # this job nor turns its check red, and no merge, push or deployment waits on it. This step says
+        # what failed instead: a warning annotation, and a table in the job summary.
+        if: always() && matrix.experimental == true
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          PY_LEG: ${{ matrix.python-version }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          steps = json.loads(os.environ["STEPS_JSON"])
+          leg = os.environ["PY_LEG"]
+          failed = [k for k, v in steps.items() if v.get("outcome") not in ("success", "skipped")]
+          rows = "\n".join(f"| `{k}` | {v.get('outcome')} |" for k, v in steps.items())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(f"### Python {leg}: informational, blocks nothing\n\n| Step | Outcome |\n|---|---|\n{rows}\n")
+          if failed:
+              print(f"::warning title=Python {leg} (informational)::{len(failed)} step(s) failed on Python {leg}: {', '.join(failed)}. Nothing is blocked; see this job's summary.")
+          else:
+              print(f"::notice title=Python {leg} (informational)::every step passed on Python {leg}")
+          PY
+
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    needs: test
+    defaults:
+      run:
+        working-directory: juniper-logging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade "pip>=26.1.1"
+          pip install build twine
+
+      - name: Build sdist + wheel
+        run: python -m build --sdist --wheel
+
+      - name: Validate distribution metadata
+        run: twine check dist/*
+
+      - name: Smoke-test the wheel
+        run: |
+          set -euo pipefail
+          # Install into a clean venv under the runner's temporary directory to confirm the module-form
+          # entry point works from the wheel alone. The check runs from that directory, outside the source tree.
+          python -m venv "${RUNNER_TEMP}/jl-smoke"
+          # shellcheck disable=SC1091
+          . "${RUNNER_TEMP}/jl-smoke/bin/activate"
+          pip install --quiet --upgrade pip
+          pip install --quiet dist/juniper_logging-*.whl
+          cd "${RUNNER_TEMP}"
+          python -m juniper_logging --version

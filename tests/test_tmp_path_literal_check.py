@@ -11,7 +11,7 @@ License:     MIT License
 the system temp directory; each repo writes its temp files to its own gitignored ``tmp/``. Gate G-TMP keeps a
 *new* temp-directory literal from landing while the existing ones are rewritten. Every tracked ``.bash``/``.sh``/
 ``.py``/``.yml``/``.yaml``/``.toml``/``.service``/``.timer`` file under ``util/``, ``scripts/``, ``tests/``,
-``conf/``, ``.claude/`` and the six sub-package directories may hold no more literal lines than
+``conf/``, ``.claude/`` and the seven sub-package directories may hold no more literal lines than
 ``conf/tmp_path_literal_baseline.json`` allows it. ``.github/`` is out of scope (GitHub's runner disk).
 
 How the suite stays hermetic:
@@ -53,7 +53,7 @@ TIMEOUT_SECONDS = 120
 T = "/" + "tmp"  # the system temp directory, built from parts so this file holds no literal line
 LITERAL = T + "/juniper-e2e"
 PRAGMA = "tmp-path-literal: allow"
-SCOPE_DIRS = ("util", "scripts", "tests", "conf", ".claude", "juniper-ci-tools", "juniper-config-tools", "juniper-doc-tools", "juniper-model-core", "juniper-observability", "juniper-service-core")
+SCOPE_DIRS = ("util", "scripts", "tests", "conf", ".claude", "juniper-ci-tools", "juniper-config-tools", "juniper-doc-tools", "juniper-logging", "juniper-model-core", "juniper-observability", "juniper-service-core")
 SCOPE_SUFFIXES = (".bash", ".sh", ".py", ".yml", ".yaml", ".toml", ".service", ".timer")
 
 # The brief's known answers (2026-10-26). Each must, or must not, make a line a literal line.

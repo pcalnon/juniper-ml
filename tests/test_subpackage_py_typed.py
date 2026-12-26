@@ -62,8 +62,8 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-# The six published in-repo sub-packages. Discovery below is by glob so a
-# seventh is covered automatically; this set exists purely to prove the glob
+# The seven published in-repo sub-packages. Discovery below is by glob so an
+# eighth is covered automatically; this set exists purely to prove the glob
 # found something real -- an empty discovery would pass every other test here
 # vacuously.
 EXPECTED_SUBPACKAGES: frozenset[str] = frozenset(
@@ -71,6 +71,7 @@ EXPECTED_SUBPACKAGES: frozenset[str] = frozenset(
         "juniper-ci-tools",
         "juniper-config-tools",
         "juniper-doc-tools",
+        "juniper-logging",
         "juniper-model-core",
         "juniper-observability",
         "juniper-service-core",
