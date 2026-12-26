@@ -137,7 +137,7 @@ packages:
     archive_name: "RELEASE_NOTES_juniper-logging_v{version}.md"
     trigger: {now: release, target: release}
     verify: {now: strict, target: strict}
-    depends_on: []
+    depends_on: ["juniper-config-tools"]
     ship_paths: ["juniper-logging/juniper_logging/"]
     exclude_paths: []
 
