@@ -5,7 +5,7 @@
 **Author**: Paul Calnon
 **Document Type**: Design + Implementation Plan (design of record)
 **Status**: Proposed (draft for Overtoad review)
-**Last Updated**: 2026-07-29
+**Last Updated**: 2026-12-26 (§5.1 amended for juniper-recurrence; the rest as of 2026-07-29)
 **Scope repos**: `juniper-ml` (tooling home), `juniper-cascor`, `juniper-recurrence`, `juniper-data`, `juniper-data-client`, `juniper-deploy`
 
 > **Operator surface (Wave 7.1 / 7.5):** [REFERENCE — Suite Driver](../docs/REFERENCE.md#suite-driver). This plan's Wave 7 table is the design-of-record; the shipped CLI contract (`--resume` skips only `succeeded`, cascor parallel floor, Grafana env toggle) lives there.
@@ -249,6 +249,14 @@ Corrections were applied in the same change that added this record; the pre-vali
 ## 5. YAML Experiment-Config Layer (design)
 
 ### 5.1 Ratified precedence
+
+> **Amended 2026-12-26 for juniper-recurrence: environment variables now outrank the YAML.** The Overtoad ruled that environment variables outrank configuration files in every repo ([`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) ruling C1 / LR-31) and, on 2026-12-26, that juniper-recurrence flips for every setting, not only the logging fields. juniper-recurrence's order is now:
+>
+> ```text
+> CLI args / init  >  process env vars (and _FILE secrets)  >  YAML service: block  >  field defaults
+> ```
+>
+> It ships in [juniper-recurrence#282](https://github.com/pcalnon/juniper-recurrence/pull/282) (first release: 0.10.0, pending the Overtoad's approval). The YAML still never sets a secret the environment sets, `service.host` / `service.port` / `service.juniper_data_url` are still refused (§5.6 rule 6), and the `train:` block's seeding of `train`'s flags (§11, W-11) is unchanged. No tracked config or recorded launch changes its effective settings: [`JUNIPER_2026-12-26_JUNIPER-RECURRENCE_ENV-OVER-YAML-PRECEDENCE-CENSUS.md`](JUNIPER_2026-12-26_JUNIPER-RECURRENCE_ENV-OVER-YAML-PRECEDENCE-CENSUS.md). **juniper-cascor keeps the order below** until its own change under the same ruling. The rest of this section is the Wave 3 design as ratified; its reproducibility rationale and alternative (a) no longer hold for juniper-recurrence.
 
 ```text
 CLI args  >  YAML config file  >  process env vars  >  .env (where the app already supports it)  >  constants / field defaults
