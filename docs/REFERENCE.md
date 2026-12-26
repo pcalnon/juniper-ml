@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.148
+**Version:** 0.6.149
 **Status:** Active
 **Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -2797,7 +2797,7 @@ Constraints (verified in the checkers):
 
 - Qualified symbols only (`func:name`, `method:Class.name`, …). Bare-name relocation is **not** a downgrade (SF3).
 - `Allow-Symbol-Loss: *` / blanket wildcards are **rejected** (waive nothing).
-- A test symbol is not waived without the Overtoad's explicit approval: see "A test is never deleted or replaced under a waiver" under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels).
+- A lost test is not waived by `Allow-Symbol-Loss` (juniper-ci-tools after 0.10.1); it needs the Overtoad's explicit approval and `Allow-Test-Loss`: see "A test is never deleted or replaced under a waiver" under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels).
 - `Allow-Docs-Rewrite: *` **is** accepted (waives every deleted `.md` in scope) — opposite of the symbol wildcard rule.
 - Per-PR labels `allow-symbol-loss` / `docs-rewrite` only demote the per-PR job via `--advisory` (WARN-only exit 0). That greens the required `Sequence Safety` context on the PR. They are invisible to `push:main` `main-verify` — use the commit trailer for post-merge green.
 - Exit codes: `0` clean, `1` ≥1 unwaived FAIL, `2` usage / bad ref. Gates: `juniper-ci-tools/tests/test_symbol_loss_check.py`, `juniper-ci-tools/tests/test_docs_additions_check.py`.
@@ -5804,10 +5804,14 @@ Screens then run as `juniper-{symbol-loss,docs-additions}-check --base <BASE> --
 
 Do not expect a label hatch to turn green on main after a merge. Blanket `Allow-Symbol-Loss: *` is rejected.
 
-**A test is never deleted or replaced under a waiver** (mandatory, every repo and agent; the Overtoad's ruling of 2026-12-26). The screens honor a trailer or a label whoever writes it, so this rule is the only thing between an agent and a deleted test.
+**A test is never deleted or replaced under a waiver** (mandatory, every repo and agent; the Overtoad's ruling of 2026-12-26). The screens cannot tell who wrote a trailer or applied a label, so this rule is what stands between an agent and a deleted test.
 
 - When a design change supersedes what a test pins, change the test in place, under its name, or keep it beside the new test asserting what is still true. Do not delete it and add a differently named one.
-- A `LOST` or `WEAKENED` finding on a test is a stop: report it to the Overtoad and wait. Without his explicit approval for that symbol, do not write an `Allow-Symbol-Loss:` trailer for a test, do not push an empty commit to carry one, and do not apply the `allow-symbol-loss` label. When he approves, quote the approval in the PR body.
+- A `LOST` finding on a test is a stop: report it to the Overtoad and wait. Without his explicit approval for that symbol, do not waive it, do not push an empty commit to carry a waiver, and do not apply the `allow-symbol-loss` label. When he approves, quote the approval in the PR body and write `Allow-Test-Loss: <qualified.symbol>`.
+- `juniper-symbol-loss-check` enforces this from the juniper-ci-tools release after 0.10.1. `Allow-Symbol-Loss` naming a lost test waives nothing and is reported as `REFUSED`; only `Allow-Test-Loss` waives one, and it waives nothing else (`*` is rejected there too). `git log --grep 'Allow-Test-Loss'` lists every test removed under a waiver.
+  - A test is a `test*` function or method, or a class named `Test*` / `*Test` / `*Tests` / `*TestCase`, in a file named `test_*.py` / `*_test.py` or under a `tests` / `test` directory.
+  - `Allow-Symbol-Loss` still waives a helper, fixture or fake in a test file, a `WEAKENED` or `DUPLICATED` finding on a test, and a test that was only renamed (the same body under a new test name in the same file; the finding carries `renamed_to`).
+  - Until a repo's CI installs that release, the screen there still honors `Allow-Symbol-Loss` for a lost test, and the rule above is the only guard.
 - A trailer for a non-test symbol stays the documented waiver; name every waived symbol in the PR body and in the summary.
 - Incident: juniper-cascor#837 replaced `TestSequentialFallbackAndRemoteGate.test_only_a_last_pool_is_sent_to_remote_workers` with a differently named test and waived the loss with a trailer on an empty commit (`19198e64`). The Overtoad had the test restored.
 
@@ -10816,6 +10820,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.146 | 2026-12-26 | The backups cover juniper-orchestrator: the runner's default `APPLICATION_REPOS` and tier 3's `--repos` list name it, so the full set is eleven application repositories and sixteen entries. |
 | 0.6.147 | 2026-12-26 | juniper-logging, the seventh in-repo sub-package (PR 1.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`; scaffold, not yet published): its rows in the package table, § Independent Sibling Package Publish Pipelines (with its republish command), § Shared-Package CI Workflows (with the LR-73 wheel-testing contract), the `util/run_tests.py` selectors, the repository tree and the CI/CD inventory, and the six-to-seven counts beside them. |
 | 0.6.148 | 2026-12-26 | A test is never deleted or replaced under a waiver (the Overtoad's ruling of 2026-12-26): the rule under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels), with a pointer from the Sequence-safety CLIs constraints. A superseded test is changed in place under its name or kept beside the new one; a `LOST` or `WEAKENED` finding on a test is a stop and a report, never an `Allow-Symbol-Loss:` trailer, an empty commit carrying one, or the `allow-symbol-loss` label without his explicit approval. Prompted by juniper-cascor#837. No screen changes. |
+| 0.6.149 | 2026-12-26 | The symbol-loss screen refuses a waiver for a lost test (juniper-ci-tools after 0.10.1; the Overtoad's ruling of 2026-12-26): `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`, and `Allow-Test-Loss` is the only waiver for one. [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels) defines a test, lists what keeps `Allow-Symbol-Loss` (helpers, `WEAKENED` / `DUPLICATED`, a rename with the same body) and narrows the stop to `LOST`; 0.6.148 said `LOST` or `WEAKENED`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11402,5 +11407,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-26
-**Version:** 0.6.148
+**Version:** 0.6.149
 **Maintainer:** Paul Calnon

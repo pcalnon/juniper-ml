@@ -32,6 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The symbol-loss screen refuses a waiver for a lost test** (juniper-ci-tools, unreleased; the Overtoad's ruling of
+  2026-12-26). `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`; a new trailer,
+  `Allow-Test-Loss: <qualified.symbol>`, is the only waiver for one, waives nothing else, and is written only on the
+  Overtoad's explicit approval, quoted in the PR body. Helpers and fakes in a test file, `WEAKENED` and `DUPLICATED`
+  findings, and a test renamed with the same body keep `Allow-Symbol-Loss`. It takes effect in a repo when its CI
+  installs the next juniper-ci-tools release. `docs/REFERENCE.md` (0.6.149) defines a test and narrows the stop in
+  the rule below to `LOST`; `juniper-ci-tools/CHANGELOG.md` and `juniper-ci-tools/README.md` describe the trailer.
+
 - **A test is never deleted or replaced under a waiver** (the Overtoad's ruling of 2026-12-26). `docs/REFERENCE.md`
   (0.6.148) states it under "Waivers: trailers vs PR labels", with a pointer from the "Sequence-safety CLIs"
   constraints: a superseded test is changed in place under its name or kept beside the new one, and a `LOST` or
