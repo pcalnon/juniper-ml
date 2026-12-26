@@ -191,6 +191,11 @@ MIGRATIONS: list[str] = [
     );
     ALTER TABLE sessions ADD COLUMN kind TEXT NOT NULL DEFAULT 'cloud';
     """,
+    # The repository an arc works on, its primary checkout a sibling of the orchestrator's own under the ecosystem
+    # root (sandbox.target_checkout). Every arc before this one worked on juniper-ml (plan §9.9).
+    """
+    ALTER TABLE arcs ADD COLUMN target TEXT NOT NULL DEFAULT 'juniper-ml';
+    """,
 ]
 
 
@@ -236,13 +241,13 @@ def migrate(conn: sqlite3.Connection) -> int:
 SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
-def add_arc(conn, slug: str, title: str, description: str, source_path: str | None = None, source_sha256: str | None = None, repos=(), files=()) -> int:
+def add_arc(conn, slug: str, title: str, description: str, source_path: str | None = None, source_sha256: str | None = None, repos=(), files=(), target: str = "juniper-ml") -> int:
     if not SLUG.fullmatch(slug):
         raise ValueError(f"arc slug {slug!r} does not match {SLUG.pattern}")
     with conn:
         cur = conn.execute(
-            "INSERT INTO arcs (slug, title, source_path, source_sha256, description, repos, files, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (slug, title, source_path, source_sha256, description, json.dumps(list(repos)), json.dumps(list(files)), now()),
+            "INSERT INTO arcs (slug, title, source_path, source_sha256, description, repos, files, target, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (slug, title, source_path, source_sha256, description, json.dumps(list(repos)), json.dumps(list(files)), target, now()),
         )
     return cur.lastrowid
 
