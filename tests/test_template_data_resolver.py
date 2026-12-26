@@ -79,9 +79,9 @@ class TemplateDataResolverTest(unittest.TestCase):
         md = yaml.safe_load((_REPO_ROOT / ".markdownlint.yaml").read_text(encoding="utf-8"))
         markdown_len = md.get("line-length", {}).get("line_length")
         self.assertEqual(
-            self.mod.resolve("conventions.line_length", str(_REPO_ROOT)),
+            self.mod.resolve("conventions.markdown_line_length", str(_REPO_ROOT)),
             markdown_len,
-            "data-layer conventions.line_length drifted from .markdownlint.yaml",
+            "data-layer conventions.markdown_line_length drifted from .markdownlint.yaml",
         )
 
     def test_handoff_threshold_is_current(self):
