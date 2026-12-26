@@ -491,10 +491,9 @@ def test_tls_half_config_key_only_raises(tmp_path) -> None:
 def _freeze_worker_clock(monkeypatch: pytest.MonkeyPatch, now: float) -> dict[str, float]:
     """Pin ``workers.security.time.time`` so a bucket boundary is exact. No sleep.
 
-    ``_TokenBucket.last_refill`` is filled by the dataclass default, which captured ``time.time`` at
-    import, so the first ``allow`` of a new bucket still stamps the real clock. Callers therefore pass
-    a ``now`` in the future: the burst cap absorbs that one large elapsed gap, and every later stamp
-    is the frozen clock.
+    ``ConnectionRateLimiter.allow`` stamps a new bucket with the frozen ``now``, so every stamp is the
+    frozen clock. (The dataclass default, which captured the real ``time.time`` at import, is not used
+    for a bucket the limiter builds.)
     """
     clock = {"t": now}
     monkeypatch.setattr("juniper_service_core.workers.security.time.time", lambda: clock["t"])
@@ -512,6 +511,18 @@ def test_rate_limiter_prunes_stale_buckets() -> None:
     assert limiter.allow("fresh-src") is True  # triggers _maybe_cleanup -> prunes 'stale-src'
     assert "stale-src" not in limiter._buckets
     assert "fresh-src" in limiter._buckets
+
+
+@pytest.mark.parametrize("burst", [1, 3])
+def test_rate_limiter_admits_a_new_source_exactly_burst_times(monkeypatch: pytest.MonkeyPatch, burst: int) -> None:
+    """A new source is admitted ``burst`` times, then refused (juniper-ml#3125).
+
+    The clock is frozen in the past, so nothing refills. A bucket stamped by its dataclass default (the
+    real clock, later than ``now``) starts short of ``burst``: at burst 1 the first attempt was refused.
+    """
+    _freeze_worker_clock(monkeypatch, time.time() - 10.0)
+    limiter = ConnectionRateLimiter(max_connections_per_minute=60, burst_size=burst)
+    assert [limiter.allow("src") for _ in range(burst + 1)] == [True] * burst + [False]
 
 
 def test_rate_limiter_refills_only_up_to_burst_and_a_denial_spends_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
