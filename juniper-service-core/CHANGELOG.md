@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-26
+
 ### Fixed
 
 - **`ConnectionRateLimiter` admits a new source `burst` times, not one fewer** (juniper-ml#3125). `allow` read `now`
