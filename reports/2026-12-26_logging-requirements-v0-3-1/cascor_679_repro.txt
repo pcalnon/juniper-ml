@@ -1,0 +1,14 @@
+== class level TRACE: 11 '--- Logging error ---' block(s); 11 naming the LOGGER as the message; the verbose record reached the file sink 0 time(s), stderr 0 time(s)
+   BOUND_TO method juniper
+   PARAMS ['message', 'args', 'kwargs']
+   CLASS_LEVEL TRACE
+== class level DEFAULT: 0 '--- Logging error ---' block(s); 0 naming the LOGGER as the message; the verbose record reached the file sink 0 time(s), stderr 0 time(s)
+   BOUND_TO method juniper
+   PARAMS ['message', 'args', 'kwargs']
+   CLASS_LEVEL INFO
+== class level TRACE+UNBOUND: 10 '--- Logging error ---' block(s); 10 naming the LOGGER as the message; the verbose record reached the file sink 0 time(s), stderr 1 time(s)
+   BOUND_TO function None
+   PARAMS ['message', 'args', 'kwargs']
+   CLASS_LEVEL TRACE
+
+repro: REPRODUCED -- live at TRACE, latent at the default level
