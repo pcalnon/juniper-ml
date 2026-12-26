@@ -106,7 +106,8 @@
 # CONFIG: --config PATH copies the YAML verbatim to $RUN_DIR/config/experiment.yaml (§6.4)
 # and exports JUNIPER_CASCOR_CONFIG_FILE / JUNIPER_RECURRENCE_CONFIG_FILE at it (§6.2). The
 # app-side YAML settings sources are LIVE (Wave 3.1 cascor#486 / Wave 3.3 recurrence#97):
-# each app projects the file's service: block above env (§5.1). Neither launch passes an app
+# cascor projects the file's service: block above env (§5.1); juniper-recurrence, from 0.10.0
+# (recurrence#282), below env (§5.1 as amended 2026-12-26). Neither launch passes an app
 # --config flag — the env var is the threading mechanism, so the launcher CLI keeps owning
 # the bind (§5.2).
 #
@@ -126,10 +127,10 @@
 # this launcher's environment, and leaves an unset one out rather than exporting it empty (F-L11).
 # Both log vars already reached `serve` by inheritance (the launch uses no `env -i`); naming them
 # puts them in the announce line, env/launch.env and ports.json. PRECEDENCE: juniper-recurrence
-# resolves its settings as init/CLI > the YAML `service:` block (via JUNIPER_RECURRENCE_CONFIG_FILE,
-# i.e. --config) > env > defaults (settings.py settings_customise_sources), so a `service:` key for
-# log_level, log_format or snapshots_dir in the staged config OUTRANKS the env value passed here.
-# The env route is for a run whose YAML sets no such key.
+# 0.10.0 and later resolve their settings as init/CLI > env > the YAML `service:` block (via
+# JUNIPER_RECURRENCE_CONFIG_FILE, i.e. --config) > defaults (settings.py settings_customise_sources;
+# §5.1 as amended 2026-12-26), so an env value passed here OUTRANKS a `service:` key for log_level,
+# log_format or snapshots_dir in the staged config. Releases 0.4.0 to 0.9.x rank the YAML above env.
 #
 # RECURRENCE DATA TIMEOUT (W1.5 of the same plan, F-D5 / F-S9): recurrence_up passes
 # JUNIPER_RECURRENCE_JUNIPER_DATA_TIMEOUT_SECONDS -- the service's own juniper-data client timeout
@@ -1347,8 +1348,8 @@ recurrence_up() {
     # W1.10 (F-L11): the two log knobs, named only when this launcher's environment sets them -- an
     # array, not a `VAR=${VAR:-}` prefix, for the reason cascor_up gives for runtime_env: an EMPTY
     # value is not an unset one. They reached serve by inheritance already; naming them records them
-    # (announce line, env/launch.env, ports.json). A `service:` key in the staged config still
-    # outranks both (header: RECURRENCE SERVICE ENV).
+    # (announce line, env/launch.env, ports.json). From juniper-recurrence 0.10.0 both outrank a
+    # `service:` key in the staged config; before it, the key wins (header: RECURRENCE SERVICE ENV).
     for _lv in JUNIPER_RECURRENCE_LOG_LEVEL JUNIPER_RECURRENCE_LOG_FORMAT; do
         if [[ -n "${!_lv:-}" ]]; then log_env+=("${_lv}=${!_lv}"); fi
     done
