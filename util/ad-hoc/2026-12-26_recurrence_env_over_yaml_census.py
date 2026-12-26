@@ -31,6 +31,7 @@ import glob
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import yaml
 
@@ -75,7 +76,7 @@ def recorded_runs() -> tuple[collections.Counter, list]:
     differing = []
     for env_file in sorted(glob.glob(f"{RUN_ROOT}/*/env/launch.env")):
         run = os.path.dirname(os.path.dirname(env_file))
-        parts = open(env_file, encoding="utf-8").read().split("# juniper-recurrence", 1)
+        parts = Path(env_file).read_text(encoding="utf-8").split("# juniper-recurrence", 1)
         if len(parts) < 2:
             continue
         env = dict(line.split("=", 1) for line in parts[1].splitlines() if line.startswith(PREFIX) and "=" in line)
@@ -83,7 +84,7 @@ def recorded_runs() -> tuple[collections.Counter, list]:
             stats["recurrence launch, no YAML"] += 1
             continue
         try:
-            service = (yaml.safe_load(open(f"{run}/config/experiment.yaml", encoding="utf-8")) or {}).get("service") or {}
+            service = (yaml.safe_load(Path(run, "config", "experiment.yaml").read_text(encoding="utf-8")) or {}).get("service") or {}
         except OSError:
             stats["recurrence launch, staged YAML missing"] += 1
             continue
