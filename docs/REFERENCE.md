@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.143
+**Version:** 0.6.144
 **Status:** Active
-**Last Updated:** 2026-12-25
+**Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -10048,7 +10048,7 @@ python3 -m unittest -v tests/test_subpackage_py_typed.py
 | Field                 | Value                                                                    |
 |-----------------------|--------------------------------------------------------------------------|
 | **PyPI Name**         | `juniper-service-core`                                                   |
-| **Current Version**   | `0.8.1`                                                                  |
+| **Current Version**   | `0.8.2`                                                                  |
 | **Python**            | `>=3.12`                                                                 |
 | **Importable Module** | `juniper_service_core`                                                   |
 | **Meta pin**          | `juniper-service-core>=0.7.2,<0.9.0` under `[tools]` / `[all]`            |
@@ -10827,6 +10827,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.141 | 2026-12-24 | The `util/orchestrator/cli.py` entry: the `scope` gate also fails an edit to a file in `optional_files`, which a task only reads. Both stamps move to 0.6.141; the footer had stayed at 0.6.138. |
 | 0.6.142 | 2026-12-24 | `util/build_observability_venv.py` builds [the observability lane's own venv](#the-observability-lanes-own-venv), and `tests/test_build_observability_venv.py` joins the Test Suite Reference and "Running every suite" (**293**). `util/lockfile_snapshot_check.py` gains `--ref`, and the `lockfile-snapshots-push` pre-push hook joins the hook table. |
 | 0.6.143 | 2026-12-25 | The fork-drift gate after stage 5 of the cascor worker-pool migration (`notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`; juniper-cascor#824 deleted cascor's pool): the `tests/test_service_fork_drift.py` entry counts 12 worker-pool rows at 17 sites, all on the shared pool, the gate 21 guards at 49 sites, and no `KNOWN_GAP` row. |
+| 0.6.144 | 2026-12-26 | juniper-service-core's Current Version row reads 0.8.2, the patch whose `ConnectionRateLimiter` admits a new source `burst` times, not one fewer (juniper-ml#3125). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11410,6 +11411,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-25
-**Version:** 0.6.143
+**Last Updated:** 2026-12-26
+**Version:** 0.6.144
 **Maintainer:** Paul Calnon
