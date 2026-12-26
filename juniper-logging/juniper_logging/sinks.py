@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import os
 import site
@@ -103,10 +104,10 @@ class BestEffortFileHandler(logging.Handler):
     def _close_stream(self) -> None:
         stream, self._stream = self._stream, None
         if stream is not None and self._pid == os.getpid():
-            try:
+            # Closing a file whose disk has failed can raise again; the handler already reported the failure once
+            # and must never raise into the caller (LR-42), so a failed close is dropped.
+            with contextlib.suppress(OSError):
                 stream.close()
-            except OSError:
-                pass
 
     def close(self) -> None:
         self.acquire()
