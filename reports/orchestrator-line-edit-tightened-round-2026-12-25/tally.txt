@@ -1,0 +1,14 @@
+230	qwen2.5-coder:7b	le12#1	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=32.1
+231	qwen2.5-coder:7b	le12#2	line-edit	malformed	rounds=2	loose=-	verdict=-	model_s=29.0
+232	qwen2.5-coder:7b	le12#4	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=13.0
+233	qwen2.5-coder:7b	le12#5	line-edit	failed	rounds=2	loose=-	verdict=-	model_s=30.1
+234	qwen2.5-coder:7b	le12#6	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=11.9
+235	qwen2.5-coder:7b	le12#7	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=13.1
+236	qwen2.5-coder:7b	le12#8	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=15.3
+237	qwen2.5-coder:7b	le12#9	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=13.8
+238	qwen2.5-coder:7b	le12#10	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=14.5
+239	qwen2.5-coder:7b	le12#11	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=12.4
+240	qwen2.5-coder:7b	le12#12	line-edit	passed	rounds=1	loose=-	verdict=approve	model_s=17.5
+excluded	qwen2.5-coder:7b	le12#3	line-edit	refused by queue add: hard exclusion "release or publish" (its quoted line names PyPI and GHCR)
+model	shape	attempts	passed every gate	lead approves without rework	malformed	failed a gate	passed by a loose rule	model s per attempt
+qwen2.5-coder:7b	line-edit	11	9	9	1	1	0	18

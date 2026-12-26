@@ -1,0 +1,12 @@
+attempt	model	task	shape	verdict	note
+230	qwen2.5-coder:7b	1	line-edit	approve	the reference, exactly
+231	qwen2.5-coder:7b	2	line-edit	-	dropped "this banner's PR", which the task said to keep; round 2's SEARCH quotes its own rewritten text
+232	qwen2.5-coder:7b	4	line-edit	approve	parenthetical instead of the reference's clause; same fact
+233	qwen2.5-coder:7b	5	line-edit	-	replaced the PR link with a commit link; the task said "keeping the link"
+234	qwen2.5-coder:7b	6	line-edit	approve	the reference, exactly
+235	qwen2.5-coder:7b	7	line-edit	approve	the reference without its last clause
+236	qwen2.5-coder:7b	8	line-edit	approve	the reference without the bold on "one per call"
+237	qwen2.5-coder:7b	9	line-edit	approve	the reference, exactly
+238	qwen2.5-coder:7b	10	line-edit	approve	the reference, exactly
+239	qwen2.5-coder:7b	11	line-edit	approve	the reference, exactly
+240	qwen2.5-coder:7b	12	line-edit	approve	says B and C are separable by timestamp precision, as asked; names Path B's precision, not A's
