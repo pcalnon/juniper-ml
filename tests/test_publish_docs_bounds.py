@@ -29,7 +29,7 @@ DOCS = REPO / "docs"
 #: The install check's own job (ruling 2 of 2026-11-16), in every publisher.
 INSTALL = "verify-testpypi-install"
 META = "publish.yml"
-SUB_PACKAGES = ("publish-ci-tools.yml", "publish-config-tools.yml", "publish-doc-tools.yml", "publish-model-core.yml", "publish-observability.yml", "publish-service-core.yml")
+SUB_PACKAGES = ("publish-ci-tools.yml", "publish-config-tools.yml", "publish-doc-tools.yml", "publish-logging.yml", "publish-model-core.yml", "publish-observability.yml", "publish-service-core.yml")
 #: workflow -> its install check's step name
 INSTALL_STEPS = dict.fromkeys(SUB_PACKAGES, "Verify install from TestPyPI") | {META: "Verify TestPyPI install", "publish-model-core.yml": "Verify install from TestPyPI (no-deps, version-only import)"}
 LAG_ERROR = "is not installable from TestPyPI after {tries} tries (index lag?): Re-run failed jobs; a real failure repeats"
@@ -77,7 +77,7 @@ class TestPublishDocsStateTheBounds(unittest.TestCase):
     def test_the_install_checks_retry(self) -> None:
         found = {workflow: _retry(workflow) for workflow in INSTALL_STEPS}
         tries, wait, waits = found.pop(META)
-        # The six sub-package checks retry alike: one loop, one wait between tries, the same stop.
+        # The seven sub-package checks retry alike: one loop, one wait between tries, the same stop.
         self.assertEqual(len(set(found.values())), 1, found)
         sub_tries, sub_wait, sub_waits = found[SUB_PACKAGES[0]]
         reference, cheatsheet = _doc("REFERENCE.md"), _doc("DEVELOPER_CHEATSHEET_JUNIPER-ML.md")

@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.78
-**Date**: 2026-12-13
+**Version**: 1.0.79
+**Date**: 2026-12-26
 **Project**: juniper-ml
 
 ---
@@ -391,7 +391,7 @@ Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.
 | Sequence-safety (local)| `juniper-symbol-loss-check --base origin/main --head HEAD` (+ docs sibling) |
 | Post-merge main-verify | Auto on every `push:main` (`.github/workflows/main-verify.yml`); see tip below              |
 | Publish `juniper-ml`   | Create GitHub Release with `vX.Y.Z` tag (OIDC; Gate 1 = three TestPyPI installs)            |
-| Publish shared package | Create GitHub Release with a `juniper-<pkg>-vX.Y.Z` tag → `publish-<pkg>.yml` (six packages)|
+| Publish shared package | Create GitHub Release with a `juniper-<pkg>-vX.Y.Z` tag → `publish-<pkg>.yml` (seven packages)|
 | Recover a publish      | (1) after both TestPyPI jobs passed (the republish refuses otherwise): `gh workflow run publish-<pkg>.yml --repo pcalnon/juniper-ml --ref juniper-<pkg>-vX.Y.Z -f republish_from_testpypi=true` (meta: `publish.yml`, `--ref vX.Y.Z`); (2) if that fails, or a TestPyPI job failed on index lag: within 30 days, `gh run rerun <run-id> --repo pcalnon/juniper-ml --failed`, never "Re-run all jobs"; (3) otherwise, and for a failed install check, a new patch version. [REFERENCE — the ladder](REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi) |
 | Weekly security scan   | Actions → Scheduled Security Scan (`pip-audit --strict --desc on` after `pip install -e .`) |
 | CodeQL Analysis        | `.github/workflows/codeql.yml` — required context `Analyze (python)`; see tip below         |
@@ -402,7 +402,7 @@ Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.
 | Audit all siblings     | `JUNIPER_ROOT=/path/to/Juniper bash util/validate_claude_yaml_access.bash`                  |
 | AGENTS.md date bump    | **You bump it**; CI verifies on PRs touching `AGENTS.md` (`agents-md-touch-up.yml`; no bot commit) |
 | `safe_merge` result SHA | The `MERGED #` line's SHA is the verified head. Squash commit: `gh pr view N --json mergeCommit` |
-| Shared-package CI      | Path-scoped `ci-<pkg>.yml` under `.github/workflows/` (six packages; see REFERENCE)         |
+| Shared-package CI      | Path-scoped `ci-<pkg>.yml` under `.github/workflows/` (seven packages; see REFERENCE)       |
 | Open-PR budget alarm   | Daily 14:00 UTC `pr-budget-alarm.yml` (report-only); `gh workflow run pr-budget-alarm.yml`  |
 | Ruleset context audit  | `python util/ad-hoc/2026-08-10_ruleset_context_audit.py` (read-only; see tip below)         |
 | Doc links (CI parity)  | `juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude tmp --cross-repo skip` |
@@ -440,7 +440,7 @@ Meta-package publish flow: build + `twine check`, TestPyPI upload with attestati
 
 `juniper-observability` publish flow: build from `juniper-observability/`, TestPyPI upload with `verbose: true`, retry install verification to tolerate index lag, then PyPI upload. The workflow reads the version from `juniper-observability/pyproject.toml`; keep it aligned with `juniper-observability/juniper_observability/_version.py`.
 
-**Static-package version lockstep (ml#701):** all five in-repo static packages (ci-tools, config-tools, doc-tools, observability, service-core) also ship `<import>/_version.py`.
+**Static-package version lockstep (ml#701):** all six in-repo static packages (ci-tools, config-tools, doc-tools, logging, observability, service-core) also ship `<import>/_version.py`.
 Hand-bumps and release-train proposals must move `[project].version` and `__version__` together — a pyproject-only bump ships a wheel whose `__version__` lies.
 Always-on gate: `tests/test_release_train_registry.py` (`VersionDunderLockstepTest`).
 
@@ -849,12 +849,12 @@ only input is `secrets.ANTHROPIC_API_KEY` (a **repo** secret). The job `if:` req
 
 Tip: meta publish Gate 1 polls TestPyPI 10×6s (~60s ceiling) for the just-uploaded wheel, then runs **three** local-wheel installs (bare → `[clients]` → `[tools]`; never `--no-deps` on the installs, never `--extra-index-url`, never the heavy extras) before PyPI. Do not restore `sleep 30`.
 
-Tip: the six shared `publish-*.yml` are Release-only (`release: published`; no `push: tags` — the #555 double-publish race); a bare `git push <tag>` starts **no run**. Each is tag-prefix-guarded, with a `--no-deps` TestPyPI-only 5×10s verify. Do not resurrect a `Require a GitHub Release for this tag` step under `if: github.event_name == 'push'` — that condition is unreachable (#1310). See [REFERENCE — Build and Release](REFERENCE.md#build-and-release).
+Tip: the seven shared `publish-*.yml` are Release-only (`release: published`; no `push: tags` — the #555 double-publish race); a bare `git push <tag>` starts **no run**. Each is tag-prefix-guarded, with a `--no-deps` TestPyPI-only 5×10s verify. Do not resurrect a `Require a GitHub Release for this tag` step under `if: github.event_name == 'push'` — that condition is unreachable (#1310). See [REFERENCE — Build and Release](REFERENCE.md#build-and-release).
 
 Tip: all seven publishers build once and check by sha256 (juniper-cascor#763 / #767's one-artifact template, swept by #777): both publish jobs upload the build job's artifact (dist and `SHA256SUMS`, 90 days), TestPyPI's JSON must list exactly those sha256 after the TestPyPI upload and again before the PyPI one, and PyPI's after; no `skip-existing`; only the uploading jobs hold `id-token: write`. The install check runs in its own job, `Verify the TestPyPI install` (`contents: read` alone), which PyPI needs; each workflow `env` names `PUBLISH_TAG_PREFIX`, and a plain dispatch builds only from the workflow's own tag.
 A release that did not reach PyPI: dispatch its workflow from the tag with `-f republish_from_testpypi=true` (copies TestPyPI's files, builds nothing, and refuses unless the tag's newest release run passed both TestPyPI jobs); if that fails, or a TestPyPI job failed on index lag, within 30 days **Re-run failed jobs**, never "Re-run all jobs"; otherwise, and for a failed install check, cut a new patch version, never a re-cut. A failed `Verify PyPI serves exactly these files` means the files are already on PyPI: a mismatch needs a new patch version, a check that gave up waiting **Re-run failed jobs** on the run whose check gave up. See [REFERENCE — One artifact, and recovering a release that did not reach PyPI](REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi).
 
-Tip: shared-package `ci-*.yml` (six sub-packages) must keep path self-inclusion, matrix floors, `--cov-fail-under`, and a blocking `juniper-coverage-gap-map --enforce`. Dropping the workflow self-path or `--enforce` ships green while the package suite stops running or stops enforcing gaps; service-core installs sibling `juniper-model-core` from the monorepo root (no test-job `working-directory`). Full table: [REFERENCE — Shared-Package CI](REFERENCE.md#shared-package-ci-workflows).
+Tip: shared-package `ci-*.yml` (seven sub-packages) must keep path self-inclusion, matrix floors, `--cov-fail-under`, and a blocking `juniper-coverage-gap-map --enforce`. Dropping the workflow self-path or `--enforce` ships green while the package suite stops running or stops enforcing gaps; service-core installs sibling `juniper-model-core` from the monorepo root (no test-job `working-directory`). Full table: [REFERENCE — Shared-Package CI](REFERENCE.md#shared-package-ci-workflows).
 
 Tip: editing `AGENTS.md` on any PR triggers `agents-md-touch-up.yml`, which **verifies** `**Last Updated**:` — it must be a valid `YYYY-MM-DD`, not in the future, and changed in your PR. Bump it yourself in the same commit (`**Last Updated**: $(date -u +%Y-%m-%d)`); the job never edits your branch. A missing field warns and passes. Since juniper-ml#1099 there is **no** bot commit: the old auto-bump produced unsigned commits (rejected by `required_signatures`) and `[skip ci]` heads that orphaned every required check. See [REFERENCE — AGENTS.md Date Check](REFERENCE.md#agentsmd-date-check).
 
@@ -1309,6 +1309,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-12-13
-**Version:** 1.0.78
+**Last Updated:** 2026-12-26
+**Version:** 1.0.79
 **Maintainer:** Paul Calnon

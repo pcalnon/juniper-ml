@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Structural + hermetic YAML-extraction gate for shared-package publish-*.yml workflows.
 
-The six in-repo shared packages each ship via ``.github/workflows/publish-<pkg>.yml``
-(juniper-ci-tools / config-tools / doc-tools / model-core / observability /
+The seven in-repo shared packages each ship via ``.github/workflows/publish-<pkg>.yml``
+(juniper-ci-tools / config-tools / doc-tools / logging / model-core / observability /
 service-core). These are distinct from the meta-package ``publish.yml`` (covered by
 ``tests/test_publish_testpypi_verify.py`` once that lands) and carry contracts that
 have already bitten in production:
@@ -33,7 +33,7 @@ job needs as well as the TestPyPI job. A step this module cannot find, or a work
 never a skip: a skipped pin is no pin.
 
 This unittest:
-  1. Structurally pins the shared contracts across all six ``publish-*.yml`` files.
+  1. Structurally pins the shared contracts across all seven ``publish-*.yml`` files.
   2. Extracts each Verify-install shell and runs it hermetically with PATH stubs
      for ``sleep`` / ``pip`` / ``python`` (+ console-script stubs where needed) so
      a rewrite that drops ``--no-deps``, adds a PyPI fallback, or stops installing
@@ -67,11 +67,12 @@ TESTPYPI_INDEX = "https://test.pypi.org/simple/"
 PYPI_EXTRA_INDEX = "https://pypi.org/simple/"
 
 # (workflow stem suffix, pypi/package name, subdirectory). Keep in lockstep with
-# the six publish-*.yml files under .github/workflows/.
+# the seven publish-*.yml files under .github/workflows/.
 SHARED_PACKAGES: tuple[tuple[str, str, str], ...] = (
     ("ci-tools", "juniper-ci-tools", "juniper-ci-tools"),
     ("config-tools", "juniper-config-tools", "juniper-config-tools"),
     ("doc-tools", "juniper-doc-tools", "juniper-doc-tools"),
+    ("logging", "juniper-logging", "juniper-logging"),
     ("model-core", "juniper-model-core", "juniper-model-core"),
     ("observability", "juniper-observability", "juniper-observability"),
     ("service-core", "juniper-service-core", "juniper-service-core"),
@@ -145,7 +146,7 @@ class PublishSubpackageStructuralTest(unittest.TestCase):
                 "suffix": suffix,
             }
 
-    def test_exactly_the_six_shared_publish_workflows_exist(self) -> None:
+    def test_exactly_the_seven_shared_publish_workflows_exist(self) -> None:
         found = sorted(p.name for p in self.workflows_dir.glob("publish-*.yml"))
         expected = sorted(f"publish-{suffix}.yml" for suffix, _, _ in SHARED_PACKAGES)
         self.assertEqual(found, expected, "shared publish-* set drifted — update SHARED_PACKAGES + this gate together")

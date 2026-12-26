@@ -4,7 +4,7 @@
 
 Two tiers:
 
-1. **Structural lint (ALWAYS runs)** -- all 18 packages present; every required field
+1. **Structural lint (ALWAYS runs)** -- all 19 packages present; every required field
    present with a valid enum; exactly 8 owning repos including juniper-recurrence;
    tag_pattern / archive_name well-formed; depends_on references known packages. This
    is the always-on gate so a newly-added or malformed package cannot silently escape.
@@ -173,7 +173,7 @@ def _has_project_table(pyproject: Path) -> bool:
 
 
 def _in_repo_pyprojects(ml_root: Path) -> list:
-    """Tracked juniper-ml pyproject.toml files with a [project] table (meta + 6 subs).
+    """Tracked juniper-ml pyproject.toml files with a [project] table (meta + 7 subs).
     Excludes build/dist/egg-info/node_modules, nested .claude worktree checkouts, and every tmp/ directory: scratch,
     by the 2026-10-26 counting-scope ruling (notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md
     section 11 listed this walk as owed). A full-tree copy kept in tmp/, or a fixture another suite writes there while
@@ -215,8 +215,8 @@ class RegistryStructuralTest(unittest.TestCase):
         self.assertTrue(REGISTRY_PATH.is_file(), f"missing {REGISTRY_PATH}")
 
     def test_exactly_18_packages(self):
-        self.assertEqual(len(self.packages), 18, f"expected 18 packages, got {len(self.packages)}")
-        self.assertEqual(len(set(self.names)), 18, "duplicate pypi_name in registry")
+        self.assertEqual(len(self.packages), 19, f"expected 19 packages, got {len(self.packages)}")
+        self.assertEqual(len(set(self.names)), 19, "duplicate pypi_name in registry")
 
     def test_every_pypi_name_is_juniper_prefixed(self):
         for name in self.names:
@@ -400,8 +400,8 @@ class RegistryInRepoResolutionTest(unittest.TestCase):
                 (scratch / "pyproject.toml").write_text('[project]\nname = "juniper-scratch"\n', encoding="utf-8")
             self.assertEqual(_in_repo_pyprojects(root), [root / "pyproject.toml"])
 
-    def test_finds_exactly_seven_in_repo_packages(self):
-        # meta + 6 sub-packages; a portable sanity check that the reverse scan is scoped right.
+    def test_finds_exactly_eight_in_repo_packages(self):
+        # meta + 7 sub-packages; a portable sanity check that the reverse scan is scoped right.
         found = {_project_name(pp) for pp in _in_repo_pyprojects(REPO_ROOT)}
         in_repo_registered = {p["pypi_name"] for p in self.packages if p["repo"] == "juniper-ml"}
         self.assertEqual(found, in_repo_registered, f"in-repo pyprojects {sorted(found)} != registered juniper-ml packages {sorted(in_repo_registered)}")
@@ -457,7 +457,7 @@ class VersionDunderLockstepTest(unittest.TestCase):
                     _versions_in_lockstep(pyver, dtext),
                     f"{pkg['pypi_name']}: pyproject [project].version {pyver!r} != {dunder.relative_to(REPO_ROOT)} __version__ {_dunder_version(dtext)!r} -- the ml#701 stale-dunder class; bump both in lockstep (propose.py does this automatically since ml#701's implementation)",
                 )
-        self.assertEqual(eligible, 5, f"expected exactly the 5 static-with-dunder in-repo packages (ci-tools, config-tools, doc-tools, observability, service-core), found {eligible} -- registry or tree drifted; update this count deliberately")
+        self.assertEqual(eligible, 6, f"expected exactly the 6 static-with-dunder in-repo packages (ci-tools, config-tools, doc-tools, logging, observability, service-core), found {eligible} -- registry or tree drifted; update this count deliberately")
 
     def test_gate_dunder_path_matches_propose_dunder_file_rel(self):
         # the gate derives the dunder path from pypi_name; propose.py uses PackageEntry.import_package
@@ -483,7 +483,7 @@ class VersionDunderLockstepTest(unittest.TestCase):
                 f"{pkg['pypi_name']}: gate path {gate_path} != propose dunder_file_rel {propose_rel}",
             )
             checked += 1
-        self.assertEqual(checked, 5)
+        self.assertEqual(checked, 6)
 
 
 class RegistryCrossRepoResolutionTest(unittest.TestCase):

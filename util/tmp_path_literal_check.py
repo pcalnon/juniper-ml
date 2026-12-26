@@ -21,7 +21,7 @@ rewritten.
 What it checks
 --------------
 The scope is every tracked file under the directories in ``SCOPE_DIRS`` below (``util/``, ``scripts/``,
-``tests/``, ``conf/``, ``.claude/`` and the six sub-package directories) whose name ends in ``.bash``,
+``tests/``, ``conf/``, ``.claude/`` and the seven sub-package directories) whose name ends in ``.bash``,
 ``.sh``, ``.py``, ``.yml``, ``.yaml``, ``.toml``, ``.service`` or ``.timer``. ``.github/`` is out of
 scope: its workflows run on GitHub's ephemeral runner disk. A symlink is skipped; its target is checked
 under its own path. A *literal line* is a line that ``PATTERN`` matches and that does not contain the
@@ -97,7 +97,7 @@ from pathlib import Path
 
 PATTERN = re.compile(r"(?<![\w.~$})\]/])/(?:var/|private/)?tmp(?![\w-])")
 PRAGMA = "tmp-path-literal: allow"
-SCOPE_DIRS = ("util", "scripts", "tests", "conf", ".claude", "juniper-ci-tools", "juniper-config-tools", "juniper-doc-tools", "juniper-model-core", "juniper-observability", "juniper-service-core")
+SCOPE_DIRS = ("util", "scripts", "tests", "conf", ".claude", "juniper-ci-tools", "juniper-config-tools", "juniper-doc-tools", "juniper-logging", "juniper-model-core", "juniper-observability", "juniper-service-core")
 SCOPE_SUFFIXES = (".bash", ".sh", ".py", ".yml", ".yaml", ".toml", ".service", ".timer")
 BASELINE_REL = "conf/tmp_path_literal_baseline.json"
 SCHEMA = 1

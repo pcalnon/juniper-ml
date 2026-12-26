@@ -18,7 +18,7 @@ Why this exists
 juniper-ml has no test discovery. ci.yml's "Run Python regression tests" step is a hand-maintained list of
 ``python3 -m unittest -v tests/<suite>.py`` commands, one per suite, run under ``bash -e``, so CI stops at the
 first failing suite and says nothing about the ones after it. "Run bash regression tests" follows it, and each of
-the six in-repo packages has its own ``ci-<pkg>.yml`` whose ``test`` job runs pytest with a coverage floor and
+the seven in-repo packages has its own ``ci-<pkg>.yml`` whose ``test`` job runs pytest with a coverage floor and
 then a per-file coverage gate. This script runs any subset of that locally, reading the commands from the
 workflows on every run, so its lists cannot drift from CI's.
 
@@ -30,7 +30,7 @@ its :class:`RepoSpec`:
 
 - the ``unittest`` and ``bash`` lanes are two named steps of ci.yml's ``tests`` job (``regression`` is both), and the
   ``unittest`` lane's requirements are what that job's "Install test dependencies" step installs;
-- each ``ci-<pkg>.yml``'s ``test`` job is the ``<pkg>`` lane (``packages`` is all six), whose directory is
+- each ``ci-<pkg>.yml``'s ``test`` job is the ``<pkg>`` lane (``packages`` is all seven), whose directory is
   ``juniper-<pkg>/`` (so ``juniper-<pkg>`` names it too). Its "Check the installed sentry-sdk is 3.x" step runs
   although it runs no test: ci-observability.yml's comment says why (a 2.x resolution would skip every 3.x wire test
   and still pass);
@@ -95,7 +95,8 @@ selectors (any number; default: all):
   packages                  every package lane
   <package>                 one ci-<package>.yml test job: pytest with its coverage floor, then
                             the per-file coverage gate (ci-tools, config-tools, doc-tools,
-                            model-core, observability, service-core; juniper-<package> works too)
+                            logging, model-core, observability, service-core; juniper-<package>
+                            works too)
   <suite>                   one regression suite: tests/test_safe_merge.py, test_safe_merge.py,
                             test_safe_merge or safe_merge
   '<glob>'                  every regression suite whose name matches: 'soak_*', '*predict_merge*'

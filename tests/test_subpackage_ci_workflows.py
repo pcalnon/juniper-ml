@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Structural gate for in-repo shared-package ``ci-*.yml`` workflows.
 
-The six subdirectory packages (juniper-ci-tools / config-tools / doc-tools /
-model-core / observability / service-core) each ship an independent CI workflow
+The seven subdirectory packages (juniper-ci-tools / config-tools / doc-tools /
+logging / model-core / observability / service-core) each ship an independent CI workflow
 under ``.github/workflows/ci-<suffix>.yml``. These are distinct from the meta
 ``ci.yml`` and from the ``publish-*.yml`` publishers. Contracts that matter in
 practice:
@@ -13,13 +13,18 @@ practice:
   * **Python matrix floors** — each package's declared ``requires-python`` /
     historical floor must stay in the matrix (dropping 3.12 silently narrows
     coverage; widening past classifiers is noise).
-  * **working-directory** — five packages run pytest from the package subdir;
+  * **working-directory** — six packages run pytest from the package subdir;
     service-core intentionally installs from the monorepo root (sibling
     editable ``juniper-model-core``) and must keep that install order.
   * **Coverage gates** — ``--cov-fail-under`` plus a blocking
     ``juniper-coverage-gap-map --enforce`` step (per-file rollout C-2/C-3/C-4).
     Losing ``--enforce`` turns the gap-map into a no-op and ships green on a
     gutted module.
+  * **Tests against the built wheel (LR-73)** — juniper-logging's test job
+    installs the wheel it builds (never ``pip install -e``), runs the ``pytest``
+    console script with ``--import-mode=importlib``, and sets
+    ``JUNIPER_LOGGING_REQUIRE_WHEEL`` through ``$GITHUB_ENV`` so its conftest
+    refuses a source-tree import in CI but not in a local run.
   * **Build after test** — ``build.needs: test`` so a red matrix cannot publish
     a wheel smoke / twine check as success.
 
@@ -35,6 +40,7 @@ Created: 2026-08-05
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 from typing import Any
@@ -45,11 +51,12 @@ import yaml
 #  cov-fail-under floor, test uses working-directory defaults).
 #
 # Matrix floors are *minimums* each workflow must include (extras OK).
-# Keep in lockstep with the six ci-*.yml files under .github/workflows/.
+# Keep in lockstep with the seven ci-*.yml files under .github/workflows/.
 SHARED_CI: tuple[tuple[str, str, str, tuple[str, ...], int, bool], ...] = (
     ("ci-tools", "juniper-ci-tools", "juniper_ci_tools", ("3.11", "3.12", "3.13", "3.14"), 85, True),
     ("config-tools", "juniper-config-tools", "juniper_config_tools", ("3.11", "3.12", "3.13", "3.14"), 85, True),
     ("doc-tools", "juniper-doc-tools", "juniper_doc_tools", ("3.12", "3.13", "3.14"), 85, True),
+    ("logging", "juniper-logging", "juniper_logging", ("3.11", "3.12", "3.13", "3.14"), 85, True),
     ("model-core", "juniper-model-core", "juniper_model_core", ("3.12", "3.13", "3.14"), 95, True),
     ("observability", "juniper-observability", "juniper_observability", ("3.12", "3.13"), 90, True),
     ("service-core", "juniper-service-core", "juniper_service_core", ("3.12", "3.13"), 80, False),
@@ -68,8 +75,13 @@ SMOKE_MARKERS: dict[str, tuple[str, ...]] = {
         "python -m juniper_doc_tools --version",
     ),
     "juniper-config-tools": ("python -m juniper_config_tools --version",),
+    "juniper-logging": ("python -m juniper_logging --version",),
     "juniper-model-core": ("import juniper_model_core",),
 }
+
+# Packages whose CI tests run against the wheel they build, not the source tree (LR-73 of
+# notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md): package subdir -> require-wheel flag.
+WHEEL_TESTED: dict[str, str] = {"juniper-logging": "JUNIPER_LOGGING_REQUIRE_WHEEL"}
 
 
 def _find_repo_root(start: Path) -> Path:
@@ -129,9 +141,9 @@ class SubpackageCiStructuralTest(unittest.TestCase):
                 "uses_wd": uses_wd,
             }
 
-    def test_exactly_the_six_shared_ci_workflows_exist(self) -> None:
+    def test_exactly_the_seven_shared_ci_workflows_exist(self) -> None:
         found = sorted(p.name for p in self.workflows_dir.glob("ci-*.yml") if p.name != "ci.yml" and not p.name.startswith("ci.yml"))
-        # Only the six package workflows use the ci-<pkg>.yml naming; meta is ci.yml.
+        # Only the seven package workflows use the ci-<pkg>.yml naming; meta is ci.yml.
         expected = sorted(f"ci-{suffix}.yml" for suffix, *_ in SHARED_CI)
         self.assertEqual(
             found,
@@ -200,7 +212,11 @@ class SubpackageCiStructuralTest(unittest.TestCase):
             runs = _step_runs(test_job)
             joined = "\n".join(runs)
             with self.subTest(pkg=subdir):
-                self.assertIn(f"--cov={info['cov_name']}", joined)
+                if subdir in WHEEL_TESTED:
+                    # A bare --cov reads `source_pkgs` from the package's pyproject.toml (test_wheel_tested_... pins it).
+                    self.assertRegex(joined, r"--cov(?=\s)")
+                else:
+                    self.assertIn(f"--cov={info['cov_name']}", joined)
                 self.assertIn(f"--cov-fail-under={info['cov_floor']}", joined)
                 self.assertIn("coverage.json", joined)
                 enforce_steps = [r for r in runs if "juniper-coverage-gap-map" in r]
@@ -217,6 +233,29 @@ class SubpackageCiStructuralTest(unittest.TestCase):
                         any("--omit" in s for s in enforce_steps),
                         f"{subdir}: unexpected --omit on enforcing gap-map",
                     )
+
+    def test_wheel_tested_packages_test_the_installed_wheel(self) -> None:
+        """LR-73: an editable install, `python -m pytest`, a step-level flag or a --cov naming the source directory
+        would each let the source tree stand in for the wheel, so a file the wheel fails to ship would pass CI."""
+        for subdir, flag in WHEEL_TESTED.items():
+            info = self.loaded[subdir]
+            steps = ((info["doc"].get("jobs") or {}).get("test") or {}).get("steps") or []
+            runs = [str(s.get("run") or "") for s in steps]
+            joined = "\n".join(runs)
+            pytest_runs = [r for r in runs if re.search(r"^\s*pytest\b", r, re.MULTILINE)]
+            pyproject = (self.repo_root / subdir / "pyproject.toml").read_text(encoding="utf-8")
+            with self.subTest(pkg=subdir):
+                self.assertNotIn("pip install -e", joined)
+                self.assertIn("python -m build --wheel", joined)
+                self.assertIn(f"pip install --no-index --no-deps --find-links dist {subdir}", joined)
+                self.assertIn(f'echo "{flag}=1" >> "$GITHUB_ENV"', joined)
+                self.assertNotIn("python -m pytest", joined)
+                self.assertEqual(len(pytest_runs), 1, f"{subdir}: expected one step running the pytest console script")
+                self.assertIn("--import-mode=importlib", pytest_runs[0])
+                self.assertNotIn(f"--cov={info['cov_name']}", pytest_runs[0])
+                self.assertIn(f'source_pkgs = ["{info["cov_name"]}"]', pyproject)
+                for step in steps:
+                    self.assertNotIn(flag, step.get("env") or {}, f"{subdir}: {flag} in a step env: would force the wheel check on every local util/run_tests.py run")
 
     def test_build_needs_test_and_uses_package_working_directory(self) -> None:
         for subdir, info in self.loaded.items():

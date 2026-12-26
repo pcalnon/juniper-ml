@@ -165,6 +165,7 @@ class WorkflowWiringTest(unittest.TestCase):
         "publish-ci-tools.yml": "juniper-ci-tools-v",
         "publish-config-tools.yml": "juniper-config-tools-v",
         "publish-doc-tools.yml": "juniper-doc-tools-v",
+        "publish-logging.yml": "juniper-logging-v",
         "publish-model-core.yml": "juniper-model-core-v",
         "publish-observability.yml": "juniper-observability-v",
         "publish-service-core.yml": "juniper-service-core-v",

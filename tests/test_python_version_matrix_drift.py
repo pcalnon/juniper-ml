@@ -47,6 +47,7 @@ EXPECTED_JOBS = frozenset(
         ("ci-ci-tools.yml", "test"),
         ("ci-config-tools.yml", "test"),
         ("ci-doc-tools.yml", "test"),
+        ("ci-logging.yml", "test"),
         ("ci-model-core.yml", "test"),
         ("ci-observability.yml", "test"),
         ("ci-service-core.yml", "test"),
