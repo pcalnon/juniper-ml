@@ -1,0 +1,26 @@
+DIALOG FORM -- L5V-Q17 (drafted by lane L5R8C, session 14, 2026-12-24 UTC; checked by lane L5Q17C, findings.txt
+beside this file). The question and four option labels the Overtoad sees, recommended first; options in candidate order
+A, B, C, D (option 1 = candidate A). Full texts and evidence: QUESTIONS_L5V_Q17_checked.txt beside this file (the
+candidate files it names are the record). No value of record; no real-run number.
+
+Header: Which q to print
+
+Question: q is computed two independent ways, and under your last ruling its two values are recorded, not blocking, so
+they may differ slightly. Near zero they can even differ in sign, and the sign can decide whether a "no effect"
+verdict is reachable; how many real units this touches is unknown. Which value is printed? The documents already tie
+q's GARCH part, the larger source of the difference, to line L2's own fitting function; they name no primary for the
+rest, whose difference is tiny.
+(Post hoc: decided after the real values run; no real value was read.)
+
+Options:
+1. Print path A's (Recommended)
+   The way that fits GARCH with line L2's own function, as the noise floor is already printed; the other value
+   recorded beside it. It is what the code prints for every other value. No code change.
+2. Print the mean
+   The average of the two values, both recorded beside it. A number neither way computed; a code change.
+3. Print path B's
+   The independent way's value, path A's beside it. Its GARCH fit is the check, not the defined estimator; a code
+   change.
+4. Print both, judge at both
+   Every comparison that reads q's margin is made at both values; an outcome that differs counts in no verdict. Adds
+   a decision rule after the real run.
