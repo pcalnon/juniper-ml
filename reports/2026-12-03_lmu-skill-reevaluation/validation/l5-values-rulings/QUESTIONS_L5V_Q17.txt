@@ -1,0 +1,123 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q17 as DRAFTED by lane L5R8C (session 14, 2026-12-24, UTC), from lane L5F8's new
+point NPR8-1 (tmp/reeval/l5/rev8_edit/NEW_POINTS_REV8.txt), and CHECKED by lane L5Q17C
+(tmp/reeval/l5/q17_check/findings.txt, findings L5Q17C-1 to L5Q17C-8 applied). The dialog form:
+DIALOG_FORM_Q17_checked.txt beside this file. Plain text.
+Every number below is a tolerance: no value of record and no real-run value was read.
+
+The draft these texts belong to: rev8 as lane L5R8C checked it, tmp/reeval/l5/rev8_check/rev8_checked_draft.md
+(sha256 50e492bb...) and rev8_checked_values_spec.txt (c43590af...) (to land as
+tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev8.md and tmp/reeval/s14/VALUES_SPEC_v0_3_rev8.txt). Apply with
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict: tmp/reeval/l5/q17_check/candidate_fixes_Q17_checked_<X>_draft.json
+and candidate_fixes_Q17_checked_<X>_values_spec.json, X in A to D (lane L5R8C's candidate_fixes_Q17_<X>_*.json with
+L5Q17C-1 and L5Q17C-4 applied; the "old" of each is unchanged). Proved on rev8 as checked:
+tmp/reeval/l5/q17_check/prove_q17_check.out, every run exit 0, APPLIED=1, no NOT-FOUND, MULTIPLE or OVERLAP, no ruled
+text split (lane L5R8C's check_ruled_spans.py). Each text is inserted after the ruled text of L5V-Q16 A (draft L5-1.11,
+VALUES_SPEC V11), which stays as printed, and carries <RULINGS-TIME>, to be replaced by the recording time.
+
+What binds: v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, 837bb5de...), the plan v0.11
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) where v1.5 does not depart from it,
+and the rulings in reports/2026-12-03_lmu-skill-reevaluation/validation/ (l5-prereg-rulings/, l5-open-points-rulings/,
+l5-values-rulings/, the last with ruling L5V-Q16 recorded in tmp/reeval/s14/ANSWERS_L5V_dialog9.txt and archived by
+juniper-ml#3097). Cite as "L5V-Q17 of <RULINGS-TIME>".
+
+POST HOC (PR-0.5, as rulings L5V-Q15 and L5V-Q16 were labeled). Drafted AFTER the values run of session 14 on real
+inputs (tmp/reeval/l5/values_run/, exit 3) and after rulings L5V-Q15 and L5V-Q16. What was read before it: everything
+ruling L5V-Q16's question (tmp/reeval/l5/q16_check/QUESTIONS_L5V_Q16_checked.txt) lists as read (with what L5V-Q15's
+question lists: booleans and counts of the real run, no value); and the values code's text
+(tmp/reeval/l5/values_code_rev6b/code/l5v_driver.py, Runner._compare_q and the stages that write V1 to V11; DESIGN.md),
+which says which path's q, and which path's value of every other duplicated value, it writes, not any q. No real q,
+NF_h, loss, m_U3 or difference was read. Every candidate's text says the code's text was read.
+
+=====================================================================================================================
+L5V-Q17. Which of q's two values (and m_U3's) is printed [lane L5F8's new point NPR8-1]
+=====================================================================================================================
+Question: under ruling L5V-Q16 A, q's two values and m_U3's are "recorded beside them and do not block" (draft
+L5-1.11), so a q is written whenever its parts pass, and its two values may differ by more than any tolerance on q
+itself, near q = 0 even in sign. Which value does v0.4 print: the implementation whose GARCH(1,1) fits are floor_m2's
+(A); the mean of the two (B); the other implementation's (C); or both, with every comparison that reads m_U3 made at
+both (D)?
+
+Why the documents do not settle it (lane L5R8C's L5R8C-5, tmp/reeval/l5/rev8_check/findings.txt; checked by lane
+L5Q17C, tmp/reeval/l5/q17_check/findings.txt). They settle part of it:
+- q's GARCH(1,1) is "fitted in M2's form, (a)" (draft L5-2.4 (b)); (a) defines M2's estimator by `floor_m2`, "computed
+  by that function and by an independent maximization" (ruling L5V-Q1); VALUES_SPEC V11 fits it "in V10's form" and
+  duplicates it "as V10"; and lane L5R7C's settlement of NPR7-1 (tmp/reeval/l5/rev7_check/findings.txt L5R7C-1; draft
+  L5-2.4 (b), VALUES_SPEC V10) reads that definition as making floor_m2's estimate the value and the independent
+  maximization its check, where the fits agree; where they disagree and L5-1.11 explains it, both take the higher
+  maximum. L5-2.4 (b) states the GARCH(1,1) forecast in its closed form (ruling L5V-Q11), "the form in which line L2's
+  size runs compute E_t RV_h", the term-by-term sum being the other path (the two forms are algebraically equal, so
+  they differ by rounding only). So the documents fix which fit q's GARCH(1,1) loss is defined by, and state its
+  forecast in the closed form: the code's path A (DESIGN.md R10: "Path A IS that function"; R18: "Path A uses the
+  closed form").
+- They name no primary for the rest: VALUES_SPEC V11 "HAR by statsmodels and by numpy least squares; ... each mean
+  QLIKE by two implementations", and two implementations of q's formula (L5-1.11). L5-1.11's "primary run" (and
+  L5-1.10 (b): E = 20261212 for the primary run) is the Monte Carlo convention for F and m_u, not a rule for a
+  deterministic statistic. NPR7-1's like point settled because NF_h's value is defined by floor_m2 alone; q's is not.
+  L5-1.1 (c) runs "T3.2's HAR", which is q's (L5-7.2), with packages JuniperCascor1 lacks; statsmodels is one, numpy
+  is not, but scikit-learn is one too, and no text names statsmodels: a pointer toward path A's HAR, not a rule.
+- No document names a printed path for ANY duplicated value: G2 and L5-1.11 say every value is computed twice and
+  compared, not which result is printed. The values code writes path A's value for every one of them (V1 to V11:
+  code/l5v_driver.py, each stage writing its path A result where the comparison passes). For every other value the
+  blocking tolerance bounds what the choice moves, so it was never asked; q is the one value whose two results may now
+  differ without such a bound.
+- Before ruling L5V-Q16, which value was printed mattered little: a q was written only where its two values agreed
+  within 1e-3 relative of q (V11_q, then blocking). Under A of L5V-Q16 they agree only through their parts, so with one
+  noise floor and agreeing train-mean losses (the ruled text) they differ by the stronger baseline's accepted loss
+  difference over L_trainmean - NF_h: up to 1e-3 relative of L_garch for a GARCH-strong unit (all of it from the
+  fits, which the first bullet assigns to path A) and up to 1e-6 relative of L_har for a HAR-strong unit (from HAR's
+  least squares, which no text assigns), plus terms at 1e-12 relative. Candidate B of L5V-Q16 ("the same sign") was
+  not chosen, so near q = 0 the two values may differ in sign, and which is printed can decide whether a U3 verdict is
+  reachable (that candidate's own reason).
+- Ruling L5V-Q16 A's text ("recorded beside them") implies one printed value and does not name it; its question
+  (QUESTIONS_L5V_Q16_checked.txt) does not either.
+
+What it moves: the printed q and m_U3 of every unit whose two values differ, within the bounds above; NF_h (V10), the
+fits and every other value move under none. A U3 comparison (PR-3.3) or E2's share margin (L5-6.5) moves only where
+its quantity lies within that difference of its boundary. How many do is unknown and not looked up; one real unit is
+on record as lying in the regime where q's two values part most, the stronger baseline's loss close to NF_h (L5V-Q15's
+unit, aapl_2015-2022_lb32 at h 2: L5V-Q16's question), and no value of it was read.
+
+Candidates:
+ A (recommended) The implementation whose GARCH(1,1) fits are floor_m2 itself and whose forecast is the closed form
+   (the code's path A, HAR by statsmodels): its q and m_U3 printed, the other's recorded beside them.
+   Why: it extends the documents' own reading of q's GARCH(1,1) half (L5-2.4 (a) and (b), V11's "GARCH as V10",
+   NPR7-1's settlement) to the whole q, so the printed q is one implementation's consistent computation with the fit
+   the text defines; the part no text assigns (HAR's least squares) can move a HAR-strong unit's q by at most 1e-6
+   relative of L_har over L_trainmean - NF_h. It is what the values code writes today, for q and for every other
+   duplicated value.
+   Consequence: no code or tolerance change; the rerun is unaffected.
+   Text: candidate_fixes_Q17_checked_A_draft.json (L5-1.11) and candidate_fixes_Q17_checked_A_values_spec.json (V11).
+ B The mean of the two values printed, both recorded beside it.
+   Why not first: a value neither implementation computed (the reason lane L5R7C's L5R7C-1 gave against it for NF_h),
+   and it moves a GARCH-strong unit's printed q off the fit the documents define it by.
+   Consequence: code: Runner._compare_q writes the means; synthetic tests; before the rerun.
+   Text: candidate_fixes_Q17_checked_B_draft.json and candidate_fixes_Q17_checked_B_values_spec.json.
+ C The other implementation's q and m_U3 printed (GARCH(1,1) by the independent maximization, the forecast term by
+   term, HAR by numpy least squares), path A's recorded beside them.
+   Why not first: its GARCH(1,1) fits are the check against floor_m2, not the estimator L5-2.4 (a) names, so it runs
+   against NPR7-1's reading; nothing favors its HAR; and q alone would then print a different path from every other
+   value.
+   Consequence: code: Runner._compare_q writes path B's; synthetic tests; before the rerun.
+   Text: candidate_fixes_Q17_checked_C_draft.json and candidate_fixes_Q17_checked_C_values_spec.json.
+ D Both printed, and every comparison that reads m_U3 (U3's on theta's scale, PR-3.3; E2's share margin, L5-6.5) made
+   at both: an outcome they share stands; one that differs is reported as not decided at q's precision, counts in no
+   share or verdict, and is logged in the deviation log (L5-0.4, L5-11.2).
+   Why not first: it lets q's two-value gap withhold verdicts, close in effect to ruling L5V-Q16's candidate B (the
+   same sign), which was not chosen, though narrower (only an outcome that differs is withheld); and it adds a
+   decision rule to U3 and E2 after a run on real inputs; L5's analysis code must read both.
+   Consequence: no values-code change (both are recorded already: q_by_path, m_u3_by_path); the decision rules of
+   U3 and E2 change.
+   Text: candidate_fixes_Q17_checked_D_draft.json and candidate_fixes_Q17_checked_D_values_spec.json.
+Not candidates: the value nearer 0, or the more conservative one (which is conservative depends on the claim, and
+would choose by the value); a mix of the two paths' parts (path A's GARCH(1,1) with path B's HAR: a value neither
+implementation computed, as B's is); choosing after the rerun's q is read (a choice made from a value).
+
+Recommendation: A. The documents already define q's GARCH(1,1) loss by floor_m2's fit, which carries the larger of
+q's two accepted differences; A prints the implementation that holds it, keeps NPR7-1's reading consistent across V10
+and V11, matches what the values code prints for every other duplicated value, and leaves the code and the rerun as
+they are. B is the closest alternative at the cost of a computed-by-no-one value; C reverses the reading; D adds a
+rule to the verdicts after the run.
+
+What a rerun needs: under A nothing beyond what it needs now (round 9's review and the re-pin to rev8: rev8 as
+checked, L5-0.7 (2)); under B or C first the driver change and its synthetic tests; under D, nothing in the values code,
+and the decision-rule texts before any U3 or E2 result is read.
