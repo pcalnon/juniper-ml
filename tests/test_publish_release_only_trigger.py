@@ -50,7 +50,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_DIR = REPO_ROOT / ".github" / "workflows"
 
-# Every publish workflow in the repo: the meta-package plus the six shared
+# Every publish workflow in the repo: the meta-package plus the seven shared
 # sub-packages. Discovered by glob so a NEW publisher cannot dodge this gate by
 # simply not being listed here.
 PUBLISH_GLOB = "publish*.yml"

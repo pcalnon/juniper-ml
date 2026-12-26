@@ -2,9 +2,9 @@
 
 ## Install Juniper Packages with juniper-ml
 
-**Version:** 0.3.48
+**Version:** 0.3.49
 **Status:** Active
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -187,7 +187,7 @@ REST `base_url` is normalized at construction on GitHub-main of the three HTTP c
 - [Suite driver](REFERENCE.md#suite-driver) -- multi-cell campaigns via `util/experiments/run_suite.py` (`--dry-run` / `--resume`; cascor parallel needs launched tree ≥ 0.10.0)
 - [Experiment Stats Summary](REFERENCE.md#experiment-stats-summary-ss83) -- how to read `stats.json` / `summary.md` (de-ratified wall, per-poll p50/p95, scrape_confirmed tri-state)
 - [A zero is a measured value](REFERENCE.md#a-zero-is-a-measured-value) -- accuracy `0` stays in `summary.md`, `eval_metrics.png`, and the `test_accuracy` column (test split); a bool is text in `summary.md` only; `train.theta: 0` stays `explicit`
-- [Shared-Package CI Workflows](REFERENCE.md#shared-package-ci-workflows) -- the six in-repo `ci-<pkg>.yml` contracts (paths, floors, coverage enforce)
+- [Shared-Package CI Workflows](REFERENCE.md#shared-package-ci-workflows) -- the seven in-repo `ci-<pkg>.yml` contracts (paths, floors, coverage enforce)
 - [Docs Full Check](REFERENCE.md#docs-full-check) -- weekly cross-repo link validation + the `ECOSYSTEM_REPOS` clone-list lockstep
 - [Scheduled Security Scan and Lockfile Update](REFERENCE.md#scheduled-security-scan-and-lockfile-update) -- weekly `pip-audit --strict` + the lockfile refresh PR (header dates and a new snapshot pair are expected even when pins did not move)
 - [CodeQL Analysis](REFERENCE.md#codeql-analysis) -- `Analyze (python)` can be green while merge stays `BLOCKED`; **File is not always closed** is a bare `open()` (use `with`); do not dismiss the thread
@@ -229,6 +229,6 @@ REST `base_url` is normalized at construction on GitHub-main of the three HTTP c
 
 ---
 
-**Last Updated:** 2026-12-21
-**Version:** 0.3.48
+**Last Updated:** 2026-12-26
+**Version:** 0.3.49
 **Status:** Active

@@ -195,9 +195,9 @@ repos:
   # Sub-package Python governance — Ruff (lint + format)
   #
   # The black / isort / flake8 / mypy / bandit hooks above are scoped to this
-  # repo's own Python (^(scripts|tests)/). The six internal sub-packages
-  # (juniper-ci-tools, -config-tools, -doc-tools, -model-core, -observability,
-  # -service-core) ship their own [tool.ruff] config and are governed here by a
+  # repo's own Python (^(scripts|tests)/). The seven internal sub-packages
+  # (juniper-ci-tools, -config-tools, -doc-tools, -logging, -model-core,
+  # -observability, -service-core) ship their own [tool.ruff] config and are governed here by a
   # single Ruff hook pair. Ruff resolves the nearest pyproject.toml per file, so
   # each sub-package's own line-length / lint config applies automatically
   # (doc-tools=320, the rest=512) within one invocation. Closes audit finding F3.
@@ -212,10 +212,10 @@ repos:
       - id: ruff
         name: Lint sub-package Python with Ruff
         args: [--fix]
-        files: ^juniper-(ci-tools|config-tools|doc-tools|model-core|observability|service-core)/.*\.py$
+        files: ^juniper-(ci-tools|config-tools|doc-tools|logging|model-core|observability|service-core)/.*\.py$
       - id: ruff-format
         name: Format sub-package Python with Ruff
-        files: ^juniper-(ci-tools|config-tools|doc-tools|model-core|observability|service-core)/.*\.py$
+        files: ^juniper-(ci-tools|config-tools|doc-tools|logging|model-core|observability|service-core)/.*\.py$
 
   # ═══════════════════════════════════════════════════════════════════════════
   # Shell Script Linting - shellcheck
@@ -364,7 +364,7 @@ repos:
         name: No new system temp-dir literal in scripts, tests or configs (G-TMP)
         entry: python3 util/tmp_path_literal_check.py
         language: system
-        files: '^((util|scripts|tests|conf|\.claude|juniper-ci-tools|juniper-config-tools|juniper-doc-tools|juniper-model-core|juniper-observability|juniper-service-core)/.+\.(bash|sh|py|yml|yaml|toml|service|timer)|conf/tmp_path_literal_baseline\.json)$'
+        files: '^((util|scripts|tests|conf|\.claude|juniper-ci-tools|juniper-config-tools|juniper-doc-tools|juniper-logging|juniper-model-core|juniper-observability|juniper-service-core)/.+\.(bash|sh|py|yml|yaml|toml|service|timer)|conf/tmp_path_literal_baseline\.json)$'
 
   # ═══════════════════════════════════════════════════════════════════════════
   # Lockfile snapshots are historical records: each conf/requirements_ci_<stamp>.txt

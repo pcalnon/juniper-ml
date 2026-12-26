@@ -2,9 +2,9 @@
 
 ## Navigation Guide to juniper-ml Documentation
 
-**Version:** 0.2.59
+**Version:** 0.2.60
 **Status:** Active
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -172,6 +172,7 @@
 | `juniper-doc-tools/`     | Markdown link validator (`juniper-check-doc-links`)                     |
 | `juniper-ci-tools/`      | Dep-docs generator + coverage-gap / env-drift CLIs                      |
 | `juniper-config-tools/`  | Env-prefix migration helpers (stdlib-only)                              |
+| `juniper-logging/`       | Shared stdlib-only logging foundation (scaffold; not yet published)     |
 | `juniper-model-core/`    | Model-core conformance kit + crossval layer                             |
 | `juniper-service-core/`  | Shared FastAPI service-tier primitives                                  |
 
@@ -230,7 +231,7 @@ Full naming rules for `notes/`: [`JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMIN
 
 `juniper-ml` is a meta-package that provides a single `pip install` entry point for the Juniper ecosystem. The root package contains no importable Python code -- only optional dependency groups that install the actual servers, client libraries, worker, shared tooling, and recurrence packages.
 
-This repository also houses six independently published subpackages under `juniper-*/`. Since `juniper-ml` 0.5.0 they are aggregated under the `[tools]` and `[all]` extras (plus `[doc-tools]` as a back-compat alias); they can also be installed directly when callers only want one library.
+This repository also houses seven independently published subpackages under `juniper-*/`; `juniper-logging`, the seventh, is a scaffold that is neither published nor in any extra yet. Since `juniper-ml` 0.5.0 the other six are aggregated under the `[tools]` and `[all]` extras (plus `[doc-tools]` as a back-compat alias); they can also be installed directly when callers only want one library.
 
 ### What It Installs
 
@@ -277,6 +278,6 @@ Exact floors and ranges: [`REFERENCE.md`](REFERENCE.md#extras-reference) and `py
 
 ---
 
-**Last Updated:** 2026-12-13
-**Version:** 0.2.59
+**Last Updated:** 2026-12-26
+**Version:** 0.2.60
 **Maintainer:** Paul Calnon

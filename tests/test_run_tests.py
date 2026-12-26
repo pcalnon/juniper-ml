@@ -15,7 +15,8 @@ on fake checkouts of juniper-ml's shape and two others -- is ``juniper-ci-tools/
 - every suite ci.yml's "Run Python regression tests" step invokes, in its order, is a job of the unittest lane;
   every other command of that step and of "Run bash regression tests" is a job too;
 - every ``ci-<pkg>.yml`` with a ``test`` job is a package lane with a pytest step, a coverage gate and a PYTHONPATH
-  inside this checkout, and ci-observability.yml's sentry-sdk check runs before its tests;
+  inside this checkout (a wheel-tested lane, LR-73: none, and it requires its package installed), and
+  ci-observability.yml's sentry-sdk check runs before its tests;
 - the spec runs this checkout's engine, never an installed juniper-ci-tools;
 - every option ``--help`` lists appears in docs/REFERENCE.md's "Running tests locally" section.
 
@@ -38,6 +39,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RUNNER = REPO_ROOT / "util" / "run_tests.py"
 REFERENCE = REPO_ROOT / "docs" / "REFERENCE.md"
 ENGINE = REPO_ROOT / "juniper-ci-tools" / "juniper_ci_tools" / "run_tests.py"
+# Package lanes whose CI job tests the wheel it builds, not the source tree (LR-73 of
+# notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md). The job installs that wheel, never a
+# checkout path, so the engine sets no PYTHONPATH for the lane. Run locally, pytest (`python -m pytest` from the package
+# directory) imports the source tree from its working directory, and the preflight names the package as a requirement:
+# its tests read the installed distribution's metadata, so the package must be installed in the interpreter.
+WHEEL_TESTED_LANES = frozenset({"logging"})
 
 
 def _load_runner():
@@ -107,11 +114,15 @@ class RealWorkflowsTest(unittest.TestCase):
                 labels = [step.label for step in lane.jobs[0].steps]
                 self.assertIn("pytest", labels)
                 self.assertIn("coverage-gate", labels)
-                self.assertTrue(lane.pythonpath, "no editable install found: the lane would test whatever is installed")
-                for path in lane.pythonpath:
-                    self.assertTrue((path / "pyproject.toml").is_file(), path)
-                    path.relative_to(REPO_ROOT)  # inside this checkout
-                self.assertTrue(lane.packages, "no importable package found in the editable directories")
+                if lane.name in WHEEL_TESTED_LANES:
+                    self.assertEqual(lane.pythonpath, [], "a wheel-tested lane installs a checkout path: its CI no longer tests the wheel")
+                    self.assertIn(f"juniper-{lane.name}", lane.requirements, "the preflight must ask for the built package to be installed")
+                else:
+                    self.assertTrue(lane.pythonpath, "no editable install found: the lane would test whatever is installed")
+                    for path in lane.pythonpath:
+                        self.assertTrue((path / "pyproject.toml").is_file(), path)
+                        path.relative_to(REPO_ROOT)  # inside this checkout
+                    self.assertTrue(lane.packages, "no importable package found in the editable directories")
                 self.assertEqual(lane.package_dir, REPO_ROOT / f"juniper-{lane.name}")
                 self.assertEqual(lane.left_out, [], "a package test job gained a step the runner leaves out: run it (keep) or say why not")
 

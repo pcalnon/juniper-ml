@@ -64,7 +64,7 @@
 # docs-full-check.yml by listing all 8 publishing repos, including juniper-recurrence.
 
 packages:
-  # ---- juniper-ml: meta + 6 sub-packages -------------------------------------
+  # ---- juniper-ml: meta + 7 sub-packages -------------------------------------
   - pypi_name: juniper-ml
     repo: juniper-ml
     path: "."
@@ -127,6 +127,18 @@ packages:
     verify: {now: strict, target: strict}
     depends_on: []
     ship_paths: ["juniper-doc-tools/juniper_doc_tools/"]
+    exclude_paths: []
+
+  - pypi_name: juniper-logging
+    repo: juniper-ml
+    path: "juniper-logging/"
+    version_source: static
+    tag_pattern: "juniper-logging-v*"
+    archive_name: "RELEASE_NOTES_juniper-logging_v{version}.md"
+    trigger: {now: release, target: release}
+    verify: {now: strict, target: strict}
+    depends_on: []
+    ship_paths: ["juniper-logging/juniper_logging/"]
     exclude_paths: []
 
   - pypi_name: juniper-model-core

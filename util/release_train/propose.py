@@ -7,7 +7,7 @@ single **standard-gated release-proposal PR** (plan S5.4):
 
   * the version bump edit -- ``[project].version`` for a static package, ``_version.py``
     ``__version__`` for a dynamic one (model-core + the 3 recurrence packages, audit S2). A static
-    package that ALSO ships a ``_version.py`` dunder (all five in-repo static packages) gets the
+    package that ALSO ships a ``_version.py`` dunder (all six in-repo static packages) gets the
     dunder bumped in lockstep as a co-change edit, auto-detected by file presence -- the ci-tools
     0.7.0 / service-core 0.5.0 stale-dunder incident class (ml#701; gate:
     ``tests/test_release_train_registry.py`` ``VersionDunderLockstepTest``);
@@ -40,7 +40,7 @@ single **standard-gated release-proposal PR** (plan S5.4):
     a one-off script. The paragraph's history (which release raised which floor) stays a REVIEW item on
     the co-change checklist: no gate reads it, the train never writes it, and renaming the clause's
     release hands any words after its pins to the new release;
-  * for an **in-repo** package (the meta-package or one of its six co-located sub-packages), the
+  * for an **in-repo** package (the meta-package or one of its seven co-located sub-packages), the
     meta-package's own **consumer-pin co-changes** (plan S5.4): a pre-1.0 MINOR bump that escapes a
     ``[project.optional-dependencies]`` ``<next-minor`` ceiling moves that pin AND its SIX lockstep
     artifacts -- the exact-string membership contract in ``tests/test_pyproject_extras.py``, the
@@ -164,7 +164,7 @@ PROPOSABLE = "UNRELEASED_CHANGES"
 _MINOR_BUMPS = frozenset({"minor", "major"})
 
 # The repo an ``--execute`` run may ALWAYS write, even on the degraded single-repo ``GITHUB_TOKEN``
-# path: juniper-ml itself -- the meta-package and its six co-located sub-packages. The Phase-2/3 pilot
+# path: juniper-ml itself -- the meta-package and its seven co-located sub-packages. The Phase-2/3 pilot
 # ran the release-train workflow inside the juniper-ml checkout under a juniper-ml-scoped
 # ``GITHUB_TOKEN`` (plan S9.2), which can push a branch + open a PR only in juniper-ml. Cross-repo
 # writes are now unlocked by CAPABILITY, not hardcoding: with ``--cross-repo`` (the workflow passes it
@@ -582,7 +582,7 @@ def set_agents_table_version(text: str, pypi_name: str, from_version: "str | Non
 
 # ── in-repo meta-package consumer-pin co-changes (plan S5.4; closes the #657 RK-11 gap) ─
 #
-# When the train proposes a version bump for an IN-REPO package (the meta-package or one of its six
+# When the train proposes a version bump for an IN-REPO package (the meta-package or one of its seven
 # co-located sub-packages), the meta-package's own root ``pyproject.toml`` may pin that package behind
 # a ``<next-minor`` ceiling in one or more ``[project.optional-dependencies]`` extras. A pre-1.0 MINOR
 # bump that escapes such a ceiling must move the pin -- AND the two artifacts kept in lockstep with it:
@@ -1810,7 +1810,7 @@ def build_proposal(entry: "detect.PackageEntry", pkg: dict, sources: ProposeSour
         return prop
     prop.edits.append(FileEdit(path=vfile, old_text=vtext, new_text=new_vtext))
 
-    # 3a. static-with-dunder ``_version.py`` lockstep co-change (ml#701). All five in-repo static
+    # 3a. static-with-dunder ``_version.py`` lockstep co-change (ml#701). All six in-repo static
     # packages ALSO carry a ``_version.py`` ``__version__`` dunder that the pyproject-only bump used
     # to silently falsify -- the ci-tools 0.7.0 / service-core 0.5.0 stale-dunder incidents (the
     # shipped wheel's metadata is right while its ``__version__`` lies). Auto-detected by file
