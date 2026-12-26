@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`workers.AUDIT_LEVEL` is juniper-logging's `AUDIT`** (LR-91; PR 1.5 of
+  `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`): the same value (25) and the same
+  public name, now defined once for the ecosystem. juniper-service-core gains a dependency on juniper-logging
+  (`>=0.1.0,<0.2.0`, stdlib-only), imported only by the lazily loaded `workers` package, so the dependency-free
+  top-level import still holds.
+
 ## [0.8.2] - 2026-12-26
 
 ### Fixed

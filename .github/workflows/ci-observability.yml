@@ -26,11 +26,13 @@ on:
     branches: [main]
     paths:
       - "juniper-observability/**"
+      - "juniper-logging/**"
       - ".github/workflows/ci-observability.yml"
   pull_request:
     branches: [main]
     paths:
       - "juniper-observability/**"
+      - "juniper-logging/**"
       - ".github/workflows/ci-observability.yml"
   workflow_dispatch:
 
@@ -68,7 +70,9 @@ jobs:
       - name: Install package + test extras
         id: install-package-test-extras
         continue-on-error: ${{ matrix.experimental == true }}
-        run: pip install --upgrade "pip>=26.1.1" && pip install -e ".[test]"
+        # juniper-observability depends on juniper-logging, which ships to PyPI first (publish-first);
+        # inside the monorepo the sibling is installed editable before the package.
+        run: pip install --upgrade "pip>=26.1.1" && pip install -e ../juniper-logging && pip install -e ".[test]"
 
       - name: Check the installed sentry-sdk is 3.x
         id: check-the-installed-sentry-sdk-is-3-x
@@ -136,7 +140,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install package + test extras, with sentry-sdk 2.x
-        run: pip install --upgrade "pip>=26.1.1" && pip install -e ".[test]" "sentry-sdk[fastapi]>=2.35.0,<3"
+        run: pip install --upgrade "pip>=26.1.1" && pip install -e ../juniper-logging && pip install -e ".[test]" "sentry-sdk[fastapi]>=2.35.0,<3"
 
       - name: Check the installed sentry-sdk is 2.x
         run: python -c "import sentry_sdk, sys; print('sentry-sdk', sentry_sdk.VERSION); sys.exit(sentry_sdk.VERSION.split('.')[0] != '2')"
