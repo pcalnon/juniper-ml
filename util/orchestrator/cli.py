@@ -10,7 +10,7 @@ Related:     notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIG
              conf/orchestrator/; tests/test_orchestrator.py
 
 Usage:
-  python3 util/orchestrator/cli.py arc add HANDOFF.md [--slug S] [--repo R ...] [--file F ...]
+  python3 util/orchestrator/cli.py arc add HANDOFF.md [--slug S] [--target REPO] [--repo R ...] [--file F ...]
   python3 util/orchestrator/cli.py arc decompose ARC --file DECOMPOSITION.yaml
   python3 util/orchestrator/cli.py arc close ARC
   python3 util/orchestrator/cli.py task add ARC --title T [--description D] [--file F ...] [--repo R ...]
@@ -138,10 +138,12 @@ def cmd_arc_add(conn, cfg, args) -> int:
         raise UsageError(f"arc slug {slug!r} must match {db.SLUG.pattern}: it becomes a branch, a directory and a shell word")
     if db.get_arc(conn, slug):
         raise UsageError(f"arc {slug!r} already exists")
-    # A handoff in this checkout is cited by its repository path, which every worktree has; one elsewhere (a
-    # primary checkout's tmp/) by its absolute path, which a relative one would resolve against the wrong checkout.
-    source = str(path) if not path.is_absolute() and (REPO / path).is_file() else str(path.resolve())
-    arc_id = db.add_arc(conn, slug, title, text, source, hashlib.sha256(text.encode()).hexdigest(), args.repo, args.file)
+    target = target_checkout(args.target)
+    # A handoff in the target's checkout is cited by its repository path, which every worktree has; one elsewhere (a
+    # primary checkout's tmp/, another repository) by its absolute path, which a relative one would resolve against
+    # the wrong checkout.
+    source = str(path) if not path.is_absolute() and (target / path).is_file() else str(path.resolve())
+    arc_id = db.add_arc(conn, slug, title, text, source, hashlib.sha256(text.encode()).hexdigest(), args.repo, args.file, args.target)
     result = triage_arc({"title": title, "description": text, "files": args.file, "repos": args.repo}, cfg)
     db.set_arc_triage(conn, arc_id, result)
     print(f"arc {slug} (id {arc_id}): lead {result['lead_tier']} ({result['lead_effort']}), decomposer {result['decomposer_tier']}")
@@ -234,7 +236,14 @@ def cmd_task_triage(conn, cfg, args) -> int:
     return 0
 
 
-REPO = config.checkout()
+REPO = config.checkout()  # the orchestrator's own checkout; the repository an arc works on is its target
+
+
+def target_checkout(name: str) -> Path:
+    try:
+        return local_attempt.sandbox.target_checkout(REPO, name)
+    except local_attempt.sandbox.SandboxError as exc:
+        raise UsageError(str(exc)) from exc
 
 
 def get_task(conn, arc, seq: int):
@@ -244,10 +253,10 @@ def get_task(conn, arc, seq: int):
     return row
 
 
-def attempt_kw(args) -> dict:
-    primary = local_attempt.sandbox.primary_checkout(REPO)
-    memory = Path(args.memory_dir) if args.memory_dir else local_attempt.memory_dir(primary)
-    return {"repo": REPO, "juniper": primary.parent, "base": args.base, "memory_dir": memory, "keep": args.keep}
+def attempt_kw(args, arc) -> dict:
+    target = target_checkout(arc["target"])
+    memory = Path(args.memory_dir) if args.memory_dir else local_attempt.memory_dir(target)
+    return {"repo": target, "juniper": target.parent, "base": args.base, "memory_dir": memory, "keep": args.keep}
 
 
 def print_attempt(r: dict) -> None:
@@ -261,9 +270,10 @@ def print_attempt(r: dict) -> None:
 
 
 def cmd_attempt(conn, cfg, args) -> int:
-    task = get_task(conn, get_arc(conn, args.arc), args.seq)
+    arc = get_arc(conn, args.arc)
+    task = get_task(conn, arc, args.seq)
     try:
-        result = local_attempt.run(conn, cfg, task, args.model, **attempt_kw(args))
+        result = local_attempt.run(conn, cfg, task, args.model, **attempt_kw(args, arc))
     except local_attempt.AttemptError as exc:
         raise UsageError(str(exc)) from exc
     print_attempt(result)
@@ -271,9 +281,10 @@ def cmd_attempt(conn, cfg, args) -> int:
 
 
 def cmd_probe(conn, cfg, args) -> int:
-    task = get_task(conn, get_arc(conn, args.arc), args.seq)
+    arc = get_arc(conn, args.arc)
+    task = get_task(conn, arc, args.seq)
     try:
-        summary = probe.run(conn, cfg, task, args.model or cfg["gates"]["probe"]["models"], **attempt_kw(args))
+        summary = probe.run(conn, cfg, task, args.model or cfg["gates"]["probe"]["models"], **attempt_kw(args, arc))
     except probe.ProbeError as exc:
         raise UsageError(str(exc)) from exc
     for r in summary["attempts"]:
@@ -305,7 +316,8 @@ def cmd_dispatch(conn, cfg, args) -> int:
     arc = get_arc(conn, args.arc)
     task = get_task(conn, arc, args.seq) if args.seq else None
     try:
-        r = cloud_dispatch.dispatch(conn, cfg, arc, task, REPO, local_attempt.sandbox.primary_checkout(REPO).parent, base=args.base, effort=args.effort, skip_permissions=args.skip_permissions, dry_run=args.dry_run)
+        target = target_checkout(arc["target"])
+        r = cloud_dispatch.dispatch(conn, cfg, arc, task, target, target.parent, base=args.base, effort=args.effort, skip_permissions=args.skip_permissions, dry_run=args.dry_run)
     except cloud_dispatch.DispatchError as exc:
         raise UsageError(str(exc)) from exc
     print(f"{r['tier']} {r['model']}/{r['effort']} on {r['branch']} at {r['base_sha'][:8]}; Claude Code session {r['claude_session_id']}")
@@ -373,11 +385,11 @@ def cmd_session_external(conn, cfg, args) -> int:
     try:
         head = local_attempt.subprocess_sha(cwd, "HEAD")
         branch = local_attempt.subprocess_out(cwd, "branch", "--show-current").strip() or None
-        primary = local_attempt.sandbox.primary_checkout(cwd)
+        local_attempt.sandbox.primary_checkout(cwd)
     except (subprocess.CalledProcessError, local_attempt.sandbox.SandboxError) as exc:
         raise UsageError(f"{cwd} is not a git checkout: {exc}") from exc
     ext_id = f"external-{uuid.uuid4()}"
-    sid = db.add_session(conn, arc_id=arc["id"], task_id=None, tier="external", model=args.name, effort=None, claude_session_id=ext_id, repo=str(cwd), cwd=str(cwd), branch=branch, base_sha=head, skip_permissions=0, state="active", results_dir=str(primary / "tmp" / "orchestrator" / "sessions" / ext_id), kind="external")
+    sid = db.add_session(conn, arc_id=arc["id"], task_id=None, tier="external", model=args.name, effort=None, claude_session_id=ext_id, repo=str(cwd), cwd=str(cwd), branch=branch, base_sha=head, skip_permissions=0, state="active", results_dir=str(local_attempt.sandbox.results_root(REPO) / "sessions" / ext_id), kind="external")
     print(f"session {sid}: external ({args.name}) in {cwd} at {head[:8]}; report its work with `report {sid} --seq N ...`")
     return 0
 
@@ -392,7 +404,9 @@ def cmd_queue(conn, cfg, args) -> int:
         if not rows:
             print("queue empty")
         return 0
-    task = get_task(conn, get_arc(conn, args.arc), args.seq)
+    arc = get_arc(conn, args.arc)
+    task = get_task(conn, arc, args.seq)
+    target = target_checkout(arc["target"])
     reason = local_attempt.refuse_reason(db.latest_triage(conn, task["id"]))
     if reason:
         raise UsageError(f"refused: {reason}")
@@ -404,12 +418,12 @@ def cmd_queue(conn, cfg, args) -> int:
     if args.kind == "probe" and args.model and not 2 <= len(args.model) <= cfg["gates"]["probe"]["max_models"]:
         raise UsageError(f"a probe names 2 to {cfg['gates']['probe']['max_models']} models, or none for gates.yaml's default")
     try:
-        base = local_attempt.subprocess_sha(REPO, args.base)
+        base = local_attempt.subprocess_sha(target, args.base)
     except subprocess.CalledProcessError as exc:
         raise UsageError(f"no commit {args.base!r}") from exc
     model = args.model[0] if args.kind == "attempt" else (json.dumps(args.model) if args.model else None)
     tier = tri.get("shadow_tier") or (tri["route_tier"] if tri["mode"] == "live" else None)
-    job = db.enqueue(conn, task["id"], args.kind, str(local_attempt.sandbox.primary_checkout(REPO)), base, model, tier)
+    job = db.enqueue(conn, task["id"], args.kind, str(target), base, model, tier)
     print(f"job {job}: {args.kind} on task {task['seq']} at {base[:8]} queued")
     return 0
 
@@ -540,6 +554,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = arc.add_parser("add")
     p.add_argument("handoff")
     p.add_argument("--slug")
+    p.add_argument("--target", default="juniper-ml")
     p.add_argument("--repo", action="append", default=[])
     p.add_argument("--file", action="append", default=[])
     p.set_defaults(func=cmd_arc_add)

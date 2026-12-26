@@ -41,7 +41,11 @@ from orchestrator import db
 PLAN = "notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md"
 SIGNED_PR = "util/open_signed_pr.py"
 # The repository paths every full handoff names, whatever the task; a test repository must hold them.
-STANDING_REFS = (PLAN, "AGENTS.md", SIGNED_PR, "prompts/thread-handoff_automated-prompts/")
+HANDOFFS = "prompts/thread-handoff_automated-prompts/"
+STANDING_REFS = (PLAN, "AGENTS.md", SIGNED_PR, HANDOFFS)
+# The repository that holds PLAN, SIGNED_PR and HANDOFFS. A handoff for an arc on another target cites them by their
+# absolute path there, since the target's base commit has none of them (plan §9.9).
+REFS_REPO = "juniper-ml"
 SECTIONS = ("## Role", "## Resources", "## Primary Objective", "## Assigned Tasks / Directives", "## Key Deliverables & Requirements", "## Constraints", "## Finalize / Validation")
 REQUIRED = SECTIONS[:5]
 ABSENT = "not in the repository at the base commit"
@@ -187,6 +191,8 @@ def render_full(conn, arc, task, session: dict, repo: Path, cli: str, juniper: P
     repo = Path(repo)
     sha = session["base_sha"]
     cli = f"{shlex.quote(cli)} --db {shlex.quote(db_path(conn))}"
+    home = juniper_name(repo) == REFS_REPO
+    plan, signed_pr, handoffs = (p if home else f"{Path(juniper) / REFS_REPO / p}{'/' if p.endswith('/') else ''}" for p in (PLAN, SIGNED_PR, HANDOFFS))
     tasks = db.tasks(conn, arc["id"])
     mine = [task] if task is not None else [t for t in tasks if t["state"] not in ("done",)]
     source, source_state = _source(arc, repo)
@@ -194,7 +200,7 @@ def render_full(conn, arc, task, session: dict, repo: Path, cli: str, juniper: P
     written = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%MZ")
     out = [f"# {arc['slug']}: {scope} (juniper-orch full handoff)", ""]
     out += [f"Continue the work arc `{arc['slug']}` ({arc['title']}) with {scope}. This is a full handoff: you have not worked on this arc before, so read every section, then the source handoff it names.", ""]
-    out += [f"**Written**: {written} by juniper-orch for orchestrator session {session['id']}, Claude Code session `{session['claude_session_id']}`, tier {session['tier']} ({session['model']}, effort {session['effort'] or 'default'}). Every `HANDOFF_*` file named here is in `prompts/thread-handoff_automated-prompts/` unless a path says otherwise.", ""]
+    out += [f"**Written**: {written} by juniper-orch for orchestrator session {session['id']}, Claude Code session `{session['claude_session_id']}`, tier {session['tier']} ({session['model']}, effort {session['effort'] or 'default'}). Every `HANDOFF_*` file named here is in `{handoffs}` unless a path says otherwise.", ""]
 
     out += ["## Role", ""]
     if task is None:
@@ -205,7 +211,7 @@ def render_full(conn, arc, task, session: dict, repo: Path, cli: str, juniper: P
 
     out += ["## Resources", ""]
     out += [f"- {_ref(repo, sha, source) if not Path(source).is_absolute() else '`' + source + '`'}: the arc's source handoff ({source_state}). Read it first: it carries the arc's rulings, history and traps in full."]
-    out += [f"- `{PLAN}` §5.3: how sessions report through the orchestrator database."]
+    out += [f"- `{plan}` §5.3: how sessions report through the orchestrator database."]
     out += [f"- `AGENTS.md` and the parent `{juniper / 'AGENTS.md'}`: the project's hazards and conventions bind you."]
     for t in mine:
         files = json.loads(t["files"])
@@ -259,7 +265,7 @@ def render_full(conn, arc, task, session: dict, repo: Path, cli: str, juniper: P
     if any((db.latest_triage(conn, t["id"]) or {}).get("hard_exclusions") for t in mine):
         out += ["- Before any merge, have an independent sub-agent review the whole pull request against these hazards and the acceptance checks, and name its verdict and saved report in the `--note` of the task that merges."]
     out += ["- Do not delete, disable or weaken a test to make a suite pass."]
-    out += [f"- Every commit must be signed (`git log -1 --format=%G?` must not print `N`). Where local commits come out unsigned, land work through `{SIGNED_PR}`. Never answer a signing failure with `--no-gpg-sign`; stop and ask.", ""]
+    out += [f"- Every commit must be signed (`git log -1 --format=%G?` must not print `N`). Where local commits come out unsigned, land work through `{signed_pr}`. Never answer a signing failure with `--no-gpg-sign`; stop and ask.", ""]
 
     out += ["## Finalize / Validation", "", "### Verify the state", "", "```bash"]
     out += [f"git -C {shlex.quote(session['cwd'])} rev-parse HEAD          # {sha} until your first commit"]

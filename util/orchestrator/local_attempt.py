@@ -56,7 +56,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from orchestrator import context_pack, db, gates, sandbox
+from orchestrator import config, context_pack, db, gates, sandbox
 from orchestrator import triage as triage_mod
 
 OLLAMA = "http://127.0.0.1:11434"
@@ -278,10 +278,6 @@ def reset(box: Path, base_sha: str) -> None:
     subprocess_out(box, "clean", "-q", "-ffdx", "-e", "/tmp/")  # the sandbox root's tmp/, as a gitignore pattern # tmp-path-literal: allow
 
 
-def results_root(repo: Path) -> Path:
-    return sandbox.primary_checkout(repo) / "tmp" / "orchestrator"
-
-
 def memory_dir(primary: Path) -> Path:
     """Claude Code's memory directory for a primary checkout, which the context pack draws entries from."""
     return Path.home() / ".claude" / "projects" / str(primary).replace("/", "-") / "memory"
@@ -346,7 +342,7 @@ def run(conn, cfg: dict, task_row, model: str, repo: Path, juniper: Path, base: 
             raise AttemptError(f"refused: {reason}; correct the task and re-triage it")
     box = sandbox.create(repo, f"t{task_row['seq']}-{model}", base_sha, root)
     attempt_id = db.start_attempt(conn, task_row["id"], kind, model, base_sha, str(box), probe_id)
-    out = Path(results or results_root(repo)) / "attempts" / str(attempt_id)
+    out = Path(results or sandbox.results_root(config.checkout())) / "attempts" / str(attempt_id)
     out.mkdir(parents=True, exist_ok=True)
     result: dict = {"model": model, "base_sha": base_sha, "rounds": []}
     state, passed = "failed", False
