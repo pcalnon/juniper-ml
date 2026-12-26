@@ -349,7 +349,7 @@ explicit approval in the session doing it. This is the state at 2026-09-23 01:50
   - juniper-cascor-client#170: merged, `346d11b8`.
   - juniper-data-client#210: merged, `9bc8870a`.
   - juniper-deploy#228: merged, `fc21de93`.
-  - juniper-cascor#673: open.
+  - juniper-cascor#673: merged, `e7c24896`.
   - juniper-ml#2020: this banner's PR. It also rewrites the "Expected output" block of
     `docs/QUICK_START.md`, which dated from juniper-ml 0.6.0.
 
@@ -388,7 +388,7 @@ gh api repos/pcalnon/juniper-canopy/environments/dockerhub/secrets --jq .total_c
 gh api repos/pcalnon/juniper-cascor-worker/environments/dockerhub/secrets --jq .total_count
 gh api repos/pcalnon/juniper-recurrence/environments/dockerhub/secrets --jq .total_count
 
-# note d: 6f stays blocked while this prints 1.6.0
+# note d: 6f stays blocked while this prints 1.6.0 (printed 1.7.0 on 2026-10-03)
 python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('https://pypi.org/pypi/starlette/json'))['info']['version'])"
 
 # Corrections 1: cascor#646's merge commit and its head
