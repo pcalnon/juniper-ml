@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import io
 import logging
 import subprocess
@@ -9,7 +10,6 @@ import sys
 
 import pytest
 
-import juniper_logging
 from juniper_logging import levels
 
 
@@ -111,4 +111,5 @@ def test_severity_maps(levelno: int, otel: tuple[int, str], syslog: int) -> None
 
 
 def test_the_package_re_exports_the_table() -> None:
-    assert juniper_logging.STATUS == 22 and juniper_logging.level_number is levels.level_number
+    package = importlib.import_module("juniper_logging")
+    assert package.STATUS == 22 and package.level_number is levels.level_number
