@@ -1,0 +1,195 @@
+# Juniper logging implementation plan
+
+- **Project**: Juniper ecosystem (the note lives in juniper-ml)
+- **Author**: Paul Calnon
+- **Date**: 2026-12-26
+- **Version**: 0.1.0
+- **Status**: Proposed. **Waiting for the Overtoad's approval, and for decisions D1 to D5 (§1). No code changes until then.**
+- **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
+- **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
+- **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
+
+The plan delivers REQ's 64 requirements in five phases: small cascor fixes that need nothing shared (phase 0), a stdlib-only shared logging package (phase 1), cascor's adoption (phase 2), every other repo (phase 3), and the deployment files with each context's check (phase 4). About 30 PRs across nine repos and roughly a dozen releases; each release waits for the Overtoad.
+
+cascor#814 is fixed and shipped (REQ, header), so nothing here is an emergency, and the order follows dependencies: the shared level table and precedence resolver come before any repo adopts them, and LR-80's real emit path comes before any test that relies on it. §1 lists the five decisions the plan needs, §2 the phases and PRs, §3 the releases, §4 every requirement against the PR that closes it and the check that proves it, and §5 what stays out.
+
+---
+
+## 1. Decisions needed before code
+
+| # | Decision | Recommendation | Why |
+|---|---|---|---|
+| D1 | **Where the shared foundation lives** (HANDOFF §3 proposed juniper-observability) | A new stdlib-only package, **juniper-logging**, as juniper-ml's seventh in-repo sibling. juniper-observability depends on it and re-exports it. | juniper-cascor-model must import the level table and resolver, and the worker and the accelerator boards (LR-C8) import juniper-cascor-model. juniper-observability requires `pydantic` and `starlette`, and its `__init__` imports pydantic models, so depending on it would pull a web stack into every worker. juniper-config-tools is stdlib-only too, but holds env-alias helpers, not logging. A new package needs a PyPI and TestPyPI trusted publisher, which only the Overtoad can register. The alternative is juniper-observability with a lazy `__init__`, which still installs pydantic and starlette. |
+| D2 | **C10's "same PR" cannot hold literally**: cascor's file timestamp lives in juniper-cascor, and the six parsers that read it live in juniper-ml's `util/ad-hoc/` (strict: `2026-08-16_h2h_collect.py:55`, `2026-08-16_h2h_phase_split.py:47`, `2026-08-20_determinism_nrun.py:109`; tolerant of milliseconds only: `2026-08-25_cascor_stop_during_training_repro.bash:291`, `2026-08-26_t6_stop_evidence_scan.py:43`, `2026-08-25_g4_overhead_decomposition.py:53`), plus cascor's own `src/tests/helpers/log_envelope.py:40` | Two PRs in a fixed order: a juniper-ml PR that makes all six parsers read both shapes, with a test per parser, merges first; then the cascor PR changes the shape and the envelope harness together. | No moment exists at which a parser on `main` skips a line written by cascor's `main`. The literal reading would need one PR across two repositories. |
+| D3 | **How far juniper-recurrence's order flips** (C1). Its settings rank the experiment YAML above env for every `service:` field (`juniper_recurrence/settings.py:141-151`), not just logging | Flip it for the logging fields only, in a minor release. | LR-31 governs logging parameters. A whole-settings flip changes how juniper-harcot's experiment YAMLs override env for host, ports and keys, which no requirement asks for. If C1 means every setting, the same PR flips all of them; say which. |
+| D4 | **LR-64 and LR-65** (four INFO records per candidate epoch; `train_detailed(display_frequency=)` ignored). Both change what a run's log holds, and juniper-ml scripts anchor on message text at INFO (RECON N-4) | Do them in phase 2 (PR 2.6), with a census of the anchors they would drop. | They are SHOULD and change evidence other sessions read. HANDOFF §5 left them to you. |
+| D5 | **Which LAN hosts exist for LR-C8** (Intel macOS, Raspberry Pi cluster, accelerator boards) | GitHub's `macos` and `ubuntu-24.04-arm` runners for juniper-logging and the worker's import; a manual checklist for each physical host you name. | The runners need no hardware. The checklist needs to know which hosts are in the lab. |
+
+---
+
+## 2. Phases and PRs
+
+Every PR is signed (committed on yamaguchi, or landed through `util/open_signed_pr.py`), merges only on green CI, and names the requirement IDs it closes in its `## Requirements` section (`Closes LR-…`; these are REQ's IDs, not catalogue `JR-` IDs). Work in juniper-cascor's four byte-gated trees runs one PR at a time (ROADMAP §2.2 trap 2): change `src/`, then re-extract into `juniper-cascor-model/` in the same PR. Every probe prints the `__file__` it imported and logs under the repo's `tmp/` (LR-81).
+
+### Phase 0: cascor fixes that need nothing shared
+
+Independent of each other and of phase 1, so they can start the day the plan is approved. No release of their own: they ship with phase 2's releases (§3).
+
+| PR | Repo | Change | Closes |
+|---|---|---|---|
+| 0.1 | juniper-cascor | Fix cascor#679: `LogConfig` copies the custom-level methods without binding the `juniper` logger as the message, and the records reach the YAML handlers. Re-extract `log_config/`. | LR-16 |
+| 0.2 | juniper-cascor | Delete the session-wide `_log_at_level` stub (`src/tests/conftest.py:937-955`); tests that want silence redirect the sink. Report the suite's wall clock before and after (LR-62). | LR-80 |
+| 0.3 | juniper-cascor | The drift gate runs both ways: a `.py` file in an extracted directory of `src/` with no package counterpart fails (`juniper-cascor-model/tests/test_drift.py`). | LR-70 |
+| 0.4 | juniper-cascor | Docs give the code's level numbers and variable names and name the package copy (`docs/source/REFERENCE.md:606-613`, `docs/source/MANUAL.md:231`). | LR-95 (cascor, levels and variables) |
+| 0.5 | juniper-cascor-worker | The unit lets candidates write their log: `ReadWritePaths=-%h/.local/state/juniper/juniper-cascor` beside the checkout's `logs/` (today `ProtectHome=read-only` makes the 0.1.1 default read-only, REQ §2.1). | LR-C4 (worker, interim) |
+
+### Phase 1: the shared foundation, juniper-logging (D1)
+
+Lives at `juniper-ml/juniper-logging/`, stdlib-only (`dependencies = ["juniper-config-tools>=0.1.0,<0.2.0"]`, itself stdlib-only, for LR-34's aliases). It reads no config files itself: callers pass the parsed mappings, so it needs neither PyYAML nor pydantic.
+
+| PR | Repo | Change | Closes |
+|---|---|---|---|
+| 1.1 | juniper-ml | Scaffold the package: `pyproject.toml`, CI workflow and a lane in `util/run_tests.py`, `publish-logging.yml` on `release: published`, release-train registration, tests run against the built wheel (LR-73). Needs the Overtoad to register the trusted publishers. | LR-73 (juniper-logging) |
+| 1.2 | juniper-ml | `juniper_logging.levels`: the one table (TRACE 1, VERBOSE 5, DEBUG 10, INFO 20, STATUS 22, AUDIT 25, WARNING 30, ERROR 40, CRITICAL 50, FATAL 60), registered with `addLevelName` on import, FATAL kept distinct from `logging.FATAL`; `level_number(name)` raises on an unknown name; the OpenTelemetry and syslog mapping. | LR-10 to LR-13, LR-15, LR-91 |
+| 1.3 | juniper-ml | `juniper_logging.resolve`: LR-31's eight layers, resolved when a value is read; `JUNIPER_<APP>_LOG_<PARAM>` and `JUNIPER_LOG_<PARAM>` names; legacy names through `env_with_legacy_alias`. Ships `juniper_logging.testing.precedence_cases`, the table every implementation runs for LR-33. | LR-30, LR-31, LR-32, LR-34 (names), LR-33 (the kit) |
+| 1.4 | juniper-ml | Sinks and format: `mode` (`custom`, `12factor`) and `format` (`text`, `json`) as separate settings; a 12-factor stdout handler; TTY-gated console decoration; the `(2026-09-01T10:35:59.045Z)` timestamp; a JSON formatter with `level` and `level_no`; a best-effort file handler that falls back to the console with one stderr notice; per-PID file names; flush per record; console on/off; default directories per context (`$XDG_STATE_HOME`, `~/Library/Logs` on macOS, never under `sys.prefix` or `/tmp`); a first record naming mode, level, directory and file; an audit channel with a marker in 12-factor and its own file in custom mode. | LR-01 to LR-03, LR-05 to LR-07, LR-14, LR-40, LR-42, LR-43, LR-45 to LR-47, LR-51, LR-53, LR-90 (channel); LR-C5's append test |
+| 1.5 | juniper-ml | juniper-observability depends on juniper-logging: `configure_logging` takes mode and format through the resolver, writes stdout in 12-factor, rejects unknown names instead of mapping them to INFO, and `JuniperJsonFormatter` gains `level_no`. juniper-service-core's `AUDIT_LEVEL` re-exports juniper-logging's (same value, same public name). | LR-13, LR-15 and LR-51 for observability; LR-91 |
+
+### Phase 2: juniper-cascor adopts it
+
+Serialized in the byte-gated trees; each PR re-extracts. The three class attributes and `set_level` keep working throughout (LR-23), and the juniper-cambium session is told before juniper-cascor-model 0.2.0 ships (§3).
+
+| PR | Change | Closes |
+|---|---|---|
+| 2.1 | The cascor `Logger` takes its table from juniper-logging (STATUS included) and resolves level, directory, file, mode, format and console when used, not at import; class setters and getters for each. | LR-10, LR-20, LR-32 (cascor), LR-23 kept |
+| 2.2 | Per-instance loggers (C4, ROADMAP decision 5): each `CandidateUnit` binds a child logger whose level defaults to its parent's. The probe row "unit A at WARNING after unit B at INFO" goes from 15 INFO lines to 0. | LR-21, LR-86 (cascor) |
+| 2.3 | Modes. 12-factor: stdout only, no file, Path C's rotating handler off (C8). Custom: Paths A, B and C write one per-PID file through one handler, the only rotation owner. The service's settings and its loggers share one resolution, and VERBOSE and TRACE stop collapsing to INFO at the root. Logging config files the code reads ship with the wheel and the image; the unread ones go. | LR-02, LR-07, LR-35, LR-36 (service), LR-37, LR-43, LR-44 (cascor) |
+| 2.4 | juniper-ml (D2, merges first): rerun the marker census (`util/ad-hoc/2026-09-22_p04_log_marker_census.py`) for timestamp readers, since three more scripts match the old shape (`2026-09-22_p04_log_shape_survey.py:47`, `2026-09-22_p04_reference_capture_excerpt.py:65`, `2026-11-26_flood4_s16_r49-val-claims_census_report.py:35`); then every reader it finds, the six included, reads both `(YYYY-MM-DD HH:MM:SS)` and `(YYYY-MM-DDTHH:MM:SS.mmmZ)`, one test per parser. | LR-50 (consumers) |
+| 2.5 | juniper-cascor (after 2.4): Paths A, B and C write the ISO 8601 UTC timestamp; the envelope harness (`log_envelope.py`) asserts the new shape. | LR-50, LR-53 (cascor) |
+| 2.6 | (D4) Per-epoch candidate records drop to DEBUG; `train_detailed(display_frequency=)` decides that call's progress records. | LR-64, LR-65 |
+| 2.7 | LR-33's table over all eight layers, run against `src/`, the package tree and the built wheel in CI; the wheel test asserts the resolved directory is outside `sys.prefix`. Docs per mode and context. | LR-33 (cascor), LR-73, LR-95 (cascor), LR-C3 |
+
+### Phase 3: the other services and libraries
+
+Independent of each other once phase 1 ships; each repo's PR runs LR-33's kit against its built wheel.
+
+| PR | Repo | Change | Closes |
+|---|---|---|---|
+| 3.1 | juniper-canopy | The `CascorLogger` family moves onto juniper-logging: one table, modes, the shared timestamp and JSON formatter (its own `JsonFormatter` goes), the real call site, no file opened at import, per-PID files with one rotation owner, the two per-handler variables applied or removed, its YAML in a shape the loader reads or deleted, and `configure_audit_logger` wired so `log_ws_*` events land. | LR-01 to LR-03, LR-05, LR-20, LR-22, LR-34, LR-37, LR-40, LR-42, LR-44, LR-51, LR-52, LR-90 (canopy) |
+| 3.2 | juniper-data | Logging through observability 0.5's `configure_logging` (modes, levels registered); the unread `conf/logging*` removed. | LR-01, LR-02, LR-10, LR-37 (data) |
+| 3.3 | juniper-recurrence | Env outranks the experiment YAML for the logging fields (D3); logging through observability 0.5. | LR-31, LR-01, LR-02, LR-10 (recurrence) |
+| 3.4 | juniper-cascor-worker | `JUNIPER_CASCOR_WORKER_LOG_LEVEL` and `--log-level` accept the full table; mode and directory through the resolver; candidates follow every route, not only `--log-level`. | LR-10, LR-15, LR-36, LR-86 (worker) |
+| 3.5 | juniper-data-client, juniper-cascor-client, juniper-recurrence-client, juniper-recurrence-model, juniper-cascor-model | A `NullHandler` on each top-level logger; no handlers configured. The cascor-model change rides PR 2.1's re-extract. | LR-85 |
+| 3.6 | juniper-ml | juniper-service-core's subprocess logs default to the context directory, not `$PWD/logs`. | LR-40 (service-core) |
+
+### Phase 4: deployment files and each context's check
+
+| PR | Repo | Change | Closes |
+|---|---|---|---|
+| 4.1 | juniper-deploy | Compose: every service sets `logging:` (`local` driver, `max-size`, `max-file`) and `JUNIPER_<APP>_LOG_MODE=12factor`; one logs volume per service instance (split `juniper-cascor-logs` between `juniper-cascor` and `juniper-cascor-demo`); prefixed variable names; a compose test, and a `read_only: true` smoke that reads records from `docker compose logs`. | LR-04, LR-34 (deploy), LR-C1 |
+| 4.2 | juniper-deploy | Helm: 12-factor by default unless a Deployment mounts a logs volume, `json` in production values, no `ReadWriteOnce` PVC shared by replicas; a template test and a kind smoke with `readOnlyRootFilesystem: true`; audit retention 30 days in development values, 90 in production. | LR-04, LR-90 (retention), LR-C2 |
+| 4.3 | juniper-cascor, juniper-canopy, juniper-data, juniper-cascor-worker | User units run 12-factor into the journal; a system-unit variant with `StandardOutput=append:/var/log/juniper/<service>.log` and `LogsDirectory=juniper`; CI runs `systemd-analyze verify` and checks that each unit's resolved directory is in its `ReadWritePaths`. | LR-04, LR-C4 |
+| 4.4 | juniper-cascor-worker | Its tests run on an installed wheel with only `$HOME` writable, at CPU and, where a runner has one, GPU. | LR-C6, LR-C7 |
+| 4.5 | juniper-ml, juniper-cascor-worker | `macos` and `ubuntu-24.04-arm` CI lanes for juniper-logging and the worker's import (D5); a checklist per physical host. | LR-C8, LR-82 |
+
+---
+
+## 3. Releases
+
+Each goes through the release train (`release-train.yml`, `mode=propose`, then `mode=ceremony`) and waits for the Overtoad at its `pypi` gate. A fix counts as delivered when the installed artifact carries it (LR-72).
+
+| After | Package | Version | Why that version |
+|---|---|---|---|
+| Phase 1 | juniper-logging | 0.1.0 | New package |
+| Phase 1 | juniper-observability | 0.5.0 | An unknown level name now raises; 12-factor writes stdout. canopy caps `<0.5.0` and must release to admit it |
+| Phase 1 | juniper-service-core | 0.9.0 | Floors observability 0.5.0 and juniper-logging; consumers cap `<0.9.0` |
+| Phase 2 | juniper-cascor-model | 0.2.0 | New dependency on juniper-logging and per-instance loggers. Ships only after the juniper-cambium session is told (LR-23) |
+| Phase 2 | juniper-cascor | 0.17.0 | Modes, per-PID files, new timestamp. Carries phase 0 |
+| Phase 2 | juniper-cascor-worker | 0.8.0 | Floors model 0.2.0; carries 3.4 if ready |
+| Phase 3 | juniper-canopy, juniper-data, juniper-recurrence | next minor each | Modes and new floors; recurrence's order change (D3) |
+| Phase 3 | the four client and model libraries | next patch each | `NullHandler` only; may wait for each package's next release |
+| Phase 3 | juniper-ml | next minor | Extras admit the new floors |
+
+---
+
+## 4. Every requirement, its PR and its check
+
+"Met" rows keep their state; the check stays in CI so a later phase cannot undo it.
+
+| Requirement | PR | Check that proves it |
+|---|---|---|
+| LR-01 mode switch | 1.4; 2.3, 3.1 to 3.4 | LR-33's kit sets `JUNIPER_<APP>_LOG_MODE` and `JUNIPER_LOG_MODE` and asserts the sinks each repo opens |
+| LR-02 12-factor is stdout, no file | 1.4, 2.3, 3.1 to 3.4 | A run in 12-factor with an unwritable cwd: every record on stdout, nothing on stderr, no file created |
+| LR-03 same fields, undecorated | 1.4, 3.1 | Golden-line test: a custom file record and a 12-factor line carry the same fields in the same order, with no ANSI bytes |
+| LR-04 infrastructure redirects | 4.1 to 4.3 | Compose test, Helm template test, `systemd-analyze verify` |
+| LR-05 decoration on a TTY console only | 1.4, 3.1 | Console under a pty decorated; piped console and file plain |
+| LR-06 first record names destinations | 1.4 | Test reads the first record of a fresh process |
+| LR-07 same records in both modes | 1.4 | The same emit sequence in both modes yields the same messages |
+| LR-10 nine levels everywhere | 1.2; 2.1, 3.1 to 3.4 | Each repo emits at each of the nine names in both modes |
+| LR-11 one table | 1.2 | `rg` gate: no level number defined outside juniper-logging |
+| LR-12 STATUS 22, below AUDIT | 1.2 | Unit test: a STATUS threshold keeps AUDIT, an AUDIT threshold drops STATUS |
+| LR-13 `addLevelName`, FATAL 60 | 1.2, 1.5 | `logging.getLevelName(60) == "FATAL"` after import |
+| LR-14 JSON `level` and `level_no` | 1.4 | JSON formatter test, mapping table test |
+| LR-15 unknown names fail | 1.2, 1.5, 3.4 | Each configuration route given `bogus` raises |
+| LR-16 cascor#679 | 0.1 | The 2026-09-23 repro reports 0 errors and the record in the file sink at TRACE |
+| LR-20 class interface | 2.1, 3.1 | Setter and getter per parameter, round-trip test |
+| LR-21 per-instance level | 2.2 | REQ §1's probe row "unit A … after unit B" reads 0 |
+| LR-22 one level state | met (cascor); 3.1 | REQ §1's probe rows; canopy gets the same test |
+| LR-23 juniper-cambium contract | kept through 2.1 to 2.7 | REQ's probe `adapter_attrs_present` and its filtered-line arm in CI |
+| LR-30 every route | 1.3; adoption PRs | LR-33's kit covers each route |
+| LR-31 the order | 1.3, 3.3 | LR-33's kit: each adjacent pair, higher wins |
+| LR-32 resolved when used | 1.3, 2.1 | The kit's import-then-setter case (#814's named case) |
+| LR-33 the table, every form | 1.3 (kit), 2.7, each adoption | Run against source, package tree and built wheel in CI |
+| LR-34 names and aliases | 1.3, 3.1, 4.1 | Legacy name emits `DeprecationWarning`; compose test greps for unprefixed names |
+| LR-35 one resolution per process | 2.3 | Service test: `Settings.log_level` and the cascor class report the same level, VERBOSE included |
+| LR-36 host level reaches libraries | 2.3, 3.4 | Worker at WARNING through each route: no candidate INFO |
+| LR-37 config files ship or go | 2.3, 3.1, 3.2 | Wheel and image contain each file the code reads; `rg` finds no unread logging config |
+| LR-40 never inside the env or `/tmp` | 1.4, 2.7, 3.1, 3.6 | Wheel test asserts the directory is outside `sys.prefix`; G-TMP |
+| LR-41 missing directory created | met; kept by 1.4 | Existing tests |
+| LR-42 sink failure never raises | 1.4, 3.1 | Read-only directory: record on console, one stderr notice, caller continues |
+| LR-43 one file per process | 1.4, 2.3 | Two processes, two files, PID in each name |
+| LR-44 one rotation owner | 2.3, 3.1 | Each log file has one handler that rotates |
+| LR-45 flush per record | 1.4 | Kill -9 after emit; the record is in the file |
+| LR-46 console off by policy | 1.4 | `JUNIPER_<APP>_LOG_CONSOLE=false`: no console output |
+| LR-47 runs never share evidence | 1.4 | Follows from per-PID files; tested with LR-43 |
+| LR-50 cascor's record stays compatible | 2.4, 2.5 | Envelope harness (cascor#680); one test per parser |
+| LR-51 JSON as a separate setting | 1.4, 1.5, 3.1 | `format=json` in both modes; no repo-local JSON formatter (`rg`) |
+| LR-52 real call site | 3.1 | canopy record names the caller's file and line |
+| LR-53 ISO 8601 UTC timestamp | 1.4, 2.5 | Formatter test; envelope harness |
+| LR-60, LR-61 cost | met; kept | REQ's probe timings, unprofiled A/B against the parent commit in each phase-2 PR (LR-62) |
+| LR-62 how cost is measured | rule | Applied in 0.2 and phase 2 |
+| LR-63 `%`-args outside hot files | not planned | Needs a ruling (§5) |
+| LR-64, LR-65 | 2.6 (D4) | Candidate at INFO emits no per-epoch records; `display_frequency=` decides progress lines |
+| LR-70 one source, gated both ways | 0.3 | Drift test fails on a `src/`-only module |
+| LR-71 behaviour moves to the source first | met | cascor#820 before #821 |
+| LR-72 delivered when installed | rule; §3 | Each release's verification installs the published wheel |
+| LR-73 tests against the wheel | 1.1, 2.7 | CI jobs install `dist/*.whl` |
+| LR-80 real emit path in tests | 0.2 | No session-wide stub; `rg` gate on `_log_at_level =` in conftest |
+| LR-81 probes print `__file__`, log under `tmp/` | rule | Every probe in this arc |
+| LR-82 each context's check | phase 4 | The LR-C rows below |
+| LR-85 `NullHandler` in libraries | 3.5 | Import test: top-level logger has one `NullHandler`, no other handler |
+| LR-86 libraries obey the host | 2.2, 3.4 | As LR-36 |
+| LR-90 audit channel and retention | 1.4, 3.1, 4.2 | canopy test: a `log_ws_*` event reaches the audit sink at a WARNING application level; Helm values test for retention |
+| LR-91 one AUDIT definition | 1.2, 1.5 | `rg` gate: `AUDIT_LEVEL = 25` only in juniper-logging |
+| LR-95 docs | 0.4, 2.7, each repo's PR | Doc check names the code's numbers and variables |
+| LR-C1 compose | 4.1 | Compose test and `read_only` smoke |
+| LR-C2 k8s | 4.2 | Template test and kind smoke |
+| LR-C3 on-host user space | 1.4, 2.7 | Wheel test: directory outside `sys.prefix` and site-packages |
+| LR-C4 systemd | 0.5, 4.3 | `systemd-analyze verify`; `ReadWritePaths` covers the resolved directory |
+| LR-C5 on-host GPU, many processes | 1.4 | N-process append test at the longest candidate record seen |
+| LR-C6, LR-C7 external hosts | 4.4 | Installed-wheel tests with only `$HOME` writable |
+| LR-C8 LAN compute | 4.5 (D5) | `macos` and arm64 CI lanes; per-host checklist |
+
+---
+
+## 5. Out of this plan
+
+- **LR-63's 236 `%`-args sites outside the hot files** need a ruling under ROADMAP decision 6 before anyone changes them.
+- **cascor#817** (each `CandidateUnit` reseeds the process) changes results; it stays its own issue.
+- **juniper-harcot's `print()` output** is CLI output, not application records under REQ §3's scope; say if it should adopt juniper-logging.
+- **The catalogue defects** in REQ §2.3 (`JR-ML-OBS-020`'s source row, `JR-ML-ARCH-231` still "proposed") are a catalogue edit, not logging code; one juniper-ml PR can fix them whenever you want.
+- **ROADMAP P3 to P7's remaining items** (lazy frame and timestamp, ELK export) are not requirements in REQ; phase 2 does not block them.
+
+## 6. Next step
+
+Approve the plan, or change it, and answer D1 to D5. Phase 0 can start the same day; phase 1's first PR needs the trusted publishers registered for juniper-logging if D1 stands.
