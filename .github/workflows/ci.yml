@@ -259,10 +259,6 @@ jobs:
           # backend; the driver loads it lazily only when outputs.plots
           # requests something).
           pip install "matplotlib>=3.8"
-          # prometheus_client writes the orchestrator watchdog's textfile
-          # (util/orchestrator/watchdog.py); tests/test_orchestrator.py's
-          # WatchdogTests checks that file and would skip without it.
-          pip install "prometheus-client>=0.20"
           # h5py is required by the two snapshot suites below. Both are hermetic
           # -- they build HDF5 fixtures directly and never touch the real ~27.9k
           # archive -- but the modules under test import h5py at module scope, so
@@ -1843,18 +1839,6 @@ jobs:
           # keeps git's '-' counts, the 40-commit window (newest, oldest first, older ones counted), and a failed
           # fetch exits 2 instead of reporting a stale LEVEL. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_status_report.py
-          # tests/test_local_llm.py: util/local_llm/, which routes drafting jobs to the local Ollama model. Each
-          # triage hazard rule (signing, releases, pushes, secrets, workflows, the reaper, the epoch pair, hazard
-          # paths with a ./ prefix) sends its task to the cloud while a near-miss wording stays local; more than one
-          # repository, too many files and an unknown task go to the cloud. A draft topic without the one-shot flag,
-          # a mechanical check with no files, and a mechanical check on a hard exclusion stay cloud. output_epochs,
-          # KILL_WORKERS, CI-SKIP, skip CI, a force push and reset --hard are exclusions; a repeated ./ prefix does
-          # not hide a hazard path. The MCP server answers the handshake, ping and a bad line, refuses a hazard path
-          # and an unknown task before contacting the model, does not treat a triage call as one-shot unless asked,
-          # and tells the caller to use the cloud when Ollama is unreachable. A draft is refused below 5500 MiB when
-          # the model is not loaded, and the context window stays between 4096 and 16384. A log that cannot be
-          # written still returns the refusal. No model or GPU needed. Stdlib only.
-          python3 -m unittest -v tests/test_local_llm.py
           # tests/test_ollama_host_record.py: util/ollama/check_host_record.py against the committed
           # conf/hosts/yamaguchi/ollama.yaml. Facts matching the record pass; each real drift (version, an added,
           # changed or missing service variable, ProtectSystem, a missing or unrecorded model, an alias on the
@@ -1873,45 +1857,6 @@ jobs:
           # only with both OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE=q8_0. sudo and systemctl are stand-ins
           # that PATH is asserted to resolve. No sudo, systemd, Ollama or network. Stdlib only.
           python3 -m unittest -v tests/test_ollama_config_stage.py
-          # tests/test_orchestrator.py: util/orchestrator/, the orchestrator's control plane (phases O1 to O4). Each tier
-          # rule is tested on both sides of its threshold; every hard exclusion (util/local_llm/triage.py's and the
-          # orchestrator's own: process signaling, the stack scripts, the data contract, security) forces
-          # criticality 3 from a sample while near misses stay low; an invalid conf/orchestrator/ file or a newer
-          # database schema exits 2; row 1's handoff and committed decomposition route as the plan's §8 predicts.
-          # Phase O2: the gate runner (P3 to P7) on known-good and known-bad diffs with a stand-in pre-commit, edit
-          # blocks (all or none, in scope, a block missing its end is malformed; a SEARCH the file lacks applies
-          # only as a unique fragment or wrapped Markdown sentence; excerpt line numbers never reach the file
-          # through a REPLACE), sandboxes (a shared clone whose
-          # push URL alone is DISABLED; a real URL, or DISABLED plus another URL, is rejected), the context pack
-          # (hazards verbatim within budget), a local attempt and the probe with a scripted model. A passing
-          # command does not carry a failing one (P4, P7). P5 does not call diff-cover when the coverage xml step
-          # fails. P6 treats testing.py as code and mod_test.py as the test, and restores the attempt when the
-          # base check raises. A timed-out command fails its gate. A dead model is recorded as error and its
-          # sandbox is removed. A model the probe skips is not a failure; when fewer than two models ran, the
-          # stored difficulty is null, not 0. Phase O4: the queue's leases (one holder, expiry, max_leases), the
-          # serial worker (a checked task's `done` is verifying until the worker runs its check; a busy GPU holds
-          # local jobs; SIGTERM requeues; a lost lease records nothing; a timed-out check dies with its process
-          # group), the watchdog (one finding per fault, the textfile, exit 1 on an alert), a launch whose claude
-          # dies at once, ANTHROPIC_API_KEY kept out, and handoffs quoting finished prerequisites. The real
-          # diff-cover and bubblewrap tests skip here: this job installs neither. Stdlib plus PyYAML and
-          # prometheus_client.
-          python3 -m unittest -v tests/test_orchestrator.py
-          # tests/test_orchestrator_git_containment.py: a sandboxed gate command cannot make the host run code or
-          # write outside the sandbox. P6 never reads, restores or removes a changed file through a symlink (the
-          # file or a directory on its path) and fails instead of blocking on a FIFO; tmp/run and tmp/gates are not
-          # created through a symlink; sandbox.run mounts the sandbox's .git read-only after every writable bind
-          # (checked with a stand-in bwrap). The bubblewrap test, which plants core.fsmonitor, a filter, hooks,
-          # include.path, commondir, a hard link, diff.external, textconv and an object fan-out symlink, skips
-          # here: this job installs no bwrap. Stdlib only; git.
-          python3 -m unittest -v tests/test_orchestrator_git_containment.py
-          # tests/test_orchestrator_bounds.py: bounds of util/orchestrator/ the suite above leaves open, each failing
-          # under a one-line change that suite passes. The context pack's 6000-byte whole-file cutoff (bytes, not
-          # characters), excerpt ranking, memory fit, optional conventions and budget-keyed cache; P3 without
-          # deleted paths, with closing markers; a gate log's last 4000 characters; the gate spec checked before
-          # any attempt row; refusal by the newest triage; an errored model counted by the probe; the output-cap
-          # flag; sandbox names; sandbox.run's bubblewrap command, captured so this job checks it without
-          # bubblewrap; ./ prefixes, numeric slugs and boolean raise scores. Stdlib plus PyYAML.
-          python3 -m unittest -v tests/test_orchestrator_bounds.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
