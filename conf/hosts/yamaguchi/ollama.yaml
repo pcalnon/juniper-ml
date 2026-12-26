@@ -51,9 +51,9 @@ models:
 aliases:
   juniper-local-fast: qwen2.5-coder:7b
 
-# The juniper-local-llm MCP server, installed and registered by util/local_llm/install_mcp.bash. The check
-# compares the installed files with this checkout's util/local_llm/, so an edited server shows up as "rerun
-# install_mcp.bash", and confirms each tool's registration names the installed copy and the model below.
+# The juniper-local-llm MCP server, installed and registered by juniper-orchestrator's util/local_llm/install_mcp.bash.
+# The check compares the installed files with the sibling juniper-orchestrator checkout's util/local_llm/, so an
+# edited server shows up as "rerun install_mcp.bash", and confirms each tool's registration names the installed copy and the model below.
 mcp:
   name: juniper-local-llm
   install_dir: ~/.local/share/mcp-servers/juniper-local-llm

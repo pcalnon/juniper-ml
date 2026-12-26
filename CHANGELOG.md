@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **The orchestrator moved to its own repository, [pcalnon/juniper-orchestrator](https://github.com/pcalnon/juniper-orchestrator)**
+  (phase O7). `util/orchestrator/`, `util/local_llm/`, `conf/orchestrator/`'s `tiers`, `triage`, `gates` and
+  `services` files, the `juniper-orch-*` systemd units and four test suites (`tests/test_orchestrator.py`,
+  `tests/test_orchestrator_bounds.py`, `tests/test_orchestrator_git_containment.py`, `tests/test_local_llm.py`) left
+  juniper-ml, with their CI steps and `docs/REFERENCE.md` (0.6.145) entries. The plan, the task decompositions and
+  the persona stay here; the persona now runs the CLI from `../juniper-orchestrator`. The services deploy from there.
+  `util/ollama/check_host_record.py` compares the installed MCP server with juniper-orchestrator's copy. §9.15 of
+  `notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md` (0.20.0) reports it.
+
 ### Changed
 
 - **The fork-drift gate's worker-pool guards hold in the shared pool alone** (stage 5 of
