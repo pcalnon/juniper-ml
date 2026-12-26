@@ -59,6 +59,24 @@ def primary_checkout(repo: Path) -> Path:
     return common.parent
 
 
+def target_checkout(home: Path, name: str) -> Path:
+    """The primary checkout of repository `name`, the one an arc works on: the sibling of `home`'s primary checkout
+    under the ecosystem root (Juniper/). `home` is the orchestrator's own checkout (config.checkout()), which is not
+    the target once the orchestrator lives in a repository of its own (plan §9.9)."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name):
+        raise SandboxError(f"target {name!r} is not a repository name")
+    path = primary_checkout(home).parent / name
+    if not path.is_dir() or primary_checkout(path) != path.resolve():
+        raise SandboxError(f"target {name!r}: {path} is not a primary checkout")
+    return path
+
+
+def results_root(home: Path) -> Path:
+    """Where attempts, packs and session results go: the orchestrator's own primary checkout's tmp/orchestrator/,
+    whichever repository the work is on."""
+    return primary_checkout(home) / "tmp" / "orchestrator"
+
+
 def default_root(repo: Path) -> Path:
     """Juniper/worktrees/, the sibling of the primary checkout."""
     return primary_checkout(repo).parent / "worktrees"

@@ -174,7 +174,7 @@ def dispatch(conn, cfg: dict, arc, task, repo: Path, juniper: Path, base: str = 
     stamp = datetime.now().strftime("%Y%m%d-%H%M")
     cwd = Path(worktrees or primary.parent / "worktrees") / f"{primary.name}--{branch.replace('/', '--')}--{stamp}--{base_sha[:8]}"
     claude_id = str(uuid.uuid4())
-    out = Path(results or primary / "tmp" / "orchestrator") / "sessions" / claude_id
+    out = Path(results or sandbox.results_root(REPO)) / "sessions" / claude_id
     sid = db.add_session(conn, arc_id=arc["id"], task_id=task["id"] if task is not None else None, tier=tier, model=model, effort=effort, claude_session_id=claude_id, repo=str(repo), cwd=str(cwd), branch=branch, base_sha=base_sha, skip_permissions=int(skip_permissions), state="dry-run", results_dir=str(out))
     session = db.get_session(conn, sid)
     text = handoff.render_full(conn, arc, task, dict(session), repo, handoff.cli_for(repo, session), Path(juniper))

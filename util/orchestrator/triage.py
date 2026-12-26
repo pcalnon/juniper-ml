@@ -30,8 +30,9 @@ In order: a T4 category, difficulty 3 or creativity 3 is T4; criticality 3, or d
 T3; then T0, T1 and T2 by the thresholds in triage.yaml, T0 and T1 only with a mechanical check (T1 also caps
 complexity, so concurrency work never reaches a local model by low criticality alone). A local tier runs
 live only for a certified (tier, category) pair in tiers.yaml, on the model the certification names, and only
-until that model fails decertify_failures_in_last_10 of its last 10 live attempts in the category (phase O6);
-otherwise the task runs on tiers.yaml's shadow_route and the local tier attempts it in shadow (§6.3). A live
+until that model fails decertify_failures_in_last_10 of its last 10 live attempts in the category (phase O6),
+and only for a task that meets what the certification `requires` (unmet(): `names-line` asks the description to
+name the one line to change, with its number and exact text, as §9.12's tightened tasks do); otherwise the task runs on tiers.yaml's shadow_route and the local tier attempts it in shadow (§6.3). A live
 attempt that fails escalates its task to the shadow_route's tier (§4.5, escalate()).
 """
 
@@ -235,6 +236,24 @@ def certification(cfg: dict, tier: str, category: str | None) -> dict | None:
     return min(covering, key=lambda c: TIERS.index(c["tier"]), default=None)
 
 
+# "line N of FILE, which reads exactly:", a blank line, then the line itself (§9.12's wording).
+NAMED_LINE = re.compile(r"\bline (\d+) of (\S+), which reads exactly:\n\n([^\n]+)\n")
+
+
+def named_line(task: dict) -> tuple[str, int, str] | None:
+    """(file, line number, exact text) of the one line the task's description names in one of its files, or None
+    when it names none, or more than one."""
+    found = [(m.group(2), int(m.group(1)), m.group(3)) for m in NAMED_LINE.finditer(task.get("description") or "") if m.group(2) in (task.get("files") or [])]
+    return found[0] if len(found) == 1 else None
+
+
+def unmet(cert: dict, task: dict) -> str | None:
+    """Why `task` does not meet what certification `cert` requires before it may run live, or None."""
+    if "names-line" in cert.get("requires", []) and named_line(task) is None:
+        return 'its description does not name its one line ("line N of FILE, which reads exactly:" and the line)'
+    return None
+
+
 def decertified(record: list[bool], cfg: dict) -> str | None:
     """Why a certification is lost, or None: `record` is the model's live verdicts in the category since the
     certification, newest first, and failing gates.yaml's decertify_failures_in_last_10 of the last 10 loses it
@@ -261,13 +280,19 @@ def triage(task: dict, cfg: dict, live_record=None) -> dict:
     if tiers["tiers"][tier]["executor"] == "local":
         cert = certification(cfg, tier, category)
         lost = cert and decertified(live_record(cert["model"], category, cert["since"]) if live_record else [], cfg)
-        if cert and not lost:
+        short = cert and not lost and unmet(cert, task)
+        if cert and not lost and not short:
             route, model = cert["tier"], cert["model"]
             tier_reasons.append(f"{route} is certified for category {category} with {model} since {cert['since']}" + (f", which covers {tier}" if route != tier else ""))
         else:
             route, shadow, mode = tiers["shadow_route"], tier, "shadow"
             model = tiers["tiers"][route]["model"]
-            status = f"de-certified for category {category}: {cert['model']} {lost}" if lost else f"not certified for category {category or '(none)'}"
+            if lost:
+                status = f"de-certified for category {category}: {cert['model']} {lost}"
+            elif short:
+                status = f"certified for category {category} with {cert['model']}, but {short}"
+            else:
+                status = f"not certified for category {category or '(none)'}"
             tier_reasons.append(f"{tier} is {status}: {route} does the work, {tier} attempts it in shadow")
     effort, effort_why = choose_effort(route, scores, cfg)
     if effort_why:

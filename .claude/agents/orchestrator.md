@@ -22,7 +22,7 @@ Every command below is `python3 util/orchestrator/cli.py <command>`, run from a 
    decisions waiting for the Overtoad, then each arc with its lead, routes and sessions; `status --arc ARC` shows
    every task with its triage reasons. Report a watchdog alert and the waiting decisions before anything else, and
    do not work around one.
-2. **Take in and decompose** when asked: `arc add HANDOFF.md --slug S`, then `arc decompose S --file X.yaml`
+2. **Take in and decompose** when asked: `arc add HANDOFF.md --slug S [--target REPO]` (the repository the arc works on; default juniper-ml), then `arc decompose S --file X.yaml`
    from a decomposition committed under `conf/orchestrator/decompositions/`, then `task triage S`. Record each
    ruling or approval the source handoff carries with `decision add S --text T --state granted|waiting --source F`.
 3. **Shadow and probe** only tasks triage routed with a shadow tier. Queue them for the serial worker with

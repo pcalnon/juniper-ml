@@ -36,6 +36,8 @@ def checkout() -> Path:
 TIERS = ("T0", "T1", "T2", "T3", "T4")
 EFFORTS = ("medium", "high", "max")
 DIMENSIONS = ("size", "complexity", "criticality", "difficulty", "creativity")
+# What a certification may require of a task before it runs live (tiers.yaml `certified[].requires`; triage.unmet()).
+REQUIREMENTS = ("names-line",)
 
 
 class ConfigError(Exception):
@@ -88,11 +90,14 @@ def validate_tiers(data: dict) -> None:
     _need(isinstance(certified, list), f"{f}: certified", "must be a list")
     for i, entry in enumerate(certified):
         where = f"{f}: certified[{i}]"
-        _need(isinstance(entry, dict) and set(entry) == {"tier", "category", "model", "since"}, where, "must be a mapping with exactly tier, category, model and since")
+        _need(isinstance(entry, dict) and {"tier", "category", "model", "since"} <= set(entry) <= {"tier", "category", "model", "since", "requires"}, where, "must be a mapping with tier, category, model and since, and optionally requires")
         _need(entry["tier"] in TIERS and tiers[entry["tier"]]["executor"] == "local", f"{where}.tier", "must name a local tier")
         for key in ("category", "model"):
             _need(isinstance(entry[key], str) and entry[key].strip() != "", f"{where}.{key}", "must be a non-empty string")
         _need(isinstance(entry["since"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["since"]) is not None, f"{where}.since", "must be a quoted YYYY-MM-DD date")
+        if "requires" in entry:
+            requires = entry["requires"]
+            _need(isinstance(requires, list) and requires != [] and all(r in REQUIREMENTS for r in requires), f"{where}.requires", f"must be a non-empty list of {', '.join(REQUIREMENTS)}")
     pairs = [(e["tier"], e["category"]) for e in certified]
     _need(len(pairs) == len(set(pairs)), f"{f}: certified", "must certify each (tier, category) at most once")
 
