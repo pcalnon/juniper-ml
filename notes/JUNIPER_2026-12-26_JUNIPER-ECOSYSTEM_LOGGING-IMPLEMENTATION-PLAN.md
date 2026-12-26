@@ -45,7 +45,7 @@ Independent of each other and of phase 1, so they can start the day the plan is 
 | 0.2 | juniper-cascor | Delete the session-wide `_log_at_level` stub (`src/tests/conftest.py:937-955`); tests that want silence redirect the sink. Report the suite's wall clock before and after (LR-62). | LR-80 |
 | 0.3 | juniper-cascor | The drift gate runs both ways: a `.py` file in an extracted directory of `src/` with no package counterpart fails (`juniper-cascor-model/tests/test_drift.py`). | LR-70 |
 | 0.4 | juniper-cascor | Docs give the code's level numbers and variable names and name the package copy (`docs/source/REFERENCE.md:606-613`, `docs/source/MANUAL.md:231`). | LR-95 (cascor, levels and variables) |
-| 0.5 | juniper-cascor-worker | The unit lets candidates write their log: `ReadWritePaths=-%h/.local/state/juniper/juniper-cascor` beside the checkout's `logs/` (today `ProtectHome=read-only` makes the 0.1.1 default read-only, REQ §2.1). | LR-C4 (worker, interim) |
+| 0.5 | juniper-cascor-worker | The unit sets `JUNIPER_CASCOR_LOG_DIR` to the checkout's `logs/`, which its `ReadWritePaths` already grants; the 0.1.1 default under `~/.local/state` is outside it (REQ §2.1). | LR-C4 (worker, interim) |
 
 ### Phase 1: the shared foundation, juniper-logging (D1)
 
