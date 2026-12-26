@@ -37,6 +37,15 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+
+
+def _local_llm_source() -> Path:
+    """juniper-orchestrator's util/local_llm/, the source of the installed MCP server since it left juniper-ml: the
+    sibling of this repository's primary checkout (a worktree's parent is Juniper/worktrees/)."""
+    common = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True, check=False)
+    primary = Path(common.stdout.strip()).parent if common.returncode == 0 else REPO
+    return primary.parent / "juniper-orchestrator" / "util" / "local_llm"
+
 API = "http://127.0.0.1:11434"
 SECTIONS = ("schema", "host", "identity", "ollama", "models", "aliases", "mcp")
 
@@ -112,7 +121,7 @@ def collect(record: dict) -> dict:
         "service_environment": dict(pair.split("=", 1) for pair in env_line.split() if "=" in pair),
         "protect_system": run("systemctl", "show", "ollama", "-p", "ProtectSystem", "--value"),
         "tags": {m["name"]: m["digest"] for m in api("/api/tags").get("models", [])},
-        "mcp_files": {name: (sha256(install_dir / name), sha256(REPO / "util" / "local_llm" / name)) for name in mcp["files"]},
+        "mcp_files": {name: (sha256(install_dir / name), sha256(_local_llm_source() / name)) for name in mcp["files"]},
         "registrations": registrations,
         "install_dir": str(install_dir),
     }
@@ -149,7 +158,7 @@ def evaluate(record: dict, facts: dict) -> tuple[list[tuple[str, bool, str]], bo
     mcp = record["mcp"]
     for name, (installed, repo) in facts["mcp_files"].items():
         ok = installed is not None and installed == repo
-        out.append((f"MCP {name} installed copy", ok, "matches the checkout" if ok else "missing or different: rerun util/local_llm/install_mcp.bash"))
+        out.append((f"MCP {name} installed copy", ok, "matches the checkout" if ok else "missing or different: rerun juniper-orchestrator's util/local_llm/install_mcp.bash"))
     server = os.path.join(facts["install_dir"], "mcp_server.py")
     for tool, entry in facts["registrations"].items():
         ok = isinstance(entry, dict) and server in entry.get("args", []) and (entry.get("env") or {}).get("JUNIPER_LOCAL_LLM_MODEL") == mcp["model"]
