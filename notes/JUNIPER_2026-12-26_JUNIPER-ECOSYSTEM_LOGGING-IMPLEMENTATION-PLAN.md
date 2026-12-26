@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
 - **Version**: 0.1.0
-- **Status**: Proposed. **Waiting for the Overtoad's approval, and for decisions D1 to D5 (§1). No code changes until then.**
+- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phase 0 is under way.
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
@@ -24,6 +24,10 @@ cascor#814 is fixed and shipped (REQ, header), so nothing here is an emergency, 
 | D3 | **How far juniper-recurrence's order flips** (C1). Its settings rank the experiment YAML above env for every `service:` field (`juniper_recurrence/settings.py:141-151`), not just logging | Flip it for the logging fields only, in a minor release. | LR-31 governs logging parameters. A whole-settings flip changes how juniper-harcot's experiment YAMLs override env for host, ports and keys, which no requirement asks for. If C1 means every setting, the same PR flips all of them; say which. |
 | D4 | **LR-64 and LR-65** (four INFO records per candidate epoch; `train_detailed(display_frequency=)` ignored). Both change what a run's log holds, and juniper-ml scripts anchor on message text at INFO (RECON N-4) | Do them in phase 2 (PR 2.6), with a census of the anchors they would drop. | They are SHOULD and change evidence other sessions read. HANDOFF §5 left them to you. |
 | D5 | **Which LAN hosts exist for LR-C8** (Intel macOS, Raspberry Pi cluster, accelerator boards) | GitHub's `macos` and `ubuntu-24.04-arm` runners for juniper-logging and the worker's import; a manual checklist for each physical host you name. | The runners need no hardware. The checklist needs to know which hosts are in the lab. |
+
+### 1.1 Rulings, 2026-12-26
+
+The Overtoad approved the plan and accepted every recommendation in §1. D3 gained an addition: besides PR 3.3's flip of the logging fields, **a separate work arc flips juniper-recurrence's order for every setting**, so environment variables outrank the experiment YAML throughout. Its work order is `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-recurrence-env-over-yaml-precedence.md`, run in its own thread on the local runner. If it merges before PR 3.3, PR 3.3 only adopts juniper-logging.
 
 ---
 
@@ -77,7 +81,7 @@ Independent of each other once phase 1 ships; each repo's PR runs LR-33's kit ag
 |---|---|---|---|
 | 3.1 | juniper-canopy | The `CascorLogger` family moves onto juniper-logging: one table, modes, the shared timestamp and JSON formatter (its own `JsonFormatter` goes), the real call site, no file opened at import, per-PID files with one rotation owner, the two per-handler variables applied or removed, its YAML in a shape the loader reads or deleted, and `configure_audit_logger` wired so `log_ws_*` events land. | LR-01 to LR-03, LR-05, LR-20, LR-22, LR-34, LR-37, LR-40, LR-42, LR-44, LR-51, LR-52, LR-90 (canopy) |
 | 3.2 | juniper-data | Logging through observability 0.5's `configure_logging` (modes, levels registered); the unread `conf/logging*` removed. | LR-01, LR-02, LR-10, LR-37 (data) |
-| 3.3 | juniper-recurrence | Env outranks the experiment YAML for the logging fields (D3); logging through observability 0.5. | LR-31, LR-01, LR-02, LR-10 (recurrence) |
+| 3.3 | juniper-recurrence | Env outranks the experiment YAML for the logging fields (D3), unless the whole-settings arc (§1.1) has already merged; logging through observability 0.5. | LR-31, LR-01, LR-02, LR-10 (recurrence) |
 | 3.4 | juniper-cascor-worker | `JUNIPER_CASCOR_WORKER_LOG_LEVEL` and `--log-level` accept the full table; mode and directory through the resolver; candidates follow every route, not only `--log-level`. | LR-10, LR-15, LR-36, LR-86 (worker) |
 | 3.5 | juniper-data-client, juniper-cascor-client, juniper-recurrence-client, juniper-recurrence-model, juniper-cascor-model | A `NullHandler` on each top-level logger; no handlers configured. The cascor-model change rides PR 2.1's re-extract. | LR-85 |
 | 3.6 | juniper-ml | juniper-service-core's subprocess logs default to the context directory, not `$PWD/logs`. | LR-40 (service-core) |
@@ -192,4 +196,4 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 
 ## 6. Next step
 
-Approve the plan, or change it, and answer D1 to D5. Phase 0 can start the same day; phase 1's first PR needs the trusted publishers registered for juniper-logging if D1 stands.
+Phase 0's five PRs. Phase 1's first PR needs the Overtoad to register juniper-logging's trusted publishers on PyPI and TestPyPI.
