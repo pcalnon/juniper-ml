@@ -24,36 +24,36 @@
 
 Short forms used below. `HO/` = `prompts/thread-handoff_automated-prompts/`; `EX/` = `reports/2026-10-04_consolidated-development-plan/`; `EV/` = `reports/2026-11-12_consolidated-development-plan-v2/`.
 
-| Short form | File |
-| --- | --- |
-| v1 | `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md` (v1.15.15) |
-| the probe | `util/ad-hoc/2026-11-12_consolidated_plan_v2_state_probe.py`; its outputs are `EV/state-probe.txt` and `EV/state-probe-with-merges.txt` |
-| v1's census | `util/ad-hoc/2026-10-05_ecosystem_live_census.py` |
-| `…INDEX_consolidated-development-paths.md` | `HO/HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md` |
-| `…round-13-rebaseline-drift-then-pr.md` | `HO/HANDOFF_2026-10-10_consolidated-development-plan-reconcile-round-13-rebaseline-drift-then-pr.md` (v1's last dedicated handoff; consumed) |
-| `…backup-phase-d-sitting.md` | `HO/HANDOFF_2026-11-11_backup-phase-d-sitting-steps-11-13-done-ac4-drill-next.md` (P1's current handoff) |
-| `…canopy-phase16-round33.md` | `HO/HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34-relaunch-next.md` (P2's current handoff) |
-| `…r-obs-sc-2-follow-ups.md` | `HO/HANDOFF_2026-11-12_r-obs-sc-2-follow-ups-four-ruled-four-open.md` (P3's and P4's current handoff) |
-| `…flood4-seven-landed.md` | `HO/HANDOFF_2026-11-11_flood4-seven-landed-validations-pending.md` (P15's current handoff) |
-| `…open-pr-sweep.md` | `HO/HANDOFF_2026-11-06_open-pr-sweep-triaged-owner-rulings-consolidation-next.md` (the launcher arc's last handoff; flood 4's first) |
-| `…turing-check-wording.md` | `HO/HANDOFF_2026-10-30_turing-check-wording-fixed-owner-steps.md` (P13's current handoff) |
-| `…RECOVERY-PLAN.md` | `notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md` |
-| `…INTEGRATED-DESIGN.md` | `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md` |
-| `…E2E-VALIDATION-EVIDENCE.md` | `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (the canopy ledger) |
-| `…DEFECT-REGISTER.md` | `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md` |
-| `…EQUITIES-PLAN.md` | `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md` (v1.7.24) |
-| `…TURING-PLAN.md` | `notes/JUNIPER_2026-10-15_JUNIPER-ML_TURING-HOST-BRINGUP-DEVELOPMENT-PLAN.md` |
-| `…SIGNING-PLAN.md` | `notes/JUNIPER_2026-10-19_JUNIPER-ECOSYSTEM_COMMIT-SIGNING-TERMINAL-AND-IDE-PLAN.md` |
-| `…K8S-NODE-AUDIT.md` | `notes/JUNIPER_2026-10-27_JUNIPER-ECOSYSTEM_TURING-K8S-NODE-AUDIT.md` |
-| `…FLOOD-3-DISPOSITION.md` | `notes/JUNIPER_2026-10-08_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-3-DISPOSITION.md` |
-| `…FLOOD-4-DISPOSITION.md` | `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` |
-| `…REPO-TMP-DIRECTORY-CONVENTION.md` | `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md` (on juniper-ml#2360's branch only; not on `main`) |
-| `…SECURITYFS-RCA.md` | `notes/JUNIPER_2026-11-07_JUNIPER-ECOSYSTEM_YAMAGUCHI-SECURITYFS-UNMOUNT-ROOT-CAUSE-ANALYSIS.md` |
-| `…PARTITION-PROVENANCE-SPEC.md` | `notes/JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md` |
-| `…LOGGING-REDESIGN-ROADMAP.md` | `notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md` |
-| `…HARNESS-DESIGN.md` | `notes/JUNIPER_2026-09-22_JUNIPER-ML_DYNAMIC-WORKFLOW-HARNESS-DESIGN.md` |
-| `…GROUNDING-INVENTORIES-RECORD.md` | `notes/JUNIPER_2026-09-23_JUNIPER-ML_DYNAMIC-WORKFLOW-HARNESS-GROUNDING-INVENTORIES-RECORD.md` |
-| `…CONSENSUS-PROCEDURE.md` | `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` |
+| Short form                                 | File                                                                                                                                         |
+|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| v1                                         | `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md` (v1.15.15)                                                     |
+| the probe                                  | `util/ad-hoc/2026-11-12_consolidated_plan_v2_state_probe.py`; its outputs are `EV/state-probe.txt` and `EV/state-probe-with-merges.txt`      |
+| v1's census                                | `util/ad-hoc/2026-10-05_ecosystem_live_census.py`                                                                                            |
+| `…INDEX_consolidated-development-paths.md` | `HO/HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`                                                                              |
+| `…round-13-rebaseline-drift-then-pr.md`    | `HO/HANDOFF_2026-10-10_consolidated-development-plan-reconcile-round-13-rebaseline-drift-then-pr.md` (v1's last dedicated handoff; consumed) |
+| `…backup-phase-d-sitting.md`               | `HO/HANDOFF_2026-11-11_backup-phase-d-sitting-steps-11-13-done-ac4-drill-next.md` (P1's current handoff)                                     |
+| `…canopy-phase16-round33.md`               | `HO/HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34-relaunch-next.md` (P2's current handoff)                                        |
+| `…r-obs-sc-2-follow-ups.md`                | `HO/HANDOFF_2026-11-12_r-obs-sc-2-follow-ups-four-ruled-four-open.md` (P3's and P4's current handoff)                                        |
+| `…flood4-seven-landed.md`                  | `HO/HANDOFF_2026-11-11_flood4-seven-landed-validations-pending.md` (P15's current handoff)                                                   |
+| `…open-pr-sweep.md`                        | `HO/HANDOFF_2026-11-06_open-pr-sweep-triaged-owner-rulings-consolidation-next.md` (the launcher arc's last handoff; flood 4's first)         |
+| `…turing-check-wording.md`                 | `HO/HANDOFF_2026-10-30_turing-check-wording-fixed-owner-steps.md` (P13's current handoff)                                                    |
+| `…RECOVERY-PLAN.md`                        | `notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md`                                             |
+| `…INTEGRATED-DESIGN.md`                    | `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`                                                      |
+| `…E2E-VALIDATION-EVIDENCE.md`              | `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (the canopy ledger)                                                     |
+| `…DEFECT-REGISTER.md`                      | `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md`                                                                              |
+| `…EQUITIES-PLAN.md`                        | `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md` (v1.7.24)                                    |
+| `…TURING-PLAN.md`                          | `notes/JUNIPER_2026-10-15_JUNIPER-ML_TURING-HOST-BRINGUP-DEVELOPMENT-PLAN.md`                                                                |
+| `…SIGNING-PLAN.md`                         | `notes/JUNIPER_2026-10-19_JUNIPER-ECOSYSTEM_COMMIT-SIGNING-TERMINAL-AND-IDE-PLAN.md`                                                         |
+| `…K8S-NODE-AUDIT.md`                       | `notes/JUNIPER_2026-10-27_JUNIPER-ECOSYSTEM_TURING-K8S-NODE-AUDIT.md`                                                                        |
+| `…FLOOD-3-DISPOSITION.md`                  | `notes/JUNIPER_2026-10-08_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-3-DISPOSITION.md`                                                                   |
+| `…FLOOD-4-DISPOSITION.md`                  | `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`                                                                   |
+| `…REPO-TMP-DIRECTORY-CONVENTION.md`        | `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md` (on juniper-ml#2360's branch only; not on `main`)              |
+| `…SECURITYFS-RCA.md`                       | `notes/JUNIPER_2026-11-07_JUNIPER-ECOSYSTEM_YAMAGUCHI-SECURITYFS-UNMOUNT-ROOT-CAUSE-ANALYSIS.md`                                             |
+| `…PARTITION-PROVENANCE-SPEC.md`            | `notes/JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md`                                                                    |
+| `…LOGGING-REDESIGN-ROADMAP.md`             | `notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`                                                                        |
+| `…HARNESS-DESIGN.md`                       | `notes/JUNIPER_2026-09-22_JUNIPER-ML_DYNAMIC-WORKFLOW-HARNESS-DESIGN.md`                                                                     |
+| `…GROUNDING-INVENTORIES-RECORD.md`         | `notes/JUNIPER_2026-09-23_JUNIPER-ML_DYNAMIC-WORKFLOW-HARNESS-GROUNDING-INVENTORIES-RECORD.md`                                               |
+| `…CONSENSUS-PROCEDURE.md`                  | `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`                                                        |
 
 **How each statement is marked.** A state claim ends with the mark of where it came from:
 
@@ -102,25 +102,25 @@ A row with no **[P]** is a pointer, not a measurement.
 
 "Session" is what `ListAgents` showed at 01:40Z: four arcs had a live, busy session. P13 to P17 are paths v1 does not have.
 
-| Path | State | Next | Tier | Session |
-| --- | --- | --- | --- | --- |
-| P1 backup | Backups run again in all three tiers. Phase D's sitting is through step 13; four acceptance checks are open, and retention is still "keep all". | AC-4 drill 1 | T0 | live |
-| P2 canopy | canopy 0.9.0 ships the P0 fix. The ledger's Phases 12–15 are on `main`. Phase 16 is not: it is frozen locally after 33 consensus rounds. | Round 34; then land Phase 16 | T1/T2 | live |
-| P3 register | P3-07 shipped as R-OBS-SC-2. Four follow-ups are ruled and in flight. Eight gate items have no PR and no session. | The follow-ups; then the unowned gates (§4.2) | T0/T1 | live, follow-ups only |
-| P4 release | 23 PyPI uploads in the window. No running image carries observability 0.4.2 yet. Five cuts are owed or unruled (§5). | juniper-ml 0.11.5 | T1 | the P3 session |
-| P5 partition | Dormant. Spec v3 has not started. | P5-01 | T2 | none |
-| P6 perf | Dormant. APD-ML-002 closed on 2026-11-01; PF-2 and PF-3 are where v1 left them. | P6-01; the owner menu | T2 | none |
-| P7 logging | Dormant since 2026-10-04. | P7-01 | T2 | none |
-| P8 harness | Dormant since 2026-10-03, and its round-1 evidence has expired (§3.5). | P8-03, re-grounded | T2 | none |
-| P9 CI budget | Dormant. Budgets were last measured on 2026-09-22/23. | P9-13 | T0/T2 | none |
-| P10 ci-tools | Dormant. ci-tools 0.9.1 is on PyPI. | P10-04 | T2 | none |
-| P11 k8s | Closed in juniper-ml (v1 §2). | — | — | — |
-| P12 equities | Phase 1 is done and released. M1 is 2026-11-21. W5.7 is unreleased until R-DATA-2. | R-DATA-2; A1's open limbs | T1/T2 | none by that name |
-| P13 turing and signing | New. 0 of 7 readiness gates pass, each on an owner step. | The owner's steps 1–9 | T3 | none |
-| P14 `tmp/` convention | New. Eight sibling PRs are merged; juniper-ml#2360 is open. | Land #2360 | T1 | the owner |
-| P15 Cursor fleet | New (v1's XC-FLEET grown into an arc). Flood 3 is closed. Flood 4 is mid-landing, with 40 drafts open. | Re-run five stopped items; land the queue | T1/T2 | live |
-| P16 yamaguchi incident | New, closed. Remediated on 2026-11-08. | — | — | — |
-| P17 juniper-harcot | New. A tenth active repository, private. | — | — | — |
+| Path                   | State                                                                                                                                           | Next                                          | Tier  | Session               |
+|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-------|-----------------------|
+| P1 backup              | Backups run again in all three tiers. Phase D's sitting is through step 13; four acceptance checks are open, and retention is still "keep all". | AC-4 drill 1                                  | T0    | live                  |
+| P2 canopy              | canopy 0.9.0 ships the P0 fix. The ledger's Phases 12–15 are on `main`. Phase 16 is not: it is frozen locally after 33 consensus rounds.        | Round 34; then land Phase 16                  | T1/T2 | live                  |
+| P3 register            | P3-07 shipped as R-OBS-SC-2. Four follow-ups are ruled and in flight. Eight gate items have no PR and no session.                               | The follow-ups; then the unowned gates (§4.2) | T0/T1 | live, follow-ups only |
+| P4 release             | 23 PyPI uploads in the window. No running image carries observability 0.4.2 yet. Five cuts are owed or unruled (§5).                            | juniper-ml 0.11.5                             | T1    | the P3 session        |
+| P5 partition           | Dormant. Spec v3 has not started.                                                                                                               | P5-01                                         | T2    | none                  |
+| P6 perf                | Dormant. APD-ML-002 closed on 2026-11-01; PF-2 and PF-3 are where v1 left them.                                                                 | P6-01; the owner menu                         | T2    | none                  |
+| P7 logging             | Dormant since 2026-10-04.                                                                                                                       | P7-01                                         | T2    | none                  |
+| P8 harness             | Dormant since 2026-10-03, and its round-1 evidence has expired (§3.5).                                                                          | P8-03, re-grounded                            | T2    | none                  |
+| P9 CI budget           | Dormant. Budgets were last measured on 2026-09-22/23.                                                                                           | P9-13                                         | T0/T2 | none                  |
+| P10 ci-tools           | Dormant. ci-tools 0.9.1 is on PyPI.                                                                                                             | P10-04                                        | T2    | none                  |
+| P11 k8s                | Closed in juniper-ml (v1 §2).                                                                                                                   | —                                             | —     | —                     |
+| P12 equities           | Phase 1 is done and released. M1 is 2026-11-21. W5.7 is unreleased until R-DATA-2.                                                              | R-DATA-2; A1's open limbs                     | T1/T2 | none by that name     |
+| P13 turing and signing | New. 0 of 7 readiness gates pass, each on an owner step.                                                                                        | The owner's steps 1–9                         | T3    | none                  |
+| P14 `tmp/` convention  | New. Eight sibling PRs are merged; juniper-ml#2360 is open.                                                                                     | Land #2360                                    | T1    | the owner             |
+| P15 Cursor fleet       | New (v1's XC-FLEET grown into an arc). Flood 3 is closed. Flood 4 is mid-landing, with 40 drafts open.                                          | Re-run five stopped items; land the queue     | T1/T2 | live                  |
+| P16 yamaguchi incident | New, closed. Remediated on 2026-11-08.                                                                                                          | —                                             | —     | —                     |
+| P17 juniper-harcot     | New. A tenth active repository, private.                                                                                                        | —                                             | —     | —                     |
 
 ### 2.1 Notes by path
 
@@ -144,7 +144,7 @@ A row with no **[P]** is a pointer, not a measurement.
 - Three legs of state it depends on are unruled (§6.1): whether juniper-ml#2360 lands before Phase 16; a rule that lets O13's list converge; the menu for 14 undated drivers' defaults.
 - After Phase 16: items 18, 19 and 21 (canopy fixes), 27, 25 and 28 (the trio), 29, 26's second step and 33. Y2 wave 2 is stalled at round 15. **[H]**
 
-**P3 register and P4 release** (`…r-obs-sc-2-follow-ups.md`; v1 §2, §5)
+**P3 register and P4 release:** (`…r-obs-sc-2-follow-ups.md`; v1 §2, §5)
 
 - Shipped: P3-07 (juniper-ml#2523), observability 0.4.2 and service-core 0.7.2 (PyPI 2026-11-09), and the second lock round in all four consumers (data#525, cascor#748, canopy#806, recurrence#233). **[V1]** **[P]** for the PyPI and merge facts.
 - Ruled on 2026-11-09 and being carried out by session `6e3bdef0`: floors go in each consumer's next release PR; a `[tools]` floor PR, then juniper-ml 0.11.5; register row APD-ECO-016 with one fix PR per fork and a drift guard; the telemetry opt-out ported to cascor and canopy. **[H]**
@@ -154,7 +154,7 @@ A row with no **[P]** is a pointer, not a measurement.
   - No commit in the window names any of the eight. **[P]** (a title search of `EV/state-probe-with-merges.txt`; it cannot prove absence).
 - These eight gate R-DATA-2 and R-CASCOR (§5), so they are the release train's critical path.
 
-**P5 to P10, the dormant lanes**
+**P5 to P10, the dormant lanes:**
 
 - **P5.** `…PARTITION-PROVENANCE-SPEC.md` was last touched on 2026-11-06, to v0.2.2, by P12's rulings only. **[P]** The worktree v1 names as the only home of juniper-data#434's round-3 fixes is still present, and no juniper-data commit in the window names them. **[P]** P5-11 is done (juniper-ml#2381). **[V1]**
 - **P6.** No perf PR merged in the window. **[P]** PF-2 axis 1 needs a cascor field, PF-3 a quiet window, and APD-ML-003 to -006 one owner menu. **[V1]**
@@ -198,7 +198,7 @@ A row with no **[P]** is a pointer, not a measurement.
 - `make up` in juniper-deploy created every container and started none. The root cause is established, and the owner remediated it on 2026-11-08 (the record's Status line). **[P]** (that line on `main`).
 - Recorded through juniper-ml#2516, #2518 and #2521, with a preflight in juniper-deploy. **[P]**
 
-**P17 juniper-harcot**
+**P17 juniper-harcot:**
 
 - A tenth active repository since 2026-11-10: the private equities-analysis repository built on juniper-recurrence (the wording of juniper-ml's own naming convention, which juniper-ml#2538 extended with its token). **[P]** It is private, so this plan records no state of it.
 - Every sweep that starts from "the nine repositories" now misses one. v1's census, this plan's probe and v1's H-18 all say nine.
@@ -211,63 +211,63 @@ A row with no **[P]** is a pointer, not a measurement.
 
 ### 3.1 The owner sitting (v1 §4, Wave 0, items 1–8)
 
-| # | v1's item | State | Mark |
-| --- | --- | --- | --- |
+| # | v1's item                                             | State                                                                                                                                                                                                                        | Mark |
+|---|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
 | 1 | The rulings the host steps need (O-10, N-1, N-2; O13) | Ruled in the backup arc (`…RECOVERY-PLAN.md` §6.6, rulings of 2026-10-25 to 10-28). O13: the trio was stopped on 2026-10-30, and four primaries got a pull rule on 2026-11-03. The canopy and juniper-ml primaries are open. | [V1] |
-| 2 | Phase C, steps 1–7 | Done. | [H] |
-| 3 | Tier 2 install | Done; Tier 3 too. | [H] |
-| 4 | The T0 snapshot timer | Re-enabled on the recovered server at Phase D step 13 (`yamaguchi-server-db-snapshot.timer`). | [H] |
-| 5 | The watchdog redeploy | Working: `OK` on 2026-11-08. | [H] |
-| 6 | XC-SENTRY (a) or (b); XC-CRED | The trio is stopped, and the deployed stack's DSNs are empty. Whether a Sentry-side scrubbing rule exists is not recorded. XC-CRED: Phase D rotated the UI credential and escrowed the settings key; the rest has no record. | [H] |
-| 7 | XC-LEAKS settings | **Not done.** juniper-deploy has secret scanning and push protection off. Non-provider patterns are off in all nine. | [P] |
-| 8 | The other Group A rulings | A9 is ruled in full, and A6 by the 2026-11-03 ruling. A1's remainder, A4, A5's O2 and O7, P4 D-4 and D-5, A7 and A10 are open (§6.3). | [V1] |
+| 2 | Phase C, steps 1–7                                    | Done.                                                                                                                                                                                                                        | [H]  |
+| 3 | Tier 2 install                                        | Done; Tier 3 too.                                                                                                                                                                                                            | [H]  |
+| 4 | The T0 snapshot timer                                 | Re-enabled on the recovered server at Phase D step 13 (`yamaguchi-server-db-snapshot.timer`).                                                                                                                                | [H]  |
+| 5 | The watchdog redeploy                                 | Working: `OK` on 2026-11-08.                                                                                                                                                                                                 | [H]  |
+| 6 | XC-SENTRY (a) or (b); XC-CRED                         | The trio is stopped, and the deployed stack's DSNs are empty. Whether a Sentry-side scrubbing rule exists is not recorded. XC-CRED: Phase D rotated the UI credential and escrowed the settings key; the rest has no record. | [H]  |
+| 7 | XC-LEAKS settings                                     | **Not done.** juniper-deploy has secret scanning and push protection off. Non-provider patterns are off in all nine.                                                                                                         | [P]  |
+| 8 | The other Group A rulings                             | A9 is ruled in full, and A6 by the 2026-11-03 ruling. A1's remainder, A4, A5's O2 and O7, P4 D-4 and D-5, A7 and A10 are open (§6.3).                                                                                        | [V1] |
 
 ### 3.2 The session items (v1 §4, Wave 0, S0.1–S0.14)
 
-| Item | v1's work | State | Mark |
-| --- | --- | --- | --- |
-| S0.1 | XC-PRESERVE: copy every single-copy artifact | Every location v1 names that could be checked is still there, and Tier 1 now backs the worktrees up. Four rows were lost to expiry (§3.5). No manifest has a record. | [P] |
-| S0.2 | XC-LEAKS session work | The configs of juniper-data, -canopy and -deploy now find (data#490, canopy#764, deploy#259; 2026-10-25). **juniper-recurrence still runs no gitleaks**: no config, no workflow that names it, no hook. | [P] |
-| S0.3 | P1 follow-through: the small `docs/REFERENCE.md` PR and the after-the-fact reads | No record. The window H-23 guarded closed when P0 step 10's restart ran, so the docs PR's text needs re-deriving before anyone writes it. | [V1] |
-| S0.4 | P3's Sentry F-PRs | P3-07 merged. P3-08 has no record. | [V1] |
-| S0.5 | P3-06, the validation of canopy#685 | No record. | [V1] |
-| S0.6 | P3-11, the closes PR | Not done: APD-ECO-013 and -014 are still RESERVED. | [P] |
-| S0.7 | The recurring fleet check | Overtaken: flood 4 arrived and has its own arc (P15). | [H] |
-| S0.8 | P2-16, F-ML-002 | No record. | [V1] |
-| S0.9 | XC-P12's asks | Overtaken: ruled on 2026-10-17 and 10-18. | [V1] |
-| S0.10 | P9-13, re-measure the CI budgets | No record. | [V1] |
-| S0.11 | F-S10's tests | Unwritten (`…r-obs-sc-2-follow-ups.md`, Q3). The per-lock probe stood in for them at the second lock round, by the owner's ruling. | [H] |
-| S0.12 | A6's list | Overtaken by the 2026-11-03 ruling on the `MEMORY.md` compaction. | [V1] |
-| S0.13 | The reads of juniper-ml#2183, #2185 and #2196 | No record. A10 still waits on them. | [V1] |
-| S0.14 | XC-CRED's count-only search | No record. | [V1] |
+| Item  | v1's work                                                                        | State                                                                                                                                                                                                   | Mark |
+|-------|----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
+| S0.1  | XC-PRESERVE: copy every single-copy artifact                                     | Every location v1 names that could be checked is still there, and Tier 1 now backs the worktrees up. Four rows were lost to expiry (§3.5). No manifest has a record.                                    | [P]  |
+| S0.2  | XC-LEAKS session work                                                            | The configs of juniper-data, -canopy and -deploy now find (data#490, canopy#764, deploy#259; 2026-10-25). **juniper-recurrence still runs no gitleaks**: no config, no workflow that names it, no hook. | [P]  |
+| S0.3  | P1 follow-through: the small `docs/REFERENCE.md` PR and the after-the-fact reads | No record. The window H-23 guarded closed when P0 step 10's restart ran, so the docs PR's text needs re-deriving before anyone writes it.                                                               | [V1] |
+| S0.4  | P3's Sentry F-PRs                                                                | P3-07 merged. P3-08 has no record.                                                                                                                                                                      | [V1] |
+| S0.5  | P3-06, the validation of canopy#685                                              | No record.                                                                                                                                                                                              | [V1] |
+| S0.6  | P3-11, the closes PR                                                             | Not done: APD-ECO-013 and -014 are still RESERVED.                                                                                                                                                      | [P]  |
+| S0.7  | The recurring fleet check                                                        | Overtaken: flood 4 arrived and has its own arc (P15).                                                                                                                                                   | [H]  |
+| S0.8  | P2-16, F-ML-002                                                                  | No record.                                                                                                                                                                                              | [V1] |
+| S0.9  | XC-P12's asks                                                                    | Overtaken: ruled on 2026-10-17 and 10-18.                                                                                                                                                               | [V1] |
+| S0.10 | P9-13, re-measure the CI budgets                                                 | No record.                                                                                                                                                                                              | [V1] |
+| S0.11 | F-S10's tests                                                                    | Unwritten (`…r-obs-sc-2-follow-ups.md`, Q3). The per-lock probe stood in for them at the second lock round, by the owner's ruling.                                                                      | [H]  |
+| S0.12 | A6's list                                                                        | Overtaken by the 2026-11-03 ruling on the `MEMORY.md` compaction.                                                                                                                                       | [V1] |
+| S0.13 | The reads of juniper-ml#2183, #2185 and #2196                                    | No record. A10 still waits on them.                                                                                                                                                                     | [V1] |
+| S0.14 | XC-CRED's count-only search                                                      | No record.                                                                                                                                                                                              | [V1] |
 
 ### 3.3 Wave 1 (v1 §4)
 
-| Block | State | Mark |
-| --- | --- | --- |
-| Security delivery | Steps 1–4 are done: P3-07, the D-03 ruling for the lock PRs, R-OBS-SC-2, the second lock round. Step 5 is open: the owner's upgrade of the trio's environments, a recorded pass, the restart. | [V1] |
-| F-S10 delivery | Recurrence's relay is fixed from recurrence 0.6.0. The data-client and cascor fixes still wait for A1; data-client 0.6.0, which carries the unfixed text, has been served since 2026-10-17. | [V1] [P] |
-| Data | P3-01 to P3-03, P3-09 and P5-09's PR are open. R-DATA-2 is ruled to be 0.18.0 and is owed. | [V1] |
-| Cascor | P3-05 and P3-08 are open. cascor 0.12.0 and 0.13.0 shipped ahead of them; whether a fix-forward is owed is unruled. | [V1] |
-| Canopy | P3-06 is open. R-CANOPY-A shipped as canopy 0.9.0; the second cut (P4 D-4) is unruled. | [V1] |
-| P5-11 | Done (juniper-ml#2381). | [V1] |
-| Tier-1 recovery | Phase B merged; Phase D (P1-18) is under way, through step 13. | [H] |
-| The P2 ledger | Phases 12–15 are on `main`. Phase 16 is in rounds. P2-03 and P2-04 have no record. | [H] |
-| Records (P4-01, P4-02, P4-04) | No record. | [V1] |
-| After R-DATA | Done, except P4-06's read of whether the notify run exercised 0.17.0: the notify ran, the pins moved, and R-ML-a shipped inside juniper-ml 0.11.0. | [V1] |
+| Block                         | State                                                                                                                                                                                         | Mark     |
+|-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| Security delivery             | Steps 1–4 are done: P3-07, the D-03 ruling for the lock PRs, R-OBS-SC-2, the second lock round. Step 5 is open: the owner's upgrade of the trio's environments, a recorded pass, the restart. | [V1]     |
+| F-S10 delivery                | Recurrence's relay is fixed from recurrence 0.6.0. The data-client and cascor fixes still wait for A1; data-client 0.6.0, which carries the unfixed text, has been served since 2026-10-17.   | [V1] [P] |
+| Data                          | P3-01 to P3-03, P3-09 and P5-09's PR are open. R-DATA-2 is ruled to be 0.18.0 and is owed.                                                                                                    | [V1]     |
+| Cascor                        | P3-05 and P3-08 are open. cascor 0.12.0 and 0.13.0 shipped ahead of them; whether a fix-forward is owed is unruled.                                                                           | [V1]     |
+| Canopy                        | P3-06 is open. R-CANOPY-A shipped as canopy 0.9.0; the second cut (P4 D-4) is unruled.                                                                                                        | [V1]     |
+| P5-11                         | Done (juniper-ml#2381).                                                                                                                                                                       | [V1]     |
+| Tier-1 recovery               | Phase B merged; Phase D (P1-18) is under way, through step 13.                                                                                                                                | [H]      |
+| The P2 ledger                 | Phases 12–15 are on `main`. Phase 16 is in rounds. P2-03 and P2-04 have no record.                                                                                                            | [H]      |
+| Records (P4-01, P4-02, P4-04) | No record.                                                                                                                                                                                    | [V1]     |
+| After R-DATA                  | Done, except P4-06's read of whether the notify run exercised 0.17.0: the notify ran, the pins moved, and R-ML-a shipped inside juniper-ml 0.11.0.                                            | [V1]     |
 
 ### 3.4 The exit for Waves 0–1 (v1 §4, "Exit for Waves 0–1")
 
-| v1's exit condition | Met? |
-| --- | --- |
-| A verified Tier-2 archive, and the watchdog redeployed | **Yes.** |
-| Every XC-PRESERVE manifest matched | **No.** No manifest has a record, and four rows expired. |
+| v1's exit condition                                                     | Met?                                                                                                                                     |
+|-------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| A verified Tier-2 archive, and the watchdog redeployed                  | **Yes.**                                                                                                                                 |
+| Every XC-PRESERVE manifest matched                                      | **No.** No manifest has a record, and four rows expired.                                                                                 |
 | The XC-LEAKS configs and settings fixed, and the history scans reported | **In part.** Three configs are fixed; juniper-recurrence has none; the owner's settings are unchanged; the scans' reports were not read. |
-| The Sentry F-PRs merged and validated | **In part.** P3-07 yes; P3-08 and P3-09 no. |
-| The accepted F-S10 fixes merged and validated | **In part.** Recurrence's only; the rest wait for A1. |
-| R-OBS-SC-2 cut, and its second lock round merged | **Yes.** |
-| R-DATA-2 and R-CANOPY-A cut | **In part.** R-CANOPY-A shipped as canopy 0.9.0; R-DATA-2 is owed. |
-| P1-10 merged | **Yes.** |
+| The Sentry F-PRs merged and validated                                   | **In part.** P3-07 yes; P3-08 and P3-09 no.                                                                                              |
+| The accepted F-S10 fixes merged and validated                           | **In part.** Recurrence's only; the rest wait for A1.                                                                                    |
+| R-OBS-SC-2 cut, and its second lock round merged                        | **Yes.**                                                                                                                                 |
+| R-DATA-2 and R-CANOPY-A cut                                             | **In part.** R-CANOPY-A shipped as canopy 0.9.0; R-DATA-2 is owed.                                                                       |
+| P1-10 merged                                                            | **Yes.**                                                                                                                                 |
 
 Three of eight are met. The waves have not exited; this re-plan is forced by the age of v1's state, not by the exit.
 
@@ -295,15 +295,15 @@ v1's tiers and criteria stand (v1 §1.1, §1.2): loss exposure first, then decay
 
 ### 4.1 Tier 0 — exposure now, or cheap prevention
 
-| # | Item | Who | Why now |
-| --- | --- | --- | --- |
-| T0-1 | **The XC-LEAKS settings**: secret scanning and push protection in juniper-deploy; non-provider patterns in all nine public repositories | Owner, minutes | 39 days open; alerts are private, so it waits on nothing (v1 §3 XC-LEAKS, step 4) |
-| T0-2 | **Finish Phase D's acceptance**: AC-4 drill 1, the retention restore, drill 2, AC-5, AC-6, AC-7 | P1's session and the owner | Tier 1 runs, but no restore from it has been drilled since the recovery; retention stays suspended until drill 1 passes |
-| T0-3 | **Land Phase 16's frozen work, or copy it off the one worktree** | P2's session | 33 rounds of work sit in one local unsigned commit; Tier 1's daily run is its only other copy |
-| T0-4 | **juniper-recurrence's gitleaks step, config and hook** | A session, after v1's step 1 scan of its history | The only public repository that scans nothing (v1 §3 XC-LEAKS; H-17) |
-| T0-5 | **P3-08 and P3-09**: cascor's and data's Sentry F-fixes | Unowned (§4.2) | v1's T0 since 2026-10-04; each needs a validation round before it reaches a branch |
-| T0-6 | **A1's F-S10 limbs**: accept or decline the data-client source fix and the cascor fix | Owner ruling | data-client 0.6.0 serves the unfixed error text; cascor and canopy relay it (v1, Overview 2; H-22) |
-| T0-7 | **P9-13**: re-measure the nine CI budgets, report only | A session, small | A stale budget refuses healthy merges on every path |
+| #    | Item                                                                                                                                    | Who                                              | Why now                                                                                                                 |
+|------|-----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| T0-1 | **The XC-LEAKS settings**: secret scanning and push protection in juniper-deploy; non-provider patterns in all nine public repositories | Owner, minutes                                   | 39 days open; alerts are private, so it waits on nothing (v1 §3 XC-LEAKS, step 4)                                       |
+| T0-2 | **Finish Phase D's acceptance**: AC-4 drill 1, the retention restore, drill 2, AC-5, AC-6, AC-7                                         | P1's session and the owner                       | Tier 1 runs, but no restore from it has been drilled since the recovery; retention stays suspended until drill 1 passes |
+| T0-3 | **Land Phase 16's frozen work, or copy it off the one worktree**                                                                        | P2's session                                     | 33 rounds of work sit in one local unsigned commit; Tier 1's daily run is its only other copy                           |
+| T0-4 | **juniper-recurrence's gitleaks step, config and hook**                                                                                 | A session, after v1's step 1 scan of its history | The only public repository that scans nothing (v1 §3 XC-LEAKS; H-17)                                                    |
+| T0-5 | **P3-08 and P3-09**: cascor's and data's Sentry F-fixes                                                                                 | Unowned (§4.2)                                   | v1's T0 since 2026-10-04; each needs a validation round before it reaches a branch                                      |
+| T0-6 | **A1's F-S10 limbs**: accept or decline the data-client source fix and the cascor fix                                                   | Owner ruling                                     | data-client 0.6.0 serves the unfixed error text; cascor and canopy relay it (v1, Overview 2; H-22)                      |
+| T0-7 | **P9-13**: re-measure the nine CI budgets, report only                                                                                  | A session, small                                 | A stale budget refuses healthy merges on every path                                                                     |
 
 - H-14 stays in force for every suite and service run: the host's session environment sets `SENTRY_SDK_DSN` non-empty (`…r-obs-sc-2-follow-ups.md`, Traps). **[H]**
 - XC-SENTRY's interim mitigations stay in force until juniper-observability 0.4.3: 0.4.2 leaves query strings, Sentry Logs and exception values (v1 §5, R-OBS-SC-3). **[V1]**
@@ -326,14 +326,14 @@ v1's tiers and criteria stand (v1 §1.1, §1.2): loss exposure first, then decay
 
 ### 4.3 Tier 2 — lanes
 
-| Lane | Order | Note |
-| --- | --- | --- |
-| P2 canopy | Round 34 → Phase 16's landing → items 18, 19, 21 → 27 → 25, 28 (the trio) → 29 → 26's second step | Lane B (Y2 wave 2) still waits on O7 |
-| P15 fleet | The five stopped items → the landing queue by repository → ruling 10's ports → round 3 (#2404, #2406) → ruling 7's cleanup → the record update | A strict ruleset in each repository: one merge leaves the rest BEHIND |
-| P12 equities | R-DATA-2 → M1 → P2 and P3 of its own plan toward M2 and M3 | Its plan is `…EQUITIES-PLAN.md` |
-| P1 backup | The record PR → Phase E's inputs | After T0-2 |
-| P13 turing | The owner's steps unblock each "Agent next" item | Nothing here is session-startable until an owner step lands |
-| P5, P6, P7, P8, P9, P10 | As v1 §4 Wave 2 orders each | **Dormant.** Each needs a resume-or-park ruling (§6.4, item 21) |
+| Lane                    | Order                                                                                                                                          | Note                                                                  |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| P2 canopy               | Round 34 → Phase 16's landing → items 18, 19, 21 → 27 → 25, 28 (the trio) → 29 → 26's second step                                              | Lane B (Y2 wave 2) still waits on O7                                  |
+| P15 fleet               | The five stopped items → the landing queue by repository → ruling 10's ports → round 3 (#2404, #2406) → ruling 7's cleanup → the record update | A strict ruleset in each repository: one merge leaves the rest BEHIND |
+| P12 equities            | R-DATA-2 → M1 → P2 and P3 of its own plan toward M2 and M3                                                                                     | Its plan is `…EQUITIES-PLAN.md`                                       |
+| P1 backup               | The record PR → Phase E's inputs                                                                                                               | After T0-2                                                            |
+| P13 turing              | The owner's steps unblock each "Agent next" item                                                                                               | Nothing here is session-startable until an owner step lands           |
+| P5, P6, P7, P8, P9, P10 | As v1 §4 Wave 2 orders each                                                                                                                    | **Dormant.** Each needs a resume-or-park ruling (§6.4, item 21)       |
 
 **If a session slot opens**, this plan recommends, in order: the unowned gates (§4.2, item 4); then T0-7 with P9's lane; then P7-01, because its input exists in one worktree only; then P5-01; then P10-04; then P8, which must first settle what its expired evidence still supports (§3.5, item 1).
 
@@ -352,26 +352,26 @@ As v1 §4 Wave 4, with these changes: P1-19 (Phase E) is next after Phase D; P13
 
 Measured by the probe on 2026-11-12. "Past" is how many commits `main` is past the repository's newest GitHub Release. **[P]** throughout, except the last two columns.
 
-| Package | PyPI newest (uploaded) | Past | Next cut | What it waits for |
-| --- | --- | --- | --- | --- |
-| juniper-ml | 0.11.4 (11-07) | — | **0.11.5**, a patch | The `[tools]` floor PR; then the owner's `pypi` gate (ruled 2026-11-09) [H] |
-| juniper-observability | 0.4.2 (11-09) | — | **0.4.3** (R-OBS-SC-3) | Its design, whose start is unruled (§6.1, Q1) [H] |
-| juniper-service-core | 0.7.2 (11-09) | — | **0.8.0**, a minor | Every consumer cap is `<0.8.0`: the caps widen first [H] |
-| juniper-data | 0.17.1 (10-23) | 42 | **0.18.0** (R-DATA-2) | P3-03 and P3-09; recurrence's two bench caps widened first [V1] |
-| juniper-data-client | 0.6.0 (10-17) | 27 | 0.6.1 (R-DC-PATCH-6), if accepted | A1 (T0-6) [V1] |
-| juniper-cascor | 0.13.0 (10-28) | 23 | Unnumbered | Q2; P3-05 and P3-08; the fix-forward question [H] |
-| juniper-canopy | 0.9.0 (10-17) | 55 | The second cut (P4 D-4) | Q2 [H] |
-| juniper-recurrence | 0.8.1 (11-06) | 4 | Its next release | Carries the 0.4.2 and 0.7.2 lock; floors ride its release PR [H] |
-| juniper-recurrence-model | 0.6.0 (10-20) | — | — | — |
-| juniper-recurrence-client | 0.3.1 (10-27) | — | — | — |
-| juniper-cascor-client | 0.8.0 (09-05) | 38 | None planned | — |
-| juniper-cascor-worker | 0.6.1 (09-23) | 32 | None planned | — |
-| juniper-cascor-model | 0.1.0 (06-14) | — | R-CASCOR-MODEL | P7-21; P4 D-7 [V1] |
-| juniper-ci-tools | 0.9.1 (10-21) | — | — | — |
-| juniper-config-tools | 0.1.1 (11-04) | — | — | — |
-| juniper-doc-tools | 0.1.2 (08-30) | — | — | — |
-| juniper-model-core | 0.3.2 (09-11) | — | — | — |
-| juniper-deploy (no PyPI) | Release v0.3.0 (09-17) | 52 | None planned | Its image pins move with each consumer cut |
+| Package                   | PyPI newest (uploaded) | Past | Next cut                          | What it waits for                                                           |
+|---------------------------|------------------------|------|-----------------------------------|-----------------------------------------------------------------------------|
+| juniper-ml                | 0.11.4 (11-07)         | —    | **0.11.5**, a patch               | The `[tools]` floor PR; then the owner's `pypi` gate (ruled 2026-11-09) [H] |
+| juniper-observability     | 0.4.2 (11-09)          | —    | **0.4.3** (R-OBS-SC-3)            | Its design, whose start is unruled (§6.1, Q1) [H]                           |
+| juniper-service-core      | 0.7.2 (11-09)          | —    | **0.8.0**, a minor                | Every consumer cap is `<0.8.0`: the caps widen first [H]                    |
+| juniper-data              | 0.17.1 (10-23)         | 42   | **0.18.0** (R-DATA-2)             | P3-03 and P3-09; recurrence's two bench caps widened first [V1]             |
+| juniper-data-client       | 0.6.0 (10-17)          | 27   | 0.6.1 (R-DC-PATCH-6), if accepted | A1 (T0-6) [V1]                                                              |
+| juniper-cascor            | 0.13.0 (10-28)         | 23   | Unnumbered                        | Q2; P3-05 and P3-08; the fix-forward question [H]                           |
+| juniper-canopy            | 0.9.0 (10-17)          | 55   | The second cut (P4 D-4)           | Q2 [H]                                                                      |
+| juniper-recurrence        | 0.8.1 (11-06)          | 4    | Its next release                  | Carries the 0.4.2 and 0.7.2 lock; floors ride its release PR [H]            |
+| juniper-recurrence-model  | 0.6.0 (10-20)          | —    | —                                 | —                                                                           |
+| juniper-recurrence-client | 0.3.1 (10-27)          | —    | —                                 | —                                                                           |
+| juniper-cascor-client     | 0.8.0 (09-05)          | 38   | None planned                      | —                                                                           |
+| juniper-cascor-worker     | 0.6.1 (09-23)          | 32   | None planned                      | —                                                                           |
+| juniper-cascor-model      | 0.1.0 (06-14)          | —    | R-CASCOR-MODEL                    | P7-21; P4 D-7 [V1]                                                          |
+| juniper-ci-tools          | 0.9.1 (10-21)          | —    | —                                 | —                                                                           |
+| juniper-config-tools      | 0.1.1 (11-04)          | —    | —                                 | —                                                                           |
+| juniper-doc-tools         | 0.1.2 (08-30)          | —    | —                                 | —                                                                           |
+| juniper-model-core        | 0.3.2 (09-11)          | —    | —                                 | —                                                                           |
+| juniper-deploy (no PyPI)  | Release v0.3.0 (09-17) | 52   | None planned                      | Its image pins move with each consumer cut                                  |
 
 - juniper-ml and juniper-recurrence publish several packages from one repository, so "past the newest Release" is not a per-package figure there. juniper-recurrence's `main` is 4 commits past `juniper-recurrence-v0.8.1`. **[P]**
 - **No running image carries R-OBS-SC-2.** Each consumer's newest Release predates its second lock PR, and the deployed stack's four service images lock observability 0.4.1. **[H]** (`…r-obs-sc-2-follow-ups.md`, Q2)
@@ -447,24 +447,24 @@ Each of these was put to the owner by a live arc and came back to be clarified, 
 
 v1's collision map (§8) stands. Additions:
 
-| File or state | Arcs that edit it now |
-| --- | --- |
-| `docs/REFERENCE.md`, `CHANGELOG.md` | P15's carriers, P3's follow-ups (the floor PR, the guard), juniper-ml#2360, the 0.11.5 proposal |
-| `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md` | P3's follow-ups (APD-ECO-016) and P3-11, when it starts |
-| v1's own file | P3's follow-ups (v1.15.16) only. v2 does not touch it |
-| The juniper-ml primary checkout | The owner (on #2360's branch). No session moves it (Q4) |
-| The gate baseline of juniper-ml#2360 | P2's Phase 16 and #2360 itself |
-| `tests/test_pyproject_extras.py` | P3's floor PR and Cursor draft juniper-ml#2507 |
+| File or state                                                   | Arcs that edit it now                                                                           |
+|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| `docs/REFERENCE.md`, `CHANGELOG.md`                             | P15's carriers, P3's follow-ups (the floor PR, the guard), juniper-ml#2360, the 0.11.5 proposal |
+| `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md` | P3's follow-ups (APD-ECO-016) and P3-11, when it starts                                         |
+| v1's own file                                                   | P3's follow-ups (v1.15.16) only. v2 does not touch it                                           |
+| The juniper-ml primary checkout                                 | The owner (on #2360's branch). No session moves it (Q4)                                         |
+| The gate baseline of juniper-ml#2360                            | P2's Phase 16 and #2360 itself                                                                  |
+| `tests/test_pyproject_extras.py`                                | P3's floor PR and Cursor draft juniper-ml#2507                                                  |
 
 ### 7.3 Dates ahead
 
-| Date | What |
-| --- | --- |
-| Rolling | A session transcript expires about 30 days after its last write: on 2026-11-12 the oldest on the Linux host was written on 2026-10-10. An arc whose record must quote a lane verbatim archives it first |
-| 2026-11-21 | P12's M1 |
-| 2026-12-12 | P12's M2 and M3 |
-| 2027-01-15 | P12's M4 |
-| 2027-02-27 | After this date the first retention pass deletes more old filesets than the five v1 counts (v1, Overview 1); P1 recomputes that table before the restore |
+| Date       | What                                                                                                                                                                                                    |
+|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Rolling    | A session transcript expires about 30 days after its last write: on 2026-11-12 the oldest on the Linux host was written on 2026-10-10. An arc whose record must quote a lane verbatim archives it first |
+| 2026-11-21 | P12's M1                                                                                                                                                                                                |
+| 2026-12-12 | P12's M2 and M3                                                                                                                                                                                         |
+| 2027-01-15 | P12's M4                                                                                                                                                                                                |
+| 2027-02-27 | After this date the first retention pass deletes more old filesets than the five v1 counts (v1, Overview 1); P1 recomputes that table before the restore                                                |
 
 ---
 
