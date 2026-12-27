@@ -43,6 +43,16 @@ It travels in git history so it works for BOTH the per-PR gate and the post-merg
 (a PR label is invisible to ``push:main``). A blanket wildcard (``*``) is rejected so a
 mass deletion cannot hide behind one marker.
 
+A lost test is not waived that way. ``Allow-Symbol-Loss`` naming a LOST test symbol (a
+``test*`` function or method, or a test class, in a test file -- see ``is_test_symbol``)
+waives nothing: the finding stays FAIL and is reported as a refused waiver. A test that a
+design change supersedes is changed in place under its name, or kept beside the new one.
+Removing a test needs the owner's explicit approval and its own trailer,
+``Allow-Test-Loss: <qualified.symbol>[, ...]``, which waives LOST test symbols and nothing
+else, so every waived test removal is one ``git log --grep`` away. WEAKENED and
+DUPLICATED findings on a test keep the ``Allow-Symbol-Loss`` hatch, and so does a test
+that was only renamed (same body, a new test name, the same file).
+
 Non-goal / blind spot. WEAKENED is a line-count heuristic: a *same-length* gutting
 (replacing a body with ``assert True`` or swapping equal-line-count logic) has delta 0
 and is invisible to it. That class needs mypy / human review, not this screen.
@@ -416,14 +426,18 @@ def apply_relocation(findings: list[Finding], base_invs: dict[str, dict[str, Sym
 # ---- escape-hatch trailer parsing ------------------------------------------
 
 _ALLOW_RE = re.compile(r"^\s*Allow-Symbol-Loss:\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+_ALLOW_TEST_RE = re.compile(r"^\s*Allow-Test-Loss:\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+_TEST_DIR_NAMES = frozenset({"tests", "test"})
+_TEST_CLASS_RE = re.compile(r"^Test|Tests?$|TestCase$")
 
 
-def parse_allow_trailers(messages: str) -> tuple[set[str], bool]:
+def parse_allow_trailers(messages: str, trailer_re: re.Pattern[str] = _ALLOW_RE) -> tuple[set[str], bool]:
     """Return (enumerated qualified names, wildcard_seen). A ``*`` (or bare/empty)
-    value is a rejected blanket wildcard -- it waives nothing and is reported."""
+    value is a rejected blanket wildcard -- it waives nothing and is reported.
+    ``trailer_re`` selects the trailer: ``Allow-Symbol-Loss`` unless given."""
     allowed: set[str] = set()
     wildcard = False
-    for m in _ALLOW_RE.finditer(messages or ""):
+    for m in trailer_re.finditer(messages or ""):
         for tok in re.split(r"[,\s]+", m.group(1).strip()):
             tok = tok.strip()
             if not tok:
@@ -444,9 +458,73 @@ def _waives(symbol_key: str, allowed: set[str]) -> bool:
     return stripped in allowed
 
 
-def apply_waivers(findings: list[Finding], allowed: set[str]) -> None:
+def is_test_file(path: str) -> bool:
+    """A Python file named ``test_*.py`` / ``*_test.py``, or anywhere under a ``tests`` / ``test`` directory."""
+    parts = path.split("/")
+    name = parts[-1]
+    if not name.endswith(".py"):
+        return False
+    return name.startswith("test_") or name.endswith("_test.py") or any(part in _TEST_DIR_NAMES for part in parts[:-1])
+
+
+def is_test_symbol(path: str, symbol_key: str) -> bool:
+    """A test in a test file: a ``test*`` function or method, or a class named ``Test*`` /
+    ``*Test`` / ``*Tests`` / ``*TestCase``. A helper, fixture or fake in a test file is not one,
+    and neither is a ``test*`` name in a file that is not a test file."""
+    if not is_test_file(path):
+        return False
+    kind, _, qualified = symbol_key.partition(":")
+    name = qualified.rsplit(".", 1)[-1]
+    if kind in ("func", "method"):
+        return name.startswith("test")
+    if kind == "class":
+        return bool(_TEST_CLASS_RE.search(name))
+    return False
+
+
+def _anonymized(symbol_key: str, body: str) -> str:
+    """``body`` with the first mention of the symbol's own name blanked (its ``def`` / ``class`` line)."""
+    return body.replace(symbol_key.partition(":")[2].rsplit(".", 1)[-1], "\x00", 1)
+
+
+def mark_renamed_tests(findings: list[Finding], base_invs: dict[str, dict[str, Sym]], head_invs: dict[str, dict[str, Sym]]) -> None:
+    """Note a LOST test that was renamed, not removed: its body, apart from its own name, is
+    the body of a test of the same kind that is new at head in the same file. The finding
+    stays LOST / FAIL as before, but it is not a lost test: nothing the test checked is gone,
+    so ``Allow-Symbol-Loss`` still waives it. A rename to a name that is no longer a test is
+    not a rename in this sense, because the body would stop running."""
     for f in findings:
-        if f.severity == "FAIL" and _waives(f.symbol, allowed):
+        if f.verdict != "LOST" or not is_test_symbol(f.path, f.symbol):
+            continue
+        base_inv = base_invs.get(f.path, {})
+        bsym = base_inv.get(f.symbol)
+        if not bsym or not bsym.body or bsym.lines < BODY_SIMILARITY_MIN_LINES:
+            continue
+        want = _anonymized(f.symbol, bsym.body)
+        renamed_to = sorted(key for key, sym in head_invs.get(f.path, {}).items() if key not in base_inv and _kind(key) == _kind(f.symbol) and is_test_symbol(f.path, key) and sym.body and _anonymized(key, sym.body) == want)
+        if renamed_to:
+            f.detail = {**f.detail, "renamed_to": renamed_to}
+
+
+def apply_waivers(findings: list[Finding], allowed: set[str], test_allowed: Optional[set[str]] = None) -> None:
+    """Waive FAIL findings named by a trailer. A LOST test is waived only by ``test_allowed``
+    (``Allow-Test-Loss``); ``allowed`` (``Allow-Symbol-Loss``) naming one is recorded as a
+    refused waiver and the finding stays FAIL. ``test_allowed`` waives nothing else. A test
+    that ``mark_renamed_tests`` found renamed keeps the ``Allow-Symbol-Loss`` hatch."""
+    test_allowed = test_allowed or set()
+    for f in findings:
+        if f.severity != "FAIL":
+            continue
+        if f.verdict == "LOST" and is_test_symbol(f.path, f.symbol) and not f.detail.get("renamed_to"):
+            if _waives(f.symbol, test_allowed):
+                f.verdict, f.severity = "WAIVED", "WAIVED"
+                f.detail = {**f.detail, "waived_by": "Allow-Test-Loss trailer"}
+            else:
+                f.detail = {**f.detail, "lost_test": True}
+                if _waives(f.symbol, allowed):
+                    f.detail = {**f.detail, "waiver_refused": "Allow-Symbol-Loss does not waive a lost test"}
+            continue
+        if _waives(f.symbol, allowed):
             f.verdict, f.severity = "WAIVED", "WAIVED"
             f.detail = {**f.detail, "waived_by": "Allow-Symbol-Loss trailer"}
 
@@ -510,8 +588,11 @@ def run(root: str, base: str, head: str, files: Optional[list[str]], scope: Opti
         findings.extend(classify_file(path, base_invs[path], head_invs[path], is_bash))
 
     apply_relocation(findings, base_invs, head_invs)
-    allowed, wildcard = parse_allow_trailers(range_messages(root, base_sha, head_sha))
-    apply_waivers(findings, allowed)
+    mark_renamed_tests(findings, base_invs, head_invs)
+    messages = range_messages(root, base_sha, head_sha)
+    allowed, wildcard = parse_allow_trailers(messages)
+    test_allowed, test_wildcard = parse_allow_trailers(messages, _ALLOW_TEST_RE)
+    apply_waivers(findings, allowed, test_allowed)
 
     fails = [f for f in findings if f.severity == "FAIL"]
     by_verdict: dict[str, int] = {}
@@ -529,7 +610,10 @@ def run(root: str, base: str, head: str, files: Optional[list[str]], scope: Opti
             "fail_count": len(fails),
             "by_verdict": by_verdict,
             "waived_symbols": sorted(allowed),
-            "wildcard_rejected": wildcard,
+            "wildcard_rejected": wildcard or test_wildcard,
+            "waived_test_symbols": sorted(test_allowed),
+            "lost_tests": sorted(f"{f.path} :: {f.symbol}" for f in fails if f.detail.get("lost_test")),
+            "test_waivers_refused": sorted(f"{f.path} :: {f.symbol}" for f in fails if f.detail.get("waiver_refused")),
         },
         "findings": [{"path": f.path, "symbol": f.symbol, "verdict": f.verdict, "severity": f.severity, "detail": f.detail} for f in sorted(findings, key=lambda x: (x.path, x.symbol))],
     }

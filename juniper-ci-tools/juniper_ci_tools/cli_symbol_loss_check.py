@@ -24,7 +24,8 @@ the scope filter entirely.
 
 Escape hatch: an ``Allow-Symbol-Loss: <qualified.symbol>[, ...]`` commit trailer
 in the BASE..HEAD range waives the enumerated symbols (a ``*`` wildcard is
-rejected). ``--advisory`` prints findings but exits 0 even on an unwaived FAIL
+rejected). It does not waive a LOST test: only ``Allow-Test-Loss: <qualified.symbol>``
+does, on the owner's explicit approval. ``--advisory`` prints findings but exits 0 even on an unwaived FAIL
 (the per-PR ``allow-symbol-loss`` label hatch, demoted to WARN-only); exit 2
 (invocation error) is never masked.
 
@@ -49,8 +50,12 @@ def _print_human(report: dict) -> None:
     print(f"files_screened={st['files_screened']} findings={st['findings_total']} fail={st['fail_count']} by_verdict={st['by_verdict']}")
     if st["waived_symbols"]:
         print(f"waived (Allow-Symbol-Loss): {', '.join(st['waived_symbols'])}")
+    if st["waived_test_symbols"]:
+        print(f"waived (Allow-Test-Loss; needs the owner's approval, quoted in the PR body): {', '.join(st['waived_test_symbols'])}")
     if st["wildcard_rejected"]:
-        print("NOTE: an Allow-Symbol-Loss: * wildcard was seen and REJECTED (waives nothing).")
+        print("NOTE: an Allow-Symbol-Loss: * or Allow-Test-Loss: * wildcard was seen and REJECTED (waives nothing).")
+    if st["test_waivers_refused"]:
+        print(f"REFUSED: Allow-Symbol-Loss does not waive a lost test: {'; '.join(st['test_waivers_refused'])}")
     if st["unparseable_blobs"]:
         print(f"NOTE: unparseable blobs (out of scope for this screen): {', '.join(st['unparseable_blobs'])}")
     print()
@@ -58,6 +63,8 @@ def _print_human(report: dict) -> None:
         print(f"    [{f['severity']}/{f['verdict']}] {f['path']} :: {f['symbol']}  {f['detail']}")
     if st["fail_count"]:
         print(f"\nFAIL: {st['fail_count']} unwaived symbol-loss finding(s). Declare intentional removals with a `Allow-Symbol-Loss: <qualified.symbol>` commit trailer.")
+        if st["lost_tests"]:
+            print(f"Lost tests among them: {len(st['lost_tests'])}. That trailer does not waive a lost test. Change a superseded test in place under its name, or keep it beside the new one. Removing a test needs the owner's explicit approval, quoted in the PR body, and then an `Allow-Test-Loss: <qualified.symbol>` trailer.")
     else:
         print("\nOK: no unwaived symbol-loss findings.")
 

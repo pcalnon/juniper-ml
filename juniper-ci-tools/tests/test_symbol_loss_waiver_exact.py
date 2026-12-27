@@ -67,22 +67,29 @@ class WaiverExactnessTest(unittest.TestCase):
         self.assertTrue(slc._waives(key, {"TestA.test_default"}))
 
     def test_a_bare_method_or_class_name_in_the_trailer_waives_nothing(self) -> None:
-        base = "class TestA:\n    def test_default(self):\n        assert 1\n\n\nclass TestB:\n    def test_default(self):\n        assert 2\n\n    def test_keep(self):\n        assert 3\n"
-        head = "class TestA:\n    pass\n\n\nclass TestB:\n    pass\n"
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _init_repo(root)
-            _write(root, "tests/test_x.py", base)
-            _commit(root, "base")
-            _write(root, "tests/test_x.py", head)
-            _commit(root, "drop the methods\n\nAllow-Symbol-Loss: test_default, TestA, TestB.test_keep")
-            rc, report, err = _run_json(root)
-            self.assertEqual(rc, 1, msg=err)
-            by = {finding["symbol"]: finding for finding in report["findings"]}
-            self.assertEqual(by["method:TestA.test_default"]["severity"], "FAIL")
-            self.assertEqual(by["method:TestB.test_default"]["severity"], "FAIL")
-            self.assertEqual((by["method:TestB.test_keep"]["verdict"], by["method:TestB.test_keep"]["severity"]), ("WAIVED", "WAIVED"))
-            self.assertFalse(report["stats"]["wildcard_rejected"])
+        # The same matcher serves both trailers. Allow-Symbol-Loss does not waive a lost test, so the
+        # test-file case names its symbols with Allow-Test-Loss and the helper-file case keeps Allow-Symbol-Loss.
+        cases = (
+            ("tests/test_x.py", "Allow-Test-Loss", "TestA", "TestB", "test_default", "test_keep"),
+            ("util/h.py", "Allow-Symbol-Loss", "A", "B", "default", "keep"),
+        )
+        for path, trailer, cls_a, cls_b, shared, kept in cases:
+            with self.subTest(path=path, trailer=trailer), TemporaryDirectory() as tmp:
+                base = f"class {cls_a}:\n    def {shared}(self):\n        assert 1\n\n\nclass {cls_b}:\n    def {shared}(self):\n        assert 2\n\n    def {kept}(self):\n        assert 3\n"
+                head = f"class {cls_a}:\n    pass\n\n\nclass {cls_b}:\n    pass\n"
+                root = Path(tmp)
+                _init_repo(root)
+                _write(root, path, base)
+                _commit(root, "base")
+                _write(root, path, head)
+                _commit(root, f"drop the methods\n\n{trailer}: {shared}, {cls_a}, {cls_b}.{kept}")
+                rc, report, err = _run_json(root)
+                self.assertEqual(rc, 1, msg=err)
+                by = {finding["symbol"]: finding for finding in report["findings"]}
+                self.assertEqual(by[f"method:{cls_a}.{shared}"]["severity"], "FAIL")
+                self.assertEqual(by[f"method:{cls_b}.{shared}"]["severity"], "FAIL")
+                self.assertEqual((by[f"method:{cls_b}.{kept}"]["verdict"], by[f"method:{cls_b}.{kept}"]["severity"]), ("WAIVED", "WAIVED"))
+                self.assertFalse(report["stats"]["wildcard_rejected"])
 
 
 if __name__ == "__main__":
