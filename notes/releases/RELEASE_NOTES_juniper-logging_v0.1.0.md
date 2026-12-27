@@ -4,6 +4,8 @@
 **Version:** 0.1.0
 **Release Type:** MINOR (first release)
 
+> **0.1.0 never reached PyPI.** Release `juniper-logging-v0.1.0` was cut, and TestPyPI took its files, but its install check (publish run 52041572011) imported the package after a `--no-deps` install, which leaves out juniper-config-tools, so the import failed and the PyPI job did not run. The same code ships as **0.1.1** (`RELEASE_NOTES_juniper-logging_v0.1.1.md`) with the check fixed. What this file lists is what 0.1.1 delivers.
+
 ---
 
 ## Overview
