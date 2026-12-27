@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.156
+**Version:** 0.6.157
 **Status:** Active
 **Last Updated:** 2026-12-27
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -10833,6 +10833,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.154 | 2026-12-27 | juniper-service-core 0.9.0 (logging plan, phase 1): `workers.AUDIT_LEVEL` is juniper-logging's `AUDIT`, and the package floors `juniper-logging>=0.1.1,<0.2.0`. It gains no juniper-observability dependency. juniper-ml's `[tools]` extra admits it (`juniper-service-core>=0.7.2,<0.10.0`, was `<0.9.0`). |
 | 0.6.155 | 2026-12-27 | The `allow-symbol-loss` label does not waive a lost test (juniper-ci-tools 0.11.1): under `--advisory`, `juniper-symbol-loss-check` exits 1 while a lost test remains, where 0.11.0 exits 0. Recorded under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels). |
 | 0.6.156 | 2026-12-27 | The `tests/test_p04_log_marker_census_tables.py` entry points at juniper-orchestrator's `docs/REFERENCE.md` for the `util/orchestrator/cli.py` entry, which left this file in 0.6.145, and names the two decompositions that hold the tasks. |
+| 0.6.157 | 2026-12-27 | [Ruleset Scope Guard](#ruleset-scope-guard): `util/ruleset_scope_guard.py` audits all 14 Juniper repos (was 9). The 4 private repos are read with `JUNIPER_RULESET_READ_TOKEN`, sent to them alone; an unreadable one is exit 2. A repo with no rulesets fails a `--fleet` run on its own. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11419,5 +11420,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-27
-**Version:** 0.6.156
+**Version:** 0.6.157
 **Maintainer:** Paul Calnon

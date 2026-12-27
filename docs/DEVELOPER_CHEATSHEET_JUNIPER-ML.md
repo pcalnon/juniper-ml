@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.79
-**Date**: 2026-12-26
+**Version**: 1.0.80
+**Date**: 2026-12-27
 **Project**: juniper-ml
 
 ---
@@ -1309,6 +1309,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-12-26
-**Version:** 1.0.79
+**Last Updated:** 2026-12-27
+**Version:** 1.0.80
 **Maintainer:** Paul Calnon

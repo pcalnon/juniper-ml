@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the standard ruleset pair on the four private Juniper repos, copied from juniper-ml's.
+"""Create or update the standard ruleset pair on the four private Juniper repos, copied from juniper-ml's.
 
 Project:     juniper-ml
 Sub-Project: ecosystem rulesets
@@ -11,8 +11,10 @@ Related:     notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-RE
 Usage:       python3 util/ad-hoc/2026-12-27_private_repo_rulesets.py [--repo NAME ...] [--apply]
 
 Reads juniper-ml's live rulesets and builds each private repo's pair from them. Without --apply it prints the
-bodies (the dry run) and changes nothing. A ruleset whose name a repo already has is left alone, so a second run
-changes nothing.
+bodies it would send (the dry run) and changes nothing. A ruleset a repo already has is compared with the body
+built here: one that matches is left alone, so a second run changes nothing, and one that differs is replaced
+(PUT). The first run (2026-12-27) created all eight; the second gave juniper-k8s and juniper-slacker their
+required checks once their first workflows had run.
 
 `<repo>-rules` keeps juniper-ml-rules' conditions, rules and bypass actors, with these differences:
 
@@ -20,15 +22,15 @@ changes nothing.
   API answers 403 "Code scanning is not enabled for this repository", 2026-12-27), and the account is a user
   account, which cannot buy GitHub Code Security for a private repo. Either rule would wait forever on a result
   no tool uploads.
-* `required_status_checks` names the contexts the repo's own workflows publish (CHECKS). A repo with no workflows
-  gets no such rule: a required context nothing reports would block every merge.
+* `required_status_checks` names the contexts the repo's own workflows publish (CHECKS). A repo with an empty
+  list gets no such rule: a required context nothing reports would block every merge.
 * The juniper-release-train app is not a bypass actor. Its installation covers the 8 publishing repos only, and
   GitHub refuses an Integration actor whose app is not installed on the repository (422).
 
 `juniper-no-direct-push` is copied as is.
 
-Before anything else, each required context is checked against the check runs of the repo's most recently closed
-pull request: a context GitHub Actions did not publish there stops the script.
+Before anything else, each required context is checked against the check runs of the repo's three most recently
+updated pull requests: a context GitHub Actions published on none of them stops the script.
 """
 
 from __future__ import annotations
@@ -61,9 +63,10 @@ CHECKS: dict[str, list[str]] = {
         *(f"Unit Tests + Coverage ({target}, Python {v})" for target in ("model", "bench") for v in _PYTHONS),
         "Guard PR base branch",
     ],
-    # No .github/workflows/ at all: no required_status_checks rule.
-    "juniper-k8s": [],
-    "juniper-slacker": [],
+    # ci.yml and pr-base-branch-guard.yml, both added on 2026-12-27 (juniper-k8s#16, juniper-slacker#2). Before
+    # that neither repo had a workflow, and these two lists were empty.
+    "juniper-k8s": ["Quality Gate", "Shell Scripts", "Inventory and Python", "Guard PR base branch"],
+    "juniper-slacker": ["Quality Gate", *(f"Tests (Python {v})" for v in _PYTHONS), "Guard PR base branch"],
 }
 
 
@@ -75,13 +78,19 @@ def gh(*args: str, body: dict | None = None) -> object:
 
 
 def unpublished(repo: str, checks: list[str]) -> list[str]:
-    """The contexts in `checks` that GitHub Actions did not publish on the repo's most recently closed pull request."""
-    pulls = gh(f"repos/{OWNER}/{repo}/pulls?state=closed&sort=updated&direction=desc&per_page=1")
-    if not pulls:
-        return checks
-    runs = gh(f"repos/{OWNER}/{repo}/commits/{pulls[0]['head']['sha']}/check-runs?per_page=100")["check_runs"]
-    seen = {r["name"] for r in runs if r["app"]["id"] == ACTIONS_APP}
+    """The contexts in `checks` that GitHub Actions published on none of the repo's three most recently updated pull requests."""
+    seen: set[str] = set()
+    for pull in gh(f"repos/{OWNER}/{repo}/pulls?state=all&sort=updated&direction=desc&per_page=3"):
+        runs = gh(f"repos/{OWNER}/{repo}/commits/{pull['head']['sha']}/check-runs?per_page=100")["check_runs"]
+        seen |= {r["name"] for r in runs if r["app"]["id"] == ACTIONS_APP}
     return [c for c in checks if c not in seen]
+
+
+def comparable(ruleset: dict) -> str:
+    """The fields a body sets, in one canonical form, so a live ruleset can be compared with a built one."""
+    kept = {k: ruleset.get(k) for k in ("name", "target", "enforcement", "conditions", "bypass_actors")}
+    kept["rules"] = sorted(({"type": r["type"], "parameters": r.get("parameters")} for r in ruleset["rules"]), key=lambda r: r["type"])
+    return json.dumps(kept, sort_keys=True)
 
 
 def bodies(repo: str, source: dict[str, dict]) -> list[dict]:
@@ -107,7 +116,7 @@ def bodies(repo: str, source: dict[str, dict]) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", action="append", choices=sorted(CHECKS), help="limit to this repo (repeatable; default: all four)")
-    ap.add_argument("--apply", action="store_true", help="create the rulesets (default: print the bodies)")
+    ap.add_argument("--apply", action="store_true", help="create or replace the rulesets (default: print the bodies)")
     args = ap.parse_args()
     repos = args.repo or list(CHECKS)
 
@@ -117,15 +126,18 @@ def main() -> int:
 
     source = {r["name"]: gh(f"repos/{OWNER}/{SOURCE}/rulesets/{r['id']}") for r in gh(f"repos/{OWNER}/{SOURCE}/rulesets")}
     for repo in repos:
-        present = {r["name"] for r in gh(f"repos/{OWNER}/{repo}/rulesets")}
+        present = {r["name"]: r["id"] for r in gh(f"repos/{OWNER}/{repo}/rulesets")}
         for body in bodies(repo, source):
-            if body["name"] in present:
-                print(f"{repo}: {body['name']} already present, left alone")
-            elif args.apply:
-                made = gh("-X", "POST", f"repos/{OWNER}/{repo}/rulesets", body=body)
-                print(f"{repo}: {body['name']} created, id {made['id']}")
+            live_id = present.get(body["name"])
+            if live_id is not None and comparable(gh(f"repos/{OWNER}/{repo}/rulesets/{live_id}")) == comparable(body):
+                print(f"{repo}: {body['name']} ({live_id}) already matches, left alone")
+                continue
+            method, path = ("POST", f"repos/{OWNER}/{repo}/rulesets") if live_id is None else ("PUT", f"repos/{OWNER}/{repo}/rulesets/{live_id}")
+            if args.apply:
+                made = gh("-X", method, path, body=body)
+                print(f"{repo}: {body['name']} {'created' if live_id is None else 'replaced'}, id {made['id']}")
             else:
-                print(f"# {repo}: POST repos/{OWNER}/{repo}/rulesets")
+                print(f"# {repo}: {method} {path}")
                 print(json.dumps(body, indent=2))
     return 0
 

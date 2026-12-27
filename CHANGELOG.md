@@ -20,6 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
+  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
+  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
+  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
+  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
+  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
+  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
+  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.157, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.80.
+  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+
 - **`[recurrence]` admits juniper-recurrence 0.10.0: the pin is `juniper-recurrence>=0.9.2,<0.11.0`**, from `<0.10.0`.
   0.10.0 (PyPI 2026-12-26) ranks environment variables above the experiment YAML's `service:` block for every setting
   (juniper-recurrence#282), a breaking change for a deployment whose YAML and environment disagree; its census found
