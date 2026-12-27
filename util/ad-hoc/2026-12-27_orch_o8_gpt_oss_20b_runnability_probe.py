@@ -97,14 +97,13 @@ def run_case(model: str, think, schema: bool, unit: str) -> dict:
         return {"model": model, "think": think, "schema": schema, "unit": unit, "error": f"{type(exc).__name__}: {exc}", "wall_s": round(time.monotonic() - started, 1)}
     message = reply.get("message", {})
     content = message.get("content", "")
-    parsed, verdict, quoted = False, None, False
     try:
         answer = json.loads(content)
-        parsed = isinstance(answer, dict)
-        verdict = answer.get("verdict") if parsed else None
-        quoted = parsed and answer.get("quote") == added
     except ValueError:
-        pass
+        answer = None  # not JSON: the row records it as unparsed
+    parsed = isinstance(answer, dict)
+    verdict = answer.get("verdict") if parsed else None
+    quoted = parsed and answer.get("quote") == added
     ns = 1e9
     out_s = reply.get("eval_duration", 0) / ns
     return {
