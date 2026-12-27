@@ -1,0 +1,3 @@
+{"label": "approve", "candidates": 107, "picked": [56, 51, 240]}
+{"label": "rework", "candidates": 10, "picked": [77, 40, 137]}
+{"attempt": 240, "label": "approve", "level": "high", "reply_cap": 8192, "diff_chars": 2687, "prompt_tokens": 1400, "wall_s": 457.2, "load_s": 0.0, "output_tokens": 6693, "done_reason": "stop", "cut_off": false, "answer_chars": 16, "reasoning_chars": 26727, "parsed": true, "findings": 0, "findings_passing_check": 0, "agrees": true, "answer": "{\"findings\": []}"}
