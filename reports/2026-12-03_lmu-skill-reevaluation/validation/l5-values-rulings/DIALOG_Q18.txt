@@ -1,0 +1,28 @@
+DIALOG FORM -- L5V-Q18 (drafted by lane L5Q18D, session 14, 2026-12-27 UTC; checked by lane L5Q18C, findings.txt
+beside this file). The question and four option labels the Overtoad sees, recommended first; options in candidate order
+A, B, C, D (option 1 = candidate A). Full texts and evidence: QUESTIONS_L5V_Q18_checked.txt beside this file (the
+candidate files it names are the record). No value of record; no real-run number.
+
+Header: Which way to print the rest
+
+Question: every value is computed two independent ways, and the two must agree before it is written. For the noise
+floor, q, the return scale m_h and the literature medians, the documents or your last ruling say which way's result is
+printed. For the rest (the cost and Sharpe thresholds, the sign-change rates, the idiosyncratic share, the second
+reading of C3-16, the literature lists and the injected levels) they say nothing. The two ways agree to about twelve
+significant digits (a value very close to zero, to fifteen decimal places), so the choice moves no printed value beyond
+what already counts as agreement, and could matter only where a verdict's two sides are that close. Which way is
+printed?
+(Post hoc: decided after the first real values run and during its rerun; no real value was read.)
+
+Options:
+1. The main way for all (Recommended)
+   The way already printed for the noise floor and q, the other recorded beside it. It is what the code prints now.
+   No code change; the rerun stands.
+2. The independent way for all
+   The re-implementation's result for these values, the main way's beside it. A code change and another run.
+3. Per value, by its wording
+   The main way, except the Sharpe threshold, printed from its exact arithmetic. A small code change and a partial
+   rerun.
+4. The main way, ties at both
+   As option 1, and a verdict that would come out differently at the two ways' values is reported as a tie. Adds a
+   rule after the real run.

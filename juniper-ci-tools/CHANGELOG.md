@@ -9,7 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-27
+
+### Changed
+
+- **`juniper-symbol-loss-check` refuses a waiver for a lost test.** An `Allow-Symbol-Loss` trailer naming a `LOST` test
+  waives nothing: the finding stays `FAIL`, carries `waiver_refused`, and the human report prints a `REFUSED` line. A
+  pull request that today lands a deleted or replaced test under `Allow-Symbol-Loss` will fail once its CI installs
+  this release. The owner ruled on 2026-12-26 that a test is never deleted or replaced under a waiver, after
+  juniper-cascor#837 did so with a trailer on an empty commit.
+  - A test is a `test*` function or method, or a class named `Test*` / `*Test` / `*Tests` / `*TestCase`, in a file
+    named `test_*.py` / `*_test.py` or under a `tests` / `test` directory (`is_test_symbol`).
+  - Unchanged: a helper, fixture or fake in a test file, a `test*` name outside a test file, and `WEAKENED` or
+    `DUPLICATED` findings on a test keep `Allow-Symbol-Loss`. So does a test that was only renamed, which the finding
+    now records as `renamed_to`: the same body, apart from its own name, under a new test name in the same file.
+
 ### Added
+
+- **`Allow-Test-Loss: <qualified.symbol>[, ...]`, the only waiver for a lost test.** It waives `LOST` test symbols and
+  nothing else, takes the same exact names as `Allow-Symbol-Loss`, and rejects `*`. It is for a removal the owner has
+  explicitly approved. The report's `stats` gain `waived_test_symbols`, `lost_tests` and `test_waivers_refused`, and a
+  failing human report says how many findings are lost tests and what to do about them.
 
 - **`run_tests.RepoSpec.lane_python`: a lane can run under its own interpreter.** Lane name -> interpreter path, a
   relative one resolved against the primary checkout. That interpreter answers the lane's preflight and runs its

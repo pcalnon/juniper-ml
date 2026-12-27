@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.150
+**Version:** 0.6.152
 **Status:** Active
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -2798,7 +2798,7 @@ Constraints (verified in the checkers):
 
 - Qualified symbols only (`func:name`, `method:Class.name`, …). Bare-name relocation is **not** a downgrade (SF3).
 - `Allow-Symbol-Loss: *` / blanket wildcards are **rejected** (waive nothing).
-- A test symbol is not waived without the Overtoad's explicit approval: see "A test is never deleted or replaced under a waiver" under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels).
+- A lost test is not waived by `Allow-Symbol-Loss` (juniper-ci-tools after 0.10.1); it needs the Overtoad's explicit approval and `Allow-Test-Loss`: see "A test is never deleted or replaced under a waiver" under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels).
 - `Allow-Docs-Rewrite: *` **is** accepted (waives every deleted `.md` in scope) — opposite of the symbol wildcard rule.
 - Per-PR labels `allow-symbol-loss` / `docs-rewrite` only demote the per-PR job via `--advisory` (WARN-only exit 0). That greens the required `Sequence Safety` context on the PR. They are invisible to `push:main` `main-verify` — use the commit trailer for post-merge green.
 - Exit codes: `0` clean, `1` ≥1 unwaived FAIL, `2` usage / bad ref. Gates: `juniper-ci-tools/tests/test_symbol_loss_check.py`, `juniper-ci-tools/tests/test_docs_additions_check.py`.
@@ -3801,7 +3801,7 @@ It runs, from the primary checkout:
 ```bash
 /usr/bin/python3.14 -m venv tmp/pyvenv/observability-py3.14
 tmp/pyvenv/observability-py3.14/bin/python -m pip install --upgrade "pip>=26.1.1"
-(cd juniper-observability && ../tmp/pyvenv/observability-py3.14/bin/python -m pip install -e ".[test]" "juniper-ci-tools>=0.9.0,<0.11.0")
+(cd juniper-observability && ../tmp/pyvenv/observability-py3.14/bin/python -m pip install -e ".[test]" "juniper-ci-tools>=0.9.0,<0.12.0")
 ```
 
 The editable install points at the primary's `juniper-observability/`, but the lane puts the checkout under test first on `PYTHONPATH`, and the preflight refuses the lane if the package would import from anywhere else. Rebuild it when `juniper-observability`'s `test` extra changes.
@@ -5805,10 +5805,14 @@ Screens then run as `juniper-{symbol-loss,docs-additions}-check --base <BASE> --
 
 Do not expect a label hatch to turn green on main after a merge. Blanket `Allow-Symbol-Loss: *` is rejected.
 
-**A test is never deleted or replaced under a waiver** (mandatory, every repo and agent; the Overtoad's ruling of 2026-12-26). The screens honor a trailer or a label whoever writes it, so this rule is the only thing between an agent and a deleted test.
+**A test is never deleted or replaced under a waiver** (mandatory, every repo and agent; the Overtoad's ruling of 2026-12-26). The screens cannot tell who wrote a trailer or applied a label, so this rule is what stands between an agent and a deleted test.
 
 - When a design change supersedes what a test pins, change the test in place, under its name, or keep it beside the new test asserting what is still true. Do not delete it and add a differently named one.
-- A `LOST` or `WEAKENED` finding on a test is a stop: report it to the Overtoad and wait. Without his explicit approval for that symbol, do not write an `Allow-Symbol-Loss:` trailer for a test, do not push an empty commit to carry one, and do not apply the `allow-symbol-loss` label. When he approves, quote the approval in the PR body.
+- A `LOST` finding on a test is a stop: report it to the Overtoad and wait. Without his explicit approval for that symbol, do not waive it, do not push an empty commit to carry a waiver, and do not apply the `allow-symbol-loss` label. When he approves, quote the approval in the PR body and write `Allow-Test-Loss: <qualified.symbol>`.
+- `juniper-symbol-loss-check` enforces this from the juniper-ci-tools release after 0.10.1. `Allow-Symbol-Loss` naming a lost test waives nothing and is reported as `REFUSED`; only `Allow-Test-Loss` waives one, and it waives nothing else (`*` is rejected there too). `git log --grep 'Allow-Test-Loss'` lists every test removed under a waiver.
+  - A test is a `test*` function or method, or a class named `Test*` / `*Test` / `*Tests` / `*TestCase`, in a file named `test_*.py` / `*_test.py` or under a `tests` / `test` directory.
+  - `Allow-Symbol-Loss` still waives a helper, fixture or fake in a test file, a `WEAKENED` or `DUPLICATED` finding on a test, and a test that was only renamed (the same body under a new test name in the same file; the finding carries `renamed_to`).
+  - Until a repo's CI installs that release, the screen there still honors `Allow-Symbol-Loss` for a lost test, and the rule above is the only guard.
 - A trailer for a non-test symbol stays the documented waiver; name every waived symbol in the PR body and in the summary.
 - Incident: juniper-cascor#837 replaced `TestSequentialFallbackAndRemoteGate.test_only_a_last_pool_is_sent_to_remote_workers` with a differently named test and waived the loss with a trailer on an empty commit (`19198e64`). The Overtoad had the test restored.
 
@@ -10819,6 +10823,8 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.148 | 2026-12-26 | A test is never deleted or replaced under a waiver (the Overtoad's ruling of 2026-12-26): the rule under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels), with a pointer from the Sequence-safety CLIs constraints. A superseded test is changed in place under its name or kept beside the new one; a `LOST` or `WEAKENED` finding on a test is a stop and a report, never an `Allow-Symbol-Loss:` trailer, an empty commit carrying one, or the `allow-symbol-loss` label without his explicit approval. Prompted by juniper-cascor#837. No screen changes. |
 | 0.6.149 | 2026-12-26 | The `recurrence` extras row and the [Ecosystem Compatibility](#ecosystem-compatibility) clause: the `juniper-recurrence` pin is `>=0.9.2,<0.11.0` on `main`, widened for juniper-recurrence 0.10.0; 0.12.0 published `<0.10.0`. |
 | 0.6.150 | 2026-12-26 | Juniper Project-Tree Backup: `util/juniper-backup.bash` 1.2.0 excludes `tmp` and `.git` from every repo's archive, and the Contract names the whole excluded set. |
+| 0.6.151 | 2026-12-26 | The symbol-loss screen refuses a waiver for a lost test (juniper-ci-tools after 0.10.1; the Overtoad's ruling of 2026-12-26): `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`, and `Allow-Test-Loss` is the only waiver for one. [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels) defines a test, lists what keeps `Allow-Symbol-Loss` (helpers, `WEAKENED` / `DUPLICATED`, a rename with the same body) and narrows the stop to `LOST`; 0.6.148 said `LOST` or `WEAKENED`. |
+| 0.6.152 | 2026-12-27 | The observability lane's own venv: the command `util/build_observability_venv.py` runs installs `juniper-ci-tools>=0.9.0,<0.12.0`, the pin `ci-observability.yml` carries from the juniper-ci-tools 0.11.0 release PR (was `<0.11.0`). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10973,7 +10979,7 @@ Sibling package release flow:
 
 1. **Build and Validate** -- the build job sets `defaults.run.working-directory` to the package subdirectory (so every step is subdir-relative without repeating the path), runs `python -m build --sdist --wheel`, validates with `twine check dist/*`, asserts the tag matches the built version, records `SHA256SUMS`, and uploads that subdirectory's `dist/` with `SHA256SUMS` as one artifact (`<pkg>-dist`, 90 days) with `if-no-files-found: error` so a silently empty build fails here instead of surfacing as a confusing publish-step error. A re-run attempt reuses that artifact.
 2. **Publish to TestPyPI** -- downloads the artifact into the workspace (`<pkg>/dist/` and `SHA256SUMS`), checks it against `SHA256SUMS`, publishes with `packages-dir: ${{ env.PUBLISH_DIST_DIR }}/`, `repository-url: https://test.pypi.org/legacy/`, and `verbose: true` so trusted-publisher or upload errors include the server response body, and then requires TestPyPI's JSON to list exactly those files with those sha256.
-3. **Verify the TestPyPI install** -- a job of its own after the TestPyPI job (`contents: read` alone): it sparse-checks out the file the package version is read from (`<pkg>/pyproject.toml`, or `juniper-model-core/juniper_model_core/_version.py` for model-core; `persist-credentials: false`), and from `$RUNNER_TEMP` reads the version under `$GITHUB_WORKSPACE`, retries `pip install --no-deps --index-url https://test.pypi.org/simple/` up to 5 times with a 10s interval (4 waits, then the template's lag error, `::error::<pkg> <version> is not installable from TestPyPI after 5 tries (index lag?): Re-run failed jobs; a real failure repeats`), then confirms the install: an `import` of the package or a run of its CLI, or, for ci-tools and observability, whose imports need dependencies `--no-deps` leaves out, `importlib.metadata` and `importlib.util.find_spec`, which finds the package without running it.
+3. **Verify the TestPyPI install** -- a job of its own after the TestPyPI job (`contents: read` alone): it sparse-checks out the file the package version is read from (`<pkg>/pyproject.toml`, or `juniper-model-core/juniper_model_core/_version.py` for model-core; `persist-credentials: false`), and from `$RUNNER_TEMP` reads the version under `$GITHUB_WORKSPACE`, retries `pip install --no-deps --index-url https://test.pypi.org/simple/` up to 5 times with a 10s interval (4 waits, then the template's lag error, `::error::<pkg> <version> is not installable from TestPyPI after 5 tries (index lag?): Re-run failed jobs; a real failure repeats`), then confirms the install: an `import` of the package or a run of its CLI, or, for ci-tools, logging (since 0.1.1) and observability, whose imports need dependencies `--no-deps` leaves out, `importlib.metadata` and `importlib.util.find_spec`, which finds the package without running it.
 4. **Publish to PyPI** -- runs only after both TestPyPI jobs succeed and the `pypi` approval. It checks the same artifact against `SHA256SUMS` and TestPyPI's JSON again, publishes it with `packages-dir: ${{ env.PUBLISH_DIST_DIR }}/` and `verbose: true`, and then checks PyPI's JSON.
 
 These publish workflows require GitHub Actions environments named `testpypi` and `pypi`, plus matching trusted-publisher entries on TestPyPI and PyPI for the workflow file, environment, owner, repository, and project name.
@@ -11404,6 +11410,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-26
-**Version:** 0.6.150
+**Last Updated:** 2026-12-27
+**Version:** 0.6.152
 **Maintainer:** Paul Calnon
