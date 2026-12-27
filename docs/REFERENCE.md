@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.149
+**Version:** 0.6.150
 **Status:** Active
 **Last Updated:** 2026-12-26
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -1095,6 +1095,7 @@ Use `-xjf`, not `-xzf`. Encryption is asymmetric (`gpg -r <uid> -e`) to the two 
 - **Unattended verify is OpenPGP structure only.** `gpg --list-packets --list-only` plus a `:pubkey enc packet:` count matching `${#ENCRYPT_KEYS[@]}`. That path does **not** prove the tar is intact.
   Pipeline byte-for-byte: [`util/ad-hoc/2026-08-26_backup_restore_drill.bash`](../util/ad-hoc/2026-08-26_backup_restore_drill.bash) (PASSES).
   The YubiKey decrypt of a real archive is recorded closed in [`JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md`](../notes/JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md) §6.4.2 q3 (2026-08-28); `verify_archive` still cannot do that half.
+- **Excluded from every repo's archive** (`EXCLUDE_DIRS`, top level of the repo only): `.amp`, `.benchmarks`, `.claude`, `.git`, `.mypy_cache`, `.playwright-mcp`, `.pytest_cache`, `.ruff_cache`, `.serena`, `.trunk`, `dist`, `logs`, `reports`, `resources`, `data`, `build`, `tmp` and `venv`. `tmp` and `.git` joined on 2026-12-26: juniper-ml's `tmp/` had grown to 40 GB, nearly the whole repo. A branch or stash never pushed is therefore not in any archive, and neither is a `tmp/` file kept for reference; move such a file out of `tmp/` to keep it.
 - **Exclude patterns are relative and top-level.** `--exclude=<leaf>/<name>` from the same `PROJECT_DIR` for both `du` and `tar`.
   Absolute or quote-baked patterns were shellcheck-clean and matched nothing (`du` ~205 MB vs `tar` ~103 GB).
   Repro: [`util/ad-hoc/2026-08-28_exclude_arg_repro.bash`](../util/ad-hoc/2026-08-28_exclude_arg_repro.bash).
@@ -10817,6 +10818,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.147 | 2026-12-26 | juniper-logging, the seventh in-repo sub-package (PR 1.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`; scaffold, not yet published): its rows in the package table, § Independent Sibling Package Publish Pipelines (with its republish command), § Shared-Package CI Workflows (with the LR-73 wheel-testing contract), the `util/run_tests.py` selectors, the repository tree and the CI/CD inventory, and the six-to-seven counts beside them. |
 | 0.6.148 | 2026-12-26 | A test is never deleted or replaced under a waiver (the Overtoad's ruling of 2026-12-26): the rule under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels), with a pointer from the Sequence-safety CLIs constraints. A superseded test is changed in place under its name or kept beside the new one; a `LOST` or `WEAKENED` finding on a test is a stop and a report, never an `Allow-Symbol-Loss:` trailer, an empty commit carrying one, or the `allow-symbol-loss` label without his explicit approval. Prompted by juniper-cascor#837. No screen changes. |
 | 0.6.149 | 2026-12-26 | The `recurrence` extras row and the [Ecosystem Compatibility](#ecosystem-compatibility) clause: the `juniper-recurrence` pin is `>=0.9.2,<0.11.0` on `main`, widened for juniper-recurrence 0.10.0; 0.12.0 published `<0.10.0`. |
+| 0.6.150 | 2026-12-26 | Juniper Project-Tree Backup: `util/juniper-backup.bash` 1.2.0 excludes `tmp` and `.git` from every repo's archive, and the Contract names the whole excluded set. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11403,5 +11405,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-26
-**Version:** 0.6.149
+**Version:** 0.6.150
 **Maintainer:** Paul Calnon
