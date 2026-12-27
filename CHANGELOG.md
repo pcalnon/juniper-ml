@@ -32,6 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **A test is never deleted or replaced under a waiver** (the Overtoad's ruling of 2026-12-26). `docs/REFERENCE.md`
+  (0.6.148) states it under "Waivers: trailers vs PR labels", with a pointer from the "Sequence-safety CLIs"
+  constraints: a superseded test is changed in place under its name or kept beside the new one, and a `LOST` or
+  `WEAKENED` finding on a test is a stop and a report, never an `Allow-Symbol-Loss:` trailer, an empty commit carrying
+  one, or the `allow-symbol-loss` label without his explicit approval. juniper-cascor#837 replaced a test and waived
+  the loss with a trailer on an empty commit; the screens honor a trailer whoever writes it, so nothing mechanical
+  stood in the way. No screen changes.
+
 - **Orchestrator phase O6 met its done-when: the first certified category ran live.** Row 22's tasks 1 to 3 were
   moved to the dict-entry category (`util/ad-hoc/2026-12-24_orch_o6_row22_dict_entry.py`,
   `conf/orchestrator/decompositions/2026-10-03_logging-arc.yaml`) and run live by qwen2.5-coder:7b. All three passed
