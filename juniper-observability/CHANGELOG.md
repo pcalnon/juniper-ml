@@ -8,9 +8,11 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Changed
 
-- **juniper-observability depends on juniper-logging** (`>=0.1.0,<0.2.0`, stdlib-only; PR 1.5 of
+- **juniper-observability depends on juniper-logging** (`>=0.1.1,<0.2.0`, stdlib-only; 0.1.0 reached TestPyPI only; PR 1.5 of
   `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`), and `configure_logging` sets the
   root logger up through `juniper_logging.configure` (LR-13, LR-15, LR-51). Breaking for 0.5.0:
   - **An unknown level or format raises `ValueError`** naming its source. Until now an unknown level meant INFO
