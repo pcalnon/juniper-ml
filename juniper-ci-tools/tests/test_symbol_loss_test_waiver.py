@@ -216,6 +216,22 @@ class LostTestWaiverTest(unittest.TestCase):
         self.assertTrue(stats["wildcard_rejected"])
         self.assertEqual(by[_LOST_TESTS[0]]["severity"], "FAIL")
 
+    def test_advisory_mode_does_not_let_a_lost_test_through(self) -> None:
+        """A consumer workflow passes ``--advisory`` when the PR carries the ``allow-symbol-loss`` label."""
+        rc, by, stats = _screen("tests/test_gate.py", _TEST_FILE_BASE, _TEST_FILE_HEAD, "replace the gate test", "--advisory")
+        self.assertEqual(rc, 1)
+        self.assertEqual(stats["lost_tests"], sorted(f"tests/test_gate.py :: {key}" for key in _LOST_TESTS))
+
+    def test_advisory_mode_still_downgrades_when_no_lost_test_remains(self) -> None:
+        """The other direction: a lost helper in a test file, and lost tests the owner's trailer waived, stay advisory."""
+        rc, by, stats = _screen("tests/test_gate.py", "def make_fake():\n    return 1\n\n\ndef test_a():\n    assert 1\n", "def test_a():\n    assert 1\n", "drop a helper", "--advisory")
+        self.assertEqual(by["func:make_fake"]["severity"], "FAIL")
+        self.assertEqual(rc, 0)
+        rc, by, stats = _screen("tests/test_gate.py", _TEST_FILE_BASE, _TEST_FILE_HEAD, f"remove\n\nAllow-Test-Loss: {', '.join(key.split(':', 1)[1] for key in _LOST_TESTS)}", "--advisory")
+        self.assertEqual(stats["lost_tests"], [])
+        self.assertEqual(stats["fail_count"], len(_LOST_HELPERS))
+        self.assertEqual(rc, 0)
+
     def test_the_scope_glob_layout_is_covered(self) -> None:
         """cascor screens ``src/**/*.py``, with its tests under ``src/tests/``."""
         base = "class TestA:\n    def test_a(self):\n        assert 1\n\n    def test_b(self):\n        assert 2\n"
@@ -239,6 +255,10 @@ class LostTestHumanOutputTest(unittest.TestCase):
             self.assertIn("REFUSED: Allow-Symbol-Loss does not waive a lost test: tests/test_gate.py :: method:TestGate.test_only_last_goes_remote", out)
             self.assertIn("Lost tests among them: 2.", out)
             self.assertIn("Allow-Test-Loss: <qualified.symbol>", out)
+            rc, out, err = _run(root, "--advisory")
+            self.assertEqual(rc, 1, msg=err)
+            self.assertIn("NOT DOWNGRADED (--advisory): 2 lost test(s) remain", out)
+            self.assertNotIn("downgraded to WARN-only", out)
             _commit(root, "approve\n\nAllow-Test-Loss: TestGate.test_only_last_goes_remote, test_module_level\nAllow-Symbol-Loss: make_fake, FakeServer, FakeServer.start, TestGate.helper")
             out_io, err_io = io.StringIO(), io.StringIO()
             with redirect_stdout(out_io), redirect_stderr(err_io):
