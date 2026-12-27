@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`[recurrence]` admits juniper-recurrence 0.10.0: the pin is `juniper-recurrence>=0.9.2,<0.11.0`**, from `<0.10.0`.
+  0.10.0 (PyPI 2026-12-26) ranks environment variables above the experiment YAML's `service:` block for every setting
+  (juniper-recurrence#282), a breaking change for a deployment whose YAML and environment disagree; its census found
+  no tracked config or recorded launch that does. The floor stays at 0.9.2, so an environment on 0.9.2 keeps resolving.
+  The pin reaches PyPI with the next juniper-ml release. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras
+  tables in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.149.
+
 - **The fork-drift gate's worker-pool guards hold in the shared pool alone** (stage 5 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`). juniper-cascor#824 deleted
   cascor's own pool, so `tests/test_service_fork_drift.py` drops its 16 cascor worker-pool sites and the `KNOWN_GAP`
