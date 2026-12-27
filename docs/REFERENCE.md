@@ -177,7 +177,7 @@ pip install juniper-ml[all]       # Everything
 | **juniper-ci-tools**      | Dependency-documentation generator (`juniper-generate-dep-docs`) used by every Juniper repo's CI |
 | **juniper-config-tools**  | Env-prefix migration helpers (stdlib-only)                                                       |
 | **juniper-doc-tools**     | Markdown link validator (`juniper-check-doc-links`) for intra- and cross-repo docs               |
-| **juniper-logging**       | Shared stdlib-only logging foundation (scaffold; not yet on PyPI or in any extra)                |
+| **juniper-logging**       | Shared stdlib-only logging foundation (on PyPI since 0.1.1; in no extra)                         |
 | **juniper-model-core**    | Model-core conformance kit + crossval layer                                                      |
 | **juniper-observability** | Shared Prometheus collector helpers, structured-JSON logging, Starlette middleware               |
 | **juniper-service-core**  | Shared FastAPI service-tier primitives                                                           |
@@ -5087,7 +5087,7 @@ juniper-ml/
 ├── juniper-ci-tools/          # Published sub-package: dependency-docs generator (juniper-generate-dep-docs)
 ├── juniper-config-tools/      # Published sub-package: env-prefix migration helpers (stdlib-only)
 ├── juniper-doc-tools/         # Published sub-package: markdown link validator (juniper-check-doc-links)
-├── juniper-logging/           # Sub-package (scaffold, not yet published): shared stdlib-only logging foundation
+├── juniper-logging/           # Published sub-package: shared stdlib-only logging foundation
 ├── juniper-model-core/        # Published sub-package: model-core conformance kit + crossval layer
 ├── juniper-observability/     # Published sub-package: shared prometheus/middleware/logging helpers
 ├── juniper-service-core/      # Published sub-package: shared FastAPI service-tier primitives
@@ -10825,6 +10825,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.150 | 2026-12-26 | Juniper Project-Tree Backup: `util/juniper-backup.bash` 1.2.0 excludes `tmp` and `.git` from every repo's archive, and the Contract names the whole excluded set. |
 | 0.6.151 | 2026-12-26 | The symbol-loss screen refuses a waiver for a lost test (juniper-ci-tools after 0.10.1; the Overtoad's ruling of 2026-12-26): `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`, and `Allow-Test-Loss` is the only waiver for one. [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels) defines a test, lists what keeps `Allow-Symbol-Loss` (helpers, `WEAKENED` / `DUPLICATED`, a rename with the same body) and narrows the stop to `LOST`; 0.6.148 said `LOST` or `WEAKENED`. |
 | 0.6.152 | 2026-12-27 | The observability lane's own venv: the command `util/build_observability_venv.py` runs installs `juniper-ci-tools>=0.9.0,<0.12.0`, the pin `ci-observability.yml` carries from the juniper-ci-tools 0.11.0 release PR (was `<0.11.0`). |
+| 0.6.153 | 2026-12-27 | juniper-observability 0.5.0 (logging plan, phase 1): `configure_logging` and `JuniperJsonFormatter` on juniper-logging, which it floors `>=0.1.1,<0.2.0`. juniper-logging is published (0.1.1 on PyPI; 0.1.0 reached TestPyPI only), and the package table and repository tree say so. |
 | 0.6.154 | 2026-12-27 | juniper-service-core 0.9.0 (logging plan, phase 1): `workers.AUDIT_LEVEL` is juniper-logging's `AUDIT`, and the package floors `juniper-logging>=0.1.1,<0.2.0`. It gains no juniper-observability dependency. juniper-ml's `[tools]` extra admits it (`juniper-service-core>=0.7.2,<0.10.0`, was `<0.9.0`). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |

@@ -133,7 +133,7 @@ juniper-ml/
 ├── juniper-ci-tools/          # Published sub-package: CI tooling + sequence-safety screens
 ├── juniper-config-tools/      # Published sub-package: env-prefix migration helpers
 ├── juniper-doc-tools/         # Published sub-package: markdown link validator
-├── juniper-logging/           # Sub-package (unpublished scaffold): stdlib logging base
+├── juniper-logging/           # Published sub-package: stdlib logging foundation
 ├── juniper-model-core/        # Published sub-package: model conformance kit
 ├── juniper-observability/     # Published sub-package: prometheus/middleware/logging
 ├── juniper-service-core/      # Published sub-package: shared FastAPI service tier

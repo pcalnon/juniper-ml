@@ -98,7 +98,14 @@ def test_middleware_reexports_are_the_same_objects():
 
 
 def test_version_is_stable_string():
-    """0.4.4 — patch (the Overtoad's ruling of 2026-11-29), no public-symbol change vs
+    """0.5.0 — breaking minor (PR 1.5 of juniper-ml
+    ``notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md``), no public-symbol
+    removal vs ``0.4.4``. ``configure_logging`` sets the root logger up through
+    ``juniper_logging.configure``: an unknown level or format raises ``ValueError``, the mode decides
+    where records go, and the text line is juniper-logging's. ``JuniperJsonFormatter`` builds on
+    juniper-logging's ``JsonFormatter``. Consumers cap ``juniper-observability<0.6.0``.
+
+    0.4.4 — patch (the Overtoad's ruling of 2026-11-29), no public-symbol change vs
     ``0.4.3``. ``configure_sentry`` gains two keyword-only arguments,
     ``profile_session_sample_rate`` and ``profile_lifecycle`` (default ``None``), and passes
     each to ``sentry_sdk.init`` only when it is given, under the same name on sentry-sdk 2.x
@@ -153,7 +160,7 @@ def test_version_is_stable_string():
     ``juniper_observability.testing.reset_prometheus_registry``; 0.1.1
     was the pre-helpers baseline.
     """
-    assert juniper_observability.__version__ == "0.4.4"
+    assert juniper_observability.__version__ == "0.5.0"
 
 
 def test_constants_match_documented_values():
