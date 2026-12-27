@@ -44,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Allow-Test-Loss: <qualified.symbol>`, is the only waiver for one, waives nothing else, and is written only on the
   Overtoad's explicit approval, quoted in the PR body. Helpers and fakes in a test file, `WEAKENED` and `DUPLICATED`
   findings, and a test renamed with the same body keep `Allow-Symbol-Loss`. It takes effect in a repo when its CI
-  installs the next juniper-ci-tools release. `docs/REFERENCE.md` (0.6.150) defines a test and narrows the stop in
+  installs the next juniper-ci-tools release. `docs/REFERENCE.md` (0.6.151) defines a test and narrows the stop in
   the rule below to `LOST`; `juniper-ci-tools/CHANGELOG.md` and `juniper-ci-tools/README.md` describe the trailer.
 
 - **A test is never deleted or replaced under a waiver** (the Overtoad's ruling of 2026-12-26). `docs/REFERENCE.md`
