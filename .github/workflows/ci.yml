@@ -893,6 +893,10 @@ jobs:
           # EXCLUDED_FILES and CURATED entry must name a tracked file and give a reason, CURATED must never
           # assign UNCLASSIFIED, and no file may be both curated and excluded. CI cannot run the census itself.
           python3 -m unittest -v tests/test_p04_log_marker_census_tables.py
+          # tests/test_cascor_log_timestamp_readers.py: logging plan PR 2.4. Every juniper-ml script that reads
+          # cascor's record timestamp must extract the right value from all three shapes: (YYYY-MM-DD HH:MM:SS),
+          # (YYYY-MM-DD HH:MM:SS,mmm) and the ISO 8601 UTC (YYYY-MM-DDTHH:MM:SS.mmmZ) cascor writes from PR 2.5.
+          python3 -m unittest -v tests/test_cascor_log_timestamp_readers.py
           # tests/test_security_scan_workflow.py: structural + hermetic rehearsal for
           # the scheduled security-scan.yml — pins pip-audit --strict --desc on after
           # pip install -e . (distinct from ci.yml's per-PR security job, which

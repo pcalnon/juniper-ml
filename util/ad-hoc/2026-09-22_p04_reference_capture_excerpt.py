@@ -23,7 +23,9 @@ For each source file, in ORIGINAL ORDER, keep the union of:
 
   1. the first 12 lines;
   2. the first 3 lines of every envelope shape present (A_FILE, A_CONSOLE, STD_FILE_S,
-     STD_FILE_MS, plus non-record lines, keyed by their first 16 characters);
+     STD_FILE_MS, their ``_UTC`` forms with the ISO 8601 UTC timestamp cascor writes from logging
+     plan PR 2.5 -- the old shapes are local time without a zone -- plus non-record lines, keyed
+     by their first 16 characters);
   3. for every marker in the inventory, the first line that carries all its fragments in order;
   4. the first multi-line record: a record followed by its continuation lines (a message that
      contains a newline -- a tensor repr -- continues WITHOUT an envelope);
@@ -63,11 +65,15 @@ SOURCES = {
 }
 
 _TS = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}"
+_TS_UTC = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z"  # logging plan PR 2.4: cascor's shape from PR 2.5
 SHAPES = {
     "A_FILE": re.compile(rf"^\+\[[^\]:]+: [^\]:]+:\d+\] \({_TS}\) \[[A-Z]+\] "),
     "A_CONSOLE": re.compile(rf"^\+\[[^\]:]+: \d+\] \({_TS}\) \[[A-Z]+\] "),
     "STD_FILE_S": re.compile(rf"^\[[^\]:]+: [^\]:]+:\d+\] \({_TS}\) \[[A-Z]+\] "),
     "STD_FILE_MS": re.compile(rf"^\[[^\]:]+: [^\]:]+:\d+\] \({_TS},\d{{3}}\) \[[A-Z]+\] "),
+    "A_FILE_UTC": re.compile(rf"^\+\[[^\]:]+: [^\]:]+:\d+\] \({_TS_UTC}\) \[[A-Z]+\] "),
+    "A_CONSOLE_UTC": re.compile(rf"^\+\[[^\]:]+: \d+\] \({_TS_UTC}\) \[[A-Z]+\] "),
+    "STD_FILE_UTC": re.compile(rf"^\[[^\]:]+: [^\]:]+:\d+\] \({_TS_UTC}\) \[[A-Z]+\] "),
 }
 HOME_RE = re.compile(r"/home/[^/\s]+/")
 

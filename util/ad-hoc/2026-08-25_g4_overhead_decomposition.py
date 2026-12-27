@@ -49,8 +49,19 @@ from datetime import datetime
 from pathlib import Path
 
 # Service-tier records interleave a comma-millisecond variant ((… 19:38:02,083)) with the
-# trainer's second-resolution stamps; tolerate both, keep second resolution.
-TS = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?:,\d+)?\)")
+# trainer's second-resolution stamps; tolerate both, keep second resolution. From logging plan
+# PR 2.5 cascor writes ``(2026-09-01T10:35:59.045Z)``, which is UTC where the old shapes are local
+# time without a zone (logging plan PR 2.4 taught this reader it). Group 1 is the date, group 2
+# the time of day to the second, in every shape.
+TS = re.compile(r"\((\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:,\d+|\.\d{3}Z)?\)")
+
+
+def _dt(m: "re.Match[str]") -> datetime:
+    # Naive either way, so a span within one log is right whichever shape it holds; only a log
+    # that mixes the old (local) and new (UTC) shapes is off by the UTC offset.
+    return datetime.strptime(f"{m.group(1)} {m.group(2)}", "%Y-%m-%d %H:%M:%S")
+
+
 MARKS = [
     ("dataset_start", re.compile(r"generate_n_spiral_dataset: Using JuniperData service at|_reload_dataset: Reloading dataset|_reload_dataset: Fetching")),
     ("dataset_ready", re.compile(r"solve_n_spiral_problem: Dataset x_full: Shape:|Reloaded dataset '")),
@@ -89,7 +100,7 @@ def parse_run(run_dir: Path) -> "dict | None":
                 m = TS.search(line)
                 if not m:
                     continue
-                ts = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")
+                ts = _dt(m)
                 first_ts = first_ts or ts
                 last_ts = ts
                 for name, rx in MARKS:

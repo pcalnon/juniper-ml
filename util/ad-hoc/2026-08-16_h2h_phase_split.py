@@ -44,7 +44,17 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-TS = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\)")
+# cascor's record timestamp in all three shapes (logging plan PR 2.4): ``(2026-09-01 05:35:59)``
+# (Path A) and ``(2026-09-01 05:35:56,045)`` (Paths B/C) are LOCAL time without a zone;
+# ``(2026-09-01T10:35:59.045Z)`` (cascor from logging plan PR 2.5) is UTC.
+TS = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:,\d{3})?|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)\)")
+
+
+def _dt(s: str) -> datetime:
+    # Naive either way: the new shape is UTC and the old ones local, so a span within one log is
+    # right whichever shape it holds; only a log that mixes the two shapes is off by the UTC offset.
+    return datetime.fromisoformat(s.removesuffix("Z").replace(",", "."))
+
 
 # ANCHORED ON MESSAGE TEXT, NOT ON `file.py: func:LINE`.
 #
@@ -86,7 +96,7 @@ def events(d: Path):
                     continue
                 t = TS.search(line)
                 if t:
-                    yield kind, datetime.strptime(t.group(1), "%Y-%m-%d %H:%M:%S")
+                    yield kind, _dt(t.group(1))
 
 
 def analyse(d: Path) -> dict | None:
