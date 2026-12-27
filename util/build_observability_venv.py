@@ -51,7 +51,7 @@ PACKAGE_DIR = "juniper-observability"
 # The CI job's installs (.github/workflows/ci-observability.yml, test job); tests/test_build_observability_venv.py
 # fails when the workflow stops carrying either string.
 PIP_SPEC = "pip>=26.1.1"
-CI_TOOLS_SPEC = "juniper-ci-tools>=0.9.0,<0.11.0"
+CI_TOOLS_SPEC = "juniper-ci-tools>=0.9.0,<0.12.0"
 SENTRY_CHECK = "import sentry_sdk, sys; print('sentry-sdk', sentry_sdk.VERSION); sys.exit(sentry_sdk.VERSION.split('.')[0] != '3')"
 
 
