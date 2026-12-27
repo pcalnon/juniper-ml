@@ -101,3 +101,12 @@ Answer, verbatim: "i concur. option A"
 Candidate: A (Print path A's), the recommended one.
 Recording time (orchestrator, date -u; the thread gives no answer time): 2026-12-26T14:12:44Z
 Record of the ruled text: tmp/reeval/l5/q17_check/candidate_fixes_Q17_checked_A_draft.json and candidate_fixes_Q17_checked_A_values_spec.json; their <RULINGS-TIME> takes the recording time above.
+
+################ ANSWERS_L5V_dialog11.txt
+L5V-Q18 (dialog 11), session 14, Amp thread T-01a29fb2-c472-7022-9168-b34ce20f2686.
+Question as asked: tmp/reeval/l5/q18_check/QUESTIONS_L5V_Q18_checked.txt (sha256 8da39e2efd9f3be599a7100a97ab5a0669815f27013bd896f96bdd43e517283a); form shown: tmp/reeval/l5/q18_check/DIALOG_FORM_Q18_checked.txt (sha256 514ad352249c8172b808c43dce18f2642ec3b7c5ff9cede4a617102fb06c7b99), options in candidate order A, B, C, D (option 1 = candidate A, recommended).
+Asked as a thread message (not the dialog tool), listing the four options as in DIALOG_FORM_Q18_checked.txt.
+Answer, verbatim: "let's go with option 1"
+Candidate: A (The main way for all), the recommended one.
+Recording time (orchestrator, date -u; the thread gives no answer time): 2026-12-27T01:13:23Z
+Record of the ruled text: tmp/reeval/l5/q18_check/candidate_fixes_Q18_checked_A_draft.json and candidate_fixes_Q18_checked_A_values_spec.json; their <RULINGS-TIME> takes the recording time above.
