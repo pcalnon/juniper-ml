@@ -287,10 +287,14 @@ run, t_sig, t_dead, hung, exit_line, orphans, app_dir, peer_at_end, trigger = sy
 
 # Engine-log signature (added 2026-08-26): which shutdown path actually ran. Parent lines carry
 # "(YYYY-mm-dd HH:MM:SS,mmm)", worker lines are "+"-prefixed and carry no milliseconds; worker
-# lines stamped AFTER the parent's last line are orphaned workers still running.
-TS = re.compile(r"\((\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)(?:,(\d{3}))?\)")
+# lines stamped AFTER the parent's last line are orphaned workers still running. From logging
+# plan PR 2.5 cascor writes "(YYYY-mm-ddTHH:MM:SS.mmmZ)" on both, which is UTC where the old
+# shapes are local time without a zone (logging plan PR 2.4 taught this reader it). parse_ts
+# returns epoch seconds: the Z reads as UTC, the old shapes in this host's zone, so only a log
+# that mixes the shapes, read in another zone than the one that wrote it, gives wrong gaps.
+TS = re.compile(r"\((\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:,\d{3})?|\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\)")
 def parse_ts(m):
-    return datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S").timestamp() + (int(m.group(2)) / 1000.0 if m.group(2) else 0.0)
+    return datetime.fromisoformat(m.group(1).replace(",", ".")).timestamp()
 sig = {"did_not_unwind_warnings": 0, "stop_requested_lines": 0, "training_ended_lines": 0, "lifecycle_shutdown_line": None, "rounds_started": 0, "last_parent_line_ts": None, "last_worker_line_ts": None, "worker_lines_after_parent_last_s": None}
 last_parent = last_worker = None
 def rot_key(p):
