@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (host yamaguchi; the plan lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-16
-- **Version**: 0.22.0 (2026-12-27)
-- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5 is built and has its data (§9.5 to §9.7). Round 1's 46 shadow attempts left no (model, category) pair at the certification bar, and the Overtoad ruled no-go on all four. Round 2 re-cut the categories by edit shape: in 84 attempts, both models clear the bar for dict-entry edits (qwen2.5-coder:7b 9 of 10, qwen3:8b 10 of 10) and no other shape does. On 2026-12-23 the Overtoad ruled go for dict-entry on qwen2.5-coder:7b and no-go on every other pair, which met O5's done-when. O6 is built and met its done-when on 2026-12-24 (§9.8): the certification is in `conf/orchestrator/tiers.yaml`, automatic de-certification is active, and the first three live dict-entry attempts (row 22's tasks 1 to 3) passed every gate and the lead's review, and are landed and verified. O7 is assessed (§9.9): none of §7.6's original criteria is met, and the move waits for the looser SEARCH match and the Overtoad's word on the new repository. The looser SEARCH match shipped and shadow round 3 ran (§9.10): qwen2.5-coder:7b's line edits reached 9 of 12 approved, one short of the bar. A fourth round, after a REPLACE line-number fix, gave 6 of 10 (§9.11), and the Overtoad ruled no-go on line edits, with the tasks tightened before any new round (§9.12). On the tightened tasks, qwen2.5-coder:7b reached 9 of 11 approved, every one on its first round, which clears the bar, and on 2026-12-25 the Overtoad certified line edits on qwen2.5-coder:7b for tasks that name their line (§9.13). O7's first step is built (§9.14): each arc names the repository it works on, and the Overtoad named the new repository `juniper-orchestrator`, with the decompositions staying in juniper-ml. O7's second step moved the code there on 2026-12-26 (§9.15): the services run from juniper-orchestrator, and juniper-ml keeps the plan, the decompositions and the persona. The first live line edits ran on 2026-12-26 (§9.16): five of seven passed every gate and the lead's review and are landed and verified, two failed and are escalated, and the certification holds at 5 of its last 7. O8's design is proposed (§9.17) and waits for the Overtoad's ruling.
+- **Version**: 0.21.0 (2026-12-26)
+- **Status**: O0 is approved: the Overtoad answered §11 on 2026-12-18 and 2026-12-19 (§11.1), and §11.3 records how each answer applies. O1, O2 and O3 are built and merged (§9.1 to §9.3). O3's first real cloud launch ran on 2026-12-19: a dispatched Opus session wrote row 1's task 8 (§9.3, "The first real launch"), and on 2026-12-20 a follow-up reached a real session, which met O3's done-when. O4 is built and met its done-when on 2026-12-22: 48 hours of the worker under the watchdog, 584 passes with no alert, no stuck lease and no orphaned sandbox (§9.4). O5 is built and has its data (§9.5 to §9.7). Round 1's 46 shadow attempts left no (model, category) pair at the certification bar, and the Overtoad ruled no-go on all four. Round 2 re-cut the categories by edit shape: in 84 attempts, both models clear the bar for dict-entry edits (qwen2.5-coder:7b 9 of 10, qwen3:8b 10 of 10) and no other shape does. On 2026-12-23 the Overtoad ruled go for dict-entry on qwen2.5-coder:7b and no-go on every other pair, which met O5's done-when. O6 is built and met its done-when on 2026-12-24 (§9.8): the certification is in `conf/orchestrator/tiers.yaml`, automatic de-certification is active, and the first three live dict-entry attempts (row 22's tasks 1 to 3) passed every gate and the lead's review, and are landed and verified. O7 is assessed (§9.9): none of §7.6's original criteria is met, and the move waits for the looser SEARCH match and the Overtoad's word on the new repository. The looser SEARCH match shipped and shadow round 3 ran (§9.10): qwen2.5-coder:7b's line edits reached 9 of 12 approved, one short of the bar. A fourth round, after a REPLACE line-number fix, gave 6 of 10 (§9.11), and the Overtoad ruled no-go on line edits, with the tasks tightened before any new round (§9.12). On the tightened tasks, qwen2.5-coder:7b reached 9 of 11 approved, every one on its first round, which clears the bar, and on 2026-12-25 the Overtoad certified line edits on qwen2.5-coder:7b for tasks that name their line (§9.13). O7's first step is built (§9.14): each arc names the repository it works on, and the Overtoad named the new repository `juniper-orchestrator`, with the decompositions staying in juniper-ml. O7's second step moved the code there on 2026-12-26 (§9.15): the services run from juniper-orchestrator, and juniper-ml keeps the plan, the decompositions and the persona. The first live line edits ran on 2026-12-26 (§9.16): five of seven passed every gate and the lead's review and are landed and verified, two failed and are escalated, and the certification holds at 5 of its last 7.
 - **Builds on**: `notes/JUNIPER_2026-12-15_JUNIPER-ECOSYSTEM_OLLAMA-LOCAL-LLM-INSTALL-AND-INTEGRATION-PLAN.md` ("the Ollama plan"): its benchmark (§5.6), routes and triage (§6), and the orchestrator sketch (§7) that this document replaces.
 
 The orchestrator is a deterministic control plane in code, plus an agent that operates it. The control plane holds every work arc's state in a database, triages each task on five scored dimensions, and hands work to the cheapest model tier that can do it safely: a local Ollama model, Opus at a chosen effort, or Fable for the hardest work. An agent persona reads and drives it, but no decision that matters lives only in a model's context.
@@ -664,73 +664,6 @@ O7's done-when is met once this pull request merges: the code, config, tests and
 The cause is not established. The worker process holds two connections, its own and the lease keeper's, and Python's `sqlite3` gives each a 5-second busy timeout. The keeper's renewal was due at 23:43:38, the job's failure was logged at 23:44:01, no other process was found holding the database, and this session's `git fetch` and `git worktree add` on juniper-ml ran on the same filesystem in that minute. One explanation is that the keeper's commit stalled behind that I/O and held the write lock for more than 5 seconds. `util/ad-hoc/2026-12-26_orch_sqlite_commit_stall_probe.py` did not reproduce it: with a juniper-ml tree cloned and checked out twice beside a scratch database, the slowest of 124 commits took 0.84 s. Whatever the cause, two things in juniper-orchestrator would have kept the verdict: a longer busy timeout on `db.connect`, and a `finally` block whose escalation and cleanup do not depend on the verdict write succeeding. Neither is built.
 
 **Next.** The certification's margin is thin: a third failure in any of the next four live attempts de-certifies line edits. No other open task names its line, so more live line edits have to be written (tasks 6, 10 and 11 once row 22's lead answers decision 12). On 2026-12-26 the Overtoad ruled that O8 starts once these live line edits are complete.
-
-### 9.17 O8 design: local role agents, proposed (2026-12-27)
-
-**Proposed, not ruled.** Each role reads a bundle the orchestrator builds in code and returns typed findings; a cloud agent reads the same bundle; the lead adjudicates where the two differ; and a role is certified per model like a task category. This section is the design the Overtoad rules on before any of O8 is built. Its questions are at the end.
-
-O5 to O7 certified local models for edits: a task names a change and the model writes a diff the gates can judge. A role is different. It reads and judges, and what it returns is a list of findings, which no pre-commit hook or `grep -q` check can grade on its own. So each role needs three things a task category did not: a defined input, a findings schema with checks that catch invented evidence, and a comparison against a reference reviewer.
-
-#### What each role takes in and returns
-
-Every role reads a **bundle**: text the orchestrator assembles in code from git and the files in scope, inside the context pack's budget (12,000 tokens, §5.2). During O8 no role runs a tool loop or reaches the web. A 7B or 20B model in a loop of tool calls is a new failure surface, and the bundle makes the local and the cloud reviewer see exactly the same evidence, which a fair comparison needs.
-
-| Role | Bundle | Returns, per finding | Evidence check (the role's gate) |
-|------|--------|----------------------|----------------------------------|
-| adversarial checker | a task's description and checks, and one attempt's diff | `approve` or `rework`; for each rework reason, the instruction it breaks and the diff line that breaks it | each quoted instruction appears verbatim in the task text, and each quoted line in the diff |
-| content verifier | one or more claims, each with its citation (`file:line`, a SHA, a PR), and the cited source's text at the revision the claim names | `supported`, `contradicted` or `unverifiable`, with the source text that decides it | each quote appears verbatim in the bundled source |
-| link checker | a Markdown file's links that `juniper-check-doc-links` resolves, each with its anchor sentence and the target's text | whether the target says what the anchor sentence claims it says | as the content verifier's |
-| researcher | a question and a corpus the lead names (files, past notes, fetched pages) | an answer, each sentence citing a corpus passage | each citation resolves to a passage in the corpus |
-| component builder | (see below) | | |
-
-**The component builder is not a new role.** It writes code, which is what a task category already is: dict-entry and line-edit (§9.7, §9.13) are component building at the smallest size, with the gates of §6.1. The proposal is to grow it by adding categories (a docstring, a unit test, a small function) under the existing certification, not by a separate pipeline.
-
-**The link checker is the content verifier on a link.** `juniper-check-doc-links` already decides whether a link resolves; the model's only job is whether the target supports the sentence that cites it, which is the content verifier's judgement on a different bundle. The proposal is one role with two bundle builders, certified once. If the Overtoad wants them separate, they share everything but the builder.
-
-Every finding carries a severity: `blocking` (the work must not land as it is) or `note`. The schema is pinned JSON, as `prompt-validator`'s verdict is; a reply that does not parse, or a finding whose evidence check fails, fails the run, and the model gets the parse error or the unmatched quote back for one more round (§9.5's self-checking).
-
-#### What "shadow beside a cloud agent" compares
-
-The cloud side runs the matching persona (`auditor` for the content verifier and the researcher, `prompt-validator`'s adversarial stance for the checker) on Opus, on the same bundle, with the same schema. The orchestrator then matches the two lists of findings by key: the attempt for the checker, the claim for the content verifier, the link for the link checker, each answer sentence's citation for the researcher.
-
-- Where both agree, nothing more is needed.
-- Where they disagree, or one raised a finding the other did not, the lead rules which is right. The cloud agent is not taken as truth: its errors are recorded too, so the comparison also measures how often a local role would have caught what the cloud missed.
-- Each run records the local model's true and false findings against the lead's ruling, its missed blocking findings, and both sides' token counts and wall time.
-
-**The adversarial checker's first round needs no new cloud session.** Six rounds of lead verdicts are on record under `reports/orchestrator-*/lead-verdicts.tsv`: 107 approve and 10 rework, each with its reason, and 85 attempts that failed a gate before review. Replaying the reviewed attempts' diffs through the local checker compares it with a cloud reviewer that already ran. The set is skewed (10 reworks in 117), so the round has to include every rework and enough approvals to make 10 runs that are not all easy.
-
-#### What a role's certification bar is
-
-The bar mirrors §6.3's, with "approved" defined on findings instead of diffs:
-
-- **10 shadow runs** per (model, role), each run one bundle.
-- A run **passes its gate** when the reply parses against the schema and every evidence check holds. At least 8 of 10 must.
-- A run is **approved** when, after the lead's rulings, the local role missed no blocking finding and raised at most one false finding. At least 8 of 10 must be.
-- For the adversarial checker, **an `approve` of a diff the lead reworked fails the run** whatever else it found. Letting a bad diff through costs a bad landing; a false `rework` costs one more lead review.
-- Live certification is lost as for categories: 3 failures in the last 10 live runs.
-
-The first round of each role runs as a probe across the three models of `gates.yaml` (`qwen2.5-coder:7b`, `qwen3:8b`, `gpt-oss:20b`). A role writes little and reads much, so the 20B model's slower generation costs less here than it did for edits, and it may be the one that clears the bar.
-
-#### Order, and what live use would mean
-
-1. **The adversarial checker**, first: its corpus exists, it costs no cloud tokens to start, and it answers §9.16's finding that a failed check tells the model only "exit 1". A certified checker's reasons could become the second round's feedback.
-2. **The content verifier** (with links): decision 12's stale `logger.py` lines and the roadmap's citations are ready claims with known answers.
-3. **The researcher**, last: it needs a corpus for each question and the hardest judgement.
-
-O8's done-when is shadow only. What a certified role then does live is a later ruling; the natural first use is advisory: the checker runs before the lead's review and its blocking findings go back to the model, so the lead reviews fewer diffs that break an instruction.
-
-#### Built where
-
-In juniper-orchestrator: a `role` attempt kind beside `shadow`, `live`, `probe`, `cloud` and `verify`; `conf/orchestrator/roles.yaml` naming each role's bundle builder, schema and evidence checks; a role task whose category is `role:<name>`; and the lead's rulings as rows the status view can tally, as `lead-verdicts.tsv` is by hand today. A role attempt edits nothing, so it needs no sandbox, but it runs under the same environment without credentials.
-
-#### Questions for the Overtoad
-
-1. **Bundles, no tools.** During O8 each role reads a bundle built in code, with no tool loop and no web access. Accept?
-2. **The component builder** grows as task categories, not as a separate role. Accept?
-3. **The link checker** is the content verifier with a second bundle builder, certified once. Accept, or keep them separate?
-4. **The bar**: 10 runs, 8 passing the evidence checks, 8 approved (no missed blocking finding, at most one false finding), and for the checker no `approve` of a reworked diff. Accept, or set others?
-5. **The checker's first round** replays the recorded lead verdicts as its cloud side; later rounds and the other roles dispatch Opus with the matching persona, inside the one-session cap. Accept?
-6. **The order**: checker, content verifier (with links), researcher. Accept?
 
 ## 10. Risks
 
