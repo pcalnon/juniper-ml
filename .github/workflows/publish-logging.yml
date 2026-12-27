@@ -382,8 +382,13 @@ jobs:
             echo "TestPyPI index lag — retrying in 10s (attempt ${attempt}/5)"
             sleep 10
           done
-          python -m juniper_logging --version
-          python -c "import juniper_logging; print('TestPyPI install OK', juniper_logging.__version__)"
+          # --no-deps leaves the runtime dependency (juniper-config-tools) absent, so importing the package fails here
+          # (juniper_logging.__init__ -> configure -> resolve -> juniper_config_tools); 0.1.0's install check failed
+          # exactly so. Read the installed version from dist-info METADATA instead (imports no package code); the full
+          # import exercise runs in the package's CI tests, against the built wheel.
+          # Metadata alone passes a wheel that lacks the package, so find_spec must also locate it, which runs none of
+          # its code. SystemExit fails the step: PYTHONOPTIMIZE would strip an assert statement.
+          python -c "import importlib.metadata as m, importlib.util as u; spec = u.find_spec('juniper_logging'); origin = spec.origin if spec else None; print('TestPyPI install', m.version('juniper-logging'), 'package at', origin); raise SystemExit(0 if origin else 'the installed wheel holds no juniper_logging package')"
 
   publish-pypi:
     name: Publish to PyPI

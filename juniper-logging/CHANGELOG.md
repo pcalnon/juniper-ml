@@ -9,7 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
+The first release on PyPI. The package's code is 0.1.0's; only its publish workflow changed.
+
+### Fixed
+
+- `publish-logging.yml`'s TestPyPI install check imported the package after a `--no-deps` install, so the import of
+  its one dependency, juniper-config-tools, failed and 0.1.0 never reached PyPI (TestPyPI holds it). The check now
+  reads the installed version from metadata and finds the package with `importlib.util.find_spec`, as ci-tools' and
+  observability's do.
+
 ## [0.1.0] - 2026-12-26
+
+0.1.0 is on TestPyPI only: its install check failed (see 0.1.1), so it never reached PyPI.
 
 ### Added
 

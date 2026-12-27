@@ -99,9 +99,9 @@ MODEL_CORE = "publish-model-core.yml"
 INSTALL_STEPS = dict.fromkeys(SUB_PACKAGES, "Verify install from TestPyPI") | {META: "Verify TestPyPI install", MODEL_CORE: "Verify install from TestPyPI (no-deps, version-only import)"}
 #: workflow -> the one file its install job checks out, sparsely: the file its version is read from.
 SPARSE_PATHS = {name: f"{PUBLISHERS[name][0]}/pyproject.toml" for name in SUB_PACKAGES} | {META: "pyproject.toml", MODEL_CORE: "juniper-model-core/juniper_model_core/_version.py"}
-#: The two install checks that read the package's metadata alone, which a wheel without the package also passes, so each
+#: The three install checks that read the package's metadata alone, which a wheel without the package also passes, so each
 #: also finds the package (R4-5 of the sweep's review): workflow -> the import name.
-FIND_SPEC = {"publish-ci-tools.yml": "juniper_ci_tools", "publish-observability.yml": "juniper_observability"}
+FIND_SPEC = {"publish-ci-tools.yml": "juniper_ci_tools", "publish-logging.yml": "juniper_logging", "publish-observability.yml": "juniper_observability"}
 REPUBLISH = "republish"
 REPUBLISH_NAME = "Republish the tested files (dispatch only)"
 REPUBLISH_IF = "github.event_name == 'workflow_dispatch' && inputs.republish_from_testpypi"
@@ -323,7 +323,7 @@ INSTALL_COMMANDS = {
     ],
     "publish-ci-tools.yml": _sub_install("juniper-ci-tools", [_package_check("juniper-ci-tools", "juniper_ci_tools")]),
     "publish-config-tools.yml": _sub_install("juniper-config-tools", ["python -m juniper_config_tools --version", """python -c "import juniper_config_tools; print('TestPyPI install OK', juniper_config_tools.__version__)\""""]),
-    "publish-logging.yml": _sub_install("juniper-logging", ["python -m juniper_logging --version", """python -c "import juniper_logging; print('TestPyPI install OK', juniper_logging.__version__)\""""]),
+    "publish-logging.yml": _sub_install("juniper-logging", [_package_check("juniper-logging", "juniper_logging")]),
     "publish-doc-tools.yml": _sub_install("juniper-doc-tools", ["juniper-check-doc-links --version", "python -m juniper_doc_tools --version", """python -c "import juniper_doc_tools; print('TestPyPI install OK', juniper_doc_tools.__version__)\""""]),
     MODEL_CORE: _sub_install(
         "juniper-model-core",
