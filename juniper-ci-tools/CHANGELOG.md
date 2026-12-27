@@ -24,8 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else from `tests/`, and the package had no `MANIFEST.in`. 0.11.0's sdist therefore shipped 23 test modules without
   `tests/conftest.py` (their fixtures), `tests/_fs_fence.py` (imported by three of them) and `tests/__init__.py`, so
   the suite could not run from it. `MANIFEST.in` now includes every Python file under `tests/`, and the package's CI
-  build job fails when the sdist lacks a tracked file under `tests/`. The wheel is unchanged: it holds
-  `juniper_ci_tools` only, and no code in it differs from 0.11.0's.
+  build job fails when the sdist lacks a tracked file under `tests/`. The wheel's file list is unchanged: it holds
+  `juniper_ci_tools` only.
 
 ## [0.11.0] - 2026-12-27
 
