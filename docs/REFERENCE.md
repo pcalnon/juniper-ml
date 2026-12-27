@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.151
+**Version:** 0.6.152
 **Status:** Active
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -3801,7 +3801,7 @@ It runs, from the primary checkout:
 ```bash
 /usr/bin/python3.14 -m venv tmp/pyvenv/observability-py3.14
 tmp/pyvenv/observability-py3.14/bin/python -m pip install --upgrade "pip>=26.1.1"
-(cd juniper-observability && ../tmp/pyvenv/observability-py3.14/bin/python -m pip install -e ".[test]" "juniper-ci-tools>=0.9.0,<0.11.0")
+(cd juniper-observability && ../tmp/pyvenv/observability-py3.14/bin/python -m pip install -e ".[test]" "juniper-ci-tools>=0.9.0,<0.12.0")
 ```
 
 The editable install points at the primary's `juniper-observability/`, but the lane puts the checkout under test first on `PYTHONPATH`, and the preflight refuses the lane if the package would import from anywhere else. Rebuild it when `juniper-observability`'s `test` extra changes.
@@ -10824,6 +10824,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.149 | 2026-12-26 | The `recurrence` extras row and the [Ecosystem Compatibility](#ecosystem-compatibility) clause: the `juniper-recurrence` pin is `>=0.9.2,<0.11.0` on `main`, widened for juniper-recurrence 0.10.0; 0.12.0 published `<0.10.0`. |
 | 0.6.150 | 2026-12-26 | Juniper Project-Tree Backup: `util/juniper-backup.bash` 1.2.0 excludes `tmp` and `.git` from every repo's archive, and the Contract names the whole excluded set. |
 | 0.6.151 | 2026-12-26 | The symbol-loss screen refuses a waiver for a lost test (juniper-ci-tools after 0.10.1; the Overtoad's ruling of 2026-12-26): `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`, and `Allow-Test-Loss` is the only waiver for one. [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels) defines a test, lists what keeps `Allow-Symbol-Loss` (helpers, `WEAKENED` / `DUPLICATED`, a rename with the same body) and narrows the stop to `LOST`; 0.6.148 said `LOST` or `WEAKENED`. |
+| 0.6.152 | 2026-12-27 | The observability lane's own venv: the command `util/build_observability_venv.py` runs installs `juniper-ci-tools>=0.9.0,<0.12.0`, the pin `ci-observability.yml` carries from the juniper-ci-tools 0.11.0 release PR (was `<0.11.0`). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11409,6 +11410,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-26
-**Version:** 0.6.151
+**Last Updated:** 2026-12-27
+**Version:** 0.6.152
 **Maintainer:** Paul Calnon
