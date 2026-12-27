@@ -1,0 +1,190 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q18 as DRAFTED by lane L5Q18D and CHECKED by lane L5Q18C (session 14, 2026-12-27, UTC), on the remainder of lane
+L5F8F's new point NPR8F-1 that lane L5R8FC's settlement left "(proposed)" (tmp/reeval/l5/rev8f_check/findings.txt,
+Item 3 and L5R8FC-1). Brief: tmp/reeval/briefs/L5_Q18_DRAFT.md. Checked by lane L5Q18C (brief
+tmp/reeval/briefs/L5_Q18_CHECK.md; findings L5Q18C-1 to L5Q18C-9 in tmp/reeval/l5/q18_check/findings.txt): ready to ask.
+The dialog form: DIALOG_FORM_Q18_checked.txt beside this file. Plain text.
+Every number below is a tolerance, a count of values VALUES_SPEC defines, or an exit code: no value of record and no
+real-run value was read, printed or written.
+
+The draft these texts belong to: rev8 as landed, tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev8.md
+(sha256 f7a2b491d00af709218eedf461f319920060fbc71c9f1646c63bd41aeda2d60f) and tmp/reeval/s14/VALUES_SPEC_v0_3_rev8.txt
+(bc645e29d021cfdc2a13f30045b9798aafd7e7566bd9e36504eb04a05bf5df1a), both verified. Apply with
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict: tmp/reeval/l5/q18_check/candidate_fixes_Q18_checked_<X>_draft.json
+and candidate_fixes_Q18_checked_<X>_values_spec.json, X in A to D. Proved on rev8 as landed: tmp/reeval/l5/q18_check/
+prove_q18_check.out (prove_q18_check.bash; results under proved/): every applier run exit 0, SUMMARY APPLIED=1 SKIPPED=0
+NOT-FOUND=0 MULTIPLE=0 OVERLAP=0; lane L5R8C's check_ruled_spans.py, run read-only, 0 drops and 0 span hits on each.
+Each text is inserted after lane L5R8FC's settlement sentence (draft L5-1.11, ending "`tmp/reeval/l5/rev8f_check/
+findings.txt`, no value)."; VALUES_SPEC G2, ending "tmp/reeval/l5/rev8f_check/findings.txt, no value)."), which stays as
+printed, as does every earlier ruled text (L5V-Q15, Q16 and Q17's texts in L5-1.11 and G2 among them). The draft texts
+carry <RULINGS-TIME>, to be replaced by the recording time; the VALUES_SPEC texts take G2's short "(ruled: L5V-Q18 X,
+post hoc)" form, as Q17's did, and carry no time: the recording time goes into VALUES_SPEC's header, in its rulings
+paragraph, as for every earlier ruling (L5Q18C-7).
+
+What binds: v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, 837bb5de..., verified), the plan
+v0.11 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) where v1.5 does not depart from
+it, and the rulings in reports/2026-12-03_lmu-skill-reevaluation/validation/ (l5-prereg-rulings/, l5-open-points-rulings/,
+l5-values-rulings/), with L5V-Q15 to Q17 recorded in tmp/reeval/s14/ANSWERS_L5V_dialog8.txt to ANSWERS_L5V_dialog10.txt.
+Cite as "L5V-Q18 of <RULINGS-TIME>".
+
+POST HOC (PR-0.5, as rulings L5V-Q15 to L5V-Q17 were labeled). Drafted AFTER the values run of session 14 on real inputs
+(tmp/reeval/l5/values_run/, which ended with exit 3 by ruling L5V-Q17's question) and DURING its rerun
+(tmp/reeval/l5/values_run2/, in progress). Read before it: what ruling L5V-Q17's question
+(tmp/reeval/l5/q17_check/QUESTIONS_L5V_Q17_checked.txt) lists as read (booleans and counts of the real run, no value);
+the values code's text (tmp/reeval/l5/values_code_rev6b/code/, its SHA256SUMS checked: l5v_driver.py Runner.dup and every
+stage that writes V1 to V13, _compare_nf, _share_for_pes; l5v_common.py compare; l5v_fit_garch.py f1_a and f1_b;
+l5v_fit_synthetic.py), DESIGN.md and TOLERANCES.json (compare modes, scales, blocking flags, revisions), which say which
+path's result the code writes, not any result. No file under values_run/out/ or values_run2/out/ was opened (the
+read-only span check lists file names under tmp/reeval/ and opens only candidate_fixes*, ruled_* and settled_* files).
+Every candidate's text says that what ruling L5V-Q17's question lists as read, and the code's text, were read (L5Q18C-1). No verdict that reads these values exists yet: every floor F and
+margin m_u they meet is computed by L5's own runs after the push (VALUES_SPEC "NOT THE VALUES LANE'S").
+
+=====================================================================================================================
+L5V-Q18. Which implementation's result is printed for the duplicated values the documents leave "(proposed)"
+=====================================================================================================================
+Question: every value is computed by two implementations and compared (draft L5-1.11; VALUES_SPEC G2), and where the
+comparison passes the values code writes path A's result and records path B's in values.json's duplicates. For m_h,
+PES_h,k and NF_h the documents name path A's implementation; for q and m_U3 ruling L5V-Q17 chose it. For SESOI_U2,h
+(V1), p_h (V3), SESOI_U1,h per cell (V4) and at p_h = 1/2 (V5), SESOI_U5,h (V6), the idiosyncratic share (V7), C3-16's
+second reading (V9), the literature's expected outcomes for tier 3 (V12) and T1.2's value levels (V13), no document
+names one, and landed rev8 records path A's with "for the rest this is proposed" (L5-1.11; G2; L5-12.5 lists the
+settlement as "path A's"). Which is
+printed for these: path A's for all (A); path B's for all (B); a primary named per value from each Duplicate line's
+wording (C); or path A's, with every outcome-deciding comparison of these values made at both and a difference reported
+as a tie (D)?
+
+Is it settled by the documents? No, though they bound it (lane L5R8FC's Item 3, re-read here):
+- Draft L5-1.11, VALUES_SPEC G2 and the plan's Part 4.4 say each value is computed twice and compared, not which result
+  is printed. OUTPUT names a "duplicates" key and no printed path. TOLERANCES.json says the driver "refuses to write a
+  value whose paths disagree", not which it writes.
+- The Duplicate lines order the implementations only for V2 ("the harness's fold builder ... against an independent
+  numpy re-implementation"), V8 ("path 1 ... path 2"), V10 ("floor_m2 ... against an independent maximization") and
+  V11 ("HAR by statsmodels and by numpy"; ruled by L5V-Q17). V1's says "float64 and exact rational (or
+  extended-precision) arithmetic" (a conjunction, no order or reference); V3 to V7, V9 and V13 say "two
+  implementations", V12 "two independent extractions".
+- Rulings L5V-Q15 to Q17's ruled texts reach V10 and V11 only; lane L5Q17C's L5Q17C-3 declined a G2-wide sentence as
+  outside L5V-Q17. NPR7-1's settlement (lane L5R7C's L5R7C-1, tmp/reeval/l5/rev7_check/findings.txt) reaches NF_h's
+  point only, because NF_h's value is defined by floor_m2 (L5-2.4 (a)); no like definition exists for the rest.
+- The code writes path A's, but the code is not a document of record for a rule (COMMON_RULES_S12.md: settle from the
+  draft, v1.5, the plan or a ruling).
+- The draft's introduction defines "(Proposed)" as "a design parameter this draft fixes from a documented anchor ...
+  none is a choice among documented alternatives". Here the two alternatives are documented in each Duplicate line, so
+  the label fits the remainder only loosely; that is why the Overtoad asked for a ruling before v0.4 prints the values.
+- Sub-point inside V10 (not in lane L5R8FC's list, recorded for completeness): the documents name floor_m2's nu as
+  NF_h's estimate, not which digamma implementation and table reader compute F_1 and F_h at it. The code computes the
+  printed F with path A's (l5v_fit_garch.py f1_a, scipy.special.digamma); mpmath (f1_b) is path B's, at path B's own
+  nu. At one nu the two are compared only by the synthetic tests (TOLERANCES V10_F1_from_nu and V10_table_from_nu,
+  abs 1e-12; l5v_fit_synthetic.py), not in a real run, where F is compared at each path's own nu (V10_F, rel 1e-3,
+  blocking). Every candidate below keeps path A's arithmetic at floor_m2's nu, the reading lane L5R8FC took for NF_h's
+  point; a path-B F at floor_m2's nu is a value no comparison of record judges.
+
+Per value (tolerances from tmp/reeval/l5/values_code_rev6b/TOLERANCES.json: "rel" is |a - b| <= rel * max(|a|, |b|),
+"abs" |a - b| <= abs, either passing where both are given; every entry here is blocking, the default; counts from
+VALUES_SPEC; the verdicts from draft L5-2.5 and VALUES_SPEC):
+
+ Value | path A | path B | tolerance (key: mode, scale) | blocking | read by
+ V1 SESOI_U2,h, 8 | float64 formula | exact rational (Fraction) rounded once | V1: rel 1e-12 | yes | E4's presence for U2 (F against SESOI_U2,h, PR-2.4); U2's share verdicts through m_u and e_u at the injected level (PR-3.3); E7's margin at SESOI_U2,h (L5-9.5); U5 through V6 (PR-1.3); T1.2's levels (V13); S's PES-against-SESOI statement (decides nothing, L5-2.5 (c))
+ V3 p_h, 612 + 924 units | cumulative sums, vectorized sign test | explicit loops, pair by pair | V3: exact (and the change counts equal) | yes | no verdict directly; V4, so V6 and V13
+ V4 SESOI_U1,h per cell, one per V3 unit | float64, at the printed p_h and m_h | exact rational of the same inputs, rounded once | V4: rel 1e-12 | yes | E4's presence for U1 (PR-2.4); U1's share verdicts at the injected level (PR-3.3); V6; V13; S's statement
+ V5 SESOI_U1,h at p_h = 1/2, 76 + 16 | float64 | exact rational, rounded once | V5: rel 1e-12 | yes | E4's presence where no structure applies (PR-2.4); E5's presence on the pooled design (PR-5.4); V6 for E4's values
+ V6 SESOI_U5,h | min on floats of the printed V4 (or V5) and V1 | min on rationals of path B's own exact V4 (or V5) and V1 (L5Q18C-4) | V6: rel 1e-12 | yes | U5's measurability (F against SESOI_U5,h: PR-1.3; L5-2.5 (b))
+ V7 the idiosyncratic share, 1 | numpy matrix route | pairwise loops, math.fsum | V7: rel 1e-12 (VALUES_SPEC's V7 line states none) | yes | no verdict; V8's multiplied values and V9 (both PES paths read the printed share)
+ V9 C3-16's second reading, at most 16 cells | the recorded mapped values, median, times the printed share | each mapped R2 recomputed, exact rational product, own median | V9: rel 1e-12 or abs 1e-15 | yes | decides nothing (reported beside PES: L5-2.5 (c)); T1.2's levels where positive (PR-2.2, V13)
+ V12 expected outcomes, 48 lists | one pass over the catalog by the table's ids | an index keyed by effect id | V12: exact | yes | no verdict (printed beside T3.1 and T3.3: L5-2.7)
+ V13 value levels, one list per V4 unit | Python sets on floats, sorted | sorted merge | V13: exact membership, members rel 1e-12; dropped-equal-to-base exact | yes | which levels T1.2 runs ("a value level equal to a base level is run once": L5-4.3); both paths read the same printed inputs
+ For context, not asked: V2 m_h (path A named: harness first; V2 rel 1e-12, blocks exact), V8 PES_h,k (path 1 named;
+ V8 rel 1e-12 or abs 1e-15, counts and ids exact; lane L5R8FC's L5R8FC-4 notes VALUES_SPEC's "equal exactly"), V10 NF_h
+ (floor_m2 named; nu rel 1e-3, F rel 1e-3, interval rel 1e-2 not blocking), V11 q and m_U3 (ruled L5V-Q17 A).
+
+What the choice moves (the bound): each printed value by at most its tolerance: nothing for V3, V12 and V13's membership
+(exact: the two results are equal); at most 1e-12 relative for V1, V4, V5, V6, V7 and V13's members; at most 1e-12
+relative or 1e-15 absolute for V9. Through the printed share, V7's choice moves V8's multiplied values and V9 by like
+amounts. Every relative bound is four orders inside the 1e-8 relative that L5-1.11 fixes (proposed) as agreement for a
+deterministic statistic, so under every candidate the printed values are "the same number" by the draft's own rule.
+One exception (L5Q18C-2): V9's tolerance (like V8's) also passes at 1e-15 absolute, the looser bound for a reading
+below 1e-3 in magnitude, and looser than L5-1.11's 1e-8 relative for one below 1e-7; there the choice moves the
+printed reading by at most 1e-15 absolute, which can matter only for the sign test and the base-level equality below
+(no base-grid level other than 0 lies below 0.0005).
+
+Where a verdict could depend on it (ties only):
+- F against SESOI_u,h (E4's presence, U5's measurability, E5's presence: V1, V4, V5, V6): only where F lies within that
+  value's tolerance of it. F is a T1.2 Monte Carlo floor computed after the push, itself duplicated only within
+  3 sqrt(2 p (1 - p) / N) of power (L5-1.11), so such a tie is far inside F's own resolution.
+- Margins at an injected level (U1's and U2's shares, PR-3.3; E7's, L5-9.5): T1.2 injects the printed value, so the
+  level moves within the value's tolerance and m_u with it, inside m_u's Monte Carlo error.
+- A sign test or base-level equality that sets T1.2's level lists (V13: a positive C3-16 reading, PR-2.2; a level
+  equal to a base level, run once): only for a V9 reading within 1e-15 of 0, or a V1, V4 or V9 value within 1e-12
+  relative of a base-grid level. That changes which levels run, not a verdict; V13's own exact comparison of its
+  dropped-equal-to-base lists already blocks a unit where the two paths would differ on the same inputs.
+- S's PES-against-SESOI statement: decides nothing (L5-2.5 (c)).
+How many units lie in such a tie is unknown and cannot be looked up now: no F or m_u exists yet, and no value was read.
+
+Candidates:
+ A (recommended) Path A's for all: for V1, V3 to V7, V9, V12 and V13 the printed value is path A's (the study
+   harness's and the app's code, line L1's recorded values, numpy float64), path B's recorded beside it in values.json's
+   duplicates; every later stage reads the printed value.
+   Why: it completes the one convention the documents already apply wherever they name an implementation (V2, V8,
+   V10's point, nu and interval: L5-2.4 (a) and (b), NPR7-1's settlement) and ruling L5V-Q17 A applied to q, so the
+   whole file prints one implementation, each value consistent with the values computed from it; it is what the
+   values code writes for every one of these values (code/l5v_driver.py; NPR8F-1's settlement says so); the choice
+   moves no printed value beyond the agreement L5-1.11 accepts.
+   Consequence: no code or tolerance change; the rerun in progress is unaffected; "(proposed)" becomes a ruling.
+   Text: candidate_fixes_Q18_A_draft.json (L5-1.11) and candidate_fixes_Q18_A_values_spec.json (G2).
+ B Path B's for all: for the same values the printed value is the independent re-implementation's (exact rational
+   arithmetic, explicit loops, math.fsum, the catalog re-read), path A's recorded beside it; later stages read the
+   printed value; m_h, PES_h,k (path 1, at the printed share), NF_h, q and m_U3 stay as the documents and L5V-Q17 have
+   them.
+   Why not first: no document favors path B; the file would print path A for V2, V8, V10 and V11 and path B for the
+   rest, and PES_h,k (path A) would multiply by path B's share; it gains at most 1e-12 relative of rounding.
+   Consequence: code: the driver writes path B's result in stage_v1, stage_v3, stage_v4_v5_v6, stage_v7 (which the
+   PES paths then read through _share_for_pes), stage_v8_v9's C3-16 entries, stage_v12 and stage_v13; synthetic tests;
+   a review round; then another values run, since the rerun in progress writes path A's. Its duplicates record path B's
+   V1, V3 to V7 and V12 as B computes them, but not V8's or V9's values at path B's share, nor V13's lists from path
+   B's values.
+   Text: candidate_fixes_Q18_B_draft.json and candidate_fixes_Q18_B_values_spec.json.
+ C A primary per value from each Duplicate line's wording: where a line orders the implementations ("X against Y",
+   "path 1 ... path 2") the first, as the documents already have it for V2, V8, V10 and V11; V1's line names an exact
+   rational (or extended-precision) arithmetic beside float64, the reference TOLERANCES.json's V1 reason measures
+   float64 against ("float64 against exact rational arithmetic rounded once"), so V1 prints that result rounded once;
+   V3 to V7, V9, V12 and V13, whose lines name two implementations and no reference, print path A's.
+   Why not first: it reads a reference into a conjunction ("float64 and exact rational"), which states no order; it
+   prints V1 from path B while V4 to V6, whose path B is the same exact rational arithmetic (DESIGN.md), print path
+   A's because their lines say only "two implementations", a split the wording alone makes; and for every value whose
+   line names nothing it still needs a default, which is A's. The reason it cites is TOLERANCES.json's, which is code, not a
+   document, and TOLERANCES.json's V4 and V5 entries use the same form ("float64 against the exact rational of the same
+   float inputs rounded once"), into which C reads no reference (L5Q18C-3). In effect it is A except for V1's 8 values,
+   moved by at most 1e-12 relative.
+   Consequence: code: stage_v1 writes path B's result (V6 and V13 then read it as the printed value); synthetic tests;
+   the arithmetic stages V1, V4 to V6 and V13 run again (the rerun in progress computes V6 and V13 from path A's V1).
+   Text: candidate_fixes_Q18_C_draft.json and candidate_fixes_Q18_C_values_spec.json.
+ D Path A's printed (as A), and every comparison of one of these values with a threshold that decides or states an
+   outcome (F against SESOI_u,h for E4's presence and U5's measurability, E5's presence, S's PES-against-SESOI
+   statement) made at both paths' values: an outcome they share stands; one that differs is reported as a tie, counts
+   in no share or verdict, and is logged in the deviation log (L5-0.4, L5-11.2). T1.2 runs at the printed values.
+   Why not first: L5-1.11 already treats two results within tolerance as one number, so a tie rule at 1e-12 relative
+   adds a decision rule, after a run on real inputs, that can only bite inside F's own Monte Carlo resolution; and L5's
+   analysis code must read both paths for every such comparison.
+   Consequence: no values-code change (both results are in values.json's duplicates); the decision-rule texts of E4,
+   U5, E5 and S's statement change, before any F is computed.
+   Text: candidate_fixes_Q18_D_draft.json and candidate_fixes_Q18_D_values_spec.json.
+Not candidates: the mean of the two (a value neither implementation computed: lane L5R7C's reason against it for NF_h,
+and L5V-Q17's candidate B, not chosen); the more conservative of the two per comparison (which is conservative depends
+on the claim, and would choose by the value); choosing after any value is read (a choice made from a value); a mix of
+paths inside one value's chain beyond what each candidate states; the exact result wherever a path computes one
+exactly (V1, V4, V5 and V6, each rounded once): C's reading carried by TOLERANCES.json's reasons rather than by the
+Duplicate lines, which no document makes a rule, since none prefers the correctly rounded number to one within
+1e-12 relative of it and L5-1.11 treats the two as one number; it would carry C's code change widened to
+stage_v4_v5_v6 (L5Q18C-3).
+
+Recommendation: A. The documents name path A wherever they name an implementation, ruling L5V-Q17 chose it for q, and
+the code writes it for every one of these values; A prints one implementation across the file with no code change and
+leaves the rerun as it is, while the choice it makes moves no printed value beyond the tolerance the duplication rule
+accepts. C is the nearest alternative (A but for V1, at a code change and a partial rerun); B reverses the convention
+for part of the file at a code change and a full rerun; D adds a rule to the verdicts after the run for a band far
+inside their own resolution.
+
+What v0.4 needs: under A nothing in the code or the run; under B the driver change, its synthetic tests and review,
+then a values run; under C the one-stage change, its tests and the arithmetic stages again; under D, nothing in the
+values code, and the decision-rule texts before any T1.2 floor is computed. Follow-on edits: lane L5Q18D's
+tmp/reeval/l5/q18_draft/AGENT_REPORT.txt lists them per candidate; under every candidate VALUES_SPEC's header records
+L5V-Q18 with its recording time in its rulings paragraph, the G2 text carrying none, as for L5V-Q15 to L5V-Q17
+(L5Q18C-7).
