@@ -1,0 +1,9 @@
+241	qwen2.5-coder:7b	le12#1	line-edit	passed	rounds=1	verdict=approve	model_s=32.7
+242	qwen2.5-coder:7b	le12#2	line-edit	malformed	rounds=2	verdict=-	model_s=38.9
+243	qwen2.5-coder:7b	le12#4	line-edit	passed	rounds=1	verdict=approve	model_s=18.4
+244	qwen2.5-coder:7b	le12#5	line-edit	malformed	rounds=2	verdict=-	model_s=123.7
+245	qwen2.5-coder:7b	le12#7	line-edit	passed	rounds=1	verdict=approve	model_s=31.1
+246	qwen2.5-coder:7b	le12#8	line-edit	passed	rounds=1	verdict=approve	model_s=18.2
+247	qwen2.5-coder:7b	le12#12	line-edit	passed	rounds=1	verdict=approve	model_s=27.0
+model	shape	live attempts	passed every gate	lead approves without rework	malformed	failed a gate	model s per attempt
+qwen2.5-coder:7b	line-edit	7	5	5	2	0	41

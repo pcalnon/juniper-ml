@@ -1,0 +1,8 @@
+attempt	model	task	shape	verdict	note
+241	qwen2.5-coder:7b	1	line-edit	approve	the reference, exactly
+242	qwen2.5-coder:7b	2	line-edit	-	dropped "this banner's PR", which the task said to keep; round 2 quoted its own rewritten line as its SEARCH, as shadow attempt 231 did
+243	qwen2.5-coder:7b	4	line-edit	approve	parenthetical instead of the reference's clause; same fact
+244	qwen2.5-coder:7b	5	line-edit	-	wrote MERGED without "as `6276c459`", which the task asked for; round 2 repeated the same block until its output was cut off
+245	qwen2.5-coder:7b	7	line-edit	approve	the reference, exactly
+246	qwen2.5-coder:7b	8	line-edit	approve	the reference without the bold on "one per call"
+247	qwen2.5-coder:7b	12	line-edit	approve	says B and C are separable by timestamp precision, as asked; names Path B's precision, not A's

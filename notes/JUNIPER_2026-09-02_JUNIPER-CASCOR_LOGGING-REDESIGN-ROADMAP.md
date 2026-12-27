@@ -31,7 +31,7 @@
 | 5 | RECON N-3 / N-3a / N-3b | **The level system**: the guard predicate and the emit filter read disjoint state; `is_valid_level` returns `True` for everything; one contradicting level table |
 | 6 | design F-1 residue | `frame`/`tsp` eager evaluation (revised-order item 3, 1.0 % pre-#598) |
 | 7 | design F-2 | Per-record `open()` |
-| 8 | design F-4a | Per-record closure construction — **seven** closures per record, not two (RECON §4 F-4a) |
+| 8 | design F-4a | Per-record closure construction — **six** closures per emitted record plus one per call, not two (RECON §4 F-4a) |
 | 9 | RECON N-1 | The 1.89× write amplification under the juniper-ml launchers |
 | 10 | RECON N-4 | A compatibility guardrail for the record envelope **and** for anchored message text, sited where it can fire |
 | 11 | RECON N-6 / N-7 / N-8 | Dead code (`cascade_correlation/backups/`), the unused `profiling/logging_utils.py`, and the session-scoped fixture that stubs the emit path |
@@ -144,7 +144,7 @@ merge, and no corpus postdates it.
 | --- | --- | --- | --- |
 | **P0.1** Post-merge worker profile corpus | (a) run the 32-profile cap-4 cell on merged `main` with `JUNIPER_CASCOR_WORKER_PROFILE`; (b) archive under `juniper-ml/reports/`; (c) **record the cell identity** — suite path, `max_hidden_units`, dataset seed, experiment seed, base config, arm | — | **yes** |
 | **P0.2** Decompose the remainder | (a) re-run `juniper-ml/util/ad-hoc/2026-08-29_format_caller_attribution.py`; (b) attribute `logger.py`, `_io.open`, `strftime`, `print`; (c) report the **emitted** share and the **discard count** — see the acceptance caveat | P0.1 | no |
-| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on disk (RECON §3), so a per-path split needs instrumentation or must be reported as a union; (b) the 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | — | **yes** |
+| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on disk (RECON §3), but they are separable by timestamp precision (Path B writes whole seconds and Path C writes milliseconds); (b) the 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | — | **yes** |
 | **P0.4** Envelope + marker harness *(the guardrail every later phase uses)* | see §3.1 | — | once, to capture |
 | **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |
 | **P0.6** Settle the mirror policy | Decide now whether `juniper-cascor-model`'s logger copy is backported (as `test_drift.py`'s docstring promises for Wave 2) or frozen. Every P1/P4 edit to a byte-gated tree carries a mirror **and a package-release** obligation to `juniper-cascor-worker`; deciding this in P5 is five phases too late | — | no |
@@ -940,7 +940,7 @@ is the procedure's premise vindicated: the fix pass is where new errors enter. W
 | §14 cited "RECON §9"; RECON has no §9 | corrected to §8, and RECON's References renumbered |
 
 **Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,
-disposition or action — the procedure's stopping condition. Round 3 is not warranted.
+disposition or action — the procedure's stopping condition. Round 3 is warranted, as findings B1, B2, and B6 each change a number or an action, and the consensus procedure's §4 requires another round when a finding does.
 
 ## 15. References
 
