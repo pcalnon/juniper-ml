@@ -25,10 +25,15 @@ The shapes (anchored, full-line):
   STD_FILE_S    ``[f.py: func:LINE] (YYYY-MM-DD HH:MM:SS) [LEVEL] msg``    stdlib file formatter, second resolution
   STD_FILE_MS   ``[f.py: func:LINE] (YYYY-MM-DD HH:MM:SS,mmm) [LEVEL] msg`` stdlib file formatter, millisecond resolution
   STD_CONSOLE   ``[f.py:LINE] (YY-MM-DD HH:MM:SS) [LEVEL] msg``            conf/logging_config.yaml formatter_console
+  A_FILE_UTC    ``+[f.py: func:LINE] (YYYY-MM-DDTHH:MM:SS.mmmZ) [LEVEL] msg``   Path A, file sink, cascor from logging plan PR 2.5
+  A_CONSOLE_UTC ``+[f.py: LINE] (YYYY-MM-DDTHH:MM:SS.mmmZ) [LEVEL] msg``        Path A, stdout sink, from PR 2.5
+  STD_FILE_UTC  ``[f.py: func:LINE] (YYYY-MM-DDTHH:MM:SS.mmmZ) [LEVEL] msg``    stdlib file formatter, from PR 2.5
   UNCLASSIFIED  anything else (warnings, tracebacks, uvicorn access lines, ...)
 
 The precision is the point of separating STD_FILE_S from STD_FILE_MS: which writer produces which
-is exactly the claim this survey exists to check.
+is exactly the claim this survey exists to check. The ``_UTC`` shapes are the ISO 8601 UTC timestamp
+cascor writes from logging plan PR 2.5 (the old shapes are local time without a zone); logging plan
+PR 2.4 added them so a capture from either side of that change classifies.
 
 USAGE
 
@@ -45,6 +50,7 @@ from collections import Counter
 from pathlib import Path
 
 _TS_S = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}"
+_TS_UTC = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z"
 _LEVEL = r"[A-Z]+"
 
 SHAPES: list[tuple[str, re.Pattern[str]]] = [
@@ -53,6 +59,9 @@ SHAPES: list[tuple[str, re.Pattern[str]]] = [
     ("STD_FILE_S", re.compile(rf"^\[(?P<file>[^\]:]+): (?P<func>[^\]:]+):(?P<line>\d+)\] \((?P<ts>{_TS_S})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
     ("STD_FILE_MS", re.compile(rf"^\[(?P<file>[^\]:]+): (?P<func>[^\]:]+):(?P<line>\d+)\] \((?P<ts>{_TS_S},\d{{3}})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
     ("STD_CONSOLE", re.compile(rf"^\[(?P<file>[^\]:]+):(?P<line>\d+)\] \((?P<ts>\d{{2}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{2}}:\d{{2}})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
+    ("A_FILE_UTC", re.compile(rf"^\+\[(?P<file>[^\]:]+): (?P<func>[^\]:]+):(?P<line>\d+)\] \((?P<ts>{_TS_UTC})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
+    ("A_CONSOLE_UTC", re.compile(rf"^\+\[(?P<file>[^\]:]+): (?P<line>\d+)\] \((?P<ts>{_TS_UTC})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
+    ("STD_FILE_UTC", re.compile(rf"^\[(?P<file>[^\]:]+): (?P<func>[^\]:]+):(?P<line>\d+)\] \((?P<ts>{_TS_UTC})\) \[(?P<level>{_LEVEL})\] (?P<msg>.*)$")),
 ]
 
 

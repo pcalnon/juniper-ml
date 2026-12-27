@@ -52,7 +52,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-TS = r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\)"
+# cascor's record timestamp in all three shapes (logging plan PR 2.4): ``(2026-09-01 05:35:59)``
+# (Path A) and ``(2026-09-01 05:35:56,045)`` (Paths B/C) are LOCAL time without a zone;
+# ``(2026-09-01T10:35:59.045Z)`` (cascor from logging plan PR 2.5) is UTC.
+TS = r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:,\d{3})?|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)\)"
 RE_FIT_START = re.compile(r"fit:1918.*" + TS + r".*Starting main training loop with max_epochs: (\d+), max_iterations: (\d+), early stopping: (\w+)")
 RE_FIT_END = re.compile(r"fit:1936.*" + TS + r".*Training completed\.")
 RE_ACC = re.compile(r"calculate_accuracy:\d+\].*Calculated accuracy: ([0-9.]+)")
@@ -64,7 +67,9 @@ RE_SUITE_STAMP = re.compile(r"-\d{8}T\d{6}Z$")
 
 
 def _dt(s: str) -> datetime:
-    return datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+    # Naive either way: the new shape is UTC and the old ones local, so a span within one log is
+    # right whichever shape it holds; only a log that mixes the two shapes is off by the UTC offset.
+    return datetime.fromisoformat(s.removesuffix("Z").replace(",", "."))
 
 
 def _label(suite_dir_name: str) -> str:
