@@ -4,7 +4,7 @@
 # Sub-Project:   juniper-ml
 # File Name:     juniper-backup.bash
 # Author:        Paul Calnon
-# Version:       1.1.0
+# Version:       1.2.0
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -147,7 +147,9 @@ APPLICATION_REPOS=( "juniper-canopy" "juniper-cascor" "juniper-cascor-client" "j
 #   FALSE (current, deliberate): cascor-snapshots IS archived. It is ~1.7 GB / 28k files and is the corpus the snapshot arc depends on.
 EXCLUDE_CASCOR_SNAPSHOTS="${FALSE}"
 
-EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "venv" )
+# `tmp` and `.git` were added 2026-12-26 (Overtoad ruling). juniper-ml's `tmp/` alone had reached 40 GB of a 40 GB repo, so every
+#   archive carried scratch data; `.git` is history that GitHub already holds. Branches and stashes never pushed are NOT archived.
+EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".git" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
 EXCLUDE_DIRS_ARG=()
 
 if [[ "${EXCLUDE_CASCOR_SNAPSHOTS:-${FALSE}}" == "${TRUE}" ]]; then
