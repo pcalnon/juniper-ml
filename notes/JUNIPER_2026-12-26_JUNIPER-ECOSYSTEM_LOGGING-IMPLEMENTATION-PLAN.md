@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
-- **Version**: 0.1.0
-- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phase 0 is under way.
+- **Version**: 0.1.1
+- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phase 0 is merged; phase 1's code is merged and its releases are under way (juniper-logging 0.1.1 is on PyPI).
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
@@ -104,9 +104,9 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 
 | After | Package | Version | Why that version |
 |---|---|---|---|
-| Phase 1 | juniper-logging | 0.1.0 | New package |
+| Phase 1 | juniper-logging | 0.1.1 | New package. 0.1.0 reached TestPyPI only: its publish check imported the package without its dependency |
 | Phase 1 | juniper-observability | 0.5.0 | An unknown level name now raises; 12-factor writes stdout. canopy caps `<0.5.0` and must release to admit it |
-| Phase 1 | juniper-service-core | 0.9.0 | Floors observability 0.5.0 and juniper-logging; consumers cap `<0.9.0` |
+| Phase 1 | juniper-service-core | 0.9.0 | New dependency on juniper-logging (`>=0.1.1`) for `AUDIT_LEVEL`; consumers cap `<0.9.0`. It does not depend on juniper-observability, which it never imports |
 | Phase 2 | juniper-cascor-model | 0.2.0 | New dependency on juniper-logging and per-instance loggers. Ships only after the juniper-cambium session is told (LR-23) |
 | Phase 2 | juniper-cascor | 0.17.0 | Modes, per-PID files, new timestamp. Carries phase 0 |
 | Phase 2 | juniper-cascor-worker | 0.8.0 | Floors model 0.2.0; carries 3.4 if ready |
