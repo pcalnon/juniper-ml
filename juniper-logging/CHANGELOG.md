@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
 ### Added
 
 - The two modes and their sinks (PR 1.4; LR-01 to LR-03, LR-05 to LR-07, LR-14, LR-40 to LR-43, LR-45, LR-46,

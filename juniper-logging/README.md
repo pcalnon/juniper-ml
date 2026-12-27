@@ -26,10 +26,11 @@ and re-export it.
 
 ## Status
 
-**In development; not yet on PyPI.** The level table (`juniper_logging.levels`),
-the resolver (`juniper_logging.resolve`) and the LR-33 precedence table
-(`juniper_logging.testing.precedence_cases`) and the two modes with their sinks
-(`juniper_logging.configure`) are in.
+**0.1.0, the first release.** It carries the level table
+(`juniper_logging.levels`), the resolver (`juniper_logging.resolve`), the LR-33
+precedence table (`juniper_logging.testing.precedence_cases`) and the two modes
+with their sinks (`juniper_logging.configure`). juniper-observability and
+juniper-service-core build on it; each Juniper application adopts it in turn.
 0.1.0 is published to PyPI only when Phase 1 is complete.
 
 `resolve("level", app="cascor", class_value=..., app_config=..., legacy_env=("CASCOR_LOG_LEVEL",))`
