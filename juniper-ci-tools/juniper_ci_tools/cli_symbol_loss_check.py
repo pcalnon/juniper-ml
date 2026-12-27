@@ -26,8 +26,8 @@ Escape hatch: an ``Allow-Symbol-Loss: <qualified.symbol>[, ...]`` commit trailer
 in the BASE..HEAD range waives the enumerated symbols (a ``*`` wildcard is
 rejected). It does not waive a LOST test: only ``Allow-Test-Loss: <qualified.symbol>``
 does, on the owner's explicit approval. ``--advisory`` prints findings but exits 0 even on an unwaived FAIL
-(the per-PR ``allow-symbol-loss`` label hatch, demoted to WARN-only); exit 2
-(invocation error) is never masked.
+(the per-PR ``allow-symbol-loss`` label hatch, demoted to WARN-only), unless one of them is a lost test: a
+label is no waiver for a test either, so the run still exits 1. Exit 2 (invocation error) is never masked.
 
 Exit codes: 0 = clean (no unwaived FAIL), 1 = >= 1 unwaived FAIL, 2 = usage /
 invocation error.
@@ -89,7 +89,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--advisory",
         action="store_true",
-        help="advisory mode: print findings but exit 0 even on an unwaived FAIL (the per-PR allow-symbol-loss label hatch, demoted to WARN-only; the Allow-Symbol-Loss commit trailer stays the primary enumerated waiver). Exit 2 (invocation error) is never masked.",
+        help="advisory mode: print findings but exit 0 even on an unwaived FAIL (the per-PR allow-symbol-loss label hatch, demoted to WARN-only; the Allow-Symbol-Loss commit trailer stays the primary enumerated waiver). A lost test is not downgraded: the run exits 1 until an Allow-Test-Loss trailer waives it. Exit 2 (invocation error) is never masked.",
     )
     parser.add_argument("--json", action="store_true", help="emit the machine-readable report to stdout")
     parser.add_argument("--version", action="version", version="juniper-symbol-loss-check {}".format(__version__))
@@ -104,13 +104,19 @@ def main(argv: "list[str] | None" = None) -> int:
         print(f"ERROR: {report.get('error', 'invocation error')}", file=sys.stderr)
         return 2
     report["advisory"] = args.advisory
+    # --advisory is how a consumer workflow applies the allow-symbol-loss PR label. A lost test has one waiver, the
+    # Allow-Test-Loss trailer, so a run that still reports one fails with or without the label.
+    lost_tests = report["stats"]["lost_tests"]
+    downgraded = args.advisory and code == 1 and not lost_tests
     if args.json:
         print(json.dumps(report, indent=1, sort_keys=True))
     else:
         _print_human(report)
-        if args.advisory and code == 1:
+        if downgraded:
             print("\nADVISORY (--advisory): the FAIL finding(s) above are downgraded to WARN-only for this run; exit 0. The auditable `Allow-Symbol-Loss: <qualified.symbol>` commit trailer remains the primary, enumerated waiver.")
-    return 0 if (args.advisory and code == 1) else code
+        elif args.advisory and code == 1:
+            print(f"\nNOT DOWNGRADED (--advisory): {len(lost_tests)} lost test(s) remain, and advisory mode does not cover a lost test; exit 1. Only an `Allow-Test-Loss: <qualified.symbol>` commit trailer waives one, on the owner's explicit approval.")
+    return 0 if downgraded else code
 
 
 if __name__ == "__main__":

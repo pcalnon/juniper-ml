@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.153
+**Version:** 0.6.154
 **Status:** Active
 **Last Updated:** 2026-12-27
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -5812,6 +5812,7 @@ Do not expect a label hatch to turn green on main after a merge. Blanket `Allow-
 - `juniper-symbol-loss-check` enforces this from the juniper-ci-tools release after 0.10.1. `Allow-Symbol-Loss` naming a lost test waives nothing and is reported as `REFUSED`; only `Allow-Test-Loss` waives one, and it waives nothing else (`*` is rejected there too). `git log --grep 'Allow-Test-Loss'` lists every test removed under a waiver.
   - A test is a `test*` function or method, or a class named `Test*` / `*Test` / `*Tests` / `*TestCase`, in a file named `test_*.py` / `*_test.py` or under a `tests` / `test` directory.
   - `Allow-Symbol-Loss` still waives a helper, fixture or fake in a test file, a `WEAKENED` or `DUPLICATED` finding on a test, and a test that was only renamed (the same body under a new test name in the same file; the finding carries `renamed_to`).
+  - **The `allow-symbol-loss` label does not waive a lost test either, from juniper-ci-tools 0.11.1.** The label adds `--advisory`, and under `--advisory` a run that still reports a lost test exits 1 and prints `NOT DOWNGRADED`. Every other finding stays WARN-only under the label. juniper-ci-tools 0.11.0 exits 0 there, so with 0.11.0 the label lets a lost test through.
   - Until a repo's CI installs that release, the screen there still honors `Allow-Symbol-Loss` for a lost test, and the rule above is the only guard.
 - A trailer for a non-test symbol stays the documented waiver; name every waived symbol in the PR body and in the summary.
 - Incident: juniper-cascor#837 replaced `TestSequentialFallbackAndRemoteGate.test_only_a_last_pool_is_sent_to_remote_workers` with a differently named test and waived the loss with a trailer on an empty commit (`19198e64`). The Overtoad had the test restored.
@@ -10826,6 +10827,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.151 | 2026-12-26 | The symbol-loss screen refuses a waiver for a lost test (juniper-ci-tools after 0.10.1; the Overtoad's ruling of 2026-12-26): `Allow-Symbol-Loss` naming a `LOST` test waives nothing and is reported `REFUSED`, and `Allow-Test-Loss` is the only waiver for one. [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels) defines a test, lists what keeps `Allow-Symbol-Loss` (helpers, `WEAKENED` / `DUPLICATED`, a rename with the same body) and narrows the stop to `LOST`; 0.6.148 said `LOST` or `WEAKENED`. |
 | 0.6.152 | 2026-12-27 | The observability lane's own venv: the command `util/build_observability_venv.py` runs installs `juniper-ci-tools>=0.9.0,<0.12.0`, the pin `ci-observability.yml` carries from the juniper-ci-tools 0.11.0 release PR (was `<0.11.0`). |
 | 0.6.153 | 2026-12-27 | juniper-observability 0.5.0 (logging plan, phase 1): `configure_logging` and `JuniperJsonFormatter` on juniper-logging, which it floors `>=0.1.1,<0.2.0`. juniper-logging is published (0.1.1 on PyPI; 0.1.0 reached TestPyPI only), and the package table and repository tree say so. |
+| 0.6.154 | 2026-12-27 | The `allow-symbol-loss` label does not waive a lost test (juniper-ci-tools 0.11.1): under `--advisory`, `juniper-symbol-loss-check` exits 1 while a lost test remains, where 0.11.0 exits 0. Recorded under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11412,5 +11414,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-27
-**Version:** 0.6.153
+**Version:** 0.6.154
 **Maintainer:** Paul Calnon

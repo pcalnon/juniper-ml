@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`--advisory` no longer lets a lost test through.** 0.11.0 made `Allow-Test-Loss` the only waiver for a lost test
+  and left a second way past the screen: `juniper-symbol-loss-check --advisory` exited `0` on every failing finding, a
+  lost test included, and every consumer workflow passes `--advisory` when a pull request carries the
+  `allow-symbol-loss` label. A run that still reports a lost test now exits `1` under `--advisory` and prints
+  `NOT DOWNGRADED`, with `--json` too; the report's fields are unchanged. A pull request that relies on the label for a deleted or replaced
+  test will fail once its CI installs this release. Every other finding stays WARN-only under `--advisory`, including
+  a lost helper or fake in a test file, and so does a run whose lost tests an `Allow-Test-Loss` trailer waived.
 - **The sdist carries the test suite's helpers.** setuptools puts `tests/test*.py` in an sdist by default and nothing
   else from `tests/`, and the package had no `MANIFEST.in`. 0.11.0's sdist therefore shipped 23 test modules without
   `tests/conftest.py` (their fixtures), `tests/_fs_fence.py` (imported by three of them) and `tests/__init__.py`, so
