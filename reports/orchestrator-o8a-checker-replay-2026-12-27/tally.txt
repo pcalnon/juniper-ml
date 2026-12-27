@@ -1,0 +1,15 @@
+qwen2.5-coder:7b: 100 of 100 unit(s) answered (0 missing), 196.5 s in the model
+  defective 39: a finding on 19, naming the defect on 0 (unjudged 19)
+  sound 61: a finding on 45
+  discarded replies 33; findings dropped by the check 36
+  bar (plan §12.7): units yes, named no, false_alarms no, discarded no, met no
+qwen3:8b: 100 of 100 unit(s) answered (0 missing), 321.1 s in the model
+  defective 39: a finding on 22, naming the defect on 0 (unjudged 22)
+  sound 61: a finding on 38
+  discarded replies 39; findings dropped by the check 41
+  bar (plan §12.7): units yes, named no, false_alarms no, discarded no, met no
+gpt-oss:20b: 100 of 100 unit(s) answered (0 missing), 4849.1 s in the model
+  defective 39: a finding on 15, naming the defect on 10 (unjudged 0)
+  sound 61: a finding on 4
+  discarded replies 11; findings dropped by the check 13
+  bar (plan §12.7): units yes, named no, false_alarms yes, discarded no, met no

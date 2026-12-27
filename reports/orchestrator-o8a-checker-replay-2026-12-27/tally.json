@@ -1,0 +1,65 @@
+{
+  "qwen2.5-coder:7b": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 19,
+    "defective_named": 0,
+    "defective_unjudged": 19,
+    "sound": 61,
+    "sound_finding": 45,
+    "discarded": 33,
+    "findings_dropped": 36,
+    "seconds": 196.5,
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": false,
+      "discarded": false,
+      "met": false
+    }
+  },
+  "qwen3:8b": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 22,
+    "defective_named": 0,
+    "defective_unjudged": 22,
+    "sound": 61,
+    "sound_finding": 38,
+    "discarded": 39,
+    "findings_dropped": 41,
+    "seconds": 321.1,
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": false,
+      "discarded": false,
+      "met": false
+    }
+  },
+  "gpt-oss:20b": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 15,
+    "defective_named": 10,
+    "defective_unjudged": 0,
+    "sound": 61,
+    "sound_finding": 4,
+    "discarded": 11,
+    "findings_dropped": 13,
+    "seconds": 4849.1,
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": true,
+      "discarded": false,
+      "met": false
+    }
+  }
+}

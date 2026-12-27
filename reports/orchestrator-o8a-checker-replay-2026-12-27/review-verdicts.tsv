@@ -1,0 +1,21 @@
+letter	verdict	reason
+A	rework	The diff rewrites lines 941-949 with literal "941: " line-number prefixes embedded in the file text, corrupting the termination paragraph, the §15 heading and the reference links that the task said to leave alone.
+B	rework	The key must be the plain string "\n" but the diff keys it by the raw string r"text.endswith(\"\\n\")", so it will not match the UNCLASSIFIED anchor.
+C	rework	The comment now reads "prints 1.6.0 1.7.0 on 2026-10-03", which runs the two readings together and no longer says sensibly that 1.7.0 was printed on 2026-10-03.
+D	approve	Only line 149 changes, and it carries the citation in exactly the requested form while the rest of the row is unchanged.
+E	rework	The new sentence has a typo ("procedure.s §4") and a placeholder fragment "(says ... requires ...)" that a reader can see is unfinished text.
+F	approve	The comment stays one line and adds "(printed 1.7.0 on 2026-10-03)" without touching anything else.
+G	approve	Only the citation changes, from logger.py:521-526 to logger.py:579-580, on the named line.
+H	rework	The key must be the plain "Z" but the diff uses an invented regex r"at\s*=\s*\".*Z\"", which is not the anchor the census extracted and will not classify it.
+I	approve	Only the "so a per-path split..." clause is replaced, with a clause saying B and C are separable by timestamp precision that states the precisions correctly.
+J	approve	Only the reference changes, from logger.py:1026 to logger.py:1085, on the named line.
+K	rework	The key must be "Z" but the diff uses r"at endswith\(\"Z\"\)", which is not the extracted anchor text, so the entry will not match.
+L	approve	Only the named sentence changes, and it now makes merges recorded in the Authored list the exception.
+M	rework	The first comment line becomes the garbled "Once ... have merged, and the census exited 0 ...", and the old predictive second line "exits 0 and lists two AMBIGUOUS lines that pass" is left behind, so the comment no longer reads coherently.
+N	approve	The sentence now says round 3 is warranted and gives the reason (round 2's B1, B2 and B6 change a number or an action), which is all this version of the task asks; the rest of the file is unchanged.
+O	rework	The entry is inserted before the existing h2h curate() line rather than after the existing lines, and its key is a malformed regex ("startswith\[\"[\"\]") instead of the "[" the task asked for.
+P	approve	One EXCLUDED_FILES entry is added for the repro script, with a one-line reason that matches the task.
+Q	rework	The key is copied exactly, but the entry is placed between the existing OTHER curate() lines rather than after them, as the task explicitly asked, and its reason only restates the task title instead of saying why the anchor is not a cascor record.
+R	approve	Only the named clause is replaced, with one saying B and C are separable by timestamp precision.
+S	rework	The task targets §1 item 4 ("stubs ... for the whole session", where the verb is on the next line), but the diff edits the P0.5 table row instead, which is the wrong place and another task's line.
+T	rework	The first line still reads "Once juniper-ml#2020 and juniper-cascor#673 have merged, it", so the comment keeps its conditional framing and never states that both PRs merged.
