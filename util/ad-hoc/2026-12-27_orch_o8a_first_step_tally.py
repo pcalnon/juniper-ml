@@ -16,7 +16,10 @@ Usage: python3 util/ad-hoc/2026-12-27_orch_o8a_first_step_tally.py ROWS.jsonl ..
 """
 
 import json, sys, collections
-rows=[json.loads(l) for f in sys.argv[1:] for l in open(f)]
+rows=[]
+for f in sys.argv[1:]:
+    with open(f, encoding="utf-8") as h:
+        rows.extend(json.loads(l) for l in h)
 t=collections.OrderedDict()
 for r in rows:
     if "error" in r: continue
