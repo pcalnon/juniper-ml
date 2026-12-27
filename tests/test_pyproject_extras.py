@@ -196,7 +196,7 @@ EXPECTED_EXTRAS = {
     },
     "recurrence": {
         "juniper-recurrence-model>=0.8.0,<0.9.0",
-        "juniper-recurrence>=0.9.2,<0.10.0",
+        "juniper-recurrence>=0.9.2,<0.11.0",
         "juniper-recurrence-client>=0.3.0,<0.5.0",
     },
     "all": {
