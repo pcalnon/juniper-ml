@@ -265,7 +265,7 @@ juniper-symbol-loss-check --base <merge>^1 --head <merge> --scope 'src/**/*.py'
 juniper-docs-additions-check --base origin/main --head HEAD
 juniper-docs-additions-check --base origin/main --head HEAD --min-run 8
 
-# Advisory mode (print findings but exit 0 even on an unwaived FAIL) + JSON:
+# Advisory mode (print findings but exit 0 even on an unwaived FAIL, unless a lost test remains) + JSON:
 juniper-symbol-loss-check --base <b> --head <h> --advisory --json
 
 # Module form (both):
@@ -292,6 +292,9 @@ and is reported as `REFUSED`. Only `Allow-Test-Loss: <qualified.symbol>[, ...]` 
 one, and it waives nothing else; write it only with the owner's explicit approval,
 quoted in the PR body. Helpers and fakes in a test file, `WEAKENED` and `DUPLICATED`
 findings on a test, and a test renamed with the same body keep `Allow-Symbol-Loss`.
+`--advisory`, which a consumer workflow passes for a PR carrying the `allow-symbol-loss`
+label, does not cover a lost test: the run exits `1` and prints `NOT DOWNGRADED` until an
+`Allow-Test-Loss` trailer waives it.
 
 ## Local test runner engine (`juniper_ci_tools.run_tests`)
 
