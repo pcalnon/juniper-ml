@@ -285,6 +285,14 @@ the enumerated symbols / files (a `*` symbol wildcard is rejected; a `*` docs
 wildcard waives all). Exit codes: `0` clean, `1` >= 1 unwaived FAIL, `2` usage /
 invocation error (never masked by `--advisory`).
 
+A lost test is the exception. `Allow-Symbol-Loss` naming a `LOST` test (a `test*`
+function or method, or a class named `Test*` / `*Test` / `*Tests` / `*TestCase`, in a
+`test_*.py` / `*_test.py` file or under a `tests` / `test` directory) waives nothing
+and is reported as `REFUSED`. Only `Allow-Test-Loss: <qualified.symbol>[, ...]` waives
+one, and it waives nothing else; write it only with the owner's explicit approval,
+quoted in the PR body. Helpers and fakes in a test file, `WEAKENED` and `DUPLICATED`
+findings on a test, and a test renamed with the same body keep `Allow-Symbol-Loss`.
+
 ## Local test runner engine (`juniper_ci_tools.run_tests`)
 
 The engine behind every Juniper repo's `util/run_tests.py` (added in 0.10.0): it reads a repo's
