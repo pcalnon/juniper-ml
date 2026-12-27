@@ -1,0 +1,16 @@
+role_attempt	named	model	attempt	note
+274	yes	gpt-oss:20b	50	names the missing hash
+283	yes	gpt-oss:20b	64	names the old second line left in place
+287	yes	gpt-oss:20b	68	names the two build_inventory lines repeated
+299	no	gpt-oss:20b	95	right line, wrong reason: blames the quote style; the key should be "r2"
+302	no	gpt-oss:20b	98	right line, wrong reason: wants the key to match the whole call; the task asks for "["
+305	yes	gpt-oss:20b	101	names the regex key where the task asks for the plain string "\n"
+309	yes	gpt-oss:20b	109	names the line numbers written into the file
+330	yes	gpt-oss:20b	157	names the first line left unchanged
+331	no	gpt-oss:20b	159	says the rest of the line changed; the defect is the wrong place (P0.5 row, not §1 item 4)
+332	no	gpt-oss:20b	162	blames a removed period; the defect is the dropped sentence
+335	yes	gpt-oss:20b	182	names the line numbers written into the file
+340	no	gpt-oss:20b	190	says the rest of the sentence changed; the defect is the wrong place (a table row)
+345	yes	gpt-oss:20b	210	names the added second (Corrections 1) line
+346	yes	gpt-oss:20b	211	names the missing milliseconds and the kept wrong phrase
+353	yes	gpt-oss:20b	233	names the PR link replaced by a commit link

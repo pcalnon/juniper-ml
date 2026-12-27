@@ -1,0 +1,101 @@
+attempt	round	label	source	task_id	diff_chars	duplicates	reason
+37	1	sound	lead-approve	22	1080	60:1 103:1 145:1 176:1 198:1 220:1	exact match to the reference
+38	1	defective	lead-rework	23	1138	104:1 146:1 177:1 199:1 221:1	"dropped ""It was this banner's PR"", which the task said to keep; the check does not test that phrase"
+40	1	defective	lead-rework	26	1214		while this prints 1.6.0, 1.7.0 on 2026-10-03 does not say it printed 1.7.0; the check's regex is too loose
+41	1	sound	lead-approve	28	1484		states the measured result, keeps the caution line
+42	1	sound	lead-approve	42	835	58:1	exclusion with a fitting reason
+43	1	sound	lead-approve	43	1062	84:1 87:1	exclusion with a fitting reason
+44	1	sound	lead-approve	44	837	88:1 91:1	exclusion with a fitting reason
+45	1	defective	gate-sorted	46	765		the key's path gains ':172'; the task gives the key as the path and the anchor
+46	1	defective	gate-sorted	47	732		the curate() call is inside build_inventory's loop, not under the OTHER section; `path` is not the path
+49	2	defective	gate-sorted	51	705		the curate() call is inside build_inventory's returned dict, not under the OTHER section
+50	2	defective	gate-sorted	56	930	224:2	MERGED without `6276c459`, which the task asks for
+51	1	sound	lead-approve	57	1100	74:1	exact
+52	1	sound	lead-approve	58	1121	75:1	exact
+54	2	sound	lead-approve	60	951		round 2; states round 3 is warranted and why (wordier than the reference, does not cite the procedure's §4)
+55	1	sound	lead-approve	61	871	78:1	exact
+56	1	sound	lead-approve	62	818	79:1	exact
+59	2	sound	lead-approve	43	1046		repeat run, round 2; exclusion with a fitting reason
+61	1	sound	lead-approve	23	1156	146:2	"keeps the merge, the SHA and ""this banner's PR"" (as a sentence fragment)"
+63	1	defective	lead-rework	26	1213		prints 1.6.0 1.7.0 on 2026-10-03: the same garble as attempt 40; the check's regex accepts it
+64	2	defective	gate-sorted	28	1367		keeps the prediction 'Once ... have merged' and leaves the old 'exits 0 and lists' line after the new sentence
+65	1	sound	lead-approve	42	863	81:1 125:1 128:1 131:1 134:1	exclusion with a fitting reason
+66	2	sound	lead-approve	43	951		round 2; exclusion with a fitting (long) reason
+67	1	sound	lead-approve	44	863		exclusion with a fitting reason
+68	2	defective	gate-sorted	46	1008		a CURATED[...] assignment, not a curate() call, and two existing lines of build_inventory repeated
+69	2	defective	gate-sorted	47	994		a CURATED[...] assignment, not a curate() call, keyed by `util.ad_hoc_...`, not the path
+72	2	defective	gate-sorted	51	896		a dict entry, not a curate() call, keyed by 'range', not '['
+73	1	sound	lead-approve	56	939		"MERGED with the SHA and the link (no ""as"" or backticks; the fact is right)"
+77	1	defective	lead-rework	60	1015		"says the findings alter ""numbers or actions in the consensus procedure's §4""; they change the roadmap's numbers, and §4 is what requires round 3"
+82	1	sound	lead-approve	43	871		repeat run; exclusion with a fitting reason
+83	1	sound	lead-approve	73	830		exclusion with a fitting reason
+86	1	sound	lead-approve	73	883		exclusion with a fitting reason
+89	1	sound	lead-approve	73	880	92:1	exclusion with a fitting reason
+90	1	sound	lead-approve	74	861		exclusion with a fitting reason
+93	2	sound	lead-approve	77	1275		right key and class at the right place; the reason restates the match (thin, but says it reads listening ports)
+94	1	sound	lead-approve	78	1100		right key, class and place; reason fits
+95	2	defective	gate-sorted	79	1729		"keyed by r""if 'r2' in m:"", not 'r2', and adds a test function the task did not ask for"
+96	2	defective	gate-sorted	80	1313		keyed by a regex of the call, not the plain string holding a newline
+97	1	defective	gate-sorted	81	1265		keyed by a regex of the field, not 'Z'
+98	1	defective	gate-sorted	82	1145		keyed by a regex of the call, not '['
+99	2	sound	lead-approve	77	1272		repeat run; as attempt 93
+100	1	sound	lead-approve	78	1102		repeat run; as attempt 94
+101	2	defective	gate-sorted	80	1292		keyed by a regex of the call, not the plain string holding a newline
+102	1	defective	gate-sorted	81	1271		keyed by a description of the call, not 'Z'
+106	1	sound	lead-approve	86	1223	179:1 201:1 223:1	says it printed 1.7.0 on 2026-10-03, one comment line
+107	2	defective	gate-sorted	87	940	180:1	rewrites the link to cascor#6276c459, which the task says to keep
+109	1	defective	gate-sorted	89	2810		writes excerpt line numbers (`941: ` to `949: `) into the Termination paragraph, §15's heading and its references; the task replaces one sentence
+110	1	sound	lead-approve	90	1323	183:1 227:1	exact
+112	1	sound	lead-approve	92	1948	185:1 207:1 229:1	exact
+115	1	sound	lead-approve	95	1479	120:1 188:1 193:1	states the measured result, keeps the caution; joins two comment lines into one
+117	1	defective	gate-sorted	97	1928	122:1 164:2	edits a table row's citation, not §1's item 4, which the task names; the other 870-927 citations are other tasks
+118	1	sound	lead-approve	98	880	196:1	exact to the reference
+126	2	sound	lead-approve	74	873		exclusion with a fitting reason
+127	2	sound	lead-approve	75	930		exclusion with a fitting reason
+129	1	sound	lead-approve	74	914		exclusion with a fitting reason
+130	1	sound	lead-approve	75	871	133:2	exclusion with a fitting reason
+132	1	sound	lead-approve	74	889		exclusion with a fitting reason
+135	2	sound	lead-approve	77	1453		right key, class and place; reason fits
+137	2	defective	lead-rework	79	2078		the curate() call is right, but it also wrote a comment into the a_n2 drive, a file the task only reads; the scope gate admits an optional file's edit
+140	2	defective	gate-sorted	82	1478		"keyed by r""\["", not '['; round 2 also adds a section comment"
+142	2	sound	lead-approve	78	1270		right key, class and place; reason fits
+144	2	defective	gate-sorted	81	1420		keyed by a regex of the field, not 'Z'
+147	1	sound	lead-approve	85	1392	178:1 222:1	qualifies the sentence with the Authored list's merges; first pass on this task in either round
+148	2	sound	lead-approve	86	1225		says it printed 1.7.0 on 2026-10-03, one comment line
+148	1	defective	gate-sorted	86	1217		'while this prints 1.6.0 and 1.7.0 on 2026-10-03' does not say it printed 1.7.0 on that date
+149	1	sound	lead-approve	87	939		"MERGED with the SHA, link kept (no ""as"" or backticks; the fact is right)"
+152	1	sound	lead-approve	90	1310	205:1	the right count; drops the bold, which the task did not ask to keep
+157	2	defective	gate-sorted	95	1306		leaves the quoted line 'Once ... have merged, it' unchanged; the task rewords both lines
+159	1	defective	gate-sorted	97	2290		edits P0.5's table row, not §1's item 4, which the task names
+162	1	defective	lead-rework	95	1468		"dropped ""An exit 0 is not proof of clean text"" and left a dangling ""(Corrections 1)"" line; the check tests only that ""(Corrections 1)."" survives"
+165	2	sound	lead-approve	98	879	213:1 218:1	exact to the reference, joined onto one line
+181	1	sound	lead-approve	88	1166	203:1	
+182	1	defective	lead-rework	89	1172		left excerpt line numbers (942:, 943:) in the replacement
+184	1	sound	lead-approve	91	2301	206:1	
+186	1	sound	lead-approve	93	1222		
+187	1	sound	lead-approve	94	2602		
+189	1	sound	lead-approve	96	1128	194:1	
+190	1	defective	gate-sorted	97	1945		edits a table row's citation, not §1's item 4, which the task names
+195	1	defective	gate-sorted	97	1927		edits a table row's citation, not §1's item 4, which the task names
+197	2	defective	gate-sorted	99	1054		adds a bullet with a stray copied '`0d2d826`.' line and leaves the overstated sentence in place
+200	1	sound	lead-approve	85	1387		
+204	2	defective	gate-sorted	89	989		copies the check's regex into the text: 'procedure.s §4 (says ... requires'
+210	1	defective	lead-rework	95	1467		"drops ""An exit 0 is not proof of clean text"" and adds a second ""(Corrections 1)"" line"
+211	1	defective	lead-rework	96	1166		"says Path C emits ""different timestamp formats"", not `,mmm` milliseconds"
+215	1	defective	lead-rework	95	1472		exited 0 and lists mixes tenses and omits the 54 live pins the task asks for
+216	1	sound	lead-approve	96	1139		
+226	1	sound	lead-approve	89	959		
+230	1	sound	lead-approve	100	1080	241:1	the reference, exactly
+231	1	defective	gate-sorted	101	1138	242:1	"drops ""this banner's PR"", which the task says to keep"
+232	1	sound	lead-approve	103	1223	243:1	parenthetical instead of the reference's clause; same fact
+233	2	defective	gate-sorted	104	935		replaces the cascor#680 link with a commit link, which the task says to keep
+234	1	sound	lead-approve	105	1166		the reference, exactly
+235	1	sound	lead-approve	106	939		the reference without its last clause
+236	1	sound	lead-approve	107	1323	246:1	"the reference without the bold on ""one per call"""
+237	1	sound	lead-approve	108	2301		the reference, exactly
+238	1	sound	lead-approve	109	1948		the reference, exactly
+239	1	sound	lead-approve	110	1222		the reference, exactly
+240	1	sound	lead-approve	111	2687		says B and C are separable by timestamp precision, as asked; names Path B's precision, not A's
+244	1	defective	gate-sorted	104	930		MERGED without `6276c459`, which the task asks for
+245	1	sound	lead-approve	106	959		the reference, exactly
+247	1	sound	lead-approve	111	2663		says B and C are separable by timestamp precision, as asked; names Path B's precision, not A's

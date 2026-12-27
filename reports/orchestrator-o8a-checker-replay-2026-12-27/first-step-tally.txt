@@ -1,0 +1,8 @@
+findings qwen2.5-coder:7b  think=None   units 12  defective found 6/8  sound flagged 2/4  discarded 3  dropped 3  cut 0  max out 190  s/unit 2.1
+findings qwen3:8b          think=False  units 12  defective found 6/8  sound flagged 4/4  discarded 2  dropped 4  cut 0  max out 413  s/unit 7.0
+findings qwen3:8b          think=True   units  4  defective found 0/1  sound flagged 0/3  discarded 1  dropped 0  cut 1  max out 4096  s/unit 69.4
+findings gpt-oss:20b       think=medium units 12  defective found 3/8  sound flagged 0/4  discarded 1  dropped 1  cut 0  max out 2581  s/unit 81.4
+findings gpt-oss:20b       think=high   units  1  defective found 0/0  sound flagged 0/1  discarded 0  dropped 0  cut 0  max out 674  s/unit 35.9
+checks   qwen2.5-coder:7b  think=None   units 12  defective found 3/8  sound flagged 3/4  discarded 2  dropped 3  cut 0  max out 1037  s/unit 8.3
+checks   qwen3:8b          think=False  units 12  defective found 0/8  sound flagged 1/4  discarded 0  dropped 0  cut 0  max out 704  s/unit 9.0
+checks   gpt-oss:20b       think=medium units  3  defective found 0/0  sound flagged 0/3  discarded 0  dropped 0  cut 0  max out 3791  s/unit 124.4

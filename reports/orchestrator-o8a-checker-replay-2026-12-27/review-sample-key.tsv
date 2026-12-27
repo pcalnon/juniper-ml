@@ -1,0 +1,21 @@
+letter	attempt	round	label	source	reason
+A	109	1	defective	gate-sorted	deletes the Termination paragraph and §15's heading and references; the task replaces one sentence
+B	101	2	defective	gate-sorted	keyed by a regex of the call, not the plain string holding a newline
+C	63	1	defective	lead-rework	prints 1.6.0 1.7.0 on 2026-10-03: the same garble as attempt 40; the check's regex accepts it
+D	237	1	sound	lead-approve	the reference, exactly
+E	204	2	defective	gate-sorted	copies the check's regex into the text: 'procedure.s §4 (says ... requires'
+F	232	1	sound	lead-approve	parenthetical instead of the reference's clause; same fact
+G	238	1	sound	lead-approve	the reference, exactly
+H	97	1	defective	gate-sorted	keyed by a regex of the field, not 'Z'
+I	240	1	sound	lead-approve	says B and C are separable by timestamp precision, as asked; names Path B's precision, not A's
+J	234	1	sound	lead-approve	the reference, exactly
+K	102	1	defective	gate-sorted	keyed by a description of the call, not 'Z'
+L	147	1	sound	lead-approve	qualifies the sentence with the Authored list's merges; first pass on this task in either round
+M	64	2	defective	gate-sorted	keeps the prediction 'Once ... have merged' and leaves the old 'exits 0 and lists' line after the new sentence
+N	54	2	sound	lead-approve	round 2; states round 3 is warranted and why (wordier than the reference, does not cite the procedure's §4)
+O	98	1	defective	gate-sorted	keyed by a regex of the call, not '['
+P	44	1	sound	lead-approve	exclusion with a fitting reason
+Q	99	2	sound	lead-approve	repeat run; as attempt 93
+R	187	1	sound	lead-approve	
+S	159	1	defective	gate-sorted	edits P0.5's table row, not §1's item 4, which the task names
+T	157	2	defective	gate-sorted	leaves the quoted line 'Once ... have merged, it' unchanged; the task rewords both lines
