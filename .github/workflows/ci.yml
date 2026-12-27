@@ -1013,9 +1013,10 @@ jobs:
           # tests/test_ruleset_scope_guard.py: util/ruleset_scope_guard.py -- the ~ALL
           # scope guard. Hermetic (the fetcher is injected): pins that a wide scope EXITS 1,
           # that a failed probe exits 2 rather than reading as clean, that an empty ruleset
-          # list is not a pass, and that the token-free tool never claims to check
-          # bypass_actors (redacted unauthenticated). Also pins FLEET against the
-          # release-train registry so the third hard-coded repo list cannot drift alone.
+          # list is not a pass (per repo, in a fleet run too), and that the tool never claims
+          # to check bypass_actors (redacted unauthenticated). Also pins FLEET against the
+          # release-train registry plus the five repos off the train, so the third hard-coded
+          # repo list cannot drift alone, and that the private repos' token is sent to them only.
           python3 -m unittest -v tests/test_ruleset_scope_guard.py
           # tests/test_prompt_validator_contract.py: static contract test for the
           # prompt-validator subagent (.claude/agents/prompt-validator.md) + its pinned
