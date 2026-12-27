@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-27
+
 ### Changed
 
 - **`juniper-symbol-loss-check` refuses a waiver for a lost test.** An `Allow-Symbol-Loss` trailer naming a `LOST` test
