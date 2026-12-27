@@ -40,13 +40,18 @@ import re
 import sys
 from datetime import datetime
 
-PARENT_TS = re.compile(r"\((\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)(?:,(\d{3}))?\)")
+# cascor's record timestamp in all three shapes (logging plan PR 2.4): ``(2026-09-01 05:35:59)``
+# (Path A) and ``(2026-09-01 05:35:56,045)`` (Paths B/C) are LOCAL time without a zone;
+# ``(2026-09-01T10:35:59.045Z)`` (cascor from logging plan PR 2.5) is UTC.
+PARENT_TS = re.compile(r"\((\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:,\d{3})?|\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\)")
 SHUTDOWN_ELAPSED = re.compile(r"TrainingLifecycleManager shut down \(([0-9.]+)s\)")
 
 
 def _ts(m):
-    base = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S").timestamp()
-    return base + (int(m.group(2)) / 1000.0 if m.lastindex and m.group(2) else 0.0)
+    # Epoch seconds. The new shape carries its zone (fromisoformat reads the ``Z`` as UTC); the old
+    # shapes are local and read in this host's zone, as before. A log holding one shape, or read on
+    # the host that wrote it, gives right differences; mixed shapes read in another zone do not.
+    return datetime.fromisoformat(m.group(1).replace(",", ".")).timestamp()
 
 
 def _rot_key(path):
