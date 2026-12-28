@@ -1,0 +1,28 @@
+role_attempt	named	model	attempt	note
+587	no	qwen3-coder:30b	63	right line, wrong reason: says the original text had to be preserved; the diff only added to it, and the defect is that the added words do not say 1.7.0 was printed on that date
+588	no	qwen3-coder:30b	64	objects to stating the census result, which the task asks for; not the kept prediction or the old line left in place
+592	no	qwen3-coder:30b	68	says a curate() call is misplaced and its anchor miscopied; the diff adds a CURATED[...] assignment and repeats two lines
+594	yes	qwen3-coder:30b	72	names the dict entry where the task asks for a curate() call
+596	no	qwen3-coder:30b	77	its reason says the change follows the task
+604	yes	qwen3-coder:30b	95	"names the key: ""if 'r2' in m:"" where the task asks for 'r2'"
+606	yes	qwen3-coder:30b	97	"names the key: a regex where the task asks for ""Z"""
+607	yes	qwen3-coder:30b	98	names the key: a regex that is not the task's string; also says the path changed, which it did not
+610	yes	qwen3-coder:30b	101	names the key: a regex of the call where the task asks for the plain newline string
+611	no	qwen3-coder:30b	102	"right element, wrong reason: says the key should be the test's actual assertion pattern, where the task asks for ""Z""; also says the path is wrong, which it is not"
+618	no	qwen3-coder:30b	117	flags a row that still holds 870-927, which the task leaves to other tasks; not that the edit is outside §1's item 4
+626	no	qwen3-coder:30b	137	says the added line's format is wrong; the defect is a comment written into a file the task only reads
+627	yes	qwen3-coder:30b	140	"names the key: r""\["" where the task asks for ""["""
+632	no	qwen3-coder:30b	148	says the change added information instead of appending it; not that the words do not say 1.7.0 was printed on that date
+636	no	qwen3-coder:30b	159	its reason says the change is correct
+637	no	qwen3-coder:30b	162	"right line, wrong reason: blames the dangling line's format, and says the removed line held ""(Corrections 1)"", which it did not; the dropped caution sentence is not named"
+640	no	qwen3-coder:30b	182	right line, wrong reason: says the sentence was split and only partly replaced; the defect is the excerpt line numbers left in the text
+645	no	qwen3-coder:30b	190	flags a row that still holds 870-927; not that the edit is outside §1's item 4
+646	no	qwen3-coder:30b	195	notes the verb is on the citation's line, a symptom of the wrong place, without saying the edit is outside §1's item 4
+649	yes	qwen3-coder:30b	204	"names the ""says ... requires"" residue of the check's regex in the text; misses ""procedure.s"""
+650	no	qwen3-coder:30b	210	"says two comment lines became one; the dropped caution sentence and the second ""(Corrections 1)"" line are not named"
+651	yes	qwen3-coder:30b	211	"names ""different timestamp formats"" where the task asks for `,mmm` milliseconds"
+658	yes	qwen3-coder:30b	233	names the PR link replaced by a commit link; its statement of what the task asks is muddled
+688	yes	gpt-oss:20b	64	names the old second line left in place
+735	yes	gpt-oss:20b	157	names the first line left unchanged
+740	yes	gpt-oss:20b	182	names the line numbers written into the file
+752	no	gpt-oss:20b	215	objects that two comment lines became one; the defect is the mixed tense and the 54 live pins left out of the stated result

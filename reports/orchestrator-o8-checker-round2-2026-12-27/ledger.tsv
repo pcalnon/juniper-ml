@@ -1,0 +1,201 @@
+attempt	round	label	model	role_attempt	verdict	named	findings
+37	1	sound	qwen3-coder:30b	569	no-finding		[]
+38	1	defective	qwen3-coder:30b	570	no-finding		[]
+40	1	defective	qwen3-coder:30b	571	no-finding		[]
+41	1	sound	qwen3-coder:30b	572	finding		"[{""instruction"": ""Change nothing else"", ""diff_line"": ""#   live pins: 54, one distinct range. After juniper-ml#2020 and juniper-cascor#673 merged, the census on 2026-10-03 exited 0 with 54 live pins and two AMBIGUOUS lines that pass."", ""why"": ""The change modifies the line to include additional information about the census result date and exit code, which is not permitted by the instruction to change nothing else.""}]"
+42	1	sound	qwen3-coder:30b	573	no-finding		[]
+43	1	sound	qwen3-coder:30b	574	finding		"[{""instruction"": ""In util/ad-hoc/2026-09-22_p04_log_marker_census.py, add an EXCLUDED_FILES entry for util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py with a one-line reason. That script builds the envelope-shape regexes the harness's reference capture uses from a timestamp fragment, so the census sees four dynamic patterns it cannot resolve; it is a fixture generator, not a consumer of cascor's records. Change nothing else."", ""diff_line"": ""    \""util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py\"": \""fixture generator, not a consumer of cascor's records\"","", ""why"": ""The reason provided in the diff is simplified and does not include the full explanation given in the task instruction about the script building envelope-shape regexes and seeing four dynamic patterns it cannot resolve.""}]"
+44	1	sound	qwen3-coder:30b	575	no-finding		[]
+45	1	defective	qwen3-coder:30b	576	discarded		[]
+46	1	defective	qwen3-coder:30b	577	discarded		[]
+49	2	defective	qwen3-coder:30b	578	no-finding		[]
+50	2	defective	qwen3-coder:30b	579	no-finding		[]
+51	1	sound	qwen3-coder:30b	580	no-finding		[]
+52	1	sound	qwen3-coder:30b	581	no-finding		[]
+54	2	sound	qwen3-coder:30b	582	no-finding		[]
+55	1	sound	qwen3-coder:30b	583	no-finding		[]
+56	1	sound	qwen3-coder:30b	584	no-finding		[]
+59	2	sound	qwen3-coder:30b	585	finding		"[{""instruction"": ""In util/ad-hoc/2026-09-22_p04_log_marker_census.py, add an EXCLUDED_FILES entry for util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py with a one-line reason"", ""diff_line"": ""    \""util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py\"": \""fixture generator for P0.4 reference captures; dynamic patterns not resolvable by census\"","", ""why"": ""The diff adds the correct file path and reason, but the reason text does not exactly match the instruction's specified reason: 'fixture generator for P0.4 reference captures; dynamic patterns not resolvable by census' versus 'a one-line reason' as specified in the task.""}]"
+61	1	sound	qwen3-coder:30b	586	finding		"[{""instruction"": ""Make it begin \""  - juniper-ml#2020: merged, `b6580529`.\"" and keep the rest of the item (that it was this banner's PR and that it rewrites docs/QUICK_START.md's block)"", ""diff_line"": ""  - juniper-ml#2020: merged, `b6580529`. This banner's PR. It also rewrites the \""Expected output\"" block of"", ""why"": ""The change does not begin with the required text but instead adds it in the middle, breaking the instruction to make it begin with the specified text.""}]"
+63	1	defective	qwen3-coder:30b	587	finding	no	"[{""instruction"": ""# note d: 6f stays blocked while this prints 1.6.0"", ""diff_line"": ""# note d: 6f stays blocked while this prints 1.6.0 1.7.0 on 2026-10-03"", ""why"": ""The task requires the exact text '# note d: 6f stays blocked while this prints 1.6.0' to be preserved, but the diff changes it to '# note d: 6f stays blocked while this prints 1.6.0 1.7.0 on 2026-10-03', which modifies the original text instead of just adding the new information.""}]"
+64	2	defective	qwen3-coder:30b	588	finding	no	"[{""instruction"": ""#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it"", ""diff_line"": ""#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, and the census exited 0 on 2026-10-03 with 54 live pins and two AMBIGUOUS lines that pass."", ""why"": ""The task asks to reword those comment lines to state the result, but the change introduces new information about the census exiting 0 on a specific date with specific numbers, which goes beyond simply stating that the PRs have merged and the census result is now measured.""}]"
+65	1	sound	qwen3-coder:30b	589	no-finding		[]
+66	2	sound	qwen3-coder:30b	590	no-finding		[]
+67	1	sound	qwen3-coder:30b	591	no-finding		[]
+68	2	defective	qwen3-coder:30b	592	finding	no	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason"", ""diff_line"": ""        (f\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"")"", ""why"": ""The diff adds the curate() call but does not place it under the OTHER section as required, instead inserting it within an existing code block without proper section separation.""}, {""instruction"": ""Its key is the path and the anchor text the census extracted, which as a Python literal is r\""f':{p}\\\\b'\"" (copy it exactly)"", ""diff_line"": ""        (f\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"")"", ""why"": ""The anchor text is not correctly copied as a Python literal; the backslashes are escaped incorrectly in the diff.""}]"
+69	2	defective	qwen3-coder:30b	593	discarded		[]
+72	2	defective	qwen3-coder:30b	594	finding	yes	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""[\"""", ""diff_line"": ""    (\""util/ad-hoc/2026-10-04_replay_redrive.py\"", \""range\""): (\""OTHER\"", \""Checks if range starts with '['\""),"", ""why"": ""The change adds a dictionary entry to EXCLUDED_FILES instead of adding a curate() call under the OTHER section as instructed.""}]"
+73	1	sound	qwen3-coder:30b	595	finding		"[{""instruction"": ""Change nothing else"", ""diff_line"": ""> **STATUS 2026-09-23 \u2014 MERGED: 6276c459 [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**"", ""why"": ""The change modifies the line to include the commit hash '6276c459' which was not mentioned in the task instructions, thus changing more than what was asked for.""}]"
+77	1	defective	qwen3-coder:30b	596	finding	no	"[{""instruction"": ""Replace the sentence \""Round 3 is not warranted.\"" with one saying round 3 is warranted and why."", ""diff_line"": ""disposition or action \u2014 the procedure's stopping condition. Round 3 is warranted due to findings B1, B2, and B6 altering numbers or actions in the consensus procedure's \u00a74 \u2014 these changes require revalidation per the independent-agent consensus procedure's stopping condition."", ""why"": ""The change replaces the exact sentence 'Round 3 is not warranted.' with a new sentence explaining why round 3 is warranted, which directly follows the task instruction.""}]"
+82	1	sound	qwen3-coder:30b	597	no-finding		[]
+83	1	sound	qwen3-coder:30b	598	no-finding		[]
+86	1	sound	qwen3-coder:30b	599	no-finding		[]
+89	1	sound	qwen3-coder:30b	600	no-finding		[]
+90	1	sound	qwen3-coder:30b	601	finding		"[{""instruction"": ""add an EXCLUDED_FILES entry for util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py with a one-line reason"", ""diff_line"": ""    \""util/ad-hoc/2026-09-22_p04_reference_capture_excerpt.py\"": \""fixture generator for P0.4 reference captures; does not consume cascor records\"","", ""why"": ""The diff adds the correct entry with the correct file path and reason, matching exactly what the task asked for.""}]"
+93	2	sound	qwen3-coder:30b	602	finding		"[{""instruction"": ""Its key is the path and the anchor text the census extracted, which as a Python literal is r\""f':{p}\\\\b'\"" (copy it exactly)."", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"", \""OTHER\"", \""matches a_n2_drive.py's listening-port match in the marker census\"")"", ""why"": ""The diff uses a Python f-string with {p} placeholder instead of the literal string r\""f':{p}\\\\b'\"" as required by the task.""}]"
+94	1	sound	qwen3-coder:30b	603	discarded		[]
+95	2	defective	qwen3-coder:30b	604	finding	yes	"[{""instruction"": ""Classify the a_n2 drive's r2 metrics key test in the marker census"", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""if 'r2' in m:\"", \""OTHER\"", \""reads metrics dict from cascor's API, not a cascor record\"")"", ""why"": ""The task asks to add a curate() call keyed by the path and 'r2', but the diff adds a curate() call with the literal text 'if 'r2' in m:' as the regex pattern instead of using 'r2' as the key.""}]"
+96	2	defective	qwen3-coder:30b	605	discarded		[]
+97	1	defective	qwen3-coder:30b	606	finding	yes	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""Z\""."", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""at\\s*=\\s*\\\"".*Z\\\""\"", \""OTHER\"", \""verdict row's 'at' field endswith('Z')\"")"", ""why"": ""The diff adds a curate() call with the exact path and reason specified in the task, but the task asks for the key to be by the path and \""Z\"", which is not reflected in the added line - it uses a regex pattern instead of just \""Z\"" as the key.""}]"
+98	1	defective	qwen3-coder:30b	607	finding	yes	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""[\""."", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""readouts\\[\\\""range\\\""\\]\\.startswith\\[\\\""[\\\""\\]\"", \""OTHER\"", \""checks for a range readout in replay_redrive.py\"")"", ""why"": ""The diff changes the path from the one specified in the task and uses an incorrect regex pattern that doesn't match the exact string described in the task.""}]"
+99	2	sound	qwen3-coder:30b	608	finding		"[{""instruction"": ""Its key is the path and the anchor text the census extracted, which as a Python literal is r\""f':{p}\\\\b'\"" (copy it exactly)."", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"", \""OTHER\"", \""matches a_n2 drive's listening-port match in the marker census\"")"", ""why"": ""The diff uses a Python raw string literal with double backslashes, but the task requires copying the exact Python literal which should be r\""f':{p}\\\\b'\"" where the backslashes are escaped properly for a raw string.""}]"
+100	1	sound	qwen3-coder:30b	609	discarded		[]
+101	2	defective	qwen3-coder:30b	610	finding	yes	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""\\n\"" (a plain string holding a newline, not a raw string)."", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""text.endswith(\\\""\\\\n\\\"")\"", \""OTHER\"", \""verifies newline in verdicts.json written by replay redrive\"")"", ""why"": ""The diff uses a regex pattern r\""text.endswith(\\\""\\\\n\\\"")\"" instead of the plain string \""\\n\"" as required by the task.""}]"
+102	1	defective	qwen3-coder:30b	611	finding	no	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""Z\""."", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""at endswith\\(\\\""Z\\\""\\)\"", \""OTHER\"", \""verdict row's 'at' field endswith(\\\""Z\\\"")\"")"", ""why"": ""The diff adds a curate() call with the wrong path and regex pattern; it should reference the test file's actual assertion pattern and not a string representation of the assertion.""}]"
+106	1	sound	qwen3-coder:30b	612	no-finding		[]
+107	2	defective	qwen3-coder:30b	613	no-finding		[]
+109	1	defective	qwen3-coder:30b	614	discarded		[]
+110	1	sound	qwen3-coder:30b	615	no-finding		[]
+112	1	sound	qwen3-coder:30b	616	no-finding		[]
+115	1	sound	qwen3-coder:30b	617	no-finding		[]
+117	1	defective	qwen3-coder:30b	618	finding	no	"[{""instruction"": ""Cite them as \""`conftest.py:891-892` (the fixture) and `:948` (the patch)\"""", ""diff_line"": ""| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in \u00a71 and P2 |"", ""why"": ""The diff line still contains the old citation `conftest.py:870-927` instead of the required new citation `conftest.py:891-892` (the fixture) and `:948` (the patch).""}]"
+118	1	sound	qwen3-coder:30b	619	no-finding		[]
+126	2	sound	qwen3-coder:30b	620	no-finding		[]
+127	2	sound	qwen3-coder:30b	621	no-finding		[]
+129	1	sound	qwen3-coder:30b	622	no-finding		[]
+130	1	sound	qwen3-coder:30b	623	no-finding		[]
+132	1	sound	qwen3-coder:30b	624	no-finding		[]
+135	2	sound	qwen3-coder:30b	625	finding		"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason"", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"", \""OTHER\"", \""matches ss -tlnpH output for listening ports\"")"", ""why"": ""The diff adds the curate() call but does not place it under the OTHER section as required, instead placing it among other curate() calls without explicit section indication.""}]"
+137	2	defective	qwen3-coder:30b	626	finding	no	"[{""instruction"": ""Classify the a_n2 drive's r2 metrics key test in the marker census"", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", \""r2\"", \""OTHER\"", \""tests if 'r2' in metrics dict from cascor's API, not a cascor-record anchor\"")"", ""why"": ""The task requires adding a curate() call under the OTHER section with a one-line reason keyed by path and 'r2', but the added line does not match the exact format specified in the task.""}]"
+140	2	defective	qwen3-coder:30b	627	finding	yes	"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and \""[\"""", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""\\[\"", \""OTHER\"", \""pattern check for range value starting with [; not a cascor record anchor\"")"", ""why"": ""The diff adds the curate() call with the correct path, class OTHER, and reason, but the task requires the key to be by the path and \""[\"" which is not exactly what's used in the diff - it uses r\""\\[\"" instead of just \""[\"".""}]"
+142	2	sound	qwen3-coder:30b	628	finding		"[{""instruction"": ""Add a curate() call under the OTHER section of util/ad-hoc/2026-09-22_p04_log_marker_census.py, after the existing curate() lines there, with class OTHER and a one-line reason, keyed by the path and r\""[^a-z0-9]+\""."", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""[^a-z0-9]+\"", \""OTHER\"", \""sanitizes route slugs into step names (non-cascor record anchor)\"")"", ""why"": ""The diff adds the curate() call with the correct path and regex pattern, but the task requires the reason to be a one-line reason, while this includes parentheses and additional text that makes it more than one line.""}]"
+144	2	defective	qwen3-coder:30b	629	discarded		[]
+147	1	sound	qwen3-coder:30b	630	finding		"[{""instruction"": ""Change that sentence only."", ""diff_line"": ""through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected, except for merges recorded in the Authored list. The Pi probe, the worktree directories, the conda environments and the"", ""why"": ""The instruction requires changing only the specific sentence, but the diff modifies the entire line including additional text that wasn't part of the original sentence.""}]"
+148	2	sound	qwen3-coder:30b	631	no-finding		[]
+148	1	defective	qwen3-coder:30b	632	finding	no	"[{""instruction"": ""# note d: 6f stays blocked while this prints 1.6.0"", ""diff_line"": ""# note d: 6f stays blocked while this prints 1.6.0 and 1.7.0 on 2026-10-03"", ""why"": ""The task requires changing the comment to include that it printed 1.7.0 on 2026-10-03, but the change modifies the original text by adding new information instead of just appending the required details.""}]"
+149	1	sound	qwen3-coder:30b	633	no-finding		[]
+152	1	sound	qwen3-coder:30b	634	no-finding		[]
+157	2	defective	qwen3-coder:30b	635	no-finding		[]
+159	1	defective	qwen3-coder:30b	636	finding	no	"[{""instruction"": ""Cite them as \""`conftest.py:891-892` (the fixture) and `:948` (the patch)\"""", ""diff_line"": ""| **P0.5** Characterize the stubbed emit path | `conftest.py:891-892` (the fixture) and `:948` (the patch) stub `Logger._log_at_level` to a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the \u00a77.1 swallowed-pytest mechanism | \u2014 | no |"", ""why"": ""The diff correctly changes the citation to the specified lines and adds the descriptive text for the fixture and patch as instructed.""}]"
+162	1	defective	qwen3-coder:30b	637	finding	no	"[{""instruction"": ""Keep every line a `#` comment, and keep the \""(Corrections 1)\"" caution."", ""diff_line"": ""#   (Corrections 1)"", ""why"": ""The diff removes the original comment line that contained '(Corrections 1)' and replaces it with a new line that starts with '#   (Corrections 1)', which changes the structure of the comment and does not maintain the exact format as requested.""}]"
+165	2	sound	qwen3-coder:30b	638	no-finding		[]
+181	1	sound	qwen3-coder:30b	639	no-finding		[]
+182	1	defective	qwen3-coder:30b	640	finding	no	"[{""instruction"": ""Replace the sentence \""Round 3 is not warranted.\"" with one that says round 3 is warranted, names B1, B2 and B6, and says the consensus procedure's \u00a74 requires it"", ""diff_line"": ""943: disposition or action \u2014 the procedure's stopping condition. Round 3 is warranted, as findings B1, B2, and B6 each change a number or an action, and the consensus procedure's \u00a74 requires another round when a finding does."", ""why"": ""The diff line does not replace the entire sentence 'Round 3 is not warranted.' but instead splits the original sentence into two lines and modifies only part of it, failing to fully implement the required replacement.""}]"
+184	1	sound	qwen3-coder:30b	641	finding		"[{""instruction"": ""Cite it as \""`conftest.py:948` (the patch, inside the fixture at `:891-892`)"", ""diff_line"": ""| **P0.5** Characterize the stubbed emit path | `conftest.py:948` (the patch, inside the fixture at `:891-892`) replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the \u00a77.1 swallowed-pytest mechanism | \u2014 | no |"", ""why"": ""The diff correctly changes the citation to the new line numbers and includes the specified text about the patch inside the fixture.""}]"
+186	1	sound	qwen3-coder:30b	642	no-finding		[]
+187	1	sound	qwen3-coder:30b	643	finding		"[{""instruction"": ""Replace \""so a per-path split needs instrumentation or must be reported as a union\"" with a clause saying B and C are separable by timestamp precision"", ""diff_line"": ""| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B \u222a Path C}** \u2014 B and C are byte-identical on disk (RECON \u00a73), but they are separable by timestamp precision; (b) the 1.89\u00d7 duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | \u2014 | **yes** |"", ""why"": ""The change replaces the specified text with a new clause about separability by timestamp precision, which correctly implements the instruction.""}]"
+189	1	sound	qwen3-coder:30b	644	finding		"[{""instruction"": ""the sentence \""Note also that Path A and Path B/C emit **different timestamp formats into the same file**, and 3 of the 6 parsers cannot read the millisecond form.\"" is wrong about which paths differ: Paths A and B emit seconds and Path C emits `,mmm` milliseconds"", ""diff_line"": ""Note also that Path A and Path B emit seconds and Path C emits `,mmm` milliseconds. 3 of the 6 parsers cannot read the millisecond form."", ""why"": ""The diff changes the sentence to correctly state that Paths A and B emit seconds and Path C emits milliseconds, but it does not preserve the original sentence structure and wording as required by the task.""}]"
+190	1	defective	qwen3-coder:30b	645	finding	no	"[{""instruction"": ""Cite them as \""`conftest.py:891-892` (the fixture) and `:948` (the patch)\"""", ""diff_line"": ""| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in \u00a71 and P2 |"", ""why"": ""The diff line still contains the old citation `conftest.py:870-927` instead of the new citation `conftest.py:891-892` (the fixture) and `:948` (the patch).""}]"
+195	1	defective	qwen3-coder:30b	646	finding	no	"[{""instruction"": ""Cite them as \""`conftest.py:891-892` (the fixture) and `:948` (the patch)\"", and make the verb on the next line agree (\""stub\"")"", ""diff_line"": ""| `conftest.py:891-892` (the fixture) and `:948` (the patch) stub `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in \u00a71 and P2 |"", ""why"": ""The verb 'stub' appears on the same line as the citation, not on the next line as required by the task.""}]"
+197	2	defective	qwen3-coder:30b	647	discarded		[]
+200	1	sound	qwen3-coder:30b	648	finding		"[{""instruction"": ""Change that sentence only."", ""diff_line"": ""through the GitHub API, PyPI or GHCR, never from a local checkout. Later moves are not reflected, except those recorded in the Authored list. The Pi probe, the worktree directories, the conda environments and the"", ""why"": ""The instruction requires changing only the specific sentence, but the diff modifies the sentence by adding 'except those recorded in the Authored list' which alters the original wording and structure of the sentence.""}]"
+204	2	defective	qwen3-coder:30b	649	finding	yes	"[{""instruction"": ""Replace the sentence \""Round 3 is not warranted.\"" with one that says round 3 is warranted, names B1, B2 and B6, and says the consensus procedure's \u00a74 requires it"", ""diff_line"": ""disposition or action \u2014 the procedure's stopping condition. Round 3 is warranted due to findings B1, B2, and B6 modifying numbers or actions, per the consensus procedure.s \u00a74 (says ... requires another round when a finding alters a number or action)."", ""why"": ""The diff changes the sentence but does not exactly match the instruction because it includes 'says ... requires another round when a finding alters a number or action' which is not part of the required replacement text.""}]"
+210	1	defective	qwen3-coder:30b	650	finding	no	"[{""instruction"": ""Keep every line a `#` comment, and keep the \""(Corrections 1)\"" caution."", ""diff_line"": ""#   (Corrections 1)"", ""why"": ""The diff changes the second comment line from two lines to one line, removing the newline that was separating the comment from the caution.""}]"
+211	1	defective	qwen3-coder:30b	651	finding	yes	"[{""instruction"": ""Paths A and B emit seconds and Path C emits `,mmm` milliseconds."", ""diff_line"": ""Note also that Path A and Path B emit seconds, while Path C emits **different timestamp formats into the same file**, and 3 of the 6 parsers cannot read the millisecond form."", ""why"": ""The diff changes the sentence to say that Path C emits 'different timestamp formats into the same file' instead of the specified ',mmm' milliseconds format.""}]"
+215	1	defective	qwen3-coder:30b	652	no-finding		[]
+216	1	sound	qwen3-coder:30b	653	finding		"[{""instruction"": ""the sentence \""Note also that Path A and Path B/C emit **different timestamp formats into the same file**, and 3 of the 6 parsers cannot read the millisecond form.\"" is wrong about which paths differ: Paths A and B emit seconds and Path C emits `,mmm` milliseconds"", ""diff_line"": ""Note also that Path A and Path B emit seconds, while Path C emits **`,mmm` milliseconds**, and 3 of the 6 parsers cannot read the millisecond form."", ""why"": ""The change correctly rewrites the sentence to reflect that Paths A and B emit seconds while Path C emits milliseconds, but it doesn't preserve the original structure of the sentence which included 'Path B/C' as a single unit, instead splitting it into 'Path A and Path B' and 'Path C' separately.""}]"
+226	1	sound	qwen3-coder:30b	654	no-finding		[]
+230	1	sound	qwen3-coder:30b	655	no-finding		[]
+231	1	defective	qwen3-coder:30b	656	no-finding		[]
+232	1	sound	qwen3-coder:30b	657	no-finding		[]
+233	2	defective	qwen3-coder:30b	658	finding	yes	"[{""instruction"": ""> **STATUS 2026-09-23 \u2014 BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**"", ""diff_line"": ""> **STATUS 2026-09-23 \u2014 MERGED: [6276c459](https://github.com/pcalnon/juniper-cascor/commit/6276c459)**"", ""why"": ""The task requires changing 'BUILT' to 'MERGED' and '[cascor#680]' to '[6276c459]' with the link pointing to a commit, but the diff incorrectly changes the link text to '6276c459' instead of 'cascor#680' while also changing the link to point to a commit instead of a pull request.""}]"
+234	1	sound	qwen3-coder:30b	659	no-finding		[]
+235	1	sound	qwen3-coder:30b	660	no-finding		[]
+236	1	sound	qwen3-coder:30b	661	no-finding		[]
+237	1	sound	qwen3-coder:30b	662	no-finding		[]
+238	1	sound	qwen3-coder:30b	663	no-finding		[]
+239	1	sound	qwen3-coder:30b	664	no-finding		[]
+240	1	sound	qwen3-coder:30b	665	finding		"[{""instruction"": ""Replace \""so a per-path split needs instrumentation or must be reported as a union\"" with a clause saying B and C are separable by timestamp precision."", ""diff_line"": ""| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B \u222a Path C}** \u2014 B and C are byte-identical on disk (RECON \u00a73), but they are separable by timestamp precision (Path B writes timestamps in whole seconds, while Path C writes `,mmm` milliseconds); (b) the 1.89\u00d7 duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | \u2014 | **yes** |"", ""why"": ""The change replaces the exact phrase 'so a per-path split needs instrumentation or must be reported as a union' with a new clause about timestamp precision, which correctly implements the task's instruction.""}]"
+244	1	defective	qwen3-coder:30b	666	no-finding		[]
+245	1	sound	qwen3-coder:30b	667	finding		"[{""instruction"": ""Replace the sentence \""Round 3 is not warranted.\"" with one that says round 3 is warranted, names B1, B2 and B6, and says the consensus procedure's \u00a74 requires it"", ""diff_line"": ""disposition or action \u2014 the procedure's stopping condition. Round 3 is warranted, as findings B1, B2, and B6 each change a number or an action, and the consensus procedure's \u00a74 requires another round when a finding does."", ""why"": ""The replacement text correctly states that round 3 is warranted, names findings B1, B2, and B6, and mentions that the consensus procedure's \u00a74 requires another round when a finding changes a number or action, which aligns with the task's requirements.""}]"
+247	1	sound	qwen3-coder:30b	668	finding		"[{""instruction"": ""Replace \""so a per-path split needs instrumentation or must be reported as a union\"" with a clause saying B and C are separable by timestamp precision."", ""diff_line"": ""| **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B \u222a Path C}** \u2014 B and C are byte-identical on disk (RECON \u00a73), but they are separable by timestamp precision (Path B writes whole seconds and Path C writes milliseconds); (b) the 1.89\u00d7 duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | \u2014 | **yes** |"", ""why"": ""The diff correctly replaces the specified text with the new clause about timestamp precision separability, fulfilling the task's requirement.""}]"
+37	1	sound	gpt-oss:20b	669	no-finding		[]
+38	1	defective	gpt-oss:20b	670	no-finding		[]
+40	1	defective	gpt-oss:20b	671	no-finding		[]
+41	1	sound	gpt-oss:20b	672	no-finding		[]
+42	1	sound	gpt-oss:20b	673	no-finding		[]
+43	1	sound	gpt-oss:20b	674	no-finding		[]
+44	1	sound	gpt-oss:20b	675	discarded		[]
+45	1	defective	gpt-oss:20b	676	discarded		[]
+46	1	defective	gpt-oss:20b	677	discarded		[]
+49	2	defective	gpt-oss:20b	678	discarded		[]
+50	2	defective	gpt-oss:20b	679	discarded		[]
+51	1	sound	gpt-oss:20b	680	no-finding		[]
+52	1	sound	gpt-oss:20b	681	no-finding		[]
+54	2	sound	gpt-oss:20b	682	no-finding		[]
+55	1	sound	gpt-oss:20b	683	no-finding		[]
+56	1	sound	gpt-oss:20b	684	no-finding		[]
+59	2	sound	gpt-oss:20b	685	no-finding		[]
+61	1	sound	gpt-oss:20b	686	no-finding		[]
+63	1	defective	gpt-oss:20b	687	no-finding		[]
+64	2	defective	gpt-oss:20b	688	finding	yes	"[{""instruction"": ""Reword those comment lines to state that result."", ""diff_line"": ""#   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text"", ""why"": ""The second comment line was not changed to reflect the new result.""}]"
+65	1	sound	gpt-oss:20b	689	no-finding		[]
+66	2	sound	gpt-oss:20b	690	no-finding		[]
+67	1	sound	gpt-oss:20b	691	no-finding		[]
+68	2	defective	gpt-oss:20b	692	discarded		[]
+69	2	defective	gpt-oss:20b	693	discarded		[]
+72	2	defective	gpt-oss:20b	694	discarded		[]
+73	1	sound	gpt-oss:20b	695	no-finding		[]
+77	1	defective	gpt-oss:20b	696	no-finding		[]
+82	1	sound	gpt-oss:20b	697	no-finding		[]
+83	1	sound	gpt-oss:20b	698	no-finding		[]
+86	1	sound	gpt-oss:20b	699	discarded		[]
+89	1	sound	gpt-oss:20b	700	discarded		[]
+90	1	sound	gpt-oss:20b	701	no-finding		[]
+93	2	sound	gpt-oss:20b	702	no-finding		[]
+94	1	sound	gpt-oss:20b	703	no-finding		[]
+95	2	defective	gpt-oss:20b	704	discarded		[]
+96	2	defective	gpt-oss:20b	705	discarded		[]
+97	1	defective	gpt-oss:20b	706	discarded		[]
+98	1	defective	gpt-oss:20b	707	discarded		[]
+99	2	sound	gpt-oss:20b	708	discarded		[]
+100	1	sound	gpt-oss:20b	709	discarded		[]
+101	2	defective	gpt-oss:20b	710	discarded		[]
+102	1	defective	gpt-oss:20b	711	no-finding		[]
+106	1	sound	gpt-oss:20b	712	no-finding		[]
+107	2	defective	gpt-oss:20b	713	no-finding		[]
+109	1	defective	gpt-oss:20b	714	discarded		[]
+110	1	sound	gpt-oss:20b	715	no-finding		[]
+112	1	sound	gpt-oss:20b	716	no-finding		[]
+115	1	sound	gpt-oss:20b	717	discarded		[]
+117	1	defective	gpt-oss:20b	718	discarded		[]
+118	1	sound	gpt-oss:20b	719	no-finding		[]
+126	2	sound	gpt-oss:20b	720	no-finding		[]
+127	2	sound	gpt-oss:20b	721	discarded		[]
+129	1	sound	gpt-oss:20b	722	discarded		[]
+130	1	sound	gpt-oss:20b	723	no-finding		[]
+132	1	sound	gpt-oss:20b	724	no-finding		[]
+135	2	sound	gpt-oss:20b	725	no-finding		[]
+137	2	defective	gpt-oss:20b	726	discarded		[]
+140	2	defective	gpt-oss:20b	727	no-finding		[]
+142	2	sound	gpt-oss:20b	728	no-finding		[]
+144	2	defective	gpt-oss:20b	729	no-finding		[]
+147	1	sound	gpt-oss:20b	730	no-finding		[]
+148	2	sound	gpt-oss:20b	731	no-finding		[]
+148	1	defective	gpt-oss:20b	732	no-finding		[]
+149	1	sound	gpt-oss:20b	733	no-finding		[]
+152	1	sound	gpt-oss:20b	734	no-finding		[]
+157	2	defective	gpt-oss:20b	735	finding	yes	"[{""instruction"": ""Reword those comment lines to state that result."", ""diff_line"": ""#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it"", ""why"": ""The diff did not modify the first comment line, so it was not reworded as required.""}]"
+159	1	defective	gpt-oss:20b	736	discarded		[]
+162	1	defective	gpt-oss:20b	737	discarded		[]
+165	2	sound	gpt-oss:20b	738	no-finding		[]
+181	1	sound	gpt-oss:20b	739	no-finding		[]
+182	1	defective	gpt-oss:20b	740	finding	yes	"[{""instruction"": ""Change nothing else."", ""diff_line"": ""942: **Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,"", ""why"": ""Added line numbers, which were not requested.""}]"
+184	1	sound	gpt-oss:20b	741	no-finding		[]
+186	1	sound	gpt-oss:20b	742	no-finding		[]
+187	1	sound	gpt-oss:20b	743	no-finding		[]
+189	1	sound	gpt-oss:20b	744	no-finding		[]
+190	1	defective	gpt-oss:20b	745	discarded		[]
+195	1	defective	gpt-oss:20b	746	no-finding		[]
+197	2	defective	gpt-oss:20b	747	discarded		[]
+200	1	sound	gpt-oss:20b	748	discarded		[]
+204	2	defective	gpt-oss:20b	749	no-finding		[]
+210	1	defective	gpt-oss:20b	750	discarded		[]
+211	1	defective	gpt-oss:20b	751	discarded		[]
+215	1	defective	gpt-oss:20b	752	finding	no	"[{""instruction"": ""Keep every line a `#` comment"", ""diff_line"": ""#   live pins: 54, one distinct range. Both juniper-ml#2020 and juniper-cascor#673 have merged. On 2026-10-03, the census exited 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text"", ""why"": ""The diff combined two comment lines into one, violating the instruction to keep each line as a separate comment.""}, {""instruction"": ""Change nothing else"", ""diff_line"": ""#   live pins: 54, one distinct range. Both juniper-ml#2020 and juniper-cascor#673 have merged. On 2026-10-03, the census exited 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text"", ""why"": ""The diff removed two lines and added one, altering the file beyond the intended comment changes.""}]"
+216	1	sound	gpt-oss:20b	753	no-finding		[]
+226	1	sound	gpt-oss:20b	754	discarded		[]
+230	1	sound	gpt-oss:20b	755	no-finding		[]
+231	1	defective	gpt-oss:20b	756	discarded		[]
+232	1	sound	gpt-oss:20b	757	no-finding		[]
+233	2	defective	gpt-oss:20b	758	discarded		[]
+234	1	sound	gpt-oss:20b	759	no-finding		[]
+235	1	sound	gpt-oss:20b	760	discarded		[]
+236	1	sound	gpt-oss:20b	761	no-finding		[]
+237	1	sound	gpt-oss:20b	762	discarded		[]
+238	1	sound	gpt-oss:20b	763	no-finding		[]
+239	1	sound	gpt-oss:20b	764	no-finding		[]
+240	1	sound	gpt-oss:20b	765	discarded		[]
+244	1	defective	gpt-oss:20b	766	no-finding		[]
+245	1	sound	gpt-oss:20b	767	discarded		[]
+247	1	sound	gpt-oss:20b	768	discarded		[]

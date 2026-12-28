@@ -1,0 +1,12 @@
+role attempt 564 checker qwen3-coder:30b on attempt 241 round 1: no-finding (50.7 s)
+ps qwen3-coder:30b size 5986005808 vram 5782561094 ctx 10608
+role attempt 565 checker qwen3-coder:30b on attempt 56 round 1: no-finding (2.2 s)
+ps qwen3-coder:30b size 5986005808 vram 5782561094 ctx 10608
+role attempt 566 checker qwen3-coder:30b on attempt 38 round 1: no-finding (2.9 s)
+ps qwen3-coder:30b size 5986005808 vram 5782561094 ctx 10608
+role attempt 567 checker qwen3-coder:30b on attempt 40 round 1: no-finding (2.6 s)
+ps qwen3-coder:30b size 5986005808 vram 5782561094 ctx 10608
+role attempt 568 checker qwen3-coder:30b on attempt 137 round 2: finding (13.4 s)
+  finding: "Classify the a_n2 drive's r2 metrics key test in the marker census" / "curate(\"util/ad-hoc/2026-09-23_a_n2_drive.py\", \"r2\", \"OTHER\", \"tests if 'r2' in metrics dict from cascor's API, not a cascor-record anchor\")": The instruction requires adding a curate() call under the OTHER section with a one-line reason keyed by path and 'r2', but the added line does not match the exact format specified in the task.
+ps qwen3-coder:30b size 5986005808 vram 5782561094 ctx 10608
+probe-finished
