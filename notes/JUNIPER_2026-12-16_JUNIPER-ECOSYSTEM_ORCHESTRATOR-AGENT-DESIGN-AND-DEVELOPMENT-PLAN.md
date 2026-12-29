@@ -1021,11 +1021,11 @@ The Overtoad accepted all six recommendations.
 |---|---|---|
 | 1 Build it | built in juniper-orchestrator as this section describes, and run in shadow on every round of every local attempt from its first deploy | the build, O8e |
 | 2 Its bar | §12.7's bar, over at least 30 unseen units of which at least 10 are defective, with the gate-passing diffs reported apart | `role compare`; the Overtoad confirms a certification |
-| 3 After the bar | its findings go to the local model as the feedback for one more round, and to the lead with the diff, as §12.4 has it | after certification, not before |
+| 3 After the bar | its findings go to the local model as the feedback for one more round, and to the lead with the diff, as §12.4 has it; a finding fails no attempt (ruled the same day, below) | after certification, not before |
 | 4 Wording | no fields for kept and wanted texts yet; they are added when a miss on an unseen attempt traces to phrasing | the decompositions |
 | 5 The model checker | left as it is until the code check's shadow numbers are in | `roles.yaml`'s `checker` |
 
-Question 3 asked two things and recommended one. Whether a finding may also fail an attempt as a gate does carried no recommendation, so this plan reads it as not ruled: a finding fails no attempt, in shadow or after certification, until the Overtoad says it may.
+**A finding fails no attempt, for now (ruled 2026-12-29).** Question 3 asked two things and recommended one: whether a finding may also fail an attempt as a gate does carried no recommendation. Asked, the Overtoad ruled: "let's assume that feedback only is right for now: a finding doesn't fail an attempt. after certification, we can revisit this question with the additional information available. this answer should be factual, based on observed behavior." So the question reopens after certification, and it is answered from what the shadow record shows: for each rule, how many findings fell on attempts that passed every gate and the lead approved, where failing the attempt would have cost a sound diff, and how many fell on attempts a gate failed or the lead sent to rework. O8e's record has to hold that count.
 
 The build is phase O8e, after §12.5's four. It runs in a thread of its own and records its result in §9.
 
