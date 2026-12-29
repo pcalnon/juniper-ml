@@ -1,0 +1,18 @@
+unseen units: 0 labeled (0 failed a gate, 0 passed every gate); 0 passed every gate with no verdict yet; 0 excluded; 0 repeated an earlier diff
+code: 0 of 0 unit(s) answered (0 missing), 0.0 s in the model
+  defective 0: a finding on 0, naming the defect on 0 (unjudged 0)
+  sound 0: a finding on 0
+  discarded replies 0; findings dropped by the check 0
+  bar (plan §12.7): units no, named no, false_alarms no, discarded yes, met no
+-- gate failed --
+code: 0 of 0 unit(s) answered (0 missing), 0.0 s in the model
+  defective 0: a finding on 0, naming the defect on 0 (unjudged 0)
+  sound 0: a finding on 0
+  discarded replies 0; findings dropped by the check 0
+  bar (plan §12.7): units no, named no, false_alarms no, discarded yes, met no
+-- gate passed --
+code: 0 of 0 unit(s) answered (0 missing), 0.0 s in the model
+  defective 0: a finding on 0, naming the defect on 0 (unjudged 0)
+  sound 0: a finding on 0
+  discarded replies 0; findings dropped by the check 0
+  bar (plan §12.7): units no, named no, false_alarms no, discarded yes, met no

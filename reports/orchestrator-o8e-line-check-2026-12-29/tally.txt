@@ -1,0 +1,17 @@
+code: 100 of 100 unit(s) answered (0 missing), 4.1 s in the model
+  defective 39: a finding on 30, naming the defect on 30 (unjudged 0)
+  sound 61: a finding on 0
+  discarded replies 0; findings dropped by the check 0
+  bar (plan §12.7): units yes, named no, false_alarms yes, discarded yes, met no
+  rule call: a finding on 0 sound and 6 defective unit(s)
+  rule extent: a finding on 0 sound and 2 defective unit(s)
+  rule file: a finding on 0 sound and 2 defective unit(s)
+  rule keep: a finding on 0 sound and 2 defective unit(s)
+  rule keep-link: a finding on 0 sound and 2 defective unit(s)
+  rule key: a finding on 0 sound and 10 defective unit(s)
+  rule one-line: a finding on 0 sound and 5 defective unit(s)
+  rule place: a finding on 0 sound and 5 defective unit(s)
+  rule residue: a finding on 0 sound and 2 defective unit(s)
+  rule say: a finding on 0 sound and 2 defective unit(s)
+  rule section: a finding on 0 sound and 1 defective unit(s)
+  rule untouched: a finding on 0 sound and 2 defective unit(s)
