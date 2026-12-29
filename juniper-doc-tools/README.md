@@ -95,7 +95,7 @@ The rules, the places the checker still differs from GitHub, and the error text 
 **Live** on PyPI, published independently of the meta-package on `juniper-doc-tools-v*` tags. Adopted
 by all eight Juniper repositories' documentation-link CI lanes (the per-repo
 `scripts/check_doc_links.py` copies were deleted). The current version is shown by the badge above;
-see [`CHANGELOG.md`](./CHANGELOG.md). Pin `juniper-doc-tools>=0.1.0,<0.2.0`.
+see [`CHANGELOG.md`](./CHANGELOG.md). Pin `juniper-doc-tools>=0.1.0,<0.3.0`.
 
 ## Design
 
