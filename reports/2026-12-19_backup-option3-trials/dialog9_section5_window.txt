@@ -1,0 +1,4 @@
+Dialog 9 (when §5 starts), 2026-12-22, thread T-01a28e52-04ac-739b-a3e9-70beb281144b, answer read at 12:22:19Z.
+Put: §2.2's window (dlist to 05:00 CST) closed at 05:00 on 12-22; (a) start §5 now, overriding §2.2; (b) wait for tonight's window, after the 12-22 run and before 05:00 CST; (c) as (b), with §5's cutoff moved from 05:00 to 06:30 CST, before the 07:00 run. Recommended: (c).
+Answer, verbatim: "i concur. let's go with option c"
+Read as: §5 starts after the 12-22 run has finished (its dlist written) and no later than 06:30 CST on 12-23. The trial client and exporter stay running until then. A runbook departure; lands with the results PR.

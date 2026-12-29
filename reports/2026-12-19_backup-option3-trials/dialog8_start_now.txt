@@ -1,0 +1,4 @@
+Dialog 8 (start inside a backup run), 2026-12-21, thread T-01a28e52-04ac-739b-a3e9-70beb281144b, answer read at 14:17:30Z.
+Put: today's run started 07:00 CST; run §3.1 to §4.2 now (light I/O) and hold §5 until tonight's dlist (a departure from §2.2's letter), or wait and start everything after tonight's run? Recommended: run §3.1 to §4.2 now.
+Answer, verbatim: "let's start now"
+Read as: §3.1 to §4.2 now; §5 waits for today's dlist and starts no later than 05:00 CST. Lands with the results PR.

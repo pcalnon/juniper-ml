@@ -1,0 +1,4 @@
+Dialog 10 (T-1 blocked at the folders), 2026-12-22, thread T-01a28e52-04ac-739b-a3e9-70beb281144b, answer read at 00:11:18Z.
+Put: (a) temporarily grant u:dbxtrial:rwx on Backups/ and Yamaguchi/, read T-1 per file, then revert to r-x and watch 1 h for persistence (recommended); (b) stop, record T-1/T-2 failed at folder level, tear down; (c) (a) without the revert.
+Answer, verbatim: "let's try option (a)"
+A departure from option 3's grants for the trial only; lands with the results PR.
