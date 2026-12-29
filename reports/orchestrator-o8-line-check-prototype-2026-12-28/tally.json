@@ -1,0 +1,141 @@
+{
+  "units": 100,
+  "defective": 39,
+  "sound": 61,
+  "defective_finding": 30,
+  "sound_finding": 0,
+  "per_rule": {
+    "call": {
+      "sound": [],
+      "defective": [
+        45,
+        46,
+        49,
+        68,
+        69,
+        72
+      ]
+    },
+    "extent": {
+      "sound": [],
+      "defective": [
+        109,
+        182
+      ]
+    },
+    "file": {
+      "sound": [],
+      "defective": [
+        95,
+        137
+      ]
+    },
+    "keep": {
+      "sound": [],
+      "defective": [
+        38,
+        231
+      ]
+    },
+    "keep-link": {
+      "sound": [],
+      "defective": [
+        107,
+        233
+      ]
+    },
+    "key": {
+      "sound": [],
+      "defective": [
+        45,
+        46,
+        49,
+        95,
+        96,
+        97,
+        98,
+        101,
+        102,
+        140,
+        144
+      ]
+    },
+    "one-line": {
+      "sound": [],
+      "defective": [
+        49,
+        68,
+        69,
+        72,
+        140
+      ]
+    },
+    "place": {
+      "sound": [],
+      "defective": [
+        117,
+        159,
+        190,
+        195,
+        197
+      ]
+    },
+    "residue": {
+      "sound": [],
+      "defective": [
+        109,
+        182
+      ]
+    },
+    "say": {
+      "sound": [],
+      "defective": [
+        50,
+        244
+      ]
+    },
+    "section": {
+      "sound": [],
+      "defective": [
+        140
+      ]
+    },
+    "untouched": {
+      "sound": [],
+      "defective": [
+        64,
+        157
+      ]
+    }
+  },
+  "applied": {
+    "call": {
+      "sound": 23,
+      "defective": 15
+    },
+    "file": {
+      "sound": 61,
+      "defective": 39
+    },
+    "keep": {
+      "sound": 13,
+      "defective": 16
+    },
+    "place": {
+      "sound": 38,
+      "defective": 24
+    },
+    "residue": {
+      "sound": 61,
+      "defective": 39
+    },
+    "say": {
+      "sound": 15,
+      "defective": 10
+    },
+    "untouched": {
+      "sound": 15,
+      "defective": 14
+    }
+  }
+}

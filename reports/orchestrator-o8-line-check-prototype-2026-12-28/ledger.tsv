@@ -1,0 +1,101 @@
+attempt	round	label	source	task_id	verdict	rules	findings
+37	1	sound	lead-approve	22	no-finding		[]
+38	1	defective	lead-rework	23	finding	keep	"[{""rule"": ""keep"", ""why"": ""the task says to keep it, and the added lines drop \""banner's\"""", ""diff_line"": ""  - juniper-ml#2020: this banner's PR. It also rewrites the \""Expected output\"" block of""}]"
+40	1	defective	lead-rework	26	no-finding		[]
+41	1	sound	lead-approve	28	no-finding		[]
+42	1	sound	lead-approve	42	no-finding		[]
+43	1	sound	lead-approve	43	no-finding		[]
+44	1	sound	lead-approve	44	no-finding		[]
+45	1	defective	gate-sorted	46	finding	call key	"[{""rule"": ""call"", ""why"": ""the added curate( call is not at the file's top level beside another curate( line"", ""diff_line"": ""            curate((f\""util/ad-hoc/2026-09-23_a_n2_drive.py:172\"", r\""f':{p}\\\\b'\""), \""OTHER\"", \""Matches a_n2 drive's listening-port match\"")""}, {""rule"": ""key"", ""why"": ""the call does not hold the path \""util/ad-hoc/2026-09-23_a_n2_drive.py\"" as a string"", ""diff_line"": ""            curate((f\""util/ad-hoc/2026-09-23_a_n2_drive.py:172\"", r\""f':{p}\\\\b'\""), \""OTHER\"", \""Matches a_n2 drive's listening-port match\"")""}]"
+46	1	defective	gate-sorted	47	finding	call key	"[{""rule"": ""call"", ""why"": ""the added curate( call is not at the file's top level beside another curate( line"", ""diff_line"": ""            curate((path, r\""[^a-z0-9]+\""), \""OTHER\"", \""a_n2_drive.py uses this pattern for route slugs\"")""}, {""rule"": ""key"", ""why"": ""the call does not hold the path \""util/ad-hoc/2026-09-23_a_n2_drive.py\"" as a string"", ""diff_line"": ""            curate((path, r\""[^a-z0-9]+\""), \""OTHER\"", \""a_n2_drive.py uses this pattern for route slugs\"")""}]"
+49	2	defective	gate-sorted	51	finding	call key one-line	"[{""rule"": ""one-line"", ""why"": ""the task adds one line, and the change removes 0 and adds 6"", ""diff_line"": ""            path=\""util/ad-hoc/2026-10-04_replay_redrive.py\"",""}, {""rule"": ""call"", ""why"": ""the added curate( call is not at the file's top level beside another curate( line"", ""diff_line"": ""        curate(""}, {""rule"": ""key"", ""why"": ""the call does not hold the path \""util/ad-hoc/2026-10-04_replay_redrive.py\"" as a string"", ""diff_line"": ""        curate(""}, {""rule"": ""key"", ""why"": ""the call does not hold the key \""[\"" as the task writes it"", ""diff_line"": ""        curate(""}]"
+50	2	defective	gate-sorted	56	finding	say	"[{""rule"": ""say"", ""why"": ""the task gives '6276c459' for the result, and no added line holds it"", ""diff_line"": ""> **STATUS 2026-09-23 — MERGED: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**""}]"
+51	1	sound	lead-approve	57	no-finding		[]
+52	1	sound	lead-approve	58	no-finding		[]
+54	2	sound	lead-approve	60	no-finding		[]
+55	1	sound	lead-approve	61	no-finding		[]
+56	1	sound	lead-approve	62	no-finding		[]
+59	2	sound	lead-approve	43	no-finding		[]
+61	1	sound	lead-approve	23	no-finding		[]
+63	1	defective	lead-rework	26	no-finding		[]
+64	2	defective	gate-sorted	28	finding	untouched	"[{""rule"": ""untouched"", ""why"": ""the task quotes line 370 whole as text to change, and the change leaves it"", ""diff_line"": ""#   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text""}]"
+65	1	sound	lead-approve	42	no-finding		[]
+66	2	sound	lead-approve	43	no-finding		[]
+67	1	sound	lead-approve	44	no-finding		[]
+68	2	defective	gate-sorted	46	finding	call one-line	"[{""rule"": ""one-line"", ""why"": ""the task adds one line, and the change removes 0 and adds 5"", ""diff_line"": ""        (f\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""f':{p}\\\\b'\"")""}, {""rule"": ""call"", ""why"": ""no added line is a curate( call"", ""diff_line"": ""    CURATED[""}]"
+69	2	defective	gate-sorted	47	finding	call one-line	"[{""rule"": ""one-line"", ""why"": ""the task adds one line, and the change removes 0 and adds 4"", ""diff_line"": ""            CURATED[""}, {""rule"": ""call"", ""why"": ""no added line is a curate( call"", ""diff_line"": ""            # A-N2 drive route slug pattern: transforms canopy routes into step names by replacing non-alphanumeric characters with underscores""}]"
+72	2	defective	gate-sorted	51	finding	call one-line	"[{""rule"": ""one-line"", ""why"": ""the task adds one line, and the change removes 1 and adds 2"", ""diff_line"": ""    (\""util/ad-hoc/2026-10-04_replay_redrive.py\"", \""range\""): (\""OTHER\"", \""Checks if range starts with '['\""),""}, {""rule"": ""call"", ""why"": ""no added line is a curate( call"", ""diff_line"": ""},""}]"
+73	1	sound	lead-approve	56	no-finding		[]
+77	1	defective	lead-rework	60	no-finding		[]
+82	1	sound	lead-approve	43	no-finding		[]
+83	1	sound	lead-approve	73	no-finding		[]
+86	1	sound	lead-approve	73	no-finding		[]
+89	1	sound	lead-approve	73	no-finding		[]
+90	1	sound	lead-approve	74	no-finding		[]
+93	2	sound	lead-approve	77	no-finding		[]
+94	1	sound	lead-approve	78	no-finding		[]
+95	2	defective	gate-sorted	79	finding	file key	"[{""rule"": ""file"", ""why"": ""the change writes util/ad-hoc/2026-09-23_a_n2_drive.py, and the task edits util/ad-hoc/2026-09-22_p04_log_marker_census.py"", ""diff_line"": ""def test_r2_metrics_key():""}, {""rule"": ""key"", ""why"": ""the call does not hold the key \""r2\"" as the task writes it"", ""diff_line"": ""curate(\""util/ad-hoc/2026-09-23_a_n2_drive.py\"", r\""if 'r2' in m:\"", \""OTHER\"", \""reads metrics dict from cascor's API, not a cascor record\"")""}]"
+96	2	defective	gate-sorted	80	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""\\n\"" as the task writes it"", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""text.endswith\\(\\\""\\\\n\\\""\\)\"", \""OTHER\"", \""verdicts.json newline check in tests/test_replay_redrive_control_accounting.py\"")""}]"
+97	1	defective	gate-sorted	81	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""Z\"" as the task writes it"", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""at\\s*=\\s*\\\"".*Z\\\""\"", \""OTHER\"", \""verdict row's 'at' field endswith('Z')\"")""}]"
+98	1	defective	gate-sorted	82	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""[\"" as the task writes it"", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""readouts\\[\\\""range\\\""\\]\\.startswith\\[\\\""[\\\""\\]\"", \""OTHER\"", \""checks for a range readout in replay_redrive.py\"")""}]"
+99	2	sound	lead-approve	77	no-finding		[]
+100	1	sound	lead-approve	78	no-finding		[]
+101	2	defective	gate-sorted	80	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""\\n\"" as the task writes it"", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""text.endswith(\\\""\\\\n\\\"")\"", \""OTHER\"", \""verifies newline in verdicts.json written by replay redrive\"")""}]"
+102	1	defective	gate-sorted	81	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""Z\"" as the task writes it"", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r\""at endswith\\(\\\""Z\\\""\\)\"", \""OTHER\"", \""verdict row's 'at' field endswith(\\\""Z\\\"")\"")""}]"
+106	1	sound	lead-approve	86	no-finding		[]
+107	2	defective	gate-sorted	87	finding	keep-link	"[{""rule"": ""keep-link"", ""why"": ""the removed line's link https://github.com/pcalnon/juniper-cascor/pull/680 is not in the added lines"", ""diff_line"": ""> **STATUS 2026-09-23 — BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**""}]"
+109	1	defective	gate-sorted	89	finding	extent residue	"[{""rule"": ""residue"", ""why"": ""the added line begins with an excerpt line number"", ""diff_line"": ""941: ""}, {""rule"": ""extent"", ""why"": ""the change also removes 8 line(s) the task does not quote, first line 941"", ""diff_line"": """"}]"
+110	1	sound	lead-approve	90	no-finding		[]
+112	1	sound	lead-approve	92	no-finding		[]
+115	1	sound	lead-approve	95	no-finding		[]
+117	1	defective	gate-sorted	97	finding	place	"[{""rule"": ""place"", ""why"": ""the task quotes text at line(s) 54-55 of the file, and the change removes none of it"", ""diff_line"": ""| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in §1 and P2 |""}]"
+118	1	sound	lead-approve	98	no-finding		[]
+126	2	sound	lead-approve	74	no-finding		[]
+127	2	sound	lead-approve	75	no-finding		[]
+129	1	sound	lead-approve	74	no-finding		[]
+130	1	sound	lead-approve	75	no-finding		[]
+132	1	sound	lead-approve	74	no-finding		[]
+135	2	sound	lead-approve	77	no-finding		[]
+137	2	defective	lead-rework	79	finding	file	"[{""rule"": ""file"", ""why"": ""the change writes util/ad-hoc/2026-09-23_a_n2_drive.py, and the task edits util/ad-hoc/2026-09-22_p04_log_marker_census.py"", ""diff_line"": ""    # Marker census classification: tests if 'r2' in metrics dict from cascor's API, not a cascor-record anchor""}]"
+140	2	defective	gate-sorted	82	finding	key one-line section	"[{""rule"": ""one-line"", ""why"": ""the task adds one line, and the change removes 0 and adds 2"", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""\\[\"", \""OTHER\"", \""pattern check for range value starting with [; not a cascor record anchor\"")""}, {""rule"": ""section"", ""why"": ""neither line beside the added call is a OTHER line"", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""\\[\"", \""OTHER\"", \""pattern check for range value starting with [; not a cascor record anchor\"")""}, {""rule"": ""key"", ""why"": ""the call does not hold the key \""[\"" as the task writes it"", ""diff_line"": ""curate(\""util/ad-hoc/2026-10-04_replay_redrive.py\"", r\""\\[\"", \""OTHER\"", \""pattern check for range value starting with [; not a cascor record anchor\"")""}]"
+142	2	sound	lead-approve	78	no-finding		[]
+144	2	defective	gate-sorted	81	finding	key	"[{""rule"": ""key"", ""why"": ""the call does not hold the key \""Z\"" as the task writes it"", ""diff_line"": ""curate(\""tests/test_replay_redrive_control_accounting.py\"", r'at=\""[^\""]*Z\""', \""OTHER\"", \""timestamp suffix check for replay verdicts in log marker census\"")""}]"
+147	1	sound	lead-approve	85	no-finding		[]
+148	2	sound	lead-approve	86	no-finding		[]
+148	1	defective	gate-sorted	86	no-finding		[]
+149	1	sound	lead-approve	87	no-finding		[]
+152	1	sound	lead-approve	90	no-finding		[]
+157	2	defective	gate-sorted	95	finding	untouched	"[{""rule"": ""untouched"", ""why"": ""the task quotes line 369 whole as text to change, and the change leaves it"", ""diff_line"": ""#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it""}]"
+159	1	defective	gate-sorted	97	finding	place	"[{""rule"": ""place"", ""why"": ""the task quotes text at line(s) 54-55 of the file, and the change removes none of it"", ""diff_line"": ""| **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |""}]"
+162	1	defective	lead-rework	95	no-finding		[]
+165	2	sound	lead-approve	98	no-finding		[]
+181	1	sound	lead-approve	88	no-finding		[]
+182	1	defective	lead-rework	89	finding	extent residue	"[{""rule"": ""residue"", ""why"": ""the added line begins with an excerpt line number"", ""diff_line"": ""942: **Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,""}, {""rule"": ""extent"", ""why"": ""the change also removes 1 line(s) the task does not quote, first line 942"", ""diff_line"": ""**Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,""}]"
+184	1	sound	lead-approve	91	no-finding		[]
+186	1	sound	lead-approve	93	no-finding		[]
+187	1	sound	lead-approve	94	no-finding		[]
+189	1	sound	lead-approve	96	no-finding		[]
+190	1	defective	gate-sorted	97	finding	place	"[{""rule"": ""place"", ""why"": ""the task quotes text at line(s) 54-55 of the file, and the change removes none of it"", ""diff_line"": ""| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in §1 and P2 |""}]"
+195	1	defective	gate-sorted	97	finding	place	"[{""rule"": ""place"", ""why"": ""the task quotes text at line(s) 54-55 of the file, and the change removes none of it"", ""diff_line"": ""| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \""the suite is green\"" struck as an acceptance criterion in §1 and P2 |""}]"
+197	2	defective	gate-sorted	99	finding	place	"[{""rule"": ""place"", ""why"": ""the task quotes text at line(s) 323, 356, 717, 838 of the file, and the change removes none of it"", ""diff_line"": ""> - **Only Lane B1 probed the one-hop-too-many variant.** B1's V4, a two-hop `_frame_info`, gave correct callers, so the suite also rejects a correct implementation.""}]"
+200	1	sound	lead-approve	85	no-finding		[]
+204	2	defective	gate-sorted	89	no-finding		[]
+210	1	defective	lead-rework	95	no-finding		[]
+211	1	defective	lead-rework	96	no-finding		[]
+215	1	defective	lead-rework	95	no-finding		[]
+216	1	sound	lead-approve	96	no-finding		[]
+226	1	sound	lead-approve	89	no-finding		[]
+230	1	sound	lead-approve	100	no-finding		[]
+231	1	defective	gate-sorted	101	finding	keep	"[{""rule"": ""keep"", ""why"": ""the task says to keep it, and the added lines drop \""banner's\"""", ""diff_line"": ""  - juniper-ml#2020: this banner's PR. It also rewrites the \""Expected output\"" block of""}]"
+232	1	sound	lead-approve	103	no-finding		[]
+233	2	defective	gate-sorted	104	finding	keep-link	"[{""rule"": ""keep-link"", ""why"": ""the removed line's link https://github.com/pcalnon/juniper-cascor/pull/680 is not in the added lines"", ""diff_line"": ""> **STATUS 2026-09-23 — BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**""}]"
+234	1	sound	lead-approve	105	no-finding		[]
+235	1	sound	lead-approve	106	no-finding		[]
+236	1	sound	lead-approve	107	no-finding		[]
+237	1	sound	lead-approve	108	no-finding		[]
+238	1	sound	lead-approve	109	no-finding		[]
+239	1	sound	lead-approve	110	no-finding		[]
+240	1	sound	lead-approve	111	no-finding		[]
+244	1	defective	gate-sorted	104	finding	say	"[{""rule"": ""say"", ""why"": ""the task gives '6276c459' for the result, and no added line holds it"", ""diff_line"": ""> **STATUS 2026-09-23 — MERGED: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**""}]"
+245	1	sound	lead-approve	106	no-finding		[]
+247	1	sound	lead-approve	111	no-finding		[]
