@@ -1,7 +1,7 @@
 """Hermetic coverage for the tier-3 full-set lane (backup design §7.9; Overtoad ruling D-5, 2026-10-25).
 
 Tier 3 writes a monthly ``full`` set -- the eleven application repos, ``juniper-legacy`` and the parent-level
-``notes prompts util backups`` directories -- to the offline drive "Blackbox Part 1" (fstab UUID
+``notes prompts util`` directories (``backups`` left the set on 2026-12-29, the Overtoad's ruling) -- to the offline drive "Blackbox Part 1" (fstab UUID
 dee46823-4119-4914-ac15-08194ee27d81) under ``Juniper/Backups/``. It runs tier 2's runner and scheduler from its
 own units, ``util/systemd/juniper-backup-full.{timer,path,service}`` and ``juniper-backup-full-failure.service``,
 installed by ``util/install_juniper_backup_timer.bash --lane full``. This suite pins:
@@ -56,7 +56,7 @@ INSTALLER_TEXT = INSTALLER.read_text(encoding="utf-8")
 FULL_DEVICE = "dee46823-4119-4914-ac15-08194ee27d81"  # "Ext WD Passport, Blackbox Part 1" in the Overtoad's /etc/fstab
 FULL_BACKUP_DIR = "Juniper/Backups"
 FULL_LABEL = "full"
-EXTRA_CONTENT = ("juniper-legacy", "notes", "prompts", "util", "backups")
+EXTRA_CONTENT = ("juniper-legacy", "notes", "prompts", "util")  # the parent-level backups directory left the set on 2026-12-29
 FULL_UNITS = ("juniper-backup-full.timer", "juniper-backup-full.path", "juniper-backup-full.service", "juniper-backup-full-failure.service")
 FULL_LANE_FILES = tuple(f"util/systemd/{unit}" for unit in FULL_UNITS)
 FULL_ENABLE_LINE = "--user enable --now juniper-backup-full.timer juniper-backup-full.path"
@@ -404,9 +404,15 @@ class TestFullUnits(unittest.TestCase):
         self.assertEqual(argv[4].split(" "), list(FULL_CONTENT))
 
     def test_the_content_is_the_runners_eleven_repos_and_the_five_parent_entries(self) -> None:
+        """Four parent entries since 2026-12-29, when ``backups`` left the set (the Overtoad's ruling).
+
+        The name still says five: a test is changed in place under its name, never replaced under a waiver.
+        """
         self.assertEqual(len(_runner_application_repos()), 11)  # juniper-orchestrator joined on 2026-12-26
-        self.assertEqual(FULL_CONTENT[-5:], EXTRA_CONTENT)
-        self.assertEqual(len(set(FULL_CONTENT)), 16)
+        self.assertEqual(FULL_CONTENT[-4:], EXTRA_CONTENT)
+        self.assertEqual(len(set(FULL_CONTENT)), 15)
+        self.assertNotIn("backups", FULL_CONTENT)
+        self.assertNotIn("backups", _exec_argv(FULL_SERVICE_TEXT, "%h")[4].split(" "))
 
     def test_stale_days_is_at_least_period_days_in_both_lanes(self) -> None:
         env = _unit_environment(FULL_SERVICE_TEXT, "%h")

@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Tier 3 no longer archives the parent-level `backups` directory** (the Overtoad's ruling of 2026-12-29).
+  `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the monthly full set is fifteen entries: the
+  eleven application repositories, `juniper-legacy`, `notes`, `prompts` and `util`. No tier holds a copy of
+  `Juniper/backups` now. Re-run `bash util/install_juniper_backup_timer.bash --lane full` to install the unit.
+  `tests/test_juniper_backup_tier3_lane.py`, `util/ad-hoc/2026-10-25_juniper_backup_tier3_mutation_check.py` (T22
+  inverted) and `docs/REFERENCE.md` 0.6.160.
+
 - **`[recurrence]` admits juniper-recurrence 0.10.0: the pin is `juniper-recurrence>=0.9.2,<0.11.0`**, from `<0.10.0`.
   0.10.0 (PyPI 2026-12-26) ranks environment variables above the experiment YAML's `service:` block for every setting
   (juniper-recurrence#282), a breaking change for a deployment whose YAML and environment disagree; its census found

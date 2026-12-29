@@ -9,7 +9,7 @@
 # Version:       0.1.0
 #
 # Date Created:  2026-10-25
-# Last Modified: 2026-10-25
+# Last Modified: 2026-12-29
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -113,7 +113,8 @@ MUTATIONS = [
     ("T19", SERVICE, "JUNIPER_BACKUP_PERIOD_DAYS=30", "JUNIPER_BACKUP_PERIOD_DAYS=31", "the period is not monthly's 30"),
     ("T20", SERVICE, "JUNIPER_BACKUP_STALE_DAYS=45", "JUNIPER_BACKUP_STALE_DAYS=21", "tier 3 keeps tier 2's 21-day limit, under its own 30-day period"),
     ("T21", SERVICE, " --label full", "", "the set is not labelled full"),
-    ("T22", SERVICE, ' util backups"', ' util"', "the parent-level backups directory is left out"),
+    # Inverted on 2026-12-29: the Overtoad ruled the parent-level backups directory out of the set, so the regression is its return.
+    ("T22", SERVICE, ' prompts util"', ' prompts util backups"', "the parent-level backups directory is put back (out of the set since 2026-12-29)"),
     ("T23", SERVICE, " juniper-slacker juniper-legacy ", " juniper-slacker ", "juniper-legacy is left out (it is in no other tier)"),
     ("T24", SERVICE, "OnFailure=juniper-backup-full-failure.service", "OnFailure=juniper-backup-failure.service", "a tier-3 failure is reported as tier 2's"),
     ("T25", SERVICE, "Environment=JUNIPER_BACKUP_STALE_DAYS=45\n", "Environment=JUNIPER_BACKUP_STALE_DAYS=45\nEnvironment=JUNIPER_BACKUP_MEDIA_ROOT=/mnt\n", "the unit pins the superseded /mnt root"),
