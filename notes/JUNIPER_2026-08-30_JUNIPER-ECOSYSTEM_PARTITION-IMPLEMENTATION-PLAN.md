@@ -538,7 +538,7 @@ its own. It was cut by explicit Overtoad decision on 2026-09-10.
   juniper-data 0.14.0's changelog; the product decision is open.
 - **Decision 12** (`partition_provenance`): unimplemented. Zero Python hits ecosystem-wide on
   2026-09-11 — the only matches are this document, the design, `docs/REFERENCE.md` and three handoffs.
-- **Plan §9 S-7** → juniper-canopy#559, still OPEN. Note that §9's `S-<n>` scheme numbers *design*
+- **Plan §9 S-7** → juniper-canopy#559, closed 2026-09-23. Note that §9's `S-<n>` scheme numbers *design*
   findings and is unrelated to the release-straggler `S-<n>` scheme used in the 2026-09-09 handoff;
   the two collide completely, and that handoff's §5 renders both in one table.
 
