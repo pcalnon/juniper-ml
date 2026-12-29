@@ -1,0 +1,73 @@
+{
+  "code": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 30,
+    "defective_named": 30,
+    "defective_unjudged": 0,
+    "sound": 61,
+    "sound_finding": 0,
+    "discarded": 0,
+    "findings_dropped": 0,
+    "seconds": 4.1,
+    "rules": {
+      "keep": {
+        "sound": 0,
+        "defective": 2
+      },
+      "call": {
+        "sound": 0,
+        "defective": 6
+      },
+      "key": {
+        "sound": 0,
+        "defective": 10
+      },
+      "one-line": {
+        "sound": 0,
+        "defective": 5
+      },
+      "say": {
+        "sound": 0,
+        "defective": 2
+      },
+      "untouched": {
+        "sound": 0,
+        "defective": 2
+      },
+      "file": {
+        "sound": 0,
+        "defective": 2
+      },
+      "keep-link": {
+        "sound": 0,
+        "defective": 2
+      },
+      "extent": {
+        "sound": 0,
+        "defective": 2
+      },
+      "residue": {
+        "sound": 0,
+        "defective": 2
+      },
+      "place": {
+        "sound": 0,
+        "defective": 5
+      },
+      "section": {
+        "sound": 0,
+        "defective": 1
+      }
+    },
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": true,
+      "discarded": true,
+      "met": false
+    }
+  }
+}
