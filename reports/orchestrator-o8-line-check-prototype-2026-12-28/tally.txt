@@ -1,0 +1,15 @@
+100 unit(s): a finding on 30 of 39 defective and on 0 of 61 sound
+  call       defective  6 [45, 46, 49, 68, 69, 72]  sound 0 []
+  extent     defective  2 [109, 182]  sound 0 []
+  file       defective  2 [95, 137]  sound 0 []
+  keep       defective  2 [38, 231]  sound 0 []
+  keep-link  defective  2 [107, 233]  sound 0 []
+  key        defective 11 [45, 46, 49, 95, 96, 97, 98, 101, 102, 140, 144]  sound 0 []
+  one-line   defective  5 [49, 68, 69, 72, 140]  sound 0 []
+  place      defective  5 [117, 159, 190, 195, 197]  sound 0 []
+  residue    defective  2 [109, 182]  sound 0 []
+  say        defective  2 [50, 244]  sound 0 []
+  section    defective  1 [140]  sound 0 []
+  untouched  defective  2 [64, 157]  sound 0 []
+  rule functions with something to check, on sound / defective units: call 23/15, file 61/39, keep 13/16, place 38/24, residue 61/39, say 15/10, untouched 15/14
+  defective without a finding: [40, 63, 77, 148, 162, 204, 210, 211, 215]
