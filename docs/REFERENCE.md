@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.158
+**Version:** 0.6.159
 **Status:** Active
-**Last Updated:** 2026-12-27
+**Last Updated:** 2026-12-29
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -10028,6 +10028,8 @@ The wheel on PyPI at `juniper-config-tools==0.1.0` (file list checked 2026-11-04
 
 `juniper-config-tools==0.1.1` (GitHub Release `juniper-config-tools-v0.1.1`, 2026-11-04) adds `juniper_config_tools/py.typed` and the classifier `Typing :: Typed`. The helper's behavior is unchanged. `pip install juniper-ml[tools]` accepts `>=0.1.0,<0.2.0` and resolves `0.1.1`, the newest match, so a fresh install is typed. A pin to `==0.1.0` still installs the untyped wheel. An editable install of this repo already has the marker on disk.
 
+`juniper-config-tools==0.1.2` (2026-12-29) is a packaging patch: its sdist carries `tests/conftest.py` and `tests/__init__.py`, which 0.1.1's lacks (`MANIFEST.in`). The wheel's code equals 0.1.1's.
+
 ```bash
 python3 -m pytest juniper-config-tools/tests
 python3 -m unittest -v tests/test_subpackage_py_typed.py
@@ -10834,6 +10836,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.156 | 2026-12-27 | The `tests/test_p04_log_marker_census_tables.py` entry points at juniper-orchestrator's `docs/REFERENCE.md` for the `util/orchestrator/cli.py` entry, which left this file in 0.6.145, and names the two decompositions that hold the tasks. |
 | 0.6.157 | 2026-12-27 | Logging plan PR 2.4: `tests/test_cascor_log_timestamp_readers.py` joins the Test Suite Reference and "Running every suite" (**290**); it pins that every juniper-ml reader of cascor's record timestamp reads the old local shapes and the ISO 8601 UTC shape cascor writes from PR 2.5. |
 | 0.6.158 | 2026-12-29 | The `sequence-safety` job (`ci.yml`) and the post-merge `symbol-screen` job (`main-verify.yml`) install `juniper-ci-tools>=0.11.1,<0.12.0` (was `>=0.9.0,<0.12.0`): 0.11.1 is the first release whose symbol screen fails a lost test under `--advisory` too. `conf/python_versions.yaml`'s juniper-cascor-worker and juniper-data recipes carry those repos' own pins (were `<0.10.0`), and two mentions of the dependency-docs pin read `>=0.9.0,<0.12.0`, the pin `ci.yml` carries. |
+| 0.6.159 | 2026-12-29 | Four more sub-packages' sdists carry every Python file under `tests/` (`MANIFEST.in` in juniper-config-tools, juniper-doc-tools, juniper-logging and juniper-observability), and each one's CI build job fails when its sdist lacks a tracked test file, as juniper-ci-tools' does since 0.11.1. juniper-config-tools 0.1.2 and juniper-logging 0.1.2 are packaging patches for it: their 0.1.1 sdists lack `tests/conftest.py`, so their suites error on a missing fixture when run from the sdist. The wheels' code is unchanged. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11419,6 +11422,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-27
-**Version:** 0.6.158
+**Last Updated:** 2026-12-29
+**Version:** 0.6.159
 **Maintainer:** Paul Calnon

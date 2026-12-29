@@ -8,6 +8,14 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The sdist carries every Python file under `tests/`.** setuptools puts `tests/test*.py` in an sdist by default and
+  nothing else from `tests/`, and the package had no `MANIFEST.in`, so 0.5.0's sdist lacks the empty
+  `tests/__init__.py`. Nothing fails for it: the suite passes from the unpacked 0.5.0 sdist. `MANIFEST.in` now includes
+  every Python file under `tests/`, and the package's CI build job fails when the sdist lacks a tracked file there, so
+  a conftest or helper added later cannot be left out. The wheel is unchanged.
+
 ## [0.5.0] - 2026-12-27
 
 ### Changed
