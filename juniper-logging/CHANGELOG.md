@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-29
+
+A packaging patch. The API, the behavior and the wheel's code are unchanged.
+
+### Fixed
+
+- **The sdist carries the test suite's fixtures.** setuptools puts `tests/test*.py` in an sdist by default and nothing
+  else from `tests/`, and the package had no `MANIFEST.in`. 0.1.1's sdist therefore shipped four test modules without
+  `tests/conftest.py` (the `wheel_guard` fixture and the session's wheel check) and `tests/__init__.py`: run from the
+  unpacked sdist, 4 of the suite's 109 tests errored with `fixture 'wheel_guard' not found`. `MANIFEST.in` now includes
+  every Python file under `tests/`, and the package's CI build job fails when the sdist lacks a tracked file under
+  `tests/`. juniper-ci-tools 0.11.1 fixed the same gap in its own sdist (juniper-ml#3168).
+
 ## [0.1.1] - 2026-12-27
 
 The first release on PyPI. The package's code is 0.1.0's; only its publish workflow changed.
