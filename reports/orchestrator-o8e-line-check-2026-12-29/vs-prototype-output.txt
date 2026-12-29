@@ -1,0 +1,4 @@
+attempt 49 round 2 (defective): prototype finding ['call', 'key', 'one-line'], built finding ['call', 'one-line']
+  only the prototype: the call does not hold the key "[" as the task writes it
+  only the prototype: the call does not hold the path "util/ad-hoc/2026-10-04_replay_redrive.py" as a string
+built: a finding on 30 of 39 defective and on 0 of 61 sound; 1 unit(s) differ from the prototype

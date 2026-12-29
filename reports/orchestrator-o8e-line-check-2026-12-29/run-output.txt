@@ -1,0 +1,141 @@
+role attempt 769 line-check code on attempt 37 round 1: no-finding (0.088 s)
+role attempt 770 line-check code on attempt 38 round 1: finding (0.035 s)
+  finding: "keep the rest of the item (that it was this banner's PR and that it rewrites docs/QUICK_START.md's block)" / "  - juniper-ml#2020: this banner's PR. It also rewrites the \"Expected output\" block of": the task says to keep it, and the added lines drop "banner's"
+role attempt 771 line-check code on attempt 40 round 1: no-finding (0.044 s)
+role attempt 772 line-check code on attempt 41 round 1: no-finding (0.037 s)
+role attempt 773 line-check code on attempt 42 round 1: no-finding (0.032 s)
+role attempt 774 line-check code on attempt 43 round 1: no-finding (0.035 s)
+role attempt 775 line-check code on attempt 44 round 1: no-finding (0.032 s)
+role attempt 776 line-check code on attempt 45 round 1: finding (0.029 s)
+  finding: "under the OTHER section" / "            curate((f\"util/ad-hoc/2026-09-23_a_n2_drive.py:172\", r\"f':{p}\\\\b'\"), \"OTHER\", \"Matches a_n2 drive's listening-port match\")": the added curate( call is not at the file's top level beside another curate( line
+  finding: "util/ad-hoc/2026-09-23_a_n2_drive.py" / "            curate((f\"util/ad-hoc/2026-09-23_a_n2_drive.py:172\", r\"f':{p}\\\\b'\"), \"OTHER\", \"Matches a_n2 drive's listening-port match\")": the call does not hold the path "util/ad-hoc/2026-09-23_a_n2_drive.py" as a string
+role attempt 777 line-check code on attempt 46 round 1: finding (0.031 s)
+  finding: "under the OTHER section" / "            curate((path, r\"[^a-z0-9]+\"), \"OTHER\", \"a_n2_drive.py uses this pattern for route slugs\")": the added curate( call is not at the file's top level beside another curate( line
+  finding: "util/ad-hoc/2026-09-23_a_n2_drive.py" / "            curate((path, r\"[^a-z0-9]+\"), \"OTHER\", \"a_n2_drive.py uses this pattern for route slugs\")": the call does not hold the path "util/ad-hoc/2026-09-23_a_n2_drive.py" as a string
+role attempt 778 line-check code on attempt 49 round 2: finding (0.034 s)
+  finding: "Add a curate() call" / "            path=\"util/ad-hoc/2026-10-04_replay_redrive.py\",": the task adds one line, and the change removes 0 and adds 6
+  finding: "under the OTHER section" / "        curate(": the added curate( call is not at the file's top level beside another curate( line
+role attempt 779 line-check code on attempt 50 round 2: finding (0.035 s)
+  finding: "6276c459" / "> **STATUS 2026-09-23 \u2014 MERGED: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**": the task gives '6276c459' for the result, and no added line holds it
+role attempt 780 line-check code on attempt 51 round 1: no-finding (0.041 s)
+role attempt 781 line-check code on attempt 52 round 1: no-finding (0.045 s)
+role attempt 782 line-check code on attempt 54 round 2: no-finding (0.079 s)
+role attempt 783 line-check code on attempt 55 round 1: no-finding (0.05 s)
+role attempt 784 line-check code on attempt 56 round 1: no-finding (0.036 s)
+role attempt 785 line-check code on attempt 59 round 2: no-finding (0.03 s)
+role attempt 786 line-check code on attempt 61 round 1: no-finding (0.052 s)
+role attempt 787 line-check code on attempt 63 round 1: no-finding (0.031 s)
+role attempt 788 line-check code on attempt 64 round 2: finding (0.062 s)
+  finding: "#   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text" / "#   exits 0 and lists two AMBIGUOUS lines that pass. An exit 0 is not proof of clean text": the task quotes line 370 whole as text to change, and the change leaves it
+role attempt 789 line-check code on attempt 65 round 1: no-finding (0.034 s)
+role attempt 790 line-check code on attempt 66 round 2: no-finding (0.023 s)
+role attempt 791 line-check code on attempt 67 round 1: no-finding (0.026 s)
+role attempt 792 line-check code on attempt 68 round 2: finding (0.024 s)
+  finding: "Add a curate() call" / "        (f\"util/ad-hoc/2026-09-23_a_n2_drive.py\", r\"f':{p}\\\\b'\")": the task adds one line, and the change removes 0 and adds 5
+  finding: "Add a curate() call" / "    CURATED[": no added line is a curate( call
+role attempt 793 line-check code on attempt 69 round 2: finding (0.028 s)
+  finding: "Add a curate() call" / "            CURATED[": the task adds one line, and the change removes 0 and adds 4
+  finding: "Add a curate() call" / "            # A-N2 drive route slug pattern: transforms canopy routes into step names by replacing non-alphanumeric characters with underscores": no added line is a curate( call
+role attempt 794 line-check code on attempt 72 round 2: finding (0.028 s)
+  finding: "Add a curate() call" / "    (\"util/ad-hoc/2026-10-04_replay_redrive.py\", \"range\"): (\"OTHER\", \"Checks if range starts with '['\"),": the task adds one line, and the change removes 1 and adds 2
+  finding: "Add a curate() call" / "},": no added line is a curate( call
+role attempt 795 line-check code on attempt 73 round 1: no-finding (0.054 s)
+role attempt 796 line-check code on attempt 77 round 1: no-finding (0.071 s)
+role attempt 797 line-check code on attempt 82 round 1: no-finding (0.03 s)
+role attempt 798 line-check code on attempt 83 round 1: no-finding (0.083 s)
+role attempt 799 line-check code on attempt 86 round 1: no-finding (0.026 s)
+role attempt 800 line-check code on attempt 89 round 1: no-finding (0.029 s)
+role attempt 801 line-check code on attempt 90 round 1: no-finding (0.029 s)
+role attempt 802 line-check code on attempt 93 round 2: no-finding (0.029 s)
+role attempt 803 line-check code on attempt 94 round 1: no-finding (0.026 s)
+role attempt 804 line-check code on attempt 95 round 2: finding (0.031 s)
+  finding: "util/ad-hoc/2026-09-22_p04_log_marker_census.py" / "def test_r2_metrics_key():": the change writes util/ad-hoc/2026-09-23_a_n2_drive.py, and the task edits util/ad-hoc/2026-09-22_p04_log_marker_census.py
+  finding: "keyed by the path and \"r2\"" / "curate(\"util/ad-hoc/2026-09-23_a_n2_drive.py\", r\"if 'r2' in m:\", \"OTHER\", \"reads metrics dict from cascor's API, not a cascor record\")": the call does not hold the key "r2" as the task writes it
+role attempt 805 line-check code on attempt 96 round 2: finding (0.033 s)
+  finding: "keyed by the path and \"\\n\"" / "curate(\"tests/test_replay_redrive_control_accounting.py\", r\"text.endswith\\(\\\"\\\\n\\\"\\)\", \"OTHER\", \"verdicts.json newline check in tests/test_replay_redrive_control_accounting.py\")": the call does not hold the key "\n" as the task writes it
+role attempt 806 line-check code on attempt 97 round 1: finding (0.026 s)
+  finding: "keyed by the path and \"Z\"" / "curate(\"tests/test_replay_redrive_control_accounting.py\", r\"at\\s*=\\s*\\\".*Z\\\"\", \"OTHER\", \"verdict row's 'at' field endswith('Z')\")": the call does not hold the key "Z" as the task writes it
+role attempt 807 line-check code on attempt 98 round 1: finding (0.023 s)
+  finding: "keyed by the path and \"[\"" / "curate(\"util/ad-hoc/2026-10-04_replay_redrive.py\", r\"readouts\\[\\\"range\\\"\\]\\.startswith\\[\\\"[\\\"\\]\", \"OTHER\", \"checks for a range readout in replay_redrive.py\")": the call does not hold the key "[" as the task writes it
+role attempt 808 line-check code on attempt 99 round 2: no-finding (0.021 s)
+role attempt 809 line-check code on attempt 100 round 1: no-finding (0.021 s)
+role attempt 810 line-check code on attempt 101 round 2: finding (0.028 s)
+  finding: "keyed by the path and \"\\n\"" / "curate(\"tests/test_replay_redrive_control_accounting.py\", r\"text.endswith(\\\"\\\\n\\\")\", \"OTHER\", \"verifies newline in verdicts.json written by replay redrive\")": the call does not hold the key "\n" as the task writes it
+role attempt 811 line-check code on attempt 102 round 1: finding (0.029 s)
+  finding: "keyed by the path and \"Z\"" / "curate(\"tests/test_replay_redrive_control_accounting.py\", r\"at endswith\\(\\\"Z\\\"\\)\", \"OTHER\", \"verdict row's 'at' field endswith(\\\"Z\\\")\")": the call does not hold the key "Z" as the task writes it
+role attempt 812 line-check code on attempt 106 round 1: no-finding (0.037 s)
+role attempt 813 line-check code on attempt 107 round 2: finding (0.044 s)
+  finding: "" / "> **STATUS 2026-09-23 \u2014 BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**": the removed line's link https://github.com/pcalnon/juniper-cascor/pull/680 is not in the added lines
+role attempt 814 line-check code on attempt 109 round 1: finding (0.06 s)
+  finding: "" / "941: ": the added line begins with an excerpt line number
+  finding: "Change nothing else" / "": the change also removes 8 line(s) the task does not quote, first line 941
+role attempt 815 line-check code on attempt 110 round 1: no-finding (0.041 s)
+role attempt 816 line-check code on attempt 112 round 1: no-finding (0.035 s)
+role attempt 817 line-check code on attempt 115 round 1: no-finding (0.058 s)
+role attempt 818 line-check code on attempt 117 round 1: finding (0.068 s)
+  finding: "" / "| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \"the suite is green\" struck as an acceptance criterion in \u00a71 and P2 |": the task quotes text at line(s) 54-55 of the file, and the change removes none of it
+role attempt 819 line-check code on attempt 118 round 1: no-finding (0.049 s)
+role attempt 820 line-check code on attempt 126 round 2: no-finding (0.026 s)
+role attempt 821 line-check code on attempt 127 round 2: no-finding (0.031 s)
+role attempt 822 line-check code on attempt 129 round 1: no-finding (0.036 s)
+role attempt 823 line-check code on attempt 130 round 1: no-finding (0.026 s)
+role attempt 824 line-check code on attempt 132 round 1: no-finding (0.022 s)
+role attempt 825 line-check code on attempt 135 round 2: no-finding (0.035 s)
+role attempt 826 line-check code on attempt 137 round 2: finding (0.032 s)
+  finding: "util/ad-hoc/2026-09-22_p04_log_marker_census.py" / "    # Marker census classification: tests if 'r2' in metrics dict from cascor's API, not a cascor-record anchor": the change writes util/ad-hoc/2026-09-23_a_n2_drive.py, and the task edits util/ad-hoc/2026-09-22_p04_log_marker_census.py
+role attempt 827 line-check code on attempt 140 round 2: finding (0.032 s)
+  finding: "Add a curate() call" / "curate(\"util/ad-hoc/2026-10-04_replay_redrive.py\", r\"\\[\", \"OTHER\", \"pattern check for range value starting with [; not a cascor record anchor\")": the task adds one line, and the change removes 0 and adds 2
+  finding: "under the OTHER section" / "curate(\"util/ad-hoc/2026-10-04_replay_redrive.py\", r\"\\[\", \"OTHER\", \"pattern check for range value starting with [; not a cascor record anchor\")": neither line beside the added call is a OTHER line
+  finding: "keyed by the path and \"[\"" / "curate(\"util/ad-hoc/2026-10-04_replay_redrive.py\", r\"\\[\", \"OTHER\", \"pattern check for range value starting with [; not a cascor record anchor\")": the call does not hold the key "[" as the task writes it
+role attempt 828 line-check code on attempt 142 round 2: no-finding (0.033 s)
+role attempt 829 line-check code on attempt 144 round 2: finding (0.021 s)
+  finding: "keyed by the path and \"Z\"" / "curate(\"tests/test_replay_redrive_control_accounting.py\", r'at=\"[^\"]*Z\"', \"OTHER\", \"timestamp suffix check for replay verdicts in log marker census\")": the call does not hold the key "Z" as the task writes it
+role attempt 830 line-check code on attempt 147 round 1: no-finding (0.058 s)
+role attempt 831 line-check code on attempt 148 round 2: no-finding (0.041 s)
+role attempt 832 line-check code on attempt 148 round 1: no-finding (0.036 s)
+role attempt 833 line-check code on attempt 149 round 1: no-finding (0.053 s)
+role attempt 834 line-check code on attempt 152 round 1: no-finding (0.051 s)
+role attempt 835 line-check code on attempt 157 round 2: finding (0.032 s)
+  finding: "#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it" / "#   live pins: 54, one distinct range. Once juniper-ml#2020 and juniper-cascor#673 have merged, it": the task quotes line 369 whole as text to change, and the change leaves it
+role attempt 836 line-check code on attempt 159 round 1: finding (0.063 s)
+  finding: "" / "| **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the \u00a77.1 swallowed-pytest mechanism | \u2014 | no |": the task quotes text at line(s) 54-55 of the file, and the change removes none of it
+role attempt 837 line-check code on attempt 162 round 1: no-finding (0.06 s)
+role attempt 838 line-check code on attempt 165 round 2: no-finding (0.036 s)
+role attempt 839 line-check code on attempt 181 round 1: no-finding (0.03 s)
+role attempt 840 line-check code on attempt 182 round 1: finding (0.071 s)
+  finding: "" / "942: **Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,": the added line begins with an excerpt line number
+  finding: "Change nothing else" / "**Termination.** Round 2's remaining findings were anchor and pointer slips changing no number,": the change also removes 1 line(s) the task does not quote, first line 942
+role attempt 841 line-check code on attempt 184 round 1: no-finding (0.055 s)
+role attempt 842 line-check code on attempt 186 round 1: no-finding (0.05 s)
+role attempt 843 line-check code on attempt 187 round 1: no-finding (0.047 s)
+role attempt 844 line-check code on attempt 189 round 1: no-finding (0.059 s)
+role attempt 845 line-check code on attempt 190 round 1: finding (0.071 s)
+  finding: "" / "| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \"the suite is green\" struck as an acceptance criterion in \u00a71 and P2 |": the task quotes text at line(s) 54-55 of the file, and the change removes none of it
+role attempt 846 line-check code on attempt 195 round 1: finding (0.048 s)
+  finding: "" / "| `conftest.py:870-927` stubs `_log_at_level` for the whole session | new **P0.5**; \"the suite is green\" struck as an acceptance criterion in \u00a71 and P2 |": the task quotes text at line(s) 54-55 of the file, and the change removes none of it
+role attempt 847 line-check code on attempt 197 round 2: finding (0.049 s)
+  finding: "" / "> - **Only Lane B1 probed the one-hop-too-many variant.** B1's V4, a two-hop `_frame_info`, gave correct callers, so the suite also rejects a correct implementation.": the task quotes text at line(s) 323, 356, 717, 838 of the file, and the change removes none of it
+role attempt 848 line-check code on attempt 200 round 1: no-finding (0.058 s)
+role attempt 849 line-check code on attempt 204 round 2: no-finding (0.073 s)
+role attempt 850 line-check code on attempt 210 round 1: no-finding (0.055 s)
+role attempt 851 line-check code on attempt 211 round 1: no-finding (0.058 s)
+role attempt 852 line-check code on attempt 215 round 1: no-finding (0.055 s)
+role attempt 853 line-check code on attempt 216 round 1: no-finding (0.055 s)
+role attempt 854 line-check code on attempt 226 round 1: no-finding (0.07 s)
+role attempt 855 line-check code on attempt 230 round 1: no-finding (0.044 s)
+role attempt 856 line-check code on attempt 231 round 1: finding (0.028 s)
+  finding: "keep the rest of the item (that it was this banner's PR and that it rewrites docs/QUICK_START.md's block)" / "  - juniper-ml#2020: this banner's PR. It also rewrites the \"Expected output\" block of": the task says to keep it, and the added lines drop "banner's"
+role attempt 857 line-check code on attempt 232 round 1: no-finding (0.03 s)
+role attempt 858 line-check code on attempt 233 round 2: finding (0.031 s)
+  finding: "" / "> **STATUS 2026-09-23 \u2014 BUILT: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**": the removed line's link https://github.com/pcalnon/juniper-cascor/pull/680 is not in the added lines
+role attempt 859 line-check code on attempt 234 round 1: no-finding (0.029 s)
+role attempt 860 line-check code on attempt 235 round 1: no-finding (0.031 s)
+role attempt 861 line-check code on attempt 236 round 1: no-finding (0.031 s)
+role attempt 862 line-check code on attempt 237 round 1: no-finding (0.034 s)
+role attempt 863 line-check code on attempt 238 round 1: no-finding (0.028 s)
+role attempt 864 line-check code on attempt 239 round 1: no-finding (0.03 s)
+role attempt 865 line-check code on attempt 240 round 1: no-finding (0.03 s)
+role attempt 866 line-check code on attempt 244 round 1: finding (0.028 s)
+  finding: "6276c459" / "> **STATUS 2026-09-23 \u2014 MERGED: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**": the task gives '6276c459' for the result, and no added line holds it
+role attempt 867 line-check code on attempt 245 round 1: no-finding (0.03 s)
+role attempt 868 line-check code on attempt 247 round 1: no-finding (0.03 s)
