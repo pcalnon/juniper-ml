@@ -26,10 +26,15 @@ Environment=JUNIPER_BACKUP_PERIOD_DAYS=30
 Environment=JUNIPER_BACKUP_STALE_DAYS=45
 
 # The content: the eleven application repos (the runner's APPLICATION_REPOS), juniper-legacy, and
-# the parent-level notes, prompts, util and backups directories, all children of the Juniper
-# parent, labelled full. The scheduler hands its arguments to the runner unchanged, and the
-# runner validates both before it probes anything.
-ExecStart=%h/.local/bin/juniper-backup-scheduled.bash --label full --repos "juniper-canopy juniper-cascor juniper-cascor-client juniper-cascor-worker juniper-data juniper-data-client juniper-deploy juniper-ml juniper-orchestrator juniper-recurrence juniper-slacker juniper-legacy notes prompts util backups"
+# the parent-level notes, prompts and util directories, all children of the Juniper parent,
+# labelled full. The scheduler hands its arguments to the runner unchanged, and the runner
+# validates both before it probes anything.
+#
+# The parent-level backups directory is NOT in the set (the Overtoad's ruling of 2026-12-29). It
+# was until then. It holds local archives (bundles, snapshot sidecars, and from 2026-12-27 the
+# tmp-archives moved out of juniper-ml/tmp), 22.5 GiB that day against 0.5 GiB at the
+# 2026-12-01 set.
+ExecStart=%h/.local/bin/juniper-backup-scheduled.bash --label full --repos "juniper-canopy juniper-cascor juniper-cascor-client juniper-cascor-worker juniper-data juniper-data-client juniper-deploy juniper-ml juniper-orchestrator juniper-recurrence juniper-slacker juniper-legacy notes prompts util"
 TimeoutStartSec=infinity
 Nice=10
 IOSchedulingClass=best-effort
