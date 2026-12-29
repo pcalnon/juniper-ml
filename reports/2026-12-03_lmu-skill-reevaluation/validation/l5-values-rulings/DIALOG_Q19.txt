@@ -1,0 +1,30 @@
+DIALOG FORM -- L5V-Q19 (drafted by lane L5V4C, session 14, 2026-12-27 UTC; checked by lane L5Q19C, findings.txt beside
+this file). FALLBACK ONLY: lane L5Q19C found the point settled from the documents (SETTLEMENT.txt); ask this only if the
+orchestrator decides the Overtoad should still choose. The question and four option labels the Overtoad sees, recommended
+first; options in candidate order A, B, C, D (option 1 = candidate A). Full texts and evidence:
+QUESTIONS_L5V_Q19_checked.txt beside this file (the candidate files it names are the record). No value of record is shown.
+
+Header: Noise floor above GARCH
+
+Question: in 12 places, all on the 2015-2022 datasets (10 of them at the 1-day horizon, the confirmation sets C1 and C2
+and E2's dataset among them), the estimated noise floor of the volatility proxy comes out above GARCH(1,1)'s own average loss.
+On average it should lie below every forecast's loss, but in all 12 places GARCH's loss lies within the floor's own
+uncertainty, as for a baseline very close to the best possible forecast. There the volatility margin turns negative, and
+the fixed rules then give: the volatility shares come out SUPPORTED (on significance alone) or NOT MEASURABLE, never
+REFUTED or INCONCLUSIVE; E2's share the same, but SUPPORTED still needs its seeds' spread; the 1-day volatility threshold
+against GARCH on C1 and C2 becomes a slightly stricter, beat-it test; and the volatility use case U5 is not measurable
+there. How should those places be read?
+(Post hoc: decided after the values were computed and printed; the rules already give a definite answer, option 1.)
+
+Options:
+1. Apply the rules as written (Recommended)
+   Keep every verdict as the fixed rules give it, and report the negative margin and the floor's uncertainty beside each
+   one as a limit. No rule change, no rerun.
+2. Withhold those verdicts
+   Treat the floor as wrong there and withhold every verdict that reads it. Needs a Phase-1 version first.
+3. Call them not measurable
+   Amend the Phase-1 file so those shares are NOT MEASURABLE and the GARCH threshold there is not claimed. Needs a
+   Phase-1 version first.
+4. Drop the noise correction there
+   Use the plain loss ratio at those places only, reversing two earlier rulings there. Needs a Phase-1 version, a code
+   change and a rerun.
