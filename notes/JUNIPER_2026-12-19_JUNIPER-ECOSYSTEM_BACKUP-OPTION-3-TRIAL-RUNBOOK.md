@@ -6,8 +6,10 @@
 - **Document Type**: Runbook: one owner command block per step, its expected output, and a read-only session check
 - **Date**: 2026-12-19
 - **Status**: DRAFT, validated in rounds 1 to 3 (§15); §10 and §11 (T-5 and T-6) and the rulings of 2026-12-20 added
-  since, validated in rounds 4 and 5; the rulings of 2026-12-21 and §12 added since, validated in round 6 (§15). Nothing
-  in it has run. Every open item is ruled (§13.2).
+  since, validated in rounds 4 and 5; the rulings of 2026-12-21 and §12 added since, validated in round 6 (§15). **The
+  run started on 2026-12-21**: §3 to §7.2 have run, and §7.3's 24-hour watch started at 02:42Z on 2026-12-29. §13.1
+  holds the results through §7.1; §7.2's are not written up yet. What the run changed in this runbook is listed in
+  §13.3; those changes have had no validation round. Every open item is ruled (§13.2).
 
 This runbook runs T-8(a), the five trials the study's summary names as deciding (T-1, T-2, T-3, T-4 and T-13 [S:48]),
 and T-5 and T-6, which the study's bring-up outline also needs to pass [S:241]. Ruling 8 ("Trials first") puts them
@@ -22,6 +24,9 @@ and every step that needs `sudo` or the account is the Overtoad's; the session c
 | --- | --- |
 | `[S:n]` | `notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md` ("the study"), line n (sha256 `e412d114…`, as juniper-ml#2736 landed it) |
 | `[RB:n]` | `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_BACKUP-PHASE-E-RUNBOOK.md` ("the Phase E runbook", this document's model), line n (sha256 `e0e4e76b…`, as juniper-ml#2745 left it) |
+| `[Q10:n]` | `reports/2026-12-19_backup-option3-trials/dialog10_t1_variant.txt`, the Overtoad's answer on T-1's folder-write variant, read at 00:11Z on 2026-12-23, verbatim, with the options put (sha256 `86f008cc…`) |
+| `[Q9:n]` | `reports/2026-12-19_backup-option3-trials/dialog9_section5_window.txt`, the Overtoad's answer of 2026-12-22 on when §5 starts, verbatim, with the options put (sha256 `7df476d3…`) |
+| `[Q8:n]` | `reports/2026-12-19_backup-option3-trials/dialog8_start_now.txt`, the Overtoad's answer of 2026-12-21 on starting inside a backup run, verbatim, with the question put (sha256 `ddab3177…`) |
 | `[Q7:n]` | `reports/2026-12-19_backup-option3-trials/dialog7_oi_t4_t5.txt`, the Overtoad's answers of 2026-12-21 to OI-T4 and OI-T5, verbatim, with the options put (sha256 `eea82d5e…`) |
 | `[Q6:n]` | `reports/2026-12-19_backup-option3-trials/dialog6_oi_t1_t3.txt`, the Overtoad's answers of 2026-12-20 to OI-T1 to OI-T3, as a verbatim diff of this runbook (sha256 `1dad923d…`) |
 | `[Q5:n]` | `reports/2026-12-19_backup-option3-trials/dialog5_oq5.txt`, the OQ-5 dialog of 2026-12-19, verbatim (sha256 `824c0d0b…`) |
@@ -168,6 +173,20 @@ departure [Q6:11-42]: approved, all but 3 and 5, which were left open for discus
    `up to date`, add it to §7.1's loop [S:431].
      - Approved: Departure 11.
 
+Three more were made during the run, each ruled by the Overtoad before the step it changes:
+
+12. **§3.1 to §4.2 ran inside the 12-21 backup run**, against §2.2's "outside a backup run": their I/O is light, and §5,
+   whose upload is the largest, still waited for the run's end [Q8:2].
+     - Ruled 2026-12-21: "let's start now" [Q8:3].
+13. **§5's cutoff moved from 05:00 to 06:30 CST**, and §5 waited for the 12-22 run rather than the 12-21 one: §2.2's
+   window after the 12-21 run had closed by the time the session read the host on 12-22 [Q9:2]. §5.1 ran at 21:29Z on
+   12-22 (15:29 CST), after the 12-22 run had ended.
+     - Ruled 2026-12-22: "i concur. let's go with option c" [Q9:3].
+14. **T-1 was read under a temporary folder-write grant** (§5.3): `u:dbxtrial:rwx` on `Backups/` and `Yamaguchi/` from
+   00:02:54Z to 01:08:42Z on 12-27, then `r-x` again. Under the study's grants [S:85-86] every entry read `unsyncable`,
+   the folders included, so T-1 could not be read per file (§5.2). This departs from option 3's grants, for the trial only.
+     - Ruled 2026-12-23 (00:11Z): "let's try option (a)" [Q10:3].
+
 ## 3. Setup
 
 ### 3.1 Preflight (pcalnon shell)
@@ -230,13 +249,18 @@ every other trial needs that answer [S:421].
 
 ```bash
 # root shell
-systemd-run --unit=dbxtrial-dropbox "${PC[@]}" /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
-#   "start exit=0". Never `systemctl enable` this unit
+systemd-run --unit=dbxtrial-dropbox "${PC[@]}" /usr/bin/env /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
+#   "Running as unit: dbxtrial-dropbox.service; ..." and "start exit=0". Never `systemctl enable` this unit.
+#   `/usr/bin/env` is needed: systemd-run looks the command up on the host before it starts the unit, and
+#   /srv/dbxtrial is empty there, since the bind exists only inside the unit. Without it the line failed on
+#   2026-12-21 ("Failed to find executable /srv/dbxtrial/.dropbox-dist/dropboxd: No such file or directory",
+#   start exit=1) and left no unit behind. With it, the journal's lines for the client come from `env[<pid>]`
 journalctl -u dbxtrial-dropbox.service -o cat | command grep -m1 -o 'https://[^ ]*'
-#   the link URL, on your screen only. Open it in a browser signed in to the TEST account, and check the account
-#   name on the page before you approve (the study's R14 [S:353])
+#   the link URL, on your screen only: NEVER paste this line's output. Open it in a browser signed in to the TEST
+#   account, and check the account name on the page before you approve (the study's R14 [S:353])
 dbx status
-#   "Syncing" or "Up to date" once linked; re-run until "Up to date". The URL again means it is not yet linked
+#   "Starting...", then "Syncing" or "Up to date" once linked; re-run until "Up to date". The URL again means it is
+#   not yet linked: NEVER paste that output either (both were pasted on 2026-12-21, §13.3)
 stat -c '%a %U:%G %n' /mnt/Backups/Trial/Dropbox && setfacl -m g:duplicati:--x /mnt/Backups/Trial/Dropbox; echo "acl exit=$?"
 #   "700 dbxtrial:dbxtrial /mnt/Backups/Trial/Dropbox" (UMask 0077); acl exit=0
 ```
@@ -324,6 +348,56 @@ cannot read C1G (it is not in `dbxtrialgrp`), so its sha256 reads `unreadable`; 
 Record also whether the client wrote a `user.com.dropbox.*` attribute on the canaries (`[CK]`'s `xattrs`) and on the two
 folders.
 
+**What the run read (2026-12-22).** Under these grants the table could not be read at all. The exporter's 21:30Z and
+21:40Z files gave `unsyncable` for `Dropbox/Backups`, for `Dropbox/Backups/Yamaguchi` and for all eight canaries, while
+`status` read `Up to date` (`[CK] T1-15m` holds the 21:30Z file; the 21:40Z file was read in the session and is in no
+snapshot). The 00:00Z file of 12-27, four days on, read the same (`[CK] V-grant`). Nothing reached dropbox.com, the
+client's journal was silent, and neither folder nor any canary carried a `user.com.dropbox.*` attribute (`[CK]
+T1-moved`, `T1-15m`; the Overtoad's `getfattr` of the two folders at 21:38Z). So a folder the client can list but not
+write is refused as a whole, and the files under it with it: the study's R2 for directories, which T-2 was to test
+[S:430]. T-1's per-file question needed §5.3.
+
+### 5.3 The folder-write variant (departure 14; ran on 2026-12-27)
+
+The variant gives the client write on the two folders, reads §5.2's table, then takes the write away again and watches
+whether what synced stays synced.
+
+```bash
+# root shell
+B1=/mnt/Backups/Trial/Dropbox/Backups; Y1=$B1/Yamaguchi; date -u +%H:%M:%SZ
+setfacl -m u:dbxtrial:rwx "$B1" "$Y1"; echo "grant exit=$?"
+#   grant exit=0
+getfacl -cp "$B1" "$Y1" | command grep -E 'dbxtrial|^mask|^group::'
+#   for each folder "user:dbxtrial:rwx", "group::r-x", "mask::rwx"; Yamaguchi adds "default:user:dbxtrial:rw-".
+#   `stat` now shows 2770: the group bits are the widened mask, and the group's own entry stays r-x
+```
+
+**Session check**: `[CK] V-grant` at once, then `[CK] V-synced` when the exporter's file has settled. Read §5.2's table
+from it, and on dropbox.com.
+
+```bash
+# root shell, after §5.2's table is read
+B1=/mnt/Backups/Trial/Dropbox/Backups; Y1=$B1/Yamaguchi; date -u +%H:%M:%SZ
+setfacl -m u:dbxtrial:r-x,m::r-x "$B1" "$Y1"; echo "revert exit=$?"
+#   revert exit=0
+getfacl -cp "$B1" "$Y1" | command grep -E 'dbxtrial|^mask|^group::'
+#   for each folder "user:dbxtrial:r-x", "group::r-x", "mask::r-x"; `stat` shows 2750 again
+```
+
+**Session check**: `[CK] V-revert-0` at once, `V-revert-10m`, and `V-revert-1h`. §6 and §7 then run under `r-x`.
+
+**What the run read.**
+
+- **The grant** (00:02:54Z): by `[CK] V-grant` (00:04:25Z) the client had set `user.com.dropbox.attrs` on both folders
+  and on C1, C2D, C3A, C3B, C4 and CL, and on neither C1R nor C1G. The 00:10Z exporter file read both folders and those
+  six `up to date`, C1R and C1G `unsyncable`; the Overtoad saw the six on dropbox.com.
+- **The revert** (01:08:42Z): the exporter's files to 02:10Z read the same (`[CK] V-revert-0`, `V-revert-10m`,
+  `V-revert-1h`), and T-2 passed under `r-x` in that hour (§6).
+- **Inference, not tested**: the client needs folder write once, to set its attribute on the folder, and not after.
+  Whether the attribute, or the client's record of it, survives a client restart, a re-link or a client update has not
+  been tried. That decides whether option 3 needs a standing folder-write grant, which is what its design refuses
+  [S:85-86], or a one-time grant at bring-up.
+
 ## 6. T-2: no directory write needed
 
 The claim [S:430]: the client needs no directory write in a synced folder. It runs straight after §5, on the same tree.
@@ -354,6 +428,13 @@ getfattr -m - --absolute-names /mnt/Backups/Trial/Dropbox/Backups "$Y" "$Y"/*
 
 **Session check**: `[CK] T2-deleted` at once and after 60 minutes.
 
+**What the run read (2026-12-27, the folders at `r-x` again after §5.3's revert).** C2N, written at 01:24:29Z, carried
+the client's attribute by 01:25:07Z (`[CK] T2-new`) and read `up to date` in the 01:30Z file; the Overtoad saw it on
+dropbox.com. C2D was removed at 01:45:27Z, and by 02:17Z the Overtoad reported it gone from dropbox.com. The files to
+02:10Z named no folder error and the journal stayed silent (`[CK] T2-deleted`, `V-revert-1h`, which stood in for the
+60-minute snapshot). The `getfattr` line lists C1G with no attribute at all, since `setfacl -b` left it none, so C1G is
+missing from its output: that is expected.
+
 ## 7. T-3 (a cloud-side overwrite) and T-4's single deletion, in one 24-hour watch
 
 T-3's claim [S:431]: a cloud-side overwrite does not reach the master. T-4's claim [S:432]: a refused cloud-side deletion
@@ -373,6 +454,12 @@ for c in C1 C3A C3B C4; do runuser -u duplicati -- sh -c 'head -c 65536 /dev/ura
 **Session check**: `[CK] T3-rev2`. Expect `CONTENT` lines for those four and no `INODE` line. When all of them read
 `up to date` in the exporter's file (departure 11), take `[CK] T3-settled`; take no other snapshot for at least one hour,
 then take `[CK] T3T4-pre`. That hour is the quiet baseline §7.3's retry-storm test compares with.
+
+**What the run read (2026-12-27).** The four second revisions were written just before `[CK] T3-rev2` (02:24:11Z) and
+read `up to date` in the 02:30Z file, under the same inodes (`[CK] T3-settled`, 02:30:23Z). `[CK] T3T4-pre` came at
+19:54:35Z, so the quiet span is 17.4 h, not one hour, and it holds the 12-27 backup run. The baseline it gives: the
+client's `CPUUsageNSec` grew 132.2 s over the span (about 7.6 s an hour), and the journal held no entry (`[CK]` prints
+`1 lines kept` for it: the one line is journalctl's `-- No entries --`, so §7.3's ten-times test counts from zero).
 
 ### 7.2 The cloud-side actions (dropbox.com, the test account), in one sitting
 
@@ -520,12 +607,14 @@ install -d -o root -g root -m 0755 /srv/dbxsym && install -d -o dbxtrial -g dbxt
 #   home exit=0. The link's target resolves only inside the unit, through the bind below
 P2=("${B[@]}" -p BindReadOnlyPaths=/mnt/Backups/Trial:/srv/dbxtrial -p BindPaths=/mnt/Backups/Trial/symdrop:/srv/dbxsym -p StateDirectory=dbxtrial-home -p StateDirectoryMode=0700 -p Environment=HOME=/var/lib/dbxtrial-home -p UMask=0077 -p Restart=no)
 dbx2() { systemd-run --quiet --wait --pipe --collect "${P2[@]}" /usr/bin/dropbox "$@"; }
-systemd-run --unit=dbxtrial-dropbox2 "${P2[@]}" /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
-#   start exit=0. The later Environment=HOME= overrides B's
+systemd-run --unit=dbxtrial-dropbox2 "${P2[@]}" /usr/bin/env /srv/dbxtrial/.dropbox-dist/dropboxd; echo "start exit=$?"
+#   start exit=0. The later Environment=HOME= overrides B's. `/usr/bin/env` for §4's reason: systemd-run looks the
+#   command up on the host, where /srv/dbxtrial is empty
 journalctl -u dbxtrial-dropbox2.service -o cat | command grep -m1 -o 'https://[^ ]*'
-#   the link URL, on your screen only: link it to the TEST account, checking the account name first, as in §4
+#   the link URL, on your screen only, NEVER pasted: link it to the TEST account, checking the account name first,
+#   as in §4
 dbx2 status
-#   re-run until "Up to date"
+#   re-run until "Up to date". While it still prints the URL, do not paste its output
 dbx2 lansync n; echo "lansync exit=$?"
 #   no output and lansync exit=0, as in §4.1
 stat -c '%F %U:%G %n' /var/lib/dbxtrial-home/Dropbox /var/lib/dbxtrial-home/.dropbox
@@ -549,17 +638,18 @@ client's unit and trees, and pcalnon cannot list `symdrop`.
 
 ## 13. Results and open items
 
-### 13.1 Results (filled in from the run; nothing has run)
+### 13.1 Results (filled in from the run, as far as it has gone: §7.1 on 2026-12-27)
 
 | Trial | Result | Evidence (`[CK]` snapshots, the Overtoad's pastes) |
 | --- | --- | --- |
-| T-8(a) | not run | |
-| T-1 (C1, CL) | not run | |
-| T-1 control (i), C1R | not run | |
-| T-1 control (ii), C1G | not run | |
-| T-2 | not run | |
-| T-3 | not run | |
-| T-4, single file | not run | |
+| T-8(a) | **PASS** (first variant) | linked at 00:34:46Z on 12-22; the Dropbox folder is `/mnt/Backups/Trial/Dropbox` on `sda1`; `[CK] T8a-linked`, `exporter-up`; dropbox.com listed one device (the Overtoad) |
+| T-1 (C1, CL), under the study's grants | **FAIL at the folders**: every entry `unsyncable`, nothing uploaded | §5.2's reading; `[CK] T1-15m`, `V-grant` (its 00:00Z exporter file) |
+| T-1 (C1, CL), under §5.3's variant | **PASS**: `up to date`, listed on dropbox.com | §5.3's reading; `[CK] V-synced`, and `V-revert-0` to `V-revert-1h` after the folders went back to `r-x` |
+| T-1 control (i), C1R | as predicted: `unsyncable` under both grants, never tagged | `[CK] V-synced`; the Overtoad's `getfattr` of 01:46Z on 12-27 |
+| T-1 control (ii), C1G | reproduces the host: `unsyncable` under both grants | `[CK] V-synced` |
+| T-2 | **PASS under `r-x`, after §5.3's one-time folder write** (not tested without it: the folders then sync nothing) | §6's reading; `[CK] T2-new`, `T2-deleted`, `V-revert-1h` |
+| T-3 | §7.1 done; §7.2 ran on 2026-12-29 and is not written up; the watch ends at 02:42Z on 12-30 | `[CK] T3-rev2`, `T3-settled`, `T3T4-pre`, `T3T4-0h` |
+| T-4, single file | C4 deleted on dropbox.com at 02:42Z on 2026-12-29; the watch ends at 02:42Z on 12-30 | `[CK] T3T4-0h` |
 | T-4, folder | not run | |
 | T-13 | not run | |
 | T-5, actions 1 to 4 | not run | |
@@ -581,6 +671,38 @@ The results, the `[CK]` snapshots and the Overtoad's pasted lines land in a pull
   on the root disk. Left open on 2026-12-20 [Q6:16]; ruled option (c) [Q7:8]: §12.
 - **OI-T5, ruled 2026-12-21**: departure 5, the test group `dbxtrialgrp` for T-1's control (ii). "Undetermined: Departure 5 needs
   more discusson about the client's lack of (or lack of the need for) suplementary groups" [Q6:21]. Ruled option (a), keep it [Q7:9].
+
+### 13.3 What the run found beside the trials, and what it changed in this runbook
+
+Findings:
+
+- **The ids**: `id dbxtrial` printed `uid=993(dbxtrial) gid=977(dbxtrial) groups=977(dbxtrial),976(dbxtrialgrp)` (14:24Z
+  on 12-21). Group 139 (`duplicati`) does not appear, as §3.2 requires; `[CK] T8a-linked` reads the same from the
+  client's `/proc` status, with `NoNewPrivs 1`.
+- **The trial client** is 283.4.6250; pcalnon's own client was 282.4.9093.
+- **Two link URLs were pasted into the session's thread** at 00:38:51Z on 12-22: the output of §4's `journalctl` line
+  and of `dbx status`, each with its own nonce. The journal shows the client linked at 00:34:46Z, four minutes before
+  the paste, and dropbox.com then listed exactly one device, so both are taken to be spent; nobody tested that. The
+  runbook already said "on your screen only"; §4 and §12 now say never to paste either line's output. No file in the
+  repository holds them (`nonce=` counted 0 times in dialogs 8 to 10 before they were committed).
+- **Listeners (§4.1)**: with LAN sync on, the trial client held udp `0.0.0.0:17500`, tcp `0.0.0.0:17501` and tcp
+  `127.0.0.1:17601`; after `dbx lansync n`, only tcp `127.0.0.1:17601`. pcalnon's own client listens on `0.0.0.0:17500`
+  (tcp and udp), so its LAN sync is on: a side observation, outside the trial.
+- **Departure 10 holds**: the exporter reaches the client's socket through its read-only bind (`[CK] exporter-up`).
+- **`status` alone hides a refusal** (for T-13, §9): through §5.2's four days the exporter's `status` line read
+  `Up to date` while every `filestatus` line read `unsyncable`. An exporter must read `filestatus`, as `[EX]` does.
+- **`pkexec` lines** (for T-6, §11): 0 in every snapshot so far.
+
+Changes to this runbook from the run, none of them validated in a round:
+
+- §4 and §12: `/usr/bin/env` before `dropboxd` on the client's `systemd-run` line, which failed as first written; the
+  expected output of §4's start and `dbx status` lines; the warnings against pasting a URL.
+- §2.4: departures 12 to 14, with their rulings [Q8:3, Q9:3, Q10:3].
+- §5.2, §5.3, §6 and §7.1: what the run read; §5.3 is new, and holds the variant's commands as they ran, less a
+  `^# file` pattern in the first `grep` that matched nothing (`getfacl -c` prints no header).
+- §3.3 is unchanged. For a rerun, paste its lines one at a time: pasted as a block on 12-21, the CLI's y/n question
+  refused its first answer ("Sorry, I didn't understand that. Please type yes or no."), asked again, and took the
+  second `y`.
 
 ## 14. Teardown (after the Overtoad has read the results)
 
