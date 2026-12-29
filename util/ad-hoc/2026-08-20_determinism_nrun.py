@@ -106,7 +106,18 @@ from datetime import datetime
 from pathlib import Path
 
 # --- markers: message TEXT only, never a file:line token (see ANCHORING above) --------------
-TS = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\)")
+# cascor's record timestamp in all three shapes (logging plan PR 2.4): ``(2026-09-01 05:35:59)``
+# (Path A) and ``(2026-09-01 05:35:56,045)`` (Paths B/C) are LOCAL time without a zone;
+# ``(2026-09-01T10:35:59.045Z)`` (cascor from logging plan PR 2.5) is UTC.
+TS = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:,\d{3})?|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)\)")
+
+
+def _dt(s: str) -> datetime:
+    # Naive either way: the new shape is UTC and the old ones local, so a span within one log is
+    # right whichever shape it holds; only a log that mixes the two shapes is off by the UTC offset.
+    return datetime.fromisoformat(s.removesuffix("Z").replace(",", "."))
+
+
 RE_ITER = re.compile(
     r"grow_network: Iteration (\d+) - Train Loss: ([0-9.eE+-]+), "
     r"Train Accuracy: ([0-9.eE+-]+), Early stop: (\w+)"
@@ -185,7 +196,7 @@ def parse_run(run_dir: Path) -> dict:
                     continue
                 # The remaining markers are the timing skeleton and all carry a timestamp.
                 ts_m = TS.search(line)
-                ts = datetime.strptime(ts_m.group(1), "%Y-%m-%d %H:%M:%S") if ts_m else None
+                ts = _dt(ts_m.group(1)) if ts_m else None
                 if RE_DONE.search(line):
                     complete = True
                     if ts:

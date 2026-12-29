@@ -1,0 +1,44 @@
+{
+  "qwen3-coder:30b": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 23,
+    "defective_named": 9,
+    "defective_unjudged": 0,
+    "sound": 61,
+    "sound_finding": 19,
+    "discarded": 9,
+    "findings_dropped": 11,
+    "seconds": 819.5,
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": false,
+      "discarded": true,
+      "met": false
+    }
+  },
+  "gpt-oss:20b": {
+    "units": 100,
+    "answered": 100,
+    "missing": 0,
+    "defective": 39,
+    "defective_finding": 4,
+    "defective_named": 3,
+    "defective_unjudged": 0,
+    "sound": 61,
+    "sound_finding": 0,
+    "discarded": 38,
+    "findings_dropped": 6,
+    "seconds": 25180.2,
+    "bar": {
+      "units": true,
+      "named": false,
+      "false_alarms": true,
+      "discarded": false,
+      "met": false
+    }
+  }
+}
