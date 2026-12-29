@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import subprocess
+import sys
 import time
 
 import pytest
@@ -193,6 +194,49 @@ def test_start_service_log_open_oserror_falls_back(monkeypatch, tmp_path, regist
     svc = asyncio.run(start_service("svc-b", "run", "http://127.0.0.1:9/health", health_timeout=1))
     assert svc is not None
     assert svc in registry_guard
+
+
+def test_start_service_default_log_dir_is_the_context_directory_not_the_working_directory(monkeypatch, tmp_path, registry_guard):
+    """LR-40: with ``JUNIPER_SERVICE_LOG_DIR`` unset, the log goes under ``$XDG_STATE_HOME``, and no ``logs/`` appears in the cwd."""
+    cwd, state = tmp_path / "cwd", tmp_path / "state"
+    cwd.mkdir()
+    monkeypatch.chdir(cwd)
+    monkeypatch.delenv("JUNIPER_SERVICE_LOG_DIR", raising=False)
+    monkeypatch.setenv("XDG_STATE_HOME", str(state))
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setattr(sys, "platform", "linux")  # juniper-logging's default is ~/Library/Logs on macOS
+    monkeypatch.setattr(launcher.subprocess, "Popen", lambda *a, **k: _FakeProc(poll_returns=None))
+    monkeypatch.setattr(launcher, "wait_for_health", _health_true)
+
+    svc = asyncio.run(start_service("svc-f", "run", "http://127.0.0.1:9/health", health_timeout=1))
+    try:
+        assert svc is not None
+        assert (state / "juniper" / "juniper-service-core" / "logs" / "subprocess_svc_f.log").exists()
+        assert list(cwd.iterdir()) == []
+    finally:
+        if svc is not None:
+            svc.terminate()  # close the real log handle to avoid a leaked fd
+
+
+def test_start_service_uncreatable_log_dir_falls_back(monkeypatch, tmp_path, registry_guard):
+    """A log directory that cannot be created costs the subprocess log, not the service."""
+    blocker = tmp_path / "a-file"
+    blocker.write_text("not a directory")
+    monkeypatch.setenv("JUNIPER_SERVICE_LOG_DIR", str(blocker / "logs"))
+    captured: dict = {}
+
+    def fake_popen(cmd_parts, **kwargs):
+        captured.update(kwargs)
+        return _FakeProc(poll_returns=None)
+
+    monkeypatch.setattr(launcher.subprocess, "Popen", fake_popen)
+    monkeypatch.setattr(launcher, "wait_for_health", _health_true)
+
+    svc = asyncio.run(start_service("svc-g", "run", "http://127.0.0.1:9/health", health_timeout=1))
+    assert svc is not None
+    assert svc in registry_guard
+    assert captured["stdout"] is subprocess.DEVNULL
+    assert captured["stderr"] is subprocess.DEVNULL
 
 
 def test_start_service_returns_none_when_popen_raises(monkeypatch, tmp_path, registry_guard):

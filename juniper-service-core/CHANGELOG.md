@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`start_service` writes a subprocess's output under the context's log directory by default, no longer under
+  `$PWD/logs`** (LR-40; PR 3.6 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). With
+  `JUNIPER_SERVICE_LOG_DIR` unset, `subprocess_<name>.log` goes to juniper-logging's default directory for
+  `juniper-service-core`: `$XDG_STATE_HOME/juniper/juniper-service-core/logs` (`~/.local/state/...` when the variable
+  is unset), or `~/Library/Logs/Juniper/juniper-service-core` on macOS. A host that started services from a checkout
+  no longer gets a `logs/` directory there. `JUNIPER_SERVICE_LOG_DIR` still wins when set.
+
+### Fixed
+
+- **A log directory that cannot be created no longer stops `start_service`.** `mkdir` ran outside the handler that
+  already covered a failed `open`, so an unwritable parent raised `OSError` out of `start_service`. The service now
+  starts with its output discarded, and the launcher logs a warning, as it does when the file cannot be opened.
+
 ## [0.9.0] - 2026-12-27
 
 ### Changed
