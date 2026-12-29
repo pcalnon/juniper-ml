@@ -122,8 +122,10 @@ jobs:
           # G3 post-merge screens now ship as the PyPI package juniper-ci-tools (>=0.8.0),
           # replacing the deleted in-repo util/sequence_safety/ copy (rollout W3). The console
           # scripts juniper-symbol-loss-check / juniper-docs-additions-check land on PATH.
+          # The floor is 0.11.1: from 0.11.0 `Allow-Symbol-Loss` no longer waives a lost test, and from 0.11.1
+          # neither does `--advisory` (the allow-symbol-loss label). Only `Allow-Test-Loss` waives one.
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.12.0"
+          pip install "juniper-ci-tools>=0.11.1,<0.12.0"
 
       - name: Resolve catch-up base
         id: base
