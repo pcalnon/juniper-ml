@@ -2145,8 +2145,10 @@ jobs:
           # replacing the deleted in-repo util/sequence_safety/ copy (rollout W3).
           # The console scripts juniper-symbol-loss-check / juniper-docs-additions-check
           # land on PATH once installed.
+          # The floor is 0.11.1: from 0.11.0 `Allow-Symbol-Loss` no longer waives a lost test, and from 0.11.1
+          # neither does `--advisory` (the allow-symbol-loss label). Only `Allow-Test-Loss` waives one.
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.12.0"
+          pip install "juniper-ci-tools>=0.11.1,<0.12.0"
 
       - name: Run sequence-safety screens (symbol + docs)
         env:
@@ -2924,8 +2926,8 @@ jobs:
       # notes/JUNIPER_2026-05-20_JUNIPER-ML_CI-TOOLS-PYPI-MIGRATION-PLAN.md):
       # invoke the PyPI-published juniper-ci-tools console script
       # instead of the inline util/generate_dep_docs.sh, which Wave 4
-      # deleted from the tree (#298). Pinned to one minor
-      # (>=0.9.0,<0.10.0) so each new minor is adopted deliberately
+      # deleted from the tree (#298). The ceiling moves one minor at a
+      # time (now <0.12.0), so each new minor is adopted deliberately
       # per-repo.
       - name: Install juniper-ci-tools
         run: |
