@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Changed
 
 - **An anchor into another markdown file is checked.** A link such as `other.md#some-heading` was checked for the

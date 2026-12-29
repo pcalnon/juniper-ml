@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.159
+**Version:** 0.6.160
 **Status:** Active
 **Last Updated:** 2026-12-29
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -10837,6 +10837,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.157 | 2026-12-27 | Logging plan PR 2.4: `tests/test_cascor_log_timestamp_readers.py` joins the Test Suite Reference and "Running every suite" (**290**); it pins that every juniper-ml reader of cascor's record timestamp reads the old local shapes and the ISO 8601 UTC shape cascor writes from PR 2.5. |
 | 0.6.158 | 2026-12-29 | The `sequence-safety` job (`ci.yml`) and the post-merge `symbol-screen` job (`main-verify.yml`) install `juniper-ci-tools>=0.11.1,<0.12.0` (was `>=0.9.0,<0.12.0`): 0.11.1 is the first release whose symbol screen fails a lost test under `--advisory` too. `conf/python_versions.yaml`'s juniper-cascor-worker and juniper-data recipes carry those repos' own pins (were `<0.10.0`), and two mentions of the dependency-docs pin read `>=0.9.0,<0.12.0`, the pin `ci.yml` carries. |
 | 0.6.159 | 2026-12-29 | Four more sub-packages' sdists carry every Python file under `tests/` (`MANIFEST.in` in juniper-config-tools, juniper-doc-tools, juniper-logging and juniper-observability), and each one's CI build job fails when its sdist lacks a tracked test file, as juniper-ci-tools' does since 0.11.1. juniper-config-tools 0.1.2 and juniper-logging 0.1.2 are packaging patches for it: their 0.1.1 sdists lack `tests/conftest.py`, so their suites error on a missing fixture when run from the sdist. The wheels' code is unchanged. |
+| 0.6.160 | 2026-12-29 | juniper-doc-tools 0.2.0: the cross-file anchor check and GitHub's heading ids ([Heading anchors](#heading-anchors)) leave Unreleased, with the sdist fix of 0.6.159. juniper-ml's doc-links pins (`ci.yml`, `docs-full-check.yml`, the pre-commit hook) admit it (`<0.3.0`), as `tests/test_doc_tools_drift.py` requires. Every consumer repo still caps `<0.2.0`. `util/ad-hoc/2026-12-29_doc_tools_0_2_0_consumer_census.py` ran 0.1.2 and the 0.2.0 build over eleven repos' `origin/main` with each repo's own arguments and with the weekly `--cross-repo check` arguments: the same exit code and the same output in all 22 runs. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11423,5 +11424,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-29
-**Version:** 0.6.159
+**Version:** 0.6.160
 **Maintainer:** Paul Calnon
