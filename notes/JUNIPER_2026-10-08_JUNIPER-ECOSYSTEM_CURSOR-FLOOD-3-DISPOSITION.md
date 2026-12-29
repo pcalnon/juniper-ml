@@ -463,7 +463,7 @@ All under `util/ad-hoc/` (script-placement rule; retained as provenance of recor
     - The notes archive, juniper-ml#2379, is armed and waits on `main`'s red Regression Tests.
   - **The four rows found on 2026-10-26:**
     - fixed by juniper-cascor#734 and juniper-data#499;
-    - fix open in juniper-ml#2378;
+    - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);
     - carried by the `/tmp` arc (§4).
   - **Both leads checked** (§4): the Bandit lead does not hold; the Codecov lead holds in part, and the Overtoad decides.
 - **Resolved (2026-10-29/30): the Overtoad's second continuation.** The Overtoad asked to "continue with handoff" (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-28_flood3-continuation-cascor-0-13-0-at-pypi-gate.md`) and granted merge approval for this session's PRs. The Overtoad ruled on 2026-10-29:

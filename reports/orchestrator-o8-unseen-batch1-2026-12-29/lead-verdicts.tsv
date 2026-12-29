@@ -1,0 +1,22 @@
+attempt	model	task	shape	verdict	note
+869	qwen2.5-coder:7b	1	line-edit	approve	the reference, exactly
+871	qwen2.5-coder:7b	4	line-edit	approve	the reference, exactly
+873	qwen2.5-coder:7b	5	line-edit	approve	the reference, exactly
+875	qwen2.5-coder:7b	6	line-edit	approve	the reference, exactly
+877	qwen2.5-coder:7b	7	line-edit	approve	the reference, exactly
+879	qwen2.5-coder:7b	9	line-edit	approve	the reference, exactly
+881	qwen2.5-coder:7b	10	line-edit	approve	the reference, exactly
+883	qwen2.5-coder:7b	11	line-edit	approve	the reference, exactly
+885	qwen2.5-coder:7b	12	line-edit	approve	the reference, exactly
+887	qwen2.5-coder:7b	13	line-edit	approve	the reference, exactly
+889	qwen2.5-coder:7b	14	line-edit	rework	kept the stale "open" before "docs PR", which the task said to drop: "open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27."; the check tested only that the new ending is present
+891	qwen3:8b	1	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+894	qwen3:8b	5	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+896	qwen3:8b	6	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+898	qwen3:8b	7	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+900	qwen3:8b	9	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+902	qwen3:8b	10	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+904	qwen3:8b	11	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+906	qwen3:8b	12	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+908	qwen3:8b	13	line-edit	approve	the reference, exactly; the same diff as the live attempt on this task
+910	qwen3:8b	14	line-edit	rework	kept the stale "open", the same diff as live attempt 889

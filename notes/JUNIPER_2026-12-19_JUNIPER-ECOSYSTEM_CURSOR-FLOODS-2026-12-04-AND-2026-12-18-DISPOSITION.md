@@ -286,7 +286,7 @@ Sessions 22 to 24 promoted their helpers into `util/ad-hoc/` through their hando
 - **Session 24's dialog** (asked at 14:19Z on 2026-12-13, answered by 20:59Z; the questions are in `tmp/flood4/session24/dialog_draft_i2.json`):
   - **S24-Q1, a refused result with no id**: "Wait, like an unknown id", the advised option. It keeps `main`'s behavior: the worker stays busy until the 120 s sweep; refusals that name the held task keep the one fast retry. Outcome: juniper-ml#2963.
   - **S24-Q2, the two pools** (several could be chosen): all four, "File cascor's defects" (the advised option), "Port Keyed + one retry", "Guard the two pools" and "Plan a migration". Outcomes:
-    - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792, juniper-cascor#793 and juniper-cascor-worker#245, all open;
+    - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);
     - the port: juniper-cascor#794, merged 2026-12-14 13:18:16Z (`c189d7de`). It frees the worker only when the coordinator assigns the named task to it and its registry slot holds that task or nothing;
     - the guards: a juniper-ml pull request adding 17 worker-pool rows to `tests/test_service_fork_drift.py`: juniper-ml#3024, merged 2026-12-19 17:52Z (`b1a71e0c`);
     - the migration plan: `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025, merged 2026-12-19 18:16Z (`94a6840f`). Its §5 holds ten decisions for the Overtoad (Q1–Q10), none asked.
