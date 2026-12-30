@@ -51,7 +51,7 @@ On Kubernetes, the chart sets the mode, and the node's kubelet caps the logs (`c
 
 ## 3. turing: juniper-logging natively, the worker in Linux
 
-**The worker does not install on macOS on an Intel CPU.** It needs `torch>=2.10.0`. PyPI has Intel macOS wheels for torch 2.2.2 and none for 2.3.0 or 2.16.0 (checked 2026-12-30). On turing, run it in a Linux container or VM, with §2's steps; step 6 prints `x86_64`.
+**The worker does not install on macOS on an Intel CPU.** It needs `torch>=2.10.0`. torch 2.2.2 is the last release with an Intel macOS wheel on PyPI (checked 2026-12-30). On turing, run it in a Linux container or VM, with §2's steps; step 6 prints `x86_64`.
 
 Any other Juniper process that runs natively logs through juniper-logging:
 
