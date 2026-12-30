@@ -1,0 +1,13 @@
+What the three candidate files beside this one replay on (review round 1 on line L5's draft v0.4). Names and sha256 only.
+
+Apply with util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict: the merged fixes on the frozen pair give the merged results;
+then candidate_fixes_L5R-Q1_A_draft.json, candidate_fixes_L5R-Q2_A_draft.json and candidate_fixes_L5R-Q3_A_draft.json on the merged
+draft, with <RULINGS-TIME> replaced by 2026-12-30T20:50:01Z. No candidate chosen changes VALUES_SPEC. The files named here are scratch
+under tmp/reeval-l5-prereg-r1/ when this archive is made; the push of the L5 pre-registration archives the frozen pair and the fix files.
+
+15d988e5bece9ef592a1a6266433c9c40e23c3b45c6a1494a575e56b0bda23a5  l5_prereg_v0_4_frozen.md
+c304b885c30809d9b3d9ed022e93b1b8a0b7b3a8683c0cc3fe20f2856426d0fe  VALUES_SPEC_v0_4_frozen.txt
+207678de3c3def1e02c5696b0844e5bdf03128c52867bef8423fa43145be7621  triage-check/merged_fixes_r1_draft.json
+111859df44610a711fad0ed237eda43b6ebda7ab84dd51abccfd474d875d7571  triage-check/merged_fixes_r1_values_spec.json
+602c805cc06153f306d3abbb54e6a41b725763b034cdf7b767d581f4d09fbfaf  triage-check/merged_draft_r1.md
+ad99e3aed098416221c9d44f4f4bdcf3633039500f5116cb18a435fdc7489fcd  triage-check/merged_values_spec_r1.txt

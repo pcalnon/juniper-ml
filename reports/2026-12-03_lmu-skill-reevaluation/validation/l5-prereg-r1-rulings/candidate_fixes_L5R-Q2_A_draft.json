@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5R-Q2-A-1",
+  "finding": "D-1",
+  "class": "QUESTION L5R-Q2, candidate A",
+  "old": "on the as-run columns (block A), with the interval of L5-4.8.",
+  "new": "on the as-run columns (block A), with the interval of L5-4.8. Where a cell's injected signal holds no random draw (L5-7.7: T3.1's (i) and T3.3's two statistics, one series; T3.1's (ii) and (iii), a sign alone; block E's O3 arm, L5-4.4 (d), one series), each level is run once per distinct signal (once, or once per sign) and not 200 times, the repetitions being one run as the level-0 repetitions are (L5-4.5); a level's detection rate is the share of those runs that detect, power conditional on the realized path as L5-4.5 has it, and on the one signal; the floor is the lowest level run from which every level at and above it detects in every run, compared with SESOI_u,h as that level, the upper end of the step it lies in, and censored where the top level does not detect (PR-3.6); no probit is fitted and no interval is given, L5-4.8's having no fit under complete separation and no width here; m_u is theta+ at SESOI_u,h less the level-0 run's (the mean of the two signs' where two run), PR-3.2's clause for an interval that reaches 0 applying where m_u is at or below 0; L5-4.9 (a)'s check and L5-1.11's second Monte Carlo run compare such runs exactly, by L5-1.11's rule for deterministic statistics; and every verdict that reads such a floor or m_u says that it is one realized path's and one signal's, not a rate over draws (the Overtoad's ruling L5R-Q2 of <RULINGS-TIME>, after v0.4 printed Part 2's values, the p_h and the SESOIs of these cells among them, which no candidate reads differently, and before any T1.2 run: not post hoc for the T1.2 results it governs, none of which exists; review round 1's lane D, D-1)."
+ }
+]
