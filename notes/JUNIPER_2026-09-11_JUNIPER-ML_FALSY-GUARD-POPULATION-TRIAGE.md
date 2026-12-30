@@ -3,7 +3,7 @@
 **Date**: 2026-09-11
 **Repo**: juniper-ml
 **Arc**: cursor-fleet round 2, standing item 2
-**Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
+**Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
 
 ---
 
@@ -166,7 +166,7 @@ the author already considered the value untrusted. That is the bar for the next 
 ## 7. Documents this note references or changes
 
 **References**:
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,
 `util/ad-hoc/2026-09-11_falsy_guard_census.py`, `util/experiments/run_suite.py`,
 `util/experiments/stats_summary.py`.
 

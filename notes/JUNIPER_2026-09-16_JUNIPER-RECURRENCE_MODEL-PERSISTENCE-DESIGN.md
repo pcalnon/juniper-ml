@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-09-16
 - **Status**: **RULED 2026-09-16** — §4 bind mount (correcting this document's original recommendation), §5 inherit no-deletion, §6 a third `restored` status. See §11.
-- **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
+- **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
 
 ---
 

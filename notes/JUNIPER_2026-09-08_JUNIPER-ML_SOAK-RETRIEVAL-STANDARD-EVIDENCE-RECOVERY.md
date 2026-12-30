@@ -3,7 +3,7 @@
 **Project**: juniper-ml
 **Date**: 2026-09-08
 **Status**: evidence recovered; the standard question stays with the Overtoad
-**Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+**Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
 
 ---
 
@@ -159,7 +159,7 @@ The contamination screen **cannot see this**. It checks
 matches neither.
 
 This is the authoring rule from
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
 — *"store identifier-shaped facts in a form the subject's own grep cannot hit"* — being
 violated by the instrument's own record. The affected runs:
 

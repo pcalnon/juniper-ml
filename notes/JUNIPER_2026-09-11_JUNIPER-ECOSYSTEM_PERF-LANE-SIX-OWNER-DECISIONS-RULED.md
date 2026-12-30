@@ -22,7 +22,7 @@ Sources for the background on each: the P2 plan rows 2.1 / 2.2 / 4.2;
 [`JUNIPER_2026-09-10_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-BURST-LIBRARY-ATTRIBUTION.md`](JUNIPER_2026-09-10_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-BURST-LIBRARY-ATTRIBUTION.md)
 and
 [`JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-BURST-TERMINATOR-AND-ICV-INSTRUMENT.md`](JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-BURST-TERMINATOR-AND-ICV-INSTRUMENT.md)
-(the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
+(the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
 §3.3 (`epochs_completed` — its **only** home before this document);
 [`JUNIPER_2026-09-08_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-RESCOPE-AND-MICRO-TIMING-REFERENCE.md`](JUNIPER_2026-09-08_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-RESCOPE-AND-MICRO-TIMING-REFERENCE.md)
 §1.5 (the CI hazard).
@@ -199,7 +199,7 @@ uninformed choice.
 ## 5. The four `Not decided:` clauses, RULED 2026-09-22/23
 
 Four of §2's rulings ended with an explicit **Not decided** clause. The 09-22 handoff
-(`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
+(`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
 §1) found all four still open. Reading "ruled" as "closed" had hidden that for eleven days. They
 were put to the Overtoad as a menu on 2026-09-22 and ruled in one sitting, except D1, which was
 put a second time and ruled 2026-09-23 (§5.2). The table records the
@@ -317,7 +317,7 @@ options that were put **and declined**, so each ruling reads as a choice rather 
 ## 6. Three scheduling and instrument rulings, 2026-09-24
 
 The 2026-09-23 handoff
-(`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
+(`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
 left PF-3's host time and the micro timing cut as open items. Its residue check found a third:
 PF-2 axis 1, which was ruled in §2 D4 and then dropped from two successive work lists. All three
 were put to the Overtoad as one menu on 2026-09-23/24. As in §5, the declined options are recorded

@@ -614,7 +614,7 @@ The plan's OQ-1 table was read on 2026-09-11. Re-checked today against
 | *a pull is counted once per **architecture*** | plan asserts this | **confirmed 2026-09-22** on the pulls page (quoted below) |
 
 This table's last row said *"NOT confirmed"* until round 2 of the validation recorded in
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_worker-0-6-1-shipped-equities-joins-the-data-image-lock-and-wave-4-waits-on-the-owner-token.md`.
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_worker-0-6-1-shipped-equities-joins-the-data-image-lock-and-wave-4-waits-on-the-owner-token.md`.
 Only the usage page had been read, and the pulls page answers it: *"A pull for a multi-arch image
 will count as one pull for each different architecture."* Two more points:
 
