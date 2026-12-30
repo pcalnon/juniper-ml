@@ -416,7 +416,7 @@ before treating Phase 1 as satisfied.
 - Exit 1 aborts the whole orchestrator — Phases 2–7 never run. Fix the tree, then
   re-invoke; do not hand-roll Phase 4 while Phase 1 failed.
 - Hermetic coverage: dirty → exit 1 / no push in juniper-ml#747
-  (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in open juniper-ml#753
+  (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in juniper-ml#753
   (`TestPhase1PushBehavioral`).
 
 ### Phase 2 continuity-path collision (script)

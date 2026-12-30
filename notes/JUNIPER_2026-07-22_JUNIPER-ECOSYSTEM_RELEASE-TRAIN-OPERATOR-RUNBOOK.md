@@ -238,7 +238,7 @@ the degraded no-App path skips siblings and may need a close/reopen (or empty co
 
 Both write jobs (`propose` and `ceremony`) share the same shell prefix **before** python runs
 (`release-train.yml:494-519` propose; `:706-731` ceremony). Structural substring pins alone can miss a
-weakened regex or a reordered `APP_TOKEN` gate — open juniper-ml#729 `PackagesInputRehearsalTest`
+weakened regex or a reordered `APP_TOKEN` gate — juniper-ml#729's `PackagesInputRehearsalTest`
 extracts and *runs* the real prefix.
 
 | Input / condition | Result |

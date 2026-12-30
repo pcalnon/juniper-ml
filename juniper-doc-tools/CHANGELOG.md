@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Changed
 
 - **An anchor into another markdown file is checked.** A link such as `other.md#some-heading` was checked for the
@@ -54,6 +56,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (three of juniper-ml#2815's five tests, and a pin of the link scan's line split: `str.splitlines` ends a line at
     a vertical tab, a form feed or U+2028, where GitHub keeps them in a link's destination, a difference
     juniper-ml's `docs/REFERENCE.md` lists).
+
+### Fixed
+
+- **The sdist carries the test suite's fixtures.** setuptools puts `tests/test*.py` in an sdist by default and nothing
+  else from `tests/`, and the package had no `MANIFEST.in`. 0.1.2's sdist therefore shipped its test modules without
+  `tests/conftest.py` (the `make_repo` fixture) and `tests/__init__.py`, and every test that builds a repository
+  errored with `fixture 'make_repo' not found` when run from it (178 of 211 for an sdist built from `main` on
+  2026-12-29). `MANIFEST.in` now includes every Python file under `tests/`, and the package's CI build job fails when
+  the sdist lacks a tracked file under `tests/`. This fix does not change the wheel.
 
 ## [0.1.2] - 2026-08-30
 

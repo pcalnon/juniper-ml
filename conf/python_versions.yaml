@@ -71,7 +71,7 @@ repos:
       - python -m pip install "torch==$(sed -n 's/^ARG TORCH_VERSION=//p' Dockerfile)+cpu" --index-url https://download.pytorch.org/whl/cpu
       - python -m pip install -e ".[test]"
       # util/run_coverage.bash runs the per-file gate only when juniper-coverage-gap-map is installed.
-      - python -m pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+      - python -m pip install "juniper-ci-tools>=0.10.0,<0.12.0"
     test:
       coverage: bash util/run_coverage.bash
 
@@ -81,7 +81,7 @@ repos:
       - python -m pip install "juniper-data-client @ git+https://github.com/pcalnon/juniper-data-client.git@main"
       - python -m pip install -e ".[all]"
       # util/run_coverage.bash exits 2 without juniper-coverage-gap-map.
-      - python -m pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+      - python -m pip install "juniper-ci-tools>=0.10.1,<0.12.0"
     test:
       coverage: bash util/run_coverage.bash
 

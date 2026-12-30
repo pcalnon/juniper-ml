@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
+  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
+  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
+  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
+  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
+  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
+  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
+  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.164, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.80.
+  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+
+## [0.12.1] - 2026-12-30
+
 ### Removed
 
 - **The orchestrator moved to its own repository, [pcalnon/juniper-orchestrator](https://github.com/pcalnon/juniper-orchestrator)**
@@ -20,23 +35,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
-  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
-  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
-  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
-  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
-  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
-  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
-  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
-  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.157, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.80.
-  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+- **Tier 3 no longer archives the parent-level `backups` directory** (the Overtoad's ruling of 2026-12-29).
+  `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the monthly full set is fifteen entries: the
+  eleven application repositories, `juniper-legacy`, `notes`, `prompts` and `util`. No tier holds a copy of
+  `Juniper/backups` now. Re-run `bash util/install_juniper_backup_timer.bash --lane full` to install the unit.
+  `tests/test_juniper_backup_tier3_lane.py`, `util/ad-hoc/2026-10-25_juniper_backup_tier3_mutation_check.py` (T22
+  inverted) and `docs/REFERENCE.md` 0.6.160.
+
+- **`[tools]` and `[doc-tools]` admit juniper-doc-tools 0.2.0: the pin is `juniper-doc-tools>=0.1.0,<0.3.0`**, from
+  `<0.2.0` (the Overtoad's ruling of 2026-12-29). 0.2.0 (PyPI 2026-12-30) adds the cross-file anchor check and GitHub's
+  heading ids and keeps the CLI. `util/ad-hoc/2026-12-29_doc_tools_0_2_0_consumer_census.py` ran 0.1.2 and the 0.2.0
+  build over eleven repos' `origin/main`: the same exit code and output in all 22 runs. The floor stays at 0.1.0, so
+  an environment on 0.1.x keeps resolving. This release publishes the pin: a new `[doc-tools]`, `[tools]` or `[all]`
+  install resolves 0.2.0, was 0.1.2. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in
+  `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.162.
+
+- **`[tools]` admits juniper-service-core 0.9.0: the pin is `juniper-service-core>=0.7.2,<0.10.0`**, from `<0.9.0`
+  (juniper-ml#3166, on `main` since 2026-12-27; it had no entry here). 0.9.0 (PyPI 2026-12-27) defines
+  `workers.AUDIT_LEVEL` as juniper-logging's `AUDIT`, the same value, and so depends on juniper-logging. The floor
+  stays at 0.7.2. A new `[tools]` install resolves 0.9.0, was 0.8.2. A new `[servers]`, `[recurrence]` or `[all]`
+  install still resolves 0.8.2, because the three servers and juniper-recurrence 0.10.0 cap it `<0.9.0`.
+  `util/ad-hoc/2026-12-30_juniper_ml_0_12_1_resolution_check.py` measured each extra on Python 3.14 on 2026-12-30.
 
 - **`[recurrence]` admits juniper-recurrence 0.10.0: the pin is `juniper-recurrence>=0.9.2,<0.11.0`**, from `<0.10.0`.
   0.10.0 (PyPI 2026-12-26) ranks environment variables above the experiment YAML's `service:` block for every setting
   (juniper-recurrence#282), a breaking change for a deployment whose YAML and environment disagree; its census found
   no tracked config or recorded launch that does. The floor stays at 0.9.2, so an environment on 0.9.2 keeps resolving.
-  The pin reaches PyPI with the next juniper-ml release. `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras
-  tables in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.149.
+  This release publishes the pin: a new `[recurrence]` or `[all]` install resolves 0.10.0, was 0.9.2. `pyproject.toml`,
+  `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and
+  `docs/REFERENCE.md` 0.6.149.
 
 - **The fork-drift gate's worker-pool guards hold in the shared pool alone** (stage 5 of
   `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`). juniper-cascor#824 deleted

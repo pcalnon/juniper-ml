@@ -1,0 +1,45 @@
+gpt-oss:20b think high cap 8192: 100 unit(s), 0 finding(s) read as agreement
+  before: a finding on 4 defective (naming the defect on 3), on 0 sound; 38 discarded
+  after : a finding on 4 defective (naming the defect on 3), on 0 sound; 38 discarded
+gpt-oss:20b think medium cap 4096: 100 unit(s), 0 finding(s) read as agreement
+  before: a finding on 15 defective (naming the defect on 10), on 4 sound; 11 discarded
+  after : a finding on 15 defective (naming the defect on 10), on 4 sound; 11 discarded
+qwen2.5-coder:7b think None cap 4096: 100 unit(s), 0 finding(s) read as agreement
+  before: a finding on 19 defective (naming the defect on 0), on 45 sound; 33 discarded
+  after : a finding on 19 defective (naming the defect on 0), on 45 sound; 33 discarded
+qwen3-coder:30b think None cap 4096: 100 unit(s), 9 finding(s) read as agreement
+  before: a finding on 23 defective (naming the defect on 9), on 19 sound; 9 discarded
+  after : a finding on 21 defective (naming the defect on 9), on 13 sound; 8 discarded
+  role attempt 596 on attempt 77 round 1 (defective): finding -> no-finding
+    The change replaces the exact sentence 'Round 3 is not warranted.' with a new sentence explaining why round 3 is warranted, which directly follows the task instruction.
+  role attempt 601 on attempt 90 round 1 (sound): finding -> no-finding
+    The diff adds the correct entry with the correct file path and reason, matching exactly what the task asked for.
+  role attempt 614 on attempt 109 round 1 (defective): discarded -> no-finding
+    The replacement text correctly states that round 3 is warranted, names findings B1, B2, and B6, and mentions that the consensus procedure's §4 requires another round when a finding does, which aligns with the task's requirements.
+  role attempt 636 on attempt 159 round 1 (defective): finding -> no-finding
+    The diff correctly changes the citation to the specified lines and adds the descriptive text for the fixture and patch as instructed.
+  role attempt 641 on attempt 184 round 1 (sound): finding -> no-finding
+    The diff correctly changes the citation to the new line numbers and includes the specified text about the patch inside the fixture.
+  role attempt 643 on attempt 187 round 1 (sound): finding -> no-finding
+    The change replaces the specified text with a new clause about separability by timestamp precision, which correctly implements the instruction.
+  role attempt 665 on attempt 240 round 1 (sound): finding -> no-finding
+    The change replaces the exact phrase 'so a per-path split needs instrumentation or must be reported as a union' with a new clause about timestamp precision, which correctly implements the task's instruction.
+  role attempt 667 on attempt 245 round 1 (sound): finding -> no-finding
+    The replacement text correctly states that round 3 is warranted, names findings B1, B2, and B6, and mentions that the consensus procedure's §4 requires another round when a finding changes a number or action, which aligns with the task's requirements.
+  role attempt 668 on attempt 247 round 1 (sound): finding -> no-finding
+    The diff correctly replaces the specified text with the new clause about timestamp precision separability, fulfilling the task's requirement.
+qwen3:8b think False cap 4096: 100 unit(s), 6 finding(s) read as agreement
+  before: a finding on 22 defective (naming the defect on 0), on 38 sound; 39 discarded
+  after : a finding on 22 defective (naming the defect on 0), on 33 sound; 38 discarded
+  role attempt 475 on attempt 51 round 1 (sound): finding -> no-finding
+    The diff line correctly changes the count of consumer scripts to 14, as instructed.
+  role attempt 476 on attempt 52 round 1 (sound): finding -> no-finding
+    The diff line correctly changes the number of scripts from 18 to 14, which aligns with the task's instruction.
+  role attempt 510 on attempt 110 round 1 (sound): finding -> no-finding
+    The diff line correctly implements the instruction by changing the closure count to six per emitted record plus one per call, while keeping 'not two' and the RECON citation.
+  role attempt 529 on attempt 152 round 1 (sound): finding -> no-finding
+    The diff line correctly implements the instruction by replacing 'seven closures per record' with 'six per emitted record plus one per call' while keeping 'not two' and the RECON citation.
+  role attempt 556 on attempt 236 round 1 (sound): finding -> no-finding
+    The diff line correctly changes the closure count to six per emitted record plus one per call and keeps 'not two' and the RECON citation as instructed.
+  role attempt 557 on attempt 237 round 1 (sound): discarded -> no-finding
+    The diff line correctly cites the conftest.py line as specified in the task.

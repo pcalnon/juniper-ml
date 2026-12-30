@@ -213,7 +213,7 @@ Review lane V2 measured higher rates at 05:15Z: 43 and 39 of 50.
   - Its tests put a deliberately non-exclusive `mkdir` first on `PATH`.
   - The same pull request made teardown kill and release only the run's own processes and locks.
 - **Only checkouts that carry `ae931cfe` or later are protected.** `docs/REFERENCE.md` states it: a launcher from before the fix still races, so every checkout or worktree that runs suites must carry the fix.
-- **Still open**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
+- **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
 - **Sweep of every active repository** (ruling 2 of 2026-12-03, "sweep all active repos for this bug"):
   - **Scope**: 14 repositories, those of the owner's 21 that are not archived and were pushed within 90 days. The tracked files at each default-branch head were fetched as tarballs into `tmp/`.
   - **Script**: `util/ad-hoc/2026-12-03_mkdir_lock_sweep.py`. Its self-test runs 18 cases, the first of them #2752's line.

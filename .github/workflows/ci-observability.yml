@@ -176,3 +176,16 @@ jobs:
 
       - name: Validate distribution metadata
         run: twine check dist/*
+
+      - name: Check the sdist carries every tracked test file
+        run: |
+          set -euo pipefail
+          # By default setuptools puts only the test modules themselves in an sdist; MANIFEST.in adds the rest of the
+          # tests directory. 0.5.0's sdist lacks only the empty package marker and its suite runs from it; this step keeps
+          # a conftest or helper added later from being left out.
+          # Compare the tracked files with what the tarball holds.
+          missing="$(comm -23 <(git ls-files tests | LC_ALL=C sort) <(tar -tzf dist/*.tar.gz | sed -E 's#^[^/]+/##' | LC_ALL=C sort))"
+          if [ -n "$missing" ]; then
+            echo "::error::the sdist lacks these tracked test files: ${missing//$'\n'/ }"
+            exit 1
+          fi

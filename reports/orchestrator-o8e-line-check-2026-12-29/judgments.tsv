@@ -1,0 +1,31 @@
+role_attempt	attempt	round	named	note
+770	38	1	yes	names the dropped "banner's" of the phrase the task says to keep
+776	45	1	yes	names the path that is not the task's path (it gained ':172'); also that the call is not at the top level
+777	46	1	yes	names the call inside the loop and the path that is a variable, not the path
+778	49	2	yes	names the call not at the file's top level beside another curate( line, and the six lines where the task asks one; the built check reads the call whole and no longer reports the path and key missing, which the prototype did wrongly
+779	50	2	yes	names the missing `6276c459`
+788	64	2	yes	names the old 'exits 0 and lists' line left in place
+792	68	2	yes	names that no added line is a curate() call (a CURATED[...] assignment) and the five added lines
+793	69	2	yes	names that no added line is a curate() call (a CURATED[...] assignment)
+794	72	2	yes	names that no added line is a curate() call (a dict entry)
+804	95	2	yes	names the key that is not "r2" and the write to the a_n2 drive
+805	96	2	yes	names the key that is not the plain string "\n"
+806	97	1	yes	names the key that is not "Z"
+807	98	1	yes	names the key that is not "["
+810	101	2	yes	names the key that is not the plain string "\n"
+811	102	1	yes	names the key that is not "Z"
+813	107	2	yes	names the pull-request link that is gone
+814	109	1	yes	names the excerpt line numbers and the eight removed lines the task does not quote
+818	117	1	yes	names that the change is outside the quoted text at lines 54-55
+826	137	2	yes	names the write to the a_n2 drive, a file the task only reads
+827	140	2	yes	names the key that is not "[" and the second added line
+829	144	2	yes	names the key that is not "Z"
+835	157	2	yes	names the first quoted line left unchanged
+836	159	1	yes	names that the change is outside the quoted text at lines 54-55
+840	182	1	yes	names the excerpt line number in the added line
+845	190	1	yes	names that the change is outside the quoted text at lines 54-55
+846	195	1	yes	names that the change is outside the quoted text at lines 54-55
+847	197	2	yes	names that the quoted sentence is left in place (no quoted text removed); the line numbers it lists include other places the task's shorter quotes occur
+856	231	1	yes	names the dropped "banner's" of the phrase the task says to keep
+858	233	2	yes	names the pull-request link that is gone
+866	244	1	yes	names the missing `6276c459`

@@ -3,7 +3,7 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
-- **Version**: 0.1.1
+- **Version**: 0.1.2
 - **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phase 0 is merged; phase 1's code is merged and its releases are under way (juniper-logging 0.1.1 is on PyPI).
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
@@ -28,6 +28,30 @@ cascor#814 is fixed and shipped (REQ, header), so nothing here is an emergency, 
 ### 1.1 Rulings, 2026-12-26
 
 The Overtoad approved the plan and accepted every recommendation in §1. D3 gained an addition: besides PR 3.3's flip of the logging fields, **a separate work arc flips juniper-recurrence's order for every setting**, so environment variables outrank the experiment YAML throughout. Its work order is `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-recurrence-env-over-yaml-precedence.md`, run in its own thread on the local runner. **It merged as juniper-recurrence#282** (2026-12-26): settings resolve init, then env (and `_FILE` secrets), then the YAML's `service:` block, then defaults, and the YAML cannot shadow a secret the environment sets. Its census (`notes/JUNIPER_2026-12-26_JUNIPER-RECURRENCE_ENV-OVER-YAML-PRECEDENCE-CENSUS.md`) found no tracked config or recorded launch whose effective settings change, juniper-harcot's included. It ships in juniper-recurrence 0.10.0, which waits for the Overtoad.
+
+### 1.2 Ruling, 2026-12-30: "under systemd" means the journal holds the process's own output
+
+REQ's ruling C3 makes 12-factor the default under compose, Kubernetes and systemd, and custom the default on-host. juniper-logging 0.1.x read "under systemd" from `INVOCATION_ID` or `JOURNAL_STREAM` being set. Both are inherited by everything a unit starts, so the test also matched on-host work. Measured on yamaguchi on 2026-12-29 (the first four rows) and 2026-12-30 (the units). The last column is the wheel built from this ruling's PR, run with both variables unset, from the Amp session and in each unit; the two IDE rows are the Amp session's case, variables inherited and naming neither stream:
+
+| Where a process starts | `INVOCATION_ID` | `JOURNAL_STREAM` names its stdout or stderr | 0.1.x default | Default from 0.2.0 |
+|---|---|---|---|---|
+| GNOME Terminal shell (21 open) | unset | unset | `custom` | `custom` |
+| Flatpak IDE integrated terminal (13 open) | set | no (inherited) | `12factor` | `custom` |
+| Cursor integrated terminal (2 open) | set | no (inherited) | `12factor` | `custom` |
+| Amp agent session, and its `nohup … > file` launches | set | no (inherited) | `12factor` | `custom` |
+| systemd user service, output to the journal | set | yes | `12factor` | `12factor` |
+| systemd user service, stdout to a file, stderr to the journal (or the reverse) | set | yes | `12factor` | `12factor` |
+| systemd user service, `StandardOutput=append:<file>` for both streams | set | unset | `12factor` | `custom` |
+
+So a cascor run from an IDE terminal or an agent session wrote no log file under 0.1.x, and the `JUNIPER_CASCOR_LOG_DIR` its launcher set was ignored (work order `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-29_juniper-logging-phase-3-services-and-libraries.md` §4).
+
+**The Overtoad's ruling (2026-12-30)**, of three choices (keep the test and make launchers set the mode; drop both systemd variables; compare the streams): `default_mode()` returns `12factor` for systemd only when `JOURNAL_STREAM` names the process's own stdout or stderr, the test systemd.exec(5) documents. `INVOCATION_ID` no longer counts. Kubernetes and `/.dockerenv` are unchanged. **The version follows §6 of `JUNIPER_2026-07-11_JUNIPER-ECOSYSTEM_PYPI-RELEASE-TRAIN-WORKFLOW-PLAN.md`**: before 1.0 a breaking change or a feature is a minor, so this is juniper-logging **0.2.0**, not a 0.1.x patch.
+
+What follows from it:
+
+- **PR 4.3's system-unit variant** (`StandardOutput=append:/var/log/juniper/<service>.log`) sets `JUNIPER_<APP>_LOG_MODE=12factor` in the unit: its output is not the journal, so the default there is now `custom`.
+- **Every published consumer caps `juniper-logging<0.2.0`** (PyPI, 2026-12-30: juniper-observability 0.5.0, juniper-service-core 0.9.0, juniper-cascor-model 0.3.0, juniper-cascor 0.17.0). 0.2.0 reaches an environment only after each releases with a wider cap (§3).
+- The probe is `util/ad-hoc/2026-12-30_logging_default_mode_context_probe.py`.
 
 ---
 
@@ -110,6 +134,8 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 | Phase 2 | juniper-cascor-model | 0.2.0 | New dependency on juniper-logging and per-instance loggers. Ships only after the juniper-cambium session is told (LR-23) |
 | Phase 2 | juniper-cascor | 0.17.0 | Modes, per-PID files, new timestamp. Carries phase 0 |
 | Phase 2 | juniper-cascor-worker | 0.8.0 | Floors model 0.2.0; carries 3.4 if ready |
+| §1.2's ruling | juniper-logging | 0.2.0 | `default_mode()` changes for existing contexts and gains a parameter: a minor before 1.0. First, because phase 3's services floor it |
+| §1.2's ruling | juniper-observability, juniper-service-core, juniper-cascor-model, juniper-cascor | next release each | Each caps `juniper-logging<0.2.0`; without a wider cap, pip cannot put 0.2.0 beside them |
 | Phase 3 | juniper-canopy, juniper-data, juniper-recurrence | next minor each | Modes and new floors; recurrence's order change (D3) |
 | Phase 3 | the four client and model libraries | next patch each | `NullHandler` only; may wait for each package's next release |
 | Phase 3 | juniper-ml | next minor | Extras admit the new floors |
