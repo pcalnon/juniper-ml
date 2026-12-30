@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`wake_the_claude.bash` runs each session in its own memory-capped systemd scope** where `util/systemd/agents.slice`
+  is installed: 16G a session (`AGENT_MEM` changes it), 56G for all of them. On 2026-12-30 `systemd-oomd` killed every
+  terminal session at once, because they shared one unit. Without the slice, `claude` starts directly, as before.
+  Tests: `tests/test_wake_the_claude.py`. `docs/REFERENCE.md` 0.6.168 § Session memory cap.
+
 - **`util/close_merged_branches.py` closes local branches whose content is provably on `main`**, in one repository or
   every active one (`--all-repos`). It reports unless given `--apply`, and tags each branch
   `archive/branch/<branch>--<sha8>` before deleting it; the tags stay local. Tests:
