@@ -177,10 +177,44 @@ def test_check_log_dir_refuses_the_prefix_and_tmp(tmp_path: Path) -> None:
 def test_default_mode_follows_the_context(tmp_path: Path) -> None:
     absent = tmp_path / "no-dockerenv"
     assert default_mode({}, absent) == "custom"
-    for env in ({"KUBERNETES_SERVICE_HOST": "10.0.0.1"}, {"INVOCATION_ID": "abc"}, {"JOURNAL_STREAM": "8:1"}):
-        assert default_mode(env, absent) == "12factor"
+    assert default_mode({"KUBERNETES_SERVICE_HOST": "10.0.0.1"}, absent) == "12factor"
     (tmp_path / "dockerenv").write_text("")
     assert default_mode({}, tmp_path / "dockerenv") == "12factor"
+    # systemd: only a stream of this process that JOURNAL_STREAM names counts, never a variable that is merely set.
+    with (tmp_path / "journal").open("w") as journal, (tmp_path / "elsewhere").open("w") as elsewhere:
+        status = os.fstat(journal.fileno())
+        named = {"INVOCATION_ID": "abc", "JOURNAL_STREAM": f"{status.st_dev}:{status.st_ino}"}
+        assert default_mode(named, absent, fds=(elsewhere.fileno(), journal.fileno())) == "12factor"
+        assert default_mode({"JOURNAL_STREAM": named["JOURNAL_STREAM"]}, absent, fds=(journal.fileno(),)) == "12factor"
+        assert default_mode(named, absent, fds=(elsewhere.fileno(),)) == "custom"  # inherited from a unit whose output this is not
+        assert default_mode({"INVOCATION_ID": "abc"}, absent, fds=(journal.fileno(),)) == "custom"
+        assert default_mode({"JOURNAL_STREAM": f"{status.st_dev}:{status.st_ino + 1}"}, absent, fds=(journal.fileno(),)) == "custom"
+        assert default_mode({"JOURNAL_STREAM": f"{status.st_dev + 1}:{status.st_ino}"}, absent, fds=(journal.fileno(),)) == "custom"
+        for malformed in ("", "8", "8:", ":1", "eight:one", f"{status.st_ino}", f"{status.st_dev}:{status.st_ino}:0"):
+            assert default_mode({"JOURNAL_STREAM": malformed}, absent, fds=(journal.fileno(),)) == "custom", malformed
+        closed = os.dup(journal.fileno())
+        os.close(closed)
+        assert default_mode(named, absent, fds=(closed,)) == "custom"
+        assert default_mode(named, absent, fds=(closed, journal.fileno())) == "12factor"
+
+
+@pytest.mark.parametrize(
+    ("journal_is", "inherited", "expected"),
+    [("stdout", False, "12factor"), ("stderr", False, "12factor"), ("neither", False, "custom"), ("neither", True, "custom")],
+)
+def test_a_process_reads_the_journal_from_its_own_stdout_and_stderr(tmp_path: Path, journal_is: str, inherited: bool, expected: str) -> None:
+    """A child process with real descriptors 1 and 2: ``JOURNAL_STREAM`` naming either gives 12-factor; a value inherited from another unit gives custom."""
+    paths = {name: tmp_path / name for name in ("stdout", "stderr", "another-units-journal")}
+    script = "import os, sys, juniper_logging\nopen(sys.argv[1], 'w').write(juniper_logging.default_mode(dockerenv=__import__('pathlib').Path(sys.argv[2])))\n"
+    with paths["stdout"].open("w") as out, paths["stderr"].open("w") as err, paths["another-units-journal"].open("w") as other:
+        named = {"stdout": out, "stderr": err, "neither": other}[journal_is]
+        status = os.fstat(named.fileno())
+        env = {name: value for name, value in os.environ.items() if name not in ENV}
+        env["JOURNAL_STREAM"] = f"{status.st_dev}:{status.st_ino}"
+        if inherited:
+            env["INVOCATION_ID"] = "0123456789abcdef0123456789abcdef"
+        subprocess.run([sys.executable, "-c", script, str(tmp_path / "mode"), str(tmp_path / "no-dockerenv")], stdout=out, stderr=err, env=env, check=True)
+    assert (tmp_path / "mode").read_text() == expected, paths["stderr"].read_text()
 
 
 def test_12factor_writes_stdout_one_line_per_record_and_opens_no_file(app: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
