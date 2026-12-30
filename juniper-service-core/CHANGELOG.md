@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-30
+
 ### Changed
 
 - **`start_service` writes a subprocess's output under the context's log directory by default, no longer under
