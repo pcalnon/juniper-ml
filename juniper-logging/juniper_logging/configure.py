@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import logging
 import os
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -51,10 +51,42 @@ _TRUE, _FALSE = ("1", "true", "yes", "on"), ("0", "false", "no", "off")
 _OWNER = "_juniper_logging_app"
 
 
-def default_mode(environ: Mapping[str, str] | None = None, dockerenv: Path = Path("/.dockerenv")) -> str:
-    """``12factor`` under k8s, systemd or a container, ``custom`` elsewhere (ruling C3)."""
+def _journal_connected(environ: Mapping[str, str], fds: Iterable[int]) -> bool:
+    """Whether one of ``fds`` is the stream ``JOURNAL_STREAM`` names (``<device>:<inode>``, decimal).
+
+    systemd sets the variable on a unit whose stdout or stderr it connected to
+    the journal, and every descendant inherits it, a terminal or an agent
+    session started from a unit included. systemd.exec(5) therefore has a
+    process compare the numbers with its own descriptors; the variable being set
+    proves nothing.
+    """
+    device, _, inode = environ.get("JOURNAL_STREAM", "").partition(":")
+    try:
+        journal = (int(device), int(inode))
+    except ValueError:
+        return False
+    for fd in fds:
+        try:
+            status = os.fstat(fd)
+        except OSError:  # a closed or invalid descriptor is not the journal
+            continue
+        if (status.st_dev, status.st_ino) == journal:
+            return True
+    return False
+
+
+def default_mode(environ: Mapping[str, str] | None = None, dockerenv: Path = Path("/.dockerenv"), *, fds: Iterable[int] = (1, 2)) -> str:
+    """``12factor`` under Kubernetes, in a container, or when systemd connected stdout or stderr to the journal; ``custom`` elsewhere (ruling C3).
+
+    "Under systemd" is read from the process's own streams (``fds``, stdout and
+    stderr by default), not from ``INVOCATION_ID`` or a merely set
+    ``JOURNAL_STREAM``: both are inherited by everything a unit starts, so a
+    shell in an IDE's terminal carries them too. A unit whose output systemd
+    sends elsewhere (``StandardOutput=append:<file>``, a socket) gets ``custom``
+    unless it sets ``JUNIPER_<APP>_LOG_MODE``.
+    """
     environ = os.environ if environ is None else environ
-    if environ.get("KUBERNETES_SERVICE_HOST") or environ.get("INVOCATION_ID") or environ.get("JOURNAL_STREAM") or dockerenv.exists():
+    if environ.get("KUBERNETES_SERVICE_HOST") or dockerenv.exists() or _journal_connected(environ, fds):
         return "12factor"
     return "custom"
 
