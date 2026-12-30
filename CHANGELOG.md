@@ -22,6 +22,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stay enabled. Tests: `tests/test_dependabot_snapshot_alert_dismiss.py`,
   `tests/test_lockfile_pin_downgrade_check.py`. `docs/REFERENCE.md` 0.6.164.
 
+### Changed
+
+- **`[recurrence]` admits juniper-recurrence 0.11.0: the pin is `juniper-recurrence>=0.9.2,<0.12.0`**, from `<0.11.0`
+  (release 9 of §3.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). 0.11.0 logs
+  through juniper-logging (juniper-recurrence#289): records go to stdout in juniper-logging's line, and an unknown
+  level or format stops startup. It also binds `juniper-recurrence serve` to `127.0.0.1` by default, was `0.0.0.0`
+  (juniper-recurrence#288), a breaking change for a host install that other machines reach. Neither touches a launch
+  this repository makes: `util/experiment_stack.bash` and `util/isolated_stack.bash` pass `--host 127.0.0.1` and
+  capture stdout and stderr in one file. The floor stays at 0.9.2, so an environment on 0.9.2 or 0.10.0 keeps
+  resolving. 0.11.0 reached PyPI on 2026-12-30. A new `[recurrence]` or `[all]` install resolves 0.11.0, was 0.10.0, and
+  no other extra resolves differently from 0.12.1 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`,
+  Python 3.14.7, 2026-12-30). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`,
+  `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.165.
+
 ## [0.12.1] - 2026-12-30
 
 ### Removed
