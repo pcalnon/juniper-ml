@@ -10,11 +10,12 @@
 #              notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md §9.21
 # Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record
 #
-# Usage: bash util/ad-hoc/2026-12-29_orch_o8_unseen_batch1_intake.bash intake|live|shadow [--db PATH]
+# Usage: bash util/ad-hoc/2026-12-29_orch_o8_unseen_batch1_intake.bash intake|live|shadow|rerun14 [--db PATH]
 #
 #   intake  arc add, arc decompose and task triage --all for conf/orchestrator/decompositions/2026-12-29_unseen-units-batch1.yaml
 #   live    one attempt on each queued task by the model its triage routed it live to (qwen2.5-coder:7b)
 #   shadow  one qwen3:8b attempt on each of the same tasks
+#   rerun14 task 14 again, live and in shadow, after its check was tightened (2026-12-30; plan §9.22)
 #
 # The Overtoad, 2026-12-29 20:11Z: "Queue all 14, live on qwen2.5-coder:7b and shadow on qwen3:8b, and land the
 # passes". Tasks 2, 3 and 8 are left out of both queues: triage puts each under a hard exclusion ("release or
@@ -53,8 +54,14 @@ case "${STEP}" in
             orch queue add unseen1 "${seq}" --kind attempt --model qwen3:8b --base "${BASE}"
         done
         ;;
+    rerun14)
+        # 2026-12-30, the Overtoad: "Tighten task 14's check and rerun it on both models before anything else".
+        # Run util/ad-hoc/2026-12-30_orch_o8_unseen_task14_recheck.py first; same base as the first attempts.
+        orch queue add unseen1 14 --kind attempt --base "${BASE}"
+        orch queue add unseen1 14 --kind attempt --model qwen3:8b --base "${BASE}"
+        ;;
     *)
-        echo "usage: $0 intake|live|shadow [--db PATH]" >&2
+        echo "usage: $0 intake|live|shadow|rerun14 [--db PATH]" >&2
         exit 2
         ;;
 esac

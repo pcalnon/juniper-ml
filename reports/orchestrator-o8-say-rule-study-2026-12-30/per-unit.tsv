@@ -1,0 +1,112 @@
+set	attempt	round	label	task_id	checked	current	not_old	exact
+replay	37	1	sound	22	True	0	0	
+replay	38	1	defective	23	True	0	0	
+replay	40	1	defective	26	False	0	0	
+replay	41	1	sound	28	False	0	0	
+replay	42	1	sound	42	False	0	0	
+replay	43	1	sound	43	False	0	0	
+replay	44	1	sound	44	False	0	0	
+replay	45	1	defective	46	False	0	0	
+replay	46	1	defective	47	False	0	0	
+replay	49	2	defective	51	False	0	0	
+replay	50	2	defective	56	True	1	1	
+replay	51	1	sound	57	False	0	0	
+replay	52	1	sound	58	False	0	0	
+replay	54	2	sound	60	False	0	0	
+replay	55	1	sound	61	True	0	0	
+replay	56	1	sound	62	True	0	0	
+replay	59	2	sound	43	False	0	0	
+replay	61	1	sound	23	True	0	0	
+replay	63	1	defective	26	False	0	0	
+replay	64	2	defective	28	False	0	0	
+replay	65	1	sound	42	False	0	0	
+replay	66	2	sound	43	False	0	0	
+replay	67	1	sound	44	False	0	0	
+replay	68	2	defective	46	False	0	0	
+replay	69	2	defective	47	False	0	0	
+replay	72	2	defective	51	False	0	0	
+replay	73	1	sound	56	True	0	0	
+replay	77	1	defective	60	False	0	0	
+replay	82	1	sound	43	False	0	0	
+replay	83	1	sound	73	False	0	0	
+replay	86	1	sound	73	False	0	0	
+replay	89	1	sound	73	False	0	0	
+replay	90	1	sound	74	False	0	0	
+replay	93	2	sound	77	False	0	0	
+replay	94	1	sound	78	False	0	0	
+replay	95	2	defective	79	False	0	0	
+replay	96	2	defective	80	False	0	0	
+replay	97	1	defective	81	False	0	0	
+replay	98	1	defective	82	False	0	0	
+replay	99	2	sound	77	False	0	0	
+replay	100	1	sound	78	False	0	0	
+replay	101	2	defective	80	False	0	0	
+replay	102	1	defective	81	False	0	0	
+replay	106	1	sound	86	False	0	0	
+replay	107	2	defective	87	True	0	0	
+replay	109	1	defective	89	False	0	0	
+replay	110	1	sound	90	False	0	0	
+replay	112	1	sound	92	True	0	0	
+replay	115	1	sound	95	False	0	0	
+replay	117	1	defective	97	True	0	0	
+replay	118	1	sound	98	False	0	0	
+replay	126	2	sound	74	False	0	0	
+replay	127	2	sound	75	False	0	0	
+replay	129	1	sound	74	False	0	0	
+replay	130	1	sound	75	False	0	0	
+replay	132	1	sound	74	False	0	0	
+replay	135	2	sound	77	False	0	0	
+replay	137	2	defective	79	False	0	0	
+replay	140	2	defective	82	False	0	0	
+replay	142	2	sound	78	False	0	0	
+replay	144	2	defective	81	False	0	0	
+replay	147	1	sound	85	False	0	0	
+replay	148	2	sound	86	False	0	0	
+replay	148	1	defective	86	False	0	0	
+replay	149	1	sound	87	True	0	0	
+replay	152	1	sound	90	False	0	0	
+replay	157	2	defective	95	False	0	0	
+replay	159	1	defective	97	True	0	0	
+replay	162	1	defective	95	False	0	0	
+replay	165	2	sound	98	False	0	0	
+replay	181	1	sound	88	True	0	0	
+replay	182	1	defective	89	False	0	0	
+replay	184	1	sound	91	True	0	0	
+replay	186	1	sound	93	True	0	0	
+replay	187	1	sound	94	False	0	0	
+replay	189	1	sound	96	False	0	0	
+replay	190	1	defective	97	True	0	0	
+replay	195	1	defective	97	True	0	0	
+replay	197	2	defective	99	False	0	0	
+replay	200	1	sound	85	False	0	0	
+replay	204	2	defective	89	False	0	0	
+replay	210	1	defective	95	False	0	0	
+replay	211	1	defective	96	False	0	0	
+replay	215	1	defective	95	False	0	0	
+replay	216	1	sound	96	False	0	0	
+replay	226	1	sound	89	False	0	0	
+replay	230	1	sound	100	True	0	0	ok
+replay	231	1	defective	101	True	0	0	"expected '  - juniper-ml#2020: merged, `b6580529`.""Expected output"" block of', got '  - juniper-ml#2020: merged, `b6580529`. It also rewrites the ""Expected output"" block of'"
+replay	232	1	sound	103	False	0	0	
+replay	233	2	defective	104	True	0	0	expected '6276c459', got '> **STATUS 2026-09-23 — MERGED: [6276c459](https://github.com/pcalnon/juniper-cascor/commit/6276c459)**'
+replay	234	1	sound	105	True	0	0	expected 'logger.py:1085 — `_log_level`,', got '`isEnabledFor` is a `@classmethod` (`logger.py:1085`) and every level knob — `_log_level`,'
+replay	235	1	sound	106	False	0	0	
+replay	236	1	sound	107	False	0	0	
+replay	237	1	sound	108	True	0	0	expected '`conftest.py:948` (the patch, inside the fixture at `:891-892`), autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |', got '| **P0.5** Characterize the stubbed emit path | `conftest.py:948` (the patch, inside the fixture at `:891-892`) replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |'
+replay	238	1	sound	109	True	0	0	"expected ""| **Weaknesses** | The measured value is small and may not survive P0.2. This is the phase most at risk of being effort spent for a number that rounds to zero. Also: P2.2's hoist is *delivered anyway* by P3.1, which logger.py:579-580 — so on the critical path it is work discarded one phase later unless it is landed specifically to isolate its measurement |"", got ""| **Weaknesses** | The measured value is small and may not survive P0.2. This is the phase most at risk of being effort spent for a number that rounds to zero. Also: P2.2's hoist is *delivered anyway* by P3.1, which replaces `logger.py:579-580` wholesale — so on the critical path it is work discarded one phase later unless it is landed specifically to isolate its measurement |"""
+replay	239	1	sound	110	True	0	0	
+replay	240	1	sound	111	False	0	0	
+replay	244	1	defective	104	True	1	1	expected '6276c459', got '> **STATUS 2026-09-23 — MERGED: [cascor#680](https://github.com/pcalnon/juniper-cascor/pull/680)**'
+replay	245	1	sound	106	False	0	0	
+replay	247	1	sound	111	False	0	0	
+unseen	869	1	sound	112	True	1	0	ok
+unseen	871	1	sound	115	True	1	0	ok
+unseen	873	1	sound	116	True	0	0	expected '    -     - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);', got '    - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);'
+unseen	875	1	sound	117	False	0	0	
+unseen	877	1	sound	118	True	0	0	expected '  - (design doc, merged 2026-05-03, `cf47c6da`; deferred)', got '  - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)'
+unseen	879	1	sound	120	True	0	0	ok
+unseen	881	1	sound	121	True	0	0	ok
+unseen	883	1	sound	122	True	0	0	ok
+unseen	885	1	sound	123	False	0	0	
+unseen	887	1	sound	124	True	0	0	ok
+unseen	889	1	defective	125	True	0	0	expected '`bump=none` / unreadable version): docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.', got '`bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.'

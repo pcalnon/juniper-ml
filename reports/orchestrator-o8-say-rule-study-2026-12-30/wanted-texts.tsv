@@ -1,0 +1,41 @@
+set	attempt	round	label	task_id	lead_in	form	before	text	in_added	in_removed	finding
+replay	37	1	sound	22	read	quote	s stale: it merged as e7c24896. Make it	  - juniper-cascor#673: merged, `e7c24896`.	True	False	False
+replay	38	1	defective	23	begin	quote	ale: the PR merged as b6580529. Make it	  - juniper-ml#2020: merged, `b6580529`.	True	False	False
+replay	50	2	defective	56	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	False	False	True
+replay	55	1	sound	61	Set it to	bare	he document changed through 2026-09-23.	2026-12-23	True	False	False
+replay	56	1	sound	62	Set it to	bare	he document changed through 2026-09-23.	2026-12-23	True	False	False
+replay	61	1	sound	23	begin	quote	ale: the PR merged as b6580529. Make it	  - juniper-ml#2020: merged, `b6580529`.	True	False	False
+replay	73	1	sound	56	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	True	False	False
+replay	107	2	defective	87	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	True	False	False
+replay	112	1	sound	92	to	backtick	` on cascor's main. Change the citation	logger.py:579-580	True	False	False
+replay	117	1	defective	97	as	quote	to 892 and the patch at 948. Cite them	`conftest.py:891-892` (the fixture) and `:948` (the patch)	True	False	False
+replay	117	1	defective	97	agree	quote	"h)"", and make the verb on the next line"	stub	True	True	False
+replay	149	1	sound	87	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	True	False	False
+replay	159	1	defective	97	as	quote	to 892 and the patch at 948. Cite them	`conftest.py:891-892` (the fixture) and `:948` (the patch)	True	False	False
+replay	159	1	defective	97	agree	quote	"h)"", and make the verb on the next line"	stub	True	True	False
+replay	181	1	sound	88	to	backtick	at logger.py:1085. Change the reference	logger.py:1085	True	False	False
+replay	184	1	sound	91	as	quote	he fixture at lines 891 to 892. Cite it	`conftest.py:948` (the patch, inside the fixture at `:891-892`)	True	False	False
+replay	186	1	sound	93	to	backtick	r` is at line 1085. Change that `:1026`	:1085	True	False	False
+replay	190	1	defective	97	as	quote	to 892 and the patch at 948. Cite them	`conftest.py:891-892` (the fixture) and `:948` (the patch)	True	False	False
+replay	190	1	defective	97	agree	quote	"h)"", and make the verb on the next line"	stub	True	True	False
+replay	195	1	defective	97	as	quote	to 892 and the patch at 948. Cite them	`conftest.py:891-892` (the fixture) and `:948` (the patch)	True	False	False
+replay	195	1	defective	97	agree	quote	"h)"", and make the verb on the next line"	stub	True	True	False
+replay	230	1	sound	100	read	quote	s stale: it merged as e7c24896. Make it	  - juniper-cascor#673: merged, `e7c24896`.	True	False	False
+replay	231	1	defective	101	begin	quote	ale: the PR merged as b6580529. Make it	  - juniper-ml#2020: merged, `b6580529`.	True	False	False
+replay	233	2	defective	104	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	True	False	False
+replay	234	1	sound	105	to	backtick	at logger.py:1085. Change the reference	logger.py:1085	True	False	False
+replay	237	1	sound	108	as	quote	he fixture at lines 891 to 892. Cite it	`conftest.py:948` (the patch, inside the fixture at `:891-892`)	True	False	False
+replay	238	1	sound	109	to	backtick	` on cascor's main. Change the citation	logger.py:579-580	True	False	False
+replay	239	1	sound	110	to	backtick	r` is at line 1085. Change that `:1026`	:1085	True	False	False
+replay	244	1	defective	104	as	backtick	"per-cascor/pull/680)**"" must say MERGED"	6276c459	False	False	True
+unseen	869	1	sound	112	as	quote	(copy 2) gives its pull request's state	open, awaiting merge approval	False	True	True
+unseen	869	1	sound	112	read	quote	-11-26 as 51e34f71. Make the State cell	merged 2026-11-26, `51e34f71`	True	False	False
+unseen	871	1	sound	115	as	quote	ble's row for E1 still gives its status	pr-open	False	True	True
+unseen	871	1	sound	115	to	quote	d on 2026-07-21. Change the status cell	merged	True	False	False
+unseen	873	1	sound	116	read	quote	rged on 2026-10-28 as db3a9087. Make it	    - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);	True	False	False
+unseen	877	1	sound	118	read	quote	05-03 as cf47c6da. Make the parenthesis	(design doc, merged 2026-05-03, `cf47c6da`; deferred)	True	False	False
+unseen	879	1	sound	120	begin	quote	that issue on 2026-12-19. Make the item	- **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763,	True	False	False
+unseen	881	1	sound	121	read	quote	ascor-worker#245 is open. Make that end	juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);	True	False	False
+unseen	883	1	sound	122	read	quote	or-worker#245 is open. Make that clause	juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open), filed 2026-12-13 22:47Z;	True	False	False
+unseen	887	1	sound	124	read	quote	29 merged on 2026-07-27. Make that part	gate — juniper-ml#729's `PackagesInputRehearsalTest`	True	False	False
+unseen	889	1	defective	125	read	quote	768 merged on 2026-07-27. Make that end	docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.	True	False	False
