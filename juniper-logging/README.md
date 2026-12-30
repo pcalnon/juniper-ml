@@ -47,6 +47,13 @@ on stdout and no file; in custom mode the process's own file
 `LEVEL`, `CONSOLE`, `DIR`, `FILE`). Audit records go to `juniper.audit.cascor`,
 which the application level cannot filter.
 
+With no mode set anywhere, `default_mode()` picks `12factor` under Kubernetes, in
+a container, or when systemd connected the process's stdout or stderr to the
+journal (`JOURNAL_STREAM` names descriptor 1 or 2), and `custom` everywhere
+else. `INVOCATION_ID`, or a `JOURNAL_STREAM` inherited from another unit, does
+not count: a shell in an IDE's terminal carries both. A unit that sends its
+output to a file sets `JUNIPER_<APP>_LOG_MODE` itself.
+
 ## Install
 
 ```bash
