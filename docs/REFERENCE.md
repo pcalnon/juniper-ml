@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.161
+**Version:** 0.6.162
 **Status:** Active
-**Last Updated:** 2026-12-29
+**Last Updated:** 2026-12-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -133,11 +133,11 @@
 |             | `juniper-data[api]`                                                                      | `>=0.18.1`        |
 | `tools`     | `juniper-ci-tools`                                                                       | `>=0.1.0`         |
 |             | `juniper-config-tools`                                                                   | `>=0.1.0,<0.2.0`  |
-|             | `juniper-doc-tools`                                                                      | `>=0.1.0,<0.2.0`  |
+|             | `juniper-doc-tools`                                                                      | `>=0.1.0,<0.3.0`  |
 |             | `juniper-model-core`                                                                     | `>=0.1.0,<0.4.0`  |
 |             | `juniper-observability`                                                                  | `>=0.4.2`         |
 |             | `juniper-service-core`                                                                   | `>=0.7.2,<0.10.0` |
-| `doc-tools` | `juniper-doc-tools` (back-compat alias for the doc-tools entry in `tools`)               | `>=0.1.0,<0.2.0`  |
+| `doc-tools` | `juniper-doc-tools` (back-compat alias for the doc-tools entry in `tools`)               | `>=0.1.0,<0.3.0`  |
 | `recurrence`| `juniper-recurrence-model`                                                               | `>=0.8.0,<0.9.0`  |
 |             | `juniper-recurrence`                                                                     | `>=0.9.2,<0.11.0` |
 |             | `juniper-recurrence-client`                                                              | `>=0.3.0,<0.5.0`  |
@@ -198,7 +198,7 @@ pip install juniper-ml[all]       # Everything
 | 0.9.x      | >=0.14.0     | >=0.11.0       | >=0.8.1        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.2.0               |
 | 0.10.x     | >=0.15.0     | >=0.11.0       | >=0.8.1        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.2.0               |
 | 0.11.x     | >=0.17.1     | >=0.12.0       | >=0.9.0        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.4.2               |
-| 0.12.x     | >=0.18.1     | >=0.12.0       | >=0.11.0       | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.4.2               |
+| 0.12.x     | >=0.18.1     | >=0.12.0       | >=0.11.0       | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.3.0     | >=0.4.2               |
 
 ### Service Ports
 
@@ -10839,6 +10839,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.159 | 2026-12-29 | Four more sub-packages' sdists carry every Python file under `tests/` (`MANIFEST.in` in juniper-config-tools, juniper-doc-tools, juniper-logging and juniper-observability), and each one's CI build job fails when its sdist lacks a tracked test file, as juniper-ci-tools' does since 0.11.1. juniper-config-tools 0.1.2 and juniper-logging 0.1.2 are packaging patches for it: their 0.1.1 sdists lack `tests/conftest.py`, so their suites error on a missing fixture when run from the sdist. The wheels' code is unchanged. |
 | 0.6.160 | 2026-12-29 | Tier 3 no longer archives the parent-level `backups` directory (the Overtoad's ruling of 2026-12-29): `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the full set is fifteen entries and no tier holds a copy of that directory. `tests/test_juniper_backup_tier3_lane.py` pins the list and that `backups` is absent. |
 | 0.6.161 | 2026-12-29 | juniper-doc-tools 0.2.0: the cross-file anchor check and GitHub's heading ids ([Heading anchors](#heading-anchors)) leave Unreleased, with the sdist fix of 0.6.159. juniper-ml's doc-links pins (`ci.yml`, `docs-full-check.yml`, the pre-commit hook) admit it (`<0.3.0`), as `tests/test_doc_tools_drift.py` requires. Every consumer repo still caps `<0.2.0`. `util/ad-hoc/2026-12-29_doc_tools_0_2_0_consumer_census.py` ran 0.1.2 and the 0.2.0 build over eleven repos' `origin/main` with each repo's own arguments and with the weekly `--cross-repo check` arguments: the same exit code and the same output in all 22 runs. |
+| 0.6.162 | 2026-12-30 | The `[tools]` and `[doc-tools]` extras admit juniper-doc-tools 0.2.0: the pin is `juniper-doc-tools>=0.1.0,<0.3.0`, from `<0.2.0` ([Available Extras](#available-extras) table). 0.2.0 reached PyPI on 2026-12-30 with the files TestPyPI took. The floor stays at 0.1.0. The pin reaches PyPI with the next juniper-ml release. The ten consumer repos' doc-links pins move to `<0.3.0` in their own PRs, which supersedes 0.6.161's "Every consumer repo still caps `<0.2.0`" as each one merges. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11424,6 +11425,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-29
-**Version:** 0.6.161
+**Last Updated:** 2026-12-30
+**Version:** 0.6.162
 **Maintainer:** Paul Calnon
