@@ -8919,7 +8919,7 @@ Each in-repo published sub-package has its own subdirectory CI at `.github/workf
 | `ci-ci-tools.yml` | `juniper-ci-tools/` | 3.11–3.14 | 85 | package subdir | `juniper-generate-dep-docs --version`, `juniper-env-drift-check --version`, `juniper-coverage-gap-map --version` |
 | `ci-config-tools.yml` | `juniper-config-tools/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_config_tools --version` |
 | `ci-doc-tools.yml` | `juniper-doc-tools/` | 3.12–3.14 | 85 | package subdir | `juniper-check-doc-links --version` + `python -m juniper_doc_tools --version` |
-| `ci-logging.yml` | `juniper-logging/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_logging --version` |
+| `ci-logging.yml` | `juniper-logging/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_logging --version` (a second job, `lan-platforms`, runs the tests on Intel macOS and arm64 Linux) |
 | `ci-model-core.yml` | `juniper-model-core/` | 3.12–3.14 | 95 | package subdir | `import juniper_model_core` (asserts `TrainableModel`, no third-party runtime dep) |
 | `ci-observability.yml` | `juniper-observability/` | 3.12–3.13 | 90 | package subdir | none (`twine check` only) |
 | `ci-service-core.yml` | `juniper-service-core/` | 3.12–3.13 | 80 | **none** (monorepo root) | none (`twine check` only) |
