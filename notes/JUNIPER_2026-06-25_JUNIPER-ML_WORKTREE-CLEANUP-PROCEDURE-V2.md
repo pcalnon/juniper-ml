@@ -2,7 +2,7 @@
 
 **Purpose**: Standardized procedure for completing work in a worktree, merging, creating PRs, and transitioning to a new worktree — without trapping the Claude Code session in an invalid CWD
 **Project**: juniper-ml
-**Last Updated**: 2026-09-04
+**Last Updated**: 2026-12-30
 
 ---
 
@@ -549,6 +549,10 @@ JUNIPER_WORKTREE_SWEEP_REPO_BASE=/path/to/repos \
 JUNIPER_WORKTREE_SWEEP_ROOT=/path/to/worktrees \
 bash util/ad-hoc/worktree_sweep_survey.bash
 ```
+
+### Closing Branches in Bulk
+
+After removing worktrees, `python3 util/close_merged_branches.py --all-repos` reports every local branch whose content is on `main`, and `--apply` closes them, leaving a local recovery tag for each. It never deletes a branch a worktree still uses. See `docs/REFERENCE.md` § Closing Merged Local Branches.
 
 ### Worktree Removal Fails
 

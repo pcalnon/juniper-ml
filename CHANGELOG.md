@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/close_merged_branches.py` closes local branches whose content is provably on `main`**, in one repository or
+  every active one (`--all-repos`). It reports unless given `--apply`, and tags each branch
+  `archive/branch/<branch>--<sha8>` before deleting it; the tags stay local. Tests:
+  `tests/test_close_merged_branches.py`. Documented in `docs/REFERENCE.md` (0.6.166) § Closing Merged Local Branches,
+  the cheat sheet and `docs/DOCUMENTATION_OVERVIEW.md`; designed in
+  `notes/JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOCAL-BRANCH-CLOSING-DESIGN.md`. It replaces
+  `util/prune_git_branches_without_working_dirs.bash`, now marked do not run.
+
 - **Dependabot alerts on timestamped lockfile snapshots are dismissed daily, and a lowered pin in
   `conf/requirements_ci.txt` fails the Pre-commit job.** `exclude-paths` in `.github/dependabot.yml` does not apply
   to security updates (dependabot/dependabot-core#14408). Alerts on old `conf/requirements_ci_<stamp>.txt` snapshots
