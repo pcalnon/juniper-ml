@@ -4,7 +4,7 @@
 # Sub-Project:   juniper-ml
 # File Name:     juniper-backup.bash
 # Author:        Paul Calnon
-# Version:       1.2.0
+# Version:       1.3.0
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -16,6 +16,9 @@
 #     Every repo listed in APPLICATION_REPOS becomes its own encrypted tarball. All archives from a
 #     single run share one UUID and one timestamp, which is what groups them into one backup SET --
 #     restoring a coherent snapshot means taking every archive bearing the same UUID.
+#
+#     An archive holds the repo's tree and, since 1.3.0, its top-level .git (branches, tags and stashes that
+#     were never pushed live nowhere else). EXCLUDE_DIRS names what is left out; tmp/ is one of them.
 #
 #     Archives are bzip2 (`tar -cjf`) and named `.tbz2.gpg`. RESTORE:
 #
@@ -122,6 +125,17 @@
 #       set had to go by hand through --dest. The rule is now a relative path of such components joined by single slashes (is_backup_dir): still no . or .. component, and so still no walk off the drive,
 #       and no leading, trailing or doubled slash. Every one-component value the old rule accepted is accepted unchanged. util/juniper-backup-scheduled.bash had NO check of its own, so it judged a drive
 #       usable from a value this script then refused; it now runs the same function, body byte-identical (pinned by tests/test_juniper_backup_tier3_lane.py), and refuses the same values first.
+#
+#     .git IS ARCHIVED, IN ITS OWN ORDER (1.3.0, 2026-12-30; Overtoad ruling of that day, which reverses the .git half of the 2026-12-26 one).
+#       A repo's .git holds what GitHub does not: branches never pushed, local-only tags (util/close_merged_branches.py keeps each closed branch as archive/branch/<branch>--<sha8>), stashes, reflogs.
+#       Other sessions commit, fetch and repack while this script runs, and tar walking a live .git is NOT safe. Measured by util/ad-hoc/2026-12-30_backup_live_git_tar_probe.py against a repository
+#       committed to without pause: 15 of 15 restored copies failed `git fsck`, 10 of them from a tar that exited 0 (tar only WARNS when a directory changes under it). So the tree walk skips .git,
+#       and build_git_members_arg names its members after the tree in the one order that keeps a copy consistent: everything that NAMES objects (refs, packed-refs, logs, HEAD, index, worktrees/)
+#       first, the loose object directories next, objects/pack last. git writes an object before the name that points at it, and removes an object only after a pack holding it is in place, so every
+#       object a name read earlier points at is still loose or in a pack that exists when objects/pack is listed. A pack listed and then removed (a repack) makes tar exit 1; the build is then run
+#       again, GIT_BUILD_ATTEMPTS times in all. Same probe: 12 of 12 clean under constant commits; with `git gc --prune=now` every 40 commits, 5 clean and 7 exit 1, none silent.
+#       --hard-dereference goes with it: git links a finished loose object from its temporary name, so for an instant it has two links, and tar then stored it as a hard link to an unrelated file
+#       whose inode number it had reused (a deleted ref): 9 of 12 restored copies failed fsck until the flag was added.
 #######################################################################################################################################################################################################################################################
 
 #######################################################################################################################################################################################################################################################
@@ -147,9 +161,10 @@ APPLICATION_REPOS=( "juniper-canopy" "juniper-cascor" "juniper-cascor-client" "j
 #   FALSE (current, deliberate): cascor-snapshots IS archived. It is ~1.7 GB / 28k files and is the corpus the snapshot arc depends on.
 EXCLUDE_CASCOR_SNAPSHOTS="${FALSE}"
 
-# `tmp` and `.git` were added 2026-12-26 (Overtoad ruling). juniper-ml's `tmp/` alone had reached 40 GB of a 40 GB repo, so every
-#   archive carried scratch data; `.git` is history that GitHub already holds. Branches and stashes never pushed are NOT archived.
-EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".git" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
+# `tmp` was added 2026-12-26 (Overtoad ruling): juniper-ml's `tmp/` alone had reached 40 GB of a 40 GB repo, so every archive carried
+#   scratch data. `.git` was added with it and LEFT this list on 2026-12-30 (Overtoad ruling): it is archived again, by
+#   build_git_members_arg below and not by the tree walk. Do not put it back here to "exclude it from the walk": du reads this list too.
+EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
 EXCLUDE_DIRS_ARG=()
 
 if [[ "${EXCLUDE_CASCOR_SNAPSHOTS:-${FALSE}}" == "${TRUE}" ]]; then
@@ -212,6 +227,11 @@ EXCLUDE_CACHES_ALL_ARG="--exclude-caches-all"
 # EXCLUDE_VCS_ARG="--exclude-vcs"
 
 EXCLUDE_ARGS=( "${EXCLUDE_BACKUPS_ARG}" "${EXCLUDE_CACHES_ALL_ARG}" )
+
+# A build that includes a .git is run up to this many times: a repack that removes a pack tar has listed makes tar exit 1, and the
+#   next attempt lists the packs that replaced it. A tree without a .git gets ONE attempt, as before 1.3.0.
+GIT_BUILD_ATTEMPTS=3
+GIT_BUILD_RETRY_SECONDS=30
 
 
 #######################################################################################################################################################################################################################################################
@@ -378,6 +398,48 @@ function build_exclude_dirs_arg() {
 function repo_source_bytes() {
     local application_leaf="$1"
     ( cd "${PROJECT_DIR}" && du -sb "${EXCLUDE_DIRS_ARG[@]}" "${application_leaf}" | cut -f1 )
+}
+
+#######################################################################################################################################################################################################################################################
+# Build, for ONE application repo, the two argument lists that archive its top-level .git directory (see ".git IS ARCHIVED, IN ITS OWN ORDER" in the header):
+#
+#   GIT_WALK_ARGS     keeps the tree walk out of .git, and stores every file by content.
+#                     `--no-recursion --exclude=<leaf>/.git --recursion`: an exclude pattern given under --no-recursion matches the NAME alone, not everything beneath it. Under the default
+#                     (--recursion) the same pattern would also drop every member GIT_MEMBERS_ARG names, and the archive would silently hold no .git at all. --recursion then restores the default for
+#                     the members that follow. Both options are positional in GNU tar.
+#   GIT_MEMBERS_ARG   the members of .git, relative like the leaf itself, in the order that keeps the copy consistent: names, then loose objects, then objects/info and objects/pack.
+#
+#   Both are empty when the leaf has no .git DIRECTORY (juniper-legacy, the parent-level notes / prompts / util, a linked worktree's .git file): tar then runs exactly as it did before 1.3.0.
+#   A lock file at the top of .git is skipped: it is another process's write in progress, and gone before tar could read it. Only the TOP-level .git is handled, like every EXCLUDE_DIRS entry.
+#   du needs neither list: it measures <leaf>/.git as part of the leaf, which is why .git is not in EXCLUDE_DIRS.
+GIT_WALK_ARGS=()
+GIT_MEMBERS_ARG=()
+function build_git_members_arg() {
+    local application_leaf="$1"
+    local git_dir="${PROJECT_DIR}/${application_leaf}/.git"
+    local entries=() object_entries=() loose=() last=()
+    local entry=""
+    GIT_WALK_ARGS=()
+    GIT_MEMBERS_ARG=()
+    [[ -d "${git_dir}" && ! -L "${git_dir}" ]] || return 0
+    GIT_WALK_ARGS=( "--no-recursion" "--exclude=${application_leaf}/.git" "--recursion" "--hard-dereference" )
+    mapfile -d '' -t entries < <(find "${git_dir}" -mindepth 1 -maxdepth 1 -printf '%f\0' | LC_ALL=C sort -z)
+    for entry in "${entries[@]}"; do
+        [[ "${entry}" == "objects" || "${entry}" == *.lock ]] && continue
+        GIT_MEMBERS_ARG+=( "${application_leaf}/.git/${entry}" )
+    done
+    if [[ -d "${git_dir}/objects" ]]; then
+        mapfile -d '' -t object_entries < <(find "${git_dir}/objects" -mindepth 1 -maxdepth 1 -printf '%f\0' | LC_ALL=C sort -z)
+        for entry in "${object_entries[@]}"; do
+            case "${entry}" in
+                info) last=( "${application_leaf}/.git/objects/info" "${last[@]}" ) ;;
+                pack) last+=( "${application_leaf}/.git/objects/pack" ) ;;
+                *)    loose+=( "${application_leaf}/.git/objects/${entry}" ) ;;
+            esac
+        done
+        GIT_MEMBERS_ARG+=( "${loose[@]}" "${last[@]}" )
+    fi
+    return 0
 }
 
 #######################################################################################################################################################################################################################################################
@@ -581,12 +643,18 @@ if (( DRY_RUN )); then
         ARCHIVE_ROOT="$(archive_root_for "${APPLICATION_NAME}")"
         GPG_FILE="${ARCHIVE_ROOT}.${TAR_EXT}.${GPG_EXT}"
         build_exclude_dirs_arg "${APPLICATION_NAME}"
-        TAR_ARGS=( "${EXCLUDE_DIRS_ARG[@]}" "${EXCLUDE_ARGS[@]}" "${IGNORE_FAILED_READ_ARG}" )
+        build_git_members_arg "${APPLICATION_NAME}"
+        TAR_ARGS=( "${EXCLUDE_DIRS_ARG[@]}" "${GIT_WALK_ARGS[@]}" "${EXCLUDE_ARGS[@]}" "${IGNORE_FAILED_READ_ARG}" )
         echo "tar args: ${TAR_ARGS[*]}"
+        # The members are counted, not printed: a repo has one per loose-object directory, up to 256 of them.
+        GIT_MEMBERS_NOTE=""
+        if (( ${#GIT_MEMBERS_ARG[@]} > 0 )); then
+            GIT_MEMBERS_NOTE=" <${#GIT_MEMBERS_ARG[@]} .git members: ${GIT_MEMBERS_ARG[0]} ... ${GIT_MEMBERS_ARG[-1]}>"
+        fi
         # Rendered from the SAME variables the real build uses. The previous preview hardcoded `tar -czf` and a bare `gpg -e` while the
         #   build ran `tar -cjf` with `--compress-algo=none -z 0` -- so --dry-run, the one tool for checking what WOULD happen, described
         #   a pipeline that was never run. A preview that can drift from the build is worse than no preview.
-        echo "[dry-run] would build once: tar -c${TAR_COMPRESS_FLAG#-}f - ${TAR_ARGS[*]} -C ${SOURCE_PARENT} ${SOURCE_LEAF} | gpg --batch --yes ${GPG_RECIPIENT_ARGS[*]} --compress-algo=none -z 0 -e -o ${TARGET_DIRS[0]}/${GPG_FILE}"
+        echo "[dry-run] would build once: tar -c${TAR_COMPRESS_FLAG#-}f - ${TAR_ARGS[*]} -C ${SOURCE_PARENT} ${SOURCE_LEAF}${GIT_MEMBERS_NOTE} | gpg --batch --yes ${GPG_RECIPIENT_ARGS[*]} --compress-algo=none -z 0 -e -o ${TARGET_DIRS[0]}/${GPG_FILE}"
         echo "[dry-run]   restore with: gpg -d ${GPG_FILE} | tar -x${TAR_COMPRESS_FLAG#-}f -"
         echo "[dry-run]   would archive: $(get_order_of_magnitude_display "$(repo_source_bytes "${APPLICATION_NAME}")") uncompressed"
         for _index in "${!TARGET_DIRS[@]}"; do
@@ -630,7 +698,6 @@ for REPO in "${APPLICATION_REPOS_ARGS[@]}"; do
     SOURCE_PARENT="${PROJECT_DIR}"
     SOURCE_LEAF="${APPLICATION_NAME}"
     build_exclude_dirs_arg "${APPLICATION_NAME}"
-    TAR_ARGS=( "${EXCLUDE_DIRS_ARG[@]}" "${EXCLUDE_ARGS[@]}" "${IGNORE_FAILED_READ_ARG}" )
     BUILD_PATH="${TARGET_DIRS[0]}/${GPG_FILE}"
     IN_PROGRESS="${BUILD_PATH}"
     SUCCEEDED=0
@@ -639,7 +706,23 @@ for REPO in "${APPLICATION_REPOS_ARGS[@]}"; do
     #######################################################################################################################################################################################################################################################
     # Build the tarball on the first usable device.
     echo "building ${APPLICATION_NAME} tarball on ${TARGET_LABELS[0]} ..."
-    tar -c"${TAR_COMPRESS_FLAG#-}"f - "${TAR_ARGS[@]}" -C "${SOURCE_PARENT}" "${SOURCE_LEAF}" | gpg --batch --yes "${GPG_RECIPIENT_ARGS[@]}" --compress-algo=none -z 0 -e -o "${BUILD_PATH}"
+    # The .git members are listed afresh for every attempt: the packs a repack wrote are what the next attempt must name. `if` keeps a failed pipeline from ending the script under
+    #   `set -e`, and pipefail still makes the pipeline's status tar's when gpg succeeds. A failure that is not retried exits with that status, as the bare pipeline did.
+    for (( _attempt = 1; ; _attempt++ )); do
+        build_git_members_arg "${APPLICATION_NAME}"
+        TAR_ARGS=( "${EXCLUDE_DIRS_ARG[@]}" "${GIT_WALK_ARGS[@]}" "${EXCLUDE_ARGS[@]}" "${IGNORE_FAILED_READ_ARG}" )
+        if tar -c"${TAR_COMPRESS_FLAG#-}"f - "${TAR_ARGS[@]}" -C "${SOURCE_PARENT}" "${SOURCE_LEAF}" "${GIT_MEMBERS_ARG[@]}" | gpg --batch --yes "${GPG_RECIPIENT_ARGS[@]}" --compress-algo=none -z 0 -e -o "${BUILD_PATH}"; then
+            break
+        else
+            _build_rc=$?
+        fi
+        if (( ${#GIT_MEMBERS_ARG[@]} == 0 || _attempt >= GIT_BUILD_ATTEMPTS )); then
+            echo "FATAL: building ${APPLICATION_NAME} failed (exit ${_build_rc}) on attempt ${_attempt}" >&2
+            exit "${_build_rc}"
+        fi
+        echo "WARNING: building ${APPLICATION_NAME} failed (exit ${_build_rc}) on attempt ${_attempt} of ${GIT_BUILD_ATTEMPTS}; its .git may have been repacked under tar. Trying again in ${GIT_BUILD_RETRY_SECONDS} s." >&2
+        sleep "${GIT_BUILD_RETRY_SECONDS}"
+    done
     verify_archive "${BUILD_PATH}" || exit 1
     sync
     IN_PROGRESS=""

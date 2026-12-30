@@ -4,7 +4,7 @@
 # Sub-Project: juniper-ml
 # Application: util/ad-hoc/2026-08-28_backup_footprint.bash
 # Author:      Paul Calnon
-# Version:     1.1.0
+# Version:     1.2.0
 # License:     MIT License
 #
 # Purpose:  Report the exact uncompressed footprint util/juniper-backup.bash would archive per repo, using the SAME exclude list and
@@ -16,7 +16,8 @@ set -euo pipefail
 
 PROJECT_DIR="${HOME}/Development/python/Juniper"
 APPLICATION_REPOS=( "juniper-canopy" "juniper-cascor" "juniper-cascor-client" "juniper-cascor-worker" "juniper-data" "juniper-data-client" "juniper-deploy" "juniper-ml" "juniper-orchestrator" "juniper-recurrence" "juniper-slacker" )
-EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".git" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
+# `.git` left the list on 2026-12-30 with juniper-backup.bash 1.3.0, which archives it again (from its own member list); du counts it here as that script's du does.
+EXCLUDE_DIRS=( ".amp" ".benchmarks" ".claude" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
 
 TOTAL_EXCLUDED=0
 TOTAL_RAW=0

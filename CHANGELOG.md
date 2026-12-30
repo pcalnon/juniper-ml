@@ -37,6 +37,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The project backups hold each repo's `.git` again** (`util/juniper-backup.bash` 1.3.0; the Overtoad's ruling of
+  2026-12-30, which reverses the `.git` half of the 2026-12-26 one; `tmp` stays out). A `.git` holds what GitHub does
+  not: unpushed branches, local-only tags, stashes and reflogs. The tree walk skips `.git`, and the runner names its
+  members after the tree in a consistent order (refs, logs and the index first, loose objects next, `objects/pack`
+  last) with `--hard-dereference`; a build that includes a `.git` is run up to three times when tar exits non-zero.
+  A plain tar walk of a `.git` that is being committed to restored a copy `git fsck` rejects in 15 of 15 runs, 10 of
+  them with tar exit 0 (`util/ad-hoc/2026-12-30_backup_live_git_tar_probe.py`). The eleven `.git` directories add
+  about 1 GB to a set. Re-run `bash util/install_juniper_backup_timer.bash` to install the runner; either lane's
+  install updates both. `tests/test_juniper_backup_tier2_lane.py` (`TestGitDirectoryIsArchived`),
+  `util/ad-hoc/2026-12-30_backup_git_restore_drill.bash`, the two ad-hoc mirrors of the exclude list, and
+  `docs/REFERENCE.md` 0.6.165.
+
 - **Tier 3 no longer archives the parent-level `backups` directory** (the Overtoad's ruling of 2026-12-29).
   `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the monthly full set is fifteen entries: the
   eleven application repositories, `juniper-legacy`, `notes`, `prompts` and `util`. No tier holds a copy of
