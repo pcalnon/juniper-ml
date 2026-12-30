@@ -20,6 +20,12 @@ file's Markdown structure and links, and that the diff against HEAD (the attempt
 replacing exactly that line. The content tests are file-wide `grep -F`: the build requires that the text which must
 go occurs once in the base file and the text which must come occurs nowhere in it.
 
+Task 14's check was tightened on 2026-12-30 (plan §9.22). Live attempt 889 and shadow attempt 910 wrote the new ending
+and kept the stale "open" before it, and the check passed both: the old ending was gone and the new one present. A
+task may now list in `gone` further texts that must be absent afterwards, and in `bad` whole lines that its check must
+fail; --validate runs each `bad` line as a fourth case. Only task 14 has them; the other thirteen checks are as they
+ran.
+
   (no option)      write conf/orchestrator/decompositions/2026-12-29_unseen-units-batch1.yaml and
                    util/ad-hoc/2026-12-29_orch_o8_unseen_batch1_references.yaml from the files at BASE
   --validate DIR   in DIR, a scratch checkout at BASE, run every check three times: on the base (want fail), with
@@ -153,6 +159,8 @@ SPECS: list[dict] = [
         "line": 519,
         "find": "open docs PR juniper-ml#768 (coverage #749) when merged.",
         "put": "docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.",
+        "gone": ["open docs PR juniper-ml#768"],
+        "bad": ["`bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27."],  # attempts 889 and 910
         "say": 'the pointer to the full refusal-reason catalog ends "open docs PR juniper-ml#768 (coverage #749) when merged.". juniper-ml#768 merged on 2026-07-27. Make that end read "docs PR juniper-ml#768 (coverage #749), merged 2026-07-27." and keep the start of the line. Change nothing else.',
     },
 ]
@@ -166,7 +174,7 @@ def one_line_test(n: int) -> str:
     return f'git diff --no-ext-diff --no-color -U0 HEAD -- "$F" > "$TMPDIR/one-line.diff" && [ "$(grep -c \'^@@\' "$TMPDIR/one-line.diff")" = 1 ] && grep -q \'^@@ -{n} +{n} @@\' "$TMPDIR/one-line.diff"'
 
 
-def build() -> tuple[list[dict], dict, list[tuple[str, int, str, str]]]:
+def build() -> tuple[list[dict], dict, list[tuple[str, int, str, str, list[str]]]]:
     tasks, refs, lines = [], {}, []
     for k, spec in enumerate(SPECS, 1):
         rel, n = spec["file"], spec["line"]
@@ -177,27 +185,31 @@ def build() -> tuple[list[dict], dict, list[tuple[str, int, str, str]]]:
         if spec["put"] in text:
             raise SystemExit(f"task {k}: the new text is already in {rel}")
         new = old.replace(spec["find"], spec["put"])
+        for text_gone in spec.get("gone", []):
+            if text.count(text_gone) != 1 or text_gone not in old or text_gone in new:
+                raise SystemExit(f"task {k}: {text_gone!r} must occur once in {rel}, in line {n}, and not in the reference line")
+        gone = "".join(f" && ! grep -qF -- {shlex.quote(g)} \"$F\"" for g in spec.get("gone", []))
         description = f"In {rel}, {spec['say']}\n\nThe one line to change is line {n} of {rel}, which reads exactly:\n\n{old}\n\nCopy that whole line, without its line number, as your SEARCH. The check fails any change to another line of the file."
         check = (
-            f"F={rel}; ! grep -qF -- {shlex.quote(spec['find'])} \"$F\" && grep -qF -- {shlex.quote(spec['put'])} \"$F\""
+            f"F={rel}; ! grep -qF -- {shlex.quote(spec['find'])} \"$F\"{gone} && grep -qF -- {shlex.quote(spec['put'])} \"$F\""
             f' && python3 util/ad-hoc/2026-09-05_markdown_structure_check.py "$F" && juniper-check-doc-links --exclude tmp --cross-repo skip "$F" && {one_line_test(n)}'
         )
         tasks.append({"title": spec["title"], "description": description, "files": [rel], "category": "line-edit", "check": check, "gates": {"timeout_seconds": 300}})
         refs[f"{OUT.name}#{k}"] = f"FILE: {rel}\n<<<<<<< SEARCH\n{old}\n=======\n{new}\n>>>>>>> REPLACE\n"
-        lines.append((rel, n, old, new))
+        lines.append((rel, n, old, new, spec.get("bad", [])))
     return tasks, refs, lines
 
 
-def validate(cwd: Path, path: str, tasks: list[dict], lines: list[tuple[str, int, str, str]]) -> int:
+def validate(cwd: Path, path: str, tasks: list[dict], lines: list[tuple[str, int, str, str, list[str]]]) -> int:
     tmp = cwd / "tmp"
     tmp.mkdir(exist_ok=True)
     env = {**os.environ, "PWD": str(cwd), "TMPDIR": str(tmp), "PATH": f"{path}:{os.environ['PATH']}", "GIT_CEILING_DIRECTORIES": str(cwd.parent)}
     wrong = 0
-    for k, (task, (rel, n, old, new)) in enumerate(zip(tasks, lines), 1):
+    for k, (task, (rel, n, old, new, bad)) in enumerate(zip(tasks, lines), 1):
         target = cwd / rel
         base = target.read_text(encoding="utf-8")
         got = []
-        for want, change in (("fail", {}), ("pass", {n: new}), ("fail", {n: new, n + 1: None})):
+        for want, change in (("fail", {}), ("pass", {n: new}), ("fail", {n: new, n + 1: None}), *(("fail", {n: line}) for line in bad)):
             rows = base.splitlines()
             for at, text in change.items():
                 rows[at - 1] = rows[at - 1] + " x" if text is None else text
@@ -208,7 +220,7 @@ def validate(cwd: Path, path: str, tasks: list[dict], lines: list[tuple[str, int
                 print(f"  task {k}: wanted {want}, exit {done.returncode}: {(done.stdout + done.stderr).strip()[-300:]}")
         target.write_text(base, encoding="utf-8")
         wrong += not all(got)
-        print(f"task {k} (line {n}): base fails {got[0]}, reference passes {got[1]}, a second changed line fails {got[2]}")
+        print(f"task {k} (line {n}): base fails {got[0]}, reference passes {got[1]}, a second changed line fails {got[2]}" + (f", {len(bad)} recorded bad line(s) fail {all(got[3:])}" if bad else ""))
     return 1 if wrong else 0
 
 
@@ -225,7 +237,7 @@ def main() -> int:
         "# of notes/ that calls a pull request or issue open which GitHub shows merged or closed.\n"
         "#\n# GENERATED by util/ad-hoc/2026-12-29_orch_o8_unseen_batch1_build.py; edit that script, not this file. Every task\n"
         f"# runs from base {BASE}. notes/JUNIPER_2026-12-16_JUNIPER-ECOSYSTEM_ORCHESTRATOR-AGENT-DESIGN-AND-DEVELOPMENT-PLAN.md\n"
-        "# §9.21 describes it.\n"
+        "# §9.21 describes it. Task 14's check was tightened on 2026-12-30 (§9.22): it also requires the stale \"open\" gone.\n"
     )
     OUT.write_text(header + yaml.safe_dump({"tasks": tasks}, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     REFS_OUT.write_text(
@@ -233,7 +245,7 @@ def main() -> int:
         + yaml.safe_dump(refs, sort_keys=False, allow_unicode=True, width=120, default_style="|"),
         encoding="utf-8",
     )
-    print(f"{len(tasks)} tasks and references written; lines: {[(Path(rel).name[:40], n) for rel, n, _, _ in lines]}")
+    print(f"{len(tasks)} tasks and references written; lines: {[(Path(rel).name[:40], n) for rel, n, *_ in lines]}")
     return 0
 
 

@@ -1,0 +1,41 @@
+line_check.VERSION 1, deployed at ca8e928d9012; 111 unit(s)
+
+replay: 100 unit(s), 39 defective; `say` had a text to check on 25
+  current: a finding on 2 defective and 0 sound unit(s)
+  not_old: a finding on 2 defective and 0 sound unit(s)
+  exact: had a line to compare on 7 (3 defective); differs on 3 defective and 3 sound unit(s)
+unseen: 11 unit(s), 1 defective; `say` had a text to check on 9
+  current: a finding on 0 defective and 2 sound unit(s)
+  not_old: a finding on 0 defective and 0 sound unit(s)
+  exact: had a line to compare on 9 (1 defective); differs on 1 defective and 2 sound unit(s)
+
+by lead-in, over both sets: texts taken, texts missing from the added lines (a finding), on defective / on sound units
+  Set it to: 2 taken, 0 missing: 0 on defective, 0 on sound; of the missing, 0 are held by the removed lines
+  agree: 4 taken, 0 missing: 0 on defective, 0 on sound; of the missing, 0 are held by the removed lines
+  as: 14 taken, 4 missing: 2 on defective, 2 on sound; of the missing, 2 are held by the removed lines
+  begin: 4 taken, 0 missing: 0 on defective, 0 on sound; of the missing, 0 are held by the removed lines
+  read: 9 taken, 0 missing: 0 on defective, 0 on sound; of the missing, 0 are held by the removed lines
+  to: 7 taken, 0 missing: 0 on defective, 0 on sound; of the missing, 0 are held by the removed lines
+
+by phrasing (the six words before the text), over both sets: units, texts missing on defective / on sound units, texts the removed lines hold
+  ... he document changed through 2026-09-23. | Set it to: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... the verb on the next line | agree: 4 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 4
+  ... 2) gives its pull request's state | as: 1 unit(s), missing on 0 defective / 1 sound, held by the removed lines on 1
+  ... for E1 still gives its status | as: 1 unit(s), missing on 0 defective / 1 sound, held by the removed lines on 1
+  ... lines 891 to 892. Cite it | as: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... per-cascor/pull/680)**" must say MERGED | as: 6 unit(s), missing on 2 defective / 0 sound, held by the removed lines on 0
+  ... the patch at 948. Cite them | as: 4 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... PR merged as b6580529. Make it | begin: 3 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... issue on 2026-12-19. Make the item | begin: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... 05-03 as cf47c6da. Make the parenthesis | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... as 51e34f71. Make the State cell | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... ascor-worker#245 is open. Make that end | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... it merged as e7c24896. Make it | read: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... merged on 2026-07-27. Make that end | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... merged on 2026-07-27. Make that part | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... on 2026-10-28 as db3a9087. Make it | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... or-worker#245 is open. Make that clause | read: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... at line 1085. Change that `:1026` | to: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... at logger.py:1085. Change the reference | to: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... on 2026-07-21. Change the status cell | to: 1 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
+  ... on cascor's main. Change the citation | to: 2 unit(s), missing on 0 defective / 0 sound, held by the removed lines on 0
