@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.157
+**Version:** 0.6.162
 **Status:** Active
-**Last Updated:** 2026-12-27
+**Last Updated:** 2026-12-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -133,11 +133,11 @@
 |             | `juniper-data[api]`                                                                      | `>=0.18.1`        |
 | `tools`     | `juniper-ci-tools`                                                                       | `>=0.1.0`         |
 |             | `juniper-config-tools`                                                                   | `>=0.1.0,<0.2.0`  |
-|             | `juniper-doc-tools`                                                                      | `>=0.1.0,<0.2.0`  |
+|             | `juniper-doc-tools`                                                                      | `>=0.1.0,<0.3.0`  |
 |             | `juniper-model-core`                                                                     | `>=0.1.0,<0.4.0`  |
 |             | `juniper-observability`                                                                  | `>=0.4.2`         |
 |             | `juniper-service-core`                                                                   | `>=0.7.2,<0.10.0` |
-| `doc-tools` | `juniper-doc-tools` (back-compat alias for the doc-tools entry in `tools`)               | `>=0.1.0,<0.2.0`  |
+| `doc-tools` | `juniper-doc-tools` (back-compat alias for the doc-tools entry in `tools`)               | `>=0.1.0,<0.3.0`  |
 | `recurrence`| `juniper-recurrence-model`                                                               | `>=0.8.0,<0.9.0`  |
 |             | `juniper-recurrence`                                                                     | `>=0.9.2,<0.11.0` |
 |             | `juniper-recurrence-client`                                                              | `>=0.3.0,<0.5.0`  |
@@ -198,7 +198,7 @@ pip install juniper-ml[all]       # Everything
 | 0.9.x      | >=0.14.0     | >=0.11.0       | >=0.8.1        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.2.0               |
 | 0.10.x     | >=0.15.0     | >=0.11.0       | >=0.8.1        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.2.0               |
 | 0.11.x     | >=0.17.1     | >=0.12.0       | >=0.9.0        | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.4.2               |
-| 0.12.x     | >=0.18.1     | >=0.12.0       | >=0.11.0       | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.2.0     | >=0.4.2               |
+| 0.12.x     | >=0.18.1     | >=0.12.0       | >=0.11.0       | >=0.5.0             | >=0.8.0               | >=0.4.0               | >=0.1.0          | >=0.1.0,<0.3.0     | >=0.4.2               |
 
 ### Service Ports
 
@@ -1151,7 +1151,7 @@ The lane is tier 2's scheduler and runner with its own environment, set in `juni
 | `JUNIPER_BACKUP_PERIOD_DAYS` | `30` | Monthly. |
 | `JUNIPER_BACKUP_STALE_DAYS` | `45` | The period plus two weeks. It must be at least the period, or a drive connected before its set is due reads `FAILED`. |
 
-Its `ExecStart=` passes `--label full --repos "<the runner's eleven APPLICATION_REPOS> juniper-legacy notes prompts util backups"`, and the scheduler hands both to the runner unchanged; the runner validates them before it probes anything. Each archive is `Juniper_full_<entry>_<uuid>_<stamp>.tbz2.gpg`, encrypted to the same two `ENCRYPT_KEYS` recipients. The timer fires on the 1st of each month at 04:00. With the drive kept offline it usually finds the drive detached, so it is the lane's staleness check; the run that writes a set is the path unit's, on connection.
+Its `ExecStart=` passes `--label full --repos "<the runner's eleven APPLICATION_REPOS> juniper-legacy notes prompts util"`, and the scheduler hands both to the runner unchanged; the runner validates them before it probes anything. The parent-level `backups` directory left the list on 2026-12-29 (the Overtoad's ruling), so no tier holds a copy of it, and a full set is fifteen entries. Each archive is `Juniper_full_<entry>_<uuid>_<stamp>.tbz2.gpg`, encrypted to the same two `ENCRYPT_KEYS` recipients. The timer fires on the 1st of each month at 04:00. With the drive kept offline it usually finds the drive detached, so it is the lane's staleness check; the run that writes a set is the path unit's, on connection.
 
 **The two lanes do not interfere.** Both path units watch `/run/media/pcalnon`, so every mount or unmount starts both services. Each scheduler judges only its own drive, from its own state directory and under its own `flock` (`<state dir>/run.lock`). So one lane's held lock never makes the other skip, and one lane's success never resets the other's staleness. The device lists are disjoint, so each lane writes only its own drives. `install(1)` replaces an installed script with a new inode, so installing one lane during the other's run does not change that run.
 
@@ -4155,7 +4155,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   - **Fidelity.** Scratch drives need a staged copy of the lane whose `DRIVE_PARENTS` gains one scratch directory. A test pins that the stage differs from the repository by exactly that line, and the bound itself is tested against the repository's runner. The PATH-stubbed `mountpoint` answers from a list of scratch paths, so no drive is probed. `util/ad-hoc/2026-10-03_juniper_backup_tier2_mutation_check.py` kills 30 of 30 mutants, including the pre-change runner itself, and runs its control under both uutils and GNU coreutils.
 - `tests/test_juniper_backup_tier3_lane.py` -- The tier-3 full-set lane (§7.9 and D-5 of the backup design). It imports the tier-2 suite's fixture and stages the four full units beside it, unchanged. It pins:
   - **The backup-dir rule.** `JUNIPER_BACKUP_DIR` may be a relative path. Fifteen malformed forms (a leading, trailing or doubled `/`, `.` or `..` components, a space, a newline, glob and shell characters) are exit 2 in the runner and `FAILED`, exit 2, in the scheduler, before any drive is probed. One-component values are judged exactly as before. `is_backup_dir`'s body is byte-identical in the two scripts, and they agree on every case.
-  - **The units as written.** The service's Environment= (its own state dir, the fstab UUID, `Juniper/Backups`, 30 and 45 days, no media-root override) and its `--label full --repos` list, which is the runner's eleven `APPLICATION_REPOS` plus `juniper-legacy notes prompts util backups`. The failure unit routes the shared reporter to the lane's state dir, the path unit watches tier 2's directory with `PathChanged=`, and the timer is monthly and persistent.
+  - **The units as written.** The service's Environment= (its own state dir, the fstab UUID, `Juniper/Backups`, 30 and 45 days, no media-root override) and its `--label full --repos` list, which is the runner's eleven `APPLICATION_REPOS` plus `juniper-legacy notes prompts util` (`backups` left it on 2026-12-29). The failure unit routes the shared reporter to the lane's state dir, the path unit watches tier 2's directory with `PathChanged=`, and the timer is monthly and persistent.
   - **End to end, as systemd runs the installed unit.** The OK run writes one `Juniper_full_<entry>_…` archive per entry into the nested directory and stamps only this lane. Unplugged is `FAILED` until the first success and `SKIPPED` after it; a 45.5-day stamp is `SKIPPED` and a 46.5-day one `FAILED`; a 29.5-day stamp is not due and a 30.5-day one is. The failure unit, executed as written, records into this lane and titles `Backup FAILED: juniper-backup-full.service`.
   - **Lane independence.** Holding one lane's lock never makes the other skip, one lane's success never hides the other's staleness, and with every drive mounted each lane writes only its own.
   - **The installer's `--lane`.** `--lane full`'s dry run, copies, enable line, acceptance notes and refusals, and that it leaves tier 2's units alone. No `--lane` equals `--lane usb`, and an unknown or missing lane is exit 2 and writes nothing. `util/ad-hoc/2026-10-25_juniper_backup_tier3_mutation_check.py` kills 46 of 46 mutants, the three pre-change scripts among them, and runs its control under both uutils and GNU coreutils.
@@ -5363,7 +5363,7 @@ Jobs:
     On `push` and `workflow_dispatch`, gitleaks-action v3.0.0 scans (engine pinned as `GITLEAKS_VERSION` `8.24.3`) and uploads its `gitleaks-results.sarif` artifact. `merge_group` reaches the action too, which rejects that event, so a `merge_group` run fails; neither ruleset requires a merge queue, so none runs.
     On `pull_request` the action is skipped (since 2026-11-15, the port of juniper-data#530). It lists a pull request's commits in one unpaginated page of 30 and scans `--no-merges --first-parent <first>^..<last>` across it, so it never reached commit 31 and dropped whatever a merge brought in (#1797, 88 commits: 12 scanned, one of them the pull request's own). `Install Gitleaks (pull request)` fetches the same 8.24.3 release tarball and checks it against its pinned SHA-256 before unpacking it onto `PATH`. `Run Gitleaks over the pull request` scans every commit in the event's `base..head` with the action's detect flags and `--remerge-diff`, so what a two-parent merge commit changed itself (a conflict resolution, a file added in the merge) is scanned too. It refuses an octopus merge and a SHA that is not a commit in the checkout, warns when the range's commit count differs from the pull request's, and fails on a leak with 1. Its shell is juniper-data's, unchanged.
     A pull request's report is `reports/security/gitleaks.sarif`, uploaded as the `gitleaks-report` artifact by `Upload Gitleaks Report` (`if: always()`, so a failed scan still uploads; `if-no-files-found: ignore`, because `push` and `workflow_dispatch` write nothing there). A pull request no longer uploads a `gitleaks-results.sarif` artifact. Two real-engine self-tests then run with `GITLEAKS_PARITY_REQUIRED=1` on the binary on `PATH`: the ruleset's (`tests/test_gitleaks_secret_assignment_rule.py -k RealEngine`) and the pull-request scan's (`tests/test_gitleaks_pr_scan.py`, after installing PyYAML). Gate: `tests/test_gitleaks_pr_scan.py`. A commit a force-push removes from the branch before any run scanned it is still never scanned; juniper-data#536 tracks that gap.
-6. **dependency-docs** -- Generates dependency documentation via the `juniper-generate-dep-docs` console script from the PyPI-published `juniper-ci-tools>=0.9.0,<0.10.0` package (replaces the legacy `util/generate_dep_docs.sh` deleted in juniper-ml#298)
+6. **dependency-docs** -- Generates dependency documentation via the `juniper-generate-dep-docs` console script from the PyPI-published `juniper-ci-tools>=0.9.0,<0.12.0` package (replaces the legacy `util/generate_dep_docs.sh` deleted in juniper-ml#298)
 7. **release-train-archive-guard** (`pull_request` + `merge_group`) -- Runs `util/release_train/archive_guard.py` over the PR's changed files to prove the exempt notes-archive PR is add-only / path-confined / name-valid / single-purpose (plan §7.2 / step 3.1). SKIPs (passes) for any PR that doesn't touch `notes/releases/`, so it never blocks a normal PR; a violation fails only this check (the PR falls back to the standard Overtoad gate).
     It also admits `merge_group` so the required context re-posts on a queued merge commit — but `merge_group` has no `github.base_ref`, so the job short-circuits to a green notice before any checkout and every real work step stays
     `if: github.event_name == 'pull_request'`. Standalone (and absent from the Quality Gate `needs:`) so the Overtoad can later mark it a **required** status check (step 3.3). Gate: `tests/test_archive_guard_workflow.py`.
@@ -9090,7 +9090,7 @@ Operator contract for the two Monday-scheduled workflows that keep dependency hy
 |------|-------|
 | Triggers | Cron `0 8 * * 1` (Monday 08:00 UTC) + `workflow_dispatch` |
 | Permissions | exactly `contents: write` + `pull-requests: write` |
-| Tooling | `pip install "juniper-ci-tools>=0.9.0,<0.10.0"` then `juniper-generate-dep-docs` |
+| Tooling | `pip install "juniper-ci-tools>=0.9.0,<0.12.0"` then `juniper-generate-dep-docs` |
 | PR | SHA-pinned `peter-evans/create-pull-request` → branch `chore/lockfile-update`, labels `dependencies` + `automated`, commit/title `chore(deps): refresh CI lockfiles` |
 | Identity | When the repo variable `RELEASE_TRAIN_APP_ID` is set, the job mints an installation token (`actions/create-github-app-token`, current repository only) and opens the PR as that App; `sign-commits: true` on either path. Since juniper-ml#1970 (2026-09-21) the weekly PR is opened by `juniper-release-train[bot]`. An unset variable falls back to `GITHUB_TOKEN`, whose PRs run no checks — see **Known limitation (degraded no-App path only)** under [Release Train](#release-train-release-trainyml). |
 
@@ -10028,6 +10028,8 @@ The wheel on PyPI at `juniper-config-tools==0.1.0` (file list checked 2026-11-04
 
 `juniper-config-tools==0.1.1` (GitHub Release `juniper-config-tools-v0.1.1`, 2026-11-04) adds `juniper_config_tools/py.typed` and the classifier `Typing :: Typed`. The helper's behavior is unchanged. `pip install juniper-ml[tools]` accepts `>=0.1.0,<0.2.0` and resolves `0.1.1`, the newest match, so a fresh install is typed. A pin to `==0.1.0` still installs the untyped wheel. An editable install of this repo already has the marker on disk.
 
+`juniper-config-tools==0.1.2` (2026-12-29) is a packaging patch: its sdist carries `tests/conftest.py` and `tests/__init__.py`, which 0.1.1's lacks (`MANIFEST.in`). The wheel's code equals 0.1.1's.
+
 ```bash
 python3 -m pytest juniper-config-tools/tests
 python3 -m unittest -v tests/test_subpackage_py_typed.py
@@ -10833,6 +10835,11 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.155 | 2026-12-27 | The `allow-symbol-loss` label does not waive a lost test (juniper-ci-tools 0.11.1): under `--advisory`, `juniper-symbol-loss-check` exits 1 while a lost test remains, where 0.11.0 exits 0. Recorded under [Waivers: trailers vs PR labels](#waivers-trailers-vs-pr-labels). |
 | 0.6.156 | 2026-12-27 | The `tests/test_p04_log_marker_census_tables.py` entry points at juniper-orchestrator's `docs/REFERENCE.md` for the `util/orchestrator/cli.py` entry, which left this file in 0.6.145, and names the two decompositions that hold the tasks. |
 | 0.6.157 | 2026-12-27 | Logging plan PR 2.4: `tests/test_cascor_log_timestamp_readers.py` joins the Test Suite Reference and "Running every suite" (**290**); it pins that every juniper-ml reader of cascor's record timestamp reads the old local shapes and the ISO 8601 UTC shape cascor writes from PR 2.5. |
+| 0.6.158 | 2026-12-29 | The `sequence-safety` job (`ci.yml`) and the post-merge `symbol-screen` job (`main-verify.yml`) install `juniper-ci-tools>=0.11.1,<0.12.0` (was `>=0.9.0,<0.12.0`): 0.11.1 is the first release whose symbol screen fails a lost test under `--advisory` too. `conf/python_versions.yaml`'s juniper-cascor-worker and juniper-data recipes carry those repos' own pins (were `<0.10.0`), and two mentions of the dependency-docs pin read `>=0.9.0,<0.12.0`, the pin `ci.yml` carries. |
+| 0.6.159 | 2026-12-29 | Four more sub-packages' sdists carry every Python file under `tests/` (`MANIFEST.in` in juniper-config-tools, juniper-doc-tools, juniper-logging and juniper-observability), and each one's CI build job fails when its sdist lacks a tracked test file, as juniper-ci-tools' does since 0.11.1. juniper-config-tools 0.1.2 and juniper-logging 0.1.2 are packaging patches for it: their 0.1.1 sdists lack `tests/conftest.py`, so their suites error on a missing fixture when run from the sdist. The wheels' code is unchanged. |
+| 0.6.160 | 2026-12-29 | Tier 3 no longer archives the parent-level `backups` directory (the Overtoad's ruling of 2026-12-29): `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the full set is fifteen entries and no tier holds a copy of that directory. `tests/test_juniper_backup_tier3_lane.py` pins the list and that `backups` is absent. |
+| 0.6.161 | 2026-12-29 | juniper-doc-tools 0.2.0: the cross-file anchor check and GitHub's heading ids ([Heading anchors](#heading-anchors)) leave Unreleased, with the sdist fix of 0.6.159. juniper-ml's doc-links pins (`ci.yml`, `docs-full-check.yml`, the pre-commit hook) admit it (`<0.3.0`), as `tests/test_doc_tools_drift.py` requires. Every consumer repo still caps `<0.2.0`. `util/ad-hoc/2026-12-29_doc_tools_0_2_0_consumer_census.py` ran 0.1.2 and the 0.2.0 build over eleven repos' `origin/main` with each repo's own arguments and with the weekly `--cross-repo check` arguments: the same exit code and the same output in all 22 runs. |
+| 0.6.162 | 2026-12-30 | The `[tools]` and `[doc-tools]` extras admit juniper-doc-tools 0.2.0: the pin is `juniper-doc-tools>=0.1.0,<0.3.0`, from `<0.2.0` ([Available Extras](#available-extras) table). 0.2.0 reached PyPI on 2026-12-30 with the files TestPyPI took. The floor stays at 0.1.0. The pin reaches PyPI with the next juniper-ml release. The ten consumer repos' doc-links pins move to `<0.3.0` in their own PRs, which supersedes 0.6.161's "Every consumer repo still caps `<0.2.0`" as each one merges. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11418,6 +11425,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-27
-**Version:** 0.6.157
+**Last Updated:** 2026-12-30
+**Version:** 0.6.162
 **Maintainer:** Paul Calnon

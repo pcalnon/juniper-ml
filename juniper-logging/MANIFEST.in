@@ -1,0 +1,4 @@
+# setuptools puts tests/test*.py in the sdist by default and nothing else from tests/. The suite takes its wheel_guard
+# fixture from tests/conftest.py, so the sdist carries every Python file there.
+# The wheel holds no tests (only juniper_logging*).
+recursive-include tests *.py

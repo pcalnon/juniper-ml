@@ -21,7 +21,7 @@ concrete proposal for the shared engine comes **before** the other seven repos. 
 |---|---:|---|---|
 | juniper-ml (the original) | 2,133 | juniper-ml#2629 | merged 2026-11-24 |
 | juniper-recurrence (copy 1) | 2,229 | juniper-recurrence#240 | merged 2026-11-25, `2ce346da` |
-| juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | open, awaiting merge approval |
+| juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | merged 2026-11-26, `51e34f71` |
 
 The question: **the other seven repos get the runner how?**
 

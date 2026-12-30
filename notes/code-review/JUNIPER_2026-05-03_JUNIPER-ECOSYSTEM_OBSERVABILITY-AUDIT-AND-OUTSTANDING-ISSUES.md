@@ -157,7 +157,7 @@ and need ongoing attention.
 - **Recommended action**: Pure user-discretion item. Do not pre-empt; surface in
   next observability planning meeting as input for a possible TRAIN-ARCH program.
 - **Cross-references**:
-  - juniper-cascor#194 (design doc, OPEN, deferred)
+  - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)
   - juniper-ml#189 (parallel mini-batch metrics design doc that surfaced the
     underlying gap)
   - juniper-cascor#188 (R5.4-pre — the work that triggered the discovery)

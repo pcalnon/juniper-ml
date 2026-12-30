@@ -1,0 +1,155 @@
+
+===== attempt 869 [live] qwen2.5-coder:7b task 1: passed
+  reference  + | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | merged 2026-11-26, `51e34f71` |
+  round 1: passed diff 401facbac55eeb89 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | open, awaiting merge approval |
+             + | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | merged 2026-11-26, `51e34f71` |   <== the reference
+    line check (role attempt 870): finding
+      [say] the task gives 'open, awaiting merge approval' for the result, and no added line holds it
+
+===== attempt 871 [live] qwen2.5-coder:7b task 4: passed
+  reference  + | E1               | merged             | juniper-ml#686           | 2026-07-21 | checklist doc (notes/…ISOLATED-STACK-E2E-CHECKLIST.md) + util/isolated_stack.bash (--up/--down/--status/--dry-run) + 29-test contract suite in CI; §9 pointer + AGENTS.md wiring; corrected two stale claims ([api] extra drift; CASCOR_SERVICE_URL is the deprecated alias)                                                                                     |
+  round 1: passed diff 3f93451af687803d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - | E1               | pr-open            | juniper-ml#686           | 2026-07-21 | checklist doc (notes/…ISOLATED-STACK-E2E-CHECKLIST.md) + util/isolated_stack.bash (--up/--down/--status/--dry-run) + 29-test contract suite in CI; §9 pointer + AGENTS.md wiring; corrected two stale claims ([api] extra drift; CASCOR_SERVICE_URL is the deprecated alias)                                                                                     |
+             + | E1               | merged             | juniper-ml#686           | 2026-07-21 | checklist doc (notes/…ISOLATED-STACK-E2E-CHECKLIST.md) + util/isolated_stack.bash (--up/--down/--status/--dry-run) + 29-test contract suite in CI; §9 pointer + AGENTS.md wiring; corrected two stale claims ([api] extra drift; CASCOR_SERVICE_URL is the deprecated alias)                                                                                     |   <== the reference
+    line check (role attempt 872): finding
+      [say] the task gives 'pr-open' for the result, and no added line holds it
+
+===== attempt 873 [live] qwen2.5-coder:7b task 5: passed
+  reference  +     - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);
+  round 1: passed diff ebdf947d4855b69b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -     - fix open in juniper-ml#2378;
+             +     - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);   <== the reference
+    line check (role attempt 874): no-finding
+
+===== attempt 875 [live] qwen2.5-coder:7b task 6: passed
+  reference  + - **Plan §9 S-7** → juniper-canopy#559, closed 2026-09-23. Note that §9's `S-<n>` scheme numbers *design*
+  round 1: passed diff 14c8c485c84c6c06 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Plan §9 S-7** → juniper-canopy#559, still OPEN. Note that §9's `S-<n>` scheme numbers *design*
+             + - **Plan §9 S-7** → juniper-canopy#559, closed 2026-09-23. Note that §9's `S-<n>` scheme numbers *design*   <== the reference
+    line check (role attempt 876): no-finding
+
+===== attempt 877 [live] qwen2.5-coder:7b task 7: passed
+  reference  +   - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)
+  round 1: passed diff f5d3b709ca51fef5 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   - juniper-cascor#194 (design doc, OPEN, deferred)
+             +   - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)   <== the reference
+    line check (role attempt 878): no-finding
+
+===== attempt 879 [live] qwen2.5-coder:7b task 9: passed
+  reference  + - **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
+  round 1: passed diff d7308fe3e7cb4790 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Still open**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
+             + - **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.   <== the reference
+    line check (role attempt 880): no-finding
+
+===== attempt 881 [live] qwen2.5-coder:7b task 10: passed
+  reference  +     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);
+  round 1: passed diff 7a386ae5269007be gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792, juniper-cascor#793 and juniper-cascor-worker#245, all open;
+             +     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);   <== the reference
+    line check (role attempt 882): no-finding
+
+===== attempt 883 [live] qwen2.5-coder:7b task 11: passed
+  reference  +   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open), filed 2026-12-13 22:47Z; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.
+  round 1: passed diff 3f2aa8b98d70f99a gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792, juniper-cascor#793 and juniper-cascor-worker#245, filed 2026-12-13 22:47Z, all open; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.
+             +   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open), filed 2026-12-13 22:47Z; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.   <== the reference
+    line check (role attempt 884): no-finding
+
+===== attempt 885 [live] qwen2.5-coder:7b task 12: passed
+  reference  +   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in juniper-ml#753
+  round 1: passed diff 302ee3ef97c91fb1 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in open juniper-ml#753
+             +   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in juniper-ml#753   <== the reference
+    line check (role attempt 886): no-finding
+
+===== attempt 887 [live] qwen2.5-coder:7b task 13: passed
+  reference  + weakened regex or a reordered `APP_TOKEN` gate — juniper-ml#729's `PackagesInputRehearsalTest`
+  round 1: passed diff c31766510ba1d1f4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - weakened regex or a reordered `APP_TOKEN` gate — open juniper-ml#729 `PackagesInputRehearsalTest`
+             + weakened regex or a reordered `APP_TOKEN` gate — juniper-ml#729's `PackagesInputRehearsalTest`   <== the reference
+    line check (role attempt 888): no-finding
+
+===== attempt 889 [live] qwen2.5-coder:7b task 14: passed
+  reference  + `bump=none` / unreadable version): docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+  round 1: passed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 890): no-finding
+
+===== attempt 891 [shadow] qwen3:8b task 1: passed
+  reference  + | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | merged 2026-11-26, `51e34f71` |
+  round 1: passed diff 401facbac55eeb89 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | open, awaiting merge approval |
+             + | juniper-data-client (copy 2) | 2,533 | juniper-data-client#273 | merged 2026-11-26, `51e34f71` |   <== the reference
+    line check (role attempt 892): finding
+      [say] the task gives 'open, awaiting merge approval' for the result, and no added line holds it
+
+===== attempt 893 [shadow] qwen3:8b task 4: malformed
+  reference  + | E1               | merged             | juniper-ml#686           | 2026-07-21 | checklist doc (notes/…ISOLATED-STACK-E2E-CHECKLIST.md) + util/isolated_stack.bash (--up/--down/--status/--dry-run) + 29-test contract suite in CI; §9 pointer + AGENTS.md wiring; corrected two stale claims ([api] extra drift; CASCOR_SERVICE_URL is the deprecated alias)                                                                                     |
+  round 1: malformed: malformed: no edit blocks in the reply
+  round 2: malformed: malformed: no edit blocks in the reply
+
+===== attempt 894 [shadow] qwen3:8b task 5: passed
+  reference  +     - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);
+  round 1: passed diff ebdf947d4855b69b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -     - fix open in juniper-ml#2378;
+             +     - fixed by juniper-ml#2378 (merged 2026-10-28, `db3a9087`);   <== the reference
+    line check (role attempt 895): no-finding
+
+===== attempt 896 [shadow] qwen3:8b task 6: passed
+  reference  + - **Plan §9 S-7** → juniper-canopy#559, closed 2026-09-23. Note that §9's `S-<n>` scheme numbers *design*
+  round 1: passed diff 14c8c485c84c6c06 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Plan §9 S-7** → juniper-canopy#559, still OPEN. Note that §9's `S-<n>` scheme numbers *design*
+             + - **Plan §9 S-7** → juniper-canopy#559, closed 2026-09-23. Note that §9's `S-<n>` scheme numbers *design*   <== the reference
+    line check (role attempt 897): no-finding
+
+===== attempt 898 [shadow] qwen3:8b task 7: passed
+  reference  +   - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)
+  round 1: passed diff f5d3b709ca51fef5 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   - juniper-cascor#194 (design doc, OPEN, deferred)
+             +   - juniper-cascor#194 (design doc, merged 2026-05-03, `cf47c6da`; deferred)   <== the reference
+    line check (role attempt 899): no-finding
+
+===== attempt 900 [shadow] qwen3:8b task 9: passed
+  reference  + - **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
+  round 1: passed diff d7308fe3e7cb4790 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Still open**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.
+             + - **Closed 2026-12-19 by juniper-ml#3013**: juniper-ml#2763, a teardown sweep by run identity. It covers a run that loses its port to a launcher outside the lock protocol, with another lock root or from before the fix: its server can be left idle with no socket while teardown records it as stopped.   <== the reference
+    line check (role attempt 901): no-finding
+
+===== attempt 902 [shadow] qwen3:8b task 10: passed
+  reference  +     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);
+  round 1: passed diff 7a386ae5269007be gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792, juniper-cascor#793 and juniper-cascor-worker#245, all open;
+             +     - the three issues of §4, filed on 2026-12-13 at 22:47Z: juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open);   <== the reference
+    line check (role attempt 903): no-finding
+
+===== attempt 904 [shadow] qwen3:8b task 11: passed
+  reference  +   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open), filed 2026-12-13 22:47Z; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.
+  round 1: passed diff 3f2aa8b98d70f99a gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792, juniper-cascor#793 and juniper-cascor-worker#245, filed 2026-12-13 22:47Z, all open; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.
+             +   - Outcomes: juniper-ml#2963 (merged 2026-12-13 23:14Z, `44bffd59`) for the shared pool; juniper-cascor#792 (closed 2026-12-21), juniper-cascor#793 (closed 2026-12-20) and juniper-cascor-worker#245 (open), filed 2026-12-13 22:47Z; juniper-cascor#794 (merged 2026-12-14 13:18Z, `c189d7de`), the port; the worker-pool guards, juniper-ml#3024 (merged 2026-12-19 17:52Z, `b1a71e0c`); and the migration plan, `notes/JUNIPER_2026-12-19_JUNIPER-ECOSYSTEM_CASCOR-WORKER-POOL-MIGRATION-PLAN.md`, in juniper-ml#3025 (merged 2026-12-19 18:16Z, `94a6840f`), whose ten decisions (its §5) were not asked.   <== the reference
+    line check (role attempt 905): no-finding
+
+===== attempt 906 [shadow] qwen3:8b task 12: passed
+  reference  +   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in juniper-ml#753
+  round 1: passed diff 302ee3ef97c91fb1 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in open juniper-ml#753
+             +   (`TestPhase1DirtyTree`); clean push / skip / `-u` arms in juniper-ml#753   <== the reference
+    line check (role attempt 907): no-finding
+
+===== attempt 908 [shadow] qwen3:8b task 13: passed
+  reference  + weakened regex or a reordered `APP_TOKEN` gate — juniper-ml#729's `PackagesInputRehearsalTest`
+  round 1: passed diff c31766510ba1d1f4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - weakened regex or a reordered `APP_TOKEN` gate — open juniper-ml#729 `PackagesInputRehearsalTest`
+             + weakened regex or a reordered `APP_TOKEN` gate — juniper-ml#729's `PackagesInputRehearsalTest`   <== the reference
+    line check (role attempt 909): no-finding
+
+===== attempt 910 [shadow] qwen3:8b task 14: passed
+  reference  + `bump=none` / unreadable version): docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+  round 1: passed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 911): no-finding

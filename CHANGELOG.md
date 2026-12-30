@@ -20,6 +20,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Tier 3 no longer archives the parent-level `backups` directory** (the Overtoad's ruling of 2026-12-29).
+  `util/systemd/juniper-backup-full.service`'s `--repos` list drops it, so the monthly full set is fifteen entries: the
+  eleven application repositories, `juniper-legacy`, `notes`, `prompts` and `util`. No tier holds a copy of
+  `Juniper/backups` now. Re-run `bash util/install_juniper_backup_timer.bash --lane full` to install the unit.
+  `tests/test_juniper_backup_tier3_lane.py`, `util/ad-hoc/2026-10-25_juniper_backup_tier3_mutation_check.py` (T22
+  inverted) and `docs/REFERENCE.md` 0.6.160.
+
+- **`[tools]` and `[doc-tools]` admit juniper-doc-tools 0.2.0: the pin is `juniper-doc-tools>=0.1.0,<0.3.0`**, from
+  `<0.2.0` (the Overtoad's ruling of 2026-12-29). 0.2.0 (PyPI 2026-12-30) adds the cross-file anchor check and GitHub's
+  heading ids and keeps the CLI. `util/ad-hoc/2026-12-29_doc_tools_0_2_0_consumer_census.py` ran 0.1.2 and the 0.2.0
+  build over eleven repos' `origin/main`: the same exit code and output in all 22 runs. The floor stays at 0.1.0, so
+  an environment on 0.1.x keeps resolving. The pin reaches PyPI with the next juniper-ml release. `pyproject.toml`,
+  `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and
+  `docs/REFERENCE.md` 0.6.162.
+
 - **`[recurrence]` admits juniper-recurrence 0.10.0: the pin is `juniper-recurrence>=0.9.2,<0.11.0`**, from `<0.10.0`.
   0.10.0 (PyPI 2026-12-26) ranks environment variables above the experiment YAML's `service:` block for every setting
   (juniper-recurrence#282), a breaking change for a deployment whose YAML and environment disagree; its census found

@@ -37,6 +37,9 @@ _SERVICE_HEALTH_POLL_INTERVAL = 0.5
 _SERVICE_HEALTH_POLL_TIMEOUT = 30.0
 _SERVICE_TERMINATION_TIMEOUT = 10.0
 
+# The directory name subprocess logs default to, under juniper-logging's per-context log root.
+_LOG_APP = "juniper-service-core"
+
 logger = logging.getLogger("juniper_service_core.launcher")
 
 _active_services: list["ManagedService"] = []
@@ -97,8 +100,18 @@ atexit.register(_cleanup_at_exit)
 
 
 def _resolve_log_dir() -> Path:
-    """Resolve the canonical log directory for subprocess output."""
-    return Path(os.environ.get("JUNIPER_SERVICE_LOG_DIR") or (Path.cwd() / "logs"))
+    """``JUNIPER_SERVICE_LOG_DIR`` when set, else the context's default log directory, never the working directory (LR-40).
+
+    The default is juniper-logging's: ``$XDG_STATE_HOME/juniper/juniper-service-core/logs``
+    (``~/.local/state/...`` when the variable is unset), or ``~/Library/Logs/Juniper/juniper-service-core`` on macOS.
+    """
+    override = os.environ.get("JUNIPER_SERVICE_LOG_DIR")
+    if override:
+        return Path(override)
+    # Imported here, not at module top, so importing this module needs the standard library alone.
+    from juniper_logging import default_log_dir
+
+    return default_log_dir(_LOG_APP)
 
 
 async def wait_for_health(
@@ -150,7 +163,6 @@ async def start_service(
 
     # Redirect subprocess output to a log file for diagnostics
     log_dir = _resolve_log_dir()
-    log_dir.mkdir(parents=True, exist_ok=True)
     safe_name = name.lower().replace(" ", "_").replace("-", "_")
     log_file = log_dir / f"subprocess_{safe_name}.log"
 
@@ -158,6 +170,7 @@ async def start_service(
     stdout_target = subprocess.DEVNULL
     stderr_target = subprocess.DEVNULL
     try:
+        log_dir.mkdir(parents=True, exist_ok=True)
         log_handle = open(log_file, "a", encoding="utf-8")
         stdout_target = log_handle
         stderr_target = subprocess.STDOUT

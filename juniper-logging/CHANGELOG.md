@@ -9,6 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`default_mode()` reads "under systemd" from the process's own stdout and stderr, no longer from `INVOCATION_ID` or
+  a `JOURNAL_STREAM` that is merely set** (ruling C3 as the Overtoad narrowed it on 2026-12-30; §1.2 of
+  `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). It returns `12factor` when
+  `JOURNAL_STREAM` (`<device>:<inode>`) names descriptor 1 or 2, which is the test systemd.exec(5) documents, and, as
+  before, under Kubernetes (`KUBERNETES_SERVICE_HOST`) or in a container (`/.dockerenv`). `INVOCATION_ID` no longer
+  counts.
+  - **Why**: everything a systemd unit starts inherits both variables. A shell in an IDE's integrated terminal, and an
+    agent session, carried them, so a run started there defaulted to `12factor` and wrote no log file, and the
+    directory it was given was ignored. Measured on yamaguchi on 2026-12-29: GNOME Terminal shells had neither
+    variable, while a flatpak IDE's terminals, Cursor's terminals and an Amp session had both, with a `JOURNAL_STREAM`
+    that named none of their streams.
+  - **What moves**: a process that inherited the variables, or whose output a launcher redirected to a file, now
+    defaults to `custom`. A unit whose output systemd sends to the journal still defaults to `12factor`, when either
+    stream is the journal.
+  - **BREAKING for one case**: a unit that sends both streams elsewhere (`StandardOutput=append:<file>` with
+    `StandardError` following it, a socket, `null`) now defaults to `custom`, where 0.1.x gave `12factor`. Set
+    `JUNIPER_<APP>_LOG_MODE=12factor` (or `JUNIPER_LOG_MODE`) in such a unit.
+  - `default_mode` takes a keyword-only `fds` (default `(1, 2)`), the descriptors compared with `JOURNAL_STREAM`.
+    Every setting route that names a mode still outranks this default (LR-31).
+
+## [0.1.2] - 2026-12-29
+
+A packaging patch. The API, the behavior and the wheel's code are unchanged.
+
+### Fixed
+
+- **The sdist carries the test suite's fixtures.** setuptools puts `tests/test*.py` in an sdist by default and nothing
+  else from `tests/`, and the package had no `MANIFEST.in`. 0.1.1's sdist therefore shipped four test modules without
+  `tests/conftest.py` (the `wheel_guard` fixture and the session's wheel check) and `tests/__init__.py`: run from the
+  unpacked sdist, 4 of the suite's 109 tests errored with `fixture 'wheel_guard' not found`. `MANIFEST.in` now includes
+  every Python file under `tests/`, and the package's CI build job fails when the sdist lacks a tracked file under
+  `tests/`. juniper-ci-tools 0.11.1 fixed the same gap in its own sdist (juniper-ml#3168).
+
 ## [0.1.1] - 2026-12-27
 
 The first release on PyPI. The package's code is 0.1.0's; only its publish workflow changed.

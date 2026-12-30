@@ -110,3 +110,12 @@ Answer, verbatim: "let's go with option 1"
 Candidate: A (The main way for all), the recommended one.
 Recording time (orchestrator, date -u; the thread gives no answer time): 2026-12-27T01:13:23Z
 Record of the ruled text: tmp/reeval/l5/q18_check/candidate_fixes_Q18_checked_A_draft.json and candidate_fixes_Q18_checked_A_values_spec.json; their <RULINGS-TIME> takes the recording time above.
+
+################ ANSWERS_L5V_dialog12.txt
+L5V-Q19 (dialog 12), session 15, Amp thread T-01a2bf82-c22a-700c-b86d-4727518776fc.
+Question as asked: tmp/reeval/l5/q19_check/QUESTIONS_L5V_Q19_checked.txt (sha256 381f95a2e8a50b23fafb47d372fe89f170cf2f11c00e7d654d0af7a11ce9d913); form shown: tmp/reeval/l5/q19_check/DIALOG_FORM_Q19_checked.txt (sha256 9e30b5a9ad75d111bea4d346742f63f475b07c20779579caf5f1651b1b248ec3), options in candidate order A, B, C, D (option 1 = candidate A, recommended).
+Asked as a thread message (not the dialog tool), listing the four options as in DIALOG_FORM_Q19_checked.txt, beside the choice of accepting lane L5Q19C's settlement from the documents (tmp/reeval/l5/q19_check/SETTLEMENT.txt, = candidate A) with no ruling. The Overtoad chose to rule.
+Answer, verbatim: "Rule L5V-Q19 option 1: apply the rules as written"
+Candidate: A (Apply the rules as written), the recommended one.
+Recording time (orchestrator, date -u; the thread gives no answer time): 2026-12-29T02:07:18Z
+Record of the ruled text: tmp/reeval/l5/q19_check/candidate_fixes_Q19_checked_A_draft.json; its <RULINGS-TIME> takes the recording time above.

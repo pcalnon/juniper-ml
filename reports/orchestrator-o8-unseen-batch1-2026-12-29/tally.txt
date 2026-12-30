@@ -1,0 +1,25 @@
+869	live	qwen2.5-coder:7b	unseen1#1	line-edit	passed	rounds=1	verdict=approve	model_s=31.7
+871	live	qwen2.5-coder:7b	unseen1#4	line-edit	passed	rounds=1	verdict=approve	model_s=20.7
+873	live	qwen2.5-coder:7b	unseen1#5	line-edit	passed	rounds=1	verdict=approve	model_s=17.1
+875	live	qwen2.5-coder:7b	unseen1#6	line-edit	passed	rounds=1	verdict=approve	model_s=17.7
+877	live	qwen2.5-coder:7b	unseen1#7	line-edit	passed	rounds=1	verdict=approve	model_s=16.5
+879	live	qwen2.5-coder:7b	unseen1#9	line-edit	passed	rounds=1	verdict=approve	model_s=19.0
+881	live	qwen2.5-coder:7b	unseen1#10	line-edit	passed	rounds=1	verdict=approve	model_s=19.8
+883	live	qwen2.5-coder:7b	unseen1#11	line-edit	passed	rounds=1	verdict=approve	model_s=28.9
+885	live	qwen2.5-coder:7b	unseen1#12	line-edit	passed	rounds=1	verdict=approve	model_s=15.7
+887	live	qwen2.5-coder:7b	unseen1#13	line-edit	passed	rounds=1	verdict=approve	model_s=16.9
+889	live	qwen2.5-coder:7b	unseen1#14	line-edit	passed	rounds=1	verdict=rework	model_s=15.4
+891	shadow	qwen3:8b	unseen1#1	line-edit	passed	rounds=1	verdict=approve	model_s=79.8
+893	shadow	qwen3:8b	unseen1#4	line-edit	malformed	rounds=2	verdict=-	model_s=911.7
+894	shadow	qwen3:8b	unseen1#5	line-edit	passed	rounds=1	verdict=approve	model_s=71.0
+896	shadow	qwen3:8b	unseen1#6	line-edit	passed	rounds=1	verdict=approve	model_s=60.2
+898	shadow	qwen3:8b	unseen1#7	line-edit	passed	rounds=1	verdict=approve	model_s=52.6
+900	shadow	qwen3:8b	unseen1#9	line-edit	passed	rounds=1	verdict=approve	model_s=83.1
+902	shadow	qwen3:8b	unseen1#10	line-edit	passed	rounds=1	verdict=approve	model_s=82.0
+904	shadow	qwen3:8b	unseen1#11	line-edit	passed	rounds=1	verdict=approve	model_s=242.1
+906	shadow	qwen3:8b	unseen1#12	line-edit	passed	rounds=1	verdict=approve	model_s=80.7
+908	shadow	qwen3:8b	unseen1#13	line-edit	passed	rounds=1	verdict=approve	model_s=72.8
+910	shadow	qwen3:8b	unseen1#14	line-edit	passed	rounds=1	verdict=rework	model_s=56.6
+model	kind	shape	attempts	passed every gate	lead approves without rework	malformed	failed a gate	error	model s per attempt
+qwen2.5-coder:7b	live	line-edit	11	11	10	0	0	0	20
+qwen3:8b	shadow	line-edit	11	10	9	1	0	0	163

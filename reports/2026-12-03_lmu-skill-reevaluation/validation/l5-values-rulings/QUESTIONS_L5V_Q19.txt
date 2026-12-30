@@ -1,0 +1,153 @@
+QUESTIONS FOR THE OVERTOAD -- L5V-Q19, drafted by lane L5V4C (session 14, 2026-12-27, UTC), CHECKED by lane L5Q19C
+(findings.txt beside this file: L5Q19C-1 to L5Q19C-11). Plain text. The dialog form: DIALOG_FORM_Q19_checked.txt.
+
+STATUS: lane L5Q19C found the point SETTLED from the documents (SETTLEMENT.txt, settled_fixes_Q19_draft.json): every
+verdict that reads these units has a definite reading under v1.5, the L2 note's D4.3 and the draft. This file is the
+corrected FALLBACK, for use only if the orchestrator decides the Overtoad should still be asked (for example to let him
+consider a rule change); its recommendation A is the settlement as a ruling.
+
+No number of line L5's results is written here: only counts of units, unit names, signs relative to 0 and exit codes.
+
+The draft these texts belong to: lane L5V4C's tmp/reeval/l5/v0_4_check/v0_4_checked_draft.md (d0c56c9a...) and
+v0_4_checked_values_spec.txt (2f90c668...). Apply with util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict:
+candidate_fixes_Q19_checked_<X>_draft.json, X in A to D (and, for D, candidate_fixes_Q19_checked_D_values_spec.json).
+Proved on the checked files (prove_q19_check.out, results under proved/): every applier run exit 0, SUMMARY APPLIED=1
+SKIPPED=0 NOT-FOUND=0 MULTIPLE=0 OVERLAP=0; lane L5R8C's check_ruled_spans.py, read-only, 0 drops and 0 span hits on each.
+Each draft text is inserted after L5-6.5's "(PR-3.3's four values, applied to E2's row)."; no ruled text is rewritten.
+The texts carry <RULINGS-TIME>, to be replaced by the recording time. Cite as "L5V-Q19 of <RULINGS-TIME>".
+
+What binds: v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, 837bb5de..., verified): PR-1.3's
+U3 threshold "as the L2 note's D4.3 reads it", PR-2.1 (SESOI_U3, NF_h, q, F_U3), PR-3.1 to PR-3.3, PR-0.5; the L2 note's
+D4.3 (notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md, ruling D4-R3); the plan
+v0.11 where v1.5 does not depart from it; the rulings in reports/2026-12-03_lmu-skill-reevaluation/validation/
+(l5-prereg-rulings/, l5-open-points-rulings/, l5-values-rulings/: L5D-Q12 and L5D-Q20 fix E2's margin, its SUPPORTED
+condition and dataset; L5V-Q15 to Q18 fix which noise floor q reads and which value is printed); the draft's L5-0.4 ("A
+rule of the Phase-1 file that L5 needs changed is changed only by a new version of that file (PR-0.5), never here"),
+L5-1.5 (c), L5-1.13, L5-2.4 (a) and (b), L5-6.5, L5-9.10, L5-9.11.
+
+POST HOC, PLAINLY. This question is drafted AFTER the values lane's run of record was read and AFTER v0.4 printed its
+values. Read before it: every value v0.4 prints, values.json (26a49db3...), and the baselines' mean QLIKE losses in
+garch_outputs.json and har_outputs.json beside it. No verdict exists yet: every U3 share, E2's share, U3's threshold and
+U5's measurability are computed by L5's own runs after the push. But the units are named and the verdicts they move are
+known, so a candidate that changes what the rules give is a rule chosen knowing exactly which units and verdicts it moves:
+the strongest post hoc case of this arc. What PR-0.5, L5-0.4 and L5-12.3 require of such a change: a new version of the
+Phase-1 file with its own sha256, logged in its Part 10 with the UTC time, the reason and the results read before it (the
+files above and the 12 units' names), checked by a fidelity review and pushed before L5's file; the label post hoc wherever
+a verdict it governs is used; and L5-12.3 (l)'s list of post hoc rulings extended. Candidate A changes no rule.
+
+=====================================================================================================================
+L5V-Q19. How verdicts read a unit where the noise floor lies above GARCH(1,1)'s mean QLIKE
+=====================================================================================================================
+The point (lane L5F9's new point NPV4-1, tmp/reeval/l5/v0_4_edit/NEW_POINTS_V0_4.txt, as lane L5V4C's L5V4C-1 and lane
+L5Q19C's findings widen it): q = (L_strong - NF_h) / (L_trainmean - NF_h) lies below 0, and so m_U3 = delta_3 q below 0,
+in 12 of q's 176 (dataset, h) units: ten at h 1 (aapl, sector5, c1 and c2 2015-2022 and the pooled design, each at
+look-backs 32 and 64) and two at h 2 (aapl 2015-2022 at both). In every one the stronger baseline is GARCH(1,1), the
+numerator is below 0 and the denominator above 0: GARCH(1,1)'s mean QLIKE lies below the row-weighted mean of NF_h, while
+HAR's and the train-mean forecast's lie above it (in no unit of the 176 does either lie at or below it). In all 12,
+GARCH(1,1)'s mean QLIKE lies within the envelope of the unit's tickers' NF_h intervals (between the row-weighted means of
+their lower and of their upper ends), no fit q reads there is weakly identified, and the sign is the same under each
+path's own NF_h and at the higher maximum (lane L5Q19C's q19_sign_probe.out; lane L5V4C's q_sign_probe.py and
+baseline_nf_probe.py; counts and names only).
+
+The cause, as the documents read it. PR-2.1 defines NF_h as "the loss the proxy's noise adds alike to every forecast's mean
+QLIKE": in expectation no forecast's mean QLIKE lies below it, the true conditional variance's equaling it (D4.3: "the
+true conditional variance staying the optimal forecast"). GARCH(1,1) is M2's own model family, so its loss lies near the
+oracle's, and a realized gap of either sign within NF_h's uncertainty is what D4.3 calls "a baseline close to the oracle";
+M2's per-ticker error is stated there, and "an error e in NF_h moves U3's boundary by delta_3 e only" (L5-2.4 (a)). Nothing
+points to a defect (q's duplication passed by its parts, both paths agree in sign); this check read no code.
+
+What reads such a unit:
+- E2's share (L5-6.5, rulings L5D-Q12 and L5D-Q20): its margin is m_U3 of sector5 2015-2022 at look-back 64 at h 1, one of
+  the 12.
+- U3's shares (PR-3.2, PR-3.3: E0, E1 and E3 on the volatility target), decided on the confirmation cells at h 1 (PR-3.1),
+  wherever their margin is a unit's m_U3, or one averaged over cells, at or below 0; C1's and C2's units (c1 and c2
+  2015-2022) are among the 12 at both look-backs, C3's are not.
+- U3's threshold (PR-1.3; L5-1.5 (c): non-inferiority to each of HAR and GARCH(1,1) by D4.3's Fieller form
+  D = mean L_model - (1 + delta_3) mean L_baseline + delta_3 NF_h, claimed when D's upper bound is below 0, on two of C1 to
+  C3 at one look-back) against GARCH(1,1) at h 1 on C1 and C2 at both look-backs: GARCH(1,1)'s excess loss L_GARCH - NF_h
+  is below 0 there. T3.2 also computes and reports the comparison against GARCH(1,1) on the other such units (aapl,
+  sector5 and the pooled design at h 1, aapl at h 2: L5-7.2); those decide no claim.
+- U5's measurability on the volatility target (L5-9.10: F_U3 compared with delta_3 q wherever T3.2 runs, D at every h
+  included), in all 12 units, the two at h 2 included.
+
+What the documents give (lane L5Q19C found this settles the point; SETTLEMENT.txt):
+- PR-3.3 at a margin m below 0: SUPPORTED needs the lower bound above 0 and the point estimate at least m, which follows;
+  REFUTED needs Delta's interval within (-m, +m), an empty band; INCONCLUSIVE needs F_U3, above 0, below delta_3 q, below 0.
+  Each such share is SUPPORTED or NOT MEASURABLE. PR-2.1 and L5-2.4 (b) bound no q (as for q above 1, settled in L5-2.4
+  (b)). Delta keeps its meaning: theta's denominator, L_trainmean - NF_h, is above 0 at all 12 units.
+- E2's share: L5-6.5's SUPPORTED also needs the point estimate at least the seeds' spread (the text L5D-Q12 adopted), so E2
+  keeps that size bar; otherwise NOT MEASURABLE.
+- U3's threshold: D4.3 states the claim rule as D's upper bound below 0 without a condition, equal to the ratio's bound
+  "Whenever mean L_baseline > F_h", chosen because "it never divides by an excess loss near zero (a baseline close to the
+  oracle)", its margin "delta_3 times the baseline's excess loss"; with that excess below 0 it asks the model's mean QLIKE
+  to lie below GARCH(1,1)'s by delta_3 times the gap: a superiority test, stricter than non-inferiority by that small
+  margin (D4.3 already finds the threshold works as a superiority test at the study's sizes).
+- U5 on the volatility target: NOT MEASURABLE there, never "no skill" (L5-9.10).
+- Near the boundary nothing jumps: D is linear in NF_h, and as q nears 0 from above REFUTED's band, INCONCLUSIVE's bar and
+  SUPPORTED's point bar shrink to 0, so the outcome set below 0 is the limit of the one above.
+- An analogy the Phase-1 file holds: for U1 and U2, where m_u's interval reaches 0, PR-3.2 makes the share SUPPORTED or NOT
+  MEASURABLE, the same outcome set; it applies no such rule to U3.
+- L5-9.11 withholds a verdict only while one of L5's own checks fails (negative control, known outcome, duplication),
+  until explained; none fails here.
+
+Candidates (the draft texts: candidate_fixes_Q19_checked_<X>_draft.json):
+ A (recommended) Apply the rules as written, and report the branch. A U3 share that reads a margin at or below 0 is
+   SUPPORTED when its lower bound exceeds 0 and NOT MEASURABLE otherwise; E2's share needs, besides, its point estimate at
+   least the seeds' spread; U5 on the volatility target there is NOT MEASURABLE; U3's threshold against GARCH(1,1) there
+   is the Fieller form as written (a superiority test by delta_3 times the gap); each such verdict is reported with the
+   sign, the unit's NF_h with its intervals and the baseline's mean QLIKE beside it, as a limit.
+   Why: it is what the rules fixed before any value give, and what D4.3 foresaw for a baseline near the oracle; it changes
+   no rule after the values were read; the gap's sign lies within NF_h's uncertainty, whose effect is bounded (delta_3 e);
+   it needs no Phase-1 version, no code change and no rerun.
+   Consequences, by verdict (direction, no value): U3 shares at those cells can be SUPPORTED on significance alone, never
+   REFUTED or INCONCLUSIVE; E2's share SUPPORTED only above the seeds' spread, never REFUTED or INCONCLUSIVE (the plan's E2
+   equivalence reading cannot be reached at its unit); U5 there NOT MEASURABLE; U3's threshold on C1 and C2 at h 1 against
+   GARCH(1,1) stricter than non-inferiority by delta_3 times the gap.
+   Against: a margin meant as a smallest effect of interest gives the U3 shares no size bar there.
+ B Withhold, by a Phase-1 amendment. A new version of the Phase-1 file adds a check of NF_h's premise to PR-2.1, PR-3.3
+   and PR-1.3's U3 threshold: at a unit where NF_h's row-weighted mean lies at or above the stronger baseline's mean QLIKE,
+   every U3 share that reads that unit's margin (or an average including it), E2's among them, U5's measurability there and
+   the threshold comparison against that baseline there are withheld, reported with the check's result, and not later
+   explained into a verdict.
+   Why not first: it adds a check after reading which units fail it, and it reads as failed a premise that holds within
+   NF_h's uncertainty. As lane L5V4C drafted it (no Phase-1 version) it is not admissible: withholding a Phase-1 verdict for
+   good changes what the Phase-1 rules give (L5-0.4), unlike L5-9.11's withholding until explained. Consequences: those
+   verdicts move from SUPPORTED, NOT MEASURABLE or a threshold claim to withheld; a v1.6 cycle (draft, fidelity review,
+   push) before L5's push; no values-code change.
+ C NOT MEASURABLE, by a Phase-1 amendment. A new version of the Phase-1 file adds the case to PR-3.3 and PR-1.3's U3
+   threshold: such a share, E2's among them, is NOT MEASURABLE, such a threshold comparison not claimed; U5 stays NOT
+   MEASURABLE as the rules give; pushed before this file.
+   Why not first: a rule of v1.5 changed after reading the units it moves (post hoc, PR-0.5), at the cost of a v1.6 cycle
+   before L5's push. Consequences: SUPPORTED there becomes unreachable (shares move only from SUPPORTED to NOT
+   MEASURABLE); the threshold on C1 and C2 at h 1 loses its GARCH(1,1) comparison; no values-code change.
+ D No noise correction at those units, by a Phase-1 amendment. theta, q, F_U3 and the threshold are taken there with NF_h
+   as 0 (the plain QLIKE ratio), so m_U3 = delta_3 L_strong / L_trainmean and all four values can be reached; a v1.6
+   amends PR-2.1, PR-3.1 and PR-1.3's threshold for this case; the values lane computes those units' q without NF_h before
+   the push (candidate_fixes_Q19_checked_D_values_spec.json, V11).
+   Why not first: it reverses two of the Overtoad's rulings (ruling (d) of 2026-12-04T01:35:00Z, SESOI_U3, and his ruling
+   of 2026-12-05T10:01:10Z that put U3's threshold, theta and q on the noise-corrected scale) at exactly the units the
+   values showed; it mixes two scales across U3's cells (averages over cells would combine corrected and uncorrected
+   margins); it brings back, at those units, the raw ratio whose false non-inferiority rate D4.3 measured near 0.3 at h 1;
+   it needs a v1.6 cycle and a values-code change, its review and a rerun. Consequences: margins there become positive, so
+   REFUTED and INCONCLUSIVE become reachable and SUPPORTED needs a size again; U5 there becomes measurable against that
+   margin; the threshold there becomes the plain non-inferiority ratio.
+Not candidates: flooring q or m_U3 at 0 (at 0 REFUTED is still unreachable and SUPPORTED still needs only significance,
+so it is A by another name, with a changed printed value); |q| (no document gives the magnitude a meaning when the sign
+flips); PR-3.2's U1 and U2 substitution borrowed for U3 (SESOI_U3 in Part 3's units is delta_3 q itself: PR-2.1);
+dropping the units from U3's datasets (a change of datasets after the values, which L5-0.4 forbids here); a fix to NF_h's
+estimator (M2 is ruled: L5V-Q1, L5V-Q7, L5V-Q8, L5V-Q9; it would need the values rerun and a new set of rulings).
+
+Recommendation: A, which is also what the documents already give (SETTLEMENT.txt). It applies the rules as fixed before
+any value; it keeps every verdict computable with valid tests of loss; it needs no Phase-1 version, no code change and no
+rerun; and its one weakness, no size bar for the U3 shares where the margin is at or below 0, is reported beside each
+verdict it touches rather than repaired by a rule chosen from the values.
+
+Does it block? Settled, nothing blocks. If asked: the push, not the review round (the review round can read v0.4 with
+the point open; B, C and D need a Phase-1 version before L5's push).
+
+What v0.4 needs: under the settlement, settled_fixes_Q19_draft.json (three fixes) and nothing in the code or the run. If
+asked: under A, the candidate text and the follow-on edits; under B, C and D a Phase-1 version first, and under D a
+values-code change, its review and a run for the 12 units' q. Follow-on edits under every ruled candidate: the header's
+rulings entry (a twelfth dialog, in L5V-Q18's form), the introduction's post hoc exception and date lists, L5-0.3 (a),
+L5-0.7 (1c), L5-12.3 (l), L5-12.5's list, the counts sentence of L5-2.4 (b) (its "open" becomes the ruling, with U5 and the
+interval envelope added, as the settlement's fix writes them), VALUES_SPEC's header (the ruling time) and, under D, V11.
