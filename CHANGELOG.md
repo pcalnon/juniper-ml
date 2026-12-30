@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-30
+
 ### Removed
 
 - **The orchestrator moved to its own repository, [pcalnon/juniper-orchestrator](https://github.com/pcalnon/juniper-orchestrator)**
