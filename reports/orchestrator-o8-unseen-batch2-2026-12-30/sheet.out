@@ -1,0 +1,487 @@
+
+===== attempt 938 [live] qwen2.5-coder:7b task 1: malformed
+  reference  + The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,
+  round 1: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, want exactly 1
+  round 2: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, want exactly 1
+
+===== attempt 939 [shadow] qwen3:8b task 1: passed
+  reference  + The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,
+  round 1: passed diff ae272ec30e42e669 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,
+             + The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,   <== the reference
+    line check (role attempt 940): no-finding
+
+===== attempt 941 [shadow] qwen3:8b task 2: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
+  round 1: passed diff 412520ce7b9c9760 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`   <== the reference
+    line check (role attempt 942): no-finding
+
+===== attempt 943 [shadow] qwen3:8b task 3: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`
+  round 1: passed diff 34b2fd88d71a16e4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`   <== the reference
+    line check (role attempt 944): no-finding
+
+===== attempt 945 [shadow] qwen3:8b task 4: passed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+  round 1: passed diff 81a7b04327fcf4aa gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,   <== the reference
+    line check (role attempt 946): no-finding
+
+===== attempt 947 [shadow] qwen3:8b task 5: passed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`
+  round 1: passed diff b41d05d3667c7056 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`   <== the reference
+    line check (role attempt 948): no-finding
+
+===== attempt 949 [shadow] qwen3:8b task 6: passed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).
+  round 1: passed diff 0d1790cebca7487c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).   <== the reference
+    line check (role attempt 950): no-finding
+
+===== attempt 951 [shadow] qwen3:8b task 7: passed
+  reference  + `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
+  round 1: passed diff b09a31729e24b8c4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
+             + `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**   <== the reference
+    line check (role attempt 952): no-finding
+
+===== attempt 953 [shadow] qwen3:8b task 8: passed
+  reference  + - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
+  round 1: passed diff c6b14d0c97ca4c20 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
+             + - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`   <== the reference
+    line check (role attempt 954): no-finding
+
+===== attempt 955 [shadow] qwen3:8b task 10: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
+  round 1: passed diff 9c26929dc48f37a5 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.   <== the reference
+    line check (role attempt 956): no-finding
+
+===== attempt 957 [shadow] qwen3:8b task 11: malformed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+  round 1: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1
+  round 2: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1
+
+===== attempt 958 [shadow] qwen3:8b task 12: malformed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+  round 1: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1
+  round 2: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1
+
+===== attempt 959 [shadow] qwen3:8b task 13: passed
+  reference  + > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
+  round 1: passed diff 4169c5ca01d94905 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
+             + > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,   <== the reference
+    line check (role attempt 960): no-finding
+
+===== attempt 961 [shadow] qwen3:8b task 15: passed
+  reference  +    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).
+  round 1: passed diff 3e9432ab6e35633e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).
+             +    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).   <== the reference
+    line check (role attempt 962): no-finding
+
+===== attempt 963 [shadow] qwen3:8b task 16: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),
+  round 1: passed diff 6bdd7b2173273e7c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),   <== the reference
+    line check (role attempt 964): no-finding
+
+===== attempt 965 [shadow] qwen3:8b task 17: passed
+  reference  + - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
+  round 1: passed diff 773d314b19f36b7e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
+             + - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`   <== the reference
+    line check (role attempt 966): no-finding
+
+===== attempt 967 [shadow] qwen3:8b task 18: passed
+  reference  +    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
+  round 1: passed diff 748fe762d44d767c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
+             +    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.   <== the reference
+    line check (role attempt 968): no-finding
+
+===== attempt 969 [shadow] qwen3:8b task 19: passed
+  reference  + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).
+  round 1: passed diff 241ff8e4ecca4d9e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).
+             + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).   <== the reference
+    line check (role attempt 970): no-finding
+
+===== attempt 971 [shadow] qwen3:8b task 20: passed
+  reference  + **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+  round 1: passed diff 6bf0a097ac150f3b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+             + **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`   <== the reference
+    line check (role attempt 972): no-finding
+
+===== attempt 973 [shadow] qwen3:8b task 21: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
+  round 1: passed diff 6fe8e48d054da5db gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`   <== the reference
+    line check (role attempt 974): no-finding
+
+===== attempt 975 [shadow] qwen3:8b task 22: passed
+  reference  + **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+  round 1: passed diff 6e65c61c3d238446 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+             + **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`   <== the reference
+    line check (role attempt 976): no-finding
+
+===== attempt 977 [shadow] qwen3:8b task 23: error error=no room for an excerpt of notes/JUNIPER_2026-09-10_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-OCCUPANCY-PROBE.md
+  reference  + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_perf-lane-pf8-needs-no-harness-micro-reference-cut-pf2-axis-inert.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_perf-lane-pf8-needs-no-harness-micro-reference-cut-pf2-axis-inert.md)).
+
+===== attempt 978 [shadow] qwen3:8b task 24: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+  round 1: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-09-10_JUNIPER-ML_SOAK-DISCARDED-RUN-SELECTION-ANALYSIS.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+  round 2: passed diff 813732dd7d9b4ff8 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)   <== the reference
+    line check (role attempt 979): no-finding
+
+===== attempt 980 [shadow] qwen3:8b task 25: passed
+  reference  + - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+  round 1: passed diff b9b36f8b7203aa2b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+             + - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)   <== the reference
+    line check (role attempt 981): no-finding
+
+===== attempt 982 [shadow] qwen3:8b task 26: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md)
+  round 1: passed diff c5eedbe61c3d9d5d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md)   <== the reference
+    line check (role attempt 983): no-finding
+
+===== attempt 984 [shadow] qwen3:8b task 27: passed
+  reference  + (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
+  round 1: passed diff 1e71a3d290530e8d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
+             + (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`   <== the reference
+    line check (role attempt 985): no-finding
+
+===== attempt 986 [shadow] qwen3:8b task 28: passed
+  reference  + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
+  round 1: passed diff 9b7075c9aa481988 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
+             + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`   <== the reference
+    line check (role attempt 987): no-finding
+
+===== attempt 988 [shadow] qwen3:8b task 29: passed
+  reference  + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
+  round 1: passed diff ce971e15e6725734 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
+             + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)   <== the reference
+    line check (role attempt 989): no-finding
+
+===== attempt 990 [shadow] qwen3:8b task 30: passed
+  reference  + **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
+  round 1: passed diff cbf3da7b1ea4607d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
+             + **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)   <== the reference
+    line check (role attempt 991): no-finding
+
+===== attempt 992 [shadow] qwen3:8b task 31: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,
+  round 1: passed diff a93f3214b72ee295 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,   <== the reference
+    line check (role attempt 993): no-finding
+
+===== attempt 994 [shadow] qwen3:8b task 32: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
+  round 1: passed diff df816ad06d71e67d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.   <== the reference
+    line check (role attempt 995): no-finding
+
+===== attempt 996 [shadow] qwen3:8b task 33: passed
+  reference  + - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
+  round 1: passed diff 98d605956c934742 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
+             + - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)   <== the reference
+    line check (role attempt 997): no-finding
+
+===== attempt 998 [shadow] qwen3:8b task 34: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)
+  round 1: passed diff 9910c0aa653d61d4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)   <== the reference
+    line check (role attempt 999): no-finding
+
+===== attempt 1000 [shadow] qwen3:8b task 35: passed
+  reference  + **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
+  round 1: passed diff 26fd7a7c4bb35d07 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
+             + **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`   <== the reference
+    line check (role attempt 1001): no-finding
+
+===== attempt 1002 [shadow] qwen3:8b task 36: passed
+  reference  + **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.
+  round 1: passed diff 7721291d2ede951f gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.
+             + **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.   <== the reference
+    line check (role attempt 1003): no-finding
+
+===== attempt 1004 [shadow] qwen3:8b task 38: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)
+  round 1: passed diff f76c627103a0850c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)   <== the reference
+    line check (role attempt 1005): no-finding
+
+===== attempt 1006 [shadow] qwen3:8b task 39: passed
+  reference  + **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
+  round 1: passed diff bf3c133c0284b4b3 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
+             + **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.   <== the reference
+    line check (role attempt 1007): no-finding
+
+===== attempt 1008 [shadow] qwen2.5-coder:7b task 2: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
+  round 1: passed diff 412520ce7b9c9760 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`   <== the reference
+    line check (role attempt 1009): no-finding
+
+===== attempt 1010 [shadow] qwen2.5-coder:7b task 3: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`
+  round 1: passed diff 34b2fd88d71a16e4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_defect-register-round-38-the-three-way-prompt-shipped-and-two-corrections-that-reversed-themselves.md`   <== the reference
+    line check (role attempt 1011): no-finding
+
+===== attempt 1012 [shadow] qwen2.5-coder:7b task 4: passed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+  round 1: passed diff 81a7b04327fcf4aa gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,   <== the reference
+    line check (role attempt 1013): no-finding
+
+===== attempt 1014 [shadow] qwen2.5-coder:7b task 5: failed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`
+  round 1: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md, want exactly 1; the file's own text there, to copy exactly, is:
+  In the framing the question carried — §4 of
+  `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-21_defect-register-round-40-x
+  round 2: failed diff 81a7b04327fcf4aa gates {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} FAILED {'P4': '1 command(s) did not all pass'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-21_defect-register-round-40-x-c-and-m-a-shipped-and-d-a-grounded.md`,
+    line check (role attempt 1015): finding
+      [place] the task quotes text at line(s) 1465 of the file, and the change removes none of it
+
+===== attempt 1016 [shadow] qwen2.5-coder:7b task 6: passed
+  reference  +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).
+  round 1: passed diff 0d1790cebca7487c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).
+             +   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_defect-register-round-41-d-a-shipped-and-the-two-defects-its-own-audit-found.md`).   <== the reference
+    line check (role attempt 1017): no-finding
+
+===== attempt 1018 [shadow] qwen2.5-coder:7b task 7: passed
+  reference  + `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
+  round 1: passed diff b09a31729e24b8c4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
+             + `AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**   <== the reference
+    line check (role attempt 1019): no-finding
+
+===== attempt 1020 [shadow] qwen2.5-coder:7b task 8: passed
+  reference  + - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
+  round 1: passed diff c6b14d0c97ca4c20 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
+             + - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`   <== the reference
+    line check (role attempt 1021): no-finding
+
+===== attempt 1022 [shadow] qwen2.5-coder:7b task 10: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
+  round 1: passed diff 9c26929dc48f37a5 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.   <== the reference
+    line check (role attempt 1023): no-finding
+
+===== attempt 1024 [shadow] qwen2.5-coder:7b task 11: malformed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+  round 1: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+  round 2: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+
+===== attempt 1025 [shadow] qwen2.5-coder:7b task 12: malformed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+  round 1: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+  round 2: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+
+===== attempt 1026 [shadow] qwen2.5-coder:7b task 13: passed
+  reference  + > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
+  round 1: passed diff 4169c5ca01d94905 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
+             + > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,   <== the reference
+    line check (role attempt 1027): no-finding
+
+===== attempt 1028 [shadow] qwen2.5-coder:7b task 15: passed
+  reference  +    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).
+  round 1: passed diff 3e9432ab6e35633e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).
+             +    [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-17_logging-arc-phase-1-four-of-five-shipped-and-p14-is-an-option-d-decision.md).   <== the reference
+    line check (role attempt 1029): no-finding
+
+===== attempt 1030 [shadow] qwen2.5-coder:7b task 16: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),
+  round 1: passed diff 6bdd7b2173273e7c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-04_soak-per-probe-characterisation.md),   <== the reference
+    line check (role attempt 1031): no-finding
+
+===== attempt 1032 [shadow] qwen2.5-coder:7b task 17: passed
+  reference  + - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
+  round 1: passed diff 773d314b19f36b7e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
+             + - **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`   <== the reference
+    line check (role attempt 1033): no-finding
+
+===== attempt 1034 [shadow] qwen2.5-coder:7b task 18: passed
+  reference  +    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
+  round 1: passed diff 748fe762d44d767c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             -    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
+             +    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.   <== the reference
+    line check (role attempt 1035): no-finding
+
+===== attempt 1036 [shadow] qwen2.5-coder:7b task 19: passed
+  reference  + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).
+  round 1: passed diff 241ff8e4ecca4d9e gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).
+             + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md)).   <== the reference
+    line check (role attempt 1037): no-finding
+
+===== attempt 1038 [shadow] qwen2.5-coder:7b task 20: passed
+  reference  + **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+  round 1: passed diff 6bf0a097ac150f3b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+             + **Scope**: item E of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`   <== the reference
+    line check (role attempt 1039): no-finding
+
+===== attempt 1040 [shadow] qwen2.5-coder:7b task 21: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
+  round 1: passed diff 6fe8e48d054da5db gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-23_memory-budget-soak-and-side-findings.md`   <== the reference
+    line check (role attempt 1041): no-finding
+
+===== attempt 1042 [shadow] qwen2.5-coder:7b task 22: passed
+  reference  + **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+  round 1: passed diff 6e65c61c3d238446 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+             + **Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`   <== the reference
+    line check (role attempt 1043): no-finding
+
+===== attempt 1044 [shadow] qwen2.5-coder:7b task 23: error error=no room for an excerpt of notes/JUNIPER_2026-09-10_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-OCCUPANCY-PROBE.md
+  reference  + ([`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_perf-lane-pf8-needs-no-harness-micro-reference-cut-pf2-axis-inert.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_perf-lane-pf8-needs-no-harness-micro-reference-cut-pf2-axis-inert.md)).
+
+===== attempt 1045 [shadow] qwen2.5-coder:7b task 24: malformed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+  round 1: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-09-10_JUNIPER-ML_SOAK-DISCARDED-RUN-SELECTION-ANALYSIS.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+  round 2: malformed: malformed: block 1: SEARCH text found 2 times in notes/JUNIPER_2026-09-10_JUNIPER-ML_SOAK-DISCARDED-RUN-SELECTION-ANALYSIS.md, want exactly 1; add a line before or after it so it matches once; to change each copy, give each its own block
+
+===== attempt 1046 [shadow] qwen2.5-coder:7b task 25: passed
+  reference  + - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+  round 1: passed diff b9b36f8b7203aa2b gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)
+             + - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md)   <== the reference
+    line check (role attempt 1047): no-finding
+
+===== attempt 1048 [shadow] qwen2.5-coder:7b task 26: failed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_perf-lane-burst-is-libgomp-and-the-pin-binds-the-constructor-thread.md)
+  round 1: failed diff e3b0c44298fc1c14 gates {}
+    line check: NO SHADOW RUN
+  round 2: failed diff e3b0c44298fc1c14 gates {}
+    line check: NO SHADOW RUN
+
+===== attempt 1049 [shadow] qwen2.5-coder:7b task 27: passed
+  reference  + (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
+  round 1: passed diff 1e71a3d290530e8d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`
+             + (the thread-pin defect); `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_perf-lane-wave0-closed-and-three-decisions-ruled.md`   <== the reference
+    line check (role attempt 1050): no-finding
+
+===== attempt 1051 [shadow] qwen2.5-coder:7b task 28: passed
+  reference  + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
+  round 1: passed diff 9b7075c9aa481988 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`
+             + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_perf-lane-d2-binds-d6-discharged-and-two-host-advantaged-tests.md`   <== the reference
+    line check (role attempt 1052): no-finding
+
+===== attempt 1053 [shadow] qwen2.5-coder:7b task 29: passed
+  reference  + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
+  round 1: passed diff ce971e15e6725734 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)
+             + (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-23_perf-lane-d1-debt-clear-flip-pf1-rebaselined-pf2-axis2-ceiling-5882.md`)   <== the reference
+    line check (role attempt 1054): no-finding
+
+===== attempt 1055 [shadow] qwen2.5-coder:7b task 30: passed
+  reference  + **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
+  round 1: passed diff cbf3da7b1ea4607d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)
+             + **Predecessor**: [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md)   <== the reference
+    line check (role attempt 1056): no-finding
+
+===== attempt 1057 [shadow] qwen2.5-coder:7b task 31: malformed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_cursor-fleet-round-2-closed-and-three-numbers-that-were-instrument-artifacts.md`,
+  round 1: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-11_JUNIPER-ML_FALSY-GUARD-POPULATION-TRIAGE.md, want exactly 1
+  round 2: malformed: malformed: block 1: SEARCH text found 0 times in notes/JUNIPER_2026-09-11_JUNIPER-ML_FALSY-GUARD-POPULATION-TRIAGE.md, want exactly 1
+
+===== attempt 1058 [shadow] qwen2.5-coder:7b task 32: passed
+  reference  + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
+  round 1: passed diff df816ad06d71e67d gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
+             + `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.   <== the reference
+    line check (role attempt 1059): no-finding
+
+===== attempt 1060 [shadow] qwen2.5-coder:7b task 33: passed
+  reference  + - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
+  round 1: passed diff 98d605956c934742 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)
+             + - **Closes**: Y2 of the canopy selection-reachability arc (`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`, item 4 of the residue in `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-12_canopy-selection-section-12-closed-residue-remains.md`)   <== the reference
+    line check (role attempt 1061): no-finding
+
+===== attempt 1062 [shadow] qwen2.5-coder:7b task 34: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)
+  round 1: passed diff 9910c0aa653d61d4 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)   <== the reference
+    line check (role attempt 1063): no-finding
+
+===== attempt 1064 [shadow] qwen2.5-coder:7b task 35: passed
+  reference  + **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
+  round 1: passed diff 26fd7a7c4bb35d07 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
+             + **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`   <== the reference
+    line check (role attempt 1065): no-finding
+
+===== attempt 1066 [shadow] qwen2.5-coder:7b task 36: passed
+  reference  + **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.
+  round 1: passed diff 7721291d2ede951f gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.
+             + **Inputs cross-read**: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md` (reports B1 F1–F17 and B2 A1–A10 / D1–D22 in full), `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`, `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-HANDOFF-CONSENSUS-RECORD.md`, and the repository's own instruments.   <== the reference
+    line check (role attempt 1067): no-finding
+
+===== attempt 1068 [shadow] qwen2.5-coder:7b task 38: passed
+  reference  + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)
+  round 1: passed diff f76c627103a0850c gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)
+             + [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-11_perf-lane-burst-terminator-is-the-result-queue-unpickle-and-the-getter-repins.md)   <== the reference
+    line check (role attempt 1069): no-finding
+
+===== attempt 1070 [shadow] qwen2.5-coder:7b task 39: passed
+  reference  + **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
+  round 1: passed diff bf3c133c0284b4b3 gates {'scope': 'pass', 'P3': 'pass', 'P4': 'pass', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'}
+             - **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
+             + **Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.   <== the reference
+    line check (role attempt 1071): no-finding
