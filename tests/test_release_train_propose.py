@@ -2739,10 +2739,11 @@ class TopologicalOrderTest(unittest.TestCase):
             for dep in e.depends_on:
                 if dep in by_name:
                     self.assertLess(idx[dep], idx[e.pypi_name], f"{dep} must precede its consumer {e.pypi_name}")
-        for up, down in (("juniper-observability", "juniper-canopy"), ("juniper-service-core", "juniper-canopy"), ("juniper-observability", "juniper-cascor"), ("juniper-model-core", "juniper-cascor")):
+        for up, down in (("juniper-observability", "juniper-canopy"), ("juniper-service-core", "juniper-canopy"), ("juniper-observability", "juniper-cascor"), ("juniper-model-core", "juniper-cascor"), ("juniper-logging", "juniper-observability"), ("juniper-logging", "juniper-service-core"), ("juniper-logging", "juniper-cascor-model"), ("juniper-logging", "juniper-cascor")):
             self.assertLess(idx[up], idx[down], f"{up} must precede {down}")
         self.assertEqual(order[-1], "juniper-ml", "the meta depends on all -> processed last")
-        self.assertEqual(order[0], "juniper-cascor-model", "lexicographic tie-break among the dependency-free roots")
+        # juniper-cascor-model was the first root until its juniper-logging dependency (declared since its 0.3.0) was registered.
+        self.assertEqual(order[0], "juniper-cascor-protocol", "lexicographic tie-break among the dependency-free roots")
 
     def test_synthetic_diamond_tie_break_is_lexicographic(self):
         # a -> {b, c}; d -> {b, c}. b and c are both ready after a; the pypi_name tie-break orders b<c.
