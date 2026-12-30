@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Dependabot alerts on timestamped lockfile snapshots are dismissed daily, and a lowered pin in
+  `conf/requirements_ci.txt` fails the Pre-commit job.** `exclude-paths` in `.github/dependabot.yml` does not apply
+  to security updates (dependabot/dependabot-core#14408). Alerts on old `conf/requirements_ci_<stamp>.txt` snapshots
+  made Dependabot open #3062, which merged on 2026-12-24 and moved the live `pip` pin from 26.3.1 down to 26.2 until
+  the weekly refresh (#3181), and #3184, which was closed. The new `.github/workflows/dependabot-snapshot-alerts.yml`
+  runs `util/dependabot_snapshot_alert_dismiss.py --apply` at 15:00 UTC: it dismisses open alerts whose manifest is
+  a snapshot and leaves every other alert open. It needs the release-train GitHub App to hold "Dependabot alerts:
+  Read and write", because the built-in token can only read alerts. The new `lockfile-pin-downgrade` pre-commit hook
+  runs `util/lockfile_pin_downgrade_check.py`, which compares each pin with the pull request's base in PEP 440 order;
+  an intended downgrade names the package in an `Allow-Pin-Downgrade` commit trailer. Dependabot security updates
+  stay enabled. Tests: `tests/test_dependabot_snapshot_alert_dismiss.py`,
+  `tests/test_lockfile_pin_downgrade_check.py`. `docs/REFERENCE.md` 0.6.164.
+
 ## [0.12.1] - 2026-12-30
 
 ### Removed
