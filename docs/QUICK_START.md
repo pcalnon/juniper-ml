@@ -2,9 +2,9 @@
 
 ## Install Juniper Packages with juniper-ml
 
-**Version:** 0.3.49
+**Version:** 0.3.50
 **Status:** Active
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -82,30 +82,31 @@ See [`../juniper-observability/README.md`](../juniper-observability/README.md) f
 pip list | grep juniper
 ```
 
-Expected output (with `[all]`): 18 lines, one per package. The versions are what `juniper-ml` 0.11.7
-resolved to on 2026-12-21 (`pip install --dry-run` against PyPI on Python 3.12, 3.13 and 3.14, which agree).
-A later release inside each extra's range (the table above) is expected, not a failure. Two of these
-packages come in transitively: `juniper-cascor-model` and `juniper-cascor-protocol`.
+Expected output (with `[all]`): 19 lines, one per package. The versions are what `juniper-ml` 0.12.1
+resolved to on 2026-12-30 (`pip install --dry-run` against PyPI on Python 3.12, 3.13 and 3.14, which agree).
+A later release inside each extra's range (the table above) is expected, not a failure. Three of these
+packages come in transitively: `juniper-cascor-model`, `juniper-cascor-protocol` and `juniper-logging`.
 
 ```bash
-juniper-canopy              0.10.x
-juniper-cascor              0.14.x
+juniper-canopy              0.12.x
+juniper-cascor              0.17.x
 juniper-cascor-client       0.8.x
-juniper-cascor-model        0.1.x
+juniper-cascor-model        0.3.x
 juniper-cascor-protocol     0.2.x
-juniper-cascor-worker       0.6.x
-juniper-ci-tools            0.10.x
+juniper-cascor-worker       0.10.x
+juniper-ci-tools            0.11.x
 juniper-config-tools        0.1.x
-juniper-data                0.18.x
+juniper-data                0.19.x
 juniper-data-client         0.6.x
-juniper-doc-tools           0.1.x
-juniper-ml                  0.11.7
+juniper-doc-tools           0.2.x
+juniper-logging             0.2.x
+juniper-ml                  0.12.1
 juniper-model-core          0.3.x
-juniper-observability       0.4.x
-juniper-recurrence          0.9.x
+juniper-observability       0.5.x
+juniper-recurrence          0.10.x
 juniper-recurrence-client   0.4.x
 juniper-recurrence-model    0.8.x
-juniper-service-core        0.7.x
+juniper-service-core        0.8.x
 ```
 
 ```python
@@ -229,6 +230,6 @@ REST `base_url` is normalized at construction on GitHub-main of the three HTTP c
 
 ---
 
-**Last Updated:** 2026-12-26
-**Version:** 0.3.49
+**Last Updated:** 2026-12-30
+**Version:** 0.3.50
 **Status:** Active

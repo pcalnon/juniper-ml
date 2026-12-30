@@ -2,9 +2,9 @@
 
 ## Navigation Guide to juniper-ml Documentation
 
-**Version:** 0.2.60
+**Version:** 0.2.61
 **Status:** Active
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -131,6 +131,7 @@
 | **See whether a worker task at the reassignment timeout is requeued** | [REFERENCE — a task assigned for exactly the reassignment timeout stays assigned](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned) (equality stays; any larger age requeues; the worker stays up and can be handed the same task) | docs/    |
 | **Create or clean a worktree**          | [Worktree setup](../notes/JUNIPER_2026-03-02_JUNIPER-ML_WORKTREE-SETUP-PROCEDURE.md) / [cleanup V2](../notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md) + [REFERENCE — in-use probe](REFERENCE.md#wider-second-opinion-open-files-and-argv) | notes/ + docs/ |
 | **Check a worktree is idle before removing it** | [REFERENCE — Worktree Divergence](REFERENCE.md#worktree-divergence-is-a-memory-cost) (cwd-only liveness, then STRONG cwd/fd vs WEAK cmdline) | docs/ |
+| **Close merged local branches, or bring one back** | [REFERENCE — Closing Merged Local Branches](REFERENCE.md#closing-merged-local-branches) (all repos; reports unless `--apply`; local recovery tags) | docs/ |
 | **See why a worker socket closed 4029 `Rate limited`** | [REFERENCE — The worker connection bucket refills only up to its burst](REFERENCE.md#the-worker-connection-bucket-refills-only-up-to-its-burst) (optional limiter; refill stops at the burst; a refusal keeps the fractional token) | docs/ |
 | **Read a worker anomaly warning**      | [REFERENCE — Worker Result Anomaly Detector](REFERENCE.md#worker-result-anomaly-detector) (warns only; a missing duration is `0.0` s; six-decimal duplicates) | docs/    |
 | **Understand the project**              | [README.md](../README.md)                                                                                                        | Root     |
@@ -278,6 +279,6 @@ Exact floors and ranges: [`REFERENCE.md`](REFERENCE.md#extras-reference) and `py
 
 ---
 
-**Last Updated:** 2026-12-26
-**Version:** 0.2.60
+**Last Updated:** 2026-12-30
+**Version:** 0.2.61
 **Maintainer:** Paul Calnon

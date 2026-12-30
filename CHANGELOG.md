@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/close_merged_branches.py` closes local branches whose content is provably on `main`**, in one repository or
+  every active one (`--all-repos`). It reports unless given `--apply`, and tags each branch
+  `archive/branch/<branch>--<sha8>` before deleting it; the tags stay local. Tests:
+  `tests/test_close_merged_branches.py`. Documented in `docs/REFERENCE.md` (0.6.166) § Closing Merged Local Branches,
+  the cheat sheet and `docs/DOCUMENTATION_OVERVIEW.md`; designed in
+  `notes/JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOCAL-BRANCH-CLOSING-DESIGN.md`. It replaces
+  `util/prune_git_branches_without_working_dirs.bash`, now marked do not run.
+
 - **Dependabot alerts on timestamped lockfile snapshots are dismissed daily, and a lowered pin in
   `conf/requirements_ci.txt` fails the Pre-commit job.** `exclude-paths` in `.github/dependabot.yml` does not apply
   to security updates (dependabot/dependabot-core#14408). Alerts on old `conf/requirements_ci_<stamp>.txt` snapshots
@@ -40,6 +48,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no other extra resolves differently from 0.12.1 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`,
   Python 3.14.7, 2026-12-30). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`,
   `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.165.
+
+### Fixed
+
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.12.1 resolved to on 2026-12-30** (0.3.50). It
+  still listed 0.11.7's resolution: juniper-cascor 0.14.x, juniper-service-core 0.7.x, and no juniper-logging, which
+  the servers now bring in. `[all]==0.12.1` resolves the same 19 juniper packages on Python 3.12, 3.13 and 3.14.
+- **juniper-ml 0.12.0 is verified as published** (PyPI 2026-12-25 20:51Z, publish run 51806015294), with
+  `util/ad-hoc/2026-12-21_verify_juniper_ml_0_11_7_published.py`, run with `--version 0.12.0` and 0.12.0's pins as
+  `--expect`. PyPI's wheel and sdist carry TestPyPI's sha256, the sdist's 297 source files are blob-identical to tag
+  `v0.12.0` (`7f4a331f`), and `[servers]`, `[recurrence]` and `[all]` resolve inside the new pins on Python 3.12, 3.13
+  and 3.14. The control, `--version 0.11.7` with the same pins, fails only the pin checks.
 
 ## [0.12.1] - 2026-12-30
 
