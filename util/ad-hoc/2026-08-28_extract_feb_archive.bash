@@ -32,9 +32,9 @@ MANIFEST="${DEST_ROOT}/.extract-manifest.txt"
 
 # Repo-top-level directories that are regenerable bulk or local tooling state. Mirrors EXCLUDE_DIRS in util/juniper-backup.bash.
 #   `data` alone is ~96 GB of the current tree; it is dataset output that juniper-data regenerates.
-#   `.git` and `tmp` joined the list on 2026-12-27, after juniper-backup.bash 1.2.0 (juniper-ml#3155). The 2026-08-28 extraction ran
-#   without them, so it extracted both.
-BULK_DIRS=( ".amp" ".benchmarks" ".claude" ".git" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
+#   `tmp` joined the list on 2026-12-27, after juniper-backup.bash 1.2.0 (juniper-ml#3155); the 2026-08-28 extraction ran without it,
+#   so it extracted `tmp`. `.git` joined with it and left on 2026-12-30, when juniper-backup.bash 1.3.0 began archiving `.git` again.
+BULK_DIRS=( ".amp" ".benchmarks" ".claude" ".mypy_cache" ".playwright-mcp" ".pytest_cache" ".ruff_cache" ".serena" ".trunk" "dist" "logs" "reports" "resources" "data" "build" "tmp" "venv" )
 
 [[ -f "${ARCHIVE}" ]] || { echo "FATAL: archive not found: ${ARCHIVE}" >&2; exit 1; }
 

@@ -153,6 +153,22 @@ def _unit_values(text: str, key: str) -> list[str]:
     return [line.strip()[len(prefix) :] for line in text.splitlines() if line.strip().startswith(prefix)]
 
 
+# A gpg that keeps what it is given: the "ciphertext" at -o is the tar stream itself, so a test can restore it.
+STREAM_KEEPING_GPG = ENCRYPTING_GPG.replace("cat > /dev/null\nprintf 'stub-ciphertext\\n' > \"${out}\"\n", 'cat > "${out}"\n')
+
+# A tar whose first $TAR_FAILURES runs exit 1 with nothing written, as tar does when a pack it listed is removed
+# before it is read. Every run is counted in $TAR_COUNT_FILE; the rest are the real tar.
+FAILING_TAR = r"""#!/usr/bin/env bash
+count=$(( $(cat "${TAR_COUNT_FILE}" 2>/dev/null || echo 0) + 1 ))
+printf '%s\n' "${count}" > "${TAR_COUNT_FILE}"
+if (( count <= ${TAR_FAILURES:-0} )); then
+    echo "tar stub: build ${count} fails" >&2
+    exit 1
+fi
+exec "${REAL_TAR}" "$@"
+"""
+
+
 class _Tier2Fixture:
     """A scratch HOME, a one-repo source tree, scratch "drives", PATH stubs and a staged lane. Nothing real is touched."""
 
@@ -757,6 +773,177 @@ class TestSchedulerRunnerAgreement(unittest.TestCase):
             second = fx.run_installed_scheduler()
             self.assertEqual(second.returncode, 0, msg=_out(second))
             self.assertEqual(_parse_status(fx.state_dir / "last-run.status")["result"], "SKIPPED")
+
+
+class TestGitDirectoryIsArchived(unittest.TestCase):
+    """1.3.0 (the Overtoad's ruling of 2026-12-30): a repo's top-level .git is archived, by its own member list.
+
+    The tree walk skips .git and the runner names its members after the tree: everything that names objects, then the
+    loose objects, then objects/pack. tar walking a live .git in directory order restores a copy `git fsck` rejects
+    (util/ad-hoc/2026-12-30_backup_live_git_tar_probe.py). These tests run the repository's runner for real, with
+    --dest and a gpg stub that keeps the tar stream, and restore what it wrote.
+    """
+
+    GIT_ENV_NAMES = {"GIT_AUTHOR_NAME": "b6", "GIT_AUTHOR_EMAIL": "b6@example.invalid", "GIT_COMMITTER_NAME": "b6", "GIT_COMMITTER_EMAIL": "b6@example.invalid"}
+
+    def _git(self, git_dir: Path, *args: str, data: bytes | None = None) -> str:
+        """Plumbing only, with no user or system configuration: no hook, signing or work tree is involved."""
+        env = {"PATH": "/usr/bin:/bin", "HOME": str(git_dir.parent), "GIT_DIR": str(git_dir), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", **self.GIT_ENV_NAMES}
+        done = subprocess.run(["git", *args], input=data, capture_output=True, env=env, timeout=TIMEOUT_SECONDS, check=False)
+        self.assertEqual(done.returncode, 0, msg=f"git {' '.join(args)}: {done.stderr.decode(errors='replace')}")
+        return done.stdout.decode().strip()
+
+    def _commit(self, git_dir: Path, payload: bytes, parent: str | None, message: str) -> str:
+        blob = self._git(git_dir, "hash-object", "-w", "--stdin", data=payload)
+        tree = self._git(git_dir, "mktree", data=f"100644 blob {blob}\tpayload.bin\n".encode())
+        return self._git(git_dir, "commit-tree", tree, *(["-p", parent] if parent else []), "-m", message)
+
+    def _make_repository(self, fx: _Tier2Fixture) -> Path:
+        """Give the fixture's repo a .git with a pack, loose objects, a branch and a tag that exist nowhere else, and a
+        stash with a reflog. Beside it: a tmp/ (excluded), and a .git below the top level (walked like any directory)."""
+        repo = fx.source / REPO
+        git_dir = repo / ".git"
+        self._git(git_dir, "init", "--quiet", "--initial-branch=main", str(repo))
+        first = self._commit(git_dir, os.urandom(300_000), None, "first")  # incompressible: the size check below needs it
+        self._git(git_dir, "update-ref", "refs/heads/main", first)
+        self._git(git_dir, "gc", "--quiet")
+        second = self._commit(git_dir, b"second\n", first, "second")
+        self._git(git_dir, "update-ref", "refs/heads/main", second)
+        self._git(git_dir, "update-ref", "refs/heads/never-pushed", self._commit(git_dir, b"local\n", second, "local work"))
+        self._git(git_dir, "update-ref", "refs/tags/archive/branch/closed--0123abcd", first)
+        self._git(git_dir, "update-ref", "--create-reflog", "-m", "WIP on main", "refs/stash", self._commit(git_dir, b"stash\n", second, "WIP on main"))
+        (git_dir / "index.lock").write_text("another process's write\n", encoding="utf-8")
+        (repo / "tmp").mkdir()
+        (repo / "tmp" / "scratch.txt").write_text("scratch\n", encoding="utf-8")
+        (repo / "vendored" / ".git").mkdir(parents=True)
+        (repo / "vendored" / ".git" / "marker").write_text("not the repo's own .git\n", encoding="utf-8")
+        return git_dir
+
+    def _build(self, fx: _Tier2Fixture, *, repo: str = REPO, **env: str) -> tuple[subprocess.CompletedProcess[str], Path]:
+        fx.stub_bin.joinpath("gpg").unlink()
+        _write_executable(fx.stub_bin / "gpg", STREAM_KEEPING_GPG)
+        _write_executable(fx.stub_bin / "tar", FAILING_TAR)
+        _write_executable(fx.stub_bin / "sleep", '#!/usr/bin/env bash\nprintf \'%s\\n\' "$*" >> "${SLEEP_LOG}"\n')
+        dest = fx.root / "dest"
+        dest.mkdir(exist_ok=True)
+        real_tar = shutil.which("tar", path="/usr/bin:/bin")
+        self.assertIsNotNone(real_tar)
+        settings = {"REAL_TAR": str(real_tar), "TAR_COUNT_FILE": str(fx.root / "tar.count"), "SLEEP_LOG": str(fx.root / "sleep.log"), **env}
+        run_env = fx.env(**settings)
+        return fx.run(["bash", str(RUNNER), "--source", str(fx.source), "--repos", repo, "--dest", str(dest)], run_env), dest
+
+    def _members(self, archive: Path) -> list[str]:
+        listing = subprocess.run(["tar", "-tjf", str(archive)], capture_output=True, text=True, timeout=TIMEOUT_SECONDS, check=True)
+        return listing.stdout.splitlines()
+
+    def _restore(self, fx: _Tier2Fixture, archive: Path) -> Path:
+        restore = fx.root / "restore"
+        restore.mkdir()
+        subprocess.run(["tar", "-xjf", str(archive), "-C", str(restore)], capture_output=True, timeout=TIMEOUT_SECONDS, check=True)
+        return restore / REPO / ".git"
+
+    def test_the_restored_git_directory_passes_fsck_and_holds_what_only_it_held(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            git_dir = self._make_repository(fx)
+            result, dest = self._build(fx)
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            archives = list(dest.iterdir())
+            self.assertEqual(len(archives), 1, msg=_out(result))
+            restored = self._restore(fx, archives[0])
+            self._git(restored, "fsck", "--full", "--strict", "--no-progress")
+            self.assertEqual(self._git(restored, "for-each-ref"), self._git(git_dir, "for-each-ref"))
+            refs = self._git(restored, "for-each-ref", "--format=%(refname)").splitlines()
+            for only_local in ("refs/heads/never-pushed", "refs/tags/archive/branch/closed--0123abcd", "refs/stash"):
+                self.assertIn(only_local, refs)
+            self.assertIn("WIP on main", self._git(restored, "reflog", "show", "refs/stash"))
+            self.assertEqual(self._git(restored, "rev-list", "--count", "refs/heads/never-pushed"), "3")
+
+    def test_names_come_before_loose_objects_and_packs_come_last(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            self._make_repository(fx)
+            result, dest = self._build(fx)
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            members = self._members(next(dest.iterdir()))
+            top = f"{REPO}/.git/"
+            names = [i for i, member in enumerate(members) if member.startswith(top) and not member.startswith(f"{top}objects/")]
+            packs = [i for i, member in enumerate(members) if member.startswith(f"{top}objects/pack/")]
+            loose = [i for i, member in enumerate(members) if member.startswith(f"{top}objects/") and not member.startswith((f"{top}objects/pack/", f"{top}objects/info/"))]
+            self.assertTrue(names and packs and loose, msg=members)
+            self.assertLess(max(names), min(loose), msg="a ref, log or index was read after an object it may name")
+            self.assertLess(max(loose), min(packs), msg="objects/pack was listed before the loose objects were read")
+            self.assertLess(members.index(f"{REPO}/README.md"), min(names), msg="the .git members follow the tree")
+            # Once each: the walk skipped .git, and the exclude that keeps it out did not drop the named members.
+            for member in (f"{top}HEAD", f"{top}refs/heads/never-pushed", f"{top}logs/refs/stash"):
+                self.assertEqual(members.count(member), 1, msg=member)
+
+    def test_only_the_top_level_git_directory_is_handled_and_tmp_stays_out(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            self._make_repository(fx)
+            result, dest = self._build(fx)
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            members = self._members(next(dest.iterdir()))
+            self.assertIn(f"{REPO}/vendored/.git/marker", members)
+            self.assertEqual([member for member in members if member.startswith(f"{REPO}/tmp")], [])
+            self.assertNotIn(f"{REPO}/.git/index.lock", members)
+
+    def test_the_source_size_counts_the_git_directory(self) -> None:
+        """du reads EXCLUDE_DIRS too. With .git in that list the free-space warnings would judge a tree 300 kB smaller."""
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            self._make_repository(fx)
+            result = fx.run_runner("--dest", str(fx.root))
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            source_bytes = re.search(r"^source bytes: (\d+)$", result.stdout, flags=re.M)
+            self.assertIsNotNone(source_bytes, msg=result.stdout)
+            self.assertGreater(int(source_bytes.group(1)), 300_000)
+            self.assertRegex(result.stdout, rf"-C {re.escape(str(fx.source))} {REPO} <\d+ \.git members: {REPO}/\.git/\S+ \.\.\. {REPO}/\.git/objects/pack> \| gpg ")
+            self.assertIn(f"--no-recursion --exclude={REPO}/.git --recursion --hard-dereference", result.stdout)
+            self.assertNotIn('".git"', re.search(r"^EXCLUDE_DIRS=\(.*\)$", RUNNER_TEXT, flags=re.M).group(0))
+
+    def test_a_failed_build_is_run_again_and_the_second_archive_restores(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            self._make_repository(fx)
+            result, dest = self._build(fx, TAR_FAILURES="1")
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            self.assertIn(f"WARNING: building {REPO} failed (exit 1) on attempt 1 of 3", result.stderr)
+            self.assertEqual((fx.root / "tar.count").read_text(encoding="utf-8").strip(), "2")
+            self.assertEqual((fx.root / "sleep.log").read_text(encoding="utf-8").splitlines(), ["30"])
+            self._git(self._restore(fx, next(dest.iterdir())), "fsck", "--full", "--no-progress")
+
+    def test_three_failed_builds_exit_with_tars_status_and_leave_no_archive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            self._make_repository(fx)
+            result, dest = self._build(fx, TAR_FAILURES="99")
+            self.assertEqual(result.returncode, 1, msg=_out(result))
+            self.assertIn(f"FATAL: building {REPO} failed (exit 1) on attempt 3", result.stderr)
+            self.assertEqual((fx.root / "tar.count").read_text(encoding="utf-8").strip(), "3")
+            self.assertEqual((fx.root / "sleep.log").read_text(encoding="utf-8").splitlines(), ["30", "30"])
+            self.assertEqual(list(dest.iterdir()), [])
+
+    def test_a_tree_without_a_git_directory_is_built_as_before(self) -> None:
+        """juniper-legacy and the parent-level notes, prompts and util: no .git members, none of the flags that go
+        with them, and one attempt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = _Tier2Fixture(tmp)
+            preview = fx.run_runner("--dest", str(fx.root))
+            self.assertEqual(preview.returncode, 0, msg=_out(preview))
+            tar_args = re.search(r"^tar args: (.*)$", preview.stdout, flags=re.M)
+            self.assertIsNotNone(tar_args, msg=preview.stdout)
+            self.assertEqual(tar_args.group(1).split(), ["--exclude-backups", "--exclude-caches-all", "--ignore-failed-read"])
+            self.assertNotIn(".git members", preview.stdout)
+            result, dest = self._build(fx)
+            self.assertEqual(result.returncode, 0, msg=_out(result))
+            self.assertEqual(self._members(next(dest.iterdir())), [f"{REPO}/", f"{REPO}/README.md"])
+            failed, dest = self._build(fx, TAR_FAILURES="99", TAR_COUNT_FILE=str(fx.root / "tar.count.second"))
+            self.assertEqual(failed.returncode, 1, msg=_out(failed))
+            self.assertIn(f"FATAL: building {REPO} failed (exit 1) on attempt 1", failed.stderr)
+            self.assertEqual((fx.root / "tar.count.second").read_text(encoding="utf-8").strip(), "1")
+            self.assertFalse((fx.root / "sleep.log").exists())
 
 
 class TestFailureUnit(unittest.TestCase):
