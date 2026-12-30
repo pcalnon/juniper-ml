@@ -118,7 +118,7 @@ wrote the pointer *and* the summary.
 **(b) `util/wait_for_checks.py` — 3,632 chars in `AGENTS.md:490–499`, the single largest
 non-experiment utility entry, and documented in no other markdown file in the repo
 except one session handoff prompt (`grep -rln wait_for_checks --include='*.md'` returns
-`AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
+`AGENTS.md` and `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_defect-register-round-3-and-ci-waiter.md`).**
 
 Measure A scores this 0% covered. Measure B scores it 86% recoverable — because the
 knowledge is in the module's own docstring:
