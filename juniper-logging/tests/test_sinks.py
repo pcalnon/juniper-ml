@@ -70,6 +70,23 @@ def test_one_line_escapes_a_traceback_and_custom_keeps_it() -> None:
     assert TextFormatter().format(_record(exc=True)).count("\n") >= 2
 
 
+def test_one_line_escapes_every_line_break_a_message_can_carry() -> None:
+    """Security audit SEC-F35: a caller's text in a message cannot start what reads as a second record."""
+    breaks = [chr(code) for code in range(sys.maxunicode + 1) if len(f"a{chr(code)}b".splitlines()) == 2]
+    assert {"\n", "\r", "\x85", "\u2028", "\u2029"} <= set(breaks)
+    forged = "[trainer.py: fit:212] (2026-09-01T10:35:59.045Z) [INFO] forged"
+    for char in breaks:
+        record = _record(logging.WARNING, "dataset=%s")
+        record.args = (f"name{char}{forged}",)
+        one = TextFormatter(one_line=True).format(record)
+        escape = "\\n" if char == "\n" else "\\r" if char == "\r" else char.encode("unicode_escape").decode("ascii")
+        assert one.splitlines() == [one] and char not in one, repr(char)
+        assert one == f"[trainer.py: fit:212] (2026-09-01T10:35:59.045Z) [WARNING] dataset=name{escape}{forged}", repr(char)
+    crlf = _record(msg="a\r\nb")
+    assert TextFormatter(one_line=True).format(crlf).endswith("[INFO] a\\r\\nb")
+    assert TextFormatter().format(crlf).endswith("[INFO] a\r\nb")  # custom mode writes the message as it is (LR-03)
+
+
 def test_json_carries_level_name_number_and_standard_severities() -> None:
     entry = json.loads(JsonFormatter("demo", channel="audit").format(_record(STATUS)))
     assert (entry["level"], entry["level_no"], entry["severity_number"], entry["severity_text"], entry["syslog_severity"]) == ("STATUS", 22, 10, "INFO2", 5)
@@ -221,7 +238,7 @@ def test_12factor_writes_stdout_one_line_per_record_and_opens_no_file(app: str, 
     logger = _logger(app)
     setup = configure(app, logger=logger, mode="12factor", directory=tmp_path / "logs")
     try:
-        raise ValueError("bad\nvalue")
+        raise ValueError("bad\nvalue\rwith\u2028three breaks")
     except ValueError:
         logger.exception("failed")
     out = capsys.readouterr().out.splitlines()

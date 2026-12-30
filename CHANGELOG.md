@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Dependabot alerts on timestamped lockfile snapshots are dismissed daily, and a lowered pin in
+  `conf/requirements_ci.txt` fails the Pre-commit job.** `exclude-paths` in `.github/dependabot.yml` does not apply
+  to security updates (dependabot/dependabot-core#14408). Alerts on old `conf/requirements_ci_<stamp>.txt` snapshots
+  made Dependabot open #3062, which merged on 2026-12-24 and moved the live `pip` pin from 26.3.1 down to 26.2 until
+  the weekly refresh (#3181), and #3184, which was closed. The new `.github/workflows/dependabot-snapshot-alerts.yml`
+  runs `util/dependabot_snapshot_alert_dismiss.py --apply` at 15:00 UTC: it dismisses open alerts whose manifest is
+  a snapshot and leaves every other alert open. It needs the release-train GitHub App to hold "Dependabot alerts:
+  Read and write", because the built-in token can only read alerts. The new `lockfile-pin-downgrade` pre-commit hook
+  runs `util/lockfile_pin_downgrade_check.py`, which compares each pin with the pull request's base in PEP 440 order;
+  an intended downgrade names the package in an `Allow-Pin-Downgrade` commit trailer. Dependabot security updates
+  stay enabled. Tests: `tests/test_dependabot_snapshot_alert_dismiss.py`,
+  `tests/test_lockfile_pin_downgrade_check.py`. `docs/REFERENCE.md` 0.6.164.
+
 ### Changed
 
 - **`[recurrence]` admits juniper-recurrence 0.11.0: the pin is `juniper-recurrence>=0.9.2,<0.12.0`**, from `<0.11.0`
@@ -16,10 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (juniper-recurrence#288), a breaking change for a host install that other machines reach. Neither touches a launch
   this repository makes: `util/experiment_stack.bash` and `util/isolated_stack.bash` pass `--host 127.0.0.1` and
   capture stdout and stderr in one file. The floor stays at 0.9.2, so an environment on 0.9.2 or 0.10.0 keeps
-  resolving. 0.11.0's Release was cut on 2026-12-30 and its publish run waits at the `pypi` gate; until PyPI serves
-  it, a new `[recurrence]` or `[all]` install resolves 0.10.0 as before. `pyproject.toml`,
-  `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`, `README.md` and `docs/QUICK_START.md`, and
-  `docs/REFERENCE.md` 0.6.164.
+  resolving. 0.11.0 reached PyPI on 2026-12-30. A new `[recurrence]` or `[all]` install resolves 0.11.0, was 0.10.0, and
+  no other extra resolves differently from 0.12.1 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`,
+  Python 3.14.7, 2026-12-30). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`,
+  `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.165.
 
 ## [0.12.1] - 2026-12-30
 
