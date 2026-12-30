@@ -19,7 +19,7 @@
 # Needs no sudo. Exit code: 0 when every check passes, 1 otherwise. Rerun after every upgrade.
 set -uo pipefail
 
-EXPECTED_VERSION="0.40.22"
+EXPECTED_VERSION="0.40.26"
 SMOKE_MODEL=""
 API="http://127.0.0.1:11434"
 
