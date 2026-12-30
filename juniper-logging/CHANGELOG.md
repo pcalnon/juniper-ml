@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Changed
 
 - **`default_mode()` reads "under systemd" from the process's own stdout and stderr, no longer from `INVOCATION_ID` or
