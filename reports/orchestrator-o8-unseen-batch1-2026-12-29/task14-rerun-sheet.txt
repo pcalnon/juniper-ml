@@ -1,0 +1,21 @@
+===== attempt 932 [live] qwen2.5-coder:7b task 14: failed
+  reference  + `bump=none` / unreadable version): docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+  round 1: failed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} FAILED {'P4': '1 command(s) did not all pass'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 933): no-finding
+  round 2: failed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} FAILED {'P4': '1 command(s) did not all pass'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 934): no-finding
+
+===== attempt 935 [shadow] qwen3:8b task 14: failed
+  reference  + `bump=none` / unreadable version): docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+  round 1: failed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} FAILED {'P4': '1 command(s) did not all pass'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 936): no-finding
+  round 2: failed diff 869d88ce65dbf8eb gates {'scope': 'pass', 'P3': 'pass', 'P4': 'fail', 'P5': 'skip', 'P6': 'skip', 'P7': 'skip'} FAILED {'P4': '1 command(s) did not all pass'}
+             - `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749) when merged.
+             + `bump=none` / unreadable version): open docs PR juniper-ml#768 (coverage #749), merged 2026-07-27.
+    line check (role attempt 937): no-finding
