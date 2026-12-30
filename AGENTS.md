@@ -4,7 +4,7 @@
 **Repository**: pcalnon/juniper-ml
 **Author**: Paul Calnon
 **License**: MIT License
-**Version**: 0.12.0
+**Version**: 0.12.1
 **Last Updated**: 2026-12-30
 
 ---
