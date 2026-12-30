@@ -98,7 +98,12 @@ def test_middleware_reexports_are_the_same_objects():
 
 
 def test_version_is_stable_string():
-    """0.5.0 — breaking minor (PR 1.5 of juniper-ml
+    """0.5.1 — patch, no public-symbol change vs ``0.5.0``. The ``juniper-logging`` dependency
+    admits 0.2.x (``>=0.1.1,<0.3.0``, was ``<0.2.0``), so juniper-logging 0.2.0 installs beside
+    this package; with it installed, an unset mode follows 0.2.0's ``default_mode()``. The sdist
+    carries every Python file under ``tests/``.
+
+    0.5.0 — breaking minor (PR 1.5 of juniper-ml
     ``notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md``), no public-symbol
     removal vs ``0.4.4``. ``configure_logging`` sets the root logger up through
     ``juniper_logging.configure``: an unknown level or format raises ``ValueError``, the mode decides
@@ -160,7 +165,7 @@ def test_version_is_stable_string():
     ``juniper_observability.testing.reset_prometheus_registry``; 0.1.1
     was the pre-helpers baseline.
     """
-    assert juniper_observability.__version__ == "0.5.0"
+    assert juniper_observability.__version__ == "0.5.1"
 
 
 def test_constants_match_documented_values():
