@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
-- **Version**: 0.1.2
-- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phase 0 is merged; phase 1's code is merged and its releases are under way (juniper-logging 0.1.1 is on PyPI).
+- **Version**: 0.1.3
+- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). Phase 3's releases wait for the Overtoad's request (§3.1); phase 4 has not started.
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
@@ -110,6 +110,23 @@ Independent of each other once phase 1 ships; each repo's PR runs LR-33's kit ag
 | 3.5 | juniper-data-client, juniper-cascor-client, juniper-recurrence-client, juniper-recurrence-model, juniper-cascor-model | A `NullHandler` on each top-level logger; no handlers configured. The cascor-model change rides PR 2.1's re-extract. | LR-85 |
 | 3.6 | juniper-ml | juniper-service-core's subprocess logs default to the context directory, not `$PWD/logs`. | LR-40 (service-core) |
 
+### 2.1 State on 2026-12-30: phase 3 is merged
+
+| PR | Landed as | What it left |
+|---|---|---|
+| 3.1 | juniper-canopy#891 | One `juniper_canopy.<pid>.log` under the state directory replaces `logs/system.log`, `training.log` and `ui.log`; canopy does not rotate it. `CASCOR_CONSOLE_LOG_LEVEL` and `CASCOR_FILE_LOG_LEVEL` are removed, not mapped. The audit file keeps `logs/audit.log` in custom mode and goes to stdout in 12-factor mode. The image sets no `JUNIPER_CANOPY_LOG_LEVEL`. `PerformanceLogger` now calls `CascorLogger.__init__` (CodeQL alert 205) |
+| 3.2 | juniper-data#588 | `Settings.log_level` and `log_format` default to `None`; `--log-level` takes the whole table; the image sets no `JUNIPER_DATA_LOG_LEVEL`; three unread `conf/logging_config*.yaml` removed |
+| 3.3 | juniper-recurrence#289 | `init_logging` on juniper-logging with or without juniper-observability; a `JUNIPER_LOG_*` settings source above the YAML |
+| 3.4 | juniper-cascor-worker#268 | The CLI sets logging up through juniper-logging; `--log-level` takes the whole table |
+| 3.5 | the five client and model libraries | A `NullHandler` on each top-level logger |
+| 3.6 | juniper-ml#3200 | juniper-service-core's subprocess logs default to the context directory |
+
+Each of 3.1 to 3.4 runs LR-33's kit (`juniper_logging.testing.precedence_cases`) against its built wheel in CI.
+
+- **The cap follow-ups of §1.2 are merged, not released**: juniper-ml#3210 (juniper-observability and juniper-service-core) and juniper-cascor#860 (juniper-cascor and juniper-cascor-model) cap `juniper-logging<0.3.0`. Every phase 3 service floors `juniper-logging>=0.1.1,<0.3.0`, so each installs beside 0.1.2 today and beside 0.2.0 once the capped packages release.
+- **The one juniper-ml reader of canopy's old files is fixed**: `util/ad-hoc/e2e_f039_rebuild_instrument.py report` requires `--log` (juniper-ml#3215); it defaulted to `juniper-canopy/logs/system.log`. The five E2E drivers that search canopy's captured stdout need no change: PR 3.1 kept their needle records' levels.
+- **Decisions the PRs made without a ruling** are listed in each PR's body; juniper-canopy#891 has seven. Say if any should change.
+
 ### Phase 4: deployment files and each context's check
 
 | PR | Repo | Change | Closes |
@@ -134,11 +151,31 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 | Phase 2 | juniper-cascor-model | 0.2.0 | New dependency on juniper-logging and per-instance loggers. Ships only after the juniper-cambium session is told (LR-23) |
 | Phase 2 | juniper-cascor | 0.17.0 | Modes, per-PID files, new timestamp. Carries phase 0 |
 | Phase 2 | juniper-cascor-worker | 0.8.0 | Floors model 0.2.0; carries 3.4 if ready |
-| §1.2's ruling | juniper-logging | 0.2.0 | `default_mode()` changes for existing contexts and gains a parameter: a minor before 1.0. First, because phase 3's services floor it |
+| §1.2's ruling | juniper-logging | 0.2.0 | `default_mode()` changes for existing contexts and gains a parameter: a minor before 1.0. First, because the capped packages below widen to admit it |
 | §1.2's ruling | juniper-observability, juniper-service-core, juniper-cascor-model, juniper-cascor | next release each | Each caps `juniper-logging<0.2.0`; without a wider cap, pip cannot put 0.2.0 beside them |
 | Phase 3 | juniper-canopy, juniper-data, juniper-recurrence | next minor each | Modes and new floors; recurrence's order change (D3) |
 | Phase 3 | the four client and model libraries | next patch each | `NullHandler` only; may wait for each package's next release |
 | Phase 3 | juniper-ml | next minor | Extras admit the new floors |
+
+### 3.1 State on 2026-12-30
+
+- **Released through phase 2** (PyPI): juniper-logging 0.1.2, juniper-observability 0.5.0, juniper-service-core 0.9.0, juniper-cascor-model 0.3.0, juniper-cascor 0.17.0, juniper-cascor-worker 0.9.0. The version numbers ran ahead of the table above for cascor-model and the worker, which had released in between.
+- **juniper-logging 0.2.0**: Release `juniper-logging-v0.2.0` cut on 2026-12-30 at `0a7713365` (proposal juniper-ml#3212, notes `notes/releases/RELEASE_NOTES_juniper-logging_v0.2.0.md`). TestPyPI published and verified; publish run 52677255459 waits at the `pypi` gate.
+- **Not yet requested**, in dependency order:
+
+| Package | PyPI | Next | Carries |
+|---|---|---|---|
+| juniper-observability | 0.5.0 | 0.5.1 | The `juniper-logging<0.3.0` cap (juniper-ml#3210) |
+| juniper-service-core | 0.9.0 | 0.9.1 | The same cap, and 3.6 |
+| juniper-cascor-model | 0.3.0 | 0.3.1 | The cap (juniper-cascor#860) |
+| juniper-cascor | 0.17.0 | 0.17.1 | The cap |
+| juniper-cascor-worker | 0.9.0 | 0.10.0 | 3.4: a new dependency and a wider `--log-level` |
+| juniper-data | 0.18.1 | 0.19.0 | 3.2: breaking defaults |
+| juniper-recurrence | 0.10.0 | 0.11.0 | 3.3 |
+| juniper-canopy | 0.11.0 | 0.12.0 | 3.1: breaking; it also admits juniper-observability 0.5.x, which 0.11.0 caps out |
+| juniper-ml | 0.12.0 | 0.13.0 | `[recurrence]` caps `juniper-recurrence<0.11.0` and must admit 0.11.0 |
+
+The client and model libraries' `NullHandler` (3.5) rides each package's next release.
 
 ---
 
@@ -222,4 +259,4 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 
 ## 6. Next step
 
-Phase 0's five PRs. Phase 1's first PR needs the Overtoad to register juniper-logging's trusted publishers on PyPI and TestPyPI.
+The Overtoad's approval at juniper-logging 0.2.0's `pypi` gate, then the releases of §3.1. Phase 4 (deployment files and each context's check) follows; it needs the phase 3 images.
