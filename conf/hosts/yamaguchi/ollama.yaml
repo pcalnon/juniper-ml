@@ -21,13 +21,13 @@ identity:
   cpus: 16                       # AMD Ryzen 7 2700, 8 cores / 16 threads
   memory_gib: 92                 # MemTotal, rounded down
 
-# The server, installed by util/ollama/install_ollama_verified.bash (juniper-ml#2974) and tuned with its
-# --config-only (juniper-ml#2975, #2977).
+# The server, installed by util/ollama/install_ollama_verified.bash (juniper-ml#2974), tuned with its
+# --config-only (juniper-ml#2975, #2977), and upgraded 0.40.22 -> 0.40.26 on 2026-12-30.
 ollama:
-  version: 0.40.22
+  version: 0.40.26
   # Provenance, not checked: the archive the installer verified against the release's sha256sum.txt.
   release_asset: ollama-linux-amd64.tar.zst
-  release_sha256: 6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2
+  release_sha256: af4d3fd9162092b20626fcf1c28903d45fffe4b32a58a10343121467122a802d
   # The service's whole Environment= (systemctl show ollama -p Environment), every key and value.
   service_environment:
     PATH: /usr/local/bin:/usr/bin:/bin
