@@ -543,7 +543,7 @@ its own. It was cut by explicit Overtoad decision on 2026-09-10.
   the two collide completely, and that handoff's §5 renders both in one table.
 
 > **Update, 2026-09-23.** The three items above, re-derived for §10 of
-> `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_partition-arc-decision-11-release-train-cut-six-gates-await-owner.md`,
+> `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_partition-arc-decision-11-release-train-cut-six-gates-await-owner.md`,
 > which dispositions every §5 row of that file:
 >
 > - **S-1**: the Overtoad ruled on 2026-09-22 to **conform** the stores. juniper-data#422 did so and was

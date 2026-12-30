@@ -1069,7 +1069,7 @@ I validated the round-6 correction pass at 2c9efe85 and it does not hang togethe
 - **Transcript purge.** §6's transcript row tells the Overtoad to purge with no limit. The limit in the STOP reads as already met, although this round's reports are not archived yet.
 - **"Anything that only reads".** The release covers P0 step 0(c), which calls itself read-only. That step runs `duplicati-cli` with the passphrase in its environment. P0.5a item 1 must come before step 0(c), and the release sets no order between them.
 
-**Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
+**Documents.** D = `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`, R = `notes/JUNIPER_2026-09-24_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-4-RECORD.md`, YAM = `notes/JUNIPER_2026-08-25_JUNIPER-ECOSYSTEM_DUPLICATI-YAMAGUCHI-BACKUP-CERTIFICATION.md`, H = `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`, U = `util/systemd/duplicati.service`. All were read at 2c9efe85 and line numbers are at 2c9efe85. **Changed**: nothing in the repository.
 
 ## 1. Round-6 dispositions that are false (in part)
 

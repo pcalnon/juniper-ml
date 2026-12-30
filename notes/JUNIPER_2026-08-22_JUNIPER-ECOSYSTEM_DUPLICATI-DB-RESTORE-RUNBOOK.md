@@ -342,7 +342,7 @@ irreplaceable categories: model snapshots and database backups.
 
 ## 9. Related
 
-- `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
+- `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-21_backup-systematization-design-arc.md`
   — the arc this belongs to (juniper-ml#1216, #1241).
 - `util/juniper-backup.bash` — the external-media leg (juniper-ml#1221, #1223).
 - `notes/JUNIPER_2026-08-20_JUNIPER-ECOSYSTEM_SNAPSHOT-STORAGE-CONVENTION-DESIGN.md` §2 — the C-1…C-6

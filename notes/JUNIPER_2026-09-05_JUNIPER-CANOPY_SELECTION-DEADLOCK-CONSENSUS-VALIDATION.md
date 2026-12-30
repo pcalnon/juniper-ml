@@ -10,7 +10,7 @@
 - **Agent reports**: `reports/2026-09-05_canopy-deadlock-consensus/{laneA1,laneA2,laneA3,laneB1,laneB2}.md`
 - **Acceptance evidence**: `reports/2026-09-05_canopy-deadlock-consensus/browser_acceptance.md` (PR A)
   and `…/browser_acceptance_prb.md` (PR B)
-- **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
+- **Handoff**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-selection-deadlock-fixed-generator-gap-open.md`
   — the outstanding-work inventory, itself consensus-validated. **Its remaining item 1 (N5: Start is
   not gated on backend agreement, so a "Recurrence" run executes on cascor) is a live defect this
   arc surfaced and did not close**; §7's shipped table below records the label fix (#592), not a
@@ -226,7 +226,7 @@ Remaining, in order:
    in-process, surfaces `pending_dataset` on status for the banner, and fits the staged config at
    the next start, which takes precedence over the one-shot body (that body carries only the
    registry's defaults and knows nothing of what the operator applied). Recorded in
-   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
+   `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
 3. **§12 generator program** — decoupled, blocking nothing, and startable now. **Y5 auth first**;
    then the rank-2 seeds, which are already in cascor's `Literal` and reachable with no part of
    PR B or C. **X8 must be settled before any seed sources `task_type` upstream.**

@@ -46,7 +46,7 @@ read it" never looks like "it was empty".
 > **The method error was this document's.** §1 searched for the tail's *phrase* ("read-only
 > settings"), correctly found nothing in `notes/`, and concluded "OPEN, undefined". The search was
 > right; the inference was not. T2's definition lived in
-> `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
+> `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-18_cli-experimentation-unowned-tasks.md` §2,
 > which that phrase never matches. **When a tail entry cannot be found, trace it to the handoff
 > that first defined it before calling it undefined.**
 

@@ -238,7 +238,7 @@ paths:
     header_status: "ROADMAP — phases, steps, dependencies, concurrency and guardrails for cascor#573"
                                           # the doc's Status line verbatim (this one is list-form `- **Status**:`)
     superseded_by: null
-    handoff: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_logging-arc-phase-1-complete-gate-opens-p2-and-p04-is-the-real-next-step.md
+    handoff: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-22_logging-arc-phase-1-complete-gate-opens-p2-and-p04-is-the-real-next-step.md
     docs_branch: dispatch/docs/DP-CASCOR-001   # the long-lived branch every Maintain append lands on (§6.5)
     priority: 2
     decisions_open: []                    # qualified ids: "DP-CASCOR-001/D-P6.4"

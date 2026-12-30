@@ -3,7 +3,7 @@
 **Project**: juniper-ml
 **Date**: 2026-09-17
 **Status**: decisions of record — all ten ruled by the Overtoad in one interactive pass
-**Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
+**Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
 **Companion, not superseded**: `notes/JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md`
 
 ---

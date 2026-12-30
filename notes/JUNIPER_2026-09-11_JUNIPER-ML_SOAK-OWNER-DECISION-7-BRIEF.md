@@ -106,7 +106,7 @@ for which facts those are.
 ## 6. What this brief does not do
 
 It does not rule #7, and it does not touch the seven other Overtoad decisions in §6 of
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`.
 It changes no code, runs no probe, and leaves `reports/soak/pointer_follow_soak.jsonl` and
 `conf/soak_probes.json` unmodified.
 
