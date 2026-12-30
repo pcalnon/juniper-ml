@@ -40,7 +40,7 @@
 # Usage:
 #   python3 util/ad-hoc/e2e_f039_rebuild_instrument.py apply  --checkout <canopy>
 #   #   restart ONLY the canopy leg, open Network Topology ~90 s, then:
-#   python3 util/ad-hoc/e2e_f039_rebuild_instrument.py report --log <canopy log>
+#   python3 util/ad-hoc/e2e_f039_rebuild_instrument.py report --log <canopy log> --checkout <canopy>
 #   python3 util/ad-hoc/e2e_f039_rebuild_instrument.py revert --checkout <canopy>
 #
 # The backup goes in the git dir, never the work tree -- see the sibling
@@ -56,6 +56,14 @@ import subprocess  # noqa: S404 - resolves the git dir so backups stay out of th
 import sys
 
 REL = "src/frontend/components/network_visualizer.py"
+# `report` has no default log. It defaulted to `juniper-canopy/logs/system.log` until canopy moved onto juniper-logging
+# (logging plan, PR 3.1): canopy no longer writes that file, so the default would read a file left by an older run and
+# report "the rebuild never ran" for a process whose records are elsewhere. Absence is a result only in the right file.
+NO_LOG_GIVEN = """report needs --log <canopy log of the instrumented run>. One of:
+  the stack's captured stdout:  <run dir>/logs/juniper-canopy.log
+                                (isolated_stack.bash; its default run dir is juniper-e2e in the juniper-ml primary checkout's tmp directory)
+  canopy's own file:            ${XDG_STATE_HOME:-~/.local/state}/juniper/juniper-canopy/logs/juniper_canopy.<pid>.log
+                                (custom mode; <pid> is the instrumented process, or wherever JUNIPER_CANOPY_LOG_DIR points)"""
 BAK = "f039-rebuildprobe.bak"
 ANCHOR = 'if not topology_data or topology_data.get("input_units", 0) == 0:'
 INDENT = " " * 12
@@ -197,9 +205,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["apply", "revert", "report"])
     ap.add_argument("--checkout")
-    ap.add_argument("--log", default="/home/pcalnon/Development/python/Juniper/juniper-canopy/logs/system.log")
+    ap.add_argument("--log", help="the canopy log of the instrumented run (required for report)")
     args = ap.parse_args()
     if args.action == "report":
+        if not args.log:
+            print(NO_LOG_GIVEN, file=sys.stderr)
+            return 2
         return do_report(args.log, args.checkout)
     if not args.checkout:
         print("--checkout is required for apply/revert", file=sys.stderr)
