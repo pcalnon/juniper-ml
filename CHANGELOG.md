@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Ollama 0.40.26 on yamaguchi** (was 0.40.22): `util/ollama/install_ollama_verified.bash` and
+  `util/ollama/verify_ollama.bash` pin 0.40.26, and `conf/hosts/yamaguchi/ollama.yaml` records it with the release
+  archive's sha256 (`af4d3fd9…`). The 0.40.23 to 0.40.26 release notes change nothing the service sets or the local
+  routes use. `tests/test_ollama_config_stage.py`'s stubs now answer the version `verify_ollama.bash` pins.
+
 - **`[recurrence]` admits juniper-recurrence 0.11.0: the pin is `juniper-recurrence>=0.9.2,<0.12.0`**, from `<0.11.0`
   (release 9 of §3.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). 0.11.0 logs
   through juniper-logging (juniper-recurrence#289): records go to stdout in juniper-logging's line, and an unknown
