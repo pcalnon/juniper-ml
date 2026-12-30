@@ -1,0 +1,52 @@
+[
+ {
+  "id": "L5R-Q1-A-1",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "on a target above the floor (one whose floor for the comparison lies below its SESOI: F_U3 below delta_3 q on volatility targets, T1.2's F below SESOI_u,h on return targets).",
+  "new": "on a target above the floor. A target is above the floor where the listed change is itself detected on it, beyond its margin and with its interval excluding 0 as this item asks, so that SUPPORTED reads no floor, as PR-3.3's SUPPORTED reads none and as L5-6.5's reads none where the plan's E2 row has \"a target above both models' floors (volatility)\"; the floor is read by the refuted branch alone (the plan's E3 row: \"no such change at a floor below the SESOI\"; its Part 1.2: \"where the floor is above it or unmeasured, an unchanged result is NOT MEASURABLE, never REFUTED (each row's refuted branch is read through this rule)\"): a change within its margin counts toward REFUTED only where its floor for the comparison lies below its SESOI, F_U3 below delta_3 q on volatility targets, T1.2's F below SESOI_u,h on return targets; each verdict of E3's presence is reported with the verdict that this file's reading of v0.1 to v0.4 gives beside it, deciding nothing (the Overtoad's ruling L5R-Q1 of <RULINGS-TIME>, after the values lane's run of record was read and v0.4 printed its values: post hoc, PR-0.5; read before it: every value v0.4 prints, among them delta_3 q's sign in each of q's 176 units, and the study's F.1 and F.2 as LD restates them; it replaces this file's own reading of v0.1 to v0.4, which asked a floor below the SESOI of the supported branch too, was neither marked proposed nor ruled, and differed from the plan's row with no departure listed: L5-0.5; review round 1's lanes D and S, D-3 and S-11).",
+  "l5rc": "L5RC-6: the ground in L5-6.5 added; the earlier reading's verdict reported beside, as candidate C reports this candidate's"
+ },
+ {
+  "id": "L5R-Q1-A-2",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "REFUTED when every listed change is within the margin by two one-sided tests at alpha 0.05 on a target above the floor; INCONCLUSIVE otherwise.",
+  "new": "REFUTED when every listed change is within the margin by two one-sided tests at alpha 0.05 at a floor below the SESOI (the comparison's floor and SESOI, as above); INCONCLUSIVE otherwise."
+ },
+ {
+  "id": "L5R-Q1-A-3",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "the volatility target there is not above the floor: F_U3, above 0, is not below delta_3 q (PR-2.1, which bounds no q),",
+  "new": "the volatility target's floor there is not below its SESOI: F_U3, above 0, is not below delta_3 q (PR-2.1, which bounds no q),"
+ },
+ {
+  "id": "L5R-Q1-A-4",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "So a listed change whose floor is set against such a delta_3 q neither makes E3's presence SUPPORTED nor is a change within the margin on a target above the floor, as at any target whose floor is not below its SESOI; REFUTED asks that of every listed change,",
+  "new": "So a listed change whose floor is set against such a delta_3 q is not a change within the margin at a floor below the SESOI, as at any target whose floor is not below its SESOI, though it supports E3's presence where it is itself beyond its margin with its interval excluding 0 (ruling L5R-Q1); REFUTED asks a floor below the SESOI of every listed change,"
+ },
+ {
+  "id": "L5R-Q1-A-5",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "it is SUPPORTED there through a listed change on a target above the floor, or INCONCLUSIVE.",
+  "new": "it is SUPPORTED there through a listed change beyond its margin, at that unit or elsewhere, or INCONCLUSIVE."
+ },
+ {
+  "id": "L5R-Q1-A-6",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "there the volatility target is not above the floor, and L5-9.3 (a) states what follows",
+  "new": "there the floor is not below the SESOI, and L5-9.3 (a) states what follows"
+ },
+ {
+  "id": "L5R-Q1-A-7",
+  "finding": "D-3, S-11",
+  "class": "QUESTION L5R-Q1, candidate A",
+  "old": "E3's presence reads such a unit too, through its target above the floor (F_U3 below delta_3 q), and L5-9.3 (a) states how",
+  "new": "E3's presence reads such a unit too, through the floor its refuted branch reads (F_U3 below delta_3 q), and L5-9.3 (a) states how"
+ }
+]

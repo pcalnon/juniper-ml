@@ -1,0 +1,85 @@
+DIALOG FORMS, CHECKED -- review round 1 on line L5's pre-registration draft v0.4
+Lane L5RC, session 15, 2026-12-29 (UTC). For each question: the header (at most 12 characters), the question and the
+option labels the Overtoad sees, recommended first, in candidate order (option 1 = candidate A). Full texts and
+evidence: QUESTIONS_L5R_checked.txt beside this file (the candidate files it names are the record). No value of
+record is shown. All three are asked before the push.
+
+=====================================================================================================================
+L5R-Q1
+=====================================================================================================================
+Header: E3's floor
+(10 characters)
+
+Question: Cause E3 (the inputs or the alignment hide the signal) is judged "present" when a change of inputs or of
+alignment clearly moves the result "on a target above the floor". Should that phrase make SUPPORTED depend on the
+detection floor lying below the smallest effect of interest, or should the floor only limit when E3 can be REFUTED?
+Context: the plan puts the floor condition in the refuted branch and expects "present on volatility". The draft has
+asked it of the supported branch too since its first version, before any value, unmarked and never ruled; two review
+lanes found it. For the neighboring cause E2 the draft already reads the same phrase as a limit on REFUTED only.
+Under the draft's reading the floor test is expected to fail on volatility at most places, so the verdict would read
+INCONCLUSIVE whatever the changes measure.
+(Post hoc for option 1: it is chosen after the volatility margins were printed, and it can only move the verdict
+toward SUPPORTED. Options 2 and 3 change no rule.)
+
+Options:
+1. Floor gates REFUTED only (Recommended)
+   Read the plan's row branch by branch: a clear change beyond its margin supports E3 on any target, and the floor
+   only limits when E3 can be refuted. Text only. Labeled post hoc; the verdict under the draft's earlier reading is
+   printed beside each verdict, deciding nothing.
+2. Keep the draft's reading
+   SUPPORTED also needs the floor below the smallest effect of interest. No rule changes. The draft then says that
+   E3 on volatility is expected to come out INCONCLUSIVE.
+3. Keep it, report both
+   The draft's reading decides. Beside every E3 presence verdict the plan's branch-by-branch verdict is printed,
+   labeled post hoc, deciding nothing.
+
+=====================================================================================================================
+L5R-Q2
+=====================================================================================================================
+Header: Fixed signal
+(12 characters)
+
+Question: The detection floor of T1.2 comes from 200 repetitions per signal level that differ only by a random
+direction of the injected signal. For five of E5's thirteen standard predictors, and for the O3 arm, no direction
+is drawn, so the 200 repetitions are one identical run (or two). How should their floor be read?
+Context: the fitted curve and its interval, written for a rate over draws, cannot be computed for such cells. Nothing
+has been run yet, so no result is touched. The plan already treats the same case at signal level zero as one run.
+(Not post hoc for any result. Asked after Part 2's values were printed; no option reads them differently.)
+
+Options:
+1. One run, step floor (Recommended)
+   Run each level once per distinct signal. The floor is the lowest level from which every level detects, with no
+   interval, and every verdict reading it says so. Less computing than budgeted; no departure from the plan.
+2. Treat as unmeasured
+   Report the runs as a description and call these floors unmeasured. E5's share can then never be SUPPORTED, since
+   support needs every predictor's floor.
+3. Resample the noise
+   Give these cells varying repetitions by injecting the signal into resampled return paths. The usual curve and
+   interval apply. A new departure from the plan, new code and the full computing cost.
+
+=====================================================================================================================
+L5R-Q3
+=====================================================================================================================
+Header: U5 vol floor
+(12 characters)
+
+Question: Use case U5 asks whether the evaluation can see an effect of the size that matters. On volatility that is
+the 2% margin against the stronger baseline, and the evaluation's floor is what its test detects at 80% power. The
+rules define that floor for a cause's share, not for U5. For U5, which comparison's noise sets the floor, and at which
+multiple-testing level?
+Context: the Phase-1 file sends U5 to the volatility use case's own test, and defines the floor's formula with the
+number of shares in a family; where U5 is read (every horizon, every dataset) there is no share. A triage lane wrote
+option 1 as a settlement and named it a judgment; the check lane found two readings of the quoted rules. A stricter
+level gives a larger floor, so more horizons read NOT MEASURABLE for U5. No verdict about a cause moves.
+(No floor exists yet: none of L5's models has run. The margins it is compared with are already printed, so each
+option's text is labeled post hoc.)
+
+Options:
+1. Horizon family (Recommended)
+   The floor is that of each configuration's difference from the stronger baseline, at the level of the family of
+   horizons and look-backs its volatility test is judged in (sixteen members). It is the test U5 asks about.
+2. Share family
+   As option 1, at the level set by the number of shares, which is the count the Phase-1 file's formula names.
+3. Harder baseline
+   The larger of the floors against each of the two baselines, since the volatility test must hold against both, at
+   option 1's level. Never easier than option 1.

@@ -1,0 +1,8 @@
+L5R-Q1, L5R-Q2 and L5R-Q3 (review round 1 on draft v0.4; dialog 1 of the L5R series), session 15, Amp thread T-01a2bf82-c22a-700c-b86d-4727518776fc.
+Questions as asked: tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (sha256 989bf3fdc603c8f1e128b70abc828590d9285a53f9a756199aafc73e56a3dd2c); forms shown: tmp/reeval-l5-prereg-r1/triage-check/DIALOG_FORMS_L5R_checked.txt (sha256 92edb777626cb9328e35eddb89eaa36d367b5187834fb4004174e5e80cdeeb03), each with three options in candidate order A, B, C (option 1 = candidate A, recommended).
+Asked as one thread message (not the dialog tool) at 2026-12-29, listing each form's question, context, post hoc note and three options as in DIALOG_FORMS_L5R_checked.txt.
+Answer, verbatim (thread message sent 2026-12-30T20:43:21Z): "Option 1 on all three: L5R-Q1, L5R-Q2 and L5R-Q3."
+Candidates: L5R-Q1 A (Floor gates REFUTED only), L5R-Q2 A (One run, step floor), L5R-Q3 A (Horizon family); each the recommended one.
+Post hoc status, as the forms stated it: L5R-Q1 A is post hoc (chosen after the volatility margins were printed; it can only move E3's presence toward SUPPORTED); L5R-Q2 A is not post hoc for any result (no T1.2 result exists); L5R-Q3 A's text is labeled post hoc (the margins the floor is compared with are printed; no floor exists).
+Recording time (orchestrator, date -u): 2026-12-30T20:50:01Z
+Record of the ruled texts: tmp/reeval-l5-prereg-r1/triage-check/candidate_fixes_L5R-Q1_A_{draft,values_spec}.json, candidate_fixes_L5R-Q2_A_{draft,values_spec}.json and candidate_fixes_L5R-Q3_A_{draft,values_spec}.json; their <RULINGS-TIME> takes the recording time above.

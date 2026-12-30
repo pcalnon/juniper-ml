@@ -1,0 +1,273 @@
+QUESTIONS FOR THE OVERTOAD, CHECKED -- review round 1 on line L5's pre-registration draft v0.4
+Lane L5RC (the check of triage lanes L5RT1 and L5RT2), session 15, 2026-12-29 (UTC). Plain text.
+The dialog forms: DIALOG_FORMS_L5R_checked.txt beside this file. Nothing here has been asked yet.
+
+No number of line L5's results is written here: only counts of units, names, signs relative to 0 and exit codes.
+
+THREE QUESTIONS STAND, in one sequence. All three should be ruled before the push, because the file binds from it.
+  L5R-Q1  E3's presence: whether "a target above the floor" gates SUPPORTED     (lane L5RT1's RT1-Q1; findings S-11, D-3)
+  L5R-Q2  T1.2 cells whose signal holds no random draw: their floor and m_u     (lane L5RT1's RT1-Q2; finding D-1)
+  L5R-Q3  U5's floor on a volatility target: which contrast and which family    (NEW: lane L5RT1 settled it, finding
+          size give F_U3                                                         S-10; this lane finds part of it a choice)
+ONE DRAFTED QUESTION IS NOT RAISED: lane L5RT2's fallback RT2-Q1 (finding T-2, the amended sentence of L5-10.5). The
+archives settle it; see the end of this file. The other 62 findings need no ruling (COVERAGE.txt, findings.txt).
+
+The files the texts belong to: this lane's merged results, merged_draft_r1.md (the frozen v0.4 with
+merged_fixes_r1_draft.json, 53 entries) and merged_values_spec_r1.txt (with merged_fixes_r1_values_spec.json, 6).
+Each candidate is candidate_fixes_L5R-Q<n>_<A|B|C>_draft.json, applied with
+util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict on merged_draft_r1.md. No candidate changes VALUES_SPEC: each
+candidate_fixes_L5R-Q<n>_<A|B|C>_values_spec.json is an empty list, kept so that the set is complete. Proved
+(proved/candidates.out, proved/ruled_absolute_candidates.out, proved/combinations.out): every candidate applies with
+exit 0 and no NOT-FOUND, MULTIPLE or OVERLAP; tmp/reeval/l5/v0_4_edit/check_values.py gives RESULT PASS on each
+result; the absolute check of the ruled texts loses none on any; four combinations of one candidate per question
+apply together. The texts carry <RULINGS-TIME>, the recording time of the ruling.
+
+What binds: the Phase-1 file v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+837bb5de...); the plan v0.11 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) where
+v1.5 does not depart from it; the rulings archived under reports/2026-12-03_lmu-skill-reevaluation/validation/; the
+draft's L5-0.4 and L5-0.5. "Post hoc" below: the values of record were printed on 2026-12-27; no model run of line L5
+exists. PR-0.5, L5-0.4 and L5-12.3 ask that a rule changed after a result it governs was read be labeled post hoc
+wherever that result is used, logged with its time, its reason and what was read, and listed in L5-12.3 (l).
+
+=====================================================================================================================
+L5R-Q1. E3's presence: does "a target above the floor" gate SUPPORTED, or the refuted branch alone?
+=====================================================================================================================
+Must precede the push: YES. The reading decides which states the verdict can take, and the file binds from the push.
+
+The point (two blind lanes, S-11 and D-3): the draft reads the plan's phrase "a target above the floor" as "a floor
+below the SESOI" and asks it of SUPPORTED as well as of REFUTED. That reading is the draft's own.
+
+Premises, verbatim (each re-read by this lane in its source).
+P1. The draft, L5-9.3 (a) (frozen line 293): SUPPORTED when a listed change moves an A.6 outcome or the statistic
+    beyond its margin, "its one-sided 95% interval excluding 0 in the direction of the change, on a target above the
+    floor (one whose floor for the comparison lies below its SESOI: F_U3 below delta_3 q on volatility targets, T1.2's
+    F below SESOI_u,h on return targets)." And: "REFUTED when every listed change is within the margin by two
+    one-sided tests at alpha 0.05 on a target above the floor; INCONCLUSIVE otherwise."
+P2. The plan's E3 row (plan line 61), supported / refuted: "on the study's data, a representation or information-set
+    change moves an A.6 outcome or cv_r2 beyond its margin on a target above the floor (the study's F.1 and F.2 on
+    volatility, as LD's recomputations restate them where a defective column entered them; T3.2's alignment contrast
+    unless L0 grades O3 a DEFECT, Part 11; T3.4's arms (iii) and (iv)) / no such change at a floor below the SESOI."
+    Its default column begins: "present on volatility".
+P3. The plan's Part 1.2 (plan line 53): "where the floor is above it or unmeasured, an unchanged result is NOT
+    MEASURABLE, never REFUTED (each row's refuted branch is read through this rule)."
+P4. The Phase-1 file, PR-3.8 (v1.5 lines 628 to 632): "Rules of the plan's Parts 1.2 and 10 ratified as written" ...
+    "E2's and E7's presence and share rows, E3's presence row" ... "each row's stated default is the prior its verdict
+    is read against". The Phase-1 file does not hold the words "above the floor".
+P5. The Phase-1 file, PR-3.3 (v1.5 line 596): SUPPORTED for a share reads the bound and the point estimate against
+    m_u and no floor; the floor enters REFUTED, INCONCLUSIVE and NOT MEASURABLE.
+P6. The draft, L5-0.5 (frozen line 44): "This file departs from the plan only where L5-0.6 lists the departure; any
+    other difference is an error, under which the plan governs until this file is corrected." L5-0.6 lists no
+    departure for E3's row.
+P7. History: the parenthesis of P1 is in v0.1 unchanged, written before any value. It carries no "(proposed)", and no
+    archived question holds it: ruling L5D-Q13's text is the margin sentence alone.
+P8. What rests on it: lane L5F10C's settlement of NPV4Q19-1, printed in L5-9.3 (a), L5-2.4 (b) and after ruling
+    L5V-Q19's text in L5-6.5, is a derivation from P1 and holds under it. Ruling L5V-Q19's own text does not name E3.
+P9. Lane S forecasts that F_U3 will not lie below delta_3 q on volatility at most units (the draft's L5-1.5 (c): "At
+    the study's sizes U3's threshold works as a superiority test"). A forecast: no F_U3 exists before L5's runs.
+P10. (added by this lane) The plan's E2 row (plan line 60) uses the same phrase with its instance: "the same on the
+    study's datasets for a target above both models' floors (volatility) / equivalence there". The draft's rule for
+    that row, L5-6.5, reads no floor in SUPPORTED ("SUPPORTED when the paired change's one-sided 95% lower bound
+    exceeds 0 and its point estimate is at least the margin and the seeds' spread") and reads the floors in REFUTED
+    and INCONCLUSIVE alone, and ruling L5V-Q19 was made on that text. So the draft reads one phrase of the plan two
+    ways in two neighboring rows.
+
+Why the documents do not settle it: the plan's phrase has no definition. P2's default, P3, P5 and P10 point to the
+floor as a condition of the refuted branch; but the draft's reading has stood since v0.1 through every check and 61
+rulings, a checked settlement of 2026-12-29 rests on it (P8), and replacing it now changes how a verdict reads values
+already printed. Whether P1's parenthesis is an error under L5-0.5 or a fair reading is a choice.
+
+Candidates.
+A (recommended). The floor is read by the refuted branch alone. SUPPORTED when a listed change is beyond its margin
+   with its interval excluding 0, on any target; a change within its margin counts toward REFUTED only where its
+   floor lies below its SESOI. Each verdict is reported with the verdict under the draft's earlier reading beside it,
+   deciding nothing (added by this lane, as candidate C reports A's). candidate_fixes_L5R-Q1_A_draft.json, 7 entries:
+   the parenthesis; REFUTED's wording; five sentences of lane L5F10C's settlement in L5-9.3 (a), L5-2.4 (b) and L5-6.5
+   that say "not above the floor". None of the seven lies inside a ruled text (proved).
+B. Keep the draft's reading on both branches, say that it is this file's, and state its expected outcome as a limit.
+   candidate_fixes_L5R-Q1_B_draft.json, 1 entry.
+C. The draft's reading decides (as B), and each verdict of E3's presence is reported with the verdict under A's
+   reading beside it, labeled post hoc and deciding nothing. candidate_fixes_L5R-Q1_C_draft.json, 1 entry.
+No fourth candidate: "the phrase names volatility as such" gives A's verdicts on the listed changes, which the plan's
+row fixes target by target, so it is A.
+
+Recommendation: A. Grounds: P6 makes the plan govern an unlisted difference; P3 says in the plan's own words which
+branch the floor rule reads; P10 shows the draft already reads the same phrase that way in E2's row, on a text the
+Overtoad ruled on; P2 and P4 make "present on volatility" the prior the verdict is read against. Against A: it is
+post hoc and can only move the verdict toward SUPPORTED, the direction of the prior.
+
+Consequences by verdict (no value).
+- E3's presence on a volatility target. A: SUPPORTED where a listed change is detected beyond its margin, at every
+  unit, the 12 units whose delta_3 q is below 0 included; REFUTED still needs every listed change within its margin
+  at a floor below its SESOI; INCONCLUSIVE otherwise. B and C: SUPPORTED needs F_U3 below delta_3 q as well, which
+  cannot hold at the 12 units and is forecast to fail at most others, so INCONCLUSIVE is expected whatever the listed
+  changes measure. Direction of A against B: INCONCLUSIVE toward SUPPORTED, never the reverse.
+- E3's presence on a return target (T3.4's arms). A: an arm beyond its margin supports with no floor read. B, C: it
+  needs T1.2's F below SESOI_u,h, which the plan expects not to hold on returns.
+- E3's share, every U3 share, E2's share, U3's threshold, U5's measurability: unchanged under all three.
+Cost. A: text only (7 entries); no code (none exists for L5's runs); no rerun (nothing has run); no Phase-1 version
+(PR-3.8 ratifies the row as written and the Phase-1 file does not hold the phrase: the reading is this file's).
+B and C: text only (1 entry each).
+Post hoc status. A changes how a verdict reads printed values (delta_3 q, whose sign is known unit by unit; the
+study's F.1 and F.2 were known before the plan was written): labeled post hoc in the rule's text (the candidate
+carries it), in the deviation log, wherever a verdict of E3's presence is used, and in L5-12.3 (l)'s list. B changes
+nothing and is not post hoc; its text says it was asked after the values were printed. C is B, with A's reading
+labeled.
+
+=====================================================================================================================
+L5R-Q2. T1.2 cells whose injected signal holds no random draw: what their floor and m_u are
+=====================================================================================================================
+Must precede the push: YES. The rule is needed before the first T1.2 run of such a cell; fixed after the push it
+would be a new version of this file and a logged change, not a pre-registered rule.
+
+The point (lane D's D-1, widened by lane V's V-2 and lane L5RT1's check): T1.2 measures a floor from 200 repetitions
+per level, which differ only through the random direction of the injected signal. In some cells no direction is
+drawn, so the 200 repetitions are one run (or two), and the rules for the floor and the margin have no stated reading.
+
+Premises, verbatim (each re-read by this lane).
+P1. The draft, L5-4.5 (frozen line 198): "With real returns every R2 = 0 repetition is the same run (the plan), so the
+    level-0 value is that one run, and the size comes from the null arm".
+P2. The draft, L5-7.7 (frozen line 265; marked proposed): T3.1's (i) "draws no sign for its direction: in every arm
+    and repetition its in-span signal is that column, standardized, with the sign its forecast takes"; the same for
+    T3.3's two statistics; T3.1's (ii) and (iii) read one feature column each, so their direction is a sign.
+P3. The record (values.json's p_h entries, lane L5RT1's out/values_checks_part2.out): the units of T3.1 (i) and of
+    T3.3's two statistics carry no draw key; those of T3.1 (ii) and (iii) one column; block E's 96 units (the O3 arm)
+    record one draw.
+P4. The draft, L5-4.8 (frozen line 210): "a probit of the detection rate on sqrt(R2) ..., fitted by maximum likelihood
+    over the levels with R2 > 0 and the null arm's rate at 0, gives the R2 at 50% and at 80% power"; its interval
+    resamples "the repetitions within each level". With rates of 0 or 1 at every level a probit has no
+    maximum-likelihood fit, and identical repetitions give an interval of no width.
+P5. The draft, L5-4.10 (frozen line 216): m_u "is the mean of theta+ over the 200 repetitions at SESOI_u,h minus
+    theta+ of the level-0 run ..., with its Monte Carlo 95% interval from the 200 repetitions (PR-3.2)".
+P6. The Phase-1 file, PR-3.2 (v1.5 lines 590 to 592): "Where T1.2 did not run a cell's configuration ..., m_u and F
+    are unmeasured there: PR-3.3 uses SESOI_u,h in place of m_u, and the share can be only SUPPORTED or NOT
+    MEASURABLE." PR-5.5: "The predictors support E5 when every predictor's floor is below SESOI_u,h and every
+    predictor's one-sided 95% upper bound of theta+ lies below its m_u".
+P7. This lane's check that no document gives the case: L5-1.8's fallback is for a route that fails its calibration;
+    PR-3.6's censored floor is for a floor above the top level; PR-3.2's two special cases are an interval reaching 0
+    and a configuration T1.2 did not run. A cell that runs and whose curve cannot be fitted is none of them.
+
+Why the documents do not settle it: which number is the floor of such a cell, whether it has an interval, and whether
+a verdict may read it are stated nowhere, and the three answers below give different reachable verdicts.
+
+Candidates (each adds one passage at the end of L5-4.10; the fact itself is stated in L5-7.7 by fix R1-D1 of the
+merged fixes under every candidate).
+A (recommended). One run per distinct signal at each level; the floor is the lowest level from which every level
+   detects, read as that level and censored above the top level; no probit and no interval; m_u is the one run's
+   value; duplication compares exactly; every verdict that reads such a floor says it is one path's and one signal's.
+   candidate_fixes_L5R-Q2_A_draft.json, 1 entry.
+B. Such cells give no power curve: their floor and m_u are unmeasured (P6's case), their runs reported as a
+   description. candidate_fixes_L5R-Q2_B_draft.json, 1 entry.
+C. Give these cells a second source of variation: each repetition injects the signal into one of the null arm's
+   resampled return paths, so the usual probit, floor and intervals apply. A departure from the plan, listed in
+   L5-0.6. candidate_fixes_L5R-Q2_C_draft.json, 2 entries (the second, added by this lane, rewords the fact sentence
+   of fix R1-D1, which under C would contradict the rule).
+
+Recommendation: A. Grounds: P1 is the plan's and the draft's own treatment of the same case at level 0 (identical
+repetitions are one run; power is conditional on the realized path); read on identical repetitions, P4's 80% point
+and P5's mean give A's quantities, and only the probit's fit fails; A changes no measurement and departs from no plan
+row; reading the floor as the upper end of its step is the conservative end for every claim that needs a floor below
+the SESOI. Against A: such a floor is a step between two grid levels with no stated uncertainty.
+
+Consequences by verdict (no value).
+- E5's share (thirteen predictors per look-back; five are such cells). A: each floor exists, as a step; all four
+  values stay reachable. B: support by equivalence asks every predictor's floor below SESOI_u,h, so E5's share can
+  never be SUPPORTED; it is REFUTED, INCONCLUSIVE or NOT MEASURABLE. C: the five floors are of another kind than the
+  other eight (resampled noise against the realized path) inside one family.
+- E6's and E7's shares, which read T3.1's (ii) and (iii): A: read on two runs per level; B: unmeasured there; C: as
+  every other cell.
+- U1, U2 and U5 verdicts of those predictors: A: all four values as the step floor gives; B: SUPPORTED or NOT
+  MEASURABLE only.
+- T1.2's O3 arm (block E): a calibration reported beside E3's share, deciding nothing, under every candidate.
+Cost. A: the T1.2 driver's branch for these cells (the driver is not yet written); less CPU than budgeted. B: the
+same branch, fewer runs still. C: code for the injection into resampled paths, the full 200 repetitions, a new
+departure (L5-0.6) and its record. None needs a rerun (nothing has run) or a Phase-1 version.
+Post hoc status. None is post hoc for a T1.2 result: none exists. Each is chosen after Part 2 printed the p_h and the
+SESOIs of these cells, which no candidate reads differently; the candidate texts say so. C alone changes what m_u and
+F measure.
+
+=====================================================================================================================
+L5R-Q3. U5's floor on a volatility target: which contrast and which family size give F_U3
+=====================================================================================================================
+Must precede the push: YES, on the same ground as L5R-Q2. It can wait until just before the first run that reads
+F_U3 only at the cost of a new version of this file and a logged change. (Lane L5RT1 said "before the first run".)
+
+The point (lane S's S-10; lane L5RT1 settled it and named the settlement's one judgment itself; this lane finds two):
+U5's measurability on a volatility target compares F_U3 with delta_3 q per dataset and h. F_U3 is defined for a
+share's Delta and a share family's size. No document names the Delta or the family size where no share is judged.
+
+Premises, verbatim (each read by this lane in its source).
+P1. The Phase-1 file, PR-2.1 (v1.5 lines 417 to 420): "U3's floor F_U3 is the change in theta that Part 3's test
+    detects at 80% power: (z + 0.84) times the joint bootstrap's standard error of Delta, z the one-sided normal
+    quantile at the Bonferroni level alpha / k, k the number of shares in U3's family (PR-3.4; Holm's first-step
+    level, fixed by k before any result and never by the share's rank ...)".
+P2. The Phase-1 file, PR-2.4 (v1.5 lines 530 to 534): F is the 80%-power level "under the decision rule it is read
+    for, never another: ... for a use case's absence claim (PR-1.3) and for Part 3's REFUTED, that use case's own
+    test as PR-1.3 states it (its alpha, its Holm level over the eight horizons, its replication rule, its lag rule;
+    ... for U5, the test of the use case whose SESOI_U5,h it takes; for U3, PR-2.1's F_U3)".
+P3. The Phase-1 file, PR-1.3, U5's row: fit for purpose at h "only where its fitted-model floor is at or below
+    SESOI_U5,h"; "SESOI_U5,h = min(SESOI_U1,h, SESOI_U2,h) on return targets; delta_3 on volatility". U3's row:
+    "non-inferiority to HAR and to GARCH(1,1) ... replicated, Holm".
+P4. The draft, L5-9.10 (frozen line 307): "on volatility targets U5's floor is PR-2.1's F_U3 ..., compared with
+    delta_3 q, which ... is measured wherever T3.2 runs, D at every h included".
+P5. The draft, L5-8.2 (ruling L5D-Q22): "one Holm family per (model, configuration, use case), holding the grid's
+    eight horizons at each tried look-back (sixteen members where both look-backs are tried ...)"; for U3 twelve
+    configurations, "each in its own family"; "U3's non-inferiority to HAR and to GARCH(1,1) must both hold". L5-8.3:
+    the share family holds the factorial's main effects and their interactions, per use case and target kind.
+P6. PR-2.1: q is "the stronger baseline's (HAR's or GARCH(1,1)'s) mean QLIKE less NF_h over the train-mean forecast's".
+    In theta's units U3's threshold against a baseline is the test of the model's theta less that baseline's against
+    -delta_3 times that baseline's q (this lane's algebra from PR-2.1 and PR-3.1; lane L5RT1's agrees).
+P7. Shares are judged at h 1 (PR-3.2: "h = 1 for the study's cells"); U5 is read at every h, and T3.2 holds twelve
+    configurations.
+
+Why the documents do not settle it: P2 sends U5 to U3's test and, for U3, to PR-2.1's F_U3; P1 defines that F_U3 by a
+share's Delta and by the number of shares. Where U5 is read there is no share. Lane L5RT1's text chose the
+configuration's contrast against the stronger baseline and k sixteen (P5's family of horizons), which reads P2's
+"its Holm level over the eight horizons"; P1's own k is the number of shares (L5-8.3's family). Both are readings of
+quoted rules; they give different floors, and U5's NOT MEASURABLE turns on the floor.
+
+Candidates (each replaces one sentence, marked open, that the merged fix R1-S10 leaves in L5-2.4 (b); the settled
+parts of R1-S10, the operands for E3's presence and for E2's share, stand under every candidate).
+A (recommended). Per configuration, dataset and h: Delta is the configuration's theta less the stronger baseline's
+   (the baseline q reads on that unit); z at alpha / k, k the members of the configuration's U3 family of horizons
+   and look-backs (sixteen where both look-backs are tried). Lane L5RT1's text. candidate_fixes_L5R-Q3_A_draft.json.
+B. The same Delta; k is the number of shares in U3's share family (L5-8.3), the k PR-2.1 states.
+   candidate_fixes_L5R-Q3_B_draft.json.
+C. The larger of the two floors, against HAR and against GARCH(1,1), since U3's threshold must hold against both; k
+   as in A. candidate_fixes_L5R-Q3_C_draft.json.
+
+Recommendation: A. Ground: PR-2.4's principle, "under the decision rule it is read for, never another", "since a
+power measured for one test does not license an absence claim made with a less powerful one": what U5 asks on
+volatility is whether U3's threshold can see delta_3, and that threshold is tested at the Holm level of its family of
+horizons (L5-8.2) against the baseline whose q sets the margin (P6). Against A: PR-2.1's literal k is B's.
+
+Consequences by verdict (no value). Only U5's measurability on volatility targets moves, per configuration, dataset
+and h, and only at units whose delta_3 q is above 0 (at the 12 units where it is at or below 0, ruling L5V-Q19's
+text gives NOT MEASURABLE under every candidate). A larger k gives a larger floor, so more NOT MEASURABLE: A against
+B in the direction of whichever family is larger (A's is sixteen); C is never below A. No share, no U3 verdict and
+no E3 or E2 verdict moves.
+Cost. Text only under each (1 entry); no code exists for L5's runs; no rerun; no Phase-1 version, since PR-2.4 and
+PR-2.1 are read as written and the operand they leave unnamed is this file's to name (L5-0.5).
+Post hoc status. No F_U3 exists. The other side of the comparison, delta_3 q, is printed for all 176 units, so each
+candidate's text labels the ruling post hoc (PR-0.5) and says what was read. It is no change of a rule: none existed.
+
+=====================================================================================================================
+NOT RAISED: lane L5RT2's fallback question RT2-Q1 (finding T-2, L5-10.5's amended sentence)
+=====================================================================================================================
+Ruling L5D-Q21's candidate text is "L5-10.5 as printed"; the print held "a cut never removes a cell whose floor or
+margin a verdict reads"; v0.2 replaced that clause, with no ruling, because it is false of block G, the first block
+the same sentence cuts. This lane read the archive: the candidate as worded in the question ("blocks are cut whole
+from the end of L5-4.7's order (G, B, F, E) ...; A, C, D and P are never cut") and the dialog's option ("whole blocks
+are cut in a fixed order (longer horizons first) ...; core blocks are never cut") do not hold the print's clause, and
+three later options he chose state the cut of block G ("would cut the multi-day floor block"; "so the multi-day block
+is still cut"; "the multi-day block included, which the recommended cap reading cuts at budget rates"). The rule (the
+cut order and the blocks never cut) is the same under the print and under the amended sentence; nothing is left to
+choose. The amended sentence stays, marked with its history (fix RT2-T5+T2), and the review record discloses to the
+Overtoad that one clause of the print he chose did not hold for block G.
+
+POINTS NOT ASKED, and why (detail: findings.txt and COVERAGE.txt): the unit where q is above 1 (S-1, F-1, D-2, T-1:
+a description corrected, the rules apply as written); the pilot of T2.1's seed count (S-6: a stated limit, the rule
+is the plan's as ratified); a model better than K1 beyond the margin (D-7: the plan's row as ratified; only a
+Phase-1 version could change it); T2.1's readout grids (D-8: a design parameter from the draft's own grids, marked
+proposed); NPV4-3 (T-10: PR-2.1, PR-3.2 and PR-3.3 as written); the cap's arithmetic (B-13: the question of ruling
+L5P-Q17 as asked settles what the running total counts); which file is ruling L5V-Q18's text (T-8: the question's
+header and the answer's record name the checked file). Each is disclosed in the review record beside the push.
