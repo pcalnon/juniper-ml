@@ -3,7 +3,7 @@
 **Project**: juniper-ml
 **Date**: 2026-09-09
 **Status**: §8.2's three candidates refuted; one tempting grouped contrast shown to be circular
-**Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
+**Scope**: §8 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_soak-arc-outstanding-work.md`
 
 ---
 

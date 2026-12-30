@@ -1639,7 +1639,7 @@ afterwards: tier 2 re-run reports `gate 4 PASS` on the same path.
 
 Every retirement tier is executed, both destinations reconcile, the watchdog is armed, and the
 record of the purged archive is on two spindles. Successor handoff:
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-29_duplicati-reboot-and-root-tail.md`.
 
 ### 8.18 Addendum (2026-08-29) — the key to the backup is excluded from the backup
 
@@ -2589,7 +2589,7 @@ maintained when it is not** — that is the stale-checker class this arc has now
 #### 8.26.4 Still open after this section
 
 Unchanged and enumerated in
-[`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+[`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
 The item that most needs re-stating here, because §8.23's closure obscured it: **criterion 5
 (logout/login + reboot survival) has never been exercised** — `journalctl --list-boots` shows one boot
 ID spanning 2026-08-16 → 2026-09-07. §8.23 refuted a reboot *hazard*; it did not discharge the
@@ -2802,7 +2802,7 @@ its *unaided return* half and its *the schedule actually fires* half, the latter
 
 **Open, agent-actionable**: the seven-repo drift-guard test port; §8.26.3's frozen evidence mirror;
 the §8.11.3 removal PR. All enumerated in
-[`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
+[`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_duplicati-arc-outstanding-work.md).
 
 **Corrections to §8.26 forced by this section**: §8.26.1's row *"sdc4 unmounted — partition **intact**
 … retired from service, not destroyed"* is **false as of 2026-09-07/08**; the partition is gone.

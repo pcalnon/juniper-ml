@@ -6609,7 +6609,7 @@ completes, so a post-run probe reads `None` and proves nothing.
 
 ## Phase 5 — 2026-09-08: the fixture lost and recovered, F-CANOPY-035's mechanism settled by test, and the relay found dead
 
-The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,
+The session that inherited the 2026-09-07 handoff (`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-07_canopy-e2e-arc-f035-cause-found-and-outstanding-work.md`,
 juniper-ml#1812) found none of the legs it described. The host had rebooted at 2026-09-07 23:12 local
 (`uptime -s`); `/tmp` is tmpfs, `util/isolated_stack.bash` runs every leg under `nohup` from
 `/tmp/juniper-e2e`, and cascor's network lives in its process — so the trio, the `:8052` verify leg and the
@@ -7656,7 +7656,7 @@ measurement, and the confidence.
 ## Phase 7 — 2026-09-22: the stack relaunched on `main`, F-CANOPY-053 filed (F-035's class on a third writer), F-CANOPY-048 located at the renderer's cycle breaker, F-CANOPY-052 closed
 
 This phase re-evaluated
-`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
+`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-10_canopy-e2e-f035-fixed-at-the-renderer-and-the-defect-it-was-masking.md`
 against the live ecosystem and worked through its still-owed list. Every leg that phase used is gone. All
 numbers below are from a relaunched trio serving canopy `main` **`9bffaba1`** (v0.8.1; it carries #613,
 #614 and #618 and 30+ later PRs), cascor `05c13d5` (v0.11.0) and juniper-data 0.15.0. Evidence:
