@@ -1,0 +1,89 @@
+---
+#####################################################################################################
+# Project:       Juniper
+# Application:   juniper-ml
+# File Name:     dependabot-snapshot-alerts.yml
+# Author:        Paul Calnon
+# Version:       0.1.0
+#
+# Date Created:  2026-12-29
+# Last Modified: 2026-12-29
+#
+# License:       MIT License
+# Copyright:     Copyright (c) 2024-2026 Paul Calnon
+#
+# Description:
+#    Daily (and on manual dispatch), dismiss the open Dependabot alerts whose manifest is a
+#    timestamped lockfile snapshot: conf/requirements_ci_<stamp>.txt or
+#    conf/conda_environment_ci_<stamp>.yaml. A snapshot records a past CI environment and
+#    nothing installs from it, but the dependency graph reads it as a requirements file. An
+#    alert on one makes Dependabot's security update open a PR that rewrites every snapshot
+#    and lowers the live conf/requirements_ci.txt pin (juniper-ml#3062, #3184).
+#    `exclude-paths` in .github/dependabot.yml stops version updates only
+#    (dependabot/dependabot-core#14408), so dismissing the alerts is what stops the PR
+#    being raised again. Alerts on every other manifest, conf/requirements_ci.txt included,
+#    are left open. Dependabot security updates stay enabled.
+#
+#    The alert can open its PR before the next run of this workflow. That PR cannot merge:
+#    util/lockfile_snapshot_check.py fails the snapshot edits and
+#    util/lockfile_pin_downgrade_check.py fails the lowered pin (ci.yml's Pre-commit job).
+#
+# Security Notes:
+#    - Runs on schedule/dispatch only, never on a pull request or a fork's code.
+#    - The built-in GITHUB_TOKEN can read Dependabot alerts (`vulnerability-alerts: read`)
+#      but can never dismiss one, so the job mints a GitHub App installation token, the App
+#      release-train.yml and lockfile-update.yml already use. The token is scoped to this
+#      repository (`owner` and `repositories` omitted) and to one permission,
+#      `vulnerability-alerts: write`. The App must hold "Dependabot alerts: Read and write";
+#      until it does, the mint step fails and the step after it says what to grant.
+#    - Requires the RELEASE_TRAIN_APP_ID variable and the RELEASE_TRAIN_APP_PRIVATE_KEY secret.
+#
+# References:
+#    - util/dependabot_snapshot_alert_dismiss.py, tests/test_dependabot_snapshot_alert_dismiss.py
+#    - docs/REFERENCE.md § Lockfile Update
+#####################################################################################################
+
+name: Dependabot Snapshot Alerts
+
+on:
+  schedule:
+    # Daily 15:00 UTC, after the 13:00 release train and the 14:00 PR budget alarm.
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+# The built-in token only checks the repository out. The alert calls use the App token.
+permissions:
+  contents: read
+
+concurrency:
+  group: dependabot-snapshot-alerts
+  cancel-in-progress: false
+
+jobs:
+  dismiss:
+    name: Dismiss alerts on lockfile snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Mint GitHub App token (Dependabot alerts write)
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.RELEASE_TRAIN_APP_ID }}
+          private-key: ${{ secrets.RELEASE_TRAIN_APP_PRIVATE_KEY }}
+          permission-vulnerability-alerts: write
+
+      - name: Explain a failed mint
+        if: ${{ failure() && steps.app-token.outcome == 'failure' }}
+        run: |
+          echo "::error::Could not mint an App token with vulnerability-alerts: write. Grant the release-train GitHub App the repository permission 'Dependabot alerts: Read and write' and accept the new permission on its installation, and check that RELEASE_TRAIN_APP_ID and RELEASE_TRAIN_APP_PRIVATE_KEY are set."
+
+      - name: Dismiss open alerts on lockfile snapshots
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: python3 util/dependabot_snapshot_alert_dismiss.py --repo "$GITHUB_REPOSITORY" --apply
