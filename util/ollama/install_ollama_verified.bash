@@ -31,7 +31,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OLLAMA_VERSION="0.40.22"
+OLLAMA_VERSION="0.40.26"
 MODE="install"
 DRY_RUN=0
 ASSET="ollama-linux-amd64.tar.zst"

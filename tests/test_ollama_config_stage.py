@@ -21,6 +21,7 @@ is that repository's tmp/, never a real checkout's. No sudo, systemd, Ollama, GP
 
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -32,6 +33,8 @@ REPO = Path(__file__).resolve().parents[1]
 INSTALL = REPO / "util" / "ollama" / "install_ollama_verified.bash"
 REPO_TMP = REPO / "util" / "juniper_repo_tmp.bash"
 VERIFY = REPO / "util" / "ollama" / "verify_ollama.bash"
+# The stubbed binary and API answer the version verify_ollama.bash pins, so an upgrade moves one pin.
+PINNED = re.search(r'^EXPECTED_VERSION="([^"]+)"$', VERIFY.read_text(encoding="utf-8"), re.M).group(1)
 UNIT = "/etc/systemd/system/ollama.service"
 DROPIN_DIR = "/etc/systemd/system/ollama.service.d"
 DROPIN = f"{DROPIN_DIR}/10-juniper.conf"
@@ -52,12 +55,12 @@ raise SystemExit(0)
 """
 
 CURL_STUB = """#!/bin/bash
-printf '%s\\n' '{"version":"0.40.22"}'
-"""
+printf '%s\\n' '{"version":"PINNED"}'
+""".replace("PINNED", PINNED)
 
 OLLAMA_STUB = """#!/bin/bash
-printf '%s\\n' 'ollama version is 0.40.22'
-"""
+printf '%s\\n' 'ollama version is PINNED'
+""".replace("PINNED", PINNED)
 
 SYSTEMCTL_STUB = """#!/bin/bash
 printf '%s\\n' "$*" >> "$SYSTEMCTL_LOG"
