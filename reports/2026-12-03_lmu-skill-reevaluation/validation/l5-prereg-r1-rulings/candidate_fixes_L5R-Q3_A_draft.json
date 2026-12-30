@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5R-Q3-A-1",
+  "finding": "S-10",
+  "class": "QUESTION L5R-Q3, candidate A",
+  "old": "For U5's measurability on a volatility target (L5-9.10) no document names the Delta or the k of F_U3: PR-2.4 sends U5 to \"the test of the use case whose SESOI_U5,h it takes\", U3's, and for U3 to PR-2.1's F_U3, whose Delta is a share's and whose k is the number of shares in U3's family, while U5 is read per dataset and h, where no share is judged beyond h 1 (PR-3.2) (open: review round 1's question L5R-Q3, lane S's S-10, to be ruled before the push).",
+  "new": "For U5's measurability on a volatility target (L5-9.10), per configuration, dataset and h, Delta is the configuration's theta less the stronger baseline's, the baseline q reads on that unit, in which U3's threshold against that baseline is the test of Delta against -delta_3 q, and z is at alpha / k with k the members of the configuration's U3 family (L5-8.2: sixteen where both look-backs are tried), the Holm level U3's own test is read at (PR-2.4: \"its alpha, its Holm level over the eight horizons\"; PR-2.1: Holm's first-step level, fixed by k before any result) (the Overtoad's ruling L5R-Q3 of <RULINGS-TIME>, after v0.4 printed delta_3 q for every unit, the other side of this comparison, and before any run of L5, so before any F_U3 exists: post hoc, PR-0.5; read before it: every value v0.4 prints; PR-2.4 sends U5 to \"the test of the use case whose SESOI_U5,h it takes\" and PR-2.1 defines F_U3 for a share's Delta, so that no document named this operand; review round 1's lane S, S-10)."
+ }
+]

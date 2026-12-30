@@ -32,16 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
-  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
-  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
-  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
-  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
-  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
-  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
-  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
-  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.167, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.81.
-  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+- **Ollama 0.40.26 on yamaguchi** (was 0.40.22): `util/ollama/install_ollama_verified.bash` and
+  `util/ollama/verify_ollama.bash` pin 0.40.26, and `conf/hosts/yamaguchi/ollama.yaml` records it with the release
+  archive's sha256 (`af4d3fd9…`). The 0.40.23 to 0.40.26 release notes change nothing the service sets or the local
+  routes use. `tests/test_ollama_config_stage.py`'s stubs now answer the version `verify_ollama.bash` pins.
 
 - **`[recurrence]` admits juniper-recurrence 0.11.0: the pin is `juniper-recurrence>=0.9.2,<0.12.0`**, from `<0.11.0`
   (release 9 of §3.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). 0.11.0 logs
@@ -54,6 +48,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no other extra resolves differently from 0.12.1 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`,
   Python 3.14.7, 2026-12-30). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`,
   `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.165.
+
+- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
+  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
+  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
+  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
+  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
+  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
+  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
+  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.167, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.81.
+  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
 
 ### Fixed
 
