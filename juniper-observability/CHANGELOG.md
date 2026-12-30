@@ -8,6 +8,14 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+### Security
+
+- **`probe_dependency` no longer puts the dependency's URL or an exception's text in the status it returns** (security
+  audit finding SEC-F35). The readiness routes that return it answer without authentication. `message` is now
+  `reachable` or `probe failed; see the service log`; a failure logs the name, the URL and the exception at WARNING.
+  `name`, `status` and `latency_ms` are unchanged. A consumer that parses `message` for the URL or the exception's
+  name must read the log instead.
+
 ## [0.5.1] - 2026-12-30
 
 ### Changed
