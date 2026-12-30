@@ -8,6 +8,20 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-30
+
+### Changed
+
+- **The juniper-logging dependency admits 0.2.x** (`juniper-logging>=0.1.1,<0.3.0`, was `<0.2.0`). juniper-logging
+  0.2.0 changes one default: `default_mode()` reads "under systemd" from the process's own stdout and stderr, no longer
+  from an inherited `INVOCATION_ID` or `JOURNAL_STREAM` (§1.2 of
+  `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). So with juniper-logging 0.2.x
+  installed, `configure_logging` defaults to custom mode (its own file and the console) in an IDE terminal, an agent
+  session or under a launcher that redirects output to a file, where 0.1.x gave 12-factor mode. A unit whose output
+  goes to the journal still defaults to 12-factor. A unit that sends both streams elsewhere
+  (`StandardOutput=append:<file>`) now defaults to custom and sets `JUNIPER_<APP>_LOG_MODE=12factor` itself. The floor
+  does not move, so which default applies follows the installed juniper-logging; a mode set by any route outranks both.
+
 ### Fixed
 
 - **The sdist carries every Python file under `tests/`.** setuptools puts `tests/test*.py` in an sdist by default and

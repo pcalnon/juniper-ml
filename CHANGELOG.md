@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`util/close_merged_branches.py` closes local branches whose content is provably on `main`**, in one repository or
+  every active one (`--all-repos`). It reports unless given `--apply`, and tags each branch
+  `archive/branch/<branch>--<sha8>` before deleting it; the tags stay local. Tests:
+  `tests/test_close_merged_branches.py`. Documented in `docs/REFERENCE.md` (0.6.166) § Closing Merged Local Branches,
+  the cheat sheet and `docs/DOCUMENTATION_OVERVIEW.md`; designed in
+  `notes/JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOCAL-BRANCH-CLOSING-DESIGN.md`. It replaces
+  `util/prune_git_branches_without_working_dirs.bash`, now marked do not run.
+
+- **Dependabot alerts on timestamped lockfile snapshots are dismissed daily, and a lowered pin in
+  `conf/requirements_ci.txt` fails the Pre-commit job.** `exclude-paths` in `.github/dependabot.yml` does not apply
+  to security updates (dependabot/dependabot-core#14408). Alerts on old `conf/requirements_ci_<stamp>.txt` snapshots
+  made Dependabot open #3062, which merged on 2026-12-24 and moved the live `pip` pin from 26.3.1 down to 26.2 until
+  the weekly refresh (#3181), and #3184, which was closed. The new `.github/workflows/dependabot-snapshot-alerts.yml`
+  runs `util/dependabot_snapshot_alert_dismiss.py --apply` at 15:00 UTC: it dismisses open alerts whose manifest is
+  a snapshot and leaves every other alert open. It needs the release-train GitHub App to hold "Dependabot alerts:
+  Read and write", because the built-in token can only read alerts. The new `lockfile-pin-downgrade` pre-commit hook
+  runs `util/lockfile_pin_downgrade_check.py`, which compares each pin with the pull request's base in PEP 440 order;
+  an intended downgrade names the package in an `Allow-Pin-Downgrade` commit trailer. Dependabot security updates
+  stay enabled. Tests: `tests/test_dependabot_snapshot_alert_dismiss.py`,
+  `tests/test_lockfile_pin_downgrade_check.py`. `docs/REFERENCE.md` 0.6.164.
+
 ### Changed
 
 - **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
@@ -17,8 +40,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
   sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
   `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
-  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.164, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.80.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.167, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.81.
   `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+
+- **`[recurrence]` admits juniper-recurrence 0.11.0: the pin is `juniper-recurrence>=0.9.2,<0.12.0`**, from `<0.11.0`
+  (release 9 of §3.1 of `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). 0.11.0 logs
+  through juniper-logging (juniper-recurrence#289): records go to stdout in juniper-logging's line, and an unknown
+  level or format stops startup. It also binds `juniper-recurrence serve` to `127.0.0.1` by default, was `0.0.0.0`
+  (juniper-recurrence#288), a breaking change for a host install that other machines reach. Neither touches a launch
+  this repository makes: `util/experiment_stack.bash` and `util/isolated_stack.bash` pass `--host 127.0.0.1` and
+  capture stdout and stderr in one file. The floor stays at 0.9.2, so an environment on 0.9.2 or 0.10.0 keeps
+  resolving. 0.11.0 reached PyPI on 2026-12-30. A new `[recurrence]` or `[all]` install resolves 0.11.0, was 0.10.0, and
+  no other extra resolves differently from 0.12.1 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`,
+  Python 3.14.7, 2026-12-30). `pyproject.toml`, `tests/test_pyproject_extras.py`, the extras tables in `AGENTS.md`,
+  `README.md` and `docs/QUICK_START.md`, and `docs/REFERENCE.md` 0.6.165.
+
+### Fixed
+
+- **`docs/QUICK_START.md`'s sample `pip list` shows what juniper-ml 0.12.1 resolved to on 2026-12-30** (0.3.50). It
+  still listed 0.11.7's resolution: juniper-cascor 0.14.x, juniper-service-core 0.7.x, and no juniper-logging, which
+  the servers now bring in. `[all]==0.12.1` resolves the same 19 juniper packages on Python 3.12, 3.13 and 3.14.
+- **juniper-ml 0.12.0 is verified as published** (PyPI 2026-12-25 20:51Z, publish run 51806015294), with
+  `util/ad-hoc/2026-12-21_verify_juniper_ml_0_11_7_published.py`, run with `--version 0.12.0` and 0.12.0's pins as
+  `--expect`. PyPI's wheel and sdist carry TestPyPI's sha256, the sdist's 297 source files are blob-identical to tag
+  `v0.12.0` (`7f4a331f`), and `[servers]`, `[recurrence]` and `[all]` resolve inside the new pins on Python 3.12, 3.13
+  and 3.14. The control, `--version 0.11.7` with the same pins, fails only the pin checks.
 
 ## [0.12.1] - 2026-12-30
 

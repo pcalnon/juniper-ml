@@ -4,7 +4,7 @@
 **Author**: Paul Calnon (investigation executed by Claude Code session "backup sys work")
 **Date**: 2026-08-24
 **Status**: Mechanism pinned AND REPRODUCED IN VIVO (§7) — investigation complete; fix decision open (§9)
-**Prior context**: [`JUNIPER_2026-08-23_JUNIPER-ECOSYSTEM_DUPLICATI-FRESH-BACKUP-SET-PLAN.md`](JUNIPER_2026-08-23_JUNIPER-ECOSYSTEM_DUPLICATI-FRESH-BACKUP-SET-PLAN.md) · handoff `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-24_duplicati-gpg-failure-and-scheduled-lane.md`
+**Prior context**: [`JUNIPER_2026-08-23_JUNIPER-ECOSYSTEM_DUPLICATI-FRESH-BACKUP-SET-PLAN.md`](JUNIPER_2026-08-23_JUNIPER-ECOSYSTEM_DUPLICATI-FRESH-BACKUP-SET-PLAN.md) · handoff `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08/HANDOFF_2026-08-24_duplicati-gpg-failure-and-scheduled-lane.md`
 
 ---
 

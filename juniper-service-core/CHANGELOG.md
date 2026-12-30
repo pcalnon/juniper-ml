@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-30
+
 ### Changed
 
 - **`start_service` writes a subprocess's output under the context's log directory by default, no longer under
@@ -15,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `juniper-service-core`: `$XDG_STATE_HOME/juniper/juniper-service-core/logs` (`~/.local/state/...` when the variable
   is unset), or `~/Library/Logs/Juniper/juniper-service-core` on macOS. A host that started services from a checkout
   no longer gets a `logs/` directory there. `JUNIPER_SERVICE_LOG_DIR` still wins when set.
+- **The juniper-logging dependency admits 0.2.x** (`juniper-logging>=0.1.1,<0.3.0`, was `<0.2.0`). The package uses
+  juniper-logging's `AUDIT` level and its default log directory, and neither changes in 0.2.0, whose one change is
+  `default_mode()`'s reading of "under systemd" (§1.2 of
+  `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). The wider cap lets a service install
+  juniper-service-core beside juniper-logging 0.2.x.
 
 ### Fixed
 

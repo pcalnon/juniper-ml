@@ -885,6 +885,17 @@ jobs:
           # judge a commit rather than the working tree; .github/dependabot.yml must exclude every pip
           # snapshot while keeping conf/requirements_ci.txt in scope.
           python3 -m unittest -v tests/test_lockfile_snapshot_check.py
+          # tests/test_lockfile_pin_downgrade_check.py: a pin in conf/requirements_ci.txt may only move up. A
+          # Dependabot security update for /conf lowered pip from 26.3.1 to 26.2 (juniper-ml#3062).
+          # util/lockfile_pin_downgrade_check.py must fail a lowered pin in PEP 440 order, honor an
+          # Allow-Pin-Downgrade trailer only for the packages it names, and the lockfile-pin-downgrade hook
+          # must judge the change against PRE_COMMIT_FROM_REF, the pull request's base.
+          python3 -m unittest -v tests/test_lockfile_pin_downgrade_check.py
+          # tests/test_dependabot_snapshot_alert_dismiss.py: util/dependabot_snapshot_alert_dismiss.py dismisses
+          # the Dependabot alerts raised on timestamped lockfile snapshots and no other alert, changes nothing
+          # without --apply, and reports a refused dismissal. dependabot-snapshot-alerts.yml must run it with an
+          # App token holding vulnerability-alerts: write, and never on a pull request.
+          python3 -m unittest -v tests/test_dependabot_snapshot_alert_dismiss.py
           # tests/test_build_observability_venv.py: util/build_observability_venv.py builds the venv util/run_tests.py
           # runs the observability lane in. Its pip specs and sentry-sdk check must be ci-observability.yml's, a
           # linked worktree must build under the primary checkout, and a non-venv directory is never removed.
@@ -1816,6 +1827,10 @@ jobs:
           # and process-group kills, the parallel re-run, -k, --failed, --changed, the child environment, the
           # coverage-path rewrite and the exit codes. docs/REFERENCE.md must document every option. PyYAML only.
           python3 -m unittest -v tests/test_run_tests.py
+          # tests/test_close_merged_branches.py: util/close_merged_branches.py deletes local branches in bulk, so
+          # this pins what counts as landed, the near misses that do not, every reason to keep a landed branch, and
+          # the recovery tag made before each delete. Throwaway repositories, a fake gh. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_close_merged_branches.py
           # tests/test_local_main_sync.py: util/local_main_sync.py and the two hooks it installs (util/git_hooks/),
           # which keep a checkout's local main a mirror of origin/main (the 2026-11-29 divergence, whose two local
           # commits would have undone #2701 and #2705). Replays both halves of it on throwaway repositories, then pins

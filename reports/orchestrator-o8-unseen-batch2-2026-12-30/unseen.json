@@ -1,0 +1,99 @@
+{
+  "models": {
+    "code": {
+      "units": 45,
+      "answered": 45,
+      "missing": 0,
+      "defective": 2,
+      "defective_finding": 1,
+      "defective_named": 1,
+      "defective_unjudged": 0,
+      "sound": 43,
+      "sound_finding": 2,
+      "discarded": 0,
+      "findings_dropped": 0,
+      "seconds": 1.3,
+      "rules": {
+        "say": {
+          "sound": 2,
+          "defective": 0
+        },
+        "place": {
+          "sound": 0,
+          "defective": 1
+        }
+      },
+      "bar": {
+        "units": false,
+        "named": false,
+        "false_alarms": true,
+        "discarded": true,
+        "met": false
+      }
+    }
+  },
+  "gate failed": {
+    "code": {
+      "units": 1,
+      "answered": 1,
+      "missing": 0,
+      "defective": 1,
+      "defective_finding": 1,
+      "defective_named": 1,
+      "defective_unjudged": 0,
+      "sound": 0,
+      "sound_finding": 0,
+      "discarded": 0,
+      "findings_dropped": 0,
+      "seconds": 0.0,
+      "rules": {
+        "place": {
+          "sound": 0,
+          "defective": 1
+        }
+      },
+      "bar": {
+        "units": false,
+        "named": true,
+        "false_alarms": false,
+        "discarded": true,
+        "met": false
+      }
+    }
+  },
+  "gate passed": {
+    "code": {
+      "units": 44,
+      "answered": 44,
+      "missing": 0,
+      "defective": 1,
+      "defective_finding": 0,
+      "defective_named": 0,
+      "defective_unjudged": 0,
+      "sound": 43,
+      "sound_finding": 2,
+      "discarded": 0,
+      "findings_dropped": 0,
+      "seconds": 1.3,
+      "rules": {
+        "say": {
+          "sound": 2,
+          "defective": 0
+        }
+      },
+      "bar": {
+        "units": false,
+        "named": false,
+        "false_alarms": true,
+        "discarded": true,
+        "met": false
+      }
+    }
+  },
+  "unseen": {
+    "units": 45,
+    "unjudged": 0,
+    "excluded": 0,
+    "repeats": 42
+  }
+}

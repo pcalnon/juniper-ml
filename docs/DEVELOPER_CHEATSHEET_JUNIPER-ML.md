@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.80
-**Date**: 2026-12-27
+**Version**: 1.0.81
+**Date**: 2026-12-30
 **Project**: juniper-ml
 
 ---
@@ -348,6 +348,25 @@ python3 util/ad-hoc/2026-09-02_worktree_inuse_probe.py "$OLD_WORKTREE_DIR"
 ```
 
 Full contract: [REFERENCE — Worktree Divergence](REFERENCE.md#worktree-divergence-is-a-memory-cost).
+
+---
+
+## Close Merged Local Branches
+
+Closes local branches whose content is provably on `main`, and leaves a local recovery tag for each. Read the report first; only `--apply` closes anything.
+
+| Task | Command |
+|------|---------|
+| Report on juniper-ml | `python3 util/close_merged_branches.py` |
+| Report on one other repo | `python3 util/close_merged_branches.py --repo canopy` |
+| Report on every active repo | `python3 util/close_merged_branches.py --all-repos` |
+| Tag and close | add `--apply` |
+| Find a closed branch | `git tag -n9 -l 'archive/branch/*<words>*'` |
+| Bring it back | `git branch <branch> archive/branch/<branch>--<sha8>` |
+
+A branch is kept, with the reason printed, while a worktree uses it, its pull request is open, it moved in the last 3 days, or its content is not proven to be on `main`. Remove finished worktrees first, then run this.
+
+**Never `git push --tags`**: it would publish every recovery tag. Do not run `util/prune_git_branches_without_working_dirs.bash`, which this replaces. Full contract: [REFERENCE — Closing Merged Local Branches](REFERENCE.md#closing-merged-local-branches).
 
 ---
 
@@ -1309,6 +1328,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-12-27
-**Version:** 1.0.80
+**Last Updated:** 2026-12-30
+**Version:** 1.0.81
 **Maintainer:** Paul Calnon

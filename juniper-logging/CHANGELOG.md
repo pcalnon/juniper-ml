@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+A security patch to the text format of 12-factor mode. The API is unchanged.
+
+### Security
+
+- **A one-line record stays one line whatever line break its message carries** (security audit finding SEC-F35).
+  `TextFormatter(one_line=True)`, the text format of 12-factor mode, escaped a line feed and wrote every other line
+  break raw: a carriage return, U+2028 and U+2029, a vertical tab, a form feed, U+001C to U+001E and U+0085. A
+  terminal or a log viewer that breaks a line at one of them showed a second record, and a service that logs a
+  request string with `%s` let its caller choose that record's text. All ten are now escaped (`\r`, `\u2028`, ...),
+  the set `str.splitlines` ends a line at. Custom mode is unchanged: it writes a message as it is, so a multi-line
+  message and a traceback keep their lines (LR-03). JSON already escaped all of them.
+
+## [0.2.0] - 2026-12-30
+
 ### Changed
 
 - **`default_mode()` reads "under systemd" from the process's own stdout and stderr, no longer from `INVOCATION_ID` or
