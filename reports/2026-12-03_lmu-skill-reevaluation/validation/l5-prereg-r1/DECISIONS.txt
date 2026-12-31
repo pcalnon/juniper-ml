@@ -1,0 +1,58 @@
+Line L5 pre-registration, review round 1 on draft v0.4 -- orchestrator decisions for the v0.5 editor (2026-12-29 and 2026-12-30, UTC)
+
+Lanes: S (statistics) 14 findings; D (design and inference) 12; F (fidelity) 10; V (the values as printed) 5; T (traceability
+and the rulings) 11; B (budget, hazards, the push) 14: 66 in all, 0 BLOCKER, 18 MAJOR, 33 MINOR, 15 NIT. Every lane's verdict:
+yes-with-fixes. Written up by lane L5REC1 from the two triages (triage-1_DISPOSITIONS.txt, triage-2_DISPOSITIONS.txt), lane L5RC's
+check of them (triage_check_findings.txt, COVERAGE.txt) and the orchestrator's rules for session 16. No value of the study's
+results is in this file. The record: ../l5_prereg_round1_record.md. Fix ids are those of the merged fix files.
+
+D1. Every finding is accepted; none is rejected. The dispositions of the two triages, as lane L5RC corrected them, are the
+    decisions: CORRECTION 30, SETTLED 8 (S-10 among them, in part), RULED-TEXT 10, LIMIT 12, QUESTION 2, DUPLICATE 4. One was
+    overturned, in part: S-10. The merged fix files are applied as lane L5RC left them, on the frozen v0.4 pair.
+
+D2. S-1, F-1, D-2, T-1 ("no verdict reads" the unit where q is above 1): one correction of a false reason, under S-1. The rules
+    apply there as written and no question is asked: PR-2.1 bounds no q, so nothing is left to choose.
+
+D3. S-11, D-3, D-1, S-10: the points no document settles went to the Overtoad as three questions, and each was ruled option 1,
+    candidate A, recorded 2026-12-30T20:50:01Z:
+      L5R-Q1 (S-11 with D-3): in E3's presence the refuted branch alone reads the floor. Post hoc.
+      L5R-Q2 (D-1): a T1.2 cell with no random draw is run once per distinct signal, with a step floor. Not post hoc.
+      L5R-Q3 (S-10, in part): U5's floor on volatility, against the stronger baseline at its family of horizons. Labeled post hoc.
+    The rest of S-10, the operands for E3's presence and for E2's share, is settled from the documents.
+
+D4. T-2, T-3, T-4, T-5, T-6 (five ruled texts edited after their rulings). A ruled text stays as ruled and an editor's point
+    stands beside it. T-3, T-5 and T-6: restored as printed. T-4: the added clause moved out, the corrected reference kept and
+    marked. T-2: the amended sentence kept and marked, because the print was false of the block it cuts first; not asked
+    again, because the option chosen with that ruling and three later ones state the cut. The record tells the Overtoad.
+
+D5. S-13, S-14, D-5, D-10, V-2 (a ruled text that is true and partial): no word of a ruled text changes. Where a fact or a limit
+    is due it stands beside.
+
+D6. S-4, S-7, S-8 (the draft against the Phase-1 file): the Phase-1 file governs; the draft is corrected to PR-3.1, PR-3.3 and
+    PR-3.6.
+
+D7. S-5, S-9, T-8, T-10, B-5, B-13, B-14: settled from the documents, each with its source in the text, each before any run of
+    line L5. For B-13 the question of ruling L5P-Q17 as asked governs, against the lane's reading: CPU counts as spent.
+
+D8. S-2, S-3, S-6, S-12, D-4, D-6, D-7, D-11, D-12, B-3: a stated limit is enough. No rule changes; where a report beside a
+    verdict is added, it decides nothing.
+
+D9. D-8, D-9, F-2, F-3, F-4, F-5, F-6, F-7, F-8, F-9, F-10, V-1, V-3, V-4, V-5, B-4, B-12: corrections of facts, scopes, dates,
+    quotations and names, as the triages wrote them. V-4 is corrected in a copy of the value map; F-9 takes the forge's figure.
+
+D10. T-7, T-9, T-11, B-1, B-2, B-6, B-7, B-8: what the rules read, what a ruling was asked on and the code that computed the values
+    of record are archived with the push, bytes unchanged; the hazards on record are named; the absolute check of the ruled
+    texts replaces the relative one as the gate.
+
+D11. B-9, B-10, B-11: done at the push and not in v0.5. The push-state edits are one listed pass; no fixing tool runs on the
+    installed files; the secret scan is read on the pull request.
+
+D12. Lane L5RC's findings. L5RC-4: way (i), garch_outputs.json and har_outputs.json stay out of the push and the sentence of fix
+    RT2-B8a+B2 that says so stays; way (ii), installing them, is not taken. L5RC-5: done by juniper-ml#3234, which archives this
+    round's questions, forms, answers and ruled candidate files in ../l5-prereg-r1-rulings/. L5RC-1: question L5R-Q3 (D3). L5RC-2
+    and L5RC-3: the questions were asked as corrected. L5RC-6, L5RC-7 and L5RC-9: the editor's pass. L5RC-8: the record says "the
+    check lane of v0.3 rev2". L5RC-10 and L5RC-11: as the merged fix and the checked push list have them.
+
+D13. Mechanics. The corrected text is v0.5: v0.4, the merged fixes (53 and 6), the three ruled texts (9 entries), then the editor's
+    consequential edits (47 and 7), each step --strict. No printed value and no rule number changes. A second look at v0.5
+    precedes the push, and the pushed version is v1.0. A point the editor finds that no document settles is recorded, not chosen.

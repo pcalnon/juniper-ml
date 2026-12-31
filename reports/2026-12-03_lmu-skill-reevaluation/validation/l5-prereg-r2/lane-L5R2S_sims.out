@@ -1,0 +1,35 @@
+PART 1 (R1-S6): level at the boundary, normal paired differences, e_E2 = 1; 400,000 reps
+  sd 0.25: median n 3; as ruled, lower 0.0497 upper 0.0506; two-stage, lower 0.0497 upper 0.0505
+  sd 0.5: median n 3; as ruled, lower 0.0618 upper 0.0622; two-stage, lower 0.0500 upper 0.0501
+  sd 1.0: median n 12; as ruled, lower 0.0827 upper 0.0829; two-stage, lower 0.0504 upper 0.0501
+  sd 1.5: median n 27; as ruled, lower 0.0757 upper 0.0756; two-stage, lower 0.0495 upper 0.0497
+  sd 2.0: median n 48; as ruled, lower 0.0687 upper 0.0688; two-stage, lower 0.0500 upper 0.0500
+PART 2 (R1-S5): block t (Student t on B - 1) on a centered iid sample; share of samples whose rate at b and at 2b lies in 0.05 +- 0.0207; 400 samples, R 1,000
+  R1 h 63: mean block 2.0 and 4.0 elements: mean rate 0.046, 0.032; pass at b 0.51, at 2b 0.29, both 0.15; at b elements: rate 0.001; no-restart share 0.87
+  U1 h 63: mean block 2.0 and 4.0 elements: mean rate 0.047, 0.030; pass at b 0.41, at 2b 0.21, both 0.09; at b elements: rate 0.001; no-restart share 0.90
+  R1 h 42: mean block 2.0 and 4.0 elements: mean rate 0.047, 0.037; pass at b 0.62, at 2b 0.38, both 0.25; at b elements: rate 0.003; no-restart share 0.72
+  R1 h 21: mean block 2.0 and 4.0 elements: mean rate 0.048, 0.044; pass at b 0.79, at 2b 0.53, both 0.40; at b elements: rate 0.011; no-restart share 0.25
+  R1 h 10: mean block 2.0 and 4.0 elements: mean rate 0.049, 0.046; pass at b 0.87, at 2b 0.71, both 0.62; at b elements: rate 0.030; no-restart share 0.00
+  R1 h 2: mean block 7.5 and 15.0 elements: mean rate 0.047, 0.047; pass at b 0.90, at 2b 0.62, both 0.57; at b elements: rate 0.049; no-restart share 0.00
+PART 3 (R1-S4): the percentile bound at level a below 0 against share(D* >= 0) <= a; 20,000 synthetic D*, B 10,000
+  a 0.003125: disagreements 4 of 4000
+  a 0.006250: disagreements 2 of 4000
+  a 0.050000: disagreements 0 of 4000
+PART 4 (ruling L5R-Q2 with L5-4.9 (a)): one path, one signal; share of cells in which, at one or more levels, the fitted one-column model detects and the shrunk oracle does not
+  signal AR 0.0, U2 (Bartlett 2, 1.65): 0.003 of 400 paths fail the exact comparison at some level; 0.000 have a non-monotone step
+  signal AR 0.0, A.6 (t > 2 at 7 and 15): 0.003 of 400 paths fail the exact comparison at some level; 0.000 have a non-monotone step
+  signal AR 0.85, U2 (Bartlett 2, 1.65): 0.000 of 400 paths fail the exact comparison at some level; 0.000 have a non-monotone step
+  signal AR 0.85, A.6 (t > 2 at 7 and 15): 0.000 of 400 paths fail the exact comparison at some level; 0.000 have a non-monotone step
+PART 5 (ruling L5R-Q1, no multiplicity): P(at least one unit's one-sided 95% interval excludes 0, in the direction its point has, and its point is beyond the margin) with NO change anywhere
+  low dependence, margin at 0.0 standard errors: 0.976
+  low dependence, margin at 1.0 standard errors: 0.976
+  low dependence, margin at 1.645 standard errors: 0.976
+  low dependence, margin at 2.5 standard errors: 0.401
+  medium, margin at 0.0 standard errors: 0.875
+  medium, margin at 1.0 standard errors: 0.875
+  medium, margin at 1.645 standard errors: 0.875
+  medium, margin at 2.5 standard errors: 0.267
+  high, margin at 0.0 standard errors: 0.687
+  high, margin at 1.0 standard errors: 0.687
+  high, margin at 1.645 standard errors: 0.687
+  high, margin at 2.5 standard errors: 0.164

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5V-Q18-A-G2-checked",
+  "class": "CANDIDATE A (path A's for all; question L5V-Q18, lane L5Q18D's draft of the remainder of lane L5F8F's new point NPR8F-1, session 14; post hoc, PR-0.5; checked by lane L5Q18C (tmp/reeval/l5/q18_check/findings.txt), not asked, not applied; apply after rev8 as landed, the text carries no time, in G2's short form: VALUES_SPEC's header records the recording time in its rulings paragraph)",
+  "reason": "tmp/reeval/l5/q18_draft/QUESTIONS_L5V_Q18.txt, candidate A; the point: lane L5R8FC's Item 3 and L5R8FC-1 (tmp/reeval/l5/rev8f_check/findings.txt). Inserted after lane L5R8FC's settlement sentence, which stays as printed. Checked copy: lane L5Q18C's findings.txt (L5Q18C-7); text and old unchanged.",
+  "old": "tmp/reeval/l5/rev8f_check/findings.txt, no value).",
+  "new": "tmp/reeval/l5/rev8f_check/findings.txt, no value). The values whose path that sentence calls proposed (V1, V3 to V7, V9, V12, V13) print path A's result, path B's in duplicates, and a later stage reads the printed value (ruled: L5V-Q18 A, post hoc)."
+ }
+]

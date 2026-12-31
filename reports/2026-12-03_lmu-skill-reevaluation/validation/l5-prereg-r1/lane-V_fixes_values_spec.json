@@ -1,0 +1,7 @@
+[
+ {
+  "id": "V-2",
+  "old": "one signal per dataset: 12 distinct p_h",
+  "new": "one signal per dataset: 12 distinct p_h (no direction is drawn for this arm, so values.json records n_draws 1 in these 96 cells, the average over 200 draws of one signal, and 200 in every other cell)"
+ }
+]

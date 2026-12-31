@@ -1,0 +1,47 @@
+[
+ {
+  "id": "F-1a",
+  "old": "so m_U3 there is delta_3 q as in every unit, and no verdict reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5) (settled from the documents: lane L5V4C's settlement of lane L5F9's new point NPV4-2, no value chosen)",
+  "new": "so m_U3 there is delta_3 q as in every unit; no share reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5), while U5's measurability on the volatility target (L5-9.10: F_U3 against delta_3 q wherever T3.2 runs, D at every h included) and E3's presence, through its target above the floor (L5-9.3 (a): F_U3 below delta_3 q), read delta_3 q at that unit as at every other, by the rules as written, a threshold above delta_3 there, q being above 1 (settled from the documents: lane L5V4C's settlement of lane L5F9's new point NPV4-2, no value chosen, which named the shares only; the two other readings added by the review round's lane F, its F-1, from L5-9.10 and L5-9.3 (a) as written, after the values were read, no rule changed)"
+ },
+ {
+  "id": "F-1b",
+  "old": "NPV4-2 (q above 1 in one unit, where no rule bounds q and no verdict reads m_U3: L5-2.4 (b))",
+  "new": "NPV4-2 (q above 1 in one unit, where no rule bounds q and no share reads m_U3, U5's measurability and E3's presence reading delta_3 q there as at every unit: L5-2.4 (b))"
+ },
+ {
+  "id": "F-2a",
+  "old": "counts that hold for a one-ticker pool at both look-backs and for every pool at look-back 32; at look-back 64 a multi-ticker pool's cut falls inside a date (7,610 // 6 = 1,268 rows on five tickers of 1,522 windows, 30,440 // 6 = 5,073 on the pooled design's twenty)",
+  "new": "counts that hold on the 2015-2022 pools (1,554 windows per ticker at look-back 32, 1,522 at look-back 64) for a one-ticker pool at both look-backs and for every pool at look-back 32, and not on the 2017-2024 and 2019-2026 pools, which hold 1,551 and 1,519 windows per ticker (`values.json`'s `meta.timings.v2_dataset_cpu_s`, each dataset's `rows`; line LD's `fold_geometry` in `ld/rulings_and_corrections.json`): there a one-ticker pool holds 5 x 258 = 1,290 eval rows at h 1 at look-back 32 and 1,265 at look-back 64, and a five-ticker pool's cut falls inside a date at look-back 32 (7,755 // 6 = 1,292 rows, not a multiple of five) and on a multiple of five rows at look-back 64 (7,595 // 6 = 1,265); at look-back 64 a 2015-2022 multi-ticker pool's cut falls inside a date (7,610 // 6 = 1,268 rows on five tickers of 1,522 windows, 30,440 // 6 = 5,073 on the pooled design's twenty)"
+ },
+ {
+  "id": "F-3a",
+  "old": "the d 16 cells at the data-driven theta are DEFECT only at look-back 256",
+  "new": "the d 16 cells at the data-driven theta alone (no theta multiplier but 1) are DEFECT only at look-back 256; 44 d 16 cells that take other theta multipliers beside it, none a configuration of this set, are DEFECT at look-backs 32 and 64"
+ },
+ {
+  "id": "F-3b",
+  "old": "every look-back-32 and look-back-64 cell at the data-driven theta at d 16",
+  "new": "every look-back-32 and look-back-64 cell at the data-driven theta alone at d 16 (no theta multiplier but 1)"
+ },
+ {
+  "id": "F-4",
+  "old": "in the L2 note since its v0.6",
+  "new": "in the L2 note since its v0.2"
+ },
+ {
+  "id": "F-5",
+  "old": "the structure the verdict is judged on changes between consecutive h-blocks, fixed with that structure before any result\"): the oracle",
+  "new": "the structure the verdict is judged on ... changes between consecutive h-blocks, fixed with that structure before any result\"): the oracle"
+ },
+ {
+  "id": "F-7",
+  "old": "(4) the review round runs on v0.4, the complete text (`tmp/reeval/l5/prereg_draft/REVIEW_LENSES.txt`), its fixes applied by an editor",
+  "new": "(4) the review round runs on v0.4, the complete text (`tmp/reeval/l5/prereg_draft/REVIEW_LENSES.txt`, its five lenses as `tmp/reeval/briefs/L5_PREREG_REVIEW_LANES.md` amends them for v0.4, with a sixth lane on the values as printed), its fixes applied by an editor"
+ },
+ {
+  "id": "F-8",
+  "old": "(means of `points[].seconds` in",
+  "new": "(means of `result.points[].seconds` in"
+ }
+]

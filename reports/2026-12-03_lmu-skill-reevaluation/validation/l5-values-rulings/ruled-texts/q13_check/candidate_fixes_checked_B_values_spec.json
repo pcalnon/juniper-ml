@@ -1,0 +1,7 @@
+[
+ {
+  "id": "L5V-Q13-B-values-spec-L5Q13C",
+  "old": "  Cells, by block of L5-4.7 (each one p_h per draw set):",
+  "new": "  The pooled design's idiosyncratic arm (ruled: L5V-Q13 B): for a configuration or predictor fitted with one\n  coefficient set across the pool, one direction shared by the 20 tickers over each ticker's own columns less the\n  date's cross-sectional mean of the 20 tickers' columns (over the tickers whose rows hold the date), then\n  standardized per ticker; one per ticker for one fitted per ticker (L5-7.7, L5-7.9 (c)).\n  Cells, by block of L5-4.7 (each one p_h per draw set):"
+ }
+]

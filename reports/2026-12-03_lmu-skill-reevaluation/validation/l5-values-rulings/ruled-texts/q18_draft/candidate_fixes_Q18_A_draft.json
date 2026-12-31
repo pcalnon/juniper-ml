@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5V-Q18-A-L5-1.11",
+  "class": "CANDIDATE A (path A's for all; question L5V-Q18, lane L5Q18D's draft of the remainder of lane L5F8F's new point NPR8F-1, session 14; post hoc, PR-0.5; drafted, not checked, not asked, not applied; apply after rev8 as landed, <RULINGS-TIME> replaced by the recording time)",
+  "reason": "tmp/reeval/l5/q18_draft/QUESTIONS_L5V_Q18.txt, candidate A; the point: lane L5R8FC's Item 3 and L5R8FC-1 (tmp/reeval/l5/rev8f_check/findings.txt). Inserted after lane L5R8FC's settlement sentence, which stays as printed.",
+  "old": "`tmp/reeval/l5/rev8f_check/findings.txt`, no value).",
+  "new": "`tmp/reeval/l5/rev8f_check/findings.txt`, no value). The remainder that sentence calls proposed is ruled: for SESOI_U2,h, p_h, SESOI_U1,h (per cell and at p_h = 1/2), SESOI_U5,h, the idiosyncratic share, C3-16's second reading, the literature's expected outcomes for tier 3 and T1.2's value levels (VALUES_SPEC V1, V3 to V7, V9, V12 and V13), the value printed is path A's, the independent re-implementation's recorded beside it in `values.json`'s duplicates, one convention with the values the documents and ruling L5V-Q17 assign to path A (m_h, PES_h,k, NF_h, q and m_U3), and every value a later stage computes from one of them (SESOI_U1,h and SESOI_U5,h, PES_h,k's multiplied values, C3-16's reading, T1.2's value levels) reads the printed one (the Overtoad's ruling L5V-Q18 of <RULINGS-TIME>, after the values run of session 14 and during its rerun: post hoc, PR-0.5; read before it: the values code's text, which writes path A's result for each of these values and reads the printed value in every later stage, its tolerance entries and blocking flags, and no real value)."
+ }
+]

@@ -1,0 +1,21 @@
+TIMING PROBE OF RECORD -- draft L5-0.7 (2a), VALUES_SPEC G6; ruling L5V-Q10 A (2026-12-20T20:45:42Z): estimate recorded,
+no threshold, no limit. Session 12 orchestrator, 2026-12-21 (UTC).
+
+Draft of record: tmp/reeval/s12/l5_preregistration_DRAFT_v0_3_rev5.md (ef5540d7...); VALUES_SPEC rev5 (0f6bcce6...).
+Command (JuniperCascor1, one BLAS thread, -B -s, PYTHONDONTWRITEBYTECODE=1):
+  tmp/reeval/l5/values_code/code/l5v_fit_garch.py probe --out tmp/reeval/s12/timing_probe_of_record.json --n 1270 --reps 30 --seed 20261221
+Output: tmp/reeval/s12/timing_probe_of_record.json, sha256 a2e7f408c63baeb9e2990814b8a182e9c313470dca88391c5e22ecb48f317d10.
+Input: synthetic GARCH(1,1)-t returns at line L2's design (alpha 0.08, beta 0.90, nu 5, daily sd 0.018), n 1,270 (a
+study ticker's eval rows at h 1: 1,268); no real input read; no value computed.
+
+Seconds per fit (CPU, reps 1 to 29; rep 0's path A, 0.627 s, includes numba's compile once per process):
+  path A (line L2's floor_m2, its three fixed starts): median 0.0712, max 0.0859
+  path B (independent SLSQP maximization, the same three starts): median 0.0298, max 0.0473
+  converged: 30 of 30 on both paths.
+
+Projection (the estimate of record): NF_h's interval refits, about 336,000 per path (L5-2.4 (a)), plus 4,000 per path
+for each pooled ticker fitted on its own rows (at most 9 at look-back 64: lane L5T's finding 2; the archive's shared
+calendar confirmed by tmp/reeval/s12/pooled_calendar_check.json): 9.4 CPU hours at the medians (12.4 at the maxima)
+for 336,000 fits a path; 10.4 (13.8) with all nine pooled tickers on their own rows. q's GARCH baselines add lane
+L5VC's ESTIMATE.txt figures (its whole GARCH process 9.6 to 16.7 h, consistent with this). Outside L5-10.5's cap
+(L5-2.4 (a)); no threshold applies (ruling L5V-Q10).

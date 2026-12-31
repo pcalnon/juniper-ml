@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5V-Q15-A-L5-2.4b-checked-v2",
+  "class": "CANDIDATE A (question L5V-Q15 as checked by lane L5Q15C, round 2; post hoc, PR-0.5; apply after the settled fix)",
+  "reason": "Lane L5Q15C's check of question L5V-Q15 (tmp/reeval/l5/q15_check/findings.txt, QUESTIONS_L5V_Q15_checked.txt); the point is lane L5VD's cause C3 (tmp/reeval/l5/values_run_diag/FINDINGS.md, question 3), drafted by lane L5QP (tmp/reeval/l5/v11q_point/). Round 2 (QUESTIONS_L5V_Q15_checked_v2.txt): the settled fix is implemented in tmp/reeval/l5/values_code_rev6b/ (lane L5VC6B, CHANGES_REV6B.txt item 5). Candidate A.",
+  "old": "both paths of L5-1.11 compute it, one summing the recursion's expectations term by term and one by the closed form (the Overtoad's ruling L5V-Q11 of 2026-12-20T22:51:37Z, before any value: L5-0.4).",
+  "new": "both paths of L5-1.11 compute it, one summing the recursion's expectations term by term and one by the closed form (the Overtoad's ruling L5V-Q11 of 2026-12-20T22:51:37Z, before any value: L5-0.4). Both paths of q read one noise floor, NF_h's printed value ((a): its point as NF_h's own comparison decided it), so that q's comparison judges what q adds (the baselines' losses, the stronger-baseline choice and q's arithmetic) and NF_h's accepted difference is judged once, in NF_h's own comparison; each path's own NF_h is recorded beside q, not compared (the Overtoad's ruling L5V-Q15 of <RULINGS-TIME>, after the values run of session 14: post hoc, PR-0.5; read before it: that one q duplicate disagreed while every fit it reads agreed, the booleans and counts of lane L5VD's probes, among them that NF_h alone, swapped between the paths, moves one path's q to the other's, and lane L5VC6B's counts of the units in which q read an NF_h other than the one NF_h's own comparison decided; no value)."
+ }
+]

@@ -1,0 +1,9 @@
+calibration, exact t, h 63, 14 blocks: both rates in the band 0.19; rate at 2b below the band 0.68
+calibration, exact t, h 63, 19 blocks: both rates in the band 0.29; rate at 2b below the band 0.57
+calibration, exact t, h 42: both rates in the band 0.35; rate at 2b below the band 0.48
+calibration, exact t, h 21: both rates in the band 0.54; rate at 2b below the band 0.33
+union, 22 x 3 null contrasts, weak dependence: margin 1.0 SE: unadjusted 1.00, Holm over units 0.092, Holm over units and directions 0.046; margin 2.5 SE: unadjusted 0.52, Holm over units 0.090, Holm over units and directions 0.047
+union, 22 x 3 null contrasts, middle dependence: margin 1.0 SE: unadjusted 0.96, Holm over units 0.065, Holm over units and directions 0.036; margin 2.5 SE: unadjusted 0.35, Holm over units 0.067, Holm over units and directions 0.035
+union, 22 x 3 null contrasts, strong dependence: margin 1.0 SE: unadjusted 0.78, Holm over units 0.039, Holm over units and directions 0.021; margin 2.5 SE: unadjusted 0.20, Holm over units 0.038, Holm over units and directions 0.021
+tail h 21: rejection at 0.05 0.090, at 0.05/16 0.0175 (5.6 times nominal), R 400
+tail h 63: rejection at 0.05 0.100, at 0.05/16 0.0350 (11.2 times nominal), R 400

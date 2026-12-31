@@ -1,0 +1,78 @@
+FINDINGS_R1_CHECK -- lane L5R2F: round 1's 66 findings against the frozen draft v0.5. Session 16, 2026-12-30 (UTC). No value.
+Read: each finding's DEFECT and disposition (triage-1, triage-2, triage-check/COVERAGE.txt), then the text at the line given.
+Verdict: correct = the correction the disposition asks for is in v0.5 and says what its sources say; defective = it is there and
+incomplete or wrong; missing = not there. "no text due" = the disposition asks for no text, and none is claimed.
+Evidence: [q] this lane read the quoted source or recomputed it; [r] this lane read the text against the triage's own output or
+account and did not recompute it.
+RESULT: correct 63 (of them no text due at all 5), defective 3 (T-7, B-2, B-9), missing 0.
+
+ID    VERDICT    WHERE (v0.5 line) AND NOTE
+S-1   correct    143, 398. "no share reads it", U5 and E3 named. One unit of 176 has q above 1 [q]
+S-2   correct    143. Counts 52, 64, 138, 38, 22 equal triage-1's output [r]
+S-3   correct    143. 27 of 940, six fits: triage-1's count [r]
+S-4   correct    76. PR-3.1's B and PR-3.4's level quoted as v1.5 prints them [q]; p-value marked proposed
+S-5   correct    82. Unit of b; mechanics marked proposed
+S-6   correct    88. A limit; the count rule is unchanged; simulation figures [r]
+S-7   correct    298. PR-3.3's clause quoted exactly [q]
+S-8   correct    303. PR-3.6's "otherwise INCONCLUSIVE" [q]
+S-9   correct    84; its reach stated at 199 (L5-4.5) by lane L5F11 (L5RC-7)
+S-10  correct    135. E3's and E2's operands survive the later edit; the "(open: ...)" sentence is gone and ruling L5R-Q3 stands
+S-11  correct    294. Ruling L5R-Q1, seven texts, verbatim [q]
+S-12  correct    82. A limit; the band is unchanged [r]
+S-13  correct    no text due (ruled text L5V-Q19 kept); the wider fact is at 143 under S-2
+S-14  correct    211. After the ruling's citation, outside its text
+D-1   correct    217, 211, 218, 266, 328. Ruling L5R-Q2 verbatim [q]; the fact at 266
+D-2   correct    143 (S-1's text)
+D-3   correct    294 (S-11's ruling)
+D-4   correct    218. The R2 of the linear projection is reported
+D-5   correct    218. Each input's variance share is reported; ruled text L5V-Q4 untouched
+D-6   correct    218. Part (1) by the variance share; part (2) no text due
+D-7   correct    246. A limit; the verdicts unchanged
+D-8   correct    242. The third factor named, marked proposed
+D-9   correct    53, 89, 135; VALUES_SPEC, V10's note. The dates agree with each other
+D-10  correct    no text due (ruled text)
+D-11  correct    84
+D-12  correct    273. Marked a forecast
+F-1   correct    143 (S-1's text)
+F-2   correct    72; VALUES_SPEC G5. Block arithmetic recomputed [q]
+F-3   correct    188, 318. The scope named; the count 44 is triage-1's [r]
+F-4   correct    320 "since its v0.2" [r]
+F-5   correct    104. The ellipsis; v1.5's sentence read [q]
+F-6   correct    VALUES_SPEC V2 ": PR-1.3)" [q]
+F-7   correct    53
+F-8   correct    175. The key is result.points[].seconds [q]
+F-9   correct    26. "merged 2026-12-27T02:11:58Z", the forge's figure as the orchestrator read it; within 1 s of the squash commit [q]
+F-10  correct    172, 252. Neither marker hands the round a task now
+V-1   correct    143. garch_outputs.json named
+V-2   correct    VALUES_SPEC V3's cell list. n_draws 1 in 96 cells, all of block E, and 200 in 1,440 [q]
+V-3   correct    143. 124 units [q]
+V-4   correct    100; VALUE_MAP.json of v0_5_edit: exactly 16 entries differ, all of SESOI_U5,h's row; endpoints equal [q]
+V-5   correct    143 [r]
+T-1   correct    143, 398 (S-1's text)
+T-2   correct    328. The amended sentence kept and marked; the print's clause quoted
+T-3   correct    328. Ruling L5P-Q19 A as ruled [q]; the point stated beside it
+T-4   correct    48. The clause moved out; the changed reference disclosed [q]
+T-5   correct    328. Ruling L5P-Q16 C ends in its period [q]
+T-6   correct    261. Ruling L5V-Q3 A as ruled, both places [q]
+T-7   DEFECTIVE  26. What it says of its six rulings is right ("to that date" added); the same defect is left for the sixteen
+                 rulings whose text is "as printed" in v0.1 (L5R2F-1)
+T-8   correct    26
+T-9   correct    344. The added clause for v0.5 leaves it true
+T-10  correct    117. Dated; two cells with p_h 0 [q]
+T-11  correct    no text due (a check). Run by this lane with its own script: findings.txt, "What matched"
+B-1   correct    42; VALUES_SPEC OUTPUT. The manifest holds each file the sentence names
+B-2   DEFECTIVE  41. The sentence says that the settlements the file cites for a reading are archived; most are not in the
+                 manifest, and no sentence maps the paths under tmp/reeval-l5-prereg-r1/ (L5R2F-2)
+B-3   correct    328. 712 + 93 = 805; 805 - 763 = 42; 42/805 is 5.2% [q]
+B-4   correct    210. L5-10.4's phases as stated
+B-5   correct    65
+B-6   correct    65
+B-7   correct    336. The hazards through COMMON_RULES_S15.md; S16 adds no landing hazard [q]
+B-8   correct    41, 100, 334; VALUES_SPEC OUTPUT
+B-9   DEFECTIVE  no text due now; the push-state list that carries it misses two sentences, and one of its edits states what
+                 the file's bytes cannot hold (L5R2F-4, L5R2F-5)
+B-10  correct    no text due (procedure)
+B-11  correct    no text due (procedure)
+B-12  correct    102. 11da3044... is the archive's sha256 at commit c496113b [q]
+B-13  correct    328
+B-14  correct    215

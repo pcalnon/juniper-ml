@@ -1,0 +1,14 @@
+What the three fix files beside this one replay on (the second look on line L5's draft v0.5). Names and sha256 only.
+
+Apply with util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict: the merged fixes on the frozen pair give the merged results;
+then candidate_fixes_L5R-Q6_A_draft.json and consequential_L5R-Q6_A_draft.json in one pass on the merged draft,
+and consequential_L5R-Q6_A_values_spec.json on the merged VALUES_SPEC, their time marker replaced by 2026-12-31T10:49:48Z.
+The candidate has no entry for VALUES_SPEC. The names are those under tmp/reeval-l5-prereg-r2/; the frozen pair is installed in
+../frozen/ and the merged fixes in ../l5-prereg-r2/.
+
+2c3967668dec557a048324149218e7e649ff2c2c0477adf0c83a3f1e28812b1c  l5_prereg_v0_5_frozen.md
+67ce1b65ca6748310d6df5cf3de78a2969a1cb7ee3123d84ab024424a9637f05  VALUES_SPEC_v0_5_frozen.txt
+76cb524684eb3fc1141587e2de6c085f78834813a4fc1462826923a91d969987  check/merged_fixes_r2_draft.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  check/merged_fixes_r2_values_spec.json
+b7bd0aa38fa3567df41d42f99787670a02a69f1bdcbd5d698566753739fbc9f7  check/merged_draft_r2.md
+67ce1b65ca6748310d6df5cf3de78a2969a1cb7ee3123d84ab024424a9637f05  check/merged_values_spec_r2.txt

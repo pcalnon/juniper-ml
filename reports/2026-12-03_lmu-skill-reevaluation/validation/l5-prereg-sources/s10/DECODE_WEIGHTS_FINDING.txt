@@ -1,0 +1,29 @@
+DECODE_WEIGHTS -- lane L5Q's first unverified item, checked by the orchestrator (session 10, 6d3ce360), 2026-12-13
+(UTC; the check ran at about 23:12Z). Plain text.
+
+Item (tmp/reeval/l5/questions_check/findings.txt, "NOT VERIFIED, AND WHY", first bullet; session 9's handoff, item 3):
+whether the bench copy that line L5's T1.4 runs (v0.2's L5-5.6: "a copy of juniper-recurrence's bench/", June's results
+at juniper-recurrence d527ca36 and c5b8527a) calls the model's decode_weights. Ruling L5D-Q1 of 2026-12-13 (candidate
+A, answered at 2026-12-13T12:54:27.413Z) reads gate G1's N2 condition as met "for every L5 run that does not use the
+model's decode_weights", and v0.2's departure L5-0.6 (2) rests on no L5 run using it.
+
+Method: read-only git in the juniper-recurrence checkout (no fetch, checkout or write):
+tmp/reeval/s10/decode_weights_check.bash, its output tmp/reeval/s10/decode_weights_check.out.
+
+Evidence:
+- d527ca36 = d527ca3, 2026-06-18T19:09:51-05:00, "feat(bench): recurrence evaluation harness + Δt-proof (Wave-2 C2/I2)";
+  c5b8527a = c5b8527, 2026-06-19T19:59:50-05:00, "feat(bench): re-bench equities_seq on a stationary log-return target".
+- `git grep -n decode_weights <commit> -- .` over the WHOLE tree at each commit: the definition
+  (juniper-recurrence-model/juniper_recurrence_model/units/lmu_varstep.py:230), the model's README (line 49) and the
+  model's tests (tests/test_lmu_grid_invariance.py lines 44, 88, 90, 127). Nothing in bench/, the service app or the
+  client.
+- `git grep -n -i decode <commit> -- bench/`: no match at either commit (bench/ holds __init__.py, app_e2e.py,
+  baselines.py, datasets.py, run_benchmark.py, test_bench_smoke.py at both).
+- The pinned model copy (tmp/reeval/pins/model/): decode_weights defined at units/lmu_varstep.py:236 and called nowhere
+  (as lane L5Q found); the checkout's HEAD f8536a1 (2026-11-30) likewise: definition, README, tests only.
+
+Verdict: VERIFIED. The bench copy at June's commits does not call the model's decode_weights, directly or through the
+app (I2 runs the app through TestClient; the app at both commits has no call either). T1.4 is within ruling L5D-Q1's
+scope and departure L5-0.6 (2)'s premise holds for it. Nothing in v0.2 changes; the review round may cite this file.
+Limit: a static search; a dynamic call by a name built at run time (getattr with a computed string) would escape it.
+`git grep -i decode` over bench/ found no such string at all.
