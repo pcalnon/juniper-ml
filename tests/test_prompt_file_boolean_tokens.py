@@ -49,7 +49,8 @@ class PromptFileBooleanTokenTests(unittest.TestCase):
         )
         fake.chmod(0o755)
         (root / "prompt.md").write_text(content, encoding="utf-8")
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in ("BASH_ENV", "ENV", "WTC_DEBUG", "CLAUDE_SKIP_PERMISSIONS"):
             env.pop(var, None)
         env["PATH"] = f"{bin_dir}:/usr/bin:/bin"

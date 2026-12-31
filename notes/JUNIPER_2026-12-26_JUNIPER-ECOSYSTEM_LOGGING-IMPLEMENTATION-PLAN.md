@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
 - **Version**: 0.1.5
-- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). The Overtoad requested phase 3's nine releases on 2026-12-30: eight are on PyPI, and juniper-ml 0.13.0 is next (§3.1). Phase 4's PRs are written, and two of its checks are open: a GPU host (LR-C7) and the LAN hosts themselves (LR-C8) (§2.2).
+- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). The Overtoad requested phase 3's nine releases on 2026-12-30: eight are on PyPI, and juniper-ml 0.13.0 is cut and waits at its `pypi` gate (§3.1). Phase 4's PRs are written, and two of its checks are open: a GPU host (LR-C7) and the LAN hosts themselves (LR-C8) (§2.2).
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
@@ -189,7 +189,7 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 - **Patch, not minor, for releases 1 and 2.** The release train's detector proposed minors. canopy, data and recurrence cap `juniper-observability<0.6.0`, and data and juniper-ml's `[tools]` cap `juniper-service-core<0.10.0`, so a minor of either would have been capped out by the releases that need it. Each proposal's body records the override.
 - **Images**: releases 4 to 8 each published their GHCR image from the Release (`publish-image.yml`); no `pypi` gate holds an image. Every image's lock still pins juniper-logging 0.1.2, so no image's default mode changes yet.
 - **Not in releases 4 and 6**: the fix for security audit finding SEC-F35 (`GET /v1/health/live` returned an exception's text; juniper-cascor#863, juniper-data#591) merged after each release's commit and waits for each repo's next release.
-- **Release 9, juniper-ml 0.13.0, is not cut.** Its `[recurrence]` extra caps `juniper-recurrence<0.11.0` and must admit 0.11.0, which the release's checks can resolve only once juniper-recurrence 0.11.0 is on PyPI.
+- **Release 9, juniper-ml 0.13.0, is cut**: Release `v0.13.0` at juniper-ml `df216abf` (2026-12-31 00:39Z; bump juniper-ml#3230, publish run 52872212336), verified on TestPyPI and waiting at its `pypi` gate. Its `[recurrence]` extra admits juniper-recurrence 0.11.0 (`<0.12.0`). Its notes are archived by juniper-ml#3241.
 - **Notes**: releases 1 and 2 were archived by the release train's ceremony (juniper-ml#3219, juniper-ml#3220). Releases 3 to 8 are `notes/releases/RELEASE_NOTES_juniper-cascor-model_v0.3.1.md`, `RELEASE_NOTES_juniper-cascor_v0.17.1.md`, `RELEASE_NOTES_juniper-cascor-worker_v0.10.0.md`, `RELEASE_NOTES_juniper-data_v0.19.0.md`, `RELEASE_NOTES_juniper-recurrence_v0.11.0.md` and `RELEASE_NOTES_juniper-canopy_v0.12.0.md`, rendered by `util/ad-hoc/2026-12-30_render_logging_phase3_release_notes.py`.
 
 **Later on 2026-12-30:** releases 1 to 8 are on PyPI. The Overtoad asked for the SEC-F35 fixes that releases 4 and 6 lack, and two security patches followed. Each is verified on TestPyPI and waits at its `pypi` gate:
@@ -199,7 +199,7 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 | juniper-cascor | 0.17.2 | `0a164ac6` | 52859848546 | juniper-cascor#863, juniper-cascor#864 |
 | juniper-data | 0.19.1 | `6063b435` | 52860061649 | juniper-data#591, and a `juniper-logging>=0.2.1` floor (juniper-data#592) |
 
-juniper-deploy pins both images since juniper-deploy#317; it pinned releases 4 to 8 in juniper-deploy#314. Their notes are `notes/releases/RELEASE_NOTES_juniper-cascor_v0.17.2.md` and `notes/releases/RELEASE_NOTES_juniper-data_v0.19.1.md`. Release 9's version bump is juniper-ml#3230.
+juniper-deploy pins both images since juniper-deploy#317; it pinned releases 4 to 8 in juniper-deploy#314. Their notes are `notes/releases/RELEASE_NOTES_juniper-cascor_v0.17.2.md` and `notes/releases/RELEASE_NOTES_juniper-data_v0.19.1.md`.
 
 The client and model libraries' `NullHandler` (3.5) rides each package's next release.
 
@@ -285,4 +285,4 @@ The client and model libraries' `NullHandler` (3.5) rides each package's next re
 
 ## 6. Next step
 
-The Overtoad's approval at the `pypi` gates of juniper-cascor 0.17.2 and juniper-data 0.19.1; then release 9, juniper-ml 0.13.0. After that, a person runs the LAN host checklist (§2.2).
+The Overtoad's approval at the `pypi` gates of juniper-cascor 0.17.2, juniper-data 0.19.1 and juniper-ml 0.13.0. After that, a person runs the LAN host checklist (§2.2).

@@ -137,7 +137,8 @@ class ClaudeInteractiveLauncherRuntimeTests(unittest.TestCase):
         return args
 
     def _base_env(self, args_log: Path) -> RedactedEnv:
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in (
             "CLAUDE_SKIP_PERMISSIONS",
             "CLAUDE_REMOTE_CONTROL",
@@ -752,7 +753,8 @@ class ClaudeInteractiveEndToEndTests(unittest.TestCase):
 
         # No inherited GIT_* (a GIT_DIR would send `git init`, and the helper's discovery, to another repository) and no
         # user or system git configuration; the ceiling, a proper ancestor of where git starts, keeps discovery in the fixture.
-        env = RedactedEnv({k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv({k: v for k, v in os.environ.items() if not k.startswith("GIT_")}, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in ("CLAUDE_SKIP_PERMISSIONS", "CLAUDE_REMOTE_CONTROL", "CLAUDE_MODEL", "CLAUDE_EFFORT", "CLAUDE_ID", "CLAUDE_WORKTREE", "CLAUDE_PROMPT", "CLAUDE_PROMPT_FILE", "CLAUDE_PROMPT_PATH", "WTC_DEBUG", "BASH_ENV", "ENV"):
             env.pop(var, None)
         env["PATH"] = f"{bin_dir}:{env.get('PATH', '')}"
