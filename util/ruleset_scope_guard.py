@@ -11,7 +11,7 @@ License:     MIT License
 WHY THIS EXISTS
 ---------------
 On 2026-08-23 the `dependabot[bot]` (29110) and `Copilot SWE Agent` (1143301) bypass rows
-were removed from all 9 repos. That removal is safe **only while every ruleset stays
+were removed from the 9 repos that then carried rulesets. That removal is safe **only while every ruleset stays
 `~DEFAULT_BRANCH`-scoped**, and the dependency is not obvious from anything in the repo:
 
 * Under `~DEFAULT_BRANCH`, the `creation` rule is evaluated only when creating the default
@@ -29,8 +29,8 @@ the cause. Determination + evidence:
 WHAT THIS DOES **NOT** CHECK
 ----------------------------
 **Bypass-row presence.** ``bypass_actors`` is redacted for unauthenticated callers, and
-this guard is deliberately token-free so it can run on any PR without a secret. It reports
-scope only, and says so. For the row half use the authenticated
+this guard is deliberately token-free on the public repos so it can run on any PR without
+a secret. It reports scope only, and says so. For the row half use the authenticated
 ``util/ad-hoc/2026-08-23_bypass_removal_verify.py``, which checks both.
 
 That split is intentional and must not be quietly "improved": a token-free tool that
@@ -39,15 +39,24 @@ removal as verified while checking nothing.
 
 TOKEN
 -----
-None required: all 9 repos are public and `GET /repos/{o}/{r}/rulesets[/{id}]` answers 200
+The 10 public repos need none: `GET /repos/{o}/{r}/rulesets[/{id}]` answers 200
 unauthenticated. ``GITHUB_TOKEN``/``GH_TOKEN`` is used when present purely for the higher
 rate limit (60/hr unauthenticated is per-IP and shared on hosted runners).
+
+The 4 private repos (``PRIVATE``) answer 404 to a caller that cannot read them, and that
+includes a workflow's own ``GITHUB_TOKEN``, which reaches its own repo only. They are read
+with ``JUNIPER_RULESET_READ_TOKEN`` (a fine-grained token on those four repos with
+"Metadata: read"), or with ``GITHUB_TOKEN``/``GH_TOKEN`` when that is unset, so
+``GH_TOKEN=$(gh auth token)`` works locally. Without a token that can read them the 404 is
+a failed probe (exit 2), never a clean repo. ``JUNIPER_RULESET_READ_TOKEN`` is sent to the
+private repos only: an expired one must not turn the public reads into 401s.
 
 EXIT CODES
 ----------
 0  every ruleset narrowly scoped
 1  at least one `~ALL` ruleset -- the guard firing
-2  a probe failed after retries -- **could not verify**, which is not the same as clean
+2  a probe failed after retries -- **could not verify**, which is not the same as clean --
+   or a repo has no rulesets at all
 
 Both non-zero codes are failures on purpose (fail-closed). Transient flakiness is absorbed
 by retries rather than by treating an unverified result as a pass.
@@ -55,7 +64,7 @@ by retries rather than by treating an unverified result as a pass.
 Usage::
 
     python3 util/ruleset_scope_guard.py                  # this repo only (per-PR)
-    python3 util/ruleset_scope_guard.py --fleet          # all 9 (weekly)
+    python3 util/ruleset_scope_guard.py --fleet          # all 14 (weekly)
     python3 util/ruleset_scope_guard.py --repo juniper-data --json
 """
 
@@ -82,7 +91,16 @@ FLEET = [
     "juniper-cascor-worker",
     "juniper-deploy",
     "juniper-recurrence",
+    "juniper-orchestrator",
+    "juniper-harcot",
+    "juniper-cambium",
+    "juniper-k8s",
+    "juniper-slacker",
 ]
+
+# Private repos answer 404 to a caller that cannot read them. See TOKEN in the module doc.
+PRIVATE = frozenset({"juniper-harcot", "juniper-cambium", "juniper-k8s", "juniper-slacker"})
+PRIVATE_TOKEN_ENV = "JUNIPER_RULESET_READ_TOKEN"  # nosec B105 - an environment variable's name, not a secret
 
 # The scope that makes the removed bypass rows inert. Anything broader re-arms them.
 FORBIDDEN_SCOPE = "~ALL"
@@ -96,7 +114,12 @@ class ProbeError(RuntimeError):
     """A request failed after retries. NEVER convert this into an empty result."""
 
 
-def _get(path: str, *, retries: int = _RETRIES, sleeper=time.sleep):
+def _token_for(repo: str) -> str | None:
+    general = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    return (os.environ.get(PRIVATE_TOKEN_ENV) or general) if repo in PRIVATE else general
+
+
+def _get(path: str, *, token: str | None = None, retries: int = _RETRIES, sleeper=time.sleep):
     """GET a JSON path, retrying transient failures. Raises ProbeError; never returns None.
 
     Returning ``None``/``[]`` on failure is the mistake this codebase keeps re-learning --
@@ -104,7 +127,6 @@ def _get(path: str, *, retries: int = _RETRIES, sleeper=time.sleep):
     """
     req = urllib.request.Request(f"{_API}{path}")  # nosec B310 - fixed https host
     req.add_header("Accept", "application/vnd.github+json")
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
 
@@ -132,9 +154,10 @@ def audit_repo(repo: str, *, getter=None) -> list[dict]:
     hermetic tests would silently hit the network instead of their fake.
     """
     getter = getter or _get
+    token = _token_for(repo)
     rows = []
-    for summary in getter(f"/repos/{OWNER}/{repo}/rulesets"):
-        detail = getter(f"/repos/{OWNER}/{repo}/rulesets/{summary['id']}")
+    for summary in getter(f"/repos/{OWNER}/{repo}/rulesets", token=token):
+        detail = getter(f"/repos/{OWNER}/{repo}/rulesets/{summary['id']}", token=token)
         scope = scope_of(detail)
         rows.append(
             {
@@ -160,14 +183,20 @@ def main(argv=None) -> int:
 
     rows: list[dict] = []
     failures: list[str] = []
+    unprotected: list[str] = []
     for repo in repos:
         try:
-            rows.extend(audit_repo(repo))
+            found = audit_repo(repo)
         except ProbeError as exc:
-            failures.append(str(exc))
+            hint = f" ({repo} is private: set {PRIVATE_TOKEN_ENV} to a token that can read its rulesets; without one GitHub answers 404)" if repo in PRIVATE else ""
+            failures.append(f"{exc}{hint}")
+            continue
+        rows.extend(found)
+        if not found:
+            unprotected.append(repo)
 
     if args.as_json:
-        print(json.dumps({"rows": rows, "probe_failures": failures}, indent=2))
+        print(json.dumps({"rows": rows, "probe_failures": failures, "no_rulesets": unprotected}, indent=2))
     else:
         print("=" * 78)
         print("RULESET SCOPE GUARD -- scope only; bypass rows are NOT checked (see module doc)")
@@ -176,7 +205,7 @@ def main(argv=None) -> int:
             flag = "  <-- VIOLATION" if r["violation"] else ""
             print(f"{r['repo']:24s} [{r['id']}] {r['name']:30s} {','.join(r['scope']) or '(none)'}{flag}")
         print("-" * 78)
-        print(f"rulesets checked: {len(rows)}   violations: {sum(r['violation'] for r in rows)}   probe failures: {len(failures)}")
+        print(f"repos audited: {len(repos)}   rulesets checked: {len(rows)}   violations: {sum(r['violation'] for r in rows)}   probe failures: {len(failures)}   repos with no rulesets: {len(unprotected)}")
 
     for f in failures:
         print(f"PROBE FAILURE: {f}", file=sys.stderr)
@@ -188,6 +217,12 @@ def main(argv=None) -> int:
             file=sys.stderr,
         )
         return 2
+
+    if unprotected:
+        # No rulesets at all is not a pass -- it means the repo is unprotected, or the
+        # probe silently returned an empty list. Judged per repo: in a fleet run one bare
+        # repo must not hide behind the others' rulesets.
+        print(f"\nFAIL: no rulesets found at all on {', '.join(unprotected)}. Unprotected, or a degraded probe.", file=sys.stderr)
 
     violations = [r for r in rows if r["violation"]]
     if violations:
@@ -204,13 +239,10 @@ def main(argv=None) -> int:
             print(f"  {v['repo']} [{v['id']}] {v['name']}", file=sys.stderr)
         return 1
 
-    if not rows:
-        # No rulesets at all is not a pass -- it means the repo is unprotected, or the
-        # probe silently returned an empty list.
-        print("\nFAIL: no rulesets found at all. Unprotected, or a degraded probe.", file=sys.stderr)
+    if unprotected:
         return 2
 
-    print(f"\nOK: {len(rows)} ruleset(s), none scoped {FORBIDDEN_SCOPE}.")
+    print(f"\nOK: {len(rows)} ruleset(s) on {len(repos)} repo(s), none scoped {FORBIDDEN_SCOPE}.")
     return 0
 
 

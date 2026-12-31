@@ -4,7 +4,9 @@
 - **Repositories**: juniper-canopy (the client), juniper-deploy (the server, compose and Helm)
 - **Author**: Paul Calnon (drafted by Amp)
 - **Date**: 2026-12-31
-- **Status**: PROPOSED. Nothing here is built. §7 lists the decisions the Overtoad has to make.
+- **Status**: ACCEPTED. The Overtoad took all three recommendations on 2026-12-31 (§7). All three steps are built: step 1
+  is juniper-canopy#899, step 2 is juniper-deploy#322 and #323, and step 3 is juniper-canopy#901 and juniper-deploy#324. A
+  canopy release later than 0.13.0 has to carry them, and juniper-deploy has to pin it, before a stack uses Redis.
 
 juniper-canopy has never used the Redis that both stacks run for it. This design connects it in three steps: a client that
 speaks `redis://` and `rediss://` (Redis over TLS) correctly, a server it can safely trust, and then one real use, which is
@@ -13,7 +15,7 @@ to keep dashboard sign-ins and CSRF tokens across a canopy restart.
 The Overtoad ruled on 2026-12-31 that Redis stays on in the Helm chart and that canopy should be brought to use it. He
 wrote "rediss", so TLS is part of the design rather than an extra.
 
-## 1. Today Redis runs and nothing uses it
+## 1. Before step 1, Redis ran and nothing used it
 
 Read from juniper-canopy `main` and juniper-deploy `main` (`be92e49a`) on 2026-12-31.
 
@@ -41,7 +43,7 @@ keeps.
 | State in canopy | Lost on restart? | In Redis? |
 | --- | --- | --- |
 | CSRF tokens (`src/csrf.py`) | Yes. The browser fetches one per page load, so an open dashboard's training buttons get `403` until it is reloaded (read from the code, not reproduced) | **Yes** |
-| Sign-ins (juniper-canopy#897, a draft) | Yes, everyone signs in again | **Yes**, once #897 merges |
+| Sign-ins (juniper-canopy#897, first released in 0.13.0) | Yes, everyone signs in again | **Yes** |
 | Metrics history, topology, status | No. canopy reads them back from juniper-cascor (`src/backend/state_sync.py`) | No: a second copy could disagree with cascor |
 | Rate-limit counters | Yes, but they last a minute | No, until canopy runs several replicas |
 | Demo snapshots | Yes, and they are simulated | No |
@@ -61,6 +63,8 @@ also survive a restart, with no server to run. Redis adds two things: canopy can
 - Never offer a switch that turns certificate checks off.
 - Log "connected" only after a ping succeeds. Return the exception's class from the two routes, and keep the detail for the
   log.
+- Limit connecting and each reply to 0.5 seconds, not 5. The tab gives up after 2 seconds, so with the old limit it
+  reported its own timeout for a server that did not answer.
 - Use Redis for nothing yet. The Redis tab then tells the truth, which is the acceptance test for this step.
 
 A probe confirmed the client half on 2026-12-31, with redis 8.2.1 on Python 3.14.7 against `redis:7.4-alpine` serving TLS
@@ -106,19 +110,22 @@ Either order is safe: the released canopy ignores Redis, and step 1's client con
 - **Keys**: `canopy:csrf:<sha256 of the token>` and `canopy:session:<sha256 of the session id>`, each with the current
   one-hour expiry. A copy of Redis then yields no usable token.
 - **Validation** is one `GETEX`, which reads the entry and renews its expiry together.
-- **A rotated API key must still end every sign-in**, as #897 promises. Each session stores an HMAC of the key it was made
-  with, and is refused when the current key's differs. The restart used to do this.
-- **The cookie's signing key must stay the same**, so the stacks set `JUNIPER_CANOPY_SESSION_SECRET_KEY` from a secret file.
-  Today canopy makes a random one at each start.
-- **Sign-out** deletes the session's entry.
+- **A rotated API key must still end every sign-in**, as #897 promises. Each session stores a scrypt hash of the key it
+  was made with, salted with the cookie's signing key, and is refused when the current key's differs. The restart used to do
+  this.
+- **The cookie's signing key must stay the same**, so the stacks set `JUNIPER_CANOPY_SESSION_SECRET_KEY_FILE`. Nothing else
+  needs the key, so each stack makes its own and keeps it: `scripts/prepare_secrets.bash` for compose, the chart for Helm.
+  Without it canopy makes a random one at each start.
+- **Sign-out** deletes the session's entry and closes its WebSockets, which check the sign-in only when they connect.
 
 **When Redis is down, canopy behaves as it does today.** It also keeps every token in its own memory, and a token is good
 if either store knows it. Two cases follow:
 
 - A Redis outage changes nothing until canopy restarts, and then people sign in again.
-- A sign-out during an outage could be undone when Redis returns. canopy therefore keeps the deletion and repeats it.
+- A sign-out during an outage could be undone when Redis returns. canopy therefore keeps the deletion and repeats it. If
+  canopy also restarts before that, the deletion is lost, and a copy of the cookie works until its entry expires.
 
-Calls time out after 0.5 seconds, not today's 5, and a failure pauses Redis calls for 5 seconds. They use `redis.asyncio`,
+Calls time out after 0.5 seconds, as in step 1, and a failure pauses Redis calls for 5 seconds. They use `redis.asyncio`,
 because the CSRF check runs on the event loop. canopy's readiness does not depend on Redis; the tab and one log line per
 change report its state.
 
@@ -134,13 +141,12 @@ Each step also corrects the documents it makes true or false: `REDIS_INTEGRATION
 `REDIS_INTEGRATION_MANUAL.md` and `REDIS_INTEGRATION_REFERENCE.md` in juniper-canopy's `docs/redis/`, and the Redis row of
 its `docs/DEVELOPER_CHEATSHEET.md`.
 
-## 7. Decisions for the Overtoad
+## 7. What the Overtoad decided on 2026-12-31
 
-1. **What should Redis hold first?** Recommended: CSRF tokens and sign-ins (steps 1 to 3). The alternative is to stop after
-   step 2, with a Redis tab that works and no stored state.
-2. **Where should TLS be on?** Recommended: in Helm, not in compose (§4). TLS in compose needs a script that makes and
-   renews certificates on each host.
-3. **May the Helm chart drop the Bitnami subchart?** Recommended: yes. Keeping it means keeping an image that gets no
-   security fixes.
+1. **Redis holds CSRF tokens and sign-ins first** (steps 1 to 3). The alternative was to stop after step 2, with a Redis
+   tab that works and no stored state.
+2. **TLS is on in Helm, not in compose** (§4). TLS in compose would need a script that makes and renews certificates on
+   each host.
+3. **The Helm chart drops the Bitnami subchart.** Keeping it would mean keeping an image that gets no security fixes.
 
-Step 3's sign-in half waits for the decision on juniper-canopy#897. Steps 1 and 2 and the CSRF half do not.
+The order is step 1, step 2, step 3. The check that the tab reads `UP` in step 2 needs a canopy release with step 1.
