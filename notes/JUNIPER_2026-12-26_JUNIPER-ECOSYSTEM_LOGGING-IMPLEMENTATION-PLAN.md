@@ -3,7 +3,7 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
-- **Version**: 0.1.6
+- **Version**: 0.1.7
 - **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). The Overtoad requested phase 3's nine releases on 2026-12-30: all nine are on PyPI since 2026-12-31 (§3.1). Phase 4's PRs are merged, and two of its checks are open: a GPU host (LR-C7) and the LAN hosts themselves (LR-C8) (§2.2).
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
@@ -147,7 +147,7 @@ Each of 3.1 to 3.4 runs LR-33's kit (`juniper_logging.testing.precedence_cases`)
 | 4.4 | juniper-cascor-worker#271 | `util/test_installed_wheel.bash`, on x86-64 and arm64. **LR-C7 stays open**: no runner and no Docker daemon here has a GPU |
 | 4.5 | juniper-cascor-worker#271 and this note's PR | `ci-logging.yml`'s `lan-platforms` job, on Intel macOS (`macos-26-intel`; `macos-latest` is Apple silicon) and arm64 Linux. The hosts are in [`JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOGGING-LAN-HOST-CHECKLIST.md`](JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOGGING-LAN-HOST-CHECKLIST.md), and none has been checked. The worker does not install on turing natively: it needs torch 2.10 or newer, which has no Intel macOS wheel |
 
-- **Faults in the chart that predate this plan.** juniper-deploy#318 fixes two: the worker's default probe ran `kill`, which its image lacks, and the Redis tag the chart named is gone from Docker Hub. Two are open: cascor and canopy refuse to start without a bind attestation the chart does not make (SEC-F22), and the chart points canopy at a juniper-data key file that it does not mount, so canopy has no key for juniper-data (seen on kind, 2026-12-31).
+- **Faults in the chart that predate this plan.** juniper-deploy#318 fixes two: the worker's default probe ran `kill`, which its image lacks, and the Redis tag the chart named is gone from Docker Hub. juniper-deploy#320 (chart 3.0.0, 2026-12-31) fixes the other two: cascor and canopy refused to start without a bind attestation the chart did not make (SEC-F22), and the chart pointed canopy at a juniper-data key file that it did not mount. The dashboard is now private in a cluster, and the chart attests that itself.
 
 ---
 
