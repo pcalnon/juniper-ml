@@ -1,0 +1,95 @@
+FINDINGS -- lane L5R2C, the check and merge of the second look on line L5's pre-registration draft v0.5
+Session 16, 2026-12-30 (UTC). No value of the study's results is in this file. Rates below are from synthetic simulations.
+R = reports/2026-12-03_lmu-skill-reevaluation. r1 = tmp/reeval-l5-prereg-r1. r2 = tmp/reeval-l5-prereg-r2. Rule places are as in the frozen v0.5.
+COUNTS: BLOCKER 0, MAJOR 2, MINOR 7, NIT 1. The 20 findings under check: all accepted, one disposition changed (L5R2S-2, LIMIT to
+QUESTION), two questions settled (L5R-Q4, L5R-Q5), five fixes corrected. One row each: DISPOSITIONS_R2.txt.
+
+L5R2C-1   SEVERITY MAJOR   (on L5R2S-2)
+LOCATION  L5-9.3 (a); Part 8, L5-8.7; lane L5R2S's fix L5R2S-2+9
+DEFECT    The lane gave as a stated limit what is a choice. E3's presence is SUPPORTED by a union of unadjusted one-sided 5% tests, at
+          least 66 on volatility at one horizon, and no rule says how their number is controlled. With no effect anywhere such a union
+          supports in most draws where the margin is small against the noise. The Overtoad was not shown this when he ruled L5R-Q1.
+EVIDENCE  The plan's Part 10 (line 717) and v1.5's Part 9 (line 1048) ask this file for "the multiplicity control across the primary
+          comparisons (Holm)". Part 8 has no family for E3's presence, and L5-8.7 does not name it. In the like case, E1's FAILs, he
+          was asked and ruled Holm (L5P-Q8). QUESTIONS_L5R.txt, L5R-Q1, states a direction and not this. My sims.out reproduces the
+          lane's rates (about 8 to 10 draws in 10 at a margin of 1 standard error, 2 to 5 in 10 at 2.5) and finds that a Holm family
+          over the units, its p-values doubled for the free direction, holds 0.05 in every pattern tried. Without the doubling it
+          does not (up to 0.09).
+FIX       Question L5R-Q6: QUESTIONS_L5R2_checked.txt, DIALOG_FORMS_L5R2_checked.txt, candidate files A, B and C with their consequential
+          edits. The merged text states the fact and the reporting rule, which hold under every candidate.
+
+L5R2C-2   SEVERITY MAJOR   (on L5R2S-1, drafted question L5R-Q4)
+LOCATION  L5-9.3 (a), beside ruling L5R-Q1's text
+DEFECT    The finding is true: two programmers would differ. The question is not open. Its candidate B repeals half of a ratified row.
+EVIDENCE  The plan's E3 row says "or" (line 61). PR-3.8 ratifies it as written. L5-0.4 and L5-0.5 keep a Phase-1 rule from being
+          changed here. L5R-Q1's question quoted the row whole and moved the floor only. SETTLEMENT_L5R-Q4.txt.
+FIX       Merged entry "L5R2S-1-settled": one sentence, outside the ruled text. The statement printed twice, that ruling L5R-Q1 moves the
+          verdict toward SUPPORTED only, is then true, which the round 1 record (its section 3) left to this round.
+
+L5R2C-3   SEVERITY MINOR   (on L5R2S-3, drafted question L5R-Q5)
+LOCATION  L5-6.1 (c)
+DEFECT    True, but not a question: the ridge grid is a "(proposed)" parameter, which the draft gives this look to correct.
+EVIDENCE  The plan's E2 row ("the model's best readout", line 60); the pinned model's `_GCV_GRID`, whose lower end is 10^-6; the wider grid
+          contains the narrower. SETTLEMENT_L5R-Q5.txt.
+FIX       Merged entry "L5R2S-3-settled": the grid starts at 10^-6, and a choice at either end is reported.
+
+L5R2C-4   SEVERITY MINOR   (on the fix of L5R2S-11)
+LOCATION  L5-6.1 (c), the MLP readout's settings
+DEFECT    "At that readout's default settings otherwise" brings in the default's cap of 200 epochs. K1's protocol has 500. The model
+          would stop earlier than its rival for a reason that is not architecture, a lean of E2's presence toward SUPPORTED.
+EVIDENCE  tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py, `MLPReadoutSpec`; the draft's L5-6.1 for K1's 500.
+FIX       In the merged entry: the cap is 500, and a fit that ends at the cap is reported beside E2's presence. Marked proposed.
+
+L5R2C-5   SEVERITY MINOR   (on the numbers in the fixes of L5R2S-2, -4 and -6)
+LOCATION  L5-1.5 (c), L5-1.7, L5-9.3 (a)
+DEFECT    An independent simulation confirms each direction, but three printed ranges were too narrow or too broad in scope.
+EVIDENCE  sims.out. The union at a margin of 2.5 standard errors: 0.20 to 0.52 (the lane: 0.16 to 0.40). U3's bootstrap at 0.05 / 16:
+          about 6 times nominal at h 21 and 11 at h 63, on 400 series each, so rough (the lane: 4 and 7, on 1,500). The calibration fails
+          more often than not at h 42 and 63 (both rates in the band in 0.19 to 0.35 of samples), but not at h 21 (0.54).
+FIX       The ranges widened to hold both checks, "at the long horizons" replaced by "at h 42 and 63", and failure called the expected
+          outcome at h 63 only.
+
+L5R2C-6   SEVERITY MINOR   (on the account in L5R2S-2)
+LOCATION  L5-9.3 (a); the lane's DEFECT, "removed the only guard the supported branch had against chance"
+DEFECT    SUPPORTED was already such a union in v0.1 to v0.4. The floor condition limited which units entered, not their number.
+EVIDENCE  L5-9.3 (a) of the frozen v0.4 (R/validation/frozen/l5_prereg_v0_4.md once pushed).
+FIX       The merged sentence says that the earlier reading held some units back and was no control of their number.
+
+L5R2C-7   SEVERITY MINOR   (on lane L5F11's push-state edits)
+LOCATION  PD01, PD06, PD09, PD13, and PV03 and PV04 on VALUES_SPEC
+DEFECT    They have no place for a ruling made after the second look, and PD13 speaks only of the marks round 1 added, while the second
+          look's own fixes add "(proposed)" marks, which the draft's introduction says the review round attacks.
+FIX       merged_push_state_{draft,values_spec}.json: the lanes, counts, date and record filled, ruling L5R-Q6 and its files named, and
+          the marks the second look added said to be read by this check. L5R2F-5's text replaces PD18; L5R2F-4a and -4b are added.
+
+L5R2C-8   SEVERITY MINOR   (on the fix of L5R2F-2)
+LOCATION  L5-0.3 (c)
+DEFECT    The fix maps the paths under tmp/reeval-l5-prereg-r1/ but not those under tmp/reeval-l5-prereg-r2/, which the corrected text
+          cites (two settlements, the dispositions, the merged fixes): finding T-7 again. It also says every archived name of round 1
+          is led by its lane's, which COVERAGE.txt and the merged files are not.
+FIX       One sentence more in the merged entry, that clause corrected, and rows in MANIFEST_FINAL.txt.
+
+L5R2C-9   SEVERITY MINOR   (on the push's file list)
+LOCATION  r1/triage-2/manifest_rows.json as corrected
+DEFECT    Nothing listed the record of question L5R-Q6, the print archive's checksums, the sets of fixes one by one (L5R2F-6), or the
+          simulations three sentences of the pinned text rest on.
+FIX       MANIFEST_FINAL.txt and manifest_final.json. Names follow the round 1 record (r1/record/), which prints them.
+
+L5R2C-10  SEVERITY NIT   (on L5R2S-13 and L5R2F-3)
+LOCATION  L5-0.6 (4)
+DEFECT    Two sentences say one thing. The merged one carries both lanes' grounds: the plan's Part 9 defines K1 in float64.
+FIX       Merged entry "NPV5-1".
+
+CHECKED AND HELD
+- L5R2S-4, a limit is enough: PR-3.8 says "within Monte Carlo error of nominal" for this calibration and "at most" for the null arm, so
+  it is two-sided as written. A one-sided reading would be a new Phase-1 version.
+- L5R2S-6, a limit is enough: ruling L5D-Q8 kept PR-3.1's bootstrap with its measured size.
+- L5R2S-5, -7, -8 and -10 are settled by the rules they cite (PR-2.1 and PR-3.1; L5-8.1 and L5-8.2; PR-3.1; L5-4.8 and PR-3.6).
+- NPV5-1: K1's float64 training is no departure from the plan.
+- L5R2F-1: the print (0c130b25...) and draft_fixes.json (9a8468f3..., 24 entries) have the sha256 given, and main holds neither.
+- The orchestrator's five decisions: none found wrong.
+
+NOT VERIFIED
+- The real dependence and standard errors of E3's contrasts, and so how often chance would support on the study's data.
+- Whether T2.1's old lower ridge end, or the MLP's cap, would bind.
+- The simulations use normal contrasts or t(5) returns; none uses L5 data.

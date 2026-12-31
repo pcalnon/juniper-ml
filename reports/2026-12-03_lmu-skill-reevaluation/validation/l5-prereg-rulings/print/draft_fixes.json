@@ -1,0 +1,122 @@
+[
+ {
+  "id": "L5Q-21",
+  "old": "Needed because the addressee no longer exists; it changes no measurement.",
+  "new": "Needed because the addressee no longer exists; it changes no measurement. For the same reason a finding that bears on the closed arc's items R1 to R4 goes to the orchestrator (L5-11.5), where the plan's Part 4.3 has this arc report it \"to that session first\" (its Part 12: \"findings sent to that session first\")."
+ },
+ {
+  "id": "L5Q-21",
+  "old": "  - No other departure is proposed. Where the plan offers a choice",
+  "new": "  - (3) The plan's Part 4.8 asks that C5 (ii)'s configurations be timed and the budget written down \"before Phase 2 is scheduled\"; this file times them, with K1's, after its push and before the first training run (L5-6.7, L5-10.4 (1)), since no L5 run precedes the push (L5-0.3 (e)), and L5-10.5 counts them at their probes' projections. Needed because no probe was run before this file was drafted; it changes no measurement. Struck if Q21's candidate C is chosen.\n  - No other departure is proposed. Where the plan offers a choice"
+ },
+ {
+  "id": "L5Q-5",
+  "old": "the method-level test (Bartlett weights at b = 1, fixed-b critical value 3.764) with its measured size (L5-12.3 (b), **{OPEN: Q7}**);",
+  "new": "the method-level test (Bartlett weights at b = 1, fixed-b critical value 3.764) with its measured size (L5-12.3 (b), **{OPEN: Q7}**: candidate A's text, each measured size displayed beside a verdict is L5's own, the displayed test's rejection rate over T1.2's null arm on that configuration and dataset (L5-4.5, L5-4.6 (g)), with line L2's synthetic figure beside it; where no null arm runs, line L2's figure alone, so marked);"
+ },
+ {
+  "id": "L5Q-5",
+  "old": "v1.0's statistic is displayed beside with its measured size (**{OPEN: Q7}**)",
+  "new": "v1.0's statistic is displayed beside with its measured size (**{OPEN: Q7}**: as in (a))"
+ },
+ {
+  "id": "L5Q-12",
+  "old": "is evaluated and displayed at every horizon (L5-12.3 (a), **{OPEN: Q6}**).",
+  "new": "is evaluated and displayed at every horizon (L5-12.3 (a), **{OPEN: Q6}**: candidate A's text, evaluated as a 95% stationary-bootstrap interval, b by PR-3.1, B 2,000, deciding nothing)."
+ },
+ {
+  "id": "L5Q-25",
+  "old": "(`returns`, `returns_min`, `ret_range`, `absret`, `absret_range`: the LD note's Part 5)",
+  "new": "(`returns`, `returns_min`, `ret_range`, `absret`, `absret_range`: the LD note's Part 7)"
+ },
+ {
+  "id": "L5Q-22",
+  "old": "the oracle forecast is the injected signal itself, its sign read at each scored block's first row (where U1's position is set: PR-1.3), and p_h is the fraction of consecutive scored in-fold block pairs whose sign differs,",
+  "new": "**{OPEN: Q23}** candidate A's text: the oracle forecast of a scored block's target y_h is the injected signal summed over the block's h rows (at h 1, the signal at the block's row), and p_h is the fraction of consecutive scored in-fold block pairs whose summed signals differ in sign,"
+ },
+ {
+  "id": "L5Q-7",
+  "old": "for the own-ticker cells that hold a cross-sectionally demeaned R2, both readings of C3-16 (L5-2.6)",
+  "new": "for the own-ticker and market-wide cells that hold a cross-sectionally demeaned R2, both readings of C3-16 (L5-2.6)"
+ },
+ {
+  "id": "L5Q-8",
+  "old": "**{OPEN: Q10}** Candidate A's text: the values lane computes NF_h and q",
+  "new": "The values lane computes NF_h and q"
+ },
+ {
+  "id": "L5Q-7",
+  "old": "(the Phase-1 file's Part 9, carry item of v1.2; line L1's C3-16, the L1 note's Part 5). For an own-ticker effect whose mapped R2 is that of the cross-sectionally demeaned target (Wong et al.'s and Wolff and Echterling's among them), the values lane computes both readings of every PES cell such an effect enters:",
+  "new": "(the Phase-1 file's Part 9, carry item of v1.2; line L1's C3-16, the L1 note's Part 5; its market-wide cells hold such effects too, Feng et al.'s three mean cross-sectional rank ICs, by S4 of 2026-12-12T04:26:35Z). For an own-ticker or market-wide effect whose mapped R2 is that of the cross-sectionally demeaned target (Wong et al.'s and Wolff and Echterling's among the own-ticker ones; Feng et al.'s three in both kinds), the values lane computes both readings of every PES cell such an effect enters:"
+ },
+ {
+  "id": "L5Q-7",
+  "old": "**{OPEN: Q9}** Candidate A's text: the own-ticker median takes the multiplied value, the as-mapped reading reported beside it.",
+  "new": "**{OPEN: Q9}** Candidate A's text: an own-ticker or market-wide median that holds an effect whose mapped R2 is that of the cross-sectionally demeaned target takes the multiplied value; the as-mapped reading is reported beside it."
+ },
+ {
+  "id": "L5Q-1",
+  "old": "runs before any T1.2 run on LD's ruled columns; a configuration it ranks first on D that is not in (a) to (c) is added to T1.2 and to the factorial's cells before any of their results is read, as a logged deviation that is not post hoc (no L5 result read).",
+  "new": "runs before any T1.2 run on LD's ruled columns (the Phase-1 file needs it only before E0's share verdict, for the A.6 outcomes reported beside that share: PR-4.6, PR-3.3); a configuration it ranks first on D that is not in (a) to (c) is added to T1.2 and to the factorial's cells before any of their results is read, by this rule (PR-3.1 and PR-3.2 let this file add it), its execution logged (L5-0.4) and not post hoc (no L5 result read)."
+ },
+ {
+  "id": "L5Q-7",
+  "old": "C3-16's second reading among them (L5-2.5, L5-2.6), at most six per (cell, structure)",
+  "new": "C3-16's second readings among them (own-ticker and market-wide: L5-2.5, L5-2.6), at most seven per (cell, structure)"
+ },
+ {
+  "id": "L5Q-5",
+  "old": "each scored by (a) and (b), for E6's ratio and the known outcomes of L5-4.9. At h > 1,",
+  "new": "each scored by (a) and (b), for E6's ratio and the known outcomes of L5-4.9; (g) in the null arm only (L5-4.5), v1.0's U1 statistic and the method-level test (Bartlett weights at b = 1, critical value 3.764; its differential centered by its fold-position expectation, estimated over the arm's repetitions as line L2's calibration run estimated it: the L2 note's D4.7), whose rejection rates there are the measured sizes displayed beside U1's and U2's verdicts (L5-1.5 (a), (b); **{OPEN: Q7}**). At h > 1,"
+ },
+ {
+  "id": "L5Q-16",
+  "old": "(candidate A, the L2 note's D4-R6 recommendation: a Diebold-Mariano-type test on its own per-date loss differential, one minus the rank IC's per-date contribution, on the U2 route of its horizon,",
+  "new": "(candidate A, the L2 note's D4-R6 recommendation with L5-1.5 (e)'s lag set at h 1: a Diebold-Mariano-type test on its own per-date loss differential, one minus the rank IC's per-date contribution, on the route L5-1.5 (e) gives its horizon,"
+ },
+ {
+  "id": "L5Q-16",
+  "old": "candidate A: the 0-1 loss differential against the majority class on the U2 route, with L5-1.7's calibration",
+  "new": "candidate A: the 0-1 loss differential against the majority class on the route L5-1.5 (e) gives its horizon, with L5-1.7's calibration"
+ },
+ {
+  "id": "L5Q-18",
+  "old": "whose dates lie inside D's 2017-2024 pools: PR-1.3, PR-1.4)",
+  "new": "whose dates lie inside D's 2017-2024 pools: PR-1.3; the Phase-1 file's Part 1.4)"
+ },
+ {
+  "id": "L5Q-25",
+  "old": "both scale-free and reading none of LD's affected columns: the LD note's Part 5)",
+  "new": "both scale-free and reading none of LD's affected columns: the LD note's Part 7)"
+ },
+ {
+  "id": "L5Q-24",
+  "old": "(iv) linear and trees: eleven, counted where each runs.",
+  "new": "(iv) linear and trees: thirteen, counted where each runs."
+ },
+ {
+  "id": "L5Q-12",
+  "old": "or the statistic beyond the margin of **{OPEN: Q13}**,",
+  "new": "or the statistic beyond its margin (**{OPEN: Q13}**: candidate A's text, max(0.005, 0.1 |as-run value|) on cv_r2 and pooled R2, PR-6.5 (c), and on theta, PR-3.1's volatility statistic, by the same rule),"
+ },
+ {
+  "id": "L5Q-12",
+  "old": "**{OPEN: Q11}** fixes the pre-registered predictor, alpha, the drift size, the horizons, the aggregation over datasets, the rolling window's length and the share's margin; the rules are these:",
+  "new": "**{OPEN: Q11}** Candidate A's text: E7's predictor is the one-session lagged own return; alpha 0.05; drift 0.3 standardized; h 1 decides; replicated on two of C1 to C3 at one look-back; the rolling window has fold 0's training length; the share's margin is m_u at SESOI_U2,h. The rules are these:"
+ },
+ {
+  "id": "L5Q-19",
+  "old": "Candidate A's text: a cap of the CPU total BUDGET.md states for this design, at one BLAS thread with at most four processes;",
+  "new": "Candidate A's text: a cap of 763 CPU hours, BUDGET.md's upper total for the items it measures or extrapolates, plus each item it leaves unmeasured (T1.4, C5 (ii), T2.2, T3.4's tree arms, K1 in float64) at its timing probe's projection, logged before the first heavy run, at one BLAS thread with at most four processes;"
+ },
+ {
+  "id": "L5Q-19",
+  "old": "(blocks A, C and D, and P for E4's and E5's shares), and T2.1's seeds stop at 10.",
+  "new": "(blocks A, C and D, and P for E4's and E5's shares), and T2.1's seeds stop at 10. If the projected total still passes the cap once G, B, F and E are cut, no further run starts until the Overtoad has ruled on it, logged (proposed)."
+ },
+ {
+  "id": "L5Q-8",
+  "old": "(L5-2.4, **{OPEN: Q10}**)",
+  "new": "(L5-2.4)"
+ }
+]

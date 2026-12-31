@@ -1,0 +1,82 @@
+[
+ {
+  "id": "L5R2F-1",
+  "old": "by the pull request that pushes this file (review round 1 on v0.4, lane T's T-7).",
+  "new": "by the pull request that pushes this file (review round 1 on v0.4, lane T's T-7). For sixteen rulings of 2026-12-13 the archived question gives the chosen candidate's text as this file's v0.1 prints it, and does not print it (L5D-Q1 to L5D-Q5, L5D-Q8, L5D-Q12, whose candidate B is candidate A's print with its own values, and L5D-Q14 to L5D-Q22): that print, v0.1 with lane L5Q's 24 fixes applied, is archived, bytes unchanged, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/print/` as `l5_preregistration_DRAFT_v0_1.md` (sha256 `0c130b25...`) and `draft_fixes.json` (sha256 `9a8468f3...`), their sha256 in that directory's `SHA256SUMS`, by the same pull request (the second look on v0.5, lane L5R2F's L5R2F-1)."
+ },
+ {
+  "id": "L5R2F-2a",
+  "old": "the settlements and records this file cites for a reading or for a ruled text's history; the traceability table, Part 12)",
+  "new": "five of the settlements and records this file cites, lane L5Q19C's `SETTLEMENT.txt`, lane L5F10C's `SETTLEMENT_NPV4Q19_1.txt`, lane L5V4C's findings on v0.4, lane L5T's `TRIAGE.txt` of the values and v0.2's `CHANGES.md`; the map and the check of Part 2's printed values, `VALUE_MAP.json` and `check_values.py` of `tmp/reeval/l5/v0_5_edit/`; the traceability table, Part 12)"
+ },
+ {
+  "id": "L5R2F-2b",
+  "old": "The other `tmp/reeval/` paths this file names are the line's provenance, kept in the worktree under the repository's retention rule and not in the commit (review round 1 on v0.4, lane B's B-8 and B-2).",
+  "new": "The files of review round 1 that this file cites under `tmp/reeval-l5-prereg-r1/` are archived too: the frozen v0.4 pair in `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/`, the questions as asked and the forms shown with the rulings of 2026-12-30 (the header), and the lanes' findings, lane D's `PROPOSED_TEXTS.txt`, the triages' dispositions, and lane L5RC's findings, `COVERAGE.txt` and merged fixes in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-r1/`, a file name that several lanes used led by its lane's. Those of the second look, under `tmp/reeval-l5-prereg-r2/`, are archived likewise: the frozen v0.5 pair in `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/`, and its two lanes' files and lane L5R2C's check, its two settlements among them, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-r2/`. The other `tmp/reeval/` paths this file names are the line's provenance, the findings of the lanes that settled its other points among them (each settlement's reading is stated in this file where it is used), kept in the worktree under the repository's retention rule and not in the commit (review round 1 on v0.4, lane B's B-8 and B-2; the second look on v0.5, lane L5R2F's L5R2F-2)."
+ },
+ {
+  "id": "NPV5-1 (L5R2F-3+L5R2S-13)",
+  "old": "under the second the listing changes nothing (open point P3).",
+  "new": "under the second the listing changes nothing (open point P3). The review round, to which ruling L5D-Q12's text leaves the judgment (L5-6.1 (b)), reads it the second way: K1's float64 training departs from the notebook's published regime and not from the plan, which defines its reference K1 as \"Built with `dtype=\"float64\"` (Keras defaults to float32)\" (its Part 9, K1's row), names no precision among the listed elements of T2.1's protocol and prices those very runs in float64 (its Part 4.8); the listing stays, so that the ruling governs however the plan is read, and no rule, run or verdict moves (the second look on v0.5, lanes L5R2S and L5R2F, on lane L5F11's new point NPV5-1)."
+ },
+ {
+  "id": "L5R2S-7+6",
+  "old": "the level at which the percentile bound meets 0 (proposed) (B and the level corrected",
+  "new": "the level at which the percentile bound meets 0 (proposed), a set's p-value being the larger of its comparisons' with HAR and with GARCH(1,1), since both must hold (L5-8.2) and a claim has one p-value per set (L5-8.1), C3's the larger of its two universes' (PR-3.9), and the measured size displayed beside a U3 verdict (L5-1.7, L5-1.16) being the bootstrap's at nominal 0.05, which understates its distortion at the Holm levels: on a synthetic h-overlapping series of 1,265 dates it rejected at about twice nominal at 0.05 and, in two checks, at about 4 to 6 (h 21) and 7 to 11 (h 63) times nominal at 0.05 / 16, so that the calibration's rate at alpha / k is recorded beside it, deciding nothing (proposed; the second look on v0.5, lane L5R2S, L5R2S-6 and L5R2S-7) (B and the level corrected"
+ },
+ {
+  "id": "L5R2S-4",
+  "old": "review round 1's lane S, S-5; no calibration has run). Each rate is recorded with the comparison,",
+  "new": "review round 1's lane S, S-5; no calibration has run). At h 42 and 63 such a calibration fails more often than not for a route whose level is exact, because a short centered series resampled in blocks of a few elements returns means too near 0: on synthetic independent block returns, for which the t test on B - 1 is exact or nearly so, the two rates both fell within the band in about 1 to 3 samples in 10 at h 63 and about 4 to 6 in 10 at h 21, most failures being a rate below nominal at 2b. A failure there, at h 63 the expected outcome, is thus by itself no evidence of a distorted route; it leaves U1's and U2's routes in place (L5-1.8) and sends a route this file chooses to the fallback, and its direction, below or above nominal, is recorded with it (a limit; the criterion is PR-3.8's: the second look on v0.5, lane L5R2S, L5R2S-4). Each rate is recorded with the comparison,"
+ },
+ {
+  "id": "L5R2S-8",
+  "old": "so that a date's rows stay together, as PR-3.1's joint date-block bootstrap keeps them and as the tests' per-date sums assume, D4-R1, and T1.2's null arm likewise",
+  "new": "so that a date's rows stay together, as PR-3.1's joint date-block bootstrap keeps them and as the tests' per-date sums assume, D4-R1, a ticker that has no row at a drawn date, where a cut falls inside a date (L5-1.4), leaving its row out of that repetition, as PR-3.1's replicates score each cell \"on the rows it holds at the drawn dates\", and T1.2's null arm likewise"
+ },
+ {
+  "id": "L5R2S-5a",
+  "old": "Delta is the listed change itself and z is at alpha 0.05, the level its own tests are read at, k = 1;",
+  "new": "Delta is the listed change itself, taken on theta whatever statistic its own margin is read on (F_U3 is \"the change in theta\" and delta_3 q is in theta's units: PR-2.1), and z is at alpha 0.05, the level its own tests are read at, k = 1;"
+ },
+ {
+  "id": "L5R2S-5b",
+  "old": "so that no document named this operand; review round 1's lane S, S-10). q needs the baselines' forecasts",
+  "new": "so that no document named this operand; review round 1's lane S, S-10). In each of these uses, and in a U3 share's, the joint bootstrap's standard error is the larger of those at b and at 2b, PR-3.1's interval being \"the wider of those at b and at 2b\" (the second look on v0.5, lane L5R2S, L5R2S-5). q needs the baselines' forecasts"
+ },
+ {
+  "id": "L5R2S-10",
+  "old": "its floor is L5-4.10's step (ruling L5R-Q2).\n",
+  "new": "its floor is L5-4.10's step (ruling L5R-Q2). That step is read over the levels with R2 > 0, as the probit is, the level-0 run entering m_u alone; and where no such level has every level at and above it detecting in every run, a top level that detects under one of a cell's two signs included, the floor is censored (PR-3.6) (the second look on v0.5, lane L5R2S, L5R2S-10).\n"
+ },
+ {
+  "id": "L5R2S-11",
+  "old": "the MLP readout at the one width that matches K1's four-layer configuration in trainable parameters (proposed;",
+  "new": "the MLP readout (the pinned model's `MLPReadout`) at the one width whose count of trainable parameters is nearest K1's four-layer configuration's, no width need equaling it, the smaller of two as near, and at that readout's default settings otherwise but for its cap on epochs, 500 as K1's protocol has (its default is 200), with its early stopping read on the validation half, as K1's checkpoint is, and a fit that ends at the cap reported beside E2's presence (the second look on v0.5, lane L5R2S's L5R2S-11 and lane L5R2C's L5R2C-4) (proposed;"
+ },
+ {
+  "id": "L5R2S-3-settled",
+  "old": "the linear and the RFF readouts' ridge from 10^-2 to 10^6 in factors of 10 (L5-7.4 (c)'s grid),",
+  "new": "the linear and the RFF readouts' ridge from 10^-6 to 10^6 in factors of 10 (L5-7.4 (c)'s grid, made for returns, extended down to the lower end of the pinned model's own GCV grid, `_GCV_GRID` of its `readouts.py`, since the plan's E2 row sets K1 against \"the model's best readout\" and a lower end that binds would raise the model's error for a reason that is not architecture; a choice at either end of the grid is reported beside E2's presence: the second look on v0.5, lane L5R2S's L5R2S-3, lane L5R2C's `tmp/reeval-l5-prereg-r2/check/SETTLEMENT_L5R-Q5.txt`),"
+ },
+ {
+  "id": "L5R2S-12",
+  "old": "E4's share at h 1 then reads NOT MEASURABLE and E4 and E5 are not separated there (L5-9.4 (b)),",
+  "new": "E4's share at h 1 then reads NOT MEASURABLE unless it is SUPPORTED, and otherwise E4 and E5 are not separated there (L5-9.4 (b)),"
+ },
+ {
+  "id": "L5R2S-1-settled",
+  "old": "review round 1's lanes D and S, D-3 and S-11). The changes read: the study's F.1",
+  "new": "review round 1's lanes D and S, D-3 and S-11). A listed change that moves an A.6 outcome (PR-3.9), its interval excluding 0 in the direction of the change, supports E3's presence as one beyond its margin does, whatever its size against the margin and on any target, and is then no change within its margin for REFUTED: the plan's row joins the two by \"or\", PR-3.8 ratifies that row as written, a rule of the Phase-1 file is not changed here (L5-0.4), and ruling L5R-Q1, whose question quoted the row whole, moved the floor out of the supported branch and nothing else (settled from the documents after v0.4 printed the values, no rule changed: the second look on v0.5, lane L5R2S's L5R2S-1, lane L5R2C's `tmp/reeval-l5-prereg-r2/check/SETTLEMENT_L5R-Q4.txt`). The changes read: the study's F.1"
+ },
+ {
+  "id": "L5R2S-2+9",
+  "old": "where it said that a listed change read at such a unit does not support E3's presence, ruling L5R-Q1 changed it, as the sentences above now say).\n",
+  "new": "where it said that a listed change read at such a unit does not support E3's presence, ruling L5R-Q1 changed it, as the sentences above now say). How the two branches count, by this item's words: SUPPORTED asks one listed change, on any dataset, configuration and statistic it is read on (a unit, below); REFUTED asks every one. SUPPORTED is therefore a union of many tests, each at alpha 0.05 one-sided in whichever direction its change took, which no family of Part 8 holds. Where a margin is small against a contrast's standard error, chance alone then supports it often: with no change anywhere, on synthetic normal contrasts over T3.2's 22 datasets and three values of d at one horizon, in about 7 to 10 draws in 10 where the margin is at most 1.6 standard errors, and in about 2 to 5 in 10 where it is 2.5, over the patterns of dependence two checks tried; and an A.6 outcome near its boundary flips as \"a draw of noise\" (PR-3.3). This file's earlier reading held some such units back by its floor, which was no control of their number, and since ruling L5R-Q1 none is held back. So each SUPPORTED is reported with the number of units read at that horizon, the number that support in each direction, and each supporting unit's margin over its standard error, a description that decides nothing. On return targets the listed changes are T3.4's arms (iii) and (iv), run on D, C1 to C3 and the pooled design (L5-7.4), and T1.2 measures those arms' floors on the pooled design alone (L5-4.7 P), so that a change on D or on C1 to C3 has no measured floor and E3's presence on a return target is SUPPORTED or INCONCLUSIVE, never REFUTED (the second look on v0.5, lane L5R2S's L5R2S-2 and L5R2S-9, as lane L5R2C corrected them; no run of L5 made).\n"
+ },
+ {
+  "id": "L5R2C-list",
+  "old": "and B-14 (the reproductions belong to no block: L5-4.9 (c)).\n",
+  "new": "and B-14 (the reproductions belong to no block: L5-4.9 (c)). The second look on v0.5 settled these from the documents, as lane L5R2C checked them, no open point of v0.2 either (`tmp/reeval-l5-prereg-r2/check/DISPOSITIONS_R2.txt`): of lane L5R2S's, L5R2S-1 (a listed change that moves an A.6 outcome supports E3's presence, drafted as question L5R-Q4 and not asked: L5-9.3 (a)), L5R2S-3 (the lower end of T2.1's ridge grid, drafted as question L5R-Q5 and not asked, a proposed parameter changed: L5-6.1 (c)), L5R2S-5 (F_U3 taken on theta, at the larger of the standard errors at b and at 2b: L5-2.4 (b)), L5R2S-7 (one p-value per confirmation set over U3's two baselines: L5-1.5 (c)), L5R2S-8 (a ticker with no row at a drawn date: L5-1.9) and L5R2S-10 (the levels a step floor is read over, and its censoring: L5-4.8); and, of both lanes', lane L5F11's new point NPV5-1 (K1's float64 training is no departure from the plan: L5-0.6 (4)).\n"
+ }
+]

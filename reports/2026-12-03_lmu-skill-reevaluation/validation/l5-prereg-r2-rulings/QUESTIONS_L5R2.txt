@@ -1,0 +1,96 @@
+QUESTION FOR THE OVERTOAD, CHECKED -- the second look on line L5's pre-registration draft v0.5
+Lane L5R2C (the check of lanes L5R2S and L5R2F), session 16, 2026-12-30 (UTC). Plain text.
+The dialog form: DIALOG_FORMS_L5R2_checked.txt beside this file. Nothing here has been asked yet.
+
+No number of line L5's results is written here: only counts of units, rates from synthetic simulations, and exit codes.
+
+ONE QUESTION STANDS, and it should be ruled before the push, because the file binds from it.
+  L5R-Q6  How E3's presence controls the number of its tests          (NEW: lane L5R2S's L5R2S-2 gave it as a stated limit)
+TWO DRAFTED QUESTIONS ARE NOT RAISED: lane L5R2S's L5R-Q4 and L5R-Q5. The documents settle both: SETTLEMENT_L5R-Q4.txt and
+SETTLEMENT_L5R-Q5.txt beside this file. Their labels are not used again, so this question is L5R-Q6.
+
+The files the texts belong to: this lane's merged results, merged_draft_r2.md (the frozen v0.5 with merged_fixes_r2_draft.json, 16
+entries) and merged_values_spec_r2.txt (no entry: equal to the frozen file). Each candidate is candidate_fixes_L5R-Q6_<A|B|C>_draft.json,
+applied with util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict on merged_draft_r2.md. No candidate changes VALUES_SPEC, and each
+candidate_fixes_L5R-Q6_<A|B|C>_values_spec.json is an empty list. The texts carry <RULINGS-TIME>, the recording time of the ruling.
+ORDER OF APPLICATION, on each of the two files, one --strict pass per step:
+  1. merged_fixes_r2_{draft,values_spec}.json on the frozen v0.5 pair;
+  2. in one pass, candidate_fixes_L5R-Q6_<X>_ and consequential_L5R-Q6_<X>_{draft,values_spec}.json, X the candidate ruled;
+  3. merged_push_state_{draft,values_spec}.json, its placeholders filled.
+Proved for X = A, B and C (prove.out, proved/): every pass exits 0 with no NOT-FOUND, MULTIPLE or OVERLAP; check_values.py gives RESULT
+PASS with v0.5's counts; no ruled text is lost or changed; markdown structure 0 problems.
+
+What binds: the Phase-1 file v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md); the plan v0.11
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) where v1.5 does not depart from it; the archived
+rulings; the draft's L5-0.4 and L5-0.5. "Post hoc" below: the values of record were printed on 2026-12-27; no model run of line L5 exists.
+
+=====================================================================================================================
+L5R-Q6. E3's presence: how is the number of its tests controlled?
+=====================================================================================================================
+Must precede the push: YES. The rule decides when the verdict is SUPPORTED, and after the push a change is a new version of this file.
+
+The point. E3's presence is SUPPORTED when one listed change is detected beyond its margin, on any dataset, configuration or statistic it
+is read on. It is REFUTED only when every listed change is within its margin. So SUPPORTED is a union of many tests, each at 5% one-sided
+in whichever direction the change went. No rule says how their number is controlled, or that it is not.
+
+Premises (each read by this lane in its source; quoted words verbatim).
+P1. The plan's E3 row (plan line 61): "a representation or information-set change moves an A.6 outcome or cv_r2 beyond its margin on a
+    target above the floor ... / no such change at a floor below the SESOI." One change is enough; the row gives no error rate.
+P2. The plan's Part 10 (plan line 717) has this file fix "the multiplicity control across the primary comparisons (Holm)". The Phase-1
+    file's Part 9 (v1.5 line 1048) lists "the multiplicity control" among what line L5 sets.
+P3. The draft's Part 8 lists its families of tests. None holds E3's presence, and L5-8.7, "What is never a family", does not name it.
+P4. The precedents. E1's FAILs are counted under Holm (ruling L5P-Q8). E4's lags are adjusted by Bonferroni (PR-2.4). Each verdict on a
+    use case or a share has its Holm family (L5-8.1 to L5-8.3).
+P5. History. SUPPORTED was already such a union in v0.1 to v0.4. The floor condition those versions put on it kept some units out. It was
+    not a control of their number, and ruling L5R-Q1 removed it. The question of L5R-Q1 told him that the change could move the verdict
+    toward SUPPORTED only. It did not tell him that the branch is a union of unadjusted tests with nothing left to limit it.
+P6. How many. On volatility, T3.2's alignment contrast alone is read on 22 datasets at 3 values of d at one horizon: 66 tests, with the
+    study's F.1 and F.2 beside them at h 1.
+P7. What chance does. On synthetic normal contrasts with no change anywhere (lane L5R2S's sims.out, part 5, and this lane's sims.out),
+    at least one of the 66 supports in about 7 to 10 draws in 10 where the margin is at most 1.6 standard errors, and in about 2 to 5 in
+    10 where it is 2.5, over six patterns of dependence. Under A's family the rate was at most 0.05 in every pattern this lane tried;
+    without the doubling of the p-value it reached 0.09. The real ratio of margin to standard error, and the real dependence, are not
+    known: no run exists.
+P8. PR-3.8 ratifies the row "as written" and leaves its "values, tests and lag sets" to line L5. So a family is this file's to set, and
+    no new Phase-1 version is needed.
+
+Why the documents do not settle it: P2 asks for a multiplicity control and names Holm, but "across the primary comparisons" does not say
+whether a presence read on listed changes is one. P1 says one change is enough. A stated limit alone (the lane's fix) would choose the
+second reading for him, on a verdict that one of his rulings has just made easier to reach.
+
+Candidates.
+A (recommended). Holm decides. The units (one listed change on one dataset, configuration and statistic) form one Holm family per target
+   kind and horizon. A unit's p-value is twice its one-sided bootstrap p-value, since a change may go either way. A unit supports only
+   where Holm rejects it at 5%, its margin still asked. REFUTED is unchanged. The unadjusted verdict is reported beside, deciding nothing.
+   candidate_fixes_L5R-Q6_A_draft.json, 3 entries (L5-9.3 (a) twice, a new L5-8.8).
+B. The union decides, and the verdict under A's family is reported beside, deciding nothing.
+   candidate_fixes_L5R-Q6_B_draft.json, 2 entries.
+C. The union decides, and its rate of support by chance is a stated limit. candidate_fixes_L5R-Q6_C_draft.json, 2 entries.
+Under all three each SUPPORTED is reported with the number of units read, the number that support in each direction, and each supporting
+unit's margin over its standard error. No fourth candidate: a rule that several units must agree would change the ratified row (P1).
+
+Recommendation: A. Ground: the plan and the Phase-1 file ask this file for the control and the plan names Holm (P2); his own precedent for
+a verdict that any one of many tests can trigger is Holm (P4, L5P-Q8). Against A: it costs power. The family holds 66 or more units, so a
+real but modest change at one unit may no longer support, and the verdict is then INCONCLUSIVE. At the long horizons the bootstrap's own
+level is loose far in the tail (L5-1.5 (c)), so Holm holds there only approximately.
+
+Consequences by verdict (no value).
+- E3's presence. A: can move from SUPPORTED toward INCONCLUSIVE, never toward REFUTED, whose reading is unchanged. B and C: no verdict
+  moves from v0.5's.
+- Every other verdict (E3's share, the other causes, the use cases): unchanged under all three.
+Cost. A and B: 10,000 bootstrap resamples for these contrasts, on forecasts the runs already make; no added fit. C: text only. No code
+exists for L5's runs, nothing is rerun, and no Phase-1 version is needed (P8).
+Post hoc status. Each candidate is chosen after v0.4 printed the values and before any run of L5. Each text is labeled post hoc (PR-0.5).
+What was read before it: every value v0.4 prints, and the study's F.1 and F.2 as LD restates them, which are among the listed changes.
+Their outcome was known before the plan was written. A makes the verdict harder to reach, so it does not favor the plan's prior.
+
+=====================================================================================================================
+NOT RAISED, and why
+=====================================================================================================================
+L5R-Q4 (does a listed change that moves an A.6 outcome within its margin support E3's presence?): the plan's row says "or", PR-3.8 ratifies
+  it as written, and L5-0.4 keeps this file from changing a Phase-1 rule. SETTLEMENT_L5R-Q4.txt.
+L5R-Q5 (the lower end of T2.1's ridge grid): a "(proposed)" parameter corrected by the review, from the model's own grid and the plan's
+  "the model's best readout". SETTLEMENT_L5R-Q5.txt.
+L5R2S-4 (the calibration read one-sided): PR-3.8 says "within Monte Carlo error of nominal" for this calibration and "at most" for the null
+  arm, so the two-sided reading is the text's. A one-sided one would be a new Phase-1 version. The limit is stated.
+L5R2S-6 (the size of U3's bound in the tail): ruling L5D-Q8 kept PR-3.1's bootstrap with its measured size. The limit is stated.

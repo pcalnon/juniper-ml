@@ -1,0 +1,460 @@
+DISPOSITIONS -- lane L5RT2, triage of review round 1's findings on line L5's pre-registration draft v0.4
+=====================================================================================================================
+Session 15, 2026-12-29 (UTC). Plain text. Brief: tmp/reeval/briefs/L5_R1_TRIAGE.md. Scope: every finding of lane T
+but T-1 and T-10 (9 findings) and every finding of lane B (14 findings): 23 findings. Also in scope and at the end of
+this file: the version the push carries, and what this lane found beyond the findings.
+Frozen files: tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md (sha256 15d988e5...) and VALUES_SPEC_v0_4_frozen.txt
+(c304b885...); `sha256sum -c frozen.sha256` OK first (LOG.md step 1) and last (LOG.md, last step).
+"Line n" is a line of the frozen draft. R = reports/2026-12-03_lmu-skill-reevaluation. Every file named without a path
+is in this lane's directory, tmp/reeval-l5-prereg-r1/triage-2/. No value of the study's results is in this file: the
+numbers are CPU hours, counts, bytes, line numbers, times and sha256.
+
+COUNTS BY DISPOSITION (23 findings)
+  RULED-TEXT   5   T-2, T-3, T-4, T-5, T-6
+  CORRECTION  11   T-7, T-9, T-11, B-1, B-2, B-4, B-6, B-7, B-8, B-9, B-12
+  SETTLED      4   T-8, B-5, B-13, B-14
+  LIMIT        3   B-3, B-10, B-11
+  QUESTION     0   (one fallback question is drafted and held, RT2-Q1, for T-2: see T-2's block)
+  REJECT       0   (four findings hold but are corrected in part: T-2's remedy, T-6's extent, B-4's fix text, B-13's
+                   reading of the text; each is said in its block)
+  DUPLICATE    0
+Fix files: fixes_r1_draft.json (18 fixes) and fixes_r1_values_spec.json (2 fixes). Both apply with the arc's applier
+in --strict mode on the frozen files: apply_draft.out (APPLIED=18, no skip, no OVERLAP, exit code 0) and
+apply_values_spec.out (APPLIED=2, exit code 0). On the applied draft: tmp/reeval/l5/v0_4_edit/check_values.py RESULT
+PASS (check_values_applied.out); the arc's span checker, lane T's copy, 0 drops and 0 span hits on both files
+(span_check_draft.out, span_check_values_spec.out); this lane's absolute check, 2026-12-29_l5rt2_ruled_present.py,
+RESULT PASS (ruled_present.out: the four ruled texts that were absent from v0.4 are present once in the applied draft,
+none dropped); the repository's markdown structure screen, 0 problems.
+
+POST HOC STATUS, ONCE FOR ALL 23
+The values of record were computed on 2026-12-26 to 2026-12-27 and printed in v0.4; no model run of line L5 has been
+made. No disposition below changes a rule under which a value of Part 2 was computed, and none changes a printed
+value (check_values RESULT PASS). The five ruled-text edits lane T found were each made between 2026-12-13 and
+2026-12-21, before any value. Every rule this lane's fixes touch (the budget cap's arithmetic, the process cap, the
+landing checks, the archives) governs runs not yet made or files not yet pushed, so none is post hoc for a result
+(PR-0.5, L5-0.4 and L5-12.3 ask a post hoc label only where a result the change governs had been read). No disposition
+needs a change of the Phase-1 file.
+
+=====================================================================================================================
+T-2   lane T: MAJOR, RULED-TEXT          DISPOSITION: RULED-TEXT (the amendment kept and marked; no question)
+Finding: L5-10.5's sentence on what a cut never removes is not the print ruling L5D-Q21 chose.   HOLDS.
+History, from the files (history/history_T2_T3.out, columns T2old and T2new):
+  As ruled: candidate A of L5D-Q21, "L5-10.5 as printed" (R/validation/l5-prereg-rulings/QUESTIONS_FOR_THE_OVERTOAD.txt
+  lines 357-369; ANSWERS.txt lines 132-137). The print (tmp/reeval/l5/prereg_v0_2/v0_1_plus_draft_fixes.md): "a cut
+  never removes a cell whose floor or margin a verdict reads (blocks A, C and D, and P for E4's and E5's shares), and
+  T2.1's seeds stop at 10."
+  What the Overtoad was shown: the candidate as the question words it (lines 364-366), "blocks are cut whole from the
+  end of L5-4.7's order (G, B, F, E) before any of their results is read; A, C, D and P are never cut", and the
+  dialog's option (ANSWERS.txt line 134), "whole blocks are cut in a fixed order (longer horizons first) before any of
+  their results is read; core blocks are never cut". Neither holds the print's clause; both say what the amended
+  sentence says. The false clause stood only in the print the candidate's "Text:" line names.
+  Changed in: v0.2 (present in v0.1 and v0.1 with lane L5Q's fixes; absent from v0.2 on).
+  By: lane L5E, 2026-12-13, on checker L5E-C's finding C-2 (tmp/reeval/l5/prereg_v0_2/CHANGES.md line 134, V2-100:
+  "the question's own words ... in place of a gloss that block G's read floors contradicted").
+  Did a ruling order it: no. Did a later ruling require it: the print's assurance cannot stand beside three later
+  rulings. The Overtoad chose, on 2026-12-14 and 2026-12-19, options that state the cut of block G and what it is:
+  L5P-Q2 A "would cut the multi-day floor block"; L5P-Q19 A "so the multi-day block is still cut"; L5P-Q12 A "the
+  multi-day block included, which the recommended cap reading cuts at budget rates"
+  (R/validation/l5-open-points-rulings/ANSWERS.txt lines 38 and 111-114). Ruling L5P-Q16 C's text replaces the amended
+  sentence's last clause, and ruling L5P-Q17 A's text repeats "with A, C, D and P never cut".
+Why not a restoration: the print is false of block G, the first block the same ruled sentence cuts, whose floors and
+  margins the verdicts at h > 1 read (L5-9.4 (a), L5-7.5, L5-9.10). Restored, it would stand as a rule ("a cut never
+  removes a cell whose floor ... a verdict reads") against the cut order of its own sentence. The brief's own case
+  for this is "the amendment marked with its ruling".
+Why not a question: the two readings give different rules only if the print is read as protecting block G, and the
+  documents choose: the option shown with L5D-Q21 itself cuts the longer horizons first, and the three options quoted
+  above cut block G, with the Overtoad's answer on each. What is left is disclosure, which the mark and the review
+  record carry: that a clause of the print his ruling chose did not hold for block G. Lane T asks for his
+  confirmation and says its verdict is no without it; this lane's reading is that the option he chose and his three
+  later answers are that confirmation of the rule, and that the mark is the remedy for the wording. If the check lane
+  does not accept this, the question is drafted as a fallback, RT2-Q1 (QUESTIONS_DRAFT.txt, DIALOG_FORMS_DRAFT.txt,
+  candidate_fixes_RT2-Q1_A_draft.json and _B_draft.json: A, the amended sentence stands, confirmed as marked; B, the
+  print restored word for word with a sentence beside it saying that it does not hold for block G and that the cut
+  order governs). It would have to precede the push; it is not post hoc; no verdict differs between A and B.
+What the mark changes in what the rule gives: nothing. The cut order (G, then B, F, E) and the blocks never cut are
+  the print's and the question's.
+Fix: RT2-T5+T2 (the mark is a sentence after ruling L5P-Q16's sentence and its follow-on, before ruling L5P-Q19's
+  text; inside no ruled text).
+
+=====================================================================================================================
+T-3   lane T: MAJOR, RULED-TEXT          DISPOSITION: RULED-TEXT (restored as printed; the editor's point beside it)
+Finding: two segments of ruling L5P-Q19 A's text carry an insertion.   HOLDS.
+History (history/history_T2_T3.out, columns T3ruled1, T3ed1, T3ruled2, T3ed2):
+  As ruled: candidate A of L5P-Q19 (R/validation/l5-open-points-rulings/QUESTIONS_Q12_Q16_Q17_Q19_Q20.txt; the pool
+  copy tmp/reeval/l5/prereg_v0_3_pass2/ruled_fixes.json, L5P-Q19-A-t1 and L5P-Q19-A-c1): "T3.2's HAR and GARCH(1,1)
+  fits, its negative controls' refits among them (L5-7.2);" and "T3.2's HAR and GARCH(1,1) fits, L5-7.2;".
+  Changed in: v0.3's third revision (both ruled segments present from v0.3's second pass to rev2, absent from rev3 on).
+  By: lane L5RC, 2026-12-20, fixes L5RC-3a and L5RC-3b (tmp/reeval/l5/v0_3_rev2_check/fixes_proposed.json), which
+  inserted "beyond those the values lane makes for q (L5-2.4 (b))" and "beyond the values lane's".
+  Did a later ruling or checked settlement require the change inside the text: no. The point itself follows from the
+  documents (lane L5T's F7, tmp/reeval/l5/values_triage/TRIAGE.txt lines 173-178: the cap binds L5's runs after the
+  push; L5-0.7 (2a), line 52: "the values lane's CPU, the probe's included, is outside L5-10.5's 763-hour cap"), and
+  that is a reason to state it, not to write it into a ruled text.
+What the restoration changes in what the rule gives: nothing in the cap's count. The ruled text adds T3.2's HAR and
+  GARCH(1,1) fits to the cap at their probe's projection; the fits the values lane made for q were made before the
+  push, outside the cap, so they are on neither side of it ("A run whose projection is added to the cap stands on both
+  sides and causes no cut": the question as asked, line 74). The sentence beside the ruled text says so.
+Fixes: RT2-T3a and RT2-T3b (the two restorations); RT2-T3c+B3+B13 (the point, after open point P11's sentence; ruling
+  L5P-Q19 A's candidate ends with the sentence "The figure 763 is ruled ...", so the point cannot stand before it).
+Proof: ruled_present.out, L5P-Q19-A-t1 and L5P-Q19-A-c1: frozen x0, applied x1.
+
+=====================================================================================================================
+T-4   lane T: MINOR, RULED-TEXT          DISPOSITION: RULED-TEXT (the added clause moved out; the citation marked)
+Finding: L5-0.6 (2), ruled "as printed" (L5D-Q1 A), carries a changed cross-reference and an added clause.   HOLDS.
+History (history/history_T2b_T4_T5_T6.out, columns T4ref31, T4ref33, T4clause):
+  (a) "L5-3.1" became "L5-3.3" in v0.2: lane L5E, 2026-12-13, CHANGES.md line 136, V2-102, "the decoder is L5-3.3's,
+  not L5-3.1's: carried from v0.1 (checker L5E-C, C-8)". No ruling ordered it. The question as asked names L5-3.3
+  among the rules it moves (QUESTIONS_FOR_THE_OVERTOAD.txt line 29: "L5-0.6 (2), L5-10.1 (a), L5-3.3").
+  (b) The clause "and T1.4's bench copy at June's commits calls it nowhere (...: VERIFIED)" entered in v0.3's base:
+  lane L5PQ's fix DW-a (tmp/reeval/l5/points_check/v0_3_fixes_checked.json), a check made after the ruling.
+Disposition of (b): nothing required it inside the ruled sentence; the fix takes it out and states it in a sentence
+  after the ruling's entry.
+Disposition of (a): L5-3.1 is a wrong reference (the analytic decoder is L5-3.3's rule), so restoring it would restore
+  an error; the corrected citation stays and the same new sentence marks it, with its source.
+What this changes in what the rule gives: nothing. The gate's reading is the ruled one; the T1.4 check still stands in
+  the file, beside the ruled text.
+Fixes: RT2-T4a, RT2-T4b.
+
+=====================================================================================================================
+T-5   lane T: MINOR, RULED-TEXT          DISPOSITION: RULED-TEXT (restored as printed; the clause its own sentence)
+Finding: ruling L5P-Q16 C's segment ends with a period in the question; the draft has a colon and a clause.   HOLDS.
+History (history/history_T2b_T4_T5_T6.out, columns T5ruled, T5ed): the ruled segment is present in v0.3's second pass
+  at the step that entered the ruled texts and absent from the next step on. By: lane L5F2, fix F2-C1
+  (tmp/reeval/l5/prereg_v0_3_pass2/your_fixes_pass2.json), 2026-12-19, nine minutes after the ruling's recorded time.
+  Its content is the chosen option's own: "known only after the floor blocks have run, they cut no block, and past the
+  cap your stop-or-run answer applies" (ANSWERS.txt line 113). No ruling put it inside the ruled sentence.
+Fix: RT2-T5+T2 restores the period; the clause becomes a sentence of the file's own, said to be so, with its source.
+What this changes in what the rule gives: nothing.
+Proof: ruled_present.out, L5P-Q16-C-c2: frozen x0, applied x1.
+
+=====================================================================================================================
+T-6   lane T: MINOR, RULED-TEXT          DISPOSITION: RULED-TEXT (restored as printed, in two places; lane T saw one)
+Finding: a gloss was inserted inside ruling L5V-Q3 A's text (L5-7.2).   HOLDS, AND IS INCOMPLETE.
+History: (a) the gloss "; the train mean q's per-ticker train-mean variance forecast, L5-2.4 (b)" entered in rev5:
+  lane L5R4C's fix L5R4C-4a (tmp/reeval/l5/rev4_check/fixes_draft.json, file time 2026-12-21T04:03Z), after the ruling
+  (2026-12-20T13:51:31Z). (b) NOT IN LANE T'S FINDING: the candidate ends "... before any value: L5-0.4)." with a
+  period (tmp/reeval/l5/prereg_v0_3_rev/ruled_fixes_rev.json, L5V-Q3-A-t1); the draft has a semicolon there and a
+  further clause, since lane L5NQ's settled fix L5NQ-NPR1b (tmp/reeval/l5/npr_check/settled_fixes.json, file time
+  2026-12-20T14:18Z, 27 minutes after the ruling), which joined its sentence on T3.2's GARCH(1,1) to the ruled text.
+  Lane T's own output shows it (its T-6 evidence: 179 characters contiguous from offset 77 of 257, one short of the
+  end). Neither change was required inside the text by a ruling.
+Fix: RT2-T6 restores both; the gloss and the note on the period stand in a sentence beside the ruled text; the
+  sentence on T3.2's GARCH(1,1) follows as its own sentence, unchanged. No rule changes.
+Proof: ruled_present.out, L5V-Q3-A-t1: frozen x0, applied x1.
+
+=====================================================================================================================
+T-7   lane T: MAJOR, QUESTION            DISPOSITION: CORRECTION (an archive and one header sentence; no question)
+Finding: for six rulings (L5V-Q13, L5V-Q15 to L5V-Q19) the archived question names its candidate's text by a file
+  under tmp/ and does not print it; none of the 13 files is tracked.   HOLDS.
+Own evidence: `git ls-files | grep -c candidate_fixes` = 0; .gitignore line 75 ignores tmp/. The 13 files were hashed
+  again by this lane (2026-12-29_l5rt2_manifest.py refuses a file whose sha256 differs from lane T's
+  ruled_json_sha256.txt: 0 differences), and each one's text is present once in the applied draft or VALUES_SPEC
+  (ruled_present.out).
+Why no question: nothing is chosen. The files exist, their texts are in v0.4 verbatim, and archiving bytes is the
+  arc's practice for what a ruling was asked on.
+Fix: RT2-T7+T8 (the header says where the 13 files are archived); PUSH_MANIFEST.txt section C lists them with sha256
+  and bytes, under R/validation/l5-values-rulings/ruled-texts/, each under its scratch directory's name, with a
+  SHA256SUMS. The existing files of that archive, its own SHA256SUMS among them, are not changed.
+
+=====================================================================================================================
+T-8   lane T: MINOR, QUESTION            DISPOSITION: SETTLED (from the question's own header and the answer's record)
+Finding: the question L5V-Q18 as asked names two files for candidate A's text.   HOLDS.
+Own evidence: R/validation/l5-values-rulings/QUESTIONS_L5V_Q18.txt lines 12-13 (header: apply
+  "candidate_fixes_Q18_checked_<X>_draft.json") against line 131 (candidate A: "Text: candidate_fixes_Q18_A_draft.json").
+  The two files' texts differ by two inserted phrases, by this lane's own diff: "what ruling L5V-Q17's question lists
+  as read, " and " whose path A". Neither adds a rule. ANSWERS.txt line 112 names the checked files as "Record of the
+  ruled text". v0.4 holds the checked text once and the unchecked one nowhere.
+Settlement: the checked file is the record: the question's header, its proof (every applier run named there is on the
+  checked files) and the answer's record all name it, and one "Text:" line does not outweigh them. No value or result
+  is governed: the ruling's own post hoc label (PR-0.5, already in the draft) is unchanged.
+Fix: RT2-T7+T8 states it in the header, and the unchecked file is archived beside the checked one
+  (PUSH_MANIFEST.txt section C) so that the two-phrase difference can be read. The review record tells the Overtoad.
+
+=====================================================================================================================
+T-9   lane T: MINOR, TEXT                DISPOSITION: CORRECTION (the table brought to v0.4 in one file)
+Finding: no traceability file has a row for a source after rev6; the table named as current has stale cells; every
+  such file is under tmp/.   HOLDS.
+Which file is current: tmp/reeval/l5/prereg_v0_3_rev/TRACEABILITY_v0_3_rev3.md (sha256 36d5f63a..., 707 lines, sections
+  A to S, 203 requirement rows) with lane L5F6's tmp/reeval/l5/rev6_edit/TRACEABILITY_v0_3_rev6.md (sha256 675d2d62...,
+  14 rows) for rev6. Nothing later exists; line 343 names CHANGES files for rev7 to v0.4.
+The three stale cells of T-9, each verified in the file:
+  1. A17 (line 44 of the rev3 table), the draft-rule cell: "L5-2.1, L5-2.2 (placeholders for the values lane)". v0.4
+     prints the values.
+  2. N20 (line 666), the status cell: "OPEN: new point NPR3-1". Settled in v0.3's fourth change, one sentence in
+     L5-2.4 (b) and its twin in VALUES_SPEC V11 (the draft's header, line 6; tmp/reeval/s11/npr3_1_draft.json).
+  3. The id D12 used twice in section D (lines 132 and 141). The second, section D's last row, is renumbered D21; its
+     status ("a count check by the values lane before any PES value") predated the count and is brought in line with
+     row D16.
+  A fourth, this lane's own: rev6's row 6, status "COVERED (code not yet written)"; v0.4's L5-0.7 (2c) records the
+     builders as made by lane L5VC6 before the values lane's run of record.
+The 12 missing rows, each with the rule that carries it in v0.4 (found by a search of the frozen files for each id):
+  L5V-Q15  L5-2.4 (b); VALUES_SPEC V11, G2            NPV4-2   L5-2.4 (b), the paragraph after its table; L5-12.5
+  L5V-Q16  L5-1.11; VALUES_SPEC G2, V11               NPV4-3   the sentence after L5-2.2's table; L5-12.5
+  L5V-Q17  L5-1.11; VALUES_SPEC V11                   NPV4-4   L5-2.4 (b), the paragraph after its table; L5-1.11
+  L5V-Q18  L5-1.11; VALUES_SPEC G2                    NPV4-5   L5-0.3 (a); no text
+  L5V-Q19  L5-6.5; L5-2.4 (b), that paragraph         NPV4-6   L5-2.1; VALUES_SPEC OUTPUT
+  NPV4Q19-1  L5-9.3 (a); L5-2.4 (b); L5-6.5           NPV4-7   L5-0.3 (a); no text
+  Six more sources that L5-12.5 names had no row either and get one: L5Q15C-1 (L5-2.4 (b); V11), NPR7-1 (L5-2.4 (b);
+  V10, V11), NPR8F-1 (L5-1.11; G2), L5VC6-N1 (L5-2.7; V12), the drafted L5V-Q14 (L5-7.7) and the values' entry
+  (the sentence before L5-2.1; L5-2.1 to L5-2.7; L5-11.1).
+The corrected table: TRACEABILITY_v0_4_r1.md, built by 2026-12-29_l5rt2_traceability.py from the two tables, every row
+  kept: sections A to S with the three cells corrected (203 requirement rows: COVERED 193, NOT APPLICABLE 10, OPEN 0;
+  no id repeated), section T (rev6's 14 rows, one cell corrected), section U (18 new rows: COVERED 16, NOT APPLICABLE
+  2). Each corrected cell says what it read before. Markdown structure screen: 0 problems; spelling: clean.
+Fix: RT2-T9 (Part 12's opening paragraph names the file); it is archived with the push (PUSH_MANIFEST.txt section B).
+Not done: this lane did not re-derive the 203 rows of sections A to S (lane T rebuilt 122 requirement rows on its own
+  and found each mapped); the rule labels of those sections are v0.3's, which lane T found all present in v0.4.
+
+=====================================================================================================================
+T-11  lane T: MINOR, TEXT                DISPOSITION: CORRECTION (of the check, not of the draft; no draft text)
+Finding: the arc's span checker is relative, so a ruled text already reworded in the base is invisible to it, and its
+  pool holds no ruling whose text is "as printed".   HOLDS.
+Own evidence: this lane ran lane T's copy of the checker on its own fixes. On the frozen draft it reports 0 drops and
+  0 hits while four ruled texts of its own pool are absent from that draft (ruled_present.out, the four GAINED rows).
+  It did catch one thing: lane B's fix B-4 as written changes the sentence that the pool's copy of ruling L5P-Q12 A's
+  consequential repeats as its anchor (see B-4). The brief names the checker at
+  tmp/reeval/l5/v0_4_check/check_ruled_spans.py; the file is tmp/reeval/l5/v0_4_q19_check/check_ruled_spans.py.
+What the check of v0.5 must do instead, as a gate before the second look and again before the push:
+  1. Absolute presence. For every one of the 61 rulings, the text the answer names is present exactly once in the
+     file to be pushed, with the ruling's recorded time where the candidate has its time marker: the new segments
+     quoted in the three archives' questions, and the texts of the 13 JSON files of T-7.
+  2. The rulings whose text is "as printed" (the L5D series): each rule compared word for word with the print as asked
+     (tmp/reeval/l5/prereg_v0_2/v0_1_plus_draft_fixes.md), every difference either a later ruling's marked text or a
+     difference on a list written into the review record: after this round, L5-10.5's amended sentence (T-2) and the
+     citation in L5-0.6 (2) (T-4), and no other.
+  3. Sentence ends. A ruled segment that ends a sentence in its candidate ends a sentence in the file (T-5 and the
+     second half of T-6 were a period turned into a colon or a semicolon; a search for the segment less its last
+     character does not see that).
+  4. The relative checker stays as the check of each edit step. Its hit on an anchor (the sentence a ruled text
+     follows) is read by a person: an anchor is not ruled text, but the pool copy repeats it.
+  2026-12-29_l5rt2_ruled_present.py is this lane's version of step 1 for the ruled_*.json pool and the 13 files; lane
+  T's two scripts cover the quoted segments. Four pool texts are absent before and after this lane's fixes; each was
+  read: three repeat an anchor that a later marked text moved away from the ruled segment (L5P-Q13-A-t1,
+  L5P-Q16-C-t1, the VALUES_SPEC text of L5V-Q13 B), and one is no ruling (N3-b, the timing probes' designs, proposed).
+Post hoc: not applicable (a check's design).
+
+=====================================================================================================================
+B-1   lane B: MAJOR, TEXT                DISPOSITION: CORRECTION (lane B's text, the archive's path named)
+Finding: the values code of record and its pinned inputs exist only in the worktree's ignored scratch, and L5-0.3 (d)
+  as written cannot be met by code that ran before this file existed.   HOLDS.
+Own evidence: `git ls-files | grep -c "l5v_\|values_code"` = 0; values.json's meta names the driver, V0.json,
+  TABLE_checked.json, TOLERANCES.json and the two rev8 files by tmp/ path (lane B's values_json_meta.txt lines 18, 23,
+  169, 201, 205, 638); the ten code files and TOLERANCES.json match the code tree's own SHA256SUMS (sha256 8bd67b39...,
+  the figure L5-11.1 prints).
+Fixes: RT2-B1 (L5-0.3 (d): the exception and the archive), RT2-B1-VS (VALUES_SPEC's sentence). PUSH_MANIFEST.txt
+  section A lists the 16 files under R/l5/values_code/ and what each gate returns on them. No rule, margin, test or
+  value changes; not post hoc. The archive is proposed, not asked: it is the plan's Part 4.4 (every script lands) met
+  without renaming a file whose sha256 values.json records.
+
+=====================================================================================================================
+B-2   lane B: MAJOR, TEXT                DISPOSITION: CORRECTION (an archive and one sentence in L5-0.3 (c))
+Finding: the file binds through 164 distinct tmp/reeval/ paths, rule-bearing ones among them.   HOLDS (164 recounted;
+  90 in VALUES_SPEC).
+Fix: RT2-B8a+B2: the documents the rules read are archived, bytes unchanged, under R/validation/l5-prereg-sources/,
+  each at its path below tmp/reeval/, so that `tmp/reeval/<path>` in the text maps to one archived path by rule and
+  no index is needed. PUSH_MANIFEST.txt section B: 31 files (BUDGET.md; lane L5U's recount, its script and output; the
+  decode-weights search; the timing probe of record, its estimate and the calendar check; three settlement files; lane
+  L5T's TRIAGE.txt and v0.2's CHANGES.md, which this round's marks cite; 17 of the arc's 18 rules files; the
+  traceability table) and a SHA256SUMS.
+One file is left out, for a reason found by running the gate: tmp/reeval/briefs/COMMON_RULES_S3.md line 28 quotes, as
+  its example of what the secret scanner reads as a credential, such a string, and the repository's pinned gitleaks
+  reports it (gates/gitleaks_first_run.txt). The file is small, so the commit scan would report it too. The fix text
+  says so; what L5-1.1 (c) cites that file for is stated in L5-1.1 (c) itself.
+Which files are rule-bearing is this lane's judgment (a rule reads the file's content, or a mark cites it for a ruled
+  text's history); the other tmp/reeval/ paths are provenance, kept under the repository's retention rule. Not post hoc.
+
+=====================================================================================================================
+B-3   lane B: MAJOR, TEXT                DISPOSITION: LIMIT (stated where the rule stands)
+Finding: at the rates on record the runs counted within the 763 come to about 805 CPU hours, 42 over, so block G is
+  cut whole unless the probes come in about 5% lower; the binding text omits it.   HOLDS.
+Own derivation: 712.4 + 92.6 = 805.0; 805.0 - 763 = 42.0; block G with both pooled look-backs 163.0; 805.0 - 163.0 =
+  642.0, under the cap; break-even rate factor 763 / 805.0 = 0.948. The 86.6 of "about 87 to 93" is at six value
+  levels, which v0.4's design does not have (L5-4.3: seven). Sources: tmp/reeval/l5/unverified/budget_recompute.out
+  and lane B's budget_rederive.txt; the question L5P-Q19 as asked ("about 807", with T3.2's negative controls on the
+  second pooled dataset).
+Why a limit: nothing is wrong against a source and no rule can change: the cap and the cut order are ruled, with this
+  consequence in the options chosen (see T-2). The file should say what its own figures give.
+Fix: RT2-T3c+B3+B13, the B-3 part, after open point P11's sentence and before ruling L5P-Q17's text; inside neither.
+  It prints CPU hours on record and no value. Not post hoc.
+
+=====================================================================================================================
+B-4   lane B: MINOR, TEXT                DISPOSITION: CORRECTION (lane B's point; its fix text replaced)
+Finding: L5-4.7 gives the order A, D, C, P, E, F, B, G and cites L5-10.4, which runs A, D, C, E, F, B and then P and G.
+  HOLDS (lines 209, 324, 325).
+Lane B's fix rewords the parenthesis of the sentence "Order within the budget: ...". That sentence is the anchor
+  ruling L5P-Q12 A's consequential follows, and the pool's copy of that ruled text repeats it
+  (tmp/reeval/l5/prereg_v0_3_pass2/ruled_fixes.json, L5P-Q12-A-c1); the span checker reports lane B's edit as a hit and
+  a drop. Lane B is right that the anchor is not ruled text (the question says the ruled sentence comes "after" it),
+  but a fix that makes the arc's checker fail is not the smallest one.
+Fix: RT2-B4 leaves the sentence as it stands and says the same thing in a sentence after the ruled one. Not post hoc:
+  no cut, block or verdict moves.
+
+=====================================================================================================================
+B-5   lane B: MAJOR, TEXT                DISPOSITION: SETTLED (from the documents, before any run of L5)
+Finding: "four processes ..., each at one BLAS thread" bounds neither TensorFlow's thread pools nor LightGBM's, and
+  the cap's unit is undefined for those runs.   HOLDS (`grep -c 'intra\|inter-op\|inter_op\|TF_NUM\|num_threads'` on
+  the frozen draft = 0; the run of record set the four *_NUM_THREADS variables to 1, which bind neither).
+Settlement: tmp/reeval/briefs/COMMON_RULES.md line 26, "Never use more than 4 cores in total", with L5-1.2's four
+  processes and ruling L5D-Q21's "at one BLAS thread with at most four processes", gives one thread per process in
+  every pool; and a cap in CPU hours counts CPU seconds, which is what the operating system accounts per process over
+  its threads. The one choice lane B names (four one-thread processes, not one four-thread process) is made by the
+  ruled words "at most four processes" at one thread each.
+Post hoc: no. No run of L5 has been made; no value of Part 2 was computed by TensorFlow or LightGBM; the settlement
+  fixes how a run executes and what a probe times. It could move K1's training wall time and nothing a verdict reads.
+Fix: RT2-B5+B6 (L5-1.2, a sentence of the file's own; L5-10.5 and L5-10.4 (1), ruled texts, are not touched).
+
+=====================================================================================================================
+B-6   lane B: MINOR, TEXT                DISPOSITION: CORRECTION (lane B's text)
+Finding: L5-1.2 omits the two hazards that can end L5's own long runs (the orphan reaper's reading of a detached run;
+  temporary files in the system directory).   HOLDS (`grep -c 'juniper-experiments\|\.pid\|TMPDIR\|detached'` = 0;
+  COMMON_RULES_S14.md lines 30-32; tmp/reeval/l5/values_run2/run_l5v.bash lines 3-5 and 16-17; the repository's
+  AGENTS.md, Hazards, first and last items).
+Fix: RT2-B5+B6. Not post hoc.
+
+=====================================================================================================================
+B-7   lane B: MINOR, TEXT                DISPOSITION: CORRECTION (lane B's text, one claim limited to what was run)
+Finding: two of L5-11.3's checks are scratch files; the list omits the Sequence Safety screen, the secret scanner's
+  reading of field names, and that G-TMP and G-PATH do not read reports/ while CodeQL does.   HOLDS
+  (`git ls-files 'util/ad-hoc/*unused_module*' 'util/ad-hoc/*loopvar*'` is empty).
+Changed from lane B's text: lane B writes that values.json passes the commit scan "only because its labels hold a |".
+  Nobody ran the commit scan (it needs a commit). The fix says what was run: the rule's expression matches nothing in
+  values.json read as one fragment, by lane B's emulation; the scan itself runs on the pull request. This lane's run
+  of the engine in directory mode confirms the hazard on a second file (B-2: COMMON_RULES_S3.md).
+Fix: RT2-B7. Not post hoc.
+
+=====================================================================================================================
+B-8   lane B: MINOR, TEXT                DISPOSITION: CORRECTION (the installed paths named; one sha256 file for all)
+Finding: the text names an installed path for four files and a scratch path for VALUES_SPEC, COMMAND.txt and ARGS.txt;
+  STATUS.txt is named by no rule; only the pre-registration's sha256 is recorded.   HOLDS (the paths under R/l5/ in the
+  frozen draft are the four lane B lists).
+Fixes: RT2-B8a+B2 (L5-0.3 (c): every other file the push installs under R/l5/ is recorded in R/l5/SHA256SUMS, whose own
+  sha256 the log's first row records), RT2-B8b (the sentence before L5-2.1: VALUES_SPEC's installed path), RT2-B8c
+  (L5-11.1: STATUS.txt named; the three files' installed directory), RT2-B8-VS (VALUES_SPEC names its own installed
+  path). The names follow the Phase-1 file's form (PUSH_MANIFEST.txt section A). "planned name" is a push-state edit
+  (B-9). Not post hoc.
+
+=====================================================================================================================
+B-9   lane B: MINOR, TEXT                DISPOSITION: CORRECTION (made at the push's assembly; no fix entry now)
+Finding: statements true of the draft and false of the pushed bytes.   HOLDS. The spans, recounted on the frozen
+  files: "a DRAFT" and "It binds nothing." (line 6, once each); "this draft records none" (line 7); "the plan, the plan
+  of record: ... v0.11" (line 9); "**Review record**: none yet." (line 27); "planned name" (lines 38, 99, 101; once in
+  VALUES_SPEC) and "is where these bytes are to be installed" (line 99); "this draft" (six times, lines 7, 29, 81, 99;
+  once in VALUES_SPEC); L5-0.7's steps (4) and (5) with no "done" (line 52); the version line itself.
+Why no fix entry now: each new text states a fact that does not exist yet (the review record's name and counts, the
+  second look, the version, the plan's next version). PUSH_MANIFEST.txt section 5 lists the spans and what each must
+  say; the editor makes them in one listed pass, and the second look replays that pass (see "The version" below).
+Not post hoc.
+
+=====================================================================================================================
+B-10  lane B: NIT, TEXT                  DISPOSITION: LIMIT (stated in the push's procedure; no text)
+Finding: markdownlint does not read reports/; if it did the file would fail; a direct run of the hook's `--fix` or of
+  end-of-file-fixer on the installed file would change pinned bytes.   HOLDS (.pre-commit-config.yaml lines 41-62: the
+  global exclude lists `reports/.*`; the frozen file ends with an empty line).
+No fix: reflowing a 287,379-byte text after its review, to satisfy a linter that does not read it, would change every
+  line the review read. The file's last empty line stays: dropping it is a change to bytes for no gate.
+Procedure (PUSH_MANIFEST.txt section 6): `sha256sum -c` on the installed files as the last step before the commit and
+  again on the pull request's head; no `--fix` tool and no `pre-commit run --all-files` with the exclude lifted.
+
+=====================================================================================================================
+B-11  lane B: MINOR, TEXT                DISPOSITION: LIMIT (a gate result that only the pull request gives)
+Finding: the pinned gitleaks reports one finding on values.json in directory mode, an artifact of that mode's
+  chunking.   REPRODUCED: this lane's run on its staging copy reports the same line, 259495, rule generic-api-key
+  (gates/gitleaks_stdout.txt, gates/gitleaks_report.json, redacted). Lane B's emulation of the rule on the file as one
+  fragment gives 0 matches; this lane did not repeat the emulation and could not run the commit scan either.
+No fix to text or bytes. Procedure (PUSH_MANIFEST.txt section 6): read the Security Scan on the pull request's first
+  head; if it reports this line, the remedy that keeps the pinned bytes is a commit-scoped .gitleaksignore entry in a
+  second commit of the same pull request, under a class comment. Renaming the field would change values.json's sha256
+  and unprint Part 2.
+
+=====================================================================================================================
+B-12  lane B: MINOR, TEXT                DISPOSITION: CORRECTION (lane B's text)
+Finding: two input sha256 that values.json records no longer match, or will not match, the files at their paths on
+  main.   HOLDS. Own evidence: `git show c496113b:R/validation/l5-values-rulings/ANSWERS.txt | sha256sum` = 11da3044...,
+  the recorded figure; the file on main now differs (rulings L5V-Q18 and L5V-Q19 appended: juniper-ml#3157,
+  juniper-ml#3188). The plan's recorded sha256 is v0.11's, which the plan's next version replaces (L5-0.3 (c)).
+Fix: RT2-B12 (L5-2.1). Not post hoc: the run read those bytes; the text says which and why.
+
+=====================================================================================================================
+B-13  lane B: MINOR, QUESTION            DISPOSITION: SETTLED (from the documents; lane B's reading of one part wrong)
+Finding: the cap's arithmetic does not fix (1) which figure of a probe is its projection, (2) whether CPU spent beyond
+  a projection moves the running total, (3) whether a failed and repeated run's CPU counts.
+(2) Lane B says the text settles it as "projections only", so that an overrun cuts nothing. THE DOCUMENTS SAY THE
+  OPPOSITE. The question of ruling L5P-Q17 as asked (QUESTIONS_Q12_Q16_Q17_Q19_Q20.txt lines 278-279) gives the reason
+  for the words its ruled text carries, "each cut, or run before the excess appears": "a block whose results have been
+  read cannot be cut, and T2.1's seeds beyond 10 (L5P-Q16 C) or a run longer than its probe projected can take the
+  running total past the cap after that". So the running total counts CPU as spent, and the ruled stop applies to it.
+(3) The cap "binds L5's runs after the push" (L5-0.7 (2a), line 52) and is in CPU hours; a run that failed is a run
+  (L5-11.1 reports the failed one too), and its CPU was spent. Counted. This is also the conservative reading, which
+  lane B says the editor may take without the Overtoad.
+(1) L5-10.4 (1) designs each probe as one unit of what it times, and (1b) projects "ten replicates of one calibration
+  ..., projected to R 1,000": a projection is the probe's CPU seconds scaled to the count of units, one figure per
+  probe. The median and the maximum of the timing probe of record are the values lane's, outside the cap. A one-unit
+  probe carries that unit's error; the running total, counting CPU as spent, is what corrects it.
+Post hoc: no. It governs no value of Part 2 and no result; no probe and no run of L5 has been made. What it could
+  move: which of blocks G, B, F and E is cut, and when the ruled stop applies; it moves them toward the cap being
+  honored as spent.
+Fix: RT2-T3c+B3+B13, the B-13 part: a sentence of the file's own beside the ruled texts, inside none.
+
+=====================================================================================================================
+B-14  lane B: NIT, TEXT                  DISPOSITION: SETTLED (a reading of L5-4.7's blocks and of "blocking")
+Finding: L5-4.9 (c)'s reproduction of the study's power table belongs to no block of L5-4.7, and the rule does not say
+  it runs whether or not block B is cut.   HOLDS.
+Settlement: the reproduction runs the oracle arms (no fit: BUDGET.md section 2, "negligible") on the study's own
+  twenty datasets and seven levels; block B is the i.i.d. structure on D's twelve datasets (L5-4.7). So it is no
+  block's, no cut reaches it, and "reported and blocking" has it run before any T1.2 floor is read. Not post hoc: no
+  floor has been run.
+Fix: RT2-B14 (appended to L5-4.9 (c); lane B wrote no fix entry, since L5-4.9 is also lanes D's and S's ground: the
+  editor checks this span against lane L5RT1's fixes).
+
+=====================================================================================================================
+THE VERSION THE PUSH CARRIES
+From the documents: L5-0.3 (a) (line 38) has the review round read v0.4 and ends "a file changed after its review is
+not the reviewed file"; L5-0.7 (4) and (5) (line 52): "the review round runs on v0.4 ..., its fixes applied by an
+editor; (5) the file is pushed". The plan's Part 4.5 has a round-n review aimed at what round n-1 changed and a
+record of finding, verdict and what changed. The Phase-1 file's precedent (its line 6; R/validation/
+prereg_round1_record.md, prereg_round2_record.md, frozen/prereg_v0_1.md, prereg_v0_2.md): v0.1 reviewed by three
+lanes; v0.2 with round 1's corrections; a second look by two lanes on v0.2; pushed as v1.0.
+So:
+  1. The corrected text is v0.5: v0.4 with round 1's accepted fixes (both triages', after their check) and any ruling
+     the round's questions get. It is not pushed under the name v0.4.
+  2. The documents require a second look at v0.5 before the push. L5-0.3 (a)'s last sentence makes v0.5 an unreviewed
+     file until something reads it; the plan's Part 4.5 says what that reading is aimed at (what round 1 changed);
+     the Phase-1 file did exactly this. Its scope: every span round 1's fixes changed; the absolute check of the ruled
+     texts (T-11's steps 1 to 3); check_values on the file; the push-state edits (B-9), replayed.
+  3. The pushed version is v1.0: v0.5 with the second look's fixes and the push-state edits, its header naming both
+     rounds, as the Phase-1 file's does. The values are not recomputed: no fix of this lane changes a rule a value was
+     computed under.
+  4. The review record holds, for each of the 66 findings: the finding, the lane's severity, the verdict (the
+     disposition and who decided it), and what changed (the fix ids applied, or why none). With it: the six lanes'
+     findings and fix files, both triages' dispositions, the check lane's findings, the editor's fix files in the
+     order applied, any question as asked with its answer and time, and the frozen v0.4 and v0.5. Names, in the
+     Phase-1 round's form: R/validation/l5_prereg_round1_record.md with R/validation/l5-prereg-r1/, then
+     l5_prereg_round2_record.md with l5-prereg-r2/; frozen copies R/validation/frozen/l5_prereg_v0_4.md,
+     l5_values_spec_v0_4.txt and the v0.5 pair (PUSH_MANIFEST.txt sections D and E).
+  The record must also carry what this round learned that is no finding's fix: T-2's disclosure, T-8's, T-11's design
+  of the check, B-10's and B-11's procedure, and the limit of B-3.
+This is settled from the documents and is no question. Whether the second look is one lane or two is the
+orchestrator's choice; the precedent used two.
+
+=====================================================================================================================
+BEYOND THE FINDINGS (what this lane found that no lane reported)
+1. T-6's second half: ruling L5V-Q3 A's closing period was a semicolon since 2026-12-20 (fix RT2-T6).
+2. COMMON_RULES_S3.md cannot be archived with its bytes unchanged: the secret scanner reports its line 28 (B-2).
+3. One more stale cell in the traceability tables: rev6's row 6 (T-9).
+4. bandit 1.9.4, with the hook's arguments, reports one B102 (exec) on the archived values code, l5v_fit_synthetic.py
+   line 357 (gates/bandit.txt); the review of the values code at rev6 recorded one issue of that severity (tmp/reeval/l5/
+   values_code_rev6_review/AGENT_REPORT.txt line 9). The hook's files are `^(scripts|tests)/.*\.py$`, so it does not
+   read the archive, and the CodeQL prescreen predicts 0 alerts on the eleven archived .py files; CodeQL itself runs
+   only on the pull request.
+5. Ruling L5P-Q19 A's candidate ends with its anchor sentence ("The figure 763 is ruled ..."), so a note beside that
+   ruled text cannot stand before that sentence; this lane's first draft of fix RT2-T3c did and was moved.
+
+NOT DONE OR NOT VERIFIED
+- The gitleaks commit scan, CodeQL and the pre-commit run on a pull request: they need a commit. What was run instead,
+  on copies in this directory, is in PUSH_MANIFEST.txt section 2 and in gates/.
+- The emulation of the secret scanner's rule on values.json as one fragment is lane B's, not repeated here.
+- The 203 requirement rows of the traceability table's sections A to S were kept, not re-derived (T-9).
+- Whether this lane's fixes meet lane L5RT1's in one span: this lane did not open that lane's directory. The spans
+  most likely to meet are L5-4.9 (c) (B-14), L5-1.2 (B-5, B-6), L5-2.4 (b)'s paragraph (lane T's T-1) and the header.
+  The applier's OVERLAP report will show it when both files are applied together.
+- The push-state edits (B-9) are listed, not written.

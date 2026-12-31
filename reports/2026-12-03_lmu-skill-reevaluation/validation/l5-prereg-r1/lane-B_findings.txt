@@ -1,0 +1,360 @@
+FINDINGS -- lane B (budget, feasibility, the arc's hazards and the push), review round 1 on line L5's pre-registration v0.4
+Written 2026-12-29 (UTC). Plain text. Brief: tmp/reeval/briefs/L5_PREREG_REVIEW_COMMON.md and lane B's part of
+tmp/reeval/briefs/L5_PREREG_REVIEW_LANES.md. This lane edited nothing outside tmp/reeval-l5-prereg-r1/lane-B/, made no
+git write, used no network, ran no model, harness or benchmark, and computed no value of record. It did not open any
+other lane's directory, nor tmp/reeval/l5/values_run/out/. Every number below is a CPU or wall time, a count, a byte
+offset or a sha256; none is a value of the study's results.
+
+HEADER
+Frozen files' sha256, checked first (2026-12-29T03:16Z) and last: UNCHANGED.
+  tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md      15d988e5bece9ef592a1a6266433c9c40e23c3b45c6a1494a575e56b0bda23a5
+  tmp/reeval-l5-prereg-r1/VALUES_SPEC_v0_4_frozen.txt   c304b885c30809d9b3d9ed022e93b1b8a0b7b3a8683c0cc3fe20f2856426d0fe
+  tmp/reeval/l5/values_run2/out/values.json             26a49db335676e7253eb78adcc4696a79d99a12c848a67ea8ba60737cd4fc1c6
+Other pins checked: the plan fe7ab9bf... (v0.11), the Phase-1 file 837bb5de... (equal to preregistration_phase1.sha256),
+tmp/reeval/l5/values_code_rev6b/SHA256SUMS 8bd67b39... (every file it lists OK), HEAD = origin/main = 797d6ff1.
+"The frozen file" below is l5_prereg_v0_4_frozen.md; line numbers are its lines.
+
+WHAT I RE-DERIVED THAT MATCHED (derived from the sources before reading the line's own account)
+ M1  BUDGET.md's arithmetic, from its own stated cells and rates (scripts/2026-12-29_budget_rederive.py, output
+     budget_rederive.txt): all eight T1.2 blocks at the upper and the lower count (A 38.7/22.7, B 38.2/21.2, C 18.5/10.9,
+     D 106.8/62.6, E 39.0/22.9, F 37.0/21.7, G 139.8/82.0, P 102.9/60.3), T1.2 521.0 and 304.2, block A's worked example
+     (7,424 + 974.4 + 111,360 + 19,488 s), block G under candidate B (283.4 h, 2.03 times), T1.3 (5.7 to 65.4 s per
+     series; 15.3 to 174.5 h), the factorial (1.1 to 12.4), T3.2 (0.4 to 4.3), T2.1 with C5 (i) (15 to 50), the totals
+     (336.0 plus T1.1, printed "about 337"; 762.7, printed 763) and the wall times (84 to 191 h; T1.2 130 and 76).
+     Lane L5U's recount (tmp/reeval/l5/unverified/FINDINGS.txt, U1), read afterwards, gives the same figures.
+ M2  BUDGET.md section 1's figures against their sources: the plan's Part 10 T1.2 row and Part 4.8 (0.014 to 0.16 s,
+     0.6 s, 20 to 40 CPU hours for about 300,000 cross-validations, 0.7 to 8 s, 5.35 to 6.01 s per epoch, 45 to 50
+     minutes, 15 CPU hours); l0/checks_summary.md lines 113-115 (674 records, 1.08 CPU hours: 5.77 s); the LD note line
+     275 (241 worker CPU-seconds for 85: 2.84 s); l0/n3_step_matrices.json (means 0.255, 0.833, 1.906, 16.83, 67.06 s
+     and medians 0.245, 0.662, 1.550, 11.59, 48.91 s at d 16, 24, 32, 64, 100: setup_record_check.txt); the L2 note
+     line 228 (3.7 CPU hours; 1.7 for the review's revision).
+ M3  L5-10.5's "about 712 CPU hours" and "about 87 to 93 CPU hours more" (712.4; 86.6 at 5,800 cross-validations per
+     cell and 92.6 at 6,200), and what the Overtoad was shown when ruling L5P-Q2, L5P-Q16, L5P-Q17 and L5P-Q19
+     (validation/l5-open-points-rulings/ANSWERS.txt lines 38, 111-113) against L5-10.5's account of those rulings.
+ M4  L5-10.5's statement that a cut of B, F or E removes only arms reported beside a verdict: L5-9.3 (a) and (b) (T1.2's
+     O3 and raw-against-scale-free arms "are calibrations, not presence evidence ... deciding nothing"), L5-9.6 (a) (E6's
+     ratio reads block A; the i.i.d. ratio "is not read", the non-linear one "reported beside"), L5-4.7 B. And that A,
+     C, D and P, never cut, are the blocks the shares and E6's presence read (L5-4.4 (f), L5-4.10, L5-9.4 (b), L5-7.7).
+ M5  L5-1.1's environments, on the host (conda-meta and dist-info listings, no interpreter run): JuniperRecurrence at
+     Python 3.14.10, numpy 2.5.5, scipy 1.18.1, scikit-learn 1.9.1, statsmodels 0.15.0, arch 9.0.0, lightgbm 4.7.0,
+     pandas 3.1.2, none of the three juniper-recurrence packages installed; JuniperCascor1 with numba 0.67.0 and scipy
+     in its own site-packages (not the user site), juniper-recurrence-model 0.6.0; tmp/reeval/venvs/l4-k1 at CPython
+     3.12.13, keras-lmu 0.9.0, TensorFlow 2.19.1, keras 3.16.0; floor_m2's numba kernels compile with cache=False
+     (util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py lines 176, 391), so no bytecode-like cache is written.
+ M6  L5-1.3: the archive's sha256 6448748a... with sha256_matches_manifest true, and the SEC cache's
+     trusted_by_juniper_data_until_utc 2026-12-10T13:14:52Z (infra/setup_record.json, steps.d_archive).
+ M7  L5-11.1's record of both values runs: the first run's start, end and exit 3 (tmp/reeval/l5/values_run/STATUS.txt
+     only); the run of record's start 2026-12-26T15:40:00Z, end 2026-12-27T09:47:27Z and exit 0 (values_run2/STATUS.txt),
+     13,448 comparisons, 0 disagreements and 550 non-blocking differences (values.json meta.duplicates_summary), the
+     code's SHA256SUMS sha256, values.json's sha256. The run's wall time, 18 h 07 m 27 s, equals the sum of
+     meta.timings (GARCH fits 47,569 s, V3 17,593 s, the rest about 90 s) within 10 s: one process at a time.
+ M8  Lane L5V4C's settlement of NPV4-7 (values.json's bytes installed unchanged): HOLDS. Derived first from the gates
+     as they are on origin/main (PUSH_PLAN_CHECK.txt): no gate that runs on a pull request reads or rewrites a .json
+     under reports/, G-PATH's scope is util/, scripts/ and .github/, and 72 files already under
+     reports/2026-12-03_lmu-skill-reevaluation/ hold a home path. One caveat is finding B-11.
+ M9  Nothing the draft says is "never committed" is in the push's file list: values.json holds no per-date array and no
+     date-keyed mapping (its two long arrays are timings and the two-path comparison records:
+     values_json_structure.txt); fit_inputs.npz, garch_outputs.json, har_outputs.json and the signals directory stay
+     under tmp/, their sha256 in values.json's meta.outputs, as L5-11.1 proposes.
+ M10 The required markdown structure step (util/markdown_structure_delta.py: an added file must show 0 problems): 0 on
+     the frozen draft and 0 on it with this lane's fixes applied (gate_markdown_structure.txt). The doc-link check:
+     PASS on the five text files of the push layout (gate_doc_links.txt); none holds a markdown link.
+
+NOT CHECKED BY THIS LANE: Parts 3, 5, 6, 7 and 8 beyond what Part 10 and BUDGET.md cite of them; the count of cell
+grades in L5-10.1 (b); every value Part 2 prints (lane V's); the rulings' texts verbatim (lane T's).
+
+=====================================================================================================================
+B-1   SEVERITY MAJOR   CLASS TEXT (and the push's file list)
+LOCATION  L5-0.3 (d) (line 41); L5-2.1 (line 101); VALUES_SPEC_v0_4_frozen.txt lines 133-146
+DEFECT    After the push the values of record cannot be recomputed, or even checked against their code, from the
+          repository. The code that wrote values.json (tmp/reeval/l5/values_code_rev6b/code/, 10 files), its
+          TOLERANCES.json, the checked table V12 reads, the count file V0 and the two revisions it pinned (the draft
+          v0.3 rev8 and its VALUES_SPEC) exist only in the gitignored scratch of one worktree. values.json names them
+          by tmp/ path and sha256. No rule says when, where or whether they land, and L5-0.3 (d) as written cannot be
+          met by that code: it "holds two constants: this file's sha256", and it ran before this file existed.
+          `git worktree remove` deletes a worktree's ignored files (the repository's AGENTS.md, Temporary files,
+          Retention), so one command ends the only copy.
+EVIDENCE  The plan's Part 4.4 (plan line 260): "every script lives in `util/ad-hoc/` with the file header". VALUES_SPEC
+          line 134-135: values.json is "written by a script util/ad-hoc/<creation date>_lmu_reeval_l5_values.py";
+          lines 142-144: "Its writer was the values code's driver, tmp/reeval/l5/values_code_rev6b/code/l5v_driver.py
+          ..., not yet a script under the name above". values.json meta (values_json_meta.txt): driver.path
+          'tmp/reeval/l5/values_code_rev6b/code/l5v_driver.py' with seven sibling sha256; inputs.values_spec, inputs.draft,
+          inputs.v0, inputs.v12_table and inputs.tolerances all under tmp/. `git ls-files` holds none of them.
+          Gates on copies of the ten code files (push_layout_optional/values_code/): CodeQL prescreen 0 alerts, unused
+          module-level loop variables 0, implicit string concatenation 0, no home or system-temp literal
+          (gate_values_code_*.txt). The driver's own header: "Later name: util/ad-hoc/<its creation date>_lmu_reeval_
+          l5_values.py ...; installing them is a rename of five files and of the table's entries", which would change
+          the bytes values.json records; an archive keeps them.
+FIX       Not post hoc: no rule, margin, test or printed value changes. (1) The push archives, bytes unchanged, the ten
+          code files, TOLERANCES.json, tmp/reeval/l5/v12_table_check/TABLE_checked.json, tmp/reeval/l5/unverified/V0.json,
+          the two rev8 files and a SHA256SUMS, for example under reports/2026-12-03_lmu-skill-reevaluation/l5/values_code/
+          (CodeQL scans .py there; the prescreen is clean). (2) fixes_draft.json B-1 adds the exception to L5-0.3 (d);
+          fixes_values_spec.json B-1 brings VALUES_SPEC's sentence into line. If the orchestrator declines the archive,
+          drop the fix's last clause and say in L5-2.1 that the code is not in the repository.
+
+=====================================================================================================================
+B-2   SEVERITY MAJOR   CLASS TEXT (and the push's file list)
+LOCATION  The whole file: 164 distinct tmp/reeval/ paths (VALUES_SPEC: 90). Rule-bearing ones: L5-4.7 and L5-10.5
+          (line 327: BUDGET.md, lane L5U's FINDINGS.txt), L5-0.6 (2) and L5-10.1 (a) (lines 47, 315:
+          tmp/reeval/s10/DECODE_WEIGHTS_FINDING.txt), L5-1.2 and L5-11.3 (lines 64, 335: tmp/reeval/briefs/COMMON_RULES*.md),
+          L5-0.7 (2a) (line 52: the timing probe of record), Part 12 (line 343: every TRACEABILITY file)
+DEFECT    The pushed file binds through documents no reader of the repository can open. L5-10.5 decides which runs
+          count within the ruled 763 hours and which raise the cap by what "BUDGET.md's items", "its rows called small"
+          and "lane L5U's recount" contain; both are scratch files. The gate reading of L5-0.6 (2), ruled, rests on a
+          scratch static search. Part 12's traceability is seven scratch files. The Phase-1 file, already binding,
+          cites tmp/reeval three times (its running log); this file does so 164 times. The arc already archives what a
+          ruling was asked on, byte for byte, under validation/; the same was not done for what the rules read.
+EVIDENCE  Counts: `grep -o 'tmp/reeval[A-Za-z0-9_./-]*' <frozen> | sort -u | wc -l` = 164; the same on the Phase-1 file
+          gives 3 lines. `.gitignore:75:/tmp/` ignores them all (git check-ignore). AGENTS.md, Retention: a tmp/ file is
+          kept "until it has been archived in an appropriate non-temporary directory", and removing the worktree
+          deletes it.
+FIX       Not post hoc. The push archives the rule-bearing set, bytes unchanged, with a SHA256SUMS, for example under
+          reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/: BUDGET.md; lane L5U's FINDINGS.txt
+          with budget_recompute.py and its output; DECODE_WEIGHTS_FINDING.txt; the timing probe of record and its
+          estimate; the current TRACEABILITY chain; the settlement files the text cites for a reading
+          (tmp/reeval/l5/q19_check/SETTLEMENT.txt, tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt,
+          tmp/reeval/l5/v0_4_check/findings.txt); and the editor adds one header sentence naming the archive as where
+          every `tmp/reeval/...` path this file cites for a rule is kept. Which files: the orchestrator's choice; the
+          Overtoad's only if the archive is declined. No fix entry is given, since the list is not this lane's to fix.
+          The doc-link check reads .md and .txt there (no markdown link in BUDGET.md or FINDINGS.txt was looked for:
+          check them before the push).
+
+=====================================================================================================================
+B-3   SEVERITY MAJOR   CLASS TEXT
+LOCATION  L5-10.5 (line 327), the sentences "The figure 763 is ruled ..." to "... (open point P11)."
+DEFECT    The rule prints the two addends and never their sum against the cap, nor what follows. At the rates on record
+          the runs counted within the 763 come to about 805 CPU hours (712.4 on v0.2's inputs at seven value levels,
+          plus 92.6 for the pooled design's second look-back at the same level count), 42 above the cap before any
+          probe. Block G, 163 CPU hours with both pooled look-backs, is therefore cut whole unless the probes' rates
+          come in about 5% or more below BUDGET.md's (break-even factor 0.948). Block G is the block whose floors and
+          margins every verdict at h > 1 reads (L5-9.4 (a), L5-7.5, L5-9.10, every share at h > 1: the rule's own
+          list), so seven of the eight horizons are, at the figures on record, NOT MEASURABLE for the budget's reason.
+          The Overtoad chose both options with that consequence printed in them; the binding text omits it, so a
+          reader of the file (the result review, the synthesis) cannot see that the design's reach beyond h 1 hangs on
+          the probes. Also "about 87 to 93" mixes two level counts: 86.6 is at six value levels, which this file's
+          design (seven: L5-4.3) does not have; with the 712 it is 92.6.
+EVIDENCE  budget_rederive.txt: "counted within the ruled 763 at BUDGET.md's rates: 805.0 h; excess over 763: 42.0 h";
+          "block G with both pooled look-backs: 163.0 h; total after cutting G: 642.0 h"; "break-even rate factor for
+          no cut: 0.948". validation/l5-open-points-rulings/ANSWERS.txt line 38 (L5P-Q2, option A, chosen): "adds about
+          87 to 93 CPU hours, which at the budget's rates passes the 763-hour cap and would cut the multi-day floor
+          block"; line 111 (L5P-Q19, option 1, chosen): "runs later rulings add (second pooled dataset, extra seeds)
+          count within 763, so the multi-day block is still cut". The question as checked
+          (QUESTIONS_Q12_Q16_Q17_Q19_Q20.txt, L5P-Q19, "Consequences"): "A: counted within, about 807 ...: block G
+          (about 163 with both pooled datasets) is cut" (its 807 adds T3.2's negative controls on the second pooled
+          dataset to the 805). `grep -c 'passes the 763\|multi-day' <frozen>` = 0.
+FIX       fixes_draft.json B-3: one sentence after "(open point P11).", between the settlement of open point P11 and the
+          ruled text of L5P-Q17, touching neither. Not post hoc: it states arithmetic on figures on record and a
+          consequence already ruled on; it changes no rule and reads no value of Part 2.
+
+=====================================================================================================================
+B-4   SEVERITY MINOR   CLASS TEXT
+LOCATION  L5-4.7 (line 209) against L5-10.4 (2) and (3) (lines 324-325)
+DEFECT    Two orders, each citing the other. L5-4.7: "Order within the budget: A, D, C, P, E, F, B, G (L5-10.4; L5-10.5
+          cuts from the end)". L5-10.4 (2): "T1.2's blocks in the order A, D, C, E, F, B (L5-4.7)", then (3) block P
+          and block G in Phase 3. P stands fourth in one and seventh in the other. L5-10.5 cuts "from the end of
+          L5-4.7's order", so the cut is unambiguous, but which order "the running total" accumulates in is not, and
+          L5-4.7's citation of L5-10.4 is wrong.
+EVIDENCE  The two sentences as quoted, frozen lines 209 and 324-325. The sentence is not a ruled text: the candidate
+          text of L5P-Q12 names it only as the anchor its own sentence follows (QUESTIONS_Q12_Q16_Q17_Q19_Q20.txt line
+          380).
+FIX       fixes_draft.json B-4 rewords the parenthesis only: L5-4.7's is the order of priority, L5-10.4's the order of
+          running. Not post hoc: no cut, block or verdict moves.
+
+=====================================================================================================================
+B-5   SEVERITY MAJOR   CLASS TEXT
+LOCATION  L5-1.2 (line 64); L5-10.5 (line 327: "at one BLAS thread with at most four processes"); L5-10.4 (1)
+DEFECT    The process cap does not bound cores, and the CPU-hour cap's unit is undefined, for the runs that are not
+          numpy. L5-1.2 caps "four processes in total, each at one BLAS thread". TensorFlow (K1: T2.1, C5's K1 rungs,
+          C5 (ii), in tmp/reeval/venvs/l4-k1) does its work in its own intra-op and inter-op thread pools, which
+          default to the machine's core count and which no BLAS variable binds; LightGBM (T3.4's tree arms) threads
+          through OpenMP by its own num_threads. One K1 "process" can occupy every core, against the arc's own rule
+          ("Never use more than 4 cores in total": tmp/reeval/briefs/COMMON_RULES.md), and its timing probe "recording
+          seconds only" gives wall seconds at an unstated thread count, while the cap is in CPU hours. The items this
+          touches are the ones the cap is most sensitive to: K1's float64 factor and C5 (ii) (added to the cap at
+          their projections) and T2.1's seeds beyond 10 (counted within the 763, able to exhaust it: ruling L5P-Q17's
+          stop). BUDGET.md's T2.1 row is itself wall time read as CPU time (the notebook's 5.35 to 6.01 s per epoch on
+          its authors' CPU, thread count not on record).
+EVIDENCE  `grep -c 'intra\|inter-op\|inter_op\|TF_NUM\|num_threads' <frozen>` = 0. The values run of record set
+          OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS to 1 (tmp/reeval/l5/values_run2/
+          COMMAND.txt), which is the arc's practice for numpy and numba and binds neither of TensorFlow's pools.
+          BUDGET.md section 4, row "T2.1 with C5 (i)": "the plan's 15 hours for 6 configurations x 3 seeds", from "45
+          to 50 minutes per 500-epoch run", a wall time.
+FIX       fixes_draft.json "B-5,B-6" adds to L5-1.2: every process is held to one core (TensorFlow's two pools and
+          LightGBM's threads set to one, as numba's are) and every timing probe records CPU seconds beside wall
+          seconds. Not post hoc: no L5 run has been made and no value of Part 2 depends on it; it fixes how a run
+          executes, not what a verdict reads. It is the reading COMMON_RULES.md and the cap's unit already require;
+          the one choice in it (four one-thread processes rather than one four-thread process) is operational and
+          moves no measurement but K1's training time. If the editor prefers the other arrangement, the sentence must
+          still say that the cap counts CPU seconds, threads times wall.
+
+=====================================================================================================================
+B-6   SEVERITY MINOR   CLASS TEXT
+LOCATION  L5-1.2 (line 64)
+DEFECT    L5-1.2 forbids L5 to run the orphan reaper and omits the two hazards that can end L5's own runs. (1) At the
+          rates on record block P is about 189 CPU hours and block G about 163, two days of wall each at four
+          processes: such a run outlives every session, is reparented to `systemd --user`, and is then what another
+          session's reaper takes for an orphan (AGENTS.md, Hazards, first item) unless a run-directory pid file names
+          it. The arc's rule for that is in COMMON_RULES_S14.md, which the draft never cites; the values run followed
+          it. (2) Nothing sends temporary files to the worktree's tmp/: Keras checkpoints, LightGBM, pip builds for
+          T1.4's environment and Python's tempfile default to the system directory, which is aged while in use
+          (AGENTS.md, Hazards, last item). A reaped or aged run under a hard CPU cap is not only lost time: see B-13.
+EVIDENCE  `grep -c 'juniper-experiments\|\.pid\|TMPDIR\|detached' <frozen>` = 0. tmp/reeval/l5/values_run2/run_l5v.bash
+          lines 3-5 and 16-17: "Started fully detached: setsid nohup bash run_l5v.bash ...", "records pids under the
+          run directory (orphan-reaper protection key P1)". budget_rederive.txt for the block sizes.
+FIX       The same fix entry as B-5 ("B-5,B-6": one span, so one entry). Not post hoc.
+
+=====================================================================================================================
+B-7   SEVERITY MINOR   CLASS TEXT
+LOCATION  L5-11.3 (line 335), its list of the checks every L5 script passes before landing
+DEFECT    (1) Two of the checks it names, tmp/reeval/checks/unused_module_loopvars.py and tmp/reeval/s7/
+          implicit_concat_check.py, are scratch files, not in the repository: a binding gate nobody else can run.
+          (2) The list stops at the static checks and at COMMON_RULES_S9.md. It omits hazards the arc's own rules
+          record as having blocked merges: Sequence Safety (COMMON_RULES_S5.md: never delete or rename a function or
+          constant of a script already on main; the screen's scope is util/**/*.py: ci.yml line 2190); the secret
+          scanner's reading of output field names (COMMON_RULES_S3.md, S5); and that G-TMP and G-PATH read nothing
+          under reports/ while CodeQL does (COMMON_RULES_S7.md, S8, S9). (3) The second of these is live: values.json
+          already carries a field named `key` 13,448 times (and `keys_first_last`, `fits_at_higher_keys`), and passes
+          the commit scan only because its labels hold a `|` (B-11). A later L5 output with the same field over a label
+          of plain word characters fails the required Security Scan.
+EVIDENCE  `git ls-files 'util/ad-hoc/*unused_module*' 'util/ad-hoc/*loopvar*'` is empty, and the only committed
+          implicit-concatenation checker is another arc's (util/ad-hoc/2026-11-08_flood4r2_ml_code_implicit_concat_
+          check.py). `python3 -B util/home_path_literal_check.py <a file under reports/>`: "the named files: 0 files".
+          values_json_meta.txt, last lines: the field-name counts. gate_gitleaks_emulation.txt.
+FIX       fixes_draft.json B-7 adds the three hazards and the landing of the two helpers under util/ad-hoc/. Not post
+          hoc. The helpers' landing is a small commitment the editor may reword.
+
+=====================================================================================================================
+B-8   SEVERITY MINOR   CLASS TEXT (the push)
+LOCATION  L5-0.3 (a) and (c) (lines 38, 40); the sentence before L5-2.1 (line 99); L5-11.1 (line 333)
+DEFECT    The text names an installed path for two of the files the push installs and a scratch path for the rest.
+          Named: preregistration.md, preregistration.sha256, preregistration_log.md, values.json ("planned name", three
+          times). Not named: VALUES_SPEC (cited only as `tmp/reeval/s14/VALUES_SPEC_v0_4.txt`, "lists every value, its
+          rules and its inputs"), and the run's COMMAND.txt and ARGS.txt (cited "there", in tmp/reeval/l5/values_run2/);
+          STATUS.txt is named by no rule at all, though L5-11.1's start, end and exit code are read from it. And L5-0.3
+          (c) records one sha256, the pre-registration's: VALUES_SPEC, which the review round also fixes, is pinned
+          nowhere after the push, while the file calls it the list of every value's rules.
+EVIDENCE  The paths under reports/2026-12-03_lmu-skill-reevaluation/l5/ in the frozen file are exactly four
+          (preregistration.md, preregistration.sha256, preregistration_log.md, values.json) plus the directory; `grep -o
+          'reports/[A-Za-z0-9_./-]*VALUES_SPEC[A-Za-z0-9_.-]*' <frozen> | wc -l` = 0.
+FIX       Editor's, once the orchestrator fixes the names (PUSH_PLAN_CHECK.txt proposes l5/VALUES_SPEC.txt and
+          l5/values_run/): name each installed path where the scratch path is cited, drop "planned name", name
+          STATUS.txt in L5-11.1, and make the sha256 file cover every installed file (a SHA256SUMS beside
+          preregistration.sha256, or more lines in it), VALUES_SPEC's among them. Not post hoc.
+
+=====================================================================================================================
+B-9   SEVERITY MINOR   CLASS TEXT (the push)
+LOCATION  The header (line 6: "a DRAFT", "It binds nothing."; line 7; line 9; line 27: "**Review record**: none yet.");
+          L5-0.7 (4) and (5) (line 52); L5-0.3 (a) (line 38)
+DEFECT    Statements true of the draft and false of the pushed bytes: "a DRAFT", "It binds nothing", "this draft
+          records none", "Review record: none yet", "(planned name)", L5-0.7's steps (4) and (5) with no "done", and
+          "the plan, the plan of record: ... v0.11", when L5-0.3 (c) has "the plan's next version" record this file's
+          sha256 and the arc lands that version with the push (as juniper-ml#2959 did for v1.5), after which
+          values.json's recorded plan sha256 no longer matches the tree either (B-12). The editor must change them
+          after this round, and L5-0.3 (a) says "a file changed after its review is not the reviewed file".
+EVIDENCE  The frozen lines as quoted. The Phase-1 file's own header shows the arc's answer: "v1.0, after review round 1
+          (three lanes) and a second look (two lanes)" (preregistration_phase1.md line 6).
+FIX       Editor's: make the push-state edits in one listed pass (the spans above), and have that pass checked before
+          the push by a lane that replays it from the round's accepted fixes (a second look), so that L5-0.3 (a)'s last
+          sentence holds. For the plan: "the plan as this file was reviewed against it, v0.11 ...; its next version
+          records this file's sha256 (L5-0.3 (c))". No fix entry: the record's name and the version label are not
+          this lane's.
+
+=====================================================================================================================
+B-10  SEVERITY NIT   CLASS TEXT (the push; no reflow is forced)
+LOCATION  The whole file; line 9; line 29; the file's last line
+DEFECT    None that blocks. The repository's markdownlint (line_length 1024) does not read reports/: the hook's files
+          are filtered by the configuration's global exclude (`reports/.*`), and no workflow lints markdown outside
+          pre-commit. If it did read the file it would fail 74 lines on MD013 (the longest 11,695 characters), line 9
+          on MD032, line 29 on MD033 (the "<file>" in "As recorded in <file>") and the last line on MD012 (the file
+          ends with an empty line). So the pinned bytes need no reflow; but the hook runs with `--fix`, and
+          end-of-file-fixer would also rewrite the last line, so any direct run of either tool on the installed file
+          changes bytes whose sha256 the rules pin.
+EVIDENCE  .pre-commit-config.yaml lines 41-62 (the exclude) and the markdownlint hook's args (`--fix`). Control:
+          markdownlint v0.42.0 on reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, on main and
+          merged through every required check, reports 2 MD013 (gate_markdownlint_control_phase1.txt). On the copy:
+          gate_markdownlint.txt (77 lines of findings, exit 1). Command: `markdownlint --config ./.markdownlint.yaml
+          <file>` with the binary of pre-commit's cache, no --fix.
+FIX       None to the text. For the push: `sha256sum -c` on the installed files as the last step before the commit and
+          again on the pull request's head, and never `markdownlint --fix` or `pre-commit run --all-files` with the
+          exclude lifted. Optional: drop the file's last empty line in the editor's pass.
+
+=====================================================================================================================
+B-11  SEVERITY MINOR   CLASS TEXT (the push; a gate result this lane could not run in the mode CI uses)
+LOCATION  values.json, line 259495 (the field `"key"` of one comparison record); L5-0.3 (a) (bytes unchanged)
+DEFECT    The repository's pinned gitleaks (8.24.3) reports one generic-api-key finding on values.json when it scans
+          the files as a directory. It is an artifact of that mode: the engine cuts a file with no empty line into
+          125,000-byte chunks, one cut falls inside this label, and the rule's end-of-text anchor then matches. The
+          scans that gate a pull request (the hook and the Security Scan's commit scan) read the added file as one
+          fragment, where the rule's expression matches nothing in values.json. This lane could not run that mode: it
+          needs a commit. If the Security Scan did fail, the only remedy that keeps the pinned bytes is a
+          commit-scoped .gitleaksignore entry, added in a second commit of the same pull request; renaming the field
+          changes values.json's sha256 and unprints Part 2's.
+EVIDENCE  Command, from the push layout: `gitleaks dir . --config <worktree>/.gitleaks.toml --report-path ...
+          --no-banner --max-target-megabytes 0` (the binary pre-commit built from rev v8.24.3): "leaks found: 1", exit
+          1 (gate_gitleaks_stdout.txt; gate_gitleaks_report.json). The engine's source in the same cache:
+          detect/directory.go lines 18, 56-88 and 126-191 (chunkSize 100,000 plus a peek of 25,000 to "two consecutive
+          \n"), detect/git.go lines 58-59 (one fragment per added hunk, no chunking).
+          scripts/2026-12-29_gitleaks_generic_rule_emulation.py applies the rule's expression both ways
+          (gate_gitleaks_emulation.txt): as one fragment 0 matches; in 125,000-byte chunks 1, at byte 6,124,978, the
+          chunk ending at byte 6,125,000 where the label is cut. The other five files: 0 findings by the engine. (The
+          emulation carries no stopword list, so it over-reports: its one match in the draft, a file name after the
+          word "key", is not a finding of the engine.)
+FIX       None to the text or the bytes. For the push: run the hook's own mode on the staged files of the pull
+          request's branch before opening it, or read the Security Scan's result on the first head and, on a finding,
+          add the commit-scoped entry under a class comment (tests/test_gitleaks_secret_assignment_rule.py enforces
+          the comment) with util/push_signed_commit.py. Never scan the tree in directory mode as the check.
+
+=====================================================================================================================
+B-12  SEVERITY MINOR   CLASS TEXT
+LOCATION  L5-2.1 (line 101): values.json is described as "recording every input's sha256"
+DEFECT    Two of the input sha256 values.json records do not, or will not, match the files at the paths it names on
+          main, and the text does not say so. The archive of the values rulings, validation/l5-values-rulings/
+          ANSWERS.txt, is recorded at 11da3044...; rulings L5V-Q18 and L5V-Q19 were appended to it after the run read
+          it, and it is e88054f8... now. The plan is recorded at v0.11's fe7ab9bf...; the plan's next version, which
+          L5-0.3 (c) has record this file's sha256, replaces it. A reader who checks the installed values.json against
+          the tree finds two mismatches with no explanation in the binding file.
+EVIDENCE  values_json_meta.txt (inputs.answers_l5v, inputs.plan). `git show <commit>:<path> | sha256sum` over the file's
+          history: c496113b (juniper-ml#3139) 11da3044..., 5785903a (juniper-ml#3157) a392adf9..., 797d6ff1
+          (juniper-ml#3188) e88054f8...
+FIX       fixes_draft.json B-12: one clause in L5-2.1 saying which two, why, and where the recorded bytes are. Not post
+          hoc.
+
+=====================================================================================================================
+B-13  SEVERITY MINOR   CLASS QUESTION
+LOCATION  L5-10.5 (line 327: "at its timing probe's projection", "the running total", "the projected total"); L5-10.4
+          (1) (line 322)
+DEFECT    Three things the cap's arithmetic needs are not fixed, and each can decide whether a block is cut. (1) Which
+          statistic of a probe is its projection. The one probe-and-run pair on record differs by a quarter: the
+          timing probe of record projected the values lane's GARCH fits at 9.4 to 10.4 CPU hours from the median
+          seconds per fit and 12.4 to 13.8 from the maximum (tmp/reeval/s12/TIMING_PROBE_ESTIMATE.txt); the run took
+          13.2 (1.27 times the median figure). A probe of one unit, as L5-10.4 (1) designs most of them, has no median
+          at all. (2) Whether CPU spent beyond a projection moves "the running total": the text speaks only of
+          projected CPU, so by its words an overrun cuts nothing, and the cap bounds projections, not spending. (3)
+          Whether the CPU of a run that fails and is repeated (a crash, a reaped process, a duplication failure under
+          L5-9.11) counts. With the design 42 hours above the cap at BUDGET.md's rates (B-3) and the margin after
+          cutting G about 121, a quarter's error on the larger blocks is the difference between cutting G alone and
+          cutting B, F and E as well.
+EVIDENCE  budget_rederive.txt, last line; values.json meta.timings.fit_garch_subprocess_s (47,569 s) with the run's
+          single process (no worker pool in tmp/reeval/l5/values_code_rev6b/code/: grep for workers, ProcessPool,
+          n_jobs finds none). The frozen L5-10.5 and L5-10.4 (1) hold no word on any of the three.
+FIX       Settle from the documents where they settle it: (2) is settled by the text as it stands (projections only),
+          and saying so in one sentence is the editor's. (1) and (3) no document settles. They are choices that can
+          move which of G, B, F and E is cut, and so which verdicts are NOT MEASURABLE; they are made before any probe
+          runs and read no value of Part 2, so they are not post hoc to an L5 result, but they are the Overtoad's if
+          the editor does not take the conservative reading (the larger of a probe's figures; repeated runs counted).
+          Question it would need: "Is a timing probe's projection its upper figure, and does the CPU of a failed and
+          repeated run count within the cap?" L5-10.4 (1) and most of L5-10.5 are ruled texts (L5D-Q21, L5P-Q17,
+          L5P-Q19): no rewording is proposed; a sentence beside them would carry the answer.
+
+=====================================================================================================================
+B-14  SEVERITY NIT   CLASS TEXT
+LOCATION  L5-4.9 (c) (line 214) against L5-4.7 (lines 200-209) and L5-10.5
+DEFECT    The known outcome of L5-4.9 (c), "reported and blocking", is the oracle arm's exact reproduction of the
+          study's power table on its seed, on twenty datasets with the i.i.d. signal. No block of L5-4.7 holds that
+          run: the i.i.d. structure is block B's, on twelve datasets, and block B is second in the cut order. The rule
+          does not say that the reproduction runs whether or not block B is cut.
+EVIDENCE  L5-4.7 B ("the five configurations x D's twelve datasets x the i.i.d. and non-linear structures"); L5-4.9 (c)
+          ("every [P(skill), median `dm_t`] pair of its twenty datasets and seven levels equal"); L5-4.12 ("the oracle
+          arm by its exact reproduction"); BUDGET.md section 2 ("the oracle arms (no fit) are negligible").
+FIX       Editor's, one clause in L5-4.9 (c): the reproduction is no block's and is run with block A, cut or no cut. It
+          fits no model and reads no value of Part 2. No fix entry (L5-4.9 is lane D's and lane S's ground too).

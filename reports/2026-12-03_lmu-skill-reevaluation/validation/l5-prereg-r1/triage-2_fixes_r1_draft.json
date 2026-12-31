@@ -1,0 +1,128 @@
+[
+ {
+  "id": "RT2-T4a",
+  "class": "RULED-TEXT (the added clause moved out of the ruled sentence)",
+  "finding": "T-4",
+  "old": "independently of the model (L5-3.3), and T1.4's bench copy at June's commits calls it nowhere (`tmp/reeval/s10/DECODE_WEIGHTS_FINDING.txt`, a static search: VERIFIED). Needed because the gate's text",
+  "new": "independently of the model (L5-3.3). Needed because the gate's text"
+ },
+ {
+  "id": "RT2-T4b",
+  "class": "RULED-TEXT (the editor's point beside the ruled text; the corrected citation marked)",
+  "finding": "T-4",
+  "old": "L5's runs may start once the gate's other conditions hold (L5-10.1).",
+  "new": "L5's runs may start once the gate's other conditions hold (L5-10.1). Beside the ruled text, and no part of it: T1.4's bench copy at June's commits calls the model's `decode_weights` nowhere either (`tmp/reeval/s10/DECODE_WEIGHTS_FINDING.txt`, a static search: VERIFIED), a check made after the ruling (lane L5PQ's fix DW-a, in v0.3), which v0.3 to v0.4 carried inside the ruled sentence; and in that sentence the reference L5-3.3 stands where the print the ruling chose had L5-3.1, a citation corrected in v0.2 (checker L5E-C's finding C-8; the question as asked names L5-3.3 among the rules it moves), no ruling behind it and no rule changed by it (review round 1 on v0.4, lane T's T-4)."
+ },
+ {
+  "id": "RT2-T5+T2",
+  "class": "RULED-TEXT (L5P-Q16 C restored as printed, the editor's clause a sentence of its own beside it; L5D-Q21's amended sentence marked)",
+  "finding": "T-5, T-2",
+  "old": "(L5-6.1 (e), ruling L5P-Q16): their number is known only from T2.1's pilot in Phase 3, after every block of G, B, F and E has run or been cut (L5-10.4 (2), (3)), so the projected total logged before the first heavy run cannot count them and they cut no block; an excess they cause is met by this rule's last sentence (ruling L5P-Q17). Each run of this file's design",
+  "new": "(L5-6.1 (e), ruling L5P-Q16). Their number is known only from T2.1's pilot in Phase 3, after every block of G, B, F and E has run or been cut (L5-10.4 (2), (3)), so the projected total logged before the first heavy run cannot count them and they cut no block; an excess they cause is met by this rule's last sentence (ruling L5P-Q17); this sentence is this file's own, beside ruling L5P-Q16's text and no part of it (lane L5F2's fix F2-C1 of 2026-12-19, written after the ruling from the options as chosen: \"known only after the floor blocks have run, they cut no block, and past the cap your stop-or-run answer applies\"; review round 1 on v0.4, lane T's T-5). In the ruled sentence above, the words from \"blocks A, C and D, and P (for E4's and E5's shares) are never cut\" to \"removes only arms reported beside a verdict\" are not the print ruling L5D-Q21 chose (\"L5-10.5 as printed\"), which read \"a cut never removes a cell whose floor or margin a verdict reads (blocks A, C and D, and P for E4's and E5's shares)\": v0.2 amended it after the ruling (lane L5E, 2026-12-13, on checker L5E-C's finding C-2: `tmp/reeval/l5/prereg_v0_2/CHANGES.md`, V2-100), because the print was false of block G, the first block the same ruled sentence cuts, whose floors and margins the verdicts at h > 1 read (L5-9.4 (a), L5-7.5, L5-9.10). The amendment changes no cut: the order (G, then B, F, E) and the blocks never cut (A, C, D and P) are the print's and the question's (\"A, C, D and P are never cut\"; the option shown: \"whole blocks are cut in a fixed order (longer horizons first) before any of their results is read; core blocks are never cut\"). No ruling ordered it; the Overtoad's later rulings on this rule were made on the amended sentence or with a cut of block G in view: L5P-Q16, whose text replaces the amended sentence's last clause; L5P-Q17, whose text repeats \"with A, C, D and P never cut\"; and L5P-Q2, L5P-Q19 and L5P-Q12, in the options chosen (\"would cut the multi-day floor block\"; \"so the multi-day block is still cut\"; \"the multi-day block included, which the recommended cap reading cuts at budget rates\": `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-open-points-rulings/ANSWERS.txt`). So the amended sentence stands, marked here, and the print's clause is recorded as one that stood in the text ruling L5D-Q21 chose and did not hold for block G (review round 1 on v0.4, lane T's T-2). Each run of this file's design"
+ },
+ {
+  "id": "RT2-T3a",
+  "class": "RULED-TEXT (L5P-Q19 A restored as printed)",
+  "finding": "T-3",
+  "old": "T3.2's HAR and GARCH(1,1) fits beyond those the values lane makes for q (L5-2.4 (b)), its negative controls' refits among them (L5-7.2);",
+  "new": "T3.2's HAR and GARCH(1,1) fits, its negative controls' refits among them (L5-7.2);"
+ },
+ {
+  "id": "RT2-T3b",
+  "class": "RULED-TEXT (L5P-Q19 A's consequential c1 restored as printed)",
+  "finding": "T-3",
+  "old": "T3.2's HAR and GARCH(1,1) fits beyond the values lane's, L5-7.2;",
+  "new": "T3.2's HAR and GARCH(1,1) fits, L5-7.2;"
+ },
+ {
+  "id": "RT2-T3c+B3+B13",
+  "class": "RULED-TEXT (T-3: the editor's point beside the ruled text); LIMIT (B-3: arithmetic on figures on record and a consequence already ruled on); SETTLED (B-13: the running total and a projection, from the documents)",
+  "finding": "T-3, B-3, B-13",
+  "old": " a recount moves that total, never the ruled figure (open point P11).",
+  "new": " a recount moves that total, never the ruled figure (open point P11). Beside ruling L5P-Q19's text above, and no part of it: of T3.2's HAR and GARCH(1,1) fits, which that text adds to the cap and lists among the runs BUDGET.md omits, the item's projection covers the fits L5 makes after the push and no fit the values lane made for q (L5-2.4 (b)): the cap binds L5's runs after the push, and the values lane's CPU is outside it (L5-0.7 (2a); L5-2.4 (a); lane L5T's F7, `tmp/reeval/l5/values_triage/TRIAGE.txt`, which follows from the question ruling L5D-Q21 answered, \"What cap binds L5's runs\", and from L5-0.3 (e)), and a run whose projection is added to the cap stands on both sides of it (the question of ruling L5P-Q19, \"How the cap works\"), so a fit made outside the cap is on neither. Lane L5RC wrote this qualification inside the ruled text on 2026-12-20, after the ruling (its fixes L5RC-3a and L5RC-3b), in the words \"beyond those the values lane makes for q (L5-2.4 (b))\" and \"beyond the values lane's\"; the text is restored as ruled and the point stated here, the cap's count unchanged by the restoration (review round 1 on v0.4, lane T's T-3). At BUDGET.md's rates that recount stands, before any probe, at about 805 CPU hours counted within the 763: the about 712 above, at seven value levels, and the pooled design's second look-back at the same level count, about 93 (the 87 of the range above is at six value levels, which this file's design does not have: L5-4.3), so about 42 above the cap; block G, about 163 CPU hours at those rates with both pooled look-backs, is then cut whole unless the probes' rates come in about 5% or more below BUDGET.md's, and the verdicts at h > 1 that read its floors and margins are left with their floors unmeasured, as this rule's ruled sentence says. The Overtoad ruled with that consequence in the options he chose (rulings L5P-Q2, L5P-Q19 and L5P-Q12: \"would cut the multi-day floor block\"; \"so the multi-day block is still cut\"; \"the multi-day block included, which the recommended cap reading cuts at budget rates\": `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-open-points-rulings/ANSWERS.txt`). This is this draft's arithmetic on figures on record (lane L5U's recount and its item C1; the figures of question L5P-Q19 as asked, about 807 with T3.2's negative controls on the second pooled dataset; review round 1 on v0.4, lane B's B-3) and changes no rule. What the running total and a projection are, as this rule's words and the question of ruling L5P-Q17 give them: the running total is the CPU that L5's runs after the push have spent, each run's as measured, a run that failed or was repeated included (the cap binds L5's runs after the push, L5-0.7 (2a), and every run is reported, the failed one too, L5-11.1), plus the projections of the runs not yet made; so a run longer than its probe projected moves it (the question of ruling L5P-Q17 as asked, on the condition its text carries, \"each cut, or run before the excess appears\": \"T2.1's seeds beyond 10 (L5P-Q16 C) or a run longer than its probe projected can take the running total past the cap after that\"), and the cut and the stop of this rule are applied to the total as it then stands, a block whose results have been read being no longer cuttable. A probe's projection is the CPU seconds the probe records (L5-1.2) scaled to the count of units the run makes, as L5-10.4 (1b) projects ten replicates to R 1,000: one figure per probe, with no choice among statistics; a probe of one unit carries that unit's error, which the running total corrects as the runs are made (settled from the documents: review round 1 on v0.4, lane B's B-13; it governs no value of Part 2 and no result, no run of L5 having been made, so it is not post hoc)."
+ },
+ {
+  "id": "RT2-T6",
+  "class": "RULED-TEXT (L5V-Q3 A restored as printed: the gloss out of it, and its closing period back; both points beside it)",
+  "finding": "T-6",
+  "old": "(the study's I.3 item 8; the train mean q's per-ticker train-mean variance forecast, L5-2.4 (b)), HAR and GARCH(1,1) each fitted per ticker on each fold's training rows, as q's are (L5-2.4 (b)) (the Overtoad's ruling L5V-Q3 of 2026-12-20T13:51:31Z, before any value: L5-0.4); T3.2's GARCH(1,1) is q's",
+  "new": "(the study's I.3 item 8), HAR and GARCH(1,1) each fitted per ticker on each fold's training rows, as q's are (L5-2.4 (b)) (the Overtoad's ruling L5V-Q3 of 2026-12-20T13:51:31Z, before any value: L5-0.4). Beside that ruled text, and no part of it: its per-ticker train mean is q's per-ticker train-mean variance forecast (L5-2.4 (b), the settlement of NPR3-1), a gloss that lane L5R4C's fix L5R4C-4a of 2026-12-21 wrote inside the ruled text after the ruling; and the sentence that follows was joined to the ruled text by a semicolon, where the candidate ends with a period, by lane L5NQ's settled fix L5NQ-NPR1b of 2026-12-20, also after the ruling; the text is restored as ruled in both places, and no rule changes (review round 1 on v0.4: lane T's T-6 for the gloss, lane L5RT2's comparison for the period). T3.2's GARCH(1,1) is q's"
+ },
+ {
+  "id": "RT2-B4",
+  "class": "CORRECTION (lane B's point, stated beside: the sentence it corrects is the anchor ruling L5P-Q12's text follows and is left as it stands)",
+  "finding": "B-4",
+  "old": " as the carried rows run there (ruling L5P-Q12).",
+  "new": " as the carried rows run there (ruling L5P-Q12). The order above is the order of priority, from whose end L5-10.5 cuts; the order of running is L5-10.4's, which runs A, D, C, E, F and B in Phase 2 and P, then G, in Phase 3, so the reference to L5-10.4 in the parenthesis above is to its phases and not to this order (review round 1 on v0.4, lane B's B-4; stated here because the sentence it corrects is the anchor that ruling L5P-Q12's text follows)."
+ },
+ {
+  "id": "RT2-B5+B6",
+  "class": "SETTLED (B-5: the cap's unit and the thread limit); CORRECTION (B-6: the hazards the arc's rules record)",
+  "finding": "B-5, B-6",
+  "old": " One large file in memory per process at a time (`tmp/reeval/briefs/COMMON_RULES_S9_RUN3.md`).",
+  "new": " One large file in memory per process at a time (`tmp/reeval/briefs/COMMON_RULES_S9_RUN3.md`). The cap of L5-10.5 and every projection count CPU seconds as the operating system accounts them, summed over a process's threads, and every timing probe of L5-10.4 (1) and (1b) records CPU seconds beside wall seconds. Each process runs one thread in every pool it uses: TensorFlow's intra-op and inter-op pools (K1: L5-1.1 (d)) and LightGBM's threads (T3.4's tree arms) are set to one, as numba's are, since the BLAS variables bind none of them and the four processes are a cap on cores (`tmp/reeval/briefs/COMMON_RULES.md`: never more than four cores in total; ruling L5D-Q21's \"at one BLAS thread with at most four processes\", read for every pool); this fixes how a run executes and what a probe times, not what a verdict reads (settled from the documents before any run of L5: review round 1 on v0.4, lane B's B-5). A run that outlives its session starts under a bash wrapper that writes its own pid and its driver's to `*.pid` files in one run directory under `~/.local/state/juniper-experiments/`, as the values lane's run of record did (`tmp/reeval/briefs/COMMON_RULES_S14.md`; the repository's AGENTS.md, Hazards: another session's orphan reaper reads a process reparented to `systemd --user` as an orphan unless a run directory's pid file names it), and every process's temporary directory is the worktree's `tmp/`, through `TMPDIR` (AGENTS.md, Hazards: the system temporary directory is aged while its files are in use) (lane B's B-6)."
+ },
+ {
+  "id": "RT2-B7",
+  "class": "CORRECTION (lane B's text, its statement on the secret scanner limited to what was run)",
+  "finding": "B-7",
+  "old": "pre-commit: `tmp/reeval/briefs/COMMON_RULES.md` to `COMMON_RULES_S9.md`).",
+  "new": "pre-commit: `tmp/reeval/briefs/COMMON_RULES.md` to `COMMON_RULES_S9.md`). Beside them, the landing hazards those files and their successors through `COMMON_RULES_S15.md` record: no function or module-level constant of a script already on main is deleted or renamed (the Sequence Safety screen); no later output adds a field whose name the secret scanner reads as a credential's (a name holding key, token, secret, auth, access, credential or password) over a label of ten characters or more of letters and digits (`values.json`, whose bytes are installed unchanged, has fields named `key`; the scanner's rule matches none of them when the file is read as one added fragment, the pull request's mode, by lane B's emulation of the rule in review round 1, the scan itself running on the pull request); and a `.py` file archived under `reports/` is checked by hand, since G-TMP and G-PATH do not read that tree and CodeQL does. The two helper checks named above are scratch files of the arc and land under `util/ad-hoc/` with the first L5 script, so that every check this rule names is in the repository (review round 1 on v0.4, lane B's B-7)."
+ },
+ {
+  "id": "RT2-B12",
+  "class": "CORRECTION (lane B's text)",
+  "finding": "B-12",
+  "old": "`tmp/reeval/l5/v0_4_check/findings.txt`), its environment and its seeds;",
+  "new": "`tmp/reeval/l5/v0_4_check/findings.txt`), its environment and its seeds; two of the sha256 it records are of files that have since moved on main, as they stood when the run read them: the archive of the values rulings, `11da3044...`, before the records of rulings L5V-Q18 and L5V-Q19 were appended to it (juniper-ml#3157, juniper-ml#3188; the file at juniper-ml#3139's commit has that sha256), and the plan's, v0.11's, which the plan's next version replaces (L5-0.3 (c)) (review round 1 on v0.4, lane B's B-12);"
+ },
+ {
+  "id": "RT2-B8a+B2",
+  "class": "CORRECTION (the installed paths and their sha256 file; the archive of the documents the rules read)",
+  "finding": "B-8, B-2, T-7, T-9",
+  "old": "and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`).",
+  "new": "and in the arc's running log (`tmp/reeval/RUNNING_LOG.md`). The other files the push installs under `reports/2026-12-03_lmu-skill-reevaluation/l5/` are each recorded by sha256 in `reports/2026-12-03_lmu-skill-reevaluation/l5/SHA256SUMS`, whose own sha256 the first row of the log records: `values.json`, with the `values.sha256` its run wrote beside it; `VALUES_SPEC.txt`, the list of every value, its rules and its inputs, as the review round's fixes leave it; the run of record's `values_run/COMMAND.txt`, `ARGS.txt`, `STATUS.txt` and `run_l5v.bash`, and the first run's `values_run_first/STATUS.txt` (L5-11.1); and the values code of record with its pinned inputs, `values_code/` ((d)). The documents this file's rules read that were scratch files of the arc (BUDGET.md and lane L5U's recount, L5-10.5; the decode-weights search, L5-0.6 (2); the timing probe of record and its estimate, L5-0.7 (2a); the arc's rules files, L5-1.2 and L5-11.3, all but `COMMON_RULES_S3.md`, which quotes as an example a string the secret scanner reads as a credential and so cannot land with its bytes unchanged, what L5-1.1 (c) cites it for being stated there; the settlements and records this file cites for a reading or for a ruled text's history; the traceability table, Part 12) are archived, bytes unchanged, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/`, each at its path below `tmp/reeval/`, their sha256 in that directory's `SHA256SUMS`: wherever this file cites one of them as `tmp/reeval/<path>`, the copy of record is `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/<path>`. The other `tmp/reeval/` paths this file names are the line's provenance, kept in the worktree under the repository's retention rule and not in the commit (review round 1 on v0.4, lane B's B-8 and B-2)."
+ },
+ {
+  "id": "RT2-B1",
+  "class": "CORRECTION (lane B's text, the archive's path named)",
+  "finding": "B-1",
+  "old": " A new version of either file moves every script's constant in the same pull request (PR-0.3).",
+  "new": " A new version of either file moves every script's constant in the same pull request (PR-0.3). The values lane's code is the one exception: it ran before this file existed, so the constants it holds are the sha256 of the revision it computed from (v0.3 rev8 and its VALUES_SPEC, recorded in `values.json`'s `meta`: L5-2.1) and of the Phase-1 file, never this file's; it is not run again under this file, and its ten code files, its tolerances file, the checked table V12 reads, the count V0 and the two rev8 files it pinned are archived with the push, bytes unchanged, in `reports/2026-12-03_lmu-skill-reevaluation/l5/values_code/`, each under the sha256 `values.json`'s `meta` or that code's own `SHA256SUMS` records for it, so that the values of record can be checked against their code from the repository (the plan's Part 4.4; review round 1 on v0.4, lane B's B-1)."
+ },
+ {
+  "id": "RT2-B8b",
+  "class": "CORRECTION (the installed path named where the scratch path is cited)",
+  "finding": "B-8",
+  "old": "lists every value, its rules and its inputs;",
+  "new": "lists every value, its rules and its inputs, and is installed with the push as `reports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt` (L5-0.3 (c));"
+ },
+ {
+  "id": "RT2-B8c",
+  "class": "CORRECTION (STATUS.txt named; the installed path named)",
+  "finding": "B-8",
+  "old": "its command in `COMMAND.txt` and its arguments in `ARGS.txt` there,",
+  "new": "its command in `COMMAND.txt`, its arguments in `ARGS.txt` and its start, end and exit code in `STATUS.txt` there, the three installed with the push in `reports/2026-12-03_lmu-skill-reevaluation/l5/values_run/` (L5-0.3 (c)),"
+ },
+ {
+  "id": "RT2-T7+T8",
+  "class": "CORRECTION (T-7: the archive of the ruled texts' record); SETTLED (T-8: which file is candidate A's text)",
+  "finding": "T-7, T-8",
+  "old": "by session 15's pull request juniper-ml#3188.",
+  "new": "by session 15's pull request juniper-ml#3188. For six of this file's rulings the archived question names its candidate's text by a file and does not print it (L5V-Q13 and L5V-Q15 to L5V-Q19): those 13 files, the only record of the six ruled texts, are archived, bytes unchanged, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-values-rulings/ruled-texts/`, each under the name of its scratch directory (`q13_check/` to `q19_check/`), their sha256 in that directory's `SHA256SUMS`, by the pull request that pushes this file (review round 1 on v0.4, lane T's T-7). For candidate A of L5V-Q18 the question's \"Text:\" line names the unchecked draft's file (`candidate_fixes_Q18_A_draft.json`, lane L5Q18D's), where the question's own header, its proof and the answer's record name the checked one (`candidate_fixes_Q18_checked_A_draft.json`), which is the text entered in L5-1.11: the two differ by two phrases, a cross-reference and a qualifier, and by no rule, and the checked file is the record; the unchecked file is archived beside it (`q18_draft/`) so that the difference can be read (settled from the question's own header and the answer's record: lane T's T-8)."
+ },
+ {
+  "id": "RT2-T9",
+  "class": "CORRECTION (the table brought to v0.4 in one file and named)",
+  "finding": "T-9",
+  "old": "with where v0.3 meets it); this Part states",
+  "new": "with where v0.3 meets it); review round 1 on v0.4 brought the table to v0.4 in one file, `TRACEABILITY_v0_4_r1.md` (lane L5RT2's, `tmp/reeval-l5-prereg-r1/triage-2/`: the third revision's table with its stale cells corrected, lane L5F6's rows for rev6 with theirs, and one row for every later source, rulings L5V-Q15 to L5V-Q19 and the settlements of sessions 13 to 15 among them: lane T's T-9), archived with the push in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/` (L5-0.3 (c)); this Part states"
+ },
+ {
+  "id": "RT2-B14",
+  "class": "SETTLED (a reading of L5-4.7's blocks and of \"blocking\")",
+  "finding": "B-14",
+  "old": "on `default_rng(7)` likewise.",
+  "new": "on `default_rng(7)` likewise. Both reproductions fit no model and belong to no block of L5-4.7 (they run the oracle arms on the study's own draws, its twenty datasets and its seven levels, not block B's i.i.d. structure on D's twelve datasets), so no cut under L5-10.5 removes them; being blocking, they are run and compared before any T1.2 floor is read (review round 1 on v0.4, lane B's B-14)."
+ }
+]

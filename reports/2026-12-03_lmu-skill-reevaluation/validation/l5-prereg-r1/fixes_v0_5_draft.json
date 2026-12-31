@@ -1,0 +1,378 @@
+[
+ {
+  "id": "L5F11-D01",
+  "location": "header, Version line",
+  "old": "**Version**: v0.4, the values printed (session 14, 2026-12-27:",
+  "new": "**Version**: v0.5, which is v0.4 with review round 1's merged fixes (53 to this file and 6 to VALUES_SPEC), the texts of the Overtoad's rulings L5R-Q1, L5R-Q2 and L5R-Q3 of 2026-12-30 and lane L5F11's editor pass for them (session 16, 2026-12-30); made from v0.4, the values printed (session 14, 2026-12-27:",
+  "why": "The version is v0.5: the merged fixes, the three rulings and this pass.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5 (the corrected text is v0.5)"
+ },
+ {
+  "id": "L5F11-D02",
+  "location": "header, Version line (dates of the rulings applied)",
+  "old": "2026-12-26, 2026-12-27 and 2026-12-29 applied, the open points of v0.2 settled",
+  "new": "2026-12-26, 2026-12-27, 2026-12-29 and 2026-12-30 applied, the open points of v0.2 settled",
+  "why": "The rulings applied gain 2026-12-30.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D03",
+  "location": "header, Version line (what prints the values, what the review round reads)",
+  "old": "which `tmp/reeval/s14/VALUES_SPEC_v0_4.txt` carries forward; its runs: L5-11.1), this version, v0.4, prints them (Part 2), and the review round",
+  "new": "which `tmp/reeval/s15/VALUES_SPEC_v0_5.txt` carries forward; its runs: L5-11.1), v0.4 printed them and this version, v0.5, carries them unchanged (Part 2), and the review round",
+  "why": "The file is v0.5, its companion the landing VALUES_SPEC v0.5; no printed value moved.",
+  "source": "brief L5_V0_5_EDITOR.md item 3 (the landing paths); checks/check_values_candidate.out"
+ },
+ {
+  "id": "L5F11-D04",
+  "location": "header, Version line (state of the review)",
+  "old": "reads v0.4, the complete text (L5-0.7). It binds nothing. It binds from its push, after the values of its Part 2 are entered (done: this version), its review round's fixes are applied and it is installed",
+  "new": "has had its first round, on v0.4, the complete text, whose fixes this version carries; the second look, on v0.5, has not run (L5-0.7 (4)), and the file is not pushed. It binds nothing. It binds from its push, after the values of its Part 2 are entered (done: v0.4), its review round's fixes are applied (round 1's: done, this version; the second look's: to come) and it is installed",
+  "why": "Round 1 ran on v0.4 on 2026-12-29; the second look has not run and the push has not been made.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5; COMMON_RULES_S16.md"
+ },
+ {
+  "id": "L5F11-D05",
+  "location": "header, Version line (provenance)",
+  "old": "`SETTLEMENT_NPV4Q19_1.txt` there), making this file, `tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md`, and `tmp/reeval/s14/VALUES_SPEC_v0_4.txt`.",
+  "new": "`SETTLEMENT_NPV4Q19_1.txt` there), making `tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md` (sha256 `15d988e5...`) and `tmp/reeval/s14/VALUES_SPEC_v0_4.txt` (sha256 `c304b885...`); and v0.5, by session 16 (2026-12-30), applied with the arc's applier (`--strict`) review round 1's merged fixes (`tmp/reeval-l5-prereg-r1/triage-check/merged_fixes_r1_draft.json` and `merged_fixes_r1_values_spec.json`, lane L5RC's merge of lanes L5RT1's and L5RT2's) and the texts of rulings L5R-Q1, L5R-Q2 and L5R-Q3 (`candidate_fixes_L5R-Q1_A_draft.json`, `candidate_fixes_L5R-Q2_A_draft.json` and `candidate_fixes_L5R-Q3_A_draft.json` there, the recording time in place of their marker, none having a text for VALUES_SPEC; replayed by `tmp/reeval/l5/v0_5_edit/replay.bash`), with lane L5F11's consequential edits (`tmp/reeval/l5/v0_5_edit/`, whose `CHANGES_v0_5.md` gives every change its source), making this file, `tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md`, and `tmp/reeval/s15/VALUES_SPEC_v0_5.txt`.",
+  "why": "The provenance gains v0.5, in the form of v0.4's; v0.4's landed files take their sha256.",
+  "source": "brief L5_V0_5_EDITOR.md item 3 (the landing paths); replay.out; frozen.sha256"
+ },
+ {
+  "id": "L5F11-D06",
+  "location": "header, the Phase-1 file",
+  "old": "this file cites it by rule number, the review round reads it, and the pushed file",
+  "new": "this file cites it by rule number, review round 1 read it, and the pushed file",
+  "why": "Round 1 has run, against v1.5.",
+  "source": "tmp/reeval-l5-prereg-r1/lane-F/findings.txt (its re-derived list); tmp/reeval-l5-prereg-r1/triage-check/findings.txt (header)"
+ },
+ {
+  "id": "L5F11-D07",
+  "location": "header, Owner rulings carried",
+  "old": "2026-12-24, 2026-12-26, 2026-12-27 and 2026-12-29 (below).",
+  "new": "2026-12-24, 2026-12-26, 2026-12-27, 2026-12-29 and 2026-12-30 (below).",
+  "why": "This file's own rulings gain 2026-12-30.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D08",
+  "location": "header, ruling L5V-Q18's archive",
+  "old": "(squash `5785903a`, committed 2026-12-27T02:11:57Z)",
+  "new": "(squash `5785903a`, merged 2026-12-27T02:11:58Z)",
+  "why": "The forge's own figure, so \"merged\" is restored (L5RC-9).",
+  "source": "brief L5_V0_5_EDITOR.md item 3: `gh pr view 3157 --json mergedAt`, read by the orchestrator on 2026-12-30; tmp/reeval-l5-prereg-r1/triage-check/findings.txt L5RC-9"
+ },
+ {
+  "id": "L5F11-D09",
+  "location": "header, ruling L5V-Q19",
+  "old": "(post hoc, PR-0.5, and the strongest such case among this file's rulings: the values",
+  "new": "(post hoc, PR-0.5, and the strongest such case among this file's rulings to that date: the values",
+  "why": "Ruling L5R-Q1 came later, after the same values, and replaces a reading where L5V-Q19 applied the rules as written; the superlative is dated.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (L5R-Q1: Recommendation, Post hoc status); tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D10",
+  "location": "header, the files that hold ruled texts",
+  "old": "For six of this file's rulings the archived question names",
+  "new": "For six of this file's rulings to that date the archived question names",
+  "why": "The rulings of 2026-12-30 have their texts in files too, archived with their questions (L5F11-D12); the count is of the rulings before them.",
+  "source": "tmp/reeval/s16/archive_l5r/SHA256SUMS; tmp/reeval-l5-prereg-r1/lane-T/findings.txt T-7"
+ },
+ {
+  "id": "L5F11-D11",
+  "location": "header, the settlement of NPV4Q19-1",
+  "old": "chooses nothing and asks no question, no values-code change and no rerun; it was made after v0.4 printed the values.",
+  "new": "chooses nothing and asks no question, no values-code change and no rerun; it was made after v0.4 printed the values. Ruling L5R-Q1 (below) has since changed what follows at such a unit on one side: a listed change detected there beyond its margin supports E3's presence, and one within its margin still does not count toward REFUTED.",
+  "why": "\"Neither supports E3's presence\" is no longer what L5-9.3 (a) says.",
+  "source": "ruled text of L5R-Q1 A (L5-9.3 (a), entries L5R-Q1-A-1 and L5R-Q1-A-4)"
+ },
+ {
+  "id": "L5F11-D12",
+  "location": "header, a new entry, and the Review record",
+  "old": "**Review record**: none yet.",
+  "new": "**The rulings of 2026-12-30** and review round 1: the round read v0.4 and its VALUES_SPEC, frozen as `tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md` (sha256 `15d988e5...`) and `VALUES_SPEC_v0_4_frozen.txt` there (sha256 `c304b885...`), on 2026-12-29 (session 15). Six lanes, each blind to the others (F, S, D, B, T and V, `lane-F/` to `lane-V/` there), made 66 findings: 18 MAJOR, 33 MINOR and 15 NIT, no BLOCKER. Lanes L5RT1 and L5RT2 disposed of them (`triage-1/DISPOSITIONS.txt` and `triage-2/DISPOSITIONS.txt` there), and lane L5RC (not the lane of that name that checked v0.3's second revision) checked both, overturned one disposition in part (S-10) and merged the fixes (`triage-check/findings.txt`, `COVERAGE.txt`, `merged_fixes_r1_draft.json` and `merged_fixes_r1_values_spec.json` there). Three points no document settles went to the Overtoad: two lane L5RT1 drafted and lane L5RC corrected, and one lane L5RC drafted from the disposition it overturned (the questions as asked, `triage-check/QUESTIONS_L5R_checked.txt`, whose candidate files are the record, and the forms shown, `DIALOG_FORMS_L5R_checked.txt` there). The Overtoad ruled on the three in one dialog, asked on 2026-12-29 as a thread message listing each form's three options, not by the dialog tool, after v0.4 printed the values and before any run of line L5: L5R-Q1, L5R-Q2 and L5R-Q3 at 2026-12-30T20:50:01Z, each candidate A, the recommended one (the options were listed in the candidate order A, B, C: option 1 of each was candidate A). This time is the one at which the orchestrator recorded the answer, which the thread gives as sent at 2026-12-30T20:43:21Z. L5R-Q1 (the floor in the plan's \"a target above the floor\" is read by the refuted branch of E3's presence alone: L5-9.3 (a)) is post hoc (PR-0.5): it replaces a reading this file had held since v0.1, after the volatility margins that reading compares were printed, and can move E3's presence toward SUPPORTED only (ruling L5V-Q19 applied the rules as written and replaced none); the verdict under the earlier reading is reported beside each verdict, deciding nothing. L5R-Q2 (a T1.2 cell whose injected signal holds no random draw is run once per distinct signal, its floor a step with no interval: L5-4.10) is not post hoc for any result, since no T1.2 result exists. L5R-Q3 (the contrast and the family that give U5's floor F_U3 on a volatility target: L5-2.4 (b)) is labeled post hoc: the margins that floor is compared with are printed, though no F_U3 exists. None of the three changes a printed value, the values code or the Phase-1 file, and no rerun follows. The record, the answer verbatim: `tmp/reeval/s15/ANSWERS_L5R_dialog1.txt`, archived as `ANSWERS.txt` with the questions as asked and the forms shown (`QUESTIONS_L5R.txt` and `DIALOG_L5R.txt`), the three candidate files, whose texts are the ruled texts, and the sha256 of what they replay on (`REPLAY_BASE.txt`), in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-r1-rulings/` by session 16's pull request juniper-ml#3234. Each ruled text carries \"(the Overtoad's ruling L5R-Qn of T, ...)\", T the recording time, with what was read before it, and a cross-reference cites \"ruling L5R-Qn\". These L5R-Qn are this file's labels, neither L5D-Qn, L5P-Qn, L5V-Qn nor the plan's Part 13 questions Q1 to Q7.\n**Review record**: review round 1 (six lanes, on v0.4, 2026-12-29), its files under `tmp/reeval-l5-prereg-r1/` (the entry above); its record is written for the push. The second look, on v0.5, has not run.",
+  "why": "The rulings' entry, in the form of the earlier ones, with their post hoc status as the forms stated it; round 1 is the review record's first entry, and the second look has not run.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt; tmp/reeval-l5-prereg-r1/triage-check/DIALOG_FORMS_L5R_checked.txt; tmp/reeval-l5-prereg-r1/triage-check/COVERAGE.txt (66: the severities counted from it); tmp/reeval-l5-prereg-r1/triage-check/findings.txt (S-10 overturned in part; L5RC-6; L5RC-8, the lane's name); tmp/reeval/s16/archive_l5r/ (the archive's file names); COMMON_RULES_S16.md (juniper-ml#3234)"
+ },
+ {
+  "id": "L5F11-D13",
+  "location": "introduction, the mark \"as recorded\"",
+  "old": "\"As recorded in <file>, to be re-derived by the review round\" marks every expected outcome taken from a document rather than derived here",
+  "new": "\"As recorded in <file>, to be re-derived by the review round\" marks every expected outcome taken from a document rather than derived here (review round 1 compared such outcomes with their records and sources: lane F's `tmp/reeval-l5-prereg-r1/lane-F/findings.txt` and lane D's `tmp/reeval-l5-prereg-r1/lane-D/findings.txt` say which, against what and with what result, and L5-3.3 names the re-derivation not done; the marks stand as written)",
+  "why": "The review round the mark names has run; what it did is on record in its lanes' findings.",
+  "source": "tmp/reeval-l5-prereg-r1/lane-F/findings.txt (its list of every such mark, with F-10); tmp/reeval-l5-prereg-r1/lane-D/findings.txt (M5, M6)"
+ },
+ {
+  "id": "L5F11-D14",
+  "location": "introduction, the post hoc sentence",
+  "old": "is labeled so in its text (L5-6.5) and is the strongest such case among this file's rulings, every value",
+  "new": "is labeled so in its text (L5-6.5) and is the strongest such case among this file's rulings to that date, every value",
+  "why": "As L5F11-D09.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (L5R-Q1, Post hoc status)"
+ },
+ {
+  "id": "L5F11-D15",
+  "location": "introduction, the post hoc sentence",
+  "old": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`: L5-9.3 (a)); several choices follow results of other lines",
+  "new": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`: L5-9.3 (a)); v0.5 prints the same values and carries what was chosen after they were read, in review round 1: ruling L5R-Q1, post hoc, which replaces this file's earlier reading of a rule (L5-9.3 (a)), ruling L5R-Q3, labeled post hoc (L5-2.4 (b)), ruling L5R-Q2, before any result it governs (L5-4.10) (the rulings of 2026-12-30, the header), and the round's fixes, each of which says what it settles, corrects or proposes; several choices follow results of other lines",
+  "why": "\"Nothing in this draft is chosen after ... except\" needs the three rulings and round 1's fixes, all made after the values were printed.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt (post hoc status); tmp/reeval-l5-prereg-r1/triage-check/findings.txt (THE FIXES: \"No fix changes a rule without saying so\"); tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5"
+ },
+ {
+  "id": "L5F11-D16",
+  "location": "introduction, the mark \"(Proposed)\"",
+  "old": "where no document fixes the number itself: the review round attacks each, and none is a choice",
+  "new": "where no document fixes the number itself: the review round attacks each (round 1 did for the marks v0.4 held: `tmp/reeval-l5-prereg-r1/lane-D/PROPOSED_TEXTS.txt`; the marks round 1 added are the second look's to attack), and none is a choice",
+  "why": "Round 1 has attacked v0.4's marks; the six it added have been read by the check lane only.",
+  "source": "tmp/reeval-l5-prereg-r1/lane-D/PROPOSED_TEXTS.txt (census of 36 marks); tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5 (what the second look must read)"
+ },
+ {
+  "id": "L5F11-D17",
+  "location": "introduction, the questions' ruling dates",
+  "old": "and those session 12's and session 14's lanes drafted, ruled on 2026-12-13, 2026-12-14, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-24, 2026-12-26, 2026-12-27 and 2026-12-29: the header)",
+  "new": "those session 12's and session 14's lanes drafted, and those review round 1 raised, ruled on 2026-12-13, 2026-12-14, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-24, 2026-12-26, 2026-12-27, 2026-12-29 and 2026-12-30: the header)",
+  "why": "The list of dates and of drafters gains round 1's questions.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D18",
+  "location": "L5-0.3 (a), the questions ruled before the push",
+  "old": "(ruling L5V-Q19, the ruling of 2026-12-29, the header: post hoc, PR-0.5); the values lane's run of record has run",
+  "new": "(ruling L5V-Q19, the ruling of 2026-12-29, the header: post hoc, PR-0.5), and the three review round 1 raised on v0.4, ruled after v0.4 printed the values and before any run of line L5: which branch of E3's presence reads the floor (ruling L5R-Q1: post hoc, PR-0.5), the floor and the m_u of a T1.2 cell whose signal holds no random draw (ruling L5R-Q2: not post hoc, no T1.2 result existing) and the contrast and the family of U5's floor on a volatility target (ruling L5R-Q3: labeled post hoc) (the rulings of 2026-12-30, the header); the values lane's run of record has run",
+  "why": "The list of what is ruled before the push gains the three rulings.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval-l5-prereg-r1/triage-check/findings.txt L5RC-6; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D19",
+  "location": "L5-0.3 (a), the review condition",
+  "old": "(v0.4, the version that prints the values, or later: L5-0.7) and its fixes are applied; the file is installed",
+  "new": "(v0.4, the version that prints the values, or later: L5-0.7) and its fixes are applied (round 1 has run on v0.4 and its fixes are applied in v0.5; the second look, on v0.5, has not run, and is needed by this item's last sentence: L5-0.7 (4)); the file is installed",
+  "why": "The state of the condition, stated truthfully.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5 (\"the documents require a second look at it before the push\")"
+ },
+ {
+  "id": "L5F11-D20",
+  "location": "L5-0.7 (1c), what carries the rulings",
+  "old": "rulings L5V-Q18 and L5V-Q19 carried by v0.4, this file);",
+  "new": "rulings L5V-Q18 and L5V-Q19 carried by v0.4);",
+  "why": "This file is v0.5.",
+  "source": "brief L5_V0_5_EDITOR.md item 3"
+ },
+ {
+  "id": "L5F11-D21",
+  "location": "L5-0.7 (3)",
+  "old": "with `values.json`'s sha256 (done: this file; ruling L5V-Q19, made after the values were printed, changes no rule and no printed value, so no values-code change, no rerun of the values lane and no reprinting follows from it: (1c));",
+  "new": "with `values.json`'s sha256 (done: v0.4; ruling L5V-Q19, made after the values were printed, changes no rule and no printed value, so no values-code change, no rerun of the values lane and no reprinting follows from it: (1c); nor from review round 1's fixes and rulings, which change no printed value: v0.5 carries Part 2's values as v0.4 printed them);",
+  "why": "Step (3) was done by v0.4; the values are unchanged.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (Cost of each candidate A); checks/check_values_candidate.out"
+ },
+ {
+  "id": "L5F11-D22",
+  "location": "L5-0.7 (4) and (5)",
+  "old": "with a sixth lane on the values as printed), its fixes applied by an editor; (5) the file is pushed (L5-0.3), and the deviation log",
+  "new": "with a sixth lane on the values as printed), its fixes applied by an editor (round 1 done: six lanes on v0.4 on 2026-12-29, two triages and lane L5RC's check of them; the three questions the round raised ruled on 2026-12-30, rulings L5R-Q1, L5R-Q2 and L5R-Q3, the header; the merged fixes and the ruled texts applied in v0.5, this file), and, since a file changed after its review is not the reviewed file (L5-0.3 (a)), a second look reads v0.5, aimed at what round 1 changed (the plan's Part 4.5), its fixes applied likewise (not yet run); (5) the file is pushed as v1.0 (L5-0.3; not yet done), and the deviation log",
+  "why": "Step (4)'s first round is done; the documents require the second look, which has not run; the pushed version is v1.0.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5; tmp/reeval-l5-prereg-r1/triage-2/DISPOSITIONS.txt (The version the push carries); tmp/reeval-l5-prereg-r1/triage-check/findings.txt (the header's dates); tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D23",
+  "location": "L5-1.10 (a)",
+  "old": "T1.2, 200 per level per cell (the plan's T1.2 row: Monte Carlo SE at most 0.035)",
+  "new": "T1.2, 200 per level per cell (the plan's T1.2 row: Monte Carlo SE at most 0.035), but for the cells whose injected signal holds no random draw, run once per distinct signal at each level (L5-4.10, ruling L5R-Q2)",
+  "why": "The count of 200 no longer holds in those cells.",
+  "source": "ruled text of L5R-Q2 A (L5-4.10)"
+ },
+ {
+  "id": "L5F11-D24",
+  "location": "Part 2, lead",
+  "old": "changing none of them and no rule (L5-6.5: post hoc, PR-0.5), and printed before the review round reads v0.4, the version that prints the values (L5-0.7).",
+  "new": "changing none of them and no rule (L5-6.5: post hoc, PR-0.5), and printed before the review round read v0.4, the version that first printed them (L5-0.7); that round's fixes and the rulings of 2026-12-30 (L5R-Q1 to L5R-Q3, the header), made after the printing, change none of them either.",
+  "why": "Round 1 has read v0.4, and the lead's list of later rulings gains the three.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (Cost); checks/check_values_candidate.out"
+ },
+ {
+  "id": "L5F11-D25",
+  "location": "Part 2, lead (VALUES_SPEC's path)",
+  "old": "`tmp/reeval/s14/VALUES_SPEC_v0_4.txt` (lane L5E's",
+  "new": "`tmp/reeval/s15/VALUES_SPEC_v0_5.txt` (lane L5E's",
+  "why": "The companion file is VALUES_SPEC v0.5.",
+  "source": "brief L5_V0_5_EDITOR.md item 3 (the landing paths)"
+ },
+ {
+  "id": "L5F11-D26",
+  "location": "Part 2, lead (the value map)",
+  "old": "`tmp/reeval/l5/v0_4_edit/VALUE_MAP.json` names the key each comes from, `check_values.py` there proving each equal to it.",
+  "new": "`tmp/reeval/l5/v0_5_edit/VALUE_MAP.json` names the key each comes from, `check_values.py` there proving each equal to it (lane L5F9's map and check, `tmp/reeval/l5/v0_4_edit/`, with the units of SESOI_U5,h's row corrected to the cells the row names, its endpoints unchanged: review round 1's lane V, V-4).",
+  "why": "V-4: the map's 16 entries of that row ranged over V5's values for E4 as well as the cells; the corrected copy is this lane's.",
+  "source": "tmp/reeval-l5-prereg-r1/lane-V/findings.txt V-4; tmp/reeval-l5-prereg-r1/triage-1/DISPOSITIONS.txt V-4 (\"the 16 SESOI_U5 entries take the cells alone\"); VALUE_MAP.json and check_values.py in this directory"
+ },
+ {
+  "id": "L5F11-D27",
+  "location": "L5-2.4 (b), VALUES_SPEC's path",
+  "old": "\"GARCH as V10\" of `tmp/reeval/s14/VALUES_SPEC_v0_4.txt`'s V11",
+  "new": "\"GARCH as V10\" of `tmp/reeval/s15/VALUES_SPEC_v0_5.txt`'s V11",
+  "why": "The companion file is VALUES_SPEC v0.5; V11 is unchanged.",
+  "source": "brief L5_V0_5_EDITOR.md item 3 (the landing paths)"
+ },
+ {
+  "id": "L5F11-D28",
+  "location": "L5-2.4 (b), the counts paragraph",
+  "old": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`, no rule changed and no value chosen).",
+  "new": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`, no rule changed and no value chosen). Since ruling L5R-Q1, E3's presence reads that floor in its refuted branch alone, here and at the unit whose q is above 1 (L5-9.3 (a)).",
+  "why": "Both sentences say E3's presence reads F_U3 against delta_3 q; which branch does is now ruled.",
+  "source": "ruled text of L5R-Q1 A (L5-9.3 (a), entry L5R-Q1-A-1)"
+ },
+ {
+  "id": "L5F11-D29",
+  "location": "L5-4.5",
+  "old": "200 repetitions per (configuration, dataset), each scored by every test of L5-4.6.",
+  "new": "200 repetitions per (configuration, dataset), each scored by every test of L5-4.6. In a dataset of several tickers the resampled dates are drawn once for all of them (L5-1.9, proposed there).",
+  "why": "Fix R1-S9 stays as it is and sets this from inside L5-1.9; a reader of L5-4.5 now meets it.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/findings.txt L5RC-7; brief L5_V0_5_EDITOR.md item 3; L5-1.9 (fix R1-S9)"
+ },
+ {
+  "id": "L5F11-D30",
+  "location": "L5-4.8",
+  "old": "so that it tests the resampling and not the form: a limit, and the same replications' coverage at the widened bound is recorded beside the check's result, deciding nothing (proposed; review round 1's lane S, S-14; no T1.2 result exists).",
+  "new": "so that it tests the resampling and not the form: a limit, and the same replications' coverage at the widened bound is recorded beside the check's result, deciding nothing (proposed; review round 1's lane S, S-14; no T1.2 result exists). A cell whose injected signal holds no random draw has no probit and no interval: its floor is L5-4.10's step (ruling L5R-Q2).",
+  "why": "\"For each cell and structure, a probit\" no longer holds in those cells.",
+  "source": "ruled text of L5R-Q2 A (L5-4.10)"
+ },
+ {
+  "id": "L5F11-D31",
+  "location": "L5-4.11",
+  "old": "the probit's 50% and 80% points with intervals,",
+  "new": "the probit's 50% and 80% points with intervals (in a cell whose signal holds no random draw, the step floor and the number of runs behind it: L5-4.10, ruling L5R-Q2),",
+  "why": "What is reported where no probit is fitted.",
+  "source": "ruled text of L5R-Q2 A (L5-4.10)"
+ },
+ {
+  "id": "L5F11-D32",
+  "location": "L5-6.5, beside ruling L5V-Q19's text",
+  "old": "(settled from the documents, no rule changed: lane L5F10C's settlement of lane L5F10's new point NPV4Q19-1, `tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`).",
+  "new": "(settled from the documents, no rule changed: lane L5F10C's settlement of lane L5F10's new point NPV4Q19-1, `tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`). Its supported branch reads no floor (ruling L5R-Q1, made after that settlement).",
+  "why": "\"By the rules as written\" is the settlement's; ruling L5R-Q1 changed the supported branch.",
+  "source": "ruled text of L5R-Q1 A (L5-9.3 (a))"
+ },
+ {
+  "id": "L5F11-D33",
+  "location": "L5-7.7",
+  "old": "one draw recorded in block E's cells) (a statement of fact: review round 1's lane D, D-1, and lane V, V-2).",
+  "new": "one draw recorded in block E's cells) (a statement of fact: review round 1's lane D, D-1, and lane V, V-2). How such a cell is run, and what its floor and its m_u are: L5-4.10 (ruling L5R-Q2).",
+  "why": "The fact stated here is what ruling L5R-Q2 rules on.",
+  "source": "ruled text of L5R-Q2 A (L5-4.10)"
+ },
+ {
+  "id": "L5F11-D34",
+  "location": "L5-9.3 (a), the settlement's source, beside the ruled text",
+  "old": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`).\n  - (b) Share: Part 3's verdict",
+  "new": "`tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt`; that settlement was derived under this file's earlier reading, and where it said that a listed change read at such a unit does not support E3's presence, ruling L5R-Q1 changed it, as the sentences above now say).\n  - (b) Share: Part 3's verdict",
+  "why": "\"No rule changed\" is true of the settlement and not of the ruling that amended its sentences; said beside them.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (L5R-Q1, P8; candidate A's entries 3 to 7)"
+ },
+ {
+  "id": "L5F11-D35",
+  "location": "L5-9.10",
+  "old": "\"for U5, the test of the use case whose SESOI_U5,h it takes; for U3, PR-2.1's F_U3\"), compared with delta_3 q,",
+  "new": "\"for U5, the test of the use case whose SESOI_U5,h it takes; for U3, PR-2.1's F_U3\"), its contrast and its family as ruling L5R-Q3 fixes them (L5-2.4 (b)), compared with delta_3 q,",
+  "why": "The operand this rule left unnamed is ruled.",
+  "source": "ruled text of L5R-Q3 A (L5-2.4 (b))"
+ },
+ {
+  "id": "L5F11-D36",
+  "location": "L5-10.3",
+  "old": "the values entered before the review round, which reads v0.4 (L5-0.7;",
+  "new": "the values entered before the review round, which read v0.4 (L5-0.7;",
+  "why": "Round 1 has run.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/findings.txt (header)"
+ },
+ {
+  "id": "L5F11-D37",
+  "location": "L5-10.5, a sentence of the file's own",
+  "old": "it governs no value of Part 2 and no result, no run of L5 having been made, so it is not post hoc).",
+  "new": "it governs no value of Part 2 and no result, no run of L5 having been made, so it is not post hoc). Ruling L5R-Q2 lowers the number of runs of the cells it names (one per distinct signal at each level, not 200: L5-4.10), which BUDGET.md, lane L5U's recount and the figures above count at 200; no figure is recomputed here, and the projected total logged before the first heavy run counts those cells as this file's design now has them.",
+  "why": "The figures above are projections made before the ruling; the rule already recounts the total from this file's design.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (L5R-Q2, Cost: \"less CPU than budgeted\"); L5-10.5 (\"the projected total logged before the first heavy run is recounted from this file's design\")"
+ },
+ {
+  "id": "L5F11-D38",
+  "location": "Part 12, introduction",
+  "old": "archived with the push in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/` (L5-0.3 (c));",
+  "new": "archived with the push in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-sources/` (L5-0.3 (c)); v0.5 adds none (its sources: `tmp/reeval-l5-prereg-r1/triage-check/findings.txt` and `COVERAGE.txt` there and, for rulings L5R-Q1 to L5R-Q3, `tmp/reeval/l5/v0_5_edit/CHANGES_v0_5.md`);",
+  "why": "The traceability statement gains v0.5, in the form of v0.4's.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/COVERAGE.txt; CHANGES_v0_5.md"
+ },
+ {
+  "id": "L5F11-D39",
+  "location": "L5-12.1 (T1.2's design)",
+  "old": "(p_h's draws: ruling L5P-Q1; the floors' coverage check: ruling L5P-Q10;",
+  "new": "(p_h's draws: ruling L5P-Q1; the floors' coverage check: ruling L5P-Q10; the cells whose signal holds no random draw, L5-4.10: ruling L5R-Q2;",
+  "why": "The item's rulings gain L5R-Q2.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D40",
+  "location": "L5-12.1 (the margins of E2, E3 and E7)",
+  "old": "settled from the documents, lane L5F10C's settlement of NPV4Q19-1). The known outcomes",
+  "new": "settled from the documents, lane L5F10C's settlement of NPV4Q19-1, as ruling L5R-Q1 changed it; which branch of E3's presence reads the floor, L5-9.3 (a): ruling L5R-Q1). The known outcomes",
+  "why": "The item's rulings gain L5R-Q1.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D41",
+  "location": "L5-12.1 (NF_h, q and F_U3)",
+  "old": "which noise floor q reads: lane L5Q15C's settlement L5Q15C-1 and ruling L5V-Q15); the J6 arm",
+  "new": "which noise floor q reads: lane L5Q15C's settlement L5Q15C-1 and ruling L5V-Q15; the contrast and the family of U5's floor F_U3: ruling L5R-Q3); the J6 arm",
+  "why": "The item's rulings gain L5R-Q3.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D42",
+  "location": "L5-12.2 (3)",
+  "old": "(3) T1.2 under the ruled test: L5-4.6. (4)",
+  "new": "(3) T1.2 under the ruled test: L5-4.6 (the cells whose signal holds no random draw: L5-4.10, ruling L5R-Q2). (4)",
+  "why": "The item's rulings gain L5R-Q2.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D43",
+  "location": "L5-12.2 (4)",
+  "old": "q and m_U3 then at or below 0, L5-6.5: ruling L5V-Q19) (the version",
+  "new": "q and m_U3 then at or below 0, L5-6.5: ruling L5V-Q19; the contrast and the family of U5's floor F_U3: ruling L5R-Q3) (the version",
+  "why": "The item's rulings gain L5R-Q3.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-D44",
+  "location": "L5-12.3 (l), ruling L5V-Q19",
+  "old": "and the strongest such case among this file's rulings, every value v0.4 prints having been read and the units it governs and the verdicts they move being known by name when it was made, though no verdict existed; it changes no rule,",
+  "new": "and the strongest such case among this file's rulings to that date, every value v0.4 prints having been read and the units it governs and the verdicts they move being known by name when it was made, though no verdict existed; it changes no rule,",
+  "why": "As L5F11-D09.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (L5R-Q1, Post hoc status)"
+ },
+ {
+  "id": "L5F11-D45",
+  "location": "L5-12.3 (l), the post hoc rulings",
+  "old": "having chosen to rule: `tmp/reeval/s14/ANSWERS_L5V_dialog12.txt`); the record's order,",
+  "new": "having chosen to rule: `tmp/reeval/s14/ANSWERS_L5V_dialog12.txt`), and for two of review round 1's three rulings, made after v0.4 printed the values (the rulings of 2026-12-30, the header): ruling L5R-Q1, post hoc (PR-0.5), which replaces this file's reading of v0.1 to v0.4 of which branch of E3's presence reads the floor and can move E3's presence toward SUPPORTED only, the verdict under the earlier reading reported beside each verdict and deciding nothing (L5-9.3 (a)); and ruling L5R-Q3, labeled post hoc, since the margins U5's floor on a volatility target is compared with were printed when it was made, though no F_U3 exists and no document named the operand (L5-2.4 (b)); the third, ruling L5R-Q2, is not post hoc, no T1.2 result existing (L5-4.10); the record's order,",
+  "why": "The list of post hoc rulings gains L5R-Q1 and L5R-Q3, and says why L5R-Q2 is not on it.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval-l5-prereg-r1/triage-check/findings.txt L5RC-6; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (each question's Post hoc status)"
+ },
+ {
+  "id": "L5F11-D46",
+  "location": "L5-12.3 (l), the order of work",
+  "old": "in which v0.4 prints the values and the review round reads v0.4 against v1.5 (the header).",
+  "new": "in which v0.4 prints the values and the review round read v0.4 against v1.5, its second look to read v0.5 (the header).",
+  "why": "Round 1 has run; the second look has not.",
+  "source": "tmp/reeval-l5-prereg-r1/triage-check/PUSH_MANIFEST_checked.txt section 5"
+ },
+ {
+  "id": "L5F11-D47",
+  "location": "L5-12.5, closing paragraph",
+  "old": "by L5-9.3 (a) as written (L5-9.3 (a), L5-2.4 (b), L5-6.5; settled after v0.4 printed the values, no rule changed and no value chosen).",
+  "new": "by L5-9.3 (a) as written (L5-9.3 (a), L5-2.4 (b), L5-6.5; settled after v0.4 printed the values, no rule changed and no value chosen). Three rulings of 2026-12-30T20:50:01Z settle points review round 1 raised on v0.4, no open point of v0.2 either (the header; L5-0.7 (4)): the Overtoad's ruling L5R-Q1 (E3's presence reads the floor in its refuted branch alone, so that a listed change detected at such a unit now supports it: L5-9.3 (a); lanes D and S, D-3 and S-11, drafted by lane L5RT1 and checked by lane L5RC; post hoc, PR-0.5), the Overtoad's ruling L5R-Q2 (a T1.2 cell whose injected signal holds no random draw: one run per distinct signal at each level, a step floor and no interval: L5-4.10; lane D's D-1, drafted by lane L5RT1 and checked by lane L5RC; not post hoc, no T1.2 result existing) and the Overtoad's ruling L5R-Q3 (U5's floor F_U3 on a volatility target: the configuration less the stronger baseline, at the level of its family of horizons and look-backs: L5-2.4 (b); lane S's S-10, drafted by lane L5RC; labeled post hoc). Review round 1's triages settled the rest from the documents, as lane L5RC checked them, no open point of v0.2 either (`tmp/reeval-l5-prereg-r1/triage-check/COVERAGE.txt`): lane L5RT1 S-5 (the unit of b where a series holds one element per h sessions: L5-1.7), S-9 (dates drawn once for all tickers of a dataset: L5-1.9, L5-4.5), S-10 in part (the operands of F_U3 for E3's presence and for E2's share: L5-2.4 (b)) and T-10 (the settlement of NPV4-3, dated: the sentence after L5-2.2's table); and lane L5RT2 T-8 (which file is ruling L5V-Q18's text: the header), B-5 (one thread in every pool, and CPU seconds: L5-1.2), B-13 (the running total and a projection: L5-10.5) and B-14 (the reproductions belong to no block: L5-4.9 (c)).",
+  "why": "The list of rulings that settle no open point of v0.2, and of the lanes' settlements, gains the three rulings and round 1's settlements; its own form requires each with its place and source.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; tmp/reeval-l5-prereg-r1/triage-check/COVERAGE.txt (its SETTLED rows); tmp/reeval-l5-prereg-r1/triage-check/findings.txt (DISPOSITIONS DERIVED FIRST AND UPHELD; L5RC-1); tmp/reeval/l5/v0_4_q19_check/findings.txt L5F10C-2 (the list's form)"
+ }
+]

@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "lane": "L5V12D, session 12",
+  "created_utc": "2026-12-21T05:13:24Z",
+  "catalog": "reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json",
+  "catalog_sha256": "26932cab3a6ff9bd591440d66caedace7874fcbefceafc6e71a504d75bbd4bcc",
+  "match_rules": "tmp/reeval/l5/v12_table/MATCH_RULES.md",
+  "match_rules_sha256": "c92d77d37121b48c875649c62207a32d8a76ce2f12bcf1e96fdc9bf61c682b9f",
+  "draft": "tmp/reeval/s12/l5_preregistration_DRAFT_v0_3_rev5.md (sha256 ef5540d7f08fd830e7c31af1aab5f22e799ced407a0f7dd5ddf8d60edfbea601)",
+  "values_spec": "tmp/reeval/s12/VALUES_SPEC_v0_3_rev5.txt (sha256 0f6bcce6946cb6fa8c9e7c7f0fbf4f41f96ea937c85803dd805216a17ac16432)",
+  "screen_field": "each effect's screen_v11_result (set by util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py screen_v11_results); a row lists only PASS (rule C1)",
+  "what_the_table_decides": "the predictor match only (ruling L5V-Q6 of 2026-12-20T13:54:17Z); universe (class), horizon and metric are the values lane's filters (L5-2.7); coded fields are copied for the checker",
+  "no_values": "no effect value, sign, size, standard error or mapped size was read, copied or printed; text fields were read masked (probe_fields.py MASK_RULE)",
+  "t33_cross_sectional_form": "not settled here (L5VC-N1): rule M6 accepts either per-row form",
+  "n_effects_in_catalog": 672,
+  "counts_per_row": {
+   "T3.1(i)": 0,
+   "T3.1(ii)": 0,
+   "T3.1(iii)": 0,
+   "T3.1(iv)": 3,
+   "T3.3-lag1-autocorrelation": 0,
+   "T3.3-cross-sectional-reversal": 0
+  },
+  "counts_ambiguous_per_row": {
+   "T3.1(i)": 0,
+   "T3.1(ii)": 0,
+   "T3.1(iii)": 0,
+   "T3.1(iv)": 3,
+   "T3.3-lag1-autocorrelation": 0,
+   "T3.3-cross-sectional-reversal": 0
+  },
+  "counts_predictor_match_not_screen_pass": {
+   "T3.1(i)": 0,
+   "T3.1(ii)": 0,
+   "T3.1(iii)": 0,
+   "T3.1(iv)": 4,
+   "T3.3-lag1-autocorrelation": 0,
+   "T3.3-cross-sectional-reversal": 0
+  },
+  "checked_by": {
+   "lane": "L5V12C, session 12",
+   "input_table_sha256": "e43d5f3eb9d2ee986acf03a666016f6045d24ebc7352b4e2d19b9bd07f5bef82",
+   "findings": "tmp/reeval/l5/v12_table_check/findings.txt",
+   "removed_entries": {
+    "T3.1(i) sin-gbm-level-1d": "L5V12C-1",
+    "T3.1(i) liu-med4-r2hm-20d": "L5V12C-2"
+   },
+   "removed_not_pass": {
+    "T3.1(iv) zha25-goog-mape-1d": "L5V12C-3",
+    "T3.1(iv) zha25-msft-mape-1d": "L5V12C-3",
+    "T3.1(iv) zha25-goog-mape-5d": "L5V12C-3",
+    "T3.1(iv) zha25-msft-mape-5d": "L5V12C-3",
+    "T3.1(iv) ls-spy-arima-1d": "L5V12C-3"
+   },
+   "near_misses_changes": [
+    {
+     "catalog_effect_id": "sin-gbm-level-1d",
+     "row_a_reader_might_expect": "T3.1(i)",
+     "fails": "C2: the predicted and evaluated quantity is an index LEVEL, not a return",
+     "reason": "sin-c3: \"Forecast accuracy is tested by regressing actual index values on the expected values.\"; unmapped_reason: \"a regression of index levels on forecast levels\"",
+     "screen_v11_result": "PASS"
+    },
+    {
+     "catalog_effect_id": "liu-med4-r2hm-20d",
+     "row_a_reader_might_expect": "T3.1(i)",
+     "fails": "M1 'Does not match: an effect in which the historical mean is the BENCHMARK': its metric is the R2 against the historical mean, and exponential smoothing is no historical (prevailing, expanding, recursive or rolling) mean",
+     "reason": "kind_reason: \"the index's own past returns (ARMA, exponential smoothing) predict its cumulative return\"",
+     "screen_v11_result": "PASS"
+    },
+    {
+     "catalog_effect_id": "zha25-goog-mape-1d",
+     "row_a_reader_might_expect": "T3.1(iv)",
+     "fails": "C2 (price-level target); also zha25-msft-mape-1d, zha25-goog-mape-5d, zha25-msft-mape-5d",
+     "reason": "kind_reason: \"the stock's own past closing prices predict its closing price (ARIMA)\"",
+     "screen_v11_result": "FAIL (S1 or S2 not PASS)"
+    },
+    {
+     "catalog_effect_id": "ls-spy-arima-1d",
+     "row_a_reader_might_expect": "T3.1(iv)",
+     "fails": "C2 (price-level target)",
+     "reason": "kind_reason: \"the target is the S&P 500 fund's own next-day price\"",
+     "screen_v11_result": "FAIL"
+    },
+    {
+     "catalog_effect_id": "wlv-linreg-rmse-d",
+     "row_a_reader_might_expect": "T3.1(iv)",
+     "fails": "C2 (price-level target); screen FAIL; absent from lane L5V12D's files",
+     "reason": "kind_reason: \"the stock's own lagged closing prices forecast its next close\"",
+     "screen_v11_result": "FAIL"
+    },
+    {
+     "catalog_effect_id": "mw-r2-rx-1m",
+     "row_a_reader_might_expect": "T3.1(i)",
+     "fails": "M1: the stock's own historical mean is the BENCHMARK of an option-implied forecast; also mw-r2-rx-3m",
+     "reason": "kind_reason: \"adds the market's risk-neutral variance\"",
+     "screen_v11_result": "PASS"
+    }
+   ]
+  }
+ },
+ "rows": {
+  "T3.1(i)": {
+   "rule": "M1 historical mean, recursively updated, per ticker (L5-7.1 (i))",
+   "entries": [],
+   "count": 0,
+   "count_ambiguous": 0,
+   "predictor_match_not_screen_pass": [],
+   "none_detectable_if_checked_empty": true
+  },
+  "T3.1(ii)": {
+   "rule": "M2 AR(1) on own returns, the one-session lag (L5-7.1 (ii))",
+   "entries": [],
+   "count": 0,
+   "count_ambiguous": 0,
+   "predictor_match_not_screen_pass": [],
+   "none_detectable_if_checked_empty": true
+  },
+  "T3.1(iii)": {
+   "rule": "M3 short-term reversal, OLS slope on the trailing 5-session return (L5-7.1 (iii); L5P-Q4)",
+   "entries": [],
+   "count": 0,
+   "count_ambiguous": 0,
+   "predictor_match_not_screen_pass": [],
+   "none_detectable_if_checked_empty": true
+  },
+  "T3.1(iv)": {
+   "rule": "M4 linear model on own lagged returns, ridge on lags 1 to 21 (L5-7.1 (iv))",
+   "entries": [
+    {
+     "catalog_effect_id": "liu-arma-r2hm-5d",
+     "rule": "M4 (linear model on own past returns: ARMA), C4",
+     "reason": "kind_reason: \"the index's own past returns (ARMA, exponential smoothing) predict its cumulative return\"",
+     "note": "ARMA is linear in the index's own past returns (its MA terms make it a function of all own lags); its order is not stated in the record, so whether it reduces to row M2's AR(1) is not readable ('ARMA', not 'AR')",
+     "ambiguous": true,
+     "ambiguity": [
+      "lag_set_differs",
+      "arma_order_unstated",
+      "instrument_index_or_portfolio"
+     ],
+     "source_id": "oaw7241987575",
+     "screen_v11_result": "PASS",
+     "kinds": [
+      "own-ticker",
+      "market-wide"
+     ],
+     "universe_type": "us_index",
+     "metric": "oos_r2_vs_hist_mean",
+     "horizon_sessions": 5,
+     "classes": {
+      "1": null,
+      "10": 2,
+      "2": 3,
+      "21": null,
+      "3": 2,
+      "42": null,
+      "5": 2,
+      "63": null
+     },
+     "headline": false
+    },
+    {
+     "catalog_effect_id": "liu-arma-r2hm-60d",
+     "rule": "M4 (linear model on own past returns: ARMA), C4",
+     "reason": "kind_reason: \"the index's own past returns (ARMA, exponential smoothing) predict its cumulative return\"",
+     "note": "as liu-arma-r2hm-5d, at 60 sessions",
+     "ambiguous": true,
+     "ambiguity": [
+      "lag_set_differs",
+      "arma_order_unstated",
+      "instrument_index_or_portfolio"
+     ],
+     "source_id": "oaw7241987575",
+     "screen_v11_result": "PASS",
+     "kinds": [
+      "own-ticker",
+      "market-wide"
+     ],
+     "universe_type": "us_index",
+     "metric": "oos_r2_vs_hist_mean",
+     "horizon_sessions": 60,
+     "classes": {
+      "1": null,
+      "10": null,
+      "2": null,
+      "21": 3,
+      "3": null,
+      "42": 2,
+      "5": null,
+      "63": 2
+     },
+     "headline": false
+    },
+    {
+     "catalog_effect_id": "liu-med4-r2hm-20d",
+     "rule": "M4 through its ARMA specification, C4, C5, C6 (checked: L5V12C-2 removed its T3.1(i) listing)",
+     "reason": "kind_reason: \"the index's own past returns (ARMA, exponential smoothing) predict its cumulative return\"",
+     "note": "as liu-arma-r2hm-5d; also listed under T3.1(i) (rule C6: the median spans both rows' predictors)",
+     "ambiguous": true,
+     "ambiguity": [
+      "median_over_specifications_of_several_predictors",
+      "arma_order_unstated",
+      "instrument_index_or_portfolio"
+     ],
+     "source_id": "oaw7241987575",
+     "screen_v11_result": "PASS",
+     "kinds": [
+      "own-ticker",
+      "market-wide"
+     ],
+     "universe_type": "us_index",
+     "metric": "oos_r2_vs_hist_mean",
+     "horizon_sessions": 20,
+     "classes": {
+      "1": null,
+      "10": 2,
+      "2": null,
+      "21": 2,
+      "3": null,
+      "42": 3,
+      "5": 3,
+      "63": 3
+     },
+     "headline": false
+    }
+   ],
+   "count": 3,
+   "count_ambiguous": 3,
+   "predictor_match_not_screen_pass": [
+    {
+     "catalog_effect_id": "mk-ridge-rmse-3m",
+     "rule": "M4, C1",
+     "reason": "kind_reason: \"the stock's own 20 lagged daily prices predict its own 3-month return\"",
+     "note": "ridge on own lagged PRICES, not returns",
+     "ambiguous": true,
+     "ambiguity": [
+      "inputs_are_lagged_prices_not_returns"
+     ],
+     "source_id": "markovic2026aapl",
+     "screen_v11_result": "FAIL",
+     "kinds": [
+      "own-ticker"
+     ],
+     "universe_type": "other_stocks",
+     "metric": "other_unmapped",
+     "horizon_sessions": 63,
+     "classes": {
+      "1": null,
+      "10": null,
+      "2": null,
+      "21": 2,
+      "3": null,
+      "42": 2,
+      "5": null,
+      "63": 2
+     },
+     "headline": true
+    },
+    {
+     "catalog_effect_id": "sof-idx-ret-1d",
+     "rule": "M4, C1",
+     "reason": "kind_reason: \"each stock's own past returns, within its cluster, predict its own daily return\"",
+     "note": "own past returns only; whether the model is linear is not in the record",
+     "ambiguous": true,
+     "ambiguity": [
+      "model_family_unstated"
+     ],
+     "source_id": "oaw4409612982",
+     "screen_v11_result": "FAIL (S1 or S2 not PASS)",
+     "kinds": [
+      "own-ticker"
+     ],
+     "universe_type": "other_stocks",
+     "metric": "other_unmapped",
+     "horizon_sessions": 1,
+     "classes": {
+      "1": 2,
+      "10": null,
+      "2": 2,
+      "21": null,
+      "3": 2,
+      "42": null,
+      "5": null,
+      "63": null
+     },
+     "headline": true
+    },
+    {
+     "catalog_effect_id": "lj25-dfl-unmapped-1d",
+     "rule": "M4, C1",
+     "reason": "kind_reason: \"each stock's own past 60 daily returns predict its next return\"",
+     "note": "own past 60 daily returns only; whether the model is linear is not in the record",
+     "ambiguous": true,
+     "ambiguity": [
+      "model_family_unstated"
+     ],
+     "source_id": "oaw4416232539",
+     "screen_v11_result": "FAIL (S1 or S2 not PASS)",
+     "kinds": [
+      "own-ticker"
+     ],
+     "universe_type": "other_stocks",
+     "metric": "other_unmapped",
+     "horizon_sessions": 1,
+     "classes": {
+      "1": 2,
+      "10": null,
+      "2": 2,
+      "21": null,
+      "3": 2,
+      "42": null,
+      "5": null,
+      "63": null
+     },
+     "headline": false
+    },
+    {
+     "catalog_effect_id": "michankow-spx-ir-1d",
+     "rule": "M4, C1, C4",
+     "reason": "kind_reason: \"the S&P 500 index's own past returns forecast its next daily return\"",
+     "note": "added at reconciliation (RECONCILE.txt D5): own past returns only; the model family is not in the record's descriptive fields (another source's record, michankow2023-spx-ir-1d, names an LSTM)",
+     "ambiguous": true,
+     "ambiguity": [
+      "model_family_unstated",
+      "instrument_index_or_portfolio"
+     ],
+     "source_id": "oaw4210596068",
+     "screen_v11_result": "FAIL",
+     "kinds": [
+      "market-wide",
+      "own-ticker"
+     ],
+     "universe_type": "us_index",
+     "metric": "other_unmapped",
+     "horizon_sessions": 1,
+     "classes": {
+      "1": 2,
+      "10": null,
+      "2": 2,
+      "21": null,
+      "3": 3,
+      "42": null,
+      "5": null,
+      "63": null
+     },
+     "headline": false
+    }
+   ],
+   "none_detectable_if_checked_empty": false
+  },
+  "T3.3-lag1-autocorrelation": {
+   "rule": "M5 each ticker's lag-1 return autocorrelation (L5-7.3)",
+   "entries": [],
+   "count": 0,
+   "count_ambiguous": 0,
+   "predictor_match_not_screen_pass": [],
+   "none_detectable_if_checked_empty": true
+  },
+  "T3.3-cross-sectional-reversal": {
+   "rule": "M6 cross-sectional reversal on the pooled design and five-ticker pools (L5-7.3; form unsettled: L5VC-N1)",
+   "entries": [],
+   "count": 0,
+   "count_ambiguous": 0,
+   "predictor_match_not_screen_pass": [],
+   "none_detectable_if_checked_empty": true
+  }
+ }
+}

@@ -1,0 +1,377 @@
+FINDINGS -- lane S (statistics: tests, routes, sizes, intervals, multiplicity)
+Review round 1 on line L5's pre-registration draft v0.4, 2026-12-29 (UTC). Brief: tmp/reeval/briefs/L5_PREREG_REVIEW_COMMON.md
+and lane S's part of tmp/reeval/briefs/L5_PREREG_REVIEW_LANES.md.
+
+=====================================================================================================================
+HEADER
+=====================================================================================================================
+Frozen files. sha256sum -c tmp/reeval-l5-prereg-r1/frozen.sha256 at the start, after the fixes were applied to copies,
+and at the end: both OK each time (l5_prereg_v0_4_frozen.md 15d988e5..., VALUES_SPEC_v0_4_frozen.txt c304b885...).
+Neither moved. values.json 26a49db3... and the Phase-1 file v1.5 837bb5de... checked at the start.
+
+Blindness. No other lane-* directory was opened (lane-B/ existed at my start; not opened). The line's own accounts
+(tmp/reeval/l5/v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt; tmp/reeval/l5/v0_4_check/findings.txt for NPV4-2 and NPV4-3) were
+read only after my own derivations (LOG.md steps 3, 4, 8 and 10). tmp/reeval/l5/values_run/out/ was never opened.
+
+Counts. 14 findings: BLOCKER 0, MAJOR 6, MINOR 7, NIT 1. By class: TEXT 9 (each with a fix), QUESTION 3, RULED-TEXT 2.
+Fixes: fixes_draft.json, 9; fixes_values_spec.json, 0 (an empty list). Applier --strict on the frozen files:
+apply_draft.out (APPLIED=9, exit 0), apply_values_spec.out (APPLIED=0, exit 0).
+
+What I re-derived that MATCHED (source first, then the draft):
+ M1  L5-1.5 (a) to (g) against the L2 note's D4-R1 to D4-R6, PR-1.2e and PR-1.3 (v1.5): U2's forecast-level DM t, Bartlett
+     at 2h = 2 lags with the fixed-b critical value 1.65 at T 1,265 at h 1 and R1 at h 2 to 63; the method-level test at
+     b = 1 with 3.764, deciding nothing; Clark and West on R1 (R2 at L_A at h 3) with 0.049 to 0.068; L_A's formula; the
+     zero and negative variance rules; U1's block t on B - 1 with in-fold blocks and its family of sixteen; U3's Fieller
+     form, joint resamples, b's rule, the bound at b and 2b, the superiority statement and its 0.051 to 0.112; A.6 at
+     h > 1 at the 0.97725 quantile, lags 7, 4, 15 and 30; the lag set {2, 7, 15} with b = (L + 1)/T; model confidence
+     sets at h 1 and 2, alpha 0.10. One defect: S-4 (B and the Holm level in (c)).
+ M2  L5-1.7's arithmetic, 3 sqrt(0.05 x 0.95 / 1,000) = 0.0207, and its two-sided reading of PR-3.8's "within Monte
+     Carlo error of nominal". L5-1.10 (a)'s 0.035 (sqrt(0.25 / 200) = 0.0354). L5-4.9 (b)'s "about 0.025" (1 - Phi(2) =
+     0.02275).
+ M3  L5-1.8 against D4.8 item 2: the fixed order of admitted routes, no calibrated critical value, U1's and U2's routes
+     never switched; its reading of "as U1's is" gives the same operation as D4.8 item 2 and D4.3's ruling (the verdict
+     on the ruled route with the measured size beside it).
+ M4  L5-1.9 against D4.8 item 13 (the pass rate read against the ruled route's measured size) and L5-1.16 against D4.8
+     item 14 (0.080 to 0.152; 0.056 and 0.060 to 0.101).
+ M5  L5-2.4's record paragraph against values.json, garch_outputs.json and har_outputs.json (scripts/q_units.out,
+     nf_intervals.out, har_and_trainmean_vs_nf.out, q_sign_vs_nf_interval_rowweighted.out): 176 units; q below 0 in 12
+     (10 at h 1, 2 at h 2, the datasets named), GARCH(1,1) the stronger baseline in all 12, numerator below 0 and
+     denominator above 0; HAR's and the train mean's mean QLIKE above the noise floor in 176 of 176; q above 1 in one
+     unit, the one named; 26 units reading weakly identified fits; 992 intervals, 52 withheld, none at h 1 and none
+     among the 74 cells the 12 units read; no point, q or m_U3 withheld; m_u3 = 0.02 q in 176 of 176; the two paths'
+     q of one sign in every unit; in each of the 12 the baseline's mean QLIKE between the row-weighted interval ends.
+ M6  L5-11.1's record of the run of record against tmp/reeval/l5/values_run2/STATUS.txt and driver.log and
+     values.json's duplicates (scripts/duplicates.out): 13,448 comparisons, 0 blocking disagreements, 550 non-blocking
+     (62 under V10, 488 under V11); start, end and exit as printed. The first run: exit 3, from its STATUS.txt only.
+ M7  The two-path duplication as run (L5-1.11; TOLERANCES.json; VALUES_SPEC G2, V10, V11). The blocking flags are those
+     the rules state (V10_interval, V11_q, V11_m_u3, V11_garch_params and the three diagnostics not blocking; every
+     other entry blocking); the tolerances' file is dated before any real input, its revision 5 marked post hoc as
+     ruling L5V-Q16 is. Would a real defect in one path have blocked: yes for every printed point (integer lists
+     exact; arithmetic at 1e-12; nu at 1e-3 and the maxima at 1e-6 with the same-function rule; q through its parts).
+     In the run of record q's own non-blocking difference is within 1e-3 relative in 176 of 176 units, so ruling
+     L5V-Q16's exception let nothing through that its former tolerance would have blocked. Limit, not a defect of the
+     run: both NF_h paths maximize one likelihood from the same three starts and refit the same resamples, so the
+     duplication cannot see a property of the estimator or of the interval's design (S-3 is one).
+ M8  The verdict states where q and m_U3 are below 0, derived from PR-1.3, PR-2.1, PR-2.4, PR-3.1 to PR-3.3 and D4.3
+     before L5-6.5, L5-9.3 or any settlement was read (LOG.md step 3). (i) A U3 share: SUPPORTED's point condition is
+     implied by its bound, REFUTED's interval (-m, +m) is empty, F_U3 is not below a margin at or below 0: SUPPORTED or
+     NOT MEASURABLE, exactly one state each. (ii) E2's share: the same, with the seeds' spread. (iii) U5 on volatility:
+     NOT MEASURABLE. (iv) U3's threshold: D is linear in the two mean losses and NF_h and is defined for any sign of the
+     baseline's excess loss; with that excess below 0, D < 0 asks the model's mean loss to lie below the baseline's by
+     delta_3 times the gap (scripts/synth_fieller_and_pilot.out, part A). Direction: stricter; an NF_h estimated too
+     high moves the boundary against the claim, so no test's size rises there. All four agree with ruling L5V-Q19 A's
+     text. Noted, not a finding: PR-1.3's own words (the ratio's bound below 1 + delta_3) read the other way at such a
+     unit (a model far worse than the baseline has a negative ratio); PR-1.3 reads the ratio "as the L2 note's D4.3
+     reads it" and D4.3's form is D, so the ruled text follows the Phase-1 file and is the stricter reading.
+ M9  Lane L5F10C's settlement of NPV4Q19-1 (E3's presence at such a unit): my derivation from L5-9.3 (a) as written
+     and the plan's Part 1.2 gives the same: the listed change neither supports nor counts toward REFUTED. It HOLDS and
+     is no choice, given L5-9.3 (a)'s reading of "a target above the floor", which is the draft's own (S-11).
+ M10 Lane L5V4C's settlement of NPV4-3 (p_h = 0 in two cells): HOLDS (PR-2.1's formula, PR-3.2's clause for an m_u
+     interval reaching 0, PR-3.3). Its settlement of NPV4-2 (q above 1): the outcome holds (PR-2.1 bounds no q); the
+     reason printed with it does not (S-1).
+ M11 Part 8 against PR-1.3, PR-2.4, PR-3.4 and PR-5.5: sixteen members per (model, configuration, use case); the
+     replication p-value; K = 3; E5's twenty-six; non-inferiority to HAR and to GARCH(1,1) as an intersection with no
+     further adjustment; the share family's members.
+ M12 Part 9's states: E2's presence and share, E3's presence, E4's presence, E7's presence and share and E6's share
+     each assign exactly one state to every outcome. Two exceptions as worded: S-7 (E4's share) and S-8 (E6's presence).
+ M13 L5-4.8 against D4-R6's recommendation (resampling within levels, both probits refitted, B 2,000) and its band,
+     0.95 +- 0.0207 at 1,000 replications. One limit: S-14.
+
+Not re-derived (said so that the round can tell): the plan's Part 10 itself (I read its Part 1.2; the Phase-1 file's
+PR-3.8 for what it ratifies); line L2's size_tables.md (D4's text was taken for its figures); T1.3's fallback; E7's
+simulated reference distribution; L5-1.13's margins one by one; BUDGET.md. F_U3 cannot be computed before L5's runs.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID        S-1
+SEVERITY  MAJOR
+CLASS     TEXT (a correction the documents require; made after the values were printed; no rule changed)
+LOCATION  L5-2.4, the record paragraph after its table (frozen line 142): "and no verdict reads it"
+DEFECT    Of the one unit where q is above 1 (sector5 2017-2024, look-back 32, h 63) the draft says "no verdict reads
+          it, since U3's shares read m_U3 at h 1 ... and E2's share at h 1". Two verdict rules of the same draft read
+          delta_3 q at that unit and horizon: U5's measurability on the volatility target (L5-9.10, frozen line 307:
+          F_U3 "compared with delta_3 q ... measured wherever T3.2 runs, D at every h included") and E3's presence
+          through "a target above the floor ... F_U3 below delta_3 q on volatility targets" (L5-9.3 (a), line 293),
+          T3.2's alignment contrast being read "on D, C1 to C3 and the pooled design" at "every h of the grid"
+          (L5-7.2, line 260). The same paragraph says so itself for the units below 0 ("U5's measurability on the
+          volatility target in all 12 units (L5-9.10)", two of them at h 2). Ruling L5V-Q19's text leans on this
+          settlement ("as for q above 1, L5-2.4 (b)").
+EVIDENCE  The three rules quoted above; scripts/q_units.out (q > 1 in exactly that unit). The line's settlement:
+          tmp/reeval/l5/v0_4_check/findings.txt, L5V4C-5: "no verdict reads m_U3 at h 63 (PR-3.2: shares at h 1;
+          L5-6.5 at h 1)": it lists the shares only.
+          What it could move: nothing by rule (PR-2.1 bounds no q; the rules apply as written). What the false sentence
+          hides: at that unit delta_3 q is larger than delta_3, which makes "F_U3 below delta_3 q" easier to meet,
+          toward "fit for purpose" for U5 and toward "above the floor" for E3's presence there.
+FIX       fixes_draft.json S-1: the sentence corrected (no share reads it; U5's measurability and E3's presence do,
+          by the rules as written), with the time of the correction. No rule, value or verdict changes.
+
+ID        S-2
+SEVERITY  MAJOR
+CLASS     TEXT (a statement about printed values; no rule changed)
+LOCATION  L5-2.4, the record paragraph (frozen line 142): "in each of the 12, GARCH(1,1)'s mean QLIKE lies between the
+          row-weighted means of the lower and of the upper ends of its tickers' NF_h intervals"
+DEFECT    True, and partial in a way that misleads. By the same intervals the stronger baseline's mean QLIKE lies
+          between those ends in 64 of the 138 units none of whose intervals is withheld: the 12 units below 0 and 52
+          units whose q is above 0, among them every one of the 22 units at h 1 (22 of 22). So at h 1, the horizon at
+          which every U3 share and E2's share read m_U3 (PR-3.2; L5-6.5), the printed intervals fix the sign of q on no
+          dataset: the 12 units are the ones whose point fell on the other side, not the ones that are uncertain. A
+          reader of the draft learns that the negative margins lie "within NF_h's uncertainty" and is not told that
+          the positive margins at h 1 do too, although both are read as margins by the same rules.
+EVIDENCE  scripts/2026-12-29_lane_s_q_sign_vs_nf_interval_rowweighted.py and its output
+          (q_sign_vs_nf_interval_rowweighted.out): inside 64, above the upper end 74, units holding a withheld interval
+          38 (not classed; the one unit whose stronger baseline is HAR is among them); by h: 22 inside at h 1, 16 at
+          h 2, 12 at h 3, 10 at h 5, 2 at h 10, 2 at h 21, 0 at h 42 and 63. Weights: path A's nf_kept_rows summed over
+          folds; the classification does not change with equal ticker weights or with both ends shifted by a unit's
+          gap between my row-weighted point and garch_outputs' NF_mean (8 units, at most 1% apart). Counts only; no
+          value of record is computed.
+          What it could move: no verdict by rule. It bears on how every U3 margin at h 1 is read (L5-6.5's reporting
+          clause: "as a limit") and on what the Overtoad was told before ruling L5V-Q19 (S-13).
+FIX       fixes_draft.json S-2: one clause added after the sentence, with the counts and their source. The editor
+          re-derives the counts before applying it.
+
+ID        S-3
+SEVERITY  MINOR
+CLASS     TEXT (a statement about printed values; no rule changed)
+LOCATION  L5-2.4 (a) and the record paragraph (frozen lines 133 and 142): NF_h's intervals
+DEFECT    In 27 of the 940 printed intervals NF_h's printed point lies below the lower end of its own interval; in
+          none does it lie above the upper end. The 27 belong to six (dataset, ticker) fits, at every horizon (6 at
+          h 1), on fits the two paths agree on; 4 of them are cells a unit with q below 0 reads. Across the other
+          cells the point sits low in its interval (in its lower quarter in about 6 cells in 10, in its upper quarter
+          in none). The "95% percentile interval" of the bootstrap refits is therefore not a confidence interval that
+          holds its estimate: the refits are shifted upward against the point (a block bootstrap of daily returns
+          breaks volatility clustering at the joins, and a refit then reads heavier tails; all 27 cells are of fits
+          with a count of refits below the table's smallest nu). The draft prints the intervals as each value's
+          "stationary-bootstrap interval" and has every verdict at a unit with q at or below 0 reported "with the
+          unit's NF_h with its intervals ... as a limit" (L5-6.5), without saying what the interval is.
+EVIDENCE  scripts/2026-12-29_lane_s_nf_point_vs_interval.py and nf_point_vs_interval.out. The duplication cannot see
+          it: both paths refit the same resamples (M7).
+          What it could move: nothing by rule ("no verdict reads it": ruling L5V-Q8). It weakens S-2's instrument in
+          one direction only: the room an interval leaves below the point is small or negative.
+FIX       fixes_draft.json S-3: one sentence of counts after "no NF_h point, q or m_U3 is withheld."
+
+ID        S-4
+SEVERITY  MAJOR
+CLASS     TEXT (a correction the documents require for B; the p-value clause is marked proposed)
+LOCATION  L5-1.5 (c) (frozen line 75): "B = 2,000, claimed when D's one-sided 95% upper bound is below 0"; with L5-8.1
+          and L5-8.2 (lines 278 and 279)
+DEFECT    U3's threshold sits in a Holm family of sixteen (L5-8.2), whose first-step level is 0.05 / 16 = 0.3125%.
+          (i) At B = 2,000 that tail is 6.25 resamples: a claim at Holm's first step turns on whether 6 or 7 of 2,000
+          resampled D lie at or above 0, a count whose Monte Carlo standard deviation at that tail is about 2.5. PR-1.3
+          names "PR-3.1's bootstrap" for this threshold, and PR-3.1 fixes "B = 2,000 (10,000 where a Holm level,
+          PR-3.4, needs a tail beyond the 1st percentile)"; the draft states 2,000 flat and never states 10,000
+          anywhere (grep of the frozen file: no bootstrap at 10,000). (ii) "95%" is the level of a comparison alone,
+          not of a member of a family of sixteen. (iii) L5-8.1 reads the claim's p-value as "the second smallest of
+          the three sets'", and no rule says what the p-value of a bootstrap bound is, so the replication rule and
+          Holm's ordering are not computable for U3 as written.
+EVIDENCE  v1.5, PR-3.1 and PR-1.3's U3 threshold (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+          lines 552 to 585 and 262 to 266); the draft's lines 75, 278, 279. Arithmetic: 2,000 x 0.05 / 16 = 6.25.
+          Post hoc status: no U3 result exists and no printed value bears on B or on the level. It could move a U3
+          claim only through Monte Carlo error at the Holm tail, in either direction.
+FIX       fixes_draft.json S-4: B = 10,000 where the Holm level needs a tail beyond the 1st percentile (PR-3.1's
+          rule); the bound at the Holm level; the p-value as the larger, over b and 2b, of the share of resampled D at
+          or above 0 (marked proposed: it is the level at which the percentile bound meets 0). If the editor does not
+          take the p-value clause, (iii) stays open as a question.
+
+ID        S-5
+SEVERITY  MINOR
+CLASS     TEXT (a specification the draft lacks; marked proposed; no result it governs exists)
+LOCATION  L5-1.7 (frozen line 81): "its own per-date series (the loss differential, block return or contrast the route
+          tests) ... resamples of the centered series are drawn at b"
+DEFECT    The unit of b is not stated for a series that holds one element per h sessions (U1's block returns; R1's one
+          row in h). Read in the series' own elements, b = max(2h, 15, b_PW) is at least 126 elements at h 63 on a
+          series of 14 (U1) to 19 (R1) blocks: about nine resamples in ten are then rotations of the series, whose
+          centered mean is exactly 0, the t never rejects, and the route fails the two-sided criterion from below by
+          construction, at the horizons where the calibration matters most.
+EVIDENCE  D4.2 and D4.3 for the block counts (19 at h 63; 14 for U1). scripts/2026-12-29_lane_s_synth_calibration.py,
+          part (3) (synth_calibration.out): 14 elements at a mean block of 126: rotations 0.909, rejection rate 0.0000.
+          PR-3.8 calibrates on the "block-bootstrapped loss differential", a per-date series, b in sessions.
+FIX       fixes_draft.json S-5: b counts sessions; such a series is resampled at b / h of its elements. Proposed text;
+          the editor may prefer to resample the per-date series and re-form the blocks, which the Phase-1 wording also
+          allows: either removes the degenerate case.
+
+ID        S-6
+SEVERITY  MAJOR
+CLASS     TEXT for the limit (fix given); the rule itself is a QUESTION for the Overtoad
+LOCATION  L5-6.1 (e) (frozen line 243), L5-1.10 (c) (line 87: "No sequential stopping anywhere"), L5-6.3 (line 245)
+DEFECT    The seed count is set from the first three seeds' own standard deviation (2 degrees of freedom) and the same
+          three seeds then enter L5-6.3's Student-t tests on n - 1. The count stays at three exactly where that spread
+          came out small, so the tests' variance estimate is biased low and both deciding tests of E2's presence
+          reject above their level: on normal paired differences, at the tests' boundary, the two one-sided tests
+          (REFUTED) and the lower bound against e_E2 (SUPPORTED's first clause) each reject at about 0.06 to 0.08 at
+          nominal 0.05 where the seeds' standard deviation is 0.5 to 1.5 times e_E2, against 0.050 at a fixed count.
+          The draft presents the pilot as harmless because it reads no mean ("is met without reading the comparison's
+          mean"; "No sequential stopping anywhere"). Smaller points on the same rule: its formula's factor 2 is the
+          two-sample form applied to a paired standard deviation (it asks about twice the seeds a paired test needs,
+          which is conservative for power), and with the pilot the two one-sided tests' power at a true difference of
+          0 falls below the 0.8 the rule names once the standard deviation exceeds e_E2 (0.73 to 0.76 at 1.5 to 2).
+EVIDENCE  scripts/2026-12-29_lane_s_synth_pilot_fast.py (synth_pilot_fast.out, 400,000 repetitions per cell) and, on
+          other seeds and by another implementation, part B of scripts/2026-12-29_lane_s_synth_fieller_and_pilot.py
+          (synth_fieller_and_pilot.out, 200,000): the two agree. Synthetic normal data only.
+          Post hoc status: no T2.1 result exists and no printed value bears on T2.1, so a change is not post hoc under
+          PR-0.5; it would change a rule that rulings L5D-Q21 and L5P-Q16 partly fix (the cap and its yielding), so it
+          is the Overtoad's. Verdicts it bears on: E2's presence from T2.1, both directions (a false SUPPORTED's first
+          clause, a false REFUTED).
+FIX       fixes_draft.json S-6 adds the limit to L5-1.10 (c), beside "No sequential stopping", and has E2's presence
+          reported with it; it changes no rule and touches no ruled span (its first anchor, in L5-6.1 (e), would have
+          split ruling L5P-Q16 C's text and was moved: LOG.md step 13). The question, if the Overtoad wants the level
+          kept: (a) as written, with the limit; (b) the tests read the first three seeds' standard deviation on 2
+          degrees of freedom with the mean over all n (Stein's two-stage form: exact, at a cost in power); (c) a pilot
+          of more seeds.
+
+ID        S-7
+SEVERITY  MINOR
+CLASS     TEXT (a correction the documents require: PR-3.3)
+LOCATION  L5-9.4 (b) (frozen line 297): "NOT MEASURABLE when it lies at or above."
+DEFECT    A verdict reachable two ways. SUPPORTED is stated with no condition on the floor (the pooled design passes
+          U2's threshold where the five-ticker pools did not) and NOT MEASURABLE with no condition on the result (the
+          floor at or above SESOI_u,h): a pooled design that passes with its floor at or above the SESOI is both.
+          PR-3.3 has "NOT MEASURABLE: F is at or above SESOI_u,h or unmeasured, and the result is not SUPPORTED".
+EVIDENCE  v1.5 PR-3.3 (line 594); the draft's line 297. Ruling L5P-Q21's aggregation over the two look-backs, which
+          follows, needs one state per look-back.
+FIX       fixes_draft.json S-7: "and the share is not SUPPORTED (PR-3.3 ...)".
+
+ID        S-8
+SEVERITY  NIT
+CLASS     TEXT
+LOCATION  L5-9.6 (a) (frozen line 302): "INCONCLUSIVE between"
+DEFECT    A state no rule assigns, as worded: a ratio of at least 2 whose interval holds 2, or of at most 1.25 whose
+          interval holds 1.25, is neither SUPPORTED, REFUTED nor "between". PR-3.6 has "otherwise INCONCLUSIVE".
+EVIDENCE  v1.5 PR-3.6 (lines 603 to 607).
+FIX       fixes_draft.json S-8: "INCONCLUSIVE otherwise (PR-3.6 ...)".
+
+ID        S-9
+SEVERITY  MINOR
+CLASS     TEXT (a specification the draft lacks; marked proposed; no result it governs exists)
+LOCATION  L5-1.9 (frozen line 83) and L5-4.5 (line 198): the negative control's and the null arm's block bootstrap
+DEFECT    Neither says whether, in a dataset of several tickers, the dates are drawn once for all tickers. Every test
+          sums its differential per date "since a date's rows are cross-sectionally correlated" (D4.1), and line L2
+          measured the distortion of v1.0's U1 statistic growing with the book through the common factor (0.063 to
+          0.085 for one ticker, 0.205 to 0.289 for twenty: D4.3). A null arm that resamples each ticker by itself
+          removes that dependence, so the rates it gives (T1.2's size, the sizes displayed beside U1's and U2's
+          verdicts under ruling L5D-Q7, the negative control's bound) would be measured on data easier than the real.
+          L5-1.9 says "the target replaced", L5-4.5 "the returns replaced": one of the two words is loose.
+EVIDENCE  D4.1, D4.3 (the L2 note); PR-3.1 ("applied jointly to all cells"); the draft's lines 83 and 198.
+FIX       fixes_draft.json S-9: the dates drawn once for all of a dataset's tickers, in L5-1.9, with the null arm
+          named. Proposed text.
+
+ID        S-10
+SEVERITY  MAJOR
+CLASS     QUESTION (no fix: a choice, and post hoc if made now)
+LOCATION  L5-9.10 (frozen line 307), L5-9.3 (a) (line 293), L5-6.5 (line 250), L5-2.4 (b) (line 134): F_U3 read outside
+          a share
+DEFECT    A quantity that decides verdict states has no defined operand. PR-2.1 and L5-2.4 (b) define F_U3 as (z +
+          0.84) times "the joint bootstrap's standard error of Delta", z at alpha / k, "k the number of shares in U3's
+          family": a property of one share's Delta. The draft reads F_U3 against delta_3 q in three places where no
+          share's Delta is named: U5's measurability on the volatility target per (dataset, h), "wherever T3.2 runs, D
+          at every h included" (L5-9.10), although shares are judged at h 1 only (PR-3.2) and T3.2 holds twelve
+          configurations; E3's presence, "one whose floor for the comparison lies below its SESOI" (L5-9.3 (a)), with
+          no k; and E2's share, "both models' floors (F_U3, PR-2.1)" (L5-6.5), a floor per model where PR-2.1 gives
+          one per Delta. The draft's 13 mentions of F_U3 name no Delta for these uses (grep). At the 12 units the gap
+          is moot, since any standard error gives F_U3 above a delta_3 q below 0, which is how ruling L5V-Q19 and the
+          settlement of NPV4Q19-1 could be made without it; at the other 164 units "measurable or not" and "above the
+          floor or not" turn on which Delta and which k.
+EVIDENCE  v1.5 PR-2.1 (lines 418 to 427), PR-2.4, PR-3.2; the draft's lines 134, 250, 293, 307.
+FIX       None. The question: which Delta's standard error, and which k, give F_U3 for (i) U5's measurability on a
+          volatility target at a (dataset, h), (ii) a listed change of E3's presence, (iii) each model of E2's share.
+          Post hoc: delta_3 q is printed for all 176 units, so any answer is made knowing the other side of the
+          comparison; it could move U5's measurability and E3's presence at the 164 units in either direction and E2's
+          share at none (its unit's margin is below 0).
+
+ID        S-11
+SEVERITY  MAJOR
+CLASS     QUESTION (no fix: a choice; post hoc if changed now)
+LOCATION  L5-9.3 (a) (frozen line 293): "on a target above the floor (one whose floor for the comparison lies below its
+          SESOI: F_U3 below delta_3 q on volatility targets ...)"
+DEFECT    The parenthesis is the draft's own reading of the plan's "a target above the floor": it is in none of the
+          archived questions (grep of the three rulings archives), carries no "(proposed)", and L5-0.6 lists no
+          departure for it. The plan's E3 row names "the study's F.1 and F.2 on volatility" as that target and states
+          the default "present on volatility" from changes of the size of F.1's (raw against `ret_range`, about 1 in
+          R2). Under the draft's reading such a change supports presence only where F_U3 lies below delta_3 q, and the
+          arc's own measurement says how small that margin is against a standard error at the study's sizes: at a
+          noise-corrected ratio of 1, one whole margin inside the boundary, U3's test has power 0.051 to 0.112, "up to
+          0.025 above the size" (D4.3), so the margin is a small fraction of one standard error of a model-against-
+          baseline loss difference, while F_U3 is about 2.5 standard errors or more. If the same holds for the listed
+          changes, no volatility target is "above the floor" on any dataset, E3's presence on volatility reads
+          INCONCLUSIVE whatever the size of the change, U5 on volatility is NOT MEASURABLE everywhere and no U3 share
+          can be REFUTED or INCONCLUSIVE anywhere, and the 12 units are only the cases where this is already certain.
+          L5-1.5 (c) says of U3's threshold that it "works as a superiority test ... and every U3 verdict says so";
+          nothing says the like of the floor comparison.
+EVIDENCE  The plan's Part 1.2, E3 row and its default (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-
+          REEVALUATION-PLAN.md, line 62); the L2 note's D4.3, "Size check"; the draft's line 293. Not computed: F_U3
+          exists only after L5's runs, and a paired contrast of two LMU variants can have a far smaller standard error
+          than a model-against-baseline difference, so this is a forecast from the arc's record, not a result.
+          Lane L5F10C's settlement of NPV4Q19-1 rests on this reading and holds under it (M9).
+FIX       None. The question: is "a target above the floor" the draft's "floor below the SESOI", or a target on which
+          the change itself exceeds its floor (the plan's example); and, either way, should the draft say now that at
+          the study's sizes the floor comparison on volatility is expected to fail. Post hoc: a change of reading made
+          now is made with q printed; it could move E3's presence on volatility from INCONCLUSIVE toward SUPPORTED or
+          REFUTED, and it is the Overtoad's, with a new Phase-1 version if it is held to touch the ratified E3 row
+          (PR-3.8; L5-0.4; L5-12.3).
+
+ID        S-12
+SEVERITY  MINOR
+CLASS     QUESTION (no fix)
+LOCATION  L5-1.7 (frozen line 81), with L5-1.8 and L5-1.16 (lines 82 and 93): the pass band
+DEFECT    The band, three Monte Carlo standard errors at R = 1,000, counts the resampling error of the calibration and
+          nothing else. The rate it is set against is a property of the one centered sample: in a synthetic check, one
+          fixed route's measured size ranged from 0.01 to 0.22 across 40 samples of one process, while its mean over
+          samples read the route's true size well (0.078 against 0.0775; 0.070 against 0.071). So pass or fail is to a
+          large part a draw: a route with a true size of 0.07 to 0.08 passed in 55 to 60% of samples at a wider band
+          than the draft's. Each failure of a route this file chooses switches the route and logs a deviation
+          (L5-1.8), and each failure of a Phase-1 route puts "size-distorted" beside a verdict (L5-1.16), so the round
+          should expect many of both, whatever the routes' true sizes.
+EVIDENCE  scripts/2026-12-29_lane_s_synth_calibration.py, parts (1) and (2) (synth_calibration.out). Limits of the
+          check: one route (a percentile block bootstrap of a mean at b and 2b), two synthetic designs, R and B of 400;
+          it says nothing direct about R1. My first lead, that the calibration under-reads a block bootstrap's
+          distortion when the dependence outlasts b, was NOT supported by this check and is dropped (LOG.md step 12).
+FIX       None. The question, if any: whether a measured size is reported as a rate with its between-sample caveat, or
+          the pass rule stays as PR-3.8's wording gives it. No verdict moves by rule.
+
+ID        S-13
+SEVERITY  MINOR
+CLASS     RULED-TEXT (no fix)
+LOCATION  L5-6.5 (frozen line 250), ruling L5V-Q19's text, its "read before it" clause: "in 12 units, 4 of them C1's
+          and C2's at h 1, in each within its tickers' NF_h intervals"
+DEFECT    The record of what was read before the ruling gives the within-interval fact for the 12 units only. It is
+          true; S-2 shows the same holds for 52 units with q above 0 and for every unit at h 1. The question as asked
+          (QUESTIONS_L5V_Q19.txt, lines 46 to 50) describes the 12 the same way and its candidate A argues "the gap's
+          sign lies within NF_h's uncertainty", with nothing on the units whose positive sign does too.
+EVIDENCE  reports/2026-12-03_lmu-skill-reevaluation/validation/l5-values-rulings/QUESTIONS_L5V_Q19.txt; S-2's script.
+          What it could move: no rule and no state (candidate A applies the rules as written whatever the count). It
+          bears on the weight of candidate A's "Against" (no size bar for the U3 shares there): by the same intervals
+          no U3 margin at h 1 has a sign the data fix.
+FIX       None; the text stays as printed. The question it would need: whether the Overtoad, told that all 22 units at
+          h 1 are in that position, confirms L5V-Q19 A as ruled (the expected answer, since A changes no rule) or
+          wants the margins at h 1 treated alike in some other way (then a Phase-1 matter, as candidates B to D were).
+
+ID        S-14
+SEVERITY  MINOR
+CLASS     RULED-TEXT (no fix)
+LOCATION  L5-4.8 (frozen line 210), ruling L5P-Q10's coverage check: "each one-sided 95% bound covers its true value";
+          with L5-8.5 and L5-9.4 (a) (lines 282 and 296)
+DEFECT    The coverage of the floors' intervals is checked at the one-sided 95% bound. E4's presence, the verdict that
+          reads those intervals on every dataset, reads them "widened by Bonferroni over K = 3", the one-sided bound at
+          1 - 0.05/3, a tail of 1.67% that the check does not visit; a percentile interval of refitted probits at 200
+          repetitions per level can cover at 95% and not further out. The check also draws its synthetic curves from
+          the very form it fits (a probit in sqrt(R2)), so it tests the resampling and not the form.
+EVIDENCE  The draft's lines 210, 282, 296; v1.5 PR-2.4 (the Bonferroni widening). Not simulated.
+          What it could move: E4's presence, either direction, only if the widened bound's coverage differs from 0.95's.
+FIX       None; the text stays as printed. The question it would need: whether the coverage check is also run at the
+          widened level E4's presence reads, as an addition before any T1.2 result (no result it governs exists).
+
+=====================================================================================================================
+THE POINTS THAT NEED THE OVERTOAD
+=====================================================================================================================
+ 1. S-10: which Delta and which k define F_U3 where it is read outside a share (L5-9.10, L5-9.3 (a), L5-6.5).
+ 2. S-11: the reading of "a target above the floor" in E3's presence, and whether the draft states the expected outcome
+    of the floor comparison on volatility.
+ 3. S-6: the internal pilot of T2.1's seed count: keep it with its limit (the fix), or change the rule.
+ 4. S-13 with S-2: ruling L5V-Q19 A stands as printed; he may wish to know that the sign of q lies within NF_h's printed
+    intervals at every unit at h 1, not only at the 12.
+ 5. S-14 and S-12: optional additions (the coverage check at the Bonferroni level; how a measured size is read).
+
+VERDICT ON THE PUSH: yes-with-fixes. The nine text fixes change no rule a printed value governs and no printed value;
+S-10 should be answered before the first run that reads F_U3 outside a share, and it is cleaner answered before the
+push, since the file binds from it.

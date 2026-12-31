@@ -1,0 +1,52 @@
+[
+ {
+  "id": "L5R2S-2+9",
+  "old": "where it said that a listed change read at such a unit does not support E3's presence, ruling L5R-Q1 changed it, as the sentences above now say).\n",
+  "new": "where it said that a listed change read at such a unit does not support E3's presence, ruling L5R-Q1 changed it, as the sentences above now say). How the two branches count, by this item's words: \"a representation or information-set change\" is any listed change, on any dataset, configuration and statistic it is read on, and \"every listed change\" is all of them. SUPPORTED is therefore a union over many one-sided tests at alpha 0.05, in either direction, which no Holm family of Part 8 holds and which, since ruling L5R-Q1, no floor restrains: where the margin is small against a contrast's standard error, chance alone supports it often (on synthetic normal contrasts with no change anywhere, over T3.2's 22 datasets and three values of d at one horizon, in about 7 to nearly 10 of 10 where the margin is at most 1.6 standard errors, and in about 2 to 4 of 10 where it is 2.5). So each SUPPORTED is reported with the number of units read at that horizon, the number that support in each direction, and each supporting unit's margin over its standard error, as a limit and a description that decides nothing (L5-1.15; the row is the plan's, PR-3.8). On return targets the listed changes are T3.4's arms (iii) and (iv), run on D, C1 to C3 and the pooled design (L5-7.4), and T1.2 measures those arms' floors on the pooled design alone (L5-4.7 P), so a change on D or on C1 to C3 has no measured floor and E3's presence on a return target is SUPPORTED or INCONCLUSIVE, never REFUTED (review round 1's second look on v0.5, lane L5R2S, L5R2S-2 and L5R2S-9; no rule changed, no run of L5 made).\n"
+ },
+ {
+  "id": "L5R2S-5a",
+  "old": "Delta is the listed change itself and z is at alpha 0.05, the level its own tests are read at, k = 1;",
+  "new": "Delta is the listed change itself, taken on theta whatever statistic its own margin is read on (F_U3 is \"the change in theta\" and delta_3 q is in theta's units: PR-2.1), and z is at alpha 0.05, the level its own tests are read at, k = 1;"
+ },
+ {
+  "id": "L5R2S-5b",
+  "old": "so that no document named this operand; review round 1's lane S, S-10). q needs the baselines' forecasts",
+  "new": "so that no document named this operand; review round 1's lane S, S-10). In each of these uses, and in a U3 share's, the joint bootstrap's standard error is the larger of those at b and at 2b, PR-3.1's interval being \"the wider of those at b and at 2b\" (review round 1's second look on v0.5, lane L5R2S, L5R2S-5). q needs the baselines' forecasts"
+ },
+ {
+  "id": "L5R2S-4",
+  "old": "review round 1's lane S, S-5; no calibration has run). Each rate is recorded with the comparison,",
+  "new": "review round 1's lane S, S-5; no calibration has run). At the long horizons such a calibration fails more often than not for a route whose level is exact, because a short centered series resampled in blocks of a few elements returns means too near 0: on synthetic independent block returns, for which the t test on B - 1 is exact or nearly so, the two rates both fell within the band in about 1 to 3 samples in 10 at h 63 and 4 to 5 in 10 at h 21, most failures being a rate below nominal at 2b. A failure there is thus the expected outcome and no evidence of a distorted route; it leaves U1's and U2's routes in place (L5-1.8) and sends a route this file chooses to the fallback, and its direction, below or above nominal, is recorded with it (a limit; the criterion is PR-3.8's: review round 1's second look on v0.5, lane L5R2S, L5R2S-4). Each rate is recorded with the comparison,"
+ },
+ {
+  "id": "L5R2S-7+6",
+  "old": "the level at which the percentile bound meets 0 (proposed) (B and the level corrected",
+  "new": "the level at which the percentile bound meets 0 (proposed), a set's p-value being the larger of its comparisons' with HAR and with GARCH(1,1), since both must hold (L5-8.2) and a claim has one p-value per set (L5-8.1), C3's the larger of its two universes' (PR-3.9), and the measured size displayed beside a U3 verdict (L5-1.7, L5-1.16) being the bootstrap's at nominal 0.05, which understates its distortion at the Holm levels: on a synthetic h-overlapping series of 1,265 dates it rejected at under twice nominal at 0.05 and at about 4 (h 21) to 7 (h 63) times nominal at 0.05 / 16, so that the calibration's rate at alpha / k is recorded beside it, deciding nothing (proposed; review round 1's second look on v0.5, lane L5R2S, L5R2S-6 and L5R2S-7) (B and the level corrected"
+ },
+ {
+  "id": "L5R2S-8",
+  "old": "so that a date's rows stay together, as PR-3.1's joint date-block bootstrap keeps them and as the tests' per-date sums assume, D4-R1, and T1.2's null arm likewise",
+  "new": "so that a date's rows stay together, as PR-3.1's joint date-block bootstrap keeps them and as the tests' per-date sums assume, D4-R1, a ticker that has no row at a drawn date, where a cut falls inside a date (L5-1.4), leaving its row out of that repetition, as PR-3.1's replicates score each cell \"on the rows it holds at the drawn dates\", and T1.2's null arm likewise"
+ },
+ {
+  "id": "L5R2S-10",
+  "old": "its floor is L5-4.10's step (ruling L5R-Q2).\n",
+  "new": "its floor is L5-4.10's step (ruling L5R-Q2). That step is read over the levels with R2 > 0, as the probit is, the level-0 run entering m_u alone; and where no such level has every level at and above it detecting in every run, a top level that detects under one of a cell's two signs included, the floor is censored (PR-3.6) (review round 1's second look on v0.5, lane L5R2S, L5R2S-10).\n"
+ },
+ {
+  "id": "L5R2S-11",
+  "old": "the MLP readout at the one width that matches K1's four-layer configuration in trainable parameters (proposed;",
+  "new": "the MLP readout (the pinned model's `MLPReadout`) at the one width whose count of trainable parameters is nearest K1's four-layer configuration's, no width need equaling it, the smaller of two as near, and at that readout's default settings otherwise, its early stopping on the validation half as K1's checkpoint is chosen (proposed;"
+ },
+ {
+  "id": "L5R2S-12",
+  "old": "E4's share at h 1 then reads NOT MEASURABLE and E4 and E5 are not separated there (L5-9.4 (b)),",
+  "new": "E4's share at h 1 then reads NOT MEASURABLE unless it is SUPPORTED, and otherwise E4 and E5 are not separated there (L5-9.4 (b)),"
+ },
+ {
+  "id": "L5R2S-13",
+  "old": "It changes the precision of every K1 training run (T2.1 and C5's K1 rungs) and no other measurement.\n",
+  "new": "It changes the precision of every K1 training run (T2.1 and C5's K1 rungs) and no other measurement. The review round's judgment, which ruling L5D-Q12's text leaves to it (L5-6.1 (b)): it is no departure. The plan defines its reference K1 as \"Built with `dtype=\"float64\"` (Keras defaults to float32)\" (its Part 9, K1's row), its T2.1 row trains that K1 by a protocol whose listed elements name no precision, and its Part 4.8 prices those very runs in float64. The entry stays, as listed, and no rule moves (review round 1's second look on v0.5, lane L5R2S, NPV5-1).\n"
+ }
+]

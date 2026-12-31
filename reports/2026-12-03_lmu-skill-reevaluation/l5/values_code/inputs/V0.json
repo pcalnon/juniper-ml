@@ -1,0 +1,585 @@
+{
+ "B1_pr54_scope": {
+  "candidates": 0,
+  "counted": 0,
+  "edges": 0,
+  "note": "no in-scope (O1) lower bound at r <= 2; PR-5.4 reads class 0 and 1, so the reading would reach it too"
+ },
+ "V0": 0,
+ "V0_edges": 0,
+ "V0_upper": 0,
+ "agreement": {
+  "equal_counts": true,
+  "equal_id_sets": true
+ },
+ "consequence": "V0 = 0 with no edge: open point P19 is moot under the catalog as confirmed at 2026-12-12T04:26:35Z (sha256 26932cab...); the reading need not go to the Overtoad before the PES values. It becomes live only if a catalog change brings a non-US developed-market chosen-subset effect into scope (context_not_V0).",
+ "context_not_V0": {
+  "B2_keyword_flags": {
+   "COUNTED": [
+    "hl-seq2seq-roi-5d",
+    "mo-lm-precision-16d",
+    "mst-gnn-sharpe-1d"
+   ],
+   "EDGE": [
+    "spulbar-rhm-ret-1d",
+    "crisostomo-llm-ibex-ir-21d",
+    "wlv-linreg-rmse-d",
+    "tonkin-aulstm-hit-1d",
+    "ashby-shortdisc-ls-1d",
+    "rtd-lstm-rmse-1d",
+    "buk-gnn-price-1d",
+    "hf-sharpe-1d",
+    "fieberg-r2zero-all-m"
+   ],
+   "effects_meeting_s4_s5": 666,
+   "individual_non_us_type_at_r_le_2": 266
+  },
+  "dev_large_cap_stocks_effects": [
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "hl-seq2seq-roi-5d",
+    "in_scope": false,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "hargreaves2026asx"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "spulbar-rhm-ret-1d",
+    "in_scope": false,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw7124704442"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "crisostomo-llm-ibex-ir-21d",
+    "in_scope": false,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw7140101823"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "an-median18-rankic-21d",
+    "in_scope": false,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": true,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw2781849598"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "tonkin-aulstm-hit-1d",
+    "in_scope": false,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL (S1 or S2 not PASS)",
+    "source_id": "oaw4297105294"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "ashby-shortdisc-ls-1d",
+    "in_scope": false,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw4400980336"
+   },
+   {
+    "bound": null,
+    "discovery_only": false,
+    "effect_id": "mst-gnn-sharpe-1d",
+    "in_scope": false,
+    "kinds": [
+     "own-ticker",
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "min_ratio": 1.0,
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw2975166957"
+   }
+  ],
+  "note": "Out of V0's scope (RQ9's screen FAIL, or not mapped by PR-2.3): none can enter a PES cell or PR-5.4's evidence under the catalog as confirmed. Listed because several are chosen subsets of non-US developed-market large caps, coded dev_large_cap_stocks (class 1 at factor 2) in some entries and other_stocks (class 2) in others; a later regrade or mapping that brought one into scope would make the reading count. B2's flags are pass 1's keyword rule only, not exhaustive and not hand-verified.",
+  "records": {
+   "an-median18-rankic-21d": {
+    "classes": {
+     "1": null,
+     "10": 2,
+     "2": null,
+     "21": 1,
+     "3": null,
+     "42": 1,
+     "5": null,
+     "63": 2
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 21,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": true,
+    "period": [
+     2002,
+     2016
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw2781849598",
+    "universe": "MSCI Japan Index constituents (large and mid caps), point in time",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "ashby-shortdisc-ls-1d": {
+    "classes": {
+     "1": 1,
+     "10": null,
+     "2": 1,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "period": [
+     2012,
+     2018
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw4400980336",
+    "universe": "stocks in the FTSE 350 index (its membership dates not stated)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "buk-gnn-price-1d": {
+    "classes": {
+     "1": 2,
+     "10": null,
+     "2": 2,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2019,
+     2020
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL (S1 or S2 not PASS)",
+    "source_id": "oaw7126091356",
+    "universe": "100 Australian companies from a Kaggle dataset (members not listed in the text read; BHP and RIO among them)",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   },
+   "crisostomo-llm-ibex-ir-21d": {
+    "classes": {
+     "1": null,
+     "10": 2,
+     "2": null,
+     "21": 1,
+     "3": null,
+     "42": 1,
+     "5": null,
+     "63": 2
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 21,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "period": [
+     2025,
+     2026
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw7140101823",
+    "universe": "the 35 IBEX-35 stocks (Spain) (see S3)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "fieberg-r2zero-all-m": {
+    "classes": {
+     "1": null,
+     "10": 2,
+     "2": null,
+     "21": 2,
+     "3": null,
+     "42": 2,
+     "5": null,
+     "63": 2
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 21,
+    "kinds": [
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "period": [
+     2000,
+     2019
+    ],
+    "q6_check": false,
+    "screen_v11_result": "PASS",
+    "source_id": "fieberg2022",
+    "universe": "all common stocks of the 15 MSCI Developed Markets Europe countries (about 12,000), Datastream with dead lists",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   },
+   "hf-sharpe-1d": {
+    "classes": {
+     "1": 2,
+     "10": null,
+     "2": 2,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2022,
+     2023
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw7125927312",
+    "universe": "47 ASX50 companies (Australia) with full trading records",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   },
+   "hl-seq2seq-roi-5d": {
+    "classes": {
+     "1": null,
+     "10": 1,
+     "2": 2,
+     "21": null,
+     "3": 1,
+     "42": null,
+     "5": 1,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 5,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2019,
+     2020
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "hargreaves2026asx",
+    "universe": "91 ASX 100 companies (Australia; the index's members as of December 2020 with continuous data)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "mo-lm-precision-16d": {
+    "classes": {
+     "1": null,
+     "10": 2,
+     "2": null,
+     "21": 2,
+     "3": null,
+     "42": 2,
+     "5": 2,
+     "63": 2
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 16,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2016,
+     2022
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "moreno2025",
+    "universe": "ten IBEX 35 companies (Spain)",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   },
+   "mst-gnn-sharpe-1d": {
+    "classes": {
+     "1": 1,
+     "10": null,
+     "2": 1,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker",
+     "cross-sectional"
+    ],
+    "mapped": false,
+    "period": [
+     1999,
+     2019
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw2975166957",
+    "universe": "176 Nikkei 225 companies with long histories (survivors: see S3)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "rtd-lstm-rmse-1d": {
+    "classes": {
+     "1": 2,
+     "10": null,
+     "2": 2,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2000,
+     2018
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw2907029474",
+    "universe": "five named Milan-listed stocks (four banks and Enel)",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   },
+   "spulbar-rhm-ret-1d": {
+    "classes": {
+     "1": 1,
+     "10": null,
+     "2": 1,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2023,
+     2025
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "oaw7124704442",
+    "universe": "Rheinmetall AG (Germany), one of two named European defence stocks (see S3)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "tonkin-aulstm-hit-1d": {
+    "classes": {
+     "1": 1,
+     "10": null,
+     "2": 1,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2016,
+     2019
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL (S1 or S2 not PASS)",
+    "source_id": "oaw4297105294",
+    "universe": "50 Australian stocks drawn from the ASX50 (the members are not named)",
+    "universe_note": null,
+    "universe_type": "dev_large_cap_stocks"
+   },
+   "wlv-linreg-rmse-d": {
+    "classes": {
+     "1": 2,
+     "10": null,
+     "2": 2,
+     "21": null,
+     "3": 2,
+     "42": null,
+     "5": null,
+     "63": null
+    },
+    "decimal_tokens_in_universe_text": false,
+    "discovery_only": false,
+    "horizon_sessions": 1,
+    "kinds": [
+     "own-ticker"
+    ],
+    "mapped": false,
+    "period": [
+     2025,
+     2026
+    ],
+    "q6_check": false,
+    "screen_v11_result": "FAIL",
+    "source_id": "wang2026lvmh",
+    "universe": "LVMH (MC.PA, Euronext Paris), one stock",
+    "universe_note": null,
+    "universe_type": "other_stocks"
+   }
+  }
+ },
+ "counted_effects": [],
+ "edge_effects": [],
+ "inputs": {
+  "catalog": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json",
+   "required_prefix": "26932cab3a6ff9bd",
+   "sha256": "26932cab3a6ff9bd591440d66caedace7874fcbefceafc6e71a504d75bbd4bcc"
+  },
+  "draft_v0_2": {
+   "path": "tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md",
+   "sha256": "f722a0494b01f676f086cdcae15526612dca9c3032bbc318a6e1b55b44278461"
+  },
+  "prereg_phase1_v1_5": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645"
+  },
+  "values_spec": {
+   "path": "tmp/reeval/l5/prereg_v0_2/VALUES_SPEC.txt",
+   "sha256": "5ec41f8ff3528eedd109ddcaa45af043e57dd5f8559ac995338d93ac60cc4d3d"
+  }
+ },
+ "lane": "L5U, session 10 (orchestrator 6d3ce360)",
+ "passes": {
+  "pass1": {
+   "candidate_ids": [
+    "wong-oes-ic-inv-m",
+    "chen-strata-rankic-1d",
+    "lcc-all-rankic",
+    "kc-median8-rankic-1d",
+    "cos-csi300-ric-4d"
+   ],
+   "candidates": 5,
+   "counted": 0,
+   "edges": 0,
+   "method": "universe_type first (dev_large_cap_stocks, other_stocks), then V0_RULE.txt's pre-written keyword rules",
+   "result": "tmp/reeval/l5/unverified/v0_pass1_result.json",
+   "result_sha256": "289c837a22c975c6ad2afa21c27c236de07209c7aed493bf934f0fe7017e71a4",
+   "script": "tmp/reeval/l5/unverified/v0_pass1.py",
+   "script_sha256": "6d6235ca84f7a1747f4ff71bf6a5e1c9955f5ed1a3eab2f3ec9a7eb51d11a4fd"
+  },
+  "pass2": {
+   "candidates": {
+    "B1": 0,
+    "PES": 68
+   },
+   "counted": 0,
+   "decisions": "tmp/reeval/l5/unverified/v0_pass2_decisions.json",
+   "decisions_sha256": "0821fef6e8b0445d4201188e1687acdfe0acdcbabd9a9963635b31f05bd0e6e1",
+   "edges": 0,
+   "listing": "tmp/reeval/l5/unverified/v0_pass2_candidates.txt",
+   "listing_sha256": "8c6be9a4cdc29f97f0480fdfcf0aee2145358aef2cd12cdce488f64ef28d017f",
+   "method": "hand reading of every in-scope candidate's universe fields (V0_RULE.txt, PASS 2)",
+   "result": "tmp/reeval/l5/unverified/v0_pass2_result.json",
+   "result_sha256": "cfc844955e6971cb54f7f33c4773b2e6f874809387488b66498a5117c0db6cdc",
+   "script": "tmp/reeval/l5/unverified/v0_pass2.py",
+   "script_sha256": "8f449a1d04a754287d83b7db4cbbca0fa807d6799b98efb782de160d9292f603"
+  }
+ },
+ "rule": {
+  "file": "tmp/reeval/l5/unverified/V0_RULE.txt",
+  "sha256": "b0cf0a7ff74ee1f28606bb3ae82a6ce46eba6caf64eb5d55ce92c5544f2dcf45",
+  "written_before_any_count": true
+ },
+ "utc": "2026-12-13T23:18:20Z",
+ "what": "V0, the class-reading count (tmp/reeval/l5/prereg_v0_2/VALUES_SPEC.txt V0; v0.2's L5-12.3 (k)): in-scope catalog effects whose PR-2.2 class depends on reading a chosen subset of non-US developed-market large-capitalization stocks as class 1 or class 2. Counts and coded fields only: no effect value, mapped value or median."
+}
