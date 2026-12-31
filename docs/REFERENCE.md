@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.168
+**Version:** 0.6.169
 **Status:** Active
 **Last Updated:** 2026-12-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -3170,16 +3170,46 @@ A branch held by a worktree stays until the worktree is removed ([Worktree Proce
 
 ### Bringing a branch back
 
-Each closed branch leaves the tag `archive/branch/<branch>--<first 8 characters of its commit>`. Its message records the date, the proof, the pull request and the upstream.
+Closing is reversible. Each closed branch leaves the tag `archive/branch/<branch>--<first 8 characters of its commit>` in the same repository, and making a branch from that tag restores it at the exact commit it was closed at. The tag's message records the date, the proof, the pull request and the upstream.
+
+**One branch.** Run these in the branch's own repository:
 
 ```bash
-git tag -n9 -l 'archive/branch/*soak*'                           # find it
+git tag -n9 -l 'archive/branch/*soak*'                           # find it by name
+git tag --points-at 1a2b3c4d                                     # or by commit
 git branch fix/soak-gate archive/branch/fix/soak-gate--1a2b3c4d  # bring it back
+git branch -u origin/fix/soak-gate fix/soak-gate                 # optional: track its remote branch again
 ```
 
-- **The tags are local.** Never run `git push --tags`, which would publish them all, or `git fetch --prune-tags`, which would delete them. Push a release tag by name.
+`git branch` refuses if a branch of that name exists; give the restored one another name. The restored branch tracks nothing. If its remote branch is gone, which is usual after a merge, `git push -u origin <branch>` makes a new one. The tag stays, and closing the branch again at the same commit reuses it.
+
+**Every branch closed on one day.** The first command lists them, the second restores them. Days are in this host's local time; the `Closed:` line in the tag message is UTC. Repeat it in each repository the run covered.
+
+```bash
+git for-each-ref --format='%(creatordate:short) %(refname:lstrip=4)' refs/tags/archive/branch
+git for-each-ref --format='%(creatordate:short) %(refname:lstrip=4) %(refname:short)' refs/tags/archive/branch |
+  while read -r day name tag; do [ "$day" = 2026-12-30 ] && git branch "${name%--*}" "$tag"; done
+```
+
+**A recovery tag that was deleted.** Until git prunes it, the tag object is still there. List the unreachable ones with their names, then put the tag back:
+
+```bash
+git fsck --unreachable --no-reflogs 2>/dev/null | awk '$2 == "tag" {print $3}' |
+  while read -r object; do echo "$object $(git cat-file tag "$object" | sed -n 's/^tag //p')"; done
+git update-ref refs/tags/archive/branch/<branch>--<sha8> <object>
+```
+
+What to know about the tags:
+
+- **They are local.** Three commands break that:
+  - `git push --tags` publishes them all.
+  - `git push --follow-tags` publishes every one whose commit is reachable from anything the remote has or is being sent, including old remote branches.
+  - `git fetch --prune-tags` deletes them.
+
+  A plain `git push` publishes none. Push a release tag by name: `git push origin v1.2.3`. `git push origin --delete <tag>` takes back a recovery tag published by mistake.
 - **They are unsigned**, made with `git mktag`: `git tag` would ask for a signature per branch under `tag.gpgSign=true`.
 - **A tag keeps the tip only.** Deleting a branch deletes its reflog, so versions amended away earlier are not kept.
+- **They live only in this checkout's `.git/`**, so a fresh clone has none of them.
 
 ---
 
@@ -10944,6 +10974,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.166 | 2026-12-30 | New section [Closing Merged Local Branches](#closing-merged-local-branches) for `util/close_merged_branches.py`; `tests/test_close_merged_branches.py` joins the Test Suite Reference and "Running every suite" (**293**). `util/prune_git_branches_without_working_dirs.bash` is marked DO NOT RUN (the Overtoad's ruling of 2026-12-30). |
 | 0.6.167 | 2026-12-30 | juniper-ml 0.13.0: the [Ecosystem Compatibility](#ecosystem-compatibility) paragraph and the `[recurrence]` floors paragraph say what 0.13.0 publishes, `juniper-recurrence<0.12.0`, where they said what `main` held for the next release; the matrix gains its `0.13.x` row. No pin moves in the cut. This supersedes 0.6.165's "The pin reaches PyPI with the next juniper-ml release." A new `[recurrence]` or `[all]` install resolves juniper-recurrence 0.11.0, was 0.10.0 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`). |
 | 0.6.168 | 2026-12-30 | New section [Session memory cap](#session-memory-cap): with `util/systemd/agents.slice` installed, `wake_the_claude.bash` runs `claude` in its own memory-capped systemd scope (`AGENT_MEM`, default 16G). |
+| 0.6.169 | 2026-12-30 | [Bringing a branch back](#bringing-a-branch-back): restoring one branch, every branch closed on one day, or a deleted recovery tag. `git push --follow-tags` publishes recovery tags too, which 0.6.166 did not say. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11530,5 +11561,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-30
-**Version:** 0.6.168
+**Version:** 0.6.169
 **Maintainer:** Paul Calnon

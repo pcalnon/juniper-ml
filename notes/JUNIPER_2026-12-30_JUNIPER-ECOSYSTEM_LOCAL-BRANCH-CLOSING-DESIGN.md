@@ -5,7 +5,8 @@
 - **Author**: Paul Calnon (drafted by Amp)
 - **Date**: 2026-12-30
 - **Status**: BUILT as `util/close_merged_branches.py`. The Overtoad accepted all three recommendations in §7 on
-  2026-12-30. After reading the all-repos report he approved the first run (§6, step 3) the same day.
+  2026-12-30. After reading the all-repos report he approved the first run (§6, step 3) the same day. It closed 602
+  branches in 12 repos with no failures: 496 in juniper-ml, and juniper-k8s's 14 first.
 
 `util/close_merged_branches.py` closes every local branch whose content is provably on `main`, and tags
 each one first so that one command brings it back. On 2026-12-30 it could close about **609 of 1,380** local branches (502 of 1,007
@@ -109,8 +110,9 @@ git branch fix/soak-gate archive/branch/fix/soak-gate--1a2b3c4d    # bring it ba
 - **No signing prompt.** This host sets `tag.gpgSign=true`, so `git tag` would ask for a signature about 600 times. The
   script uses `git mktag`, which writes an unsigned annotated tag. Commit signing is not affected. Creating a tag, deleting
   the branch and restoring it to the same commit were tested in a throwaway repo.
-- **Local only.** The script never pushes the tags. `git push --tags` would publish them all, so the documentation will
-  warn against it. `git fetch --prune-tags` would delete them; no script or documentation found here uses it.
+- **Local only.** The script never pushes the tags. `git push --tags` would publish them all, and
+  `git push --follow-tags` those reachable from anything the remote has or is being sent, so the documentation warns
+  against both. `git fetch --prune-tags` would delete them; no script or documentation found here uses it.
 - **Not in the project backup.** `util/juniper-backup.bash` has excluded `.git` since 2026-12-26; the Overtoad asked on 2026-12-30 for it to be
   included again. Until then, the proof puts the
   content on `main`, so losing a tag loses the branch's commit history, not its content.

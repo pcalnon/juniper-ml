@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   terminal session at once, because they shared one unit. Without the slice, `claude` starts directly, as before.
   Tests: `tests/test_wake_the_claude.py`. `docs/REFERENCE.md` 0.6.168 § Session memory cap.
 
+### Changed
+
+- **Undoing `util/close_merged_branches.py` is documented**: bringing back one branch, every branch closed on one day,
+  or a deleted recovery tag (`docs/REFERENCE.md` 0.6.169 § Bringing a branch back, and the cheat sheet). The docs now
+  also warn that `git push --follow-tags` publishes recovery tags, and the R1-04 runbook pushes its release tag by name.
+
 ## [0.13.0] - 2026-12-30
 
 ### Added
