@@ -51,7 +51,8 @@ class WakeTheClaudeResumeTests(unittest.TestCase):
             )
             fake_uuidgen.chmod(0o755)
 
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         # Prevent host shell variables from contaminating test subprocess behavior
         for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
             env.pop(var, None)
@@ -108,6 +109,42 @@ class WakeTheClaudeResumeTests(unittest.TestCase):
         fake_command = bin_dir / name
         fake_command.write_text(script_body, encoding="utf-8")
         fake_command.chmod(0o755)
+
+    def _run_with_fake_systemd(self, temp_dir: str, *, slice_installed: bool, args: list[str], extra_env: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
+        """Launch with stand-ins for systemctl and systemd-run; return systemd-run's options and claude's arguments."""
+        invocations_log, env = self._install_fake_claude(temp_dir)
+        scope_log = Path(temp_dir) / "scope.log"
+        self._install_fake_command(temp_dir, "systemctl", f'#!/usr/bin/env bash\n[[ "$*" == "--user cat agents.slice" ]] && exit {0 if slice_installed else 1}\nexit 2\n')
+        self._install_fake_command(temp_dir, "systemd-run", '#!/usr/bin/env bash\nwhile [[ "$1" != "--" ]]; do printf "%s\\n" "$1" >> "$SCOPE_LOG"; shift; done\nshift\nexec "$@"\n')
+        env["SCOPE_LOG"] = str(scope_log)
+        env.pop("AGENT_MEM", None)
+        env.update(extra_env or {})
+        result = self._run_script(args, cwd=temp_dir, env=env)
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        invocations = self._wait_for_invocations(invocations_log)
+        self.assertTrue(invocations)
+        options = scope_log.read_text(encoding="utf-8").splitlines() if scope_log.exists() else []
+        return options, self._extract_args(invocations[-1])
+
+    def test_an_installed_agents_slice_caps_the_sessions_memory(self) -> None:
+        """Both launch modes run claude in a capped scope of agents.slice, with the prompt untouched."""
+        for mode in ([], ["--print"]):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp_dir:
+                options, args = self._run_with_fake_systemd(temp_dir, slice_installed=True, args=["--resume", VALID_UUID, *mode, "--prompt", "say ${HOME}"])
+                self.assertEqual(args, ["--resume", VALID_UUID, *mode, "--", "say ${HOME}"])
+                for option in ("--scope", "--slice=agents.slice", "MemoryMax=16G", "--expand-environment=no"):
+                    self.assertIn(option, options)
+
+    def test_agent_mem_sets_the_sessions_memory_cap(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            options, _ = self._run_with_fake_systemd(temp_dir, slice_installed=True, args=["--resume", VALID_UUID, "--prompt", "hello"], extra_env={"AGENT_MEM": "32G"})
+            self.assertIn("MemoryMax=32G", options)
+
+    def test_without_agents_slice_claude_starts_directly(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            options, args = self._run_with_fake_systemd(temp_dir, slice_installed=False, args=["--resume", VALID_UUID, "--prompt", "hello"])
+            self.assertEqual(options, [])
+            self.assertEqual(args, ["--resume", VALID_UUID, "--", "hello"])
 
     def test_resume_with_uuid_passes_session_id_to_claude(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -786,7 +823,8 @@ class WakeTheClaudeResumeTests(unittest.TestCase):
             assert bash_path is not None
             os.symlink(str(Path(bash_path)), str(isolated_bin / "bash"))
 
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             env["PATH"] = str(isolated_bin)
             env["HOME"] = temp_dir
             env["CLAUDE_ARGS_LOG"] = str(invocations_log)
@@ -814,7 +852,8 @@ class WakeTheClaudeResumeTests(unittest.TestCase):
             assert bash_path is not None
             os.symlink(str(Path(bash_path)), str(isolated_bin / "bash"))
 
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             env["PATH"] = str(isolated_bin)
             env["HOME"] = temp_dir
             env["CLAUDE_ARGS_LOG"] = str(invocations_log)
@@ -842,7 +881,8 @@ class WakeTheClaudeResumeTests(unittest.TestCase):
             assert bash_path is not None
             os.symlink(str(Path(bash_path)), str(isolated_bin / "bash"))
 
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             env["PATH"] = str(isolated_bin)
             env["HOME"] = temp_dir
             env["WTC_SESSIONS_DIR"] = str(Path(temp_dir) / "sessions")
@@ -926,7 +966,8 @@ class WakeTheClaudeSecurityTests(unittest.TestCase):
         )
         fake_claude.chmod(0o755)
 
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         # Prevent host shell variables from contaminating test subprocess behavior
         for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
             env.pop(var, None)
@@ -1978,7 +2019,8 @@ class DefaultInteractiveLauncherRuntimeTests(unittest.TestCase):
     def test_default_launcher_omits_skip_permissions_by_default(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             launcher_path, args_log = self._install_fake_launcher_stack(temp_dir)
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
                 env.pop(var, None)
             env["WTC_WRAPPER_ARGS_LOG"] = str(args_log)
@@ -1997,7 +2039,8 @@ class DefaultInteractiveLauncherRuntimeTests(unittest.TestCase):
     def test_default_launcher_includes_skip_permissions_only_when_opted_in(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             launcher_path, args_log = self._install_fake_launcher_stack(temp_dir)
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             for var in ("BASH_ENV", "ENV"):
                 env.pop(var, None)
             env["CLAUDE_SKIP_PERMISSIONS"] = "1"
@@ -2012,7 +2055,8 @@ class DefaultInteractiveLauncherRuntimeTests(unittest.TestCase):
     def test_default_launcher_forwards_additional_args(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             launcher_path, args_log = self._install_fake_launcher_stack(temp_dir)
-            env = RedactedEnv(os.environ)
+            # No user systemd manager: the launcher must not start real scopes on the host.
+            env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
             for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
                 env.pop(var, None)
             env["WTC_WRAPPER_ARGS_LOG"] = str(args_log)
@@ -2172,7 +2216,8 @@ class WakeTheClaudeTempDirTests(unittest.TestCase):
         fake.chmod(0o755)
         for name in ("sessions", "logs", "inherited"):
             (self.base / name).mkdir()
-        env = RedactedEnv({k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv({k: v for k, v in os.environ.items() if not k.startswith("GIT_")}, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
             env.pop(var, None)
         env.update(
