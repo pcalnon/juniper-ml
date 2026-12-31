@@ -1,0 +1,235 @@
+FINDINGS -- lane L5R2S (the rules), review round 2 on line L5's pre-registration draft v0.5, 2026-12-30 (UTC)
+Brief: tmp/reeval/briefs/L5_PREREG_R2_LANES.md. D = tmp/reeval-l5-prereg-r2/l5_prereg_v0_5_frozen.md (2c396766...), lines
+as in D. v1.5 = R/preregistration_phase1.md. The plan = notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md.
+No value of the study's results is in this file. Every number below is from a seeded synthetic check of this lane.
+`sha256sum -c frozen.sha256` OK first and last. Lane L5R2F's directory was not opened. My points were written to
+OWN_POINTS_BEFORE_ACCOUNTS.txt before the questions, the lanes' findings and the triages were read.
+
+COUNTS  BLOCKER 0, MAJOR 4, MINOR 8, NIT 1 (13 findings). By class: QUESTION 2, LIMIT 4, SETTLED 5, CORRECTION 2.
+FIXES   fixes_draft.json, 10 entries (one id carries two findings twice: 2+9, 7+6); fixes_values_spec.json, empty;
+        no push-state fix. Candidate files for the two questions: candidate_fixes_L5R-Q4_{A,B}_draft.json,
+        candidate_fixes_L5R-Q5_{A,B}_draft.json. All apply --strict on the frozen v0.5, alone and in the four
+        combinations (applied_*.out). check_values.py PASS on three results; the three L5R ruled texts whole in all.
+        No fix lies in a ruled text. A ruling on Q4 or Q5 also needs its entries in the header, L5-0.3 (a), L5-12.3 (l)
+        (Q4) and L5-12.5: the editor's.
+
+=====================================================================================================================
+L5R2S-1   MAJOR   QUESTION (L5R-Q4), touching a RULED-TEXT.   Before the push: YES
+LOCATION  L5-9.3 (a) (line 294), ruling L5R-Q1's text; the header (line 27); L5-12.3 (l) (line 360)
+DEFECT    The rule has two ways to support E3's presence: a change "moves an A.6 outcome (PR-3.9) OR the statistic
+          beyond its margin". The ruled text then defines the condition both share, "on a target above the floor", as
+          "where the listed change is itself detected on it, beyond its margin and with its interval excluding 0". Read
+          as written, a change that moves an A.6 outcome while its size is within the margin no longer supports: the
+          "or" is dead. Read with "as this item asks", it still does. Two programmers differ. And under the first
+          reading the statement printed twice outside the ruled text, that the ruling "can move E3's presence toward
+          SUPPORTED only", is false: such a change, its interval excluding 0, on a target whose floor lies below its
+          SESOI, supported under v0.1 to v0.4 and would not now (it could even count toward REFUTED).
+EVIDENCE  The plan's E3 row (line 61): "moves an A.6 outcome or cv_r2 beyond its margin on a target above the floor".
+          v1.5 PR-3.8 ratifies that row as written. QUESTIONS_L5R_checked.txt, L5R-Q1, premise P1 quotes the "or";
+          candidate A as worded there drops it ("SUPPORTED when a listed change is beyond its margin with its interval
+          excluding 0, on any target") and states "Direction of A against B: INCONCLUSIVE toward SUPPORTED, never the
+          reverse". The A.6 case was not shown to the Overtoad. No round-1 lane or triage names it. The corner is real:
+          the study's F.2 reports alignment moving `dm_t` and cv_r2 in different ways.
+FIX       None in the ruled text.
+  L5R-Q4. Does a listed change that moves an A.6 outcome within its margin support E3's presence?
+   A (recommended). Yes, on any target, its interval excluding 0; it does not count as "within the margin" for REFUTED.
+     One sentence beside the ruled text. candidate_fixes_L5R-Q4_A_draft.json.
+   B. No; it is reported beside. Narrows the ratified row, so it needs a departure (L5-0.6) and a new Phase-1 version,
+     and the two direction statements corrected. candidate_fixes_L5R-Q4_B_draft.json.
+   Ground for A: the plan's "or", ratified (PR-3.8); L5-0.5 makes an unlisted difference an error under which the plan
+     governs; the ruling's stated purpose and direction. If the orchestrator reads L5-0.5 as settling it, A's text is
+     the settlement. Against A: near its boundary an A.6 flip is "a draw of noise" (PR-3.3); L5R2S-2 states that limit.
+   Post hoc: yes (as L5R-Q1). Moves: E3's presence only. Cost: text only for A; no code, no rerun.
+
+=====================================================================================================================
+L5R2S-2   MAJOR   LIMIT.   Before the push: YES
+LOCATION  L5-9.3 (a) (line 294); Part 8 (L5-8.7, line 284)
+DEFECT    Ruling L5R-Q1 removed the only guard the supported branch had against chance, and nothing says so. SUPPORTED
+          is "a ... change" anywhere; REFUTED is "every listed change". So per use case and horizon SUPPORTED is a union
+          of unadjusted one-sided 5% tests, each in whichever direction the change took. On volatility T3.2's alignment
+          contrast alone gives 22 datasets x 3 values of d at one horizon, F.1, F.2 beside it at h 1. No family of Part
+          8 holds these tests, and L5-8.7, "what is never a family", does not list them. The margin protects only where
+          it is large against the standard error, and at long horizons it need not be. v0.4's gate (a floor, about 2.5
+          standard errors, below delta_3 q) would have excluded those units. The question told the Overtoad the
+          direction of the change, not this consequence.
+EVIDENCE  2026-12-30_l5r2s_sims.py, part 5 (sims.out): with no change anywhere, over 66 correlated normal contrasts, at
+          least one unit supports in 0.69 to 0.98 of draws where the margin is at most 1.6 standard errors, and in 0.16
+          to 0.40 where it is 2.5 (three dependence patterns; the true dependence and the true ratio are not known).
+FIX       fixes_draft.json, L5R2S-2+9: says how the two branches count (the item's own words), states the limit, and has
+          each SUPPORTED reported with the units read, those that support in each direction and their margins over their
+          standard errors, deciding nothing. No rule changes. A Holm family or a rule on how many units must agree would
+          be a change of the ratified row; I do not propose one, but the Overtoad should be told with the review record.
+
+=====================================================================================================================
+L5R2S-4   MAJOR   LIMIT (on R1-S5, "(proposed)").   Before the push: YES (a stated limit)
+LOCATION  L5-1.7 (line 82); it feeds L5-1.8 (line 83), L5-1.9 and L5-1.16
+DEFECT    R1-S5 is right about the unit and removes the degenerate case it names (reproduced: at b elements the rate is
+          near 0). The repaired calibration still fails, more often than not, a route whose level is exact, wherever a
+          series has few blocks. At h 63 b / h is 2 elements and 2b / h is 4, on 14 to 19 blocks; the resampled mean
+          of a centered short series is then too close to 0 and the rate at 2b falls below the two-sided band. The
+          text says that rates "spread" (S-12), not that failure is the expected outcome or that it is one-sided. It
+          matters because L5-1.8 then abandons R1, for T3.3's and T3.5's statistics and every contrast on a chosen
+          route, for the first fallback that passes, and logs a deviation each time.
+EVIDENCE  Two implementations, two innovation laws (sims.out part 2; sims2.out). Independent block returns: both rates
+          in the band in 0.09 to 0.29 of samples at h 63, 0.25 at h 42, 0.40 to 0.54 at h 21, 0.6 at h 2 and 10.
+FIX       fixes_draft.json, L5R2S-4: states it and records the direction of a failure. The criterion stays PR-3.8's as
+          L5-1.7 reads it. (Reading "within Monte Carlo error" one-sided would mend most of it, and would be a ruling.)
+          R1-S5 is otherwise ACCEPTED.
+
+=====================================================================================================================
+L5R2S-6   MAJOR   LIMIT (on R1-S4, "(proposed)").   Before the push: YES (a stated limit)
+LOCATION  L5-1.5 (c) (line 76), with L5-1.7 and L5-1.16
+DEFECT    R1-S4 rightly moves U3's bound from 95% to the Holm level (0.05 / 16 at the first step) and B to 10,000. The
+          measured size displayed beside a U3 verdict stays the calibration's at nominal 0.05, which now is not the
+          level the bound is read at. In the tail the distortion is several times larger, so a reader is reassured by a
+          size that does not describe the test made. R1-S14 meets the same defect in L5-4.8 by recording the coverage
+          at the widened bound; U3 has no such sentence.
+EVIDENCE  sims3.out part A (1,265 dates, h-overlapping sums of independent t(5), b = max(2h, 15), the larger p over b and
+          2b, B 10,000, R 1,500; 400 at h 1): rejection at 0.05 and at 0.05 / 16: h 1, at or below nominal at both; h 21, 1.7 and
+          4.1 times nominal; h 63, 1.9 and 6.8 times nominal. Replication on two of C1 to C3 lowers a false claim's
+          rate; it does not make the displayed size the right one.
+FIX       fixes_draft.json, L5R2S-7+6: says so, and records the calibration's rate at alpha / k beside, deciding nothing
+          (at R 1,000 that rate is coarse). PR-3.1's bootstrap stays: only a Phase-1 version could change it.
+
+=====================================================================================================================
+L5R2S-3   MINOR   QUESTION (L5R-Q5) (on R1-D8, "(proposed)").   Before the push: YES (after it, a new version)
+LOCATION  L5-6.1 (c) (line 242)
+DEFECT    T2.1's ridge grid is taken from T3.4's (10^-2 to 10^6), a grid made for returns that are nearly all noise.
+          T2.1's series has none, where the best penalty can lie far lower; the pinned model's own GCV grid starts at
+          10^-6. A lower end that binds raises the model's error against K1 and so leans E2's presence toward SUPPORTED,
+          for a reason that is not architecture. No rule reports a choice at the grid's end.
+EVIDENCE  tmp/reeval/pins/model/juniper_recurrence_model/readouts.py, `_GCV_GRID = np.logspace(-6.0, 3.0, 60)`, and its
+          at-edge warning. sims3.out and sim_ridge.out, part B, a Lorenz toy (T2.1's series was not touched): the linear
+          readout's error is about 5% higher at 10^-2 than at 10^-4 and below; the RFF readout's is unaffected. e_E2 is
+          10% of K0's error. Whether it binds on T2.1 is not known.
+FIX       L5R-Q5. The lower end of T2.1's ridge grid.
+   A (recommended). 10^-6, the model's own; a choice at an end of the grid reported. candidate_fixes_L5R-Q5_A_draft.json.
+   B. Keep 10^-2, with the limit stated and an end-of-grid choice reported. candidate_fixes_L5R-Q5_B_draft.json.
+   Ground: the comparison is with "the model's best readout" (the plan's E2 row). Not post hoc: no T2.1 run exists.
+   Cost: four more penalties per closed-form fit on one factorization; no code exists. Moves: E2's presence.
+
+=====================================================================================================================
+L5R2S-5   MINOR   SETTLED.   Before the push: YES (two clauses)
+LOCATION  L5-2.4 (b) (line 135), the operands of F_U3
+DEFECT    (i) For E3's presence "Delta is the listed change itself", but a listed change is read on cv_r2, on pooled R2
+          and on theta (ruling L5D-Q13), while delta_3 q is in theta's units. A floor in cv_r2 units set against it is
+          not a comparison. (ii) No rule says whether "the joint bootstrap's standard error" is the one at b or at 2b.
+          Both move F_U3 and so REFUTED for E3 and U5's NOT MEASURABLE.
+EVIDENCE  v1.5 PR-2.1: "F_U3 is the change in theta that Part 3's test detects at 80% power"; PR-3.1: "the interval used
+          is the wider of those at b and at 2b".
+FIX       fixes_draft.json, L5R2S-5a (Delta taken on theta) and L5R2S-5b (the larger standard error).
+
+=====================================================================================================================
+L5R2S-7   MINOR   SETTLED (on R1-S4).   Before the push: YES (one clause)
+LOCATION  L5-1.5 (c) (line 76); L5-8.1, L5-8.2
+DEFECT    R1-S4 gives "the comparison's p-value", one per baseline. L5-8.1 takes the second smallest of the three SETS'
+          p-values. With two baselines the order matters: the larger within each set, then the second smallest; or the
+          second smallest per baseline, then the larger. They differ when HAR is met on C1 and C2 and GARCH(1,1) on C2
+          and C3: no claim under the first, a claim under the second.
+EVIDENCE  L5-8.1: a member is a (model, configuration, use case, horizon, look-back) claim, no baseline in it, "its
+          p-value the second smallest of the three sets'": one p-value per set. L5-8.2: both "must both hold, an
+          intersection". So the first order.
+FIX       fixes_draft.json, L5R2S-7+6.
+
+=====================================================================================================================
+L5R2S-8   MINOR   SETTLED (on R1-S9, "(proposed)").   Before the push: YES (one clause)
+LOCATION  L5-1.9 (line 84); L5-4.5 (line 199)
+DEFECT    "The dates are drawn once for all of them, so that a date's rows stay together" does not say what a ticker gets
+          when a drawn date holds no row of it. L5-1.4 says a fold's cut falls inside a date on every 2015-2022 multi-
+          ticker pool at look-back 64 and on the 2017-2024 and 2019-2026 pools at look-back 32, so it happens.
+EVIDENCE  L5-1.4 (line 72). PR-3.1 has the like case: "each replicate scoring every cell on the rows it holds at the drawn
+          dates".
+FIX       fixes_draft.json, L5R2S-8: that row is left out of the repetition. The effect on a rate is small. R1-S9 and its
+          reach into L5-4.5 (L5RC-7, now met by a sentence there) are otherwise ACCEPTED.
+
+=====================================================================================================================
+L5R2S-9   MINOR   LIMIT.   Before the push: YES (one sentence)
+LOCATION  L5-9.3 (a) (line 294); L5-4.7 P (line 209); L5-7.4
+DEFECT    A direction that cannot be reached is not said to be so. The rule says that E3's presence is not REFUTED on
+          volatility at h 1 and 2. On return targets it is never REFUTED either: its listed changes there are T3.4's
+          arms (iii) and (iv), run on D and C1 to C3 as well as on the pooled design, and T1.2 measures those arms'
+          floors on the pooled design alone. "Every listed change" at a measured floor cannot hold.
+EVIDENCE  L5-4.7 P: "T3.4's arms ... on the pooled design ... and T3.1's four predictors on the eight confirmation
+          datasets". L5-7.4, "Datasets: D and C1 to C3, and the pooled design".
+FIX       fixes_draft.json, L5R2S-2+9 (its last sentence).
+
+=====================================================================================================================
+L5R2S-10  MINOR   SETTLED (beside ruling L5R-Q2's text).   Before the push: YES (one sentence)
+LOCATION  L5-4.8's last sentence (line 211); L5-4.10 (line 217)
+DEFECT    Two cases of the step floor. (i) "The lowest level run from which every level at and above it detects": level 0
+          is a level run (L5-4.5). If the level-0 run detects, the floor is 0, below any SESOI; read over positive levels
+          it can be the SESOI itself, which is not below it. (ii) "Censored where the top level does not detect": a cell
+          of two signs that detects at the top under one of them has no floor by the first clause and is not plainly
+          censored by the second.
+EVIDENCE  L5-4.8: the probit is fitted "over the levels with R2 > 0". PR-3.6: a floor above the top level is censored.
+FIX       fixes_draft.json, L5R2S-10.
+
+=====================================================================================================================
+L5R2S-11  MINOR   CORRECTION (on R1-D8, "(proposed)").   Before the push: YES
+LOCATION  L5-6.1 (c) (line 242)
+DEFECT    "The one width that matches K1's four-layer configuration in trainable parameters": the count is quadratic in
+          the width, so an equal count need not exist, and nearest is not said. The MLP's other settings (learning
+          rate, weight decay, epochs, patience, what early stopping reads) are named nowhere, against L5-1.14.
+EVIDENCE  tmp/reeval/pins/model/juniper_recurrence_model/_readout_mlp.py, `MLPReadoutSpec` (five settings with defaults).
+FIX       fixes_draft.json, L5R2S-11: the nearest count; the pinned readout's defaults otherwise, as T3.4's trees run "at
+          its default parameters except" (L5-7.4 (c)); marked proposed. RFF at 256 features and the median gamma: ACCEPTED.
+
+=====================================================================================================================
+L5R2S-12  NIT   CORRECTION.   Before the push: optional
+LOCATION  L5-7.9 (e) (line 273), added by R1-D12
+DEFECT    "E4's share at h 1 then reads NOT MEASURABLE" drops the condition the same round wrote into L5-9.4 (b): "and the
+          share is not SUPPORTED (PR-3.3)".
+FIX       fixes_draft.json, L5R2S-12.
+
+=====================================================================================================================
+NPV5-1  (finding L5R2S-13, MINOR, SETTLED).   Before the push: YES, since the ruled text leaves the judgment to this round
+JUDGMENT  K1's float64 training is NOT a departure from the plan.
+GROUNDS   (1) The plan's Part 9 defines the reference K1 itself: "Built with `dtype="float64"` (Keras defaults to float32)"
+          (line 672). T2.1 trains "K1". (2) T2.1's row (line 740) lists the notebook's protocol element by element and
+          names no precision. (3) Part 4.8 prices the shared T2.1 / C5 (i) runs as "unmeasured for TensorFlow 2.19 in
+          float64, likely slower" (line 350). (4) C5's identity check has K1 in float64 (line 692), on runs T2.1 shares.
+          Against: the notebook ran in Keras's default, and the published NRMSE comes from it; that bears on the
+          reproduction tolerance (L5-6.2, which says so), not on what the plan asked.
+DEFECT    L5-0.6 (4) gives grounds (2) to (4), not (1), the strongest, and leaves the point conditional; L5-6.1 (b) sends
+          the reader to a judgment printed nowhere.
+FIX       fixes_draft.json, L5R2S-13: the judgment beside the entry. The ruling governs either way; no rule moves.
+
+=====================================================================================================================
+ITEM 2, THE THREE RULINGS AS ENTERED
+L5R-Q1  Does what the question's option 1 says on the floor, and one thing it did not say (L5R2S-1). Post hoc: right. The
+        two older statements that a change at a unit with delta_3 q at or below 0 "neither supports" (lines 26 and 398)
+        are each followed by the ruling's correction; lines 143, 251 and 294 agree. No sentence still gives the earlier
+        reading as the rule.
+L5R-Q2  Does what the question said, nothing more. "Not post hoc" is right under PR-0.5 (no T1.2 result exists); the text
+        discloses that the SESOIs a step floor meets were printed. Two edge cases: L5R2S-10.
+L5R-Q3  Does what the question said, nothing more. Algebra re-derived: U3's threshold against the stronger baseline is
+        Delta > -delta_3 q, and (z + 0.84) standard errors below delta_3 q is 80% power for it at no difference.
+        "Labeled post hoc" is the stricter reading of PR-0.5 and is safe.
+WHO NOW READS A FLOOR   E3's presence: F_U3 and T1.2's F, in REFUTED only (and in the earlier reading's verdict beside).
+        U5: T1.2's F on returns; F_U3 on volatility, per configuration, dataset and h, k 16. T1.2's step floors: E5's
+        share, E6's and E7's shares through T3.1 (ii) and (iii), and those predictors' use-case verdicts. SUPPORTED, REFUTED,
+        INCONCLUSIVE and NOT MEASURABLE stay reachable for E5's share under the step rule: a step floor below the SESOI
+        needs detection at the SESOI, and so a positive theta there.
+
+ITEM 3, THE TEXTS MARKED "(proposed)"
+R1-S4   ACCEPTED, with L5R2S-6 and L5R2S-7. Bound against share: 6 disagreements in 12,000, at the interpolation (sims.out 3).
+R1-S5   ACCEPTED, with L5R2S-4.
+R1-S6   ACCEPTED. As ruled, each test rejects at up to about 0.08 at nominal 0.05; the two-stage form holds 0.05 at every
+        spread tried (400,000 repetitions each).
+R1-S9   ACCEPTED, with L5R2S-8. L5RC-7: closed by L5-4.5's sentence.
+R1-S14  ACCEPTED.
+R1-D8   ACCEPTED for the RFF readout; the ridge grid is L5R-Q5, the MLP L5R2S-11.
+
+ITEM 4, WHERE TWO PROGRAMMERS WOULD DIFFER   T1.2: L5R2S-8, -10. E3: L5R2S-1, -5. U5: L5R2S-5 (ii). U3 (T3.2): L5R2S-7.
+        T2.1: L5R2S-3, -11. With the fixes and the two answers I found no other place in the changed rules.
+
+DERIVED AND HELD (no finding)
+- L5-1.4's added row counts and which cuts fall inside a date. L5-9.4 (b) and L5-9.6 (a) against PR-3.3 and PR-3.6.
+- L5-6.3's direction sentence (a model better than K1 is INCONCLUSIVE by the ratified row).
+- Doubt tried and dropped: that comparing single runs exactly in L5-4.9 (a) would block cells by chance. On 1,600
+  synthetic paths the fitted one-column model detected where the shrunk oracle did not in at most 0.3% (sims.out 4).
+- VALUES_SPEC's added statements on V3's n_draws: 96 cells at 1, every other at 200 (counts read from values.json).
+
+NOT VERIFIED  The true dependence and standard errors of E3's contrasts; whether L5R-Q5's lower end binds on T2.1; the
+        fallback routes' own pass rates; tree arms and multi-column cells in the check of L5-4.9 (a). BUDGET.md was not
+        recounted. The full ruled-text check over all archives is lane L5R2F's; I checked the three L5R texts.

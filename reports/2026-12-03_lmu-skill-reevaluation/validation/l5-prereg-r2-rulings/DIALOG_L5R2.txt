@@ -1,0 +1,30 @@
+DIALOG FORM, CHECKED -- the second look on line L5's pre-registration draft v0.5
+Lane L5R2C, session 16, 2026-12-30 (UTC). The header (at most 12 characters), the question and the option labels the Overtoad sees,
+recommended first, in candidate order (option 1 = candidate A). Full text and evidence: QUESTIONS_L5R2_checked.txt beside this file
+(the candidate files it names are the record). No value of record is shown. Asked before the push.
+
+=====================================================================================================================
+L5R-Q6
+=====================================================================================================================
+Header: E3's tests
+(10 characters)
+
+Question: Cause E3 says that the way the inputs are represented or aligned hides the signal. The study judges it "present" as soon as
+one change of inputs or alignment clearly moves the result, on any dataset or model setting. On volatility that is at least 66 tests at
+each forecast horizon, each with its own 5% error rate. Should the verdict correct for that number of tests?
+Context: with that many tests, some will look positive by chance. In simulated data with no real change, at least one test came out
+positive in about 7 to 10 cases in 10 when the required size of change was small against the noise, and in about 2 to 5 in 10 when it was
+larger. How the real data compare is not known, because no model has been run. Your ruling L5R-Q1 (the detection floor limits only when E3
+can be refuted) removed a condition that used to keep some of these tests out, and that question did not mention this effect. The plan
+asks this document to set a correction and names Holm's method, but does not say whether it covers this verdict.
+(Post hoc for every option: chosen after the study's reference values were printed, before any model run. Option 1 can only make
+"present" harder to reach. Options 2 and 3 change no verdict.)
+
+Options:
+1. Correct with Holm (Recommended)
+   A change counts as support only if it survives Holm's correction over all the tests at that horizon. The uncorrected verdict is printed
+   beside it. A real but modest effect on one dataset may then read INCONCLUSIVE. No extra model fits.
+2. Uncorrected, show both
+   One clear change is still enough. The verdict under Holm's correction is printed beside it and decides nothing.
+3. Uncorrected, state limit
+   One clear change is still enough. The document says how often chance alone would give that result.

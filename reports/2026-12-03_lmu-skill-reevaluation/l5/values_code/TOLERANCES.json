@@ -1,0 +1,259 @@
+{
+ "what": "Tolerances of line L5's values-lane path comparisons (VALUES_SPEC.txt G2; L5-1.11), fixed by lane L5VP on 2026-12-13 (UTC) BEFORE either path runs on real inputs. The driver (tmp/reeval/l5/values_prep/code/l5v_driver.py) compares path A with path B value by value against these entries and refuses to write a value whose paths disagree. 'rel' is |a - b| <= rel * max(|a|, |b|); 'abs' is |a - b| <= abs; 'exact' is equality (integers, lists, block indices, identical float operations). A value with both 'rel' and 'abs' passes if either holds (abs guards values near 0).",
+ "lane": "L5VP, session 10 (orchestrator 6d3ce360)",
+ "fixed_utc": "2026-12-13T23:55:00Z",
+ "sources": {
+  "values_spec": "tmp/reeval/l5/prereg_v0_2/VALUES_SPEC.txt, sha256 5ec41f8ff3528eedd109ddcaa45af043e57dd5f8559ac995338d93ac60cc4d3d (lane L5E; also in tmp/reeval/l5/prereg_v0_2/SHA256SUMS)",
+  "open_points": "tmp/reeval/l5/prereg_v0_2/OPEN_POINTS.txt, sha256 1455f542b448e90e833284e9c12ce6517848815fa7a7058e4637b064a7feb5d9",
+  "draft": "tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md, sha256 f722a0494b01f676f086cdcae15526612dca9c3032bbc318a6e1b55b44278461 (L5-1.11: deterministic statistics exactly or within 1e-8 relative, 'proposed')",
+  "design": "tmp/reeval/l5/values_prep/DESIGN.md"
+ },
+ "values": {
+  "V0": {
+   "compare": "exact",
+   "reason": "a count carried from lane L5U's V0.json; checked by sha256, not recomputed"
+  },
+  "V1": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "arithmetic: float64 against exact rational arithmetic rounded once; VALUES_SPEC.txt's 1e-12 relative (a few ulps of a four-operation formula)"
+  },
+  "V2_blocks": {
+   "compare": "exact",
+   "reason": "the per-ticker per-fold eval index lists and block start lists of the harness's fold builder and of the independent re-implementation are integer lists"
+  },
+  "V2": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "m_h is a mean of absolute differences of float64 sums; the two paths sum in different orders (cumulative sums against explicit loops), which moves the last bits only: VALUES_SPEC.txt's 1e-12 relative"
+  },
+  "V3": {
+   "compare": "exact",
+   "reason": "per draw a ratio of integer counts (sign changes over pairs) on the same saved draws and the same block lists; the average over draws is taken in the same order on the same floats"
+  },
+  "V4": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "(c p / m)^2: float64 against the exact rational of the same float inputs rounded once"
+  },
+  "V5": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "(c / (2 m))^2: as V4"
+  },
+  "V6": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "the minimum of two values each within 1e-12 relative"
+  },
+  "V7": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "a mean of Pearson correlations (or a ratio of variance sums) from the same return matrix: numpy's matrix route against math.fsum loops; summation order only"
+  },
+  "V8_counts": {
+   "compare": "exact",
+   "reason": "each cell's class, effects and groups: integers, which must also equal way (iv)'s (L5-2.3's table)"
+  },
+  "V8_effect_r2": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "abs": 1e-15,
+   "reason": "path B recomputes each counted effect's mapped R2 from its reported statistic by PR-2.3's closed forms (sin, squares) against the catalog's recorded mapping.r2: float rounding of a few operations"
+  },
+  "V8": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "abs": 1e-15,
+   "reason": "a median of the same values with at most one multiplication by the share; the rational path rounds once"
+  },
+  "V9": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "abs": 1e-15,
+   "reason": "a product (mapped value x share) and a median: float against rational"
+  },
+  "V10_nu": {
+   "compare": "rel",
+   "rel": 0.001,
+   "reason": "Revision 4 (lane L5VC, R10): line L2's floor_m2 (L-BFGS-B, numerical gradients, three fixed starts) against path B's SLSQP with an analytic gradient over the same box and alpha + beta <= 0.9999, same three starts; nu bounded to [2.1, 200] (L5V-Q1 A). 1e-3 relative kept: the profile likelihood in nu is flat at study sizes. A disagreement is no longer blocking by itself: draft L5-1.11 as ruled by L5V-Q7 resolves it by the same-function check (the driver's _compare_nf). Earlier: VALUES_SPEC.txt's proposal, kept: arch's SLSQP and an independent L-BFGS-B maximization of the same likelihood stop at their own convergence tolerances; on line L2's sizes the profile likelihood in nu is flat, so 1e-3 relative is the tightest bound two optimizers reliably meet (the synthetic study-size runs record the actual differences)"
+  },
+  "V10_loglik": {
+   "compare": "rel",
+   "rel": 1e-06,
+   "reason": "Revision 4 (lane L5VC, R10): restated for the new likelihood, line L2's garch_t_negloglik on raw returns demeaned by their sample mean, the recursion started at their sample variance (path B's own implementation of the same function); 1e-6 relative of a maximum near +3,500 to +4,500 at n about 1,270 (about 4e-3 absolute). Used three ways: the two maxima (does L5-1.11's resolution apply?), and the same-function check at each estimate (blocking). Earlier: ADDED 2026-12-14T00:35Z, before any real input, after the synthetic end-to-end run (tests/driver_runs/e2e_dev/) showed path A's single-start optimizer stopping below path B's maximum: the two paths' maximized log-likelihoods must agree within 1e-6 relative (about 2e-3 absolute at n 1,300, a likelihood-ratio statistic of 0.005, far above both optimizers' tolerances); a check added, none loosened"
+  },
+  "V10_F1_from_nu": {
+   "compare": "abs",
+   "abs": 1e-12,
+   "reason": "psi(nu/2) - psi(1/2) - ln(nu - 2) at the same nu: scipy's digamma against mpmath at 50 digits"
+  },
+  "V10_table_from_nu": {
+   "compare": "abs",
+   "abs": 1e-12,
+   "reason": "a linear interpolation of the same table at the same nu by two implementations"
+  },
+  "V10_F": {
+   "compare": "rel",
+   "rel": 0.001,
+   "reason": "NF_h from each path's own nu: dF/dnu is below 0.1 over nu 2.5 to 50, so nu's 1e-3 relative carries into F at well under 1e-3 relative"
+  },
+  "V10_interval": {
+   "compare": "rel",
+   "rel": 0.01,
+   "reason": "Revision 4 (lane L5VC, R11b; ruling L5V-Q8 A): NON-BLOCKING. A disagreeing endpoint withholds that interval only (written null, listed), never NF_h's point or a verdict. Earlier: each endpoint is a percentile of B refits on the same resample indices, each refit within V10_nu; a percentile can move to the neighboring order statistic, so 1e-2 relative",
+   "blocking": false
+  },
+  "V11_har": {
+   "compare": "rel",
+   "rel": 1e-06,
+   "reason": "VALUES_SPEC.txt's proposal for the least-squares parts: statsmodels' pinv-based OLS against numpy.linalg.lstsq on the same design; conditioning of HAR's three overlapping averages costs a few digits. Revision 5 (the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A), post hoc): also the chosen L_har where HAR is the stronger, a part of q; applied to this subject after the values run of session 14. HAR's coefficients stay V11's own least-squares duplicate, blocking for the run but not a part of q (reason text revision 6)."
+  },
+  "V11_trainmean_qlike": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "the train-mean forecast and the mean QLIKE of a given forecast: arithmetic, summation order only"
+  },
+  "V11_garch_params": {
+   "compare": "rel",
+   "rel": 0.001,
+   "reason": "the GARCH baselines' parameters, per (h, fold, ticker), every element judged: rel 1e-3 or abs 1e-6, RECORDED AND REPORTED BUT NOT BLOCKING (revision 3, 2026-12-14T01:50Z, before any real input): for q the parameters matter only through the forecasts, whose effect V11_l_garch judges (revision 5; V11_q before it, which no longer blocks: the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A)), and the two paths' maximized log-likelihoods (V11_garch_loglik, blocking) guard against a path that failed to maximize; the synthetic end-to-end run (tests/driver_runs/e2e_final/) showed parameters that differ along a flat direction of an agreeing likelihood (omega 0.00213 against 0.00208, log-likelihoods within 1e-6) and parameters at the zero bound (alpha 9e-9 against 9e-14), neither moving q beyond its tolerance; the absolute floor treats numerical zeros as equal",
+   "abs": 1e-06,
+   "blocking": false
+  },
+  "V11_garch_loglik": {
+   "compare": "rel",
+   "rel": 1e-06,
+   "reason": "Revision 4 (lane L5VC, R10): as V10_loglik, per (h, fold, ticker) GARCH(1,1) baseline fit on its training rows (zero returns kept). Earlier: ADDED 2026-12-14T00:35Z with V10_loglik: each GARCH baseline fit's maximized log-likelihood, path A against path B, per (h, fold, ticker); the worst one is compared"
+  },
+  "V11_q": {
+   "compare": "rel",
+   "rel": 0.001,
+   "blocking": false,
+   "reason": "Revision 5 (lane L5VC6B round 9; the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A), post hoc, PR-0.5): q's own difference is RECORDED, NOT BLOCKING; q's duplicate is judged by its parts (V11_strong_choice, V11_l_garch in every unit, V11_har for L_har where HAR is the stronger, V11_trainmean_qlike, V11_q_nf_read, V11_q_formula), since a test relative to q magnifies an accepted loss difference without limit as q nears 0. The L_garch comparison this entry carried since revision 4 moved, value unchanged, to V11_l_garch. Revision 4 (lane L5VC): also compares the two paths' L_garch (own estimates, or at the per-fit higher maximum under L5-1.11). Earlier: VALUES_SPEC.txt's proposal for the likelihood fits: q carries GARCH's fitted forecasts through QLIKE; the stronger baseline is chosen per path and must be the same baseline (checked exactly)"
+  },
+  "V11_strong_choice": {
+   "compare": "exact",
+   "reason": "which baseline is the stronger (HAR or GARCH) must agree; a near-tie that flips is reported, not tolerated"
+  },
+  "V11_m_u3": {
+   "compare": "rel",
+   "rel": 0.001,
+   "blocking": false,
+   "reason": "0.02 q: as V11_q (revision 5, the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A): recorded, not blocking; m_U3 is written when q's parts pass)"
+  },
+  "V11_l_garch": {
+   "compare": "rel",
+   "rel": 0.001,
+   "reason": "ADDED in revision 5 (lane L5VC6B round 9; the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A); lane L5Q16C's L5Q16C-6): GARCH(1,1)'s mean QLIKE (L_garch, own estimates or at the per-fit higher maximum under L5-1.11) of path A against path B, in EVERY unit, within the likelihood fits' 1e-3 relative; blocking. The same comparison V11_q carried since revision 4, under its own name now that V11_q does not block; value unchanged."
+  },
+  "V11_q_nf_read": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "ADDED in revision 5 (lane L5VC6B round 9; the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A), post hoc, PR-0.5; lane L5Q16C's L5Q16C-1): the noise floor each path's q reads (its row-weighted mean of NF_h's printed values, printed_a against printed_b) within 1e-12 relative (the same values averaged in another order; the tolerance fixed before any real input for like arithmetic, as V11_trainmean_qlike); blocking. Applied to this subject after the values run of session 14."
+  },
+  "V11_q_formula": {
+   "compare": "rel",
+   "rel": 1e-12,
+   "reason": "ADDED in revision 5 (lane L5VC6B round 9; the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A), post hoc, PR-0.5): the two paths' formulas for q (l5v_path_a.py q_combine_a, l5v_path_b.py q_combine_b) applied to the same inputs (path A's) within 1e-12 relative, and so m_U3's; blocking. Applied to this subject after the values run of session 14."
+  },
+  "V12": {
+   "compare": "exact",
+   "reason": "lists of catalog ids, signs and recorded sizes extracted twice"
+  },
+  "V13": {
+   "compare": "exact_membership_rel_values",
+   "rel": 1e-12,
+   "reason": "the same members in the same order; each member's value within 1e-12 relative (its inputs' tolerance); equality with a base level tested exactly on float64 in both paths"
+  },
+  "V10_nu_diagnostic": {
+   "compare": "rel",
+   "rel": 0.001,
+   "blocking": false,
+   "reason": "ADDED in revision 4 (lane L5VC, R11; ruling L5V-Q7 A): the record of nu disagreeing where draft L5-1.11 resolves the fit (same tolerance as V10_nu); not blocking, because the same-function check that follows decides (blocking) and the value is then taken at the higher maximum by both paths' formulas."
+  },
+  "V10_loglik_diagnostic": {
+   "compare": "rel",
+   "rel": 1e-06,
+   "blocking": false,
+   "reason": "ADDED in revision 4 (lane L5VC, R11; ruling L5V-Q7 A): the record of the two maxima disagreeing where draft L5-1.11 resolves the fit (same tolerance as V10_loglik); not blocking, because the same-function check that follows decides (blocking) and the value is then taken at the higher maximum by both paths' formulas."
+  },
+  "V11_garch_loglik_diagnostic": {
+   "compare": "rel",
+   "rel": 1e-06,
+   "blocking": false,
+   "reason": "ADDED in revision 4 (lane L5VC, R11; ruling L5V-Q7 A): the record of a baseline fit's two maxima disagreeing where draft L5-1.11 resolves the fit (same tolerance as V11_garch_loglik); not blocking, because the same-function check that follows decides (blocking) and the value is then taken at the higher maximum by both paths' formulas."
+  },
+  "V11_rows": {
+   "compare": "exact",
+   "reason": "ADDED in revision 4 (lane L5VC, R17): the GARCH process (JuniperCascor1) and the HAR process (JuniperRecurrence) must score the same eval rows at each (dataset, h): row-index sha256, count and zero-RV count equal; blocking."
+  }
+ },
+ "synthetic_known_answer": {
+  "what": "Each synthetic test compares both paths with its KNOWN answer too; these bounds apply to that comparison only, never to a real value.",
+  "closed_form_arith": {
+   "rel": 1e-12
+  },
+  "monte_carlo_expectation": {
+   "z": 4.0,
+   "reason": "a sample statistic against its expectation: within 4 Monte Carlo standard errors (two-sided p about 6e-5 per check)"
+  },
+  "garch_recovery": {
+   "z": 4.0,
+   "nu_rel": 0.15,
+   "reason": "at n 50,000 each parameter within 4 asymptotic standard errors (the inverse Hessian's), nu also within 15%"
+  },
+  "har_exact_linear": {
+   "rel": 1e-10
+  }
+ },
+ "revisions": [
+  {
+   "utc": "2026-12-14T00:35:00Z",
+   "what": "added V10_loglik and V11_garch_loglik (checks; no tolerance loosened)",
+   "evidence": "tmp/reeval/l5/values_prep/tests/driver_runs/e2e_dev/fit_outputs.json (synthetic Gaussian returns)",
+   "real_inputs_read": false
+  },
+  {
+   "utc": "2026-12-14T01:30:00Z",
+   "what": "V11_garch_params gains abs 1e-9 (an ill-posed relative comparison of parameters at a zero bound); the driver judges every element of HAR coefficients, GARCH parameters and log-likelihoods",
+   "evidence": "tmp/reeval/l5/values_prep/tests/driver_runs/e2e_garch_t/values.json (synthetic GARCH-t returns)",
+   "real_inputs_read": false
+  },
+  {
+   "utc": "2026-12-14T01:50:00Z",
+   "what": "V11_garch_params made a non-blocking diagnostic with abs 1e-6 (q, the two maximized log-likelihoods and m_U3 stay blocking; the driver now blocks m_U3 whenever q is blocked, which it did not)",
+   "evidence": "tmp/reeval/l5/values_prep/tests/driver_runs/e2e_final/values.json (synthetic GARCH-t returns)",
+   "real_inputs_read": false
+  },
+  {
+   "utc": "2026-12-21T04:14:44Z",
+   "lane": "L5VC, session 12",
+   "what": "R10: V10_nu, V10_loglik and V11_garch_loglik restated for line L2's floor_m2 likelihood (values unchanged: 1e-3, 1e-6, 1e-6 relative); R11b: V10_interval made non-blocking (L5V-Q8 A); R11: V10_nu_diagnostic, V10_loglik_diagnostic, V11_garch_loglik_diagnostic added (non-blocking records; the same-function check decides, blocking); R17: V11_rows added (exact, blocking); V11_q also judges L_garch. No tolerance loosened in value.",
+   "reason": "The fits changed (R10: path A is floor_m2, path B an independent SLSQP maximization of the same function; R17: two processes) and draft L5-1.11 as ruled by L5V-Q7 and L5V-Q8 says what a disagreement does; the entries must say which comparisons block before any input runs through the changed fits.",
+   "order_note": "Written before any synthetic test of record and before the timing probe. One development probe preceded it (tests/scratch/quick_paths.py, 8 synthetic GARCH-t series, both paths' nu within 1e-4 relative and log-likelihoods within 1e-12): it moved no tolerance value. No real input has run through any fit.",
+   "real_inputs_read": false
+  },
+  {
+   "utc": "2026-12-24T10:29:08Z",
+   "lane": "L5VC6B, session 14 (round 9)",
+   "what": "Revision 5, the Overtoad's ruling L5V-Q16 of 2026-12-24T10:25:30Z (A), 'Check q by its parts' (tmp/reeval/s14/ANSWERS_L5V_dialog9.txt; ruled text tmp/reeval/l5/q16_check/candidate_fixes_checked_A_draft.json and candidate_fixes_checked_A_values_spec.json): V11_q and V11_m_u3 made non-blocking records (values unchanged); V11_l_garch added (1e-3 relative, the L_garch comparison V11_q carried, in every unit, L5Q16C-6); V11_q_nf_read added (1e-12 relative, L5Q16C-1); V11_q_formula added (1e-12 relative); V11_har (1e-6 relative, unchanged) also judges the chosen L_har where HAR is the stronger baseline. No new number: 1e-3, 1e-6 and 1e-12 are values this file held before any real input. No tolerance loosened in value; q's own comparison no longer blocks, by the ruling.",
+   "reason": "A relative test of q magnifies an accepted loss difference without limit as q nears 0 (lane L5QZ, tmp/reeval/l5/q_near_zero/; the synthetic end-to-end run's aapl_2015-2022_lb32|h1 key); the ruling judges q's duplicate by its parts.",
+   "post_hoc": "Yes (PR-0.5): written after the values run of session 14 on real inputs (tmp/reeval/l5/values_run/); this lane read no real value for it: the ruled text, lane L5Q16C's findings and one failing comparison of the synthetic driver suite.",
+   "real_inputs_read": true
+  },
+  {
+   "utc": "2026-12-24T11:20:04Z",
+   "lane": "L5VC6B, session 14 (round 10)",
+   "what": "Revision 6, reasons only, no number and no blocking flag changed (lane L5VR6B5's NOTE L5VR6B5-4, tmp/reeval/l5/values_code_rev6b_review5/findings.txt): V11_har's reason names its revision-5 subject (the chosen L_har where HAR is the stronger, applied post hoc) and says HAR's coefficients are not a part of q (the driver's round-10 change for L5VR6B5-1); V11_garch_params' reason names V11_l_garch, not V11_q, as the comparison that judges the forecasts' effect.",
+   "post_hoc": "Yes (PR-0.5), as revision 5; text only.",
+   "real_inputs_read": true
+  }
+ ],
+ "sources_revision_4": {
+  "draft": "tmp/reeval/s11/l5_preregistration_DRAFT_v0_3_rev4.md, sha256 13bc2909a9113ff1a1ed213e5527ffb369dcdf6b16bba8bb7ff43552c8edb134",
+  "values_spec": "tmp/reeval/s11/VALUES_SPEC_v0_3_rev4.txt, sha256 34dcf3669f345356471216bdc72f344956c9c5c82ba8fdca6e66ffe13027c03d",
+  "rulings": "reports/2026-12-03_lmu-skill-reevaluation/validation/l5-values-rulings/ANSWERS.txt, sha256 43c8a1bd9ff9f9e23150d1871cf7bcd42c26dfcb2be2d3bf93fc48cad8c7c8ad",
+  "work_order": "tmp/reeval/l5/prereg_v0_3_rev/REPIN_LIST_rev3.txt (R10, R11, R11b, R17)"
+ }
+}

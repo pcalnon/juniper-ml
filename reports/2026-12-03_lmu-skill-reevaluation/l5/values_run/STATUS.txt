@@ -1,0 +1,7 @@
+RUN_DIR /home/pcalnon/.local/state/juniper-experiments/lmu-reeval-l5v2-20261226T153949Z
+OUTPUT_DIR /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/l5/values_run2/out
+WRAPPER_PID 1959918
+START_UTC 2026-12-26T15:40:00Z
+DRIVER_PID 1959926
+END_UTC 2026-12-27T09:47:27Z
+DRIVER_EXIT 0

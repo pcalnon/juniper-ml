@@ -1,0 +1,17 @@
+[
+ {
+  "id": "L5R-Q6-A-1",
+  "old": "SUPPORTED is therefore a union of many tests, each at alpha 0.05 one-sided in whichever direction its change took, which no family of Part 8 holds.",
+  "new": "SUPPORTED is therefore a union of many tests, and they form one Holm family per target kind and horizon: its members are the units, a listed change on one dataset, configuration and statistic, their number k stated; a unit's p-value is twice the one-sided p-value of PR-3.1's bootstrap in the direction its change took, since a change may go either way, the larger over b and 2b, at B = 10,000; and where this item asks for the interval excluding 0 in its supported branch, it asks that Holm reject the unit at alpha 0.05. REFUTED reads each unit as this item states it, unadjusted. The verdict with every unit read at its one-sided 95% interval is reported beside, deciding nothing. The members hold datasets, unlike L5-8.1's, because a listed change is read on each dataset it names and has no replication rule; Holm holds under any dependence among them, though at the long horizons only as far as the bootstrap's own level holds in the tail (L5-1.5 (c)) (the Overtoad's ruling L5R-Q6 of <RULINGS-TIME>, after v0.4 printed the values and before any run of L5: post hoc, PR-0.5; read before it: what ruling L5R-Q1's text lists). What the family is for:"
+ },
+ {
+  "id": "L5R-Q6-A-2",
+  "old": " Where a margin is small against a contrast's standard error, chance alone then supports it often:",
+  "new": " where a margin is small against a contrast's standard error, chance alone would without it support E3's presence often:"
+ },
+ {
+  "id": "L5R-Q6-A-3",
+  "old": "the test of U1's standard-error ratio against 1, at alpha 0.05 unadjusted, which decides nothing (L5-1.5 (b), ruling L5D-Q6).\n",
+  "new": "the test of U1's standard-error ratio against 1, at alpha 0.05 unadjusted, which decides nothing (L5-1.5 (b), ruling L5D-Q6).\n- **L5-8.8 E3's presence.** One Holm family per target kind and horizon, its members the units of its supported branch, as L5-9.3 (a) states them (the Overtoad's ruling L5R-Q6 of <RULINGS-TIME>, post hoc: PR-0.5).\n"
+ }
+]

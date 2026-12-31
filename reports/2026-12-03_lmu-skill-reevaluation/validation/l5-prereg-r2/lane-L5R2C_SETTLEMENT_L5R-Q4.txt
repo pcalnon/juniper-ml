@@ -1,0 +1,34 @@
+SETTLEMENT of lane L5R2S's drafted question L5R-Q4 (its finding L5R2S-1), line L5's draft v0.5
+Lane L5R2C, session 16, 2026-12-30 (UTC). No value of the study's results is in this file. The question is not asked.
+
+THE POINT. L5-9.3 (a) lets E3's presence be SUPPORTED when a listed change "moves an A.6 outcome (PR-3.9) or the statistic beyond
+its margin". The text of ruling L5R-Q1 then says a target is above the floor "where the listed change is itself detected on it,
+beyond its margin and with its interval excluding 0 as this item asks". Does a change that moves an A.6 outcome, its interval
+excluding 0, but whose size lies within the margin, still support?
+
+SETTLED: yes, on any target; and it is then no change "within its margin" for REFUTED. This is the lane's candidate A.
+
+GROUNDS, each read in its source
+1. The plan's E3 row (plan v0.11, line 61): "a representation or information-set change moves an A.6 outcome or cv_r2 beyond its
+   margin on a target above the floor". Two ways to support, joined by "or".
+2. The Phase-1 file v1.5, PR-3.8 (lines 628 to 632): "Rules of the plan's Parts 1.2 and 10 ratified as written", "E3's presence row"
+   named. So the "or" is a Phase-1 rule.
+3. The draft's L5-0.4 and L5-0.5: the Phase-1 file governs, and a rule of it is not changed here. A reading under which the first
+   way can never support deletes half of a ratified rule: it would need a new version of the Phase-1 file, not a reading.
+4. The question he answered, L5R-Q1 (R/validation/l5-prereg-r1-rulings/QUESTIONS_L5R.txt), quotes the row whole, with its "or"
+   (premises P1 and P2), asks one thing (which branch reads the floor), and states the direction of candidate A as "INCONCLUSIVE
+   toward SUPPORTED, never the reverse". The narrower reading would move some verdicts the other way, so it is not what he ruled.
+5. The ruled sentence itself says "as this item asks", and the item asks for either way.
+REFUTED: the plan's refuted branch is "no such change", and such a change is what grounds 1 to 4 say supports. A change cannot both
+support the cause and count toward "no such change".
+
+AGAINST. Near its boundary an A.6 outcome can flip as "a draw of noise" (PR-3.3). That is a reason to limit how the tests are
+counted, which is question L5R-Q6, and not a reason to delete a ratified branch.
+
+WHY NO QUESTION. Candidate B (such a change does not support) is open only through a departure and a new Phase-1 version. No document
+points to it. A choice between a rule in force and its repeal is not a point these documents leave open.
+
+POST HOC STATUS. The settlement was made after v0.4 printed the values and before any run of L5. It changes no rule and no printed
+value, and the text says when it was made. Verdict it bears on: E3's presence. It keeps the reach the row had in v0.1 to v0.4.
+FIX. merged_fixes_r2_draft.json, entry "L5R2S-1-settled": one sentence beside the ruled text, which is unchanged. No code, no rerun.
+DISCLOSURE. The review record should tell the Overtoad of it, since it reads a text he ruled on.

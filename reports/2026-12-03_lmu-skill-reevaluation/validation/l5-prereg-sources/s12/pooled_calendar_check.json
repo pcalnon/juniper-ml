@@ -1,0 +1,70 @@
+{
+ "lookbacks": {
+  "32": {
+   "differing": {},
+   "files": {
+    "c1": {
+     "file": "c1_2015-2022_lb32__equities_seq-6.0.0-f197b225d8049bf2.npz",
+     "sha256": "12f5bf545fe41d7e233d00bd1cfd1299156fefebe42c99162ce8c57a16793075"
+    },
+    "c2": {
+     "file": "c2_2015-2022_lb32__equities_seq-6.0.0-6b8ef1f186830bd1.npz",
+     "sha256": "fe649d795460921fcbcdced125e22dc87c4eb4b5d3c45ce549bb9da6f7c029c7"
+    },
+    "megacap5": {
+     "file": "megacap5_2015-2022_lb32__equities_seq-6.0.0-621b70d03768cbba.npz",
+     "sha256": "77eba15c9da7b6c56a0612c5e4d29e3c0e920b2e00856cb0e609a4c26680c2c0"
+    },
+    "sector5": {
+     "file": "sector5_2015-2022_lb32__equities_seq-6.0.0-4ce20c596eeed38f.npz",
+     "sha256": "2486f094e0432b16990af97faa9abfd06c9dd781b4020b6c0372e821dd2e66ed"
+    }
+   },
+   "n_differing": 0,
+   "n_series": 20,
+   "reference": "megacap5:0",
+   "reference_first_last": [
+    20150218,
+    20211229
+   ],
+   "reference_n_dates": 1730,
+   "shared_calendar": true
+  },
+  "64": {
+   "differing": {},
+   "files": {
+    "c1": {
+     "file": "c1_2015-2022_lb64__equities_seq-6.0.0-26cb92d800f559bb.npz",
+     "sha256": "97f0751c01a45e3661a0695ff45347743df5343feea16a165bdbc6307143f54e"
+    },
+    "c2": {
+     "file": "c2_2015-2022_lb64__equities_seq-6.0.0-8a2ce783350cfe40.npz",
+     "sha256": "5daf927cca78c5753379a091a655953546b3289e915d3f58504b95f74d964d2e"
+    },
+    "megacap5": {
+     "file": "megacap5_2015-2022_lb64__equities_seq-6.0.0-9c442a96228a3447.npz",
+     "sha256": "7c53389345324bda36ed11563925a060cb3c61873403f1b070e19a8df54bed0e"
+    },
+    "sector5": {
+     "file": "sector5_2015-2022_lb64__equities_seq-6.0.0-0e40fb7c26f619f5.npz",
+     "sha256": "9acdb06150c4e3ec4cfed92747a93a4d5a058065cfda8f7a2a8287718153f4de"
+    }
+   },
+   "n_differing": 0,
+   "n_series": 20,
+   "reference": "megacap5:0",
+   "reference_first_last": [
+    20150406,
+    20211229
+   ],
+   "reference_n_dates": 1698,
+   "shared_calendar": true
+  }
+ },
+ "sources": [
+  "megacap5",
+  "sector5",
+  "c1",
+  "c2"
+ ]
+}

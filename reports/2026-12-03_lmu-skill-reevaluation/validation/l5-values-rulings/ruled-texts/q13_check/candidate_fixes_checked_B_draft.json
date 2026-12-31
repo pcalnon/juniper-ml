@@ -1,0 +1,17 @@
+[
+ {
+  "id": "L5V-Q13-B-L5-7.7-L5Q13C",
+  "old": "in the idiosyncratic arm one direction per ticker,",
+  "new": "in the idiosyncratic arm, for a predictor fitted with one coefficient set, or read with one sign on each date, across the pool (T3.1's (ii) to (iv), T3.3's cross-sectional reversal and T3.4's arms: L5-7.1, L5-7.3, L5-7.4), one direction shared by the 20 tickers over each ticker's own feature vector less the date's cross-sectional mean of the 20 tickers' feature vectors, and for one fitted per ticker (T3.1's (i) and T3.3's lag-1 autocorrelation) one direction per ticker (the Overtoad's ruling L5V-Q13 of <RULINGS-TIME>, before any value: L5-0.4),"
+ },
+ {
+  "id": "L5V-Q13-B-L5-4.4b-L5Q13C",
+  "old": "its idiosyncratic arm draws one per ticker,",
+  "new": "its idiosyncratic arm draws one shared by the 20 tickers over each ticker's own columns less the date's cross-sectional mean of the 20 tickers' columns for a configuration or predictor fitted with one coefficient set across the pool, and one per ticker for a predictor fitted per ticker (L5-7.9 (c), ruling L5V-Q13),"
+ },
+ {
+  "id": "L5V-Q13-B-L5-7.9c-L5Q13C",
+  "old": "an idiosyncratic signal (independent across tickers) and a common one",
+  "new": "an idiosyncratic signal (independent across tickers; for a configuration or predictor fitted with one coefficient set across the pool, one random direction shared by the 20 tickers over each ticker's own columns less the date's cross-sectional mean of the 20 tickers' columns, the mean over the tickers whose rows hold the date, so that before L5-4.4 (b)'s per-ticker standardization the signal sums to zero across the tickers on each date, and so is orthogonal on every date to any series common to the 20 tickers, the common arm's included: the cross-sectional part of the predictor's own in-span structure, as PR-2.3 reads a cross-sectional effect on the cross-sectionally demeaned target; and one per ticker for one fitted per ticker) (the Overtoad's ruling L5V-Q13 of <RULINGS-TIME>, before any value: L5-0.4) and a common one"
+ }
+]

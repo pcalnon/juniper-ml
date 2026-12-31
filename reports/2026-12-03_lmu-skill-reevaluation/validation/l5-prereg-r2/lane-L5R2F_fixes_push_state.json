@@ -1,0 +1,17 @@
+[
+ {
+  "id": "L5R2F-4a",
+  "old": "(1) This draft's questions are put to the Overtoad",
+  "new": "(1) The questions of this file's v0.1 are put to the Overtoad"
+ },
+ {
+  "id": "L5R2F-4b",
+  "old": "This draft computes no SESOI, PES, median across sources",
+  "new": "This file computes no SESOI, PES, median across sources"
+ },
+ {
+  "id": "L5R2F-5-replaces-L5F11-PD18",
+  "old": "its fixes applied likewise (not yet run); (5) the file is pushed as v1.0 (L5-0.3; not yet done), and the deviation log",
+  "new": "its fixes applied likewise (done: <SECOND-LOOK-DATE>, its fixes in v1.0, this file); (5) the file is pushed as v1.0 (L5-0.3) (by the pull request that installs this file, whose number and merge time the log's first row records), and the deviation log"
+ }
+]

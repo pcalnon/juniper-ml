@@ -1,0 +1,22 @@
+[
+ {
+  "id": "L5R2F-1",
+  "old": "by the pull request that pushes this file (review round 1 on v0.4, lane T's T-7).",
+  "new": "by the pull request that pushes this file (review round 1 on v0.4, lane T's T-7). For sixteen rulings of 2026-12-13 the archived question gives the chosen candidate's text as this file's v0.1 prints it, and does not print it (L5D-Q1 to L5D-Q5, L5D-Q8, L5D-Q12, whose candidate B is candidate A's print with its own values, and L5D-Q14 to L5D-Q22): that print, v0.1 with lane L5Q's 24 fixes applied, is archived, bytes unchanged, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/print/` as `l5_preregistration_DRAFT_v0_1.md` (sha256 `0c130b25...`) and `draft_fixes.json` (sha256 `9a8468f3...`), their sha256 in that directory's `SHA256SUMS`, by the same pull request (the second look on v0.5, lane L5R2F's L5R2F-1)."
+ },
+ {
+  "id": "L5R2F-2a",
+  "old": "the settlements and records this file cites for a reading or for a ruled text's history; the traceability table, Part 12)",
+  "new": "five of the settlements and records this file cites, lane L5Q19C's `SETTLEMENT.txt`, lane L5F10C's `SETTLEMENT_NPV4Q19_1.txt`, lane L5V4C's findings on v0.4, lane L5T's `TRIAGE.txt` of the values and v0.2's `CHANGES.md`; the map and the check of Part 2's printed values, `VALUE_MAP.json` and `check_values.py` of `tmp/reeval/l5/v0_5_edit/`; the traceability table, Part 12)"
+ },
+ {
+  "id": "L5R2F-2b",
+  "old": "The other `tmp/reeval/` paths this file names are the line's provenance, kept in the worktree under the repository's retention rule and not in the commit (review round 1 on v0.4, lane B's B-8 and B-2).",
+  "new": "The files of review round 1 that this file cites under `tmp/reeval-l5-prereg-r1/` are archived too: the frozen v0.4 pair in `reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/`, the questions as asked and the forms shown with the rulings of 2026-12-30 (the header), and the lanes' findings, lane D's `PROPOSED_TEXTS.txt`, the triages' dispositions, and lane L5RC's findings, `COVERAGE.txt` and merged fixes in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-r1/`, each file's name led by its lane's. The other `tmp/reeval/` paths this file names are the line's provenance, the findings of the lanes that settled its other points among them (each settlement's reading is stated in this file where it is used), kept in the worktree under the repository's retention rule and not in the commit (review round 1 on v0.4, lane B's B-8 and B-2; the second look on v0.5, lane L5R2F's L5R2F-2)."
+ },
+ {
+  "id": "L5R2F-3",
+  "old": "under the second the listing changes nothing (open point P3).",
+  "new": "under the second the listing changes nothing (open point P3). The review round, to which L5-6.1 (b)'s ruled text leaves the judgment, reads it the second way: K1's float64 training departs from the notebook's published regime and not from the plan, whose own entry for K1 (its Part 9, the table of references) has it \"Built with `dtype=\"float64\"` (Keras defaults to float32)\"; the listing stays, so that the ruling governs however the plan is read (the second look on v0.5, on lane L5F11's new point NPV5-1; no rule, run or verdict moves)."
+ }
+]

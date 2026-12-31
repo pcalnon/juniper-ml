@@ -1,0 +1,12 @@
+[
+ {
+  "id": "T-1a",
+  "old": "so m_U3 there is delta_3 q as in every unit, and no verdict reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5) (settled from the documents",
+  "new": "so m_U3 there is delta_3 q as in every unit, and no share reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5); U5's measurability on the volatility target reads it there as wherever T3.2 runs (L5-9.10: F_U3 against delta_3 q, D at every h included), by that rule as written (settled from the documents"
+ },
+ {
+  "id": "T-1b",
+  "old": "where no rule bounds q and no verdict reads m_U3: L5-2.4 (b))",
+  "new": "where no rule bounds q and no share reads m_U3, U5's measurability reading it as wherever T3.2 runs (L5-9.10): L5-2.4 (b))"
+ }
+]

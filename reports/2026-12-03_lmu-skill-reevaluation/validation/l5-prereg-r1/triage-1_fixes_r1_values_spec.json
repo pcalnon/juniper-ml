@@ -1,0 +1,30 @@
+[
+ {
+  "id": "R1-V2",
+  "finding": "V-2",
+  "class": "RULED-TEXT",
+  "old": "one signal per dataset: 12 distinct p_h",
+  "new": "one signal per dataset: 12 distinct p_h (no direction is drawn for this arm, so values.json records n_draws 1 in these 96 cells, the average over 200 draws of one signal, and 200 in every other cell)"
+ },
+ {
+  "id": "R1-D9v",
+  "finding": "D-9",
+  "class": "CORRECTION",
+  "old": "lane L5R7C's settlement of lane L5F7's new point NPR7-1, tmp/reeval/l5/rev7_check/findings.txt, no value).",
+  "new": "lane L5R7C's settlement of lane L5F7's new point NPR7-1, tmp/reeval/l5/rev7_check/findings.txt, made on 2026-12-24 after the values run of session 14 and before the run of record, no value)."
+ },
+ {
+  "id": "R1-F2b",
+  "finding": "F-2",
+  "class": "CORRECTION",
+  "old": "so that at look-back 64 a multi-ticker pool's cut",
+  "new": "so that a multi-ticker pool's cut (at look-back 64 on the 2015-2022 pools, at look-back 32 on the 2017-2024 and 2019-2026 pools)"
+ },
+ {
+  "id": "R1-F6",
+  "finding": "F-6",
+  "class": "CORRECTION",
+  "old": "the mean of the same ticker's later h-blocks in its fold), over the scored blocks' eval rows, pooled",
+  "new": "the mean of the same ticker's later h-blocks in its fold: PR-1.3), over the scored blocks' eval rows, pooled"
+ }
+]

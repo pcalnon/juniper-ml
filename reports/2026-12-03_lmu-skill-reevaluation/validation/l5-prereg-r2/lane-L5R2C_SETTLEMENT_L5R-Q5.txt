@@ -1,0 +1,25 @@
+SETTLEMENT of lane L5R2S's drafted question L5R-Q5 (its finding L5R2S-3), line L5's draft v0.5
+Lane L5R2C, session 16, 2026-12-30 (UTC). No value of the study's results is in this file. The question is not asked.
+
+THE POINT. L5-6.1 (c) takes T2.1's ridge penalties from L5-7.4 (c)'s grid, 10^-2 to 10^6, made for returns, which are nearly all noise.
+T2.1's series carries no noise, so its best penalty may lie below 10^-2. Where should the grid start?
+
+SETTLED: at 10^-6, and a choice at either end of the grid is reported beside E2's presence. This is the lane's candidate A.
+
+GROUNDS, each read in its source
+1. The grid is marked "(proposed)": a design parameter this file fixes, which the draft's introduction leaves to the review round to
+   attack ("the marks round 1 added are the second look's to attack") and calls no choice among documented alternatives. Correcting it
+   is this round's work.
+2. The plan's E2 row (plan v0.11, line 60) sets K1 against "the model's best readout". A lower end that binds gives a readout that is
+   not the model's best, and raises the model's error for a reason that is not architecture.
+3. The pinned model's own ridge selection starts at 10^-6: `_GCV_GRID = np.logspace(-6.0, 3.0, 60)`,
+   tmp/reeval/pins/model/juniper_recurrence_model/readouts.py line 62. So the lower end has a documented anchor.
+4. The new grid contains the old one. The validation half chooses the penalty, so nothing the old grid could choose is lost.
+
+AGAINST. Candidate B (keep 10^-2 and state a limit) saves four penalties per closed-form fit. That is no ground in the documents, and
+it would pre-register a known lean of E2's presence toward SUPPORTED.
+
+POST HOC STATUS. Not post hoc: no T2.1 run exists, and no printed value bears on it. Verdict it bears on: E2's presence. Direction: it
+can only remove an advantage of K1. Cost: four more penalties per fit on one factorization; no T2.1 code exists; no rerun.
+NOT KNOWN. Whether the old lower end would have bound on T2.1's series. Lane L5R2S's toy series suggests it for the linear readout only.
+FIX. merged_fixes_r2_draft.json, entry "L5R2S-3-settled". It lies in no ruled text.

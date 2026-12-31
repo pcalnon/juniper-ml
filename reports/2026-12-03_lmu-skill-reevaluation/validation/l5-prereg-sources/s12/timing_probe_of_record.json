@@ -1,0 +1,404 @@
+{
+ "schema": "l5v-garch-probe-1",
+ "what": "timing probe of draft L5-0.7 (2a): seconds per M2 fit by each path on synthetic GARCH(1,1)-t returns; no value computed; no threshold (ruling L5V-Q10)",
+ "env": {
+  "role": "garch (JuniperCascor1; ruling L5V-Q10)",
+  "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+  "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "numba": "0.67.0",
+  "numba_kernel_compiled": true,
+  "l2_stats": {
+   "path": "util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py",
+   "sha256": "cba45516f9e47343b4bba5eec642fdf0115b2d609c476d5c21d16b27d7fe8bcf"
+  },
+  "forbidden_modules_loaded": [],
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "flags": {
+   "dont_write_bytecode": true,
+   "no_user_site": true,
+   "isolated": false,
+   "ignore_environment": false
+  }
+ },
+ "settings": {
+  "path_b_starts_ratio_alpha_beta_nu": [
+   [
+    0.02,
+    0.08,
+    0.9,
+    6.0
+   ],
+   [
+    0.05,
+    0.05,
+    0.9,
+    10.0
+   ],
+   [
+    0.1,
+    0.1,
+    0.8,
+    4.5
+   ]
+  ],
+  "path_b_bounds": [
+   [
+    1e-06,
+    2.0
+   ],
+   [
+    1e-06,
+    0.5
+   ],
+   [
+    0.0,
+    0.9998
+   ],
+   [
+    2.1,
+    200.0
+   ]
+  ],
+  "persistence_max": 0.9999,
+  "path_b_persistence_margin": 1e-10,
+  "path_b_slsqp_options": {
+   "ftol": 1e-15,
+   "maxiter": 3000
+  },
+  "mpmath_dps": 50,
+  "percentiles": [
+   2.5,
+   97.5
+  ],
+  "min_fit_rows": 10,
+  "min_train_rows": 10,
+  "scale": "none: raw returns, as floor_m2 fits them"
+ },
+ "n": 1270,
+ "reps": 30,
+ "seed": 20261221,
+ "design": {
+  "alpha": 0.08,
+  "beta": 0.9,
+  "nu": 5.0,
+  "sd": 0.018,
+  "source": "line L2's GARCH design (util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py GARCH)"
+ },
+ "per_fit": [
+  {
+   "rep": 0,
+   "seed": 20261221,
+   "cpu_a": 0.6269071050000001,
+   "wall_a": 0.6272781799780205,
+   "cpu_b": 0.03880729199999999,
+   "wall_b": 0.03880530805326998,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 1,
+   "seed": 20261222,
+   "cpu_a": 0.06737241100000002,
+   "wall_a": 0.06737137190066278,
+   "cpu_b": 0.02775276800000004,
+   "wall_b": 0.027750041102990508,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 2,
+   "seed": 20261223,
+   "cpu_a": 0.08117347499999994,
+   "wall_a": 0.08118001709226519,
+   "cpu_b": 0.03379466100000017,
+   "wall_b": 0.03380847198422998,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 3,
+   "seed": 20261224,
+   "cpu_a": 0.06112087899999996,
+   "wall_a": 0.06111911206971854,
+   "cpu_b": 0.03206539000000008,
+   "wall_b": 0.03206316602881998,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 4,
+   "seed": 20261225,
+   "cpu_a": 0.07880128400000008,
+   "wall_a": 0.07882456004153937,
+   "cpu_b": 0.03028943000000006,
+   "wall_b": 0.0302870700834319,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 5,
+   "seed": 20261226,
+   "cpu_a": 0.08567111699999996,
+   "wall_a": 0.08568599307909608,
+   "cpu_b": 0.03287208999999991,
+   "wall_b": 0.032881927909329534,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 6,
+   "seed": 20261227,
+   "cpu_a": 0.07426209400000006,
+   "wall_a": 0.0742694849614054,
+   "cpu_b": 0.02632352799999982,
+   "wall_b": 0.026333176996558905,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 7,
+   "seed": 20261228,
+   "cpu_a": 0.06370707000000042,
+   "wall_a": 0.06371795095037669,
+   "cpu_b": 0.029254338999999963,
+   "wall_b": 0.029250646010041237,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 8,
+   "seed": 20261229,
+   "cpu_a": 0.07122642200000007,
+   "wall_a": 0.07123939495068043,
+   "cpu_b": 0.027186187999999945,
+   "wall_b": 0.02720534906256944,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 9,
+   "seed": 20261230,
+   "cpu_a": 0.07094844200000017,
+   "wall_a": 0.07094710390083492,
+   "cpu_b": 0.02682658800000004,
+   "wall_b": 0.026824689004570246,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 10,
+   "seed": 20261231,
+   "cpu_a": 0.06780149099999999,
+   "wall_a": 0.0677996639860794,
+   "cpu_b": 0.030219328999999906,
+   "wall_b": 0.03023217897862196,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 11,
+   "seed": 20261232,
+   "cpu_a": 0.074922763,
+   "wall_a": 0.07494135701563209,
+   "cpu_b": 0.027356359000000108,
+   "wall_b": 0.027354020974598825,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 12,
+   "seed": 20261233,
+   "cpu_a": 0.05295823699999991,
+   "wall_a": 0.05297097493894398,
+   "cpu_b": 0.03517150000000013,
+   "wall_b": 0.035169196082279086,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 13,
+   "seed": 20261234,
+   "cpu_a": 0.07284671300000012,
+   "wall_a": 0.07286761095747352,
+   "cpu_b": 0.026137827999999974,
+   "wall_b": 0.026135895983316004,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 14,
+   "seed": 20261235,
+   "cpu_a": 0.06731528099999995,
+   "wall_a": 0.06731504295021296,
+   "cpu_b": 0.029831849999999882,
+   "wall_b": 0.02982941793743521,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 15,
+   "seed": 20261236,
+   "cpu_a": 0.06713388099999973,
+   "wall_a": 0.06713195203337818,
+   "cpu_b": 0.02909495900000003,
+   "wall_b": 0.02909285598434508,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 16,
+   "seed": 20261237,
+   "cpu_a": 0.07601224400000017,
+   "wall_a": 0.07602317095734179,
+   "cpu_b": 0.02506077799999984,
+   "wall_b": 0.0250586720649153,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 17,
+   "seed": 20261238,
+   "cpu_a": 0.06813990199999997,
+   "wall_a": 0.06815690489020199,
+   "cpu_b": 0.03160270899999995,
+   "wall_b": 0.03159980406053364,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 18,
+   "seed": 20261239,
+   "cpu_a": 0.08437152599999997,
+   "wall_a": 0.08437110891100019,
+   "cpu_b": 0.027730158999999865,
+   "wall_b": 0.0277280310401693,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 19,
+   "seed": 20261240,
+   "cpu_a": 0.07235040300000017,
+   "wall_a": 0.07234870898537338,
+   "cpu_b": 0.02733873799999964,
+   "wall_b": 0.02733667998109013,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 20,
+   "seed": 20261241,
+   "cpu_a": 0.07173744199999987,
+   "wall_a": 0.07175193703733385,
+   "cpu_b": 0.032055419999999835,
+   "wall_b": 0.032053344999440014,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 21,
+   "seed": 20261242,
+   "cpu_a": 0.0810098749999999,
+   "wall_a": 0.08100810798350722,
+   "cpu_b": 0.04062034300000006,
+   "wall_b": 0.04061772394925356,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 22,
+   "seed": 20261243,
+   "cpu_a": 0.06418798000000026,
+   "wall_a": 0.06420129199977964,
+   "cpu_b": 0.02790574899999987,
+   "wall_b": 0.027903322014026344,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 23,
+   "seed": 20261244,
+   "cpu_a": 0.0618212090000001,
+   "wall_a": 0.06181969400495291,
+   "cpu_b": 0.0288110490000002,
+   "wall_b": 0.028808804927393794,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 24,
+   "seed": 20261245,
+   "cpu_a": 0.07401263299999972,
+   "wall_a": 0.07403591403272003,
+   "cpu_b": 0.03564968099999977,
+   "wall_b": 0.03564718796405941,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 25,
+   "seed": 20261246,
+   "cpu_a": 0.06329453900000015,
+   "wall_a": 0.0632926489925012,
+   "cpu_b": 0.03043859999999965,
+   "wall_b": 0.03045113105326891,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 26,
+   "seed": 20261247,
+   "cpu_a": 0.08594463699999988,
+   "wall_a": 0.08596483408473432,
+   "cpu_b": 0.04732607499999997,
+   "wall_b": 0.04732405603863299,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 27,
+   "seed": 20261248,
+   "cpu_a": 0.07347665300000017,
+   "wall_a": 0.0734900429379195,
+   "cpu_b": 0.030808500000000016,
+   "wall_b": 0.030806511058472097,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 28,
+   "seed": 20261249,
+   "cpu_a": 0.06828412199999967,
+   "wall_a": 0.06830524501856416,
+   "cpu_b": 0.03188705899999977,
+   "wall_b": 0.031885094940662384,
+   "converged_a": true,
+   "converged_b": true
+  },
+  {
+   "rep": 29,
+   "seed": 20261250,
+   "cpu_a": 0.053705647000000134,
+   "wall_a": 0.05370340694207698,
+   "cpu_b": 0.028399218999999754,
+   "wall_b": 0.02839702391065657,
+   "converged_a": true,
+   "converged_b": true
+  }
+ ],
+ "mean_cpu_s": {
+  "a": 0.07088311627586208,
+  "b": 0.03068313399999994,
+  "first_fit_a_includes_numba_compile": 0.6269071050000001
+ },
+ "utc_start": "2026-12-21T05:55:19Z",
+ "utc_end": "2026-12-21T05:55:23Z"
+}

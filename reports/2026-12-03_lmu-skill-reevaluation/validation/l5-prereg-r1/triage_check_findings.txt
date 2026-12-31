@@ -1,0 +1,229 @@
+FINDINGS -- lane L5RC, the check of triage lanes L5RT1 and L5RT2 (review round 1 on line L5's draft v0.4)
+Session 15, 2026-12-29 (UTC). Plain text. Brief: tmp/reeval/briefs/L5_R1_TRIAGE_CHECK.md.
+No value of the study's results is in this file: counts, signs relative to 0, names, sha256, bytes.
+Frozen files: tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md (sha256 15d988e5...) and VALUES_SPEC_v0_4_frozen.txt
+(c304b885...); `sha256sum -c frozen.sha256` OK first and last; both triages' SHA256SUMS OK first and last (LOG.md).
+R = reports/2026-12-03_lmu-skill-reevaluation. PR-n is the Phase-1 file v1.5 (R/preregistration_phase1.md, 837bb5de...).
+Files named without a path are in this lane's directory, tmp/reeval-l5-prereg-r1/triage-check/.
+Method: the six lanes' findings were read and the non-trivial points derived in OWN_DERIVATIONS_BEFORE_TRIAGE.txt
+before either DISPOSITIONS.txt was opened.
+
+COUNTS  BLOCKER 0, MAJOR 3, MINOR 5, NIT 3 (11 findings). Dispositions overturned: 1 (S-10, in part). Questions that
+        stand: 3 (L5R-Q1, L5R-Q2, L5R-Q3). Coverage: 66 of 66, none missing, none doubled (COVERAGE.txt).
+
+=====================================================================================================================
+L5RC-1   SEVERITY MAJOR
+LOCATION lane L5RT1's DISPOSITIONS.txt, S-10 (SETTLED); its fix R1-S10 (L5-2.4 (b), after "k the number of shares in
+         U3's family (PR-2.1).")
+DEFECT   A choice is written as a settlement. For U5's measurability on a volatility target the fix names the Delta
+         (each configuration's theta less the stronger baseline's) and the family size (k sixteen, L5-8.2's family of
+         horizons and look-backs) and closes "the operands follow PR-2.4 and PR-2.1 as written". They do not. PR-2.4
+         sends U5 to "the test of the use case whose SESOI_U5,h it takes" and, for U3, to "PR-2.1's F_U3"; PR-2.1
+         defines that F_U3 by "the joint bootstrap's standard error of Delta", a share's, with "k the number of shares
+         in U3's family (PR-3.4)". The fix's own sentence quotes that k and then uses another. U5 is read per dataset
+         and h, where no share is judged beyond h 1 (PR-3.2), and T3.2 holds twelve configurations and two baselines.
+         The lane names one judgment itself (the pairing with the stronger baseline); k is a second. Both move the
+         floor, and U5's NOT MEASURABLE on volatility turns on the floor, with delta_3 q, the other side, in print.
+         The lane also puts the deadline at "the first run reading F_U3, not the push", against its own ground for
+         D-1 ("after it, any repair is a logged deviation").
+EVIDENCE v1.5 lines 417 to 420 (PR-2.1), 530 to 534 (PR-2.4), 611 to 615 (PR-3.4); the draft's L5-8.2, L5-8.3 and
+         L5-9.10 (frozen lines 279, 280, 307); lane S's S-10 (class QUESTION).
+FIX      OVERTURNED IN PART. The merged fix R1-S10 keeps the two operands the draft's own words give (E3's presence:
+         "its floor for the comparison", the listed change, alpha 0.05, k = 1; E2's share: its own paired change,
+         alone in its family, moot at its one unit) and leaves the U5 sentence open. Question L5R-Q3, before the
+         push, three candidates; candidate A is lane L5RT1's text. Each candidate's text is labeled post hoc.
+
+=====================================================================================================================
+L5RC-4   SEVERITY MAJOR
+LOCATION lane L5RT2's PUSH_MANIFEST.txt, section 7; the merged draft's L5-2.4 (b) (line 142) and L5-6.5 (line 250);
+         fixes R1-V1 and R1-S2 of lane L5RT1
+DEFECT   The corrected text says four times that `garch_outputs.json` (and twice `har_outputs.json`) are "beside
+         `values.json`", once inside ruling L5V-Q19's text and twice in sentences this round adds, and it sends the
+         reader there for the evidence of printed statements. The manifest installs values.json at R/l5/ and leaves
+         the two files out as "third-party-derived", so "beside" is false of the pushed tree and the evidence is in
+         no commit. Neither triage saw the other's half: lane L5RT1 added two of the references, lane L5RT2 wrote the
+         manifest.
+EVIDENCE grep of merged_draft_r1.md (5 occurrences, one of them this lane's sentence; 2 in the frozen draft);
+         screen_garch_har_outputs.out (no date-keyed mapping, longest list of numbers 20, in either file); their
+         sha256 equal those in values.json's meta.outputs.
+FIX      Decided by the orchestrator; no rule of the study turns on it. (i) Keep them out: the merged fix RT2-B8a+B2
+         now carries a sentence, outside every ruled text, saying that "beside" names the run's output directory and
+         that the sha256 are in values.json's meta. The merged files are in this state. (ii) Install both under R/l5/
+         (13,638,824 bytes more), run the gates on them first, and replace that sentence. PUSH_MANIFEST_checked.txt,
+         section 2a.
+
+=====================================================================================================================
+L5RC-5   SEVERITY MAJOR
+LOCATION lane L5RT2's PUSH_MANIFEST.txt, sections C and E
+DEFECT   No row archives this round's own questions: the questions as asked, the dialog forms as shown, the answers
+         and the candidate files whose texts become ruled texts. Lane L5RT2 asked nothing, so its manifest has none;
+         three questions now stand. Pushed without them, v1.0 would carry up to three ruled texts whose only record
+         is a scratch file, which is finding T-7 again.
+EVIDENCE manifest_rows.json (no row holds "QUESTIONS", "DIALOG" or "ANSWERS" for this round); lane T's T-7.
+FIX      Add an archive in the form of the three existing ones (PUSH_MANIFEST_checked.txt, section 2b): the questions
+         as asked, the forms, the answers with times, each chosen candidate file, and what its "old" strings replay
+         on (the frozen pair, the merged fix files, their results' sha256), with a SHA256SUMS.
+
+=====================================================================================================================
+L5RC-2   SEVERITY MINOR
+LOCATION lane L5RT1's QUESTIONS_DRAFT.txt, RT1-Q1 (now L5R-Q1), and candidate_fixes_RT1-Q1_A_draft.json
+DEFECT   The question stands (premise true, unsettled, before the push), with three corrections. (a) A ground the
+         draft itself gives is missing: the plan's E2 row has the same phrase with its instance, "a target above both
+         models' floors (volatility)", and the draft's L5-6.5 reads no floor in that row's SUPPORTED, on a text
+         ruling L5V-Q19 was made on; the draft reads one phrase two ways in neighboring rows. (b) Candidate C reports
+         A's verdict beside B's; candidate A, the post hoc one, reported nothing of the reading it replaces. (c) The
+         file counts "four sentences" of lane L5F10C's settlement among A's seven entries; there are five.
+EVIDENCE plan line 60; frozen line 250; candidate_fixes_RT1-Q1_A_draft.json (entries 3 to 7).
+FIX      QUESTIONS_L5R_checked.txt, L5R-Q1: premise P10 added; candidate A now reports the earlier reading's verdict
+         beside each verdict, deciding nothing; counts corrected. candidate_fixes_L5R-Q1_A_draft.json (7 entries).
+         None of A's entries lies inside a ruled text: entries 6 and 7 touch sentences after ruling L5V-Q19's closing
+         parenthesis, and the absolute check loses no ruled text on any candidate (proved/).
+
+=====================================================================================================================
+L5RC-3   SEVERITY MINOR
+LOCATION lane L5RT1's candidate_fixes_RT1-Q2_C_draft.json (now L5R-Q2, candidate C) against its fix R1-D1 (L5-7.7)
+DEFECT   The lane says the fact sentence of R1-D1 stands "under every candidate". Under candidate C it does not: R1-D1
+         says a level's 200 repetitions "are one run" and its rate "is 0 or 1", and candidate C makes them 200
+         different runs on resampled noise. The two would stand in one file.
+EVIDENCE R1-D1's "new"; RT1-Q2-C-1's "new".
+FIX      candidate_fixes_L5R-Q2_C_draft.json has a second entry that rewords R1-D1's sentence. The question itself
+         stands: this lane looked for a rule that gives the degenerate case (L5-1.8, PR-3.6, PR-3.2's two special
+         cases) and found none (QUESTIONS_L5R_checked.txt, L5R-Q2, P7).
+
+=====================================================================================================================
+L5RC-6   SEVERITY MINOR
+LOCATION no candidate file; lane L5RT2's PUSH_MANIFEST.txt, section 5, item 9
+DEFECT   A ruling on L5R-Q1 (candidate A) or on L5R-Q3 (any candidate) is post hoc and must be listed where the file
+         lists its rulings: the header's list, L5-0.3 (a)'s list of what was ruled before the push, L5-0.7's steps and
+         L5-12.3 (l)'s list of post hoc rulings. No candidate file carries those entries, and the push-state list
+         says of L5-12.3 (l) "none of this lane's is", which is no longer the case.
+EVIDENCE the candidate files' entries; frozen lines 6 to 27 (the header), 38, 52.
+FIX      The editor's pass for the rulings adds them, as lane L5F10's pass did for ruling L5V-Q19; the second look
+         checks them (PUSH_MANIFEST_checked.txt, section 5).
+
+=====================================================================================================================
+L5RC-7   SEVERITY MINOR
+LOCATION lane L5RT1's fix R1-S9 (L5-1.9), a text marked "(proposed)"
+DEFECT   The proposed text reaches beyond its item: "and T1.2's null arm likewise, L5-4.5". L5-4.5 does not say how
+         a dataset of several tickers is resampled, so the clause sets a mechanic of another rule from inside a
+         parenthesis of L5-1.9. It is sound (PR-3.1's joint date-block bootstrap; the tests' per-date sums) and no
+         null arm has run, but a reader of L5-4.5 does not meet it.
+EVIDENCE R1-S9's "new"; frozen line 198.
+FIX      None forced. The second look reads it; if kept, one sentence in L5-4.5 pointing to L5-1.9 is the editor's.
+
+=====================================================================================================================
+L5RC-11  SEVERITY MINOR
+LOCATION lane L5RT2's PUSH_MANIFEST.txt, section E (rows "at assembly")
+DEFECT   Lane L5RT2 did not open lane L5RT1's directory, so three rows of the review record have no source, sha256
+         or bytes; the rows for the check lane's files and for the editor's fix files name no file.
+EVIDENCE manifest_rows.json; this lane's hashes.
+FIX      PUSH_MANIFEST_checked.txt, section 2c, gives the sources, bytes and sha256.
+
+=====================================================================================================================
+L5RC-9   SEVERITY NIT
+LOCATION lane L5RT1's fix R1-F9 (the header, frozen line 26)
+DEFECT   The fix replaces one unverified merge time by another: it prints the squash commit's committer time under
+         the word "merged". Lane F wrote no JSON entry for this reason.
+EVIDENCE `git log -1 --format=%cd 5785903a` (read-only): 2026-12-27T02:11:57Z.
+FIX      The merged fix prints "committed 2026-12-27T02:11:57Z", which is what was read. The editor may restore
+         "merged" with the forge's figure once it is read there.
+
+=====================================================================================================================
+L5RC-10  SEVERITY NIT
+LOCATION lane L5RT2's fix RT2-B8a+B2 against its fix RT2-T9 and manifest section B
+DEFECT   The path rule ("each at its path below `tmp/reeval/`") does not cover TRACEABILITY_v0_4_r1.md, whose source
+         is under tmp/reeval-l5-prereg-r1/ and which the manifest installs at the archive's top level.
+FIX      The merged fix RT2-B8a+B2 says so in a parenthesis.
+
+=====================================================================================================================
+L5RC-8   SEVERITY NIT
+LOCATION lane L5RT2's fix RT2-T3c+B3+B13
+DEFECT   The sentence "Lane L5RC wrote this qualification inside the ruled text on 2026-12-20" names the check lane
+         of v0.3's second revision, whose name this lane shares. True, and confusing in a file whose record will
+         also cite this lane.
+FIX      None in the text (the fix ids L5RC-3a and L5RC-3b it names are that lane's and identify it). The review
+         record should say "the check lane of v0.3 rev2" where it cites that edit.
+
+=====================================================================================================================
+DISPOSITIONS DERIVED FIRST AND UPHELD (the brief's item 2; each derived in OWN_DERIVATIONS_BEFORE_TRIAGE.txt)
+=====================================================================================================================
+S-6   LIMIT, upheld. PR-3.8 ratifies "as many seeds as a two-one-sided-tests power calculation needs"; rulings
+      L5D-Q21 and L5P-Q16 C fix the cap and how it yields. The rule is executable and no verdict's reading is
+      undefined; the inflation of the test's level is a stated limit, with the two-stage form reported beside,
+      deciding nothing. No T2.1 result exists.
+D-7   LIMIT, upheld. INCONCLUSIVE for a model better than K1 beyond the margin is the plan's E2 row as PR-3.8
+      ratifies it; only a new version of the Phase-1 file could read it otherwise, and nothing requires one.
+D-8   CORRECTION with a text marked proposed, upheld. The grids are named from the draft's own (L5-7.4 (c): "from
+      10^-2 to 10^6 in factors of 10"; L5-4.2: "256 features, median gamma": both found in the frozen text). A design
+      parameter before any T2.1 run, not a verdict's rule.
+T-10  SETTLED, upheld. PR-2.1 gives a SESOI of 0 where p_h is 0; PR-3.2's clause and PR-3.3 leave SUPPORTED or NOT
+      MEASURABLE. Nothing is chosen. Dated by R1-T10 and disclosed in the review record.
+B-13  SETTLED, upheld in its three parts. (2) and (3): the question of ruling L5P-Q17 as asked ("a run longer than its
+      probe projected can take the running total past the cap") makes the total count CPU as spent. (1): L5-10.4 (1)
+      designs each probe as one unit and (1b) projects "ten replicates ... to R 1,000", so a projection is the probe's
+      seconds scaled by the count; there is no statistic to choose.
+B-5   SETTLED, upheld. One thread per pool follows from the four-core cap and ruling L5D-Q21's words; it fixes how
+      a run executes, not what a verdict reads. "CPU seconds beside wall seconds" stands beside the ruled L5-10.4 (1)
+      ("each recording seconds only": no result is recorded), not inside it.
+T-8   SETTLED, upheld. The question's header, its proof and the answer's record name the checked file; the two
+      files differ by two phrases and no rule. Disclosed in the header (RT2-T7+T8) and archived both.
+S-5, S-9, B-14  SETTLED, upheld (mechanics marked proposed, or a reading that moves no verdict).
+The nine LIMIT dispositions of lane L5RT1 and the three of lane L5RT2: each states a fact or a forecast beside a
+rule; none leaves a verdict's reading or a run of L5 without a rule. The five RULED-TEXT dispositions of lane L5RT1
+(S-13, S-14, D-5, D-10, V-2) put nothing inside a ruled text (the absolute check).
+S-1 (with F-1, D-2, T-1): CORRECTION, upheld. A description is corrected ("no verdict reads it" was false); the
+rules apply as written, so nothing is left to choose, unlike ruling L5V-Q19's point.
+
+=====================================================================================================================
+THE FIVE RULED TEXTS (the brief's item 2; each checked against the ARCHIVED question, archive_quotes_merged.out)
+=====================================================================================================================
+T-2  L5D-Q21, L5-10.5. AMENDMENT KEPT AND MARKED; upheld; RT2-Q1 not raised. The candidate's "Text:" is "L5-10.5 as
+     printed"; the print's clause "a cut never removes a cell whose floor or margin a verdict reads" was replaced in
+     v0.2 with no ruling. Shown to the Overtoad: the candidate's own wording and the dialog's option, which do not
+     hold that clause and say what the amended sentence says ("A, C, D and P are never cut"; "core blocks are never
+     cut"); three later options he chose state the cut of block G. What the amendment changes in what the rule gives:
+     nothing (the cut order and the blocks never cut are the print's). The mark names the history and those rulings.
+T-3  L5P-Q19 A, L5-10.5. RESTORED, byte for byte: both segments (1,898 and 582 characters) present once in the merged
+     draft, absent from the frozen one. The editor's qualification stands in a sentence beside. The cap's count is
+     unchanged: the fits the values lane made before the push are on neither side of the cap.
+T-4  L5D-Q1, L5-0.6 (2). The added clause is MOVED OUT into a sentence beside; the citation L5-3.3 is KEPT AND MARKED
+     (the print had L5-3.1, a wrong reference; the question as asked names L5-3.3). Against the print, the ruled
+     sentence now differs by that citation alone. No rule changes.
+T-5  L5P-Q16 C, L5-10.5. RESTORED: the segment ends with its period; the clause that followed a colon is a sentence
+     of the file's own, said to be so. No rule changes.
+T-6  L5V-Q3 A, L5-7.2. RESTORED in two places (the inserted gloss removed; the closing period back, which lane T's
+     finding did not name). Both stand beside the ruled text. No rule changes.
+Absolute check on the merged pair (ruled_absolute_merged.out): no ruled text of the three archives is lost; four
+are gained; the one text not found whole (ruling L5V-Q13 B's VALUES_SPEC text) is present with a hard wrap and one
+leading space, as in the frozen file. No fix of either triage lies inside a ruled text except the restorations.
+
+=====================================================================================================================
+THE FIXES (the brief's item 3)
+=====================================================================================================================
+Both orders of the two triages' files apply --strict with no NOT-FOUND, MULTIPLE or OVERLAP and give the same bytes
+(order_runs/): the overlaps are of sense, not of spans, and are findings L5RC-3, L5RC-4 and L5RC-10. The merged
+files: merged_fixes_r1_draft.json (53 entries; three changed by this lane, each with an "l5rc" note: R1-S10, R1-F9,
+RT2-B8a+B2) and merged_fixes_r1_values_spec.json (6 entries, unchanged). Applied in one pass: exit 0 and 0.
+check_values.py: RESULT PASS, the frozen draft's counts (253 map entries, 170 numbers, 22 table rows): no printed
+value changed. Markdown structure: 0 problems. No fix changes a rule without saying so: R1-S4 corrects B and the
+level from PR-3.1 and says it; RT2-B5+B6 and RT2-T3c+B3+B13 say what they settle and that no run exists; the one
+that did not say so, R1-S10, is finding L5RC-1.
+Second look at the six texts marked "(proposed)":
+  R1-S4   the p-value as the share of resampled D at or above 0, the larger over b and 2b: the inversion of the
+          percentile bound PR-3.4 presumes. Sound; no Phase-1 rule.
+  R1-S5   a series of one element per h sessions resampled at a mean block of b / h elements, at least two: PR-3.1's
+          b counts sessions, and b is at least 2h. Sound; mechanics.
+  R1-S6   the tests on the first three seeds' standard deviation about the mean of all n, beside, deciding nothing:
+          the two-stage form that holds its level. Sound.
+  R1-S9   dates drawn once for all tickers of a dataset. Sound; its reach into L5-4.5 is finding L5RC-7.
+  R1-S14  coverage at the bound widened over K = 3 recorded beside the ruled check. Sound; decides nothing.
+  R1-D8   T2.1's readout grids from the draft's own. Sound; sources found.
+None is a rule the Phase-1 file would have to carry.
+
+NOT DONE OR NOT VERIFIED
+- gitleaks, CodeQL, doc links, flake8 and bandit were read from lane L5RT2's outputs, not run again.
+- Lane L5RT1's simulations (S-5, S-6, S-12) and its recounts of values.json (S-2, S-3) were not re-run; their
+  outputs were read. The 235 rows of TRACEABILITY_v0_4_r1.md were not re-derived.
+- The forge's merge time of juniper-ml#3157 (no network).
+- The L5D rulings whose text is "as printed" were checked by the two targeted tests (T-2, T-4) and one diff of
+  L5-0.6 (2) against the print; the word-level comparison of the others is lane T's and was not repeated.

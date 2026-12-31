@@ -1,0 +1,7 @@
+[
+ {
+  "id": "L5R-Q5-B-1",
+  "old": "the linear and the RFF readouts' ridge from 10^-2 to 10^6 in factors of 10 (L5-7.4 (c)'s grid),",
+  "new": "the linear and the RFF readouts' ridge from 10^-2 to 10^6 in factors of 10 (L5-7.4 (c)'s grid; the pinned model's own GCV grid reaches down to 10^-6, so that on T2.1's noise-free series the lower end can hold the model's readouts above their best error, toward E2: a choice at an end of the grid is reported beside E2's presence, as a limit) (the Overtoad's ruling L5R-Q5 of <RULINGS-TIME>, before any T2.1 run),"
+ }
+]

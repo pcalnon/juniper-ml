@@ -1,0 +1,37 @@
+[
+ {
+  "id": "L5F11-PV01",
+  "old": "VALUES_SPEC v0.5 -- what the values lane computed for line L5's pre-registration, as review round 1's fixes leave it",
+  "new": "VALUES_SPEC v1.0 -- what the values lane computed for line L5's pre-registration, as its review round's fixes leave it"
+ },
+ {
+  "id": "L5F11-PV02",
+  "old": "v0.4 printed them in Part 2 and v0.5 carries them unchanged; review round 1 read v0.4. A value",
+  "new": "v0.4 printed them in Part 2 and v0.5 and v1.0 carry them unchanged; review round 1 read v0.4 and the second look v0.5. A value"
+ },
+ {
+  "id": "L5F11-PV03",
+  "old": "making this\nfile, tmp/reeval/s15/VALUES_SPEC_v0_5.txt, the companion of the draft v0.5,\ntmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, which carries the values as v0.4 printed them.",
+  "new": "making\ntmp/reeval/s15/VALUES_SPEC_v0_5.txt (sha256 67ce1b65ca6748310d6df5cf3de78a2969a1cb7ee3123d84ab024424a9637f05), the companion of the draft v0.5,\ntmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, which carries the values as v0.4 printed them. An eleventh, by\nsession 16 (2026-12-31), applied the second look's fixes (tmp/reeval-l5-prereg-r2/check/merged_fixes_r2_values_spec.json, none for this file), ruling L5R-Q6's entry\n(consequential_L5R-Q6_A_values_spec.json there) and the push-state edits\n(merged_push_state_values_spec.json there, its placeholders filled), making this file,\nreports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt, the companion of the pushed v1.0."
+ },
+ {
+  "id": "L5F11-PV04",
+  "old": "- The draft: line L5's pre-registration v0.5 (tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, made with this file\n  by session 16, v0.4's",
+  "new": "- The draft: line L5's pre-registration, pushed as v1.0 (reports/2026-12-03_lmu-skill-reevaluation/l5/preregistration.md, made with this file\n  by session 16, v0.5's tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, by session 16, being sha256 2c3967668dec557a048324149218e7e649ff2c2c0477adf0c83a3f1e28812b1c, v0.4's"
+ },
+ {
+  "id": "L5F11-PV05",
+  "old": "(planned name: L5-0.3 (a), L5-2.1; this file is installed beside it",
+  "new": "(L5-0.3 (a), L5-2.1; this file is installed beside it"
+ },
+ {
+  "id": "L5F11-PV06",
+  "old": "this draft's version and sha256,",
+  "new": "the pre-registration's version and sha256,"
+ },
+ {
+  "id": "L5F11-PV07",
+  "old": "with values.json's sha256, and v0.5 carries them (L5-2.1, L5-0.7 (3)).",
+  "new": "with values.json's sha256, and v0.5 and v1.0 carry them (L5-2.1, L5-0.7 (3))."
+ }
+]

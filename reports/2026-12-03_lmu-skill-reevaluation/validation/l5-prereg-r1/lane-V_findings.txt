@@ -1,0 +1,215 @@
+LANE V ("the values as printed"), review round 1 on line L5's pre-registration draft v0.4
+Written 2026-12-29 (UTC). Reviewed: tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md (sha256 15d988e5bece9ef5...) and
+tmp/reeval-l5-prereg-r1/VALUES_SPEC_v0_4_frozen.txt (sha256 c304b885c30809d9...), against
+tmp/reeval/l5/values_run2/out/values.json (sha256 26a49db335676e72...). "Line n" below is a line of the frozen draft
+unless VALUES_SPEC is named.
+
+FROZEN FILES: `sha256sum -c frozen.sha256` gave OK for both files at the start (LOG.md step 0), before the findings were
+written (step 15) and after the last file of this lane was written (step 17). No frozen sha256 moved.
+
+COUNTS: 5 findings. BLOCKER 0, MAJOR 0, MINOR 1, NIT 4. Classes: TEXT 4, RULED-TEXT 1, VALUE 0, POST-HOC 0,
+QUESTION 0. No printed number differs from values.json; no fix changes a printed value or a rule.
+
+WHAT WAS RE-DERIVED AND MATCHED (scripts in scripts/, outputs in out/; all read files on record, none ran the values
+code, a model, the harness or a benchmark, and none read the archive)
+
+Item (1), every printed value against values.json (scripts/s10_extract_compare.py, written from the draft's and
+VALUES_SPEC's text before tmp/reeval/l5/v0_4_edit/ was opened; out/s10_summary.json):
+  - 286 printed tokens compared with values.json's own literals, 286 equal, 0 differ: SESOI_U2,h (8); the range
+    endpoints of SESOI_U1,h, m_h, p_h in span, SESOI_U5,h, NF_h, q and m_U3 (16 each, 112); the PES table (108: class,
+    effects, groups, PES and the 12 as-mapped values); the idiosyncratic share and line L1's figure beside it (4 with
+    the count); tier 3's 48 list cells and T3.3's statement (50); three sha256.
+  - The units each range runs over: SESOI_U1,h and p_h over 612 cells at h 1 and 132 at each h above 1; m_h over 22
+    datasets at h 1 and 10 above; SESOI_U5,h over the same cells; NF_h over 124 (dataset, ticker) units; q and m_U3
+    over 22 datasets.
+  - Path A's: every printed family equals the result values.json's duplicates record for path A
+    (scripts/s12_relations.py, relations R14). The check can fail: path B's result would change a printed endpoint in
+    every family except p_h, the lists and the levels (scripts/s13_alternate_scopes.py, out/s13_summary.json). All 16
+    printed NF_h endpoints are units whose two fits agree, so each is floor_m2's (settlement of NPR7-1); no printed q
+    or m_U3 endpoint lies on the one dataset whose NF_h was taken at the higher maximum (out/s26_record_facts.txt).
+  - No number from a partial file or from the first run: the 11 files under values_run2/out/partial/ equal
+    values.json's sections (11 of 11), so none could differ; tmp/reeval/l5/values_run/out/ was never opened.
+  - 45 prose claims of Part 2 checked on values.json, garch_outputs.json and har_outputs.json
+    (scripts/s11_prose_claims.py): 44 hold as written, among them: p_h is 0 in the two named cells and nowhere else;
+    the nine pooled tickers fitted on their own rows are the nine named; 176 q units, 26 reading weakly identified
+    fits; 992 intervals, 52 withheld; q above 1 in the one named unit; q below 0 in the 12 named units, with every
+    sub-claim of that sentence (ten at h 1 and two at h 2, GARCH(1,1) the stronger baseline in each, HAR above the
+    noise floor in every unit, the mean QLIKE between the row-weighted interval ends, no weak fit among them);
+    L5-6.5's counts; the two weakly identified printed endpoints are the two named. The 45th is a check of my own on
+    values.json's record, finding V-2.
+
+Item (2), relations between printed numbers (scripts/s12_relations.py, out/s12_summary.json): 37 of 37 relations hold
+over 17,926 items. SESOI_U2,h from its formula (8, bit-exact); SESOI_U1,h = (c p_h / m_h)^2 in every cell (1,536,
+bit-exact) and at p_h = 1/2 (92); SESOI_U5,h = min(SESOI_U1,h, SESOI_U2,h) (1,612); each PES the median of the mapped
+values determinability.json lists for its class (24) and each as-mapped value likewise (12); each multiplied value
+the as-mapped one times the printed share (28); m_U3 = 0.02 q (176); q recomputed from the mean losses and the
+row-weighted noise floor in garch_outputs.json and har_outputs.json (176, within 1e-9); NF_1 in closed form at the
+recorded nu (124) and NF_h at h above 1 by the table read in 1/nu (868), within 1e-12; counts by block that must sum
+(612 + 924 cells; 363 + 125 + 60 + 1 + 1 = 550 non-blocking differences; 13,448 comparisons, 0 blocking that
+disagree); T1.2's value levels (1,536 cells). One relation failed on its first run through an error in MY check, not
+in the record (LOG.md step 8); corrected, it holds in 24 of 24 cells.
+
+Item (3), rounding and units: the draft says neither it nor VALUES_SPEC rounds a value (line 99), and the 286 tokens
+are values.json's float64 literals, character for character; VALUE_MAP's rounding rule is "none" (counts apart). The
+numbers ruling L5D-Q12 B fixes (the margin in NRMSE, the accuracy point, float64 training) equal values.json's
+meta.fixed_numbers. The row label "m_U3 = 0.02 q" is exact (176 of 176).
+
+Item (4), the record of both runs (lines 52 and 333, VALUES_SPEC G6 lines 206-211; scripts/s27_run_record.py,
+out/s27_run_record.txt): 15 of 15 statements match
+COMMAND.txt, ARGS.txt, STATUS.txt and driver.log of tmp/reeval/l5/values_run2/ and the first run's STATUS.txt and
+driver.log (beside, never inside, its out/): the run of record's start, end and exit code; its command equal to its
+arguments' file, on tmp/reeval/l5/values_code_rev6b/ with the real-input flag; 13,448 comparisons, 0 blocking
+disagreements, 550 non-blocking differences; values.json's sha256 and values.sha256; the code's SHA256SUMS sha256
+8bd67b39... (`sha256sum -c`: 1,526 OK, 0 failed; values.json's meta names the driver and seven siblings at the same
+sha256); the first run's start, end, exit code 3 and 24 blocking disagreements (FINDINGS.md: 14 + 6 + 3 + 1 keys,
+causes C1 to C3). Pins: values.json's meta records the draft v0.3 rev8 (f7a2b491...), VALUES_SPEC rev8 (bc645e29...)
+and the Phase-1 file v1.5; 13 of its 14 path inputs have the recorded sha256 now. The 14th is the answers file of
+the values rulings: the run pinned 11da3044..., which is that file at juniper-ml#3139 (revision c496113b2, the
+archive of L5V-Q17, merged before the run started; `git show`, out/s22_answers_at_3139.txt), and the file now is
+e88054f8... (juniper-ml#3188), the pinned bytes followed by the records of L5V-Q18 and L5V-Q19 (a byte prefix:
+LOG.md step 11). This is what the draft says happened (both rulings came after the pin and changed no code), so it is
+no finding; a reader who re-verifies meta's inputs needs the revision, which this paragraph gives.
+
+Item (5), from the code's text (never run): tmp/reeval/l5/values_code_rev6b/code/l5v_driver.py, l5v_path_a.py,
+l5v_fit_garch.py and TOLERANCES.json.
+  - L5V-Q15 A: both paths' q read NF_h's printed value (_q_nf_as_decided), each path's own NF_h recorded beside q.
+  - L5V-Q16 A: q's duplicate is judged by its parts; the tolerance entries for q's own and m_U3's difference are
+    non-blocking (TOLERANCES.json revision 5, dated after the ruling's time).
+  - L5V-Q17 A: _compare_q writes the q and m_U3 of the path that fits by floor_m2, forecasts in closed form and fits
+    HAR by statsmodels.
+  - L5V-Q18 A: the driver writes path A's result for V1, V3 to V7, V9, V12 and V13, and each later stage reads the
+    printed value (V4 reads the printed p_h and m_h; V6 the printed SESOI_U1,h; V8's multiplied value the printed
+    share; V13 the printed values). Path B's SESOI_U5,h reads exact rational inputs and enters duplicates only.
+  - Rulings after the pin: L5V-Q18 A and L5V-Q19 A. Neither needed a code change: the code at the pin already wrote
+    what Q18 A rules, and Q19 A changes no formula, tolerance or printed value. Lines 52 and 333 say the same.
+
+Item (6), every cell printed or its absence stated (scripts/s25_markers_rev8_vs_v0_4.py): v0.3 rev8 marked 88 table
+cells "[values lane]" in 17 rows; all 88 hold a number in v0.4. Neither frozen file holds a "[values lane]" marker;
+"placeholder" occurs once in the draft, in L5-0.7's history of v0.3 (line 52). By VALUES_SPEC's list: V0 printed
+(L5-12.3 (k), line 358, equal to values.json's count_l5_12_3k); V1 printed (8); V2, V3, V4, V6 printed as ranges,
+each unit in values.json; V7 printed; V8 and V9 printed (24 cells, 12 as-mapped values); V10 and V11 printed as
+ranges, each unit and interval in values.json; V12 printed (48 lists and T3.3's statement). V5 (SESOI_U1,h at
+p_h = 1/2) and V13 (T1.2's value levels) have no row in Part 2: they are in values.json, which the draft binds by
+sha256, as line 397 states (lane L5V4C's settlement of NPV4-5: L5-0.3 (a)).
+
+The editor's checker, run only after the above (LOG.md step 9 and after): byte copies of VALUE_MAP.json (sha256
+6e3fb92186b459d8...) and check_values.py (250cd0929e188c83...) in editor_copy/. On the frozen draft: RESULT PASS,
+exit 0, 253 map entries, 170 floats, 22 rows, 0 markers (out/s20_check_values_on_frozen.out). Reconciled entry by
+entry (scripts/s21_reconcile.py, out/s21_summary.json): 253 of 253 map entries equal mine in printed text and in
+key; 0 unreconciled; 72 items are only mine (the PES table's class, effects and groups, which check_values.py checks
+without mapping them); 8 differences, all in the count of units a range runs over and none in a value (finding V-4).
+
+OBSERVATION outside this lane's lens, no finding of mine: of the 940 NF_h intervals values.json gives, the point lies
+outside its interval in 27 (out/s12_relations.txt, the note under R10b). The draft says no verdict reads an interval
+(L5-2.4 (a)); the row at line 138 points the reader to them. For the lane that reviews the statistics.
+
+FINDINGS
+
+ID: V-1
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-2.4, the paragraph below its table, line 142 ("Two of the printed endpoints are such units, so each is
+  reported weakly identified, both estimates beside it in `values.json` (L5-1.11)").
+DEFECT: values.json does not hold both estimates of a weakly identified fit of q. Its q entry for each of the two
+  named units holds `resolution`, `fits_weakly_identified` and the keys of the fits taken at the higher maximum, and
+  no parameter estimate; its duplicates hold, for the unit, one differing element of the two estimates and, for the
+  weak fit, its two maxima. Both paths' estimates of every such fit are in garch_outputs.json beside values.json
+  (`q`[dataset][h].path_a and .path_b, `garch_params`), whose sha256 values.json's meta.outputs records. L5-1.11's
+  ruled sentence ("reported weakly identified, both estimates beside it") names no file and is met by that sibling
+  file; line 142's own words name the wrong one.
+EVIDENCE: scripts/s14_weak_record.py (out/s14_weak_record.txt: "q entries holding a parameter estimate or a 'both'
+  record: 0 of 176"); scripts/s23b_find_estimates.py (out/s23b_find_estimates.txt: the only key paths of values.json
+  that hold an estimate are under nf_h's `both`; garch_outputs.json holds /q/<ds>/<h>/path_a|path_b/garch_params);
+  scripts/s26_record_facts.py (out/s26_record_facts.txt: both paths' parameters present and different at 27 of the
+  27 weak fits; each weak fit's record in duplicates holds its two maxima).
+FIX: fixes_draft.json V-1: the sentence points to garch_outputs.json and says what values.json holds. The sentence is
+  lane L5V4C's settlement of NPV4-4, not a ruled text. No value changes.
+
+ID: V-2
+SEVERITY: NIT
+CLASS: RULED-TEXT
+LOCATION: L5-2.2 (a), line 103 ("averaged over 200 draws of the structure at that configuration and dataset reserved
+  for p_h", ruling L5P-Q1); VALUES_SPEC V3, lines 264 and 268 (the same words; "ruled: L5P-Q1 A") and line 303.
+DEFECT: values.json records n_draws 1, not 200, in the 96 p_h units of block E (the O3 arm), and 200 in the other
+  1,440. The O3 arm's signal is the standardized window-end return (L5-4.4 (d)): the code draws no direction for it
+  (l5v_driver.py _make_signal: the O3 branch builds the signal from r_t and records no draw key), so 200 draws would
+  be one signal 200 times and the average is that signal's p_h. No value moves, and none of the 96 is a printed
+  endpoint; but the record differs from the ruled sentence's count, and neither file says so. VALUES_SPEC line 303
+  says "one signal per dataset: 12 distinct p_h" (which holds: 12 of 12) without the draws.
+EVIDENCE: scripts/s11b_draws.py (out/s11b_draws.txt: n_draws distribution {200: 1440, 1: 96}, all 96 in block E);
+  scripts/s24_block_e_distinct.py (out/s24_block_e_distinct.txt).
+FIX: none in the draft (ruled text is not reworded). fixes_values_spec.json V-2 adds the record's count to
+  VALUES_SPEC line 303, a line of its cell list that carries no ruling: class TEXT, no value and no rule changed.
+
+ID: V-3
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-2.4's table, line 138 (row "NF_h, range over tickers (each with its interval in `values.json`)"), and
+  lines 139 and 140 (q and m_U3, "range over datasets"); line 99 ("a range is the least and the greatest value over
+  the units its row names").
+DEFECT: the row does not say whose tickers. The printed endpoints are over all 124 (dataset, ticker) units of
+  values.json's nf_h: the 84 of the 20 study datasets and the pooled design's 40 at its two look-backs. The scope
+  decides the print: over the 84 alone, the greatest NF_h would differ at every one of the eight h, because the
+  greatest at every h is a pooled ticker fitted on its own rows (one of L5-2.4 (a)'s nine). The print is what
+  values.json holds under nf_h and what VALUE_MAP maps, so no value is wrong; a reader who takes "tickers" as
+  L5-2.4 (a)'s "84 (dataset, ticker) pairs" cannot reproduce the row. q's and m_U3's rows run over 22 datasets, the
+  two pooled ones included; there the scope moves no endpoint.
+EVIDENCE: scripts/s13_alternate_scopes.py (out/s13_summary.json: "NF_h without the pooled design" differs at all 8 h;
+  "q without the pooled design" at none); out/s10_endpoint_units.json (the unit of each printed endpoint);
+  out/s26_record_facts.txt (124 = 84 + 40; 22 datasets).
+FIX: fixes_draft.json V-3: one sentence in line 142 stating the units; the row labels are left as they are, so
+  VALUE_MAP's locators still match.
+
+ID: V-4
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-2.2's table, line 114 (row "SESOI_U5,h, range over cells"); line 99 ("`VALUE_MAP.json` names the key
+  each comes from, `check_values.py` there proving each equal to it"); tmp/reeval/l5/v0_4_edit/VALUE_MAP.json, the
+  16 entries of that row.
+DEFECT: the map takes this row's range over a different set of units from the one the row names: the cells and V5's
+  values at p_h = 1/2 for E4 (632 units at h 1, 140 at each h above 1), where the row says cells (612 and 132, the
+  units of the SESOI_U1,h row above it). VALUES_SPEC V6 gives SESOI_U5,h both kinds of unit. The 16 endpoints are
+  the same over either set, so the print is right under both readings; the map proves a statement the row does not
+  make.
+EVIDENCE: scripts/s21_reconcile.py (out/s21_reconcile.txt, out/s21_summary.json: range_unit_counts_differing 8, all
+  in SESOI_U5); scripts/s13_alternate_scopes.py ("SESOI_U5 with the E4 values": no horizon differs).
+FIX: none in a frozen file. For the editor: either VALUE_MAP's SESOI_U5 entries take the cells only, or nothing; the
+  row's label is right as printed.
+
+ID: V-5
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-2.4, the paragraph below its table, line 142 ("Recorded beside these rows in `values.json`: ..."); the
+  rule it reports under: L5-1.11 (line 88, "both take the estimate with the higher maximum, both maxima recorded")
+  and L5-2.4 (b) (line 134, "the value at the higher maximum where L5-1.11 resolved the fit").
+DEFECT: the paragraph lists what values.json flags beside the rows (weakly identified fits of q, withheld intervals)
+  and omits the one NF_h point that L5-1.11 resolved: of the 124, one is taken at the higher of its two fits'
+  maxima, the independent maximization's, not floor_m2's (XOM in sector5 2019-2026 at look-back 64; `resolution`
+  higher_maximum, `both` holding both estimates and both maxima). q reads it on that dataset at all eight h. It is
+  no printed endpoint, of NF_h, q or m_U3, so line 99's "each is path A's" holds for every printed number; the
+  record of what the run resolved is incomplete without it: it is the only NF_h point that is not floor_m2's.
+EVIDENCE: scripts/s26_record_facts.py (out/s26_record_facts.txt: resolution counts paths_agree 123, higher_maximum
+  1; higher: b; 8 q units with nf_read.at_higher above 0, all on that dataset; printed endpoints on that dataset: 1,
+  a p_h endpoint); scripts/s14_weak_record.py; the code's text, l5v_driver.py _compare_nf.
+FIX: fixes_draft.json V-5: one sentence in line 142. No value and no rule changes.
+
+FIXES AS APPLIED TO THE FROZEN FILES (the applier, --strict): fixes_draft.json: APPLIED=3, NOT-FOUND=0, MULTIPLE=0,
+OVERLAP=0, exit 0 (out/s31_apply_draft.out, out/s31_apply_draft.exit; candidate out/s31_draft_with_fixes.md, which
+differs from the frozen draft in line 142 only). fixes_values_spec.json: APPLIED=1, exit 0 (out/s32_apply_values_spec.out,
+.exit; candidate out/s32_values_spec_with_fixes.txt, line 303 only). The editor's check_values.py on the candidate
+draft: RESULT PASS, exit 0 (out/s33_check_values_on_draft_with_fixes.out). A first placement of V-5's sentence inside
+line 142's count sentence made check_values.py fail four count entries, because VALUE_MAP locates them by that whole
+sentence; the fix as delivered leaves that sentence untouched (LOG.md step 14). The new sentences pass the spelling
+sweep (0 hits).
+
+FILES OF THIS LANE THAT HOLD VALUES of the study's results: out/s01_structure.txt, out/s02_examples.txt,
+out/s10_extract_compare.txt, out/s10_endpoint_units.json (unit names of the endpoints), out/s11_prose_claims.txt,
+out/s11b_draws.txt, out/s12_relations.txt, out/s12_stdout.txt, out/s12b_pes_counts.txt, out/s13_alternate_scopes.txt,
+out/s14_weak_record.txt (fit keys), out/s31_draft_with_fixes.md (the draft's own printed values), and this file
+(counts and unit names). editor_copy/VALUE_MAP.json holds the printed values as the map does. The other outputs hold
+counts, booleans, key names and sha256 only.
+
+NOT DONE OR NOT VERIFIED: the values code was not run (by rule), so item (5) rests on its text and on what the run
+recorded; path B's results were read only as values.json's duplicates record them; the first run's out/ was never
+opened, so "no number from the first run" rests on the equality of every print with the run of record's values.json;
+the other lanes' directories were not opened.

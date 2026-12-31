@@ -1,0 +1,109 @@
+PROPOSED TEXTS -- lane D, review round 1 on line L5's pre-registration draft v0.4 (2026-12-29 UTC)
+
+Census: scripts/2026-12-29_laneD_proposed_census.py on the frozen draft, output proposed_census.out: the word occurs 44
+times; 36 are "(proposed)" marks on a design parameter (below, numbered as in proposed_census.out); 1 more ([13],
+L5-1.11's "for the rest this is proposed") is since RULED (L5V-Q18 A) and is not mine to judge; 7 are other uses of the
+word ([1] a file name, [2] and [44] narrative, [3] the definition, [4] "no other departure is proposed", [14] the
+ruled sentence, [42] "proposed issue texts").
+Verdicts: SOUND (as written, from its anchor) or DEFECT (with the finding). "Limit" notes a weakness that changes no rule.
+Result: 36 marks; 32 SOUND (7 of them with a stated limit); 4 with a DEFECT ([21], [23], [34], [35]).
+One design choice of the same kind carries NO mark and was never ruled: L5-9.3 (a)'s gloss of "a target above the
+floor" (finding D-3). It belongs on this list and is the most consequential entry.
+
+ n   rule (line)        the proposed text, short                                   verdict
+[5]  L5-0.7 (2a) (52)   the floor_m2 timing probe on synthetic GARCH(1,1)-t        SOUND; spent (the probe has run, read no
+                        returns of a study ticker's length                         value, set no threshold).
+[6]  L5-1.7 (81)        R = 1,000 calibration resamples                            SOUND. Limit: the three-standard-error band
+                                                                                   passes a route oversized by about a third
+                                                                                   more often than not; the rate is recorded,
+                                                                                   so read the rate (lane S's to size).
+[7]  L5-1.8 (82)        T1.3's calibration resamples its centered per-series       SOUND: the series are independent draws, so
+                        differences over series                                    resampling over series is the right unit.
+[8]  L5-1.9 (83)        200 negative-control repetitions per (configuration,       SOUND as anchored. Limit: finding D-11 (the
+                        dataset, h)                                                pass threshold sits far above the expected
+                                                                                   rate; read the rate).
+[9]  L5-1.10 (b) (86)   every draw from default_rng(SeedSequence(entropy, key))    SOUND.
+[10] L5-1.10 (b) (86)   the key's seven integer fields and their numbering         SOUND. Limit: the arm field differs between
+                                                                                   the as-run and ruled DATA arms, so their
+                                                                                   directions are unpaired (no verdict
+                                                                                   compares the two floors directly); for a
+                                                                                   predictor that draws nothing the second
+                                                                                   entropy repeats the first run (D-1).
+[11] L5-1.10 (b) (86)   level index 21 reserved for p_h in every cell              SOUND (fixed before any value level).
+[12] L5-1.11 (88)       deterministic statistics agree exactly or within 1e-8      SOUND.
+                        relative
+[15] L5-1.14 (91)       inner split: the last 20% of a fold's training dates,      SOUND. Limit: in fold 0 of a one-ticker
+                        embargoed by max(look-back, h)                             dataset at look-back 64 the validation
+                                                                                   part is a few dozen dates of returns, so
+                                                                                   the chosen penalty or tree count is mostly
+                                                                                   noise; it is part of the fitted pipeline
+                                                                                   and its T1.2 floor carries it.
+[16] L5-1.15 (92)       the joint date-block bootstrap of C1's and C2's            SOUND (reported beside, decides nothing).
+                        statistics beside a claim replicated on exactly those
+[17] L5-3.1 (169)       64 training and 64 test sequences per (d, theta omega)     SOUND.
+[18] L5-3.4 (172)       T1.1's negative control: a readout fitted to an            SOUND.
+                        independent target scores at least the target's variance
+[19] L5-4.3 (188)       base levels 0.03, 0.1 and 0.15 between the documented ones SOUND.
+[20] L5-4.3 (188)       extension levels 0.3 and 0.5, then censored                SOUND (the rule is fixed; which cells extend
+                                                                                   depends on a result, as the text says).
+[21] L5-4.4 (c) (192)   He2(u) = u^2 - 1 as the non-linear structure, "no linear   DEFECT, finding D-4: true under Gaussianity
+                        projection under Gaussianity"                              only; the linearly visible part on real
+                                                                                   columns is neither measured nor reported.
+                                                                                   Fix D-F4 reports it.
+[22] L5-5.1 (224)       T1.3's grid: persistence 0.95 and 0.99, nu 5 and 10,       SOUND.
+                        alpha 0.08
+[23] L5-6.1 (c) (241)   T2.1's search grid: windows, thetas, "each readout's own   DEFECT, finding D-8: the third factor is not
+                        ridge or width grid"                                       named, so the configuration is not fixed
+                                                                                   (L5-1.14, L5-1.10 (c)).
+[24] L5-6.1 (e) (243)   the internal pilot: the spread of the paired differences   SOUND in direction. Limits: the formula's
+                        over seeds 0 to 2 sets the seed count                      factor 2 is the two-sample one, so for a
+                                                                                   paired spread it asks about twice the
+                                                                                   seeds (conservative); a spread from three
+                                                                                   seeds is very noisy; computing it computes
+                                                                                   each seed's D, so "never their mean" is a
+                                                                                   promise of procedure (lane S's to size).
+[25] L5-6.3 (245)       "its seeds' spread" read as the mean exceeding the margin  SOUND. The rule's other half has the gap of
+                        plus the standard deviation of D across seeds              finding D-7 (not a proposed text).
+[26] L5-6.6 (251)       T2.2's validation split: the last 10,000 training images   SOUND (not checked against the paper).
+[27] L5-7.1 (259)       T3.1 (iv): ridge on the own lagged returns 1 to 21,        SOUND.
+                        penalty tuned inside the training folds
+[28] L5-7.1 (259)       fit units: (ii) to (iv) one coefficient set on a pool,     SOUND: the plan's row qualifies (i) alone
+                        (i) per ticker                                             ("and per ticker on pools"); E7's Q reads
+                                                                                   one coefficient per fold.
+[29] L5-7.1 (259)       each T3.1 predictor's T1.2 floor also on the eight         SOUND; needed by E6's and E7's shares. The
+                        confirmation datasets                                      floors of (i), (ii), (iii) are one or two
+                                                                                   runs per level (D-1).
+[30] L5-7.4 (a) (262)   arms (i) and (ii) read the returns_min configuration       SOUND (one thing changed against one LMU
+                                                                                   configuration).
+[31] L5-7.4 (b) (262)   arms (iii) and (iv)'s columns in the study's encodings     SOUND: every column is built from days up to
+                                                                                   t - 1; the weekday is a calendar fact.
+[32] L5-7.4 (c) (262)   the fits: ridge 10^-2 to 10^6 on the inner split;          SOUND. Limit: as [15].
+                        LightGBM at defaults with early stopping, at most 1,000
+[33] L5-7.4 (262)       arm (iv) only on the 2015-2022 sources                     SOUND. Limit: its replication can rest only
+                                                                                   on C1 and C2, which share their dates
+                                                                                   (L5-1.15's joint bootstrap applies).
+[34] L5-7.7 (265)       T3.1 (i) draws no sign: its signal is its column, with     DEFECT, finding D-1. The reason given is
+                        the forecast's sign                                        sound (a direction of the other sign is
+                                                                                   outside a coefficient-free forecast's
+                                                                                   span); the consequence is unstated: with
+                                                                                   no draw and one realized path, a level's
+                                                                                   200 repetitions are one run.
+[35] L5-7.7 (265)       T3.3's two statistics draw no sign: minus the column,      DEFECT, finding D-1, as [34]. The sign
+                        the same for every ticker                                  itself is the published one and the one
+                                                                                   the one-sided test asks: sound.
+[36] L5-7.9 (a) (268)   the pooled design's concatenation order and ticker codes   SOUND (it decides boundary rows at look-back
+                                                                                   64 only, and is fixed before any run).
+[37] L5-9.5 (a) (299)   Cochran's Q's reference distribution by PR-3.1's           SOUND.
+                        block-length rule and B
+[38] L5-9.7 (304)       the mark "one effect short"                                SOUND (a label).
+[39] L5-10.4 (1) (322)  the last three timing probes' designs                      SOUND: synthetic or null-arm data, seconds
+                                                                                   only.
+[40] L5-10.4 (1b) (323) the further timing probes' designs                         SOUND, as [39].
+[41] L5-11.1 (333)      per-date losses and predictions kept under tmp/, their     SOUND (lane B reads the push).
+                        sha256 committed
+[43] L5-12.3 (k) (358)  the class-reading count before any PES value               SOUND; moot (the count is 0).
+
+Asked for by name in my brief, and where each stands:
+- T3.4's encodings: [31], SOUND.            - T3.1 (i)'s fixed sign: [34], DEFECT D-1 (consequence, not the sign).
+- T3.3's injected direction's sign: [35], DEFECT D-1 (the same).   - The ridge grid and inner split: [32], [15], SOUND with a limit.
+- T3.1 (ii) to (iv)'s fit units: [28], SOUND.

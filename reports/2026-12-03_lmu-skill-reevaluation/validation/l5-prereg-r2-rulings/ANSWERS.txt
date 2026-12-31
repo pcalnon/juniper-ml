@@ -1,0 +1,53 @@
+L5R-Q6 (the second look on draft v0.5; dialog 2 of the L5R series), session 16, Amp thread T-01a2c8e5-5738-738a-8227-72cd6a628ce3.
+Question as checked: tmp/reeval-l5-prereg-r2/check/QUESTIONS_L5R2_checked.txt (sha256 b3180fbb6375db2802e122eb3215737045d20a4aca19504e5661c649a86215f0); form as checked: tmp/reeval-l5-prereg-r2/check/DIALOG_FORMS_L5R2_checked.txt (sha256 e6d5a163d7c03487d635cc9f18fc72820fa32cba3bdcae74fd79de3b6ff658ad), three options in candidate order A, B, C (option 1 = candidate A, recommended).
+Asked as a thread message on 2026-12-30 (not the dialog tool), in the orchestrator's wording of the form, and again in short form in a second message the same day.
+Answer, verbatim (thread message sent 2026-12-31T10:49:28Z): "option 1: correct with Holm"
+Ruling: L5R-Q6 A (Correct with Holm), the recommended candidate.
+Post hoc status, as the question stated it: post hoc under every option (the reference values were printed, no model of line L5 had run); candidate A can only make E3's "present" harder to reach.
+The same message told the Overtoad of two settlements from the documents, L5R-Q4 and L5R-Q5, and that he could overrule either; his answer does not mention them.
+Recording time (orchestrator, date -u): 2026-12-31T10:49:48Z
+Record of the ruled text: tmp/reeval-l5-prereg-r2/check/candidate_fixes_L5R-Q6_A_{draft,values_spec}.json; the time marker in it takes the recording time above.
+
+=====================================================================================================================
+THE QUESTION AS SHOWN, verbatim: the parts of the orchestrator's two thread messages of 2026-12-30 that put it. The wording is the
+orchestrator's, made from the checked form, not that form unchanged. The options and their order are the checked form's.
+=====================================================================================================================
+FIRST MESSAGE (after 2026-12-30T22:36:16Z)
+
+## L5R-Q6: should E3's verdict correct for how many tests it runs?
+
+E3 is the cause that says the way inputs are represented or aligned hides the signal. It reads "present" as soon as one change of inputs or alignment clearly moves the result, on any dataset or setting. On volatility that is at least 66 tests per forecast horizon, each with its own 5% error rate.
+
+With that many tests, some will look positive by chance. In simulated data with no real change, at least one test came out positive this often:
+
+| Required change, compared with the noise | Simulations with a false positive |
+|---|---|
+| Small | about 7 to 10 in 10 |
+| Larger | about 2 to 5 in 10 |
+
+How the real data compare is unknown, because no model has been run.
+
+Your ruling L5R-Q1 A removed a condition that kept some of these tests out, and **that question did not tell you about this effect**. The plan asks this document to set a correction and names Holm's method, but doesn't say whether it covers this verdict.
+
+1. **Correct with Holm (recommended).** A change counts only if it survives Holm's correction over all tests of the same target kind at that horizon. The uncorrected verdict is printed beside it. A real but modest effect on one dataset may then read INCONCLUSIVE.
+2. **Uncorrected, show both.** One clear change is still enough. The Holm verdict is printed beside it and decides nothing.
+3. **Uncorrected, state the limit.** One clear change is still enough. The document says how often chance alone would give that result.
+
+I recommend option 1 because you already chose Holm for E1 (L5P-Q8), where any one of many tests can also trigger the verdict. Every option is post hoc: the reference values are already printed, but no model has run. Option 1 can only make "present" harder to reach; options 2 and 3 change no verdict. None needs extra model fits.
+
+## Settled from the documents
+
+You can overrule either of these:
+- **L5R-Q4:** a change that flips an A.6 outcome supports E3 even when its size is within the margin. The plan's row says "or", and the Phase-1 file ratifies it. This interprets the text you ruled on in L5R-Q1.
+- **L5R-Q5:** T2.1's ridge grid starts at 10^-6, not 10^-2. That is where the pinned model's own grid starts, and the old limit could have favored finding E2 present.
+
+---------------------------------------------------------------------------------------------------------------------
+SECOND MESSAGE (after 2026-12-30T22:52:31Z)
+
+**The question:** E3 reads "present" as soon as one of at least 66 tests per horizon (on volatility) is clearly positive, so chance alone can trigger it. Should the verdict correct for that?
+
+1. **Correct with Holm (recommended):** a change must survive the correction to count. This can only make "present" harder to reach.
+2. **Uncorrected, show both:** the Holm verdict is printed beside it and decides nothing.
+3. **Uncorrected, state the limit:** the document says how often chance alone would give that result.
+
+**Which option do you rule for L5R-Q6?**

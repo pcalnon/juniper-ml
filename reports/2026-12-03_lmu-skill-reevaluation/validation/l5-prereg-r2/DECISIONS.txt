@@ -1,0 +1,52 @@
+Line L5 pre-registration, the second look on draft v0.5 -- orchestrator decisions for v1.0 (2026-12-30, UTC; the ruling 2026-12-31T10:49:48Z)
+
+Lanes: L5R2S (the rules) 13 findings; L5R2F (fidelity) 7: 20 in all, 0 BLOCKER, 5 MAJOR, 13 MINOR, 2 NIT. Both verdicts:
+yes-with-fixes. Lane L5R2C checked them and added 10 of its own: 0 BLOCKER, 2 MAJOR, 7 MINOR, 1 NIT. Written up by lane L5REC2 from
+the briefs of session 16, lane-L5R2C_DISPOSITIONS_R2.txt and lane-L5R2C_findings.txt. No value of the study's results is in this
+file. The record: ../l5_prereg_round2_record.md. Entry names are those of merged_fixes_r2_draft.json and merged_push_state_draft.json.
+
+D1. Every finding of both lanes is accepted; none is rejected and no severity is changed. The dispositions as lane L5R2C left them
+    are the decisions: CORRECTION 7, SETTLED 8, LIMIT 4, QUESTION 1. Its ten findings are accepted, and its merged files are applied.
+
+D2. L5R2S-2 with L5R2C-1: how E3's presence controls the number of its tests is a choice no document settles. It went to the Overtoad as
+    question L5R-Q6, before the push, with three candidates.
+    Ruled candidate A, the recommended one: one Holm family over the units of the supported branch, the unadjusted verdict beside.
+    Post hoc: made after v0.4 printed the values and before any run of line L5.
+
+D3. L5R2S-1 with L5R2C-2 (drafted as L5R-Q4): settled from the documents, not asked. The plan's E3 row says "or", PR-3.8 ratifies it as
+    written, and L5-0.4 keeps this file from changing a Phase-1 rule. The settlement reads the text of ruling L5R-Q1, which stays as
+    ruled; the record tells the Overtoad.
+
+D4. L5R2S-3 with L5R2C-3 (drafted as L5R-Q5): settled from the documents, not asked. A proposed parameter, corrected from the pinned
+    model's own grid and the plan's E2 row.
+
+D5. NPV5-1 (L5R2S-13 and L5R2F-3): K1's float64 training is no departure from the plan. Both lanes judged so, each on its own. One
+    sentence, not two (L5R2C-10). The entry in L5-0.6 (4) stays.
+
+D6. L5R2S-4, L5R2S-6, L5R2S-9: a stated limit is enough. The first two could change only by a new version of the Phase-1 file. The
+    printed ranges are those that hold both simulations (L5R2C-5).
+
+D7. L5R2S-5, L5R2S-7, L5R2S-8, L5R2S-10: settled from the rules they cite, each before any run of line L5.
+
+D8. L5R2S-11, L5R2S-12: corrections, the first with lane L5R2C's cap of 500 epochs (L5R2C-4), marked proposed.
+
+D9. L5R2F-1: draft v0.1 and lane L5Q's draft_fixes.json are archived, bytes unchanged, in ../l5-prereg-rulings/print/ with a SHA256SUMS.
+
+D10. L5R2F-2, its map widened (L5R2C-8): five settlements and records are archived; the others stay in the worktree, and the text
+    says so.
+
+D11. L5R2F-4 and L5R2F-5: push-state edits. L5R2F-5's text replaces edit PD18: the file does not state its own pull request; the
+    log's first row does.
+
+D12. L5R2F-6 with L5R2C-9: the push installs each set of fixes under its own name, in the order in which they replay.
+
+D13. L5R2F-7: for the record only. Round 1's record has the full list, in its section 5.
+
+D14. The four simulation scripts whose rates the text cites (lane L5R2S's three and lane L5R2C's one) are installed with their outputs,
+    though round 1's scripts stayed in the worktree.
+
+D15. garch_outputs.json and har_outputs.json stay out of the push, as decided in round 1 (way (i) on finding L5RC-4).
+
+D16. Mechanics. v1.0 is v0.5, then the merged fixes (16 and 0), then the ruling's text with its consequential edits, then the push-state
+    edits (30 and 7), each step --strict. No printed value and no rule number changes. No further review round precedes the push.
+    session 16 made v1.0 on 2026-12-31.

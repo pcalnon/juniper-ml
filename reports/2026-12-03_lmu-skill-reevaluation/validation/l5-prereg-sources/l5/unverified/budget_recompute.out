@@ -1,0 +1,498 @@
+{
+ "inputs": {
+  "BUDGET.md": {
+   "path": "tmp/reeval/l5/prereg_draft/BUDGET.md",
+   "sha256": "1d6b2b925caf9a062c48f9502f1f7235f4fb63d866cb2e305269f0a8bc9f5122"
+  },
+  "draft_v0_2": {
+   "path": "tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md",
+   "sha256": "f722a0494b01f676f086cdcae15526612dca9c3032bbc318a6e1b55b44278461"
+  }
+ },
+ "lower_total_v0_2_definite": 365.02,
+ "script_sha256": "0daafeefd9213e6702e2b90102504256b5565004fcfd58d450acf990d2c7a42b",
+ "step1_budget_as_stated": {
+  "G_ratio_Q4_B_over_A": 2.026,
+  "L_block_B": 3000,
+  "L_cvs_per_cell": 3400,
+  "U_block_B": 5400,
+  "U_cvs_per_cell": 5800,
+  "block_A_at_U_seconds": {
+   "lin_pools_s": 19488.0,
+   "lin_single_s": 974.4,
+   "rff_pools_s": 111360.0,
+   "rff_single_s": 7424.0,
+   "total_s": 139246.4
+  },
+  "block_A_cvs_at_U": 580000,
+  "figures": {
+   "A": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     38.7,
+     22.7
+    ],
+    "recomputed": [
+     38.68,
+     22.674
+    ]
+   },
+   "B": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     38.2,
+     21.2
+    ],
+    "recomputed": [
+     38.184,
+     21.213
+    ]
+   },
+   "C": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     18.5,
+     10.9
+    ],
+    "recomputed": [
+     18.521,
+     10.857
+    ]
+   },
+   "D": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     106.8,
+     62.6
+    ],
+    "recomputed": [
+     106.823,
+     62.62
+    ]
+   },
+   "E": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     39.0,
+     22.9
+    ],
+    "recomputed": [
+     39.028,
+     22.878
+    ]
+   },
+   "F": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     37.0,
+     21.7
+    ],
+    "recomputed": [
+     37.043,
+     21.715
+    ]
+   },
+   "G": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     139.8,
+     82.0
+    ],
+    "recomputed": [
+     139.844,
+     81.978
+    ]
+   },
+   "G_under_Q4_B": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     283.4,
+     null
+    ],
+    "recomputed": [
+     283.388,
+     null
+    ]
+   },
+   "P": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     102.9,
+     60.3
+    ],
+    "recomputed": [
+     102.853,
+     60.293
+    ]
+   },
+   "T1.1": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     0.5,
+     0.5
+    ],
+    "recomputed": [
+     0.5,
+     0.5
+    ]
+   },
+   "T1.2": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     521.0,
+     304.2
+    ],
+    "recomputed": [
+     520.976,
+     304.229
+    ]
+   },
+   "T1.2_wall": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     130.0,
+     76.0
+    ],
+    "recomputed": [
+     130.244,
+     76.057
+    ]
+   },
+   "T1.3": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     174.5,
+     15.3
+    ],
+    "recomputed": [
+     174.507,
+     15.269
+    ]
+   },
+   "T2.1+C5(i)": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     50.0,
+     15.0
+    ],
+    "recomputed": [
+     50.0,
+     15.0
+    ]
+   },
+   "T3.2": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     4.3,
+     0.4
+    ],
+    "recomputed": [
+     4.267,
+     0.373
+    ]
+   },
+   "factorial": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     12.4,
+     1.1
+    ],
+    "recomputed": [
+     12.444,
+     1.089
+    ]
+   },
+   "total": {
+    "match_at_printed_rounding": false,
+    "printed": [
+     763.0,
+     337.0
+    ],
+    "recomputed": [
+     762.694,
+     336.461
+    ]
+   },
+   "wall": {
+    "match_at_printed_rounding": true,
+    "printed": [
+     191.0,
+     84.0
+    ],
+    "recomputed": [
+     190.673,
+     84.115
+    ]
+   }
+  },
+  "keras_rate_arithmetic": {
+   "18_runs_h": [
+    13.38,
+    15.03
+   ],
+   "60_runs_h": [
+    44.58,
+    50.08
+   ],
+   "min_per_500_epochs": [
+    44.6,
+    50.1
+   ]
+  },
+  "lower_total_from_rounded_parts": 336.5
+ },
+ "step2_variants": {
+  "C1_pooled_design_two_lookbacks": {
+   "delta_upper_h_at_U_5800": 86.61,
+   "delta_upper_h_at_U_6200": 92.59,
+   "kind": "conditional on open point P7 (one pooled dataset or two)"
+  },
+  "C2_block_G_pooled_one_arm": {
+   "delta_upper_h": -6.32,
+   "kind": "conditional on open point P6 (both pooled arms at h > 1, or one)"
+  },
+  "C3_e5_single_ticker_arm": {
+   "delta_lower_h": 4.23,
+   "delta_upper_h": 7.22,
+   "kind": "conditional on open point P6 (v0.2 L5-7.7: own-ticker floor from the single-ticker in-span arm; BUDGET.md runs E5's predictors on the pooled design only); assumed: 10 non-tree predictors x 4 single-ticker datasets x 8 horizons at BUDGET.md's lin1 rate"
+  },
+  "C4_reselected_configuration_block_A": {
+   "delta_upper_h_if_linear": 1.89,
+   "delta_upper_h_if_rff": 16.5,
+   "kind": "conditional on PR-4.6's re-selection adding a configuration (L5-4.2 (e); open points P13, P20, P28); block A only"
+  },
+  "C5_block_G_no_null_arm_at_h_gt_1": {
+   "delta_upper_h": -9.64,
+   "kind": "conditional on open point P26 (whether block G's null arm runs at each h > 1)"
+  },
+  "C6_factorial_d32_eigen_route": {
+   "cvs": 1344,
+   "delta_upper_h": 13.94,
+   "delta_upper_h_with_drops": 11.28,
+   "h_as_counted_at_8s": 2.99,
+   "h_at_study_median": 16.93,
+   "kind": "rate outside BUDGET.md's range (the study's own d 32 records), for the factorial's eigen-route d 32 arms; assumed: 4 rows x 20 datasets x 8 other arms + 32 placebo arms, duplicated",
+   "per_cv_s_study_median_mix": 45.34
+  },
+  "M1_value_levels_7": {
+   "U_cvs_per_cell": 6200,
+   "delta_lower_h": 0.0,
+   "delta_upper_h": 36.12,
+   "kind": "definite (v0.2 L5-4.3: at most seven per (cell, structure); BUDGET.md: six)"
+  },
+  "M2_lower_count_duplicate": {
+   "L_cvs_per_cell": 3800,
+   "delta_lower_h": 36.12,
+   "delta_upper_h": 0.0,
+   "kind": "definite, internal (L5-1.11 duplicates every value level; L counts the two bracketing levels only)"
+  },
+  "M3_t13_not_resimulated": {
+   "delta_lower_h": -7.63,
+   "delta_upper_h": -87.25,
+   "kind": "definite (v0.1 and v0.2 L5-5.5 duplicate T1.3 by two implementations, not a second simulation)"
+  },
+  "M4_t32_pooled_design": {
+   "delta_lower_h": 0.07,
+   "delta_upper_h": 0.85,
+   "kind": "definite (v0.2 L5-7.2 runs T3.2 on the pooled design too; BUDGET.md counts 20 datasets); assumed: 96 full cross-validations per pooled dataset at 4 x BUDGET.md's full-CV range"
+  },
+  "M5_rates_as_recorded_sensitivity": {
+   "T1.2_at_U_5800": {
+    "A": 41.5,
+    "B": 40.74,
+    "C": 20.75,
+    "D": 120.46,
+    "E": 42.38,
+    "F": 41.5,
+    "G": 143.62,
+    "P": 101.94,
+    "T1.2": 552.88
+   },
+   "T1.2_at_U_6200": {
+    "A": 44.36,
+    "B": 43.75,
+    "C": 22.18,
+    "D": 128.76,
+    "E": 45.3,
+    "F": 44.36,
+    "G": 153.53,
+    "P": 108.97,
+    "T1.2": 591.22
+   },
+   "budget_T1.2_at_U_5800": 520.98,
+   "gcv_over_fixed_ratio": 1.571,
+   "kind": "sensitivity (this lane's): each configuration costed at the probe rate of its own input set where one is on record; the gcv factor and the volatility control's rate are extrapolations, the RFF pool rate stays lane D-B's estimate (no RFF pool run is on record)",
+   "rates_used_s": {
+    "lin1_raw_gcv": 0.0519,
+    "lin1_retmin": 0.014,
+    "lin1_vol": 0.022,
+    "lin20_retmin": 0.108,
+    "lin20_vol": 0.1697,
+    "lin5_raw_gcv": 0.253,
+    "lin5_retmin": 0.027,
+    "lin5_vol": 0.0424,
+    "rff1": 0.131,
+    "rff5": 0.6
+   }
+  },
+  "N1_t21_seeds_per_v0_2": {
+   "delta_upper_h": -23.29,
+   "kind": "conservative, not a mismatch: BUDGET.md takes all six TF configurations to 10 seeds; v0.2 caps at 10 only T2.1's comparison (L5-6.1 (e)) and asks at least three for C5's rungs (L5-6.4 (c)); if K1's two configurations reach 10 and the four rungs stay at 3 (32 runs)",
+   "upper_h": 26.71
+  },
+  "N2_factorial_count": {
+   "cell_arms_with_drops": 1660,
+   "cell_arms_without_drops": 2736,
+   "eigen_d32_arms_with_drops": 544,
+   "kind": "untraced input reconstructed: BUDGET.md's 2,800 per run (x2 duplicated) has no recorded derivation; this lane's count from PR-7.1 and PR-7.2",
+   "upper_h_at_8s_with_drops": 7.38
+  },
+  "O1_negative_controls_t32": {
+   "kind": "open: L5-1.9 asks 200 negative-control repetitions per (configuration, dataset, h) of every deciding comparison; BUDGET.md calls only tier 3's closed-form ones small; T3.2's LMU U3 comparisons as readout refits on cached memory at BUDGET.md's linear rates (6 deciding configurations if absret decides, open point P18; 12 if every one decides)",
+   "pooled_design_extra_h_12": 1.49,
+   "upper_h_6_or_12_configurations": {
+    "6": 3.14,
+    "12": 6.27
+   }
+  },
+  "O2_negative_controls_factorial_literal": {
+   "kind": "open: a literal reading of L5-1.9 for the factorial's cells (200 refits per cell arm, d 32 at 2x), at BUDGET.md's per-fit rates; excludes placebo and anomaly arms",
+   "upper_h": 60.9
+  }
+ },
+ "step3_rate_records": {
+  "keras_per_epoch": {
+   "record": "K0 branch fix-mackey-glass, commit 9e28b7f6, notebook outputs on CPU (the authors' TF1 build): reports/2026-12-03_lmu-skill-reevaluation/validation/design-r1/lane-DA_findings.txt lines 136-141; design-r2/lane-Y_findings.txt S102; design-r2/lane-Z_findings.txt Z-18; local copy tmp/reeval/ext/abr-fix-mg/mackey-glass.ipynb",
+   "seconds_per_epoch": [
+    5.35,
+    6.01
+   ]
+  },
+  "lane_DB_probe_outputs": [
+   {
+    "configuration": "lin1000_retmin",
+    "cross_validations": 60,
+    "dataset": "megacap5_2015-2022_lb64",
+    "eval_rows": 6340,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_pool.out",
+    "memory_columns": 16,
+    "seconds_each": 0.027
+   },
+   {
+    "configuration": "lin1e4_raw",
+    "cross_validations": 60,
+    "dataset": "megacap5_2015-2022_lb64",
+    "eval_rows": 6340,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_pool.out",
+    "memory_columns": 240,
+    "seconds_each": 0.161
+   },
+   {
+    "configuration": "lin1e4_raw",
+    "cross_validations": 60,
+    "dataset": "aapl_2015-2022_lb64",
+    "eval_rows": 1265,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_raw.out",
+    "memory_columns": 240,
+    "seconds_each": 0.033
+   },
+   {
+    "configuration": "rff1e5_raw",
+    "cross_validations": 60,
+    "dataset": "aapl_2015-2022_lb64",
+    "eval_rows": 1265,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_raw.out",
+    "memory_columns": 240,
+    "seconds_each": 0.131
+   },
+   {
+    "configuration": "lin1000_retmin",
+    "cross_validations": 120,
+    "dataset": "aapl_2015-2022_lb64",
+    "eval_rows": 1265,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_retmin.out",
+    "memory_columns": 16,
+    "seconds_each": 0.014
+   },
+   {
+    "configuration": "lingcv_retmin",
+    "cross_validations": 120,
+    "dataset": "aapl_2015-2022_lb64",
+    "eval_rows": 1265,
+    "file": "tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_retmin.out",
+    "memory_columns": 16,
+    "seconds_each": 0.022
+   }
+  ],
+  "ld": {
+   "cvs": 85,
+   "record": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md lines 242, 268, 275",
+   "seconds_each": 2.84,
+   "worker_cpu_s": 241
+  },
+  "n3_step_matrices_mean_seconds_by_d": {
+   "100": 67.059,
+   "16": 0.255,
+   "24": 0.833,
+   "32": 1.906,
+   "64": 16.83
+  },
+  "n8": {
+   "cpu_hours": 1.08,
+   "record": "reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md lines 113-115",
+   "records": 674,
+   "seconds_each": 5.77
+  },
+  "study_records_seconds": {
+   "g02_prototypes d16 linear": {
+    "median": 2.74,
+    "n": 552,
+    "q25": 1.31,
+    "q75": 8.53
+   },
+   "g02_prototypes d16 rff": {
+    "median": 3.6,
+    "n": 552,
+    "q25": 1.83,
+    "q75": 7.75
+   },
+   "s1_ofat d16 linear": {
+    "median": 2.04,
+    "n": 300,
+    "q25": 0.97,
+    "q75": 7.21
+   },
+   "s1_ofat d16 rff": {
+    "median": 1.6,
+    "n": 636,
+    "q25": 0.81,
+    "q75": 6.11
+   },
+   "s1_ofat d24 linear": {
+    "median": 31.51,
+    "n": 12,
+    "q25": 3.18,
+    "q75": 47.18
+   },
+   "s1_ofat d24 rff": {
+    "median": 28.58,
+    "n": 12,
+    "q25": 2.41,
+    "q75": 46.27
+   },
+   "s1_ofat d32 linear": {
+    "median": 49.54,
+    "n": 12,
+    "q25": 8.18,
+    "q75": 79.06
+   },
+   "s1_ofat d32 rff": {
+    "median": 41.13,
+    "n": 12,
+    "q25": 3.87,
+    "q75": 74.69
+   }
+  }
+ },
+ "upper_total_v0_2_definite": 712.41
+}

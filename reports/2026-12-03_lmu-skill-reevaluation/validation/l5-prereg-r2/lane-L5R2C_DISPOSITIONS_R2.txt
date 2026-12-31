@@ -1,0 +1,27 @@
+DISPOSITIONS, the second look on line L5's draft v0.5 -- lane L5R2C, 2026-12-30 (UTC). One row per finding of both lanes. No value.
+"Lane" and "Here": severity as given and as this check leaves it. Every finding is accepted; none is rejected; no severity is changed.
+Counts: BLOCKER 0, MAJOR 5, MINOR 13, NIT 2. Entries are in merged_fixes_r2_draft.json (16; two carry two findings, one is this lane's
+list for L5-12.5) and merged_push_state_draft.json. Reasons: findings.txt. No VALUES_SPEC text needs a fix of the second look.
+
+Finding   Lane   Here   Class given       Disposition here                                  Merged entry or place
+--------  -----  -----  ----------------  ------------------------------------------------  ------------------------------------------
+L5R2S-1   MAJOR  MAJOR  QUESTION L5R-Q4   SETTLED: the plan's "or", PR-3.8, L5-0.4          L5R2S-1-settled (new text)
+L5R2S-2   MAJOR  MAJOR  LIMIT             QUESTION L5R-Q6: a choice, not a limit (L5R2C-1)  L5R2S-2+9, reworded; candidate files
+L5R2S-3   MINOR  MINOR  QUESTION L5R-Q5   SETTLED: a proposed parameter, the plan's E2 row  L5R2S-3-settled (new text)
+L5R2S-4   MAJOR  MAJOR  LIMIT             LIMIT upheld: PR-3.8 is two-sided as written      L5R2S-4, scope corrected (L5R2C-5)
+L5R2S-5   MINOR  MINOR  SETTLED           upheld: PR-2.1, PR-3.1                            L5R2S-5a, L5R2S-5b
+L5R2S-6   MAJOR  MAJOR  LIMIT             LIMIT upheld: ruling L5D-Q8                       L5R2S-7+6, ranges widened (L5R2C-5)
+L5R2S-7   MINOR  MINOR  SETTLED           upheld: L5-8.1, L5-8.2                            L5R2S-7+6
+L5R2S-8   MINOR  MINOR  SETTLED           upheld: PR-3.1's like case                        L5R2S-8
+L5R2S-9   MINOR  MINOR  LIMIT             upheld: L5-4.7 P, L5-7.4                          L5R2S-2+9 (last sentence)
+L5R2S-10  MINOR  MINOR  SETTLED           upheld: L5-4.8, PR-3.6                            L5R2S-10
+L5R2S-11  MINOR  MINOR  CORRECTION        upheld, its fix corrected (L5R2C-4)               L5R2S-11, cap of 500 epochs
+L5R2S-12  NIT    NIT    CORRECTION        upheld                                            L5R2S-12
+L5R2S-13  MINOR  MINOR  SETTLED (NPV5-1)  upheld: no departure                              NPV5-1, one sentence with L5R2F-3
+L5R2F-1   MAJOR  MAJOR  CORRECTION        upheld; archive as the orchestrator decided       L5R2F-1; manifest, print/
+L5R2F-2   MINOR  MINOR  CORRECTION        upheld, its map widened (L5R2C-8)                 L5R2F-2a, L5R2F-2b; manifest
+L5R2F-3   MINOR  MINOR  SETTLED (NPV5-1)  upheld: no departure                              NPV5-1, one sentence with L5R2S-13
+L5R2F-4   MINOR  MINOR  CORRECTION        upheld                                            push state: L5R2F-4a, L5R2F-4b
+L5R2F-5   MINOR  MINOR  CORRECTION        upheld                                            push state: in place of L5F11-PD18
+L5R2F-6   MINOR  MINOR  CORRECTION        upheld                                            manifest: each set of fixes under its name
+L5R2F-7   NIT    NIT    LIMIT             upheld; for the review record, no text            none; round 1's record carries it

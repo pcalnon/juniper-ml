@@ -1,0 +1,12 @@
+[
+ {
+  "id": "F-2b",
+  "old": "so that at look-back 64 a multi-ticker pool's cut",
+  "new": "so that a multi-ticker pool's cut (at look-back 64 on the 2015-2022 pools, at look-back 32 on the 2017-2024 and 2019-2026 pools)"
+ },
+ {
+  "id": "F-6",
+  "old": "the mean of the same ticker's later h-blocks in its fold), over the scored blocks' eval rows, pooled",
+  "new": "the mean of the same ticker's later h-blocks in its fold: PR-1.3), over the scored blocks' eval rows, pooled"
+ }
+]

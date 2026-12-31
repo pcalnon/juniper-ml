@@ -1,0 +1,236 @@
+DISPOSITIONS -- lane L5RT1, triage of review round 1's findings on line L5's pre-registration draft v0.4
+Session 15, 2026-12-29 (UTC). Plain text. Brief: tmp/reeval/briefs/L5_R1_TRIAGE.md. Scope: lanes S (14), D (12), F (10),
+V (5) and lane T's T-1 and T-10: 43 findings. Each has one disposition, from my own re-derivation (scripts/ and out/
+beside this file; LOG.md). Frozen files: l5_prereg_v0_4_frozen.md 15d988e5..., VALUES_SPEC_v0_4_frozen.txt c304b885...
+(sha256sum -c frozen.sha256 OK first and last). The Phase-1 file v1.5 837bb5de...; values.json 26a49db3...
+
+COUNTS  CORRECTION 19, SETTLED 4, RULED-TEXT 5, LIMIT 9, QUESTION 2, DUPLICATE 4, REJECT 0 (43).
+        No finding is rejected whole. Parts not taken, each said in its block: F-1's wish to put the unit of q above 1
+        to the Overtoad; S-6's, S-10's, D-7's and D-8's and T-10's class QUESTION (a limit, a settlement from the
+        documents, a limit, a proposed text and a settlement stand in its place); S-13's and S-14's "question it would
+        need"; D-9's "never names it" (the draft cites the item, for another point).
+FIXES   fixes_r1_draft.json: 35 (ids R1-...). fixes_r1_values_spec.json: 4. Applier --strict: exit 0 on both, no
+        NOT-FOUND, MULTIPLE or OVERLAP (apply_draft.out, apply_values_spec.out). check_values.py on applied_draft_r1.md:
+        RESULT PASS. Ruled-span check (lane T's copy of the checker): 0 drops, 0 span hits (span_check_*.out).
+        No fix lies inside a ruled text; no printed value is changed.
+QUESTIONS  RT1-Q1 (S-11 with D-3), RT1-Q2 (D-1): QUESTIONS_DRAFT.txt, DIALOG_FORMS_DRAFT.txt, six candidate files.
+
+What "post hoc" means below: the values of record were printed on 2026-12-27; no model run of L5 has been made. PR-0.5,
+L5-0.4 and L5-12.3 ask that a rule changed after a result it governs was read be labeled post hoc wherever a verdict it
+governs is used, logged with the time, the reason and what was read, and listed in L5-12.3 (l); a rule of the Phase-1
+file changes only by a new version of that file. No fix of mine changes a rule. Where a fix is written after a value
+its sentence describes, the fix says so in its own text.
+
+=====================================================================================================================
+LANE S
+=====================================================================================================================
+S-1   MAJOR   CORRECTION (with F-1, D-2, T-1: one disposition, one text)
+  Holds. q is above 1 in one unit of 176, a D dataset at h 63 (out/values_checks_part1.out). Line 142 says "no verdict
+  reads it"; L5-9.10 (line 307) reads delta_3 q "wherever T3.2 runs, D at every h included" and L5-9.3 (a) (line 293)
+  reads F_U3 against delta_3 q where T3.2's alignment contrast is read, at "every h of the grid" on D (L5-7.2, line
+  260). The settlement's outcome stands: PR-2.1 bounds no q (v1.5 lines 408 to 420). Its reason is false, and line 397
+  repeats it. Governs: U5's measurability and E3's presence at that unit; no share. Read before: q for every unit.
+  The fix corrects a description after the values were printed and says so; it changes no rule, so PR-0.5 asks no
+  label of a verdict. Not asked of the Overtoad: unlike L5V-Q19 nothing is left to choose, and ruling L5V-Q19's own
+  words ("as for q above 1, L5-2.4 (b)") cite the outcome, which stands. The review record discloses the correction.
+  Fixes: R1-S1a (line 142), R1-S1b (line 397).
+
+S-2   MAJOR   LIMIT
+  Holds (out/values_checks_part2.out): the stronger baseline's mean QLIKE lies between the row-weighted interval ends
+  in 64 of the 138 units with no withheld interval, the 12 below 0 and 52 above 0, all 22 units at h 1 among them; the
+  same under equal ticker weights. The printed sentence is true and partial. No rule reads an interval (ruling L5V-Q8),
+  so no verdict moves; it limits how every m_U3 at h 1 is read. Written after the values and after ruling L5V-Q19:
+  the fix says so. Lane S's last clause ("fix the sign of q on no dataset") is reworded: S-3 shows the interval is no
+  confidence interval, so the fix compares the two groups of units and claims no more. Fix: R1-S2.
+
+S-3   MINOR   LIMIT
+  Holds: in 27 of the 940 printed intervals the point lies below the lower end, in none above the upper; six (dataset,
+  ticker) fits (out/values_checks_part2.out). The interval is the refits' spread, not a bound on the point. No verdict
+  reads it (ruling L5V-Q8). Fix: R1-V3-S3 (its second sentence; placed after lane V's sentence, not where lane S put
+  it, where it would have cut "such units" from the sentence it refers to).
+
+S-4   MAJOR   CORRECTION
+  Holds. PR-3.1 (v1.5 line 576): "B = 2,000 (10,000 where a Holm level, PR-3.4, needs a tail beyond the 1st
+  percentile)"; PR-1.3 names PR-3.1's bootstrap for U3's threshold; L5-8.2 puts it in a family of sixteen; L5-1.5 (c)
+  prints 2,000 flat and "95%". The Phase-1 file governs (L5-0.5). The p-value of a percentile bound is not defined in
+  words anywhere; PR-3.4 (line 613) reads "the bootstrap quantile at alpha / (k - j + 1) for the j-th smallest of k
+  p-values", which presumes the bound's inversion, so the fix states it and marks it proposed. Governs U3's threshold;
+  no U3 result exists, and B and the level read no printed value: not post hoc. Fix: R1-S4.
+
+S-5   MINOR   SETTLED
+  Holds. PR-3.1's b = max(2h, 15, b_PW) counts sessions. A series of one element per h sessions, resampled at b of its
+  own elements, is a rotation of itself with probability (1 - 1/b)^(n - 1), about 0.9 at 14 elements and b 126, and a
+  rotation's centered mean is 0 (my arithmetic; lane S's simulation agrees). The unit is the Phase-1 file's; the
+  mechanics (b / h elements) are marked proposed. No calibration has run and none reads a printed value: not post
+  hoc. Fix: R1-S5.
+
+S-6   MAJOR   LIMIT (lane S: limit, and the rule a question; no question is drafted)
+  Holds (out/pilot_sim.out, out/stein_and_calib_sim.out, synthetic normal data): with the count set from the first
+  three seeds' standard deviation, each deciding test of L5-6.3 rejects above 0.05 at its boundary; at a fixed count
+  it holds 0.05. The plan asks "as many seeds as a two-one-sided-tests power calculation needs" and no document asks
+  an exact level of this test, so the rule can stand with its limit. Why no question: no T2.1 result exists and no
+  printed value bears on T2.1, the limit is small and stated, and the fix adds beside each verdict the same tests
+  read on the first three seeds' standard deviation (2 degrees of freedom) about the mean of all n, which holds its
+  level in my check; that report decides nothing and is marked proposed. A rule change (that form deciding, or a
+  larger pilot) would not be post hoc and would touch no ruled text; the check lane may still wish it asked.
+  Fix: R1-S6 (in L5-1.10 (c); the cap's sentences in L5-6.1 (e) are ruled and untouched).
+
+S-7   MINOR   CORRECTION
+  Holds. PR-3.3 (v1.5 line 609): NOT MEASURABLE is "F is at or above SESOI_u,h or unmeasured, and the result is
+  not SUPPORTED". L5-9.4 (b) drops the last clause. Fix: R1-S7 (lane S's text as written).
+
+S-8   NIT     CORRECTION
+  Holds. PR-3.6 (v1.5 line 622): "otherwise INCONCLUSIVE". Fix: R1-S8 (lane S's text as written).
+
+S-9   MINOR   SETTLED
+  Holds as a gap. The tests sum per date because a date's rows are correlated (D4-R1), and PR-3.1's bootstrap is a
+  joint date-block one; a control that resampled each ticker by itself would be easier than the data. The documents'
+  purpose gives the reading; the text is marked proposed. No control or null arm has run; no printed value is read:
+  not post hoc. "the target replaced" (L5-1.9) against "the returns replaced" (L5-4.5): no document says which word
+  is loose; left. Fix: R1-S9.
+
+S-10  MAJOR   SETTLED (lane S: QUESTION)
+  The gap holds: F_U3 is read in three places with no Delta named. The documents give the operands. PR-2.4 (v1.5 line
+  530): F is the 80%-power level "under the decision rule it is read for, never another: ... that use case's own test
+  as PR-1.3 states it (its alpha, its Holm level over the eight horizons ...; for U5, the test of the use case whose
+  SESOI_U5,h it takes; for U3, PR-2.1's F_U3)". So (i) U5 on volatility: U3's own test of the configuration against
+  the baseline q reads; in theta's units that test is Delta = theta_model - theta_baseline against -delta_3 q, and k
+  is the U3 family's size (L5-8.2). (ii) E3's presence: L5-9.3 (a) says "its floor for the comparison", so Delta is
+  the listed change, read at alpha 0.05, k = 1. (iii) E2's share: its own paired change, alone in its family; moot at
+  its one unit, whose q is below 0 (out/e2_unit_sign.out). Residual judgment, said plainly: for (i) I pair Delta with
+  the stronger baseline because delta_3 q is that baseline's. Post hoc status: delta_3 q is printed for all 176 units
+  and no F_U3 exists; the text is a derivation, dated, changes no rule. It could move U5's measurability and E3's
+  refuted branch at units with q above 0, either way (a larger k gives a larger floor). If the check lane finds (i)
+  a choice, it becomes a question that must precede the first run reading F_U3, not the push. Fix: R1-S10.
+
+S-11  MAJOR   QUESTION RT1-Q1 (with D-3)
+  Holds. The parenthesis after "a target above the floor" is in v0.1 unchanged, in no archived question, unmarked, and
+  L5-0.6 lists no departure. The plan's E3 row (plan line 61) puts the floor in the refuted branch ("no such change at
+  a floor below the SESOI"); its Part 1.2 (line 53): "each row's refuted branch is read through this rule". PR-3.8
+  ratifies the row as written; the Phase-1 file holds no "above the floor". L5-0.5: an unlisted difference from the
+  plan "is an error, under which the plan governs". Whether the draft's gloss differs from the plan is what the
+  documents do not settle. It decides E3's presence on volatility; it must be chosen before the push. Lane S's
+  forecast (the gate fails nearly everywhere) is a forecast from line L2's sizes, not a result; candidate B states it.
+
+S-12  MINOR   LIMIT
+  Holds in direction (out/stein_and_calib_sim.out, part B: one route's measured size across 30 samples of one process
+  spreads by about twice one rate's resampling error). PR-3.8's wording stands; no verdict moves by rule. Fix: R1-S12.
+
+S-13  MINOR   RULED-TEXT (no fix in the ruled text)
+  Holds (S-2). Ruling L5V-Q19's text records the 12 units and stays as printed. Its candidate A applies the rules as
+  written whatever the count, so the wider fact changes no state. Not asked again: the fact goes beside the record in
+  L5-2.4 (R1-S2) and into the review record, for the Overtoad to see beside the push.
+
+S-14  MINOR   RULED-TEXT (no fix in the ruled text)
+  Holds by reading: ruling L5P-Q10's check visits the one-sided 95% bound; E4's presence reads the bound widened over
+  K = 3 (L5-8.5). The text stays as printed. A sentence after the ruling's citation states the limit and records the
+  same replications' coverage at the widened bound, deciding nothing, proposed. No T1.2 result exists. Fix: R1-S14.
+
+=====================================================================================================================
+LANE D
+=====================================================================================================================
+D-1   MAJOR   QUESTION RT1-Q2
+  Holds, and is wider (out/values_checks_part2.out): three of E5's predictors draw nothing, two a sign alone, and
+  block E's 96 O3 units draw nothing either (V-2). With the noise one realized path (L5-4.5), a level's 200
+  repetitions are one run (or two): L5-4.8's probit has no fit under complete separation, its interval no width.
+  No document says how such a cell's floor and m_u are read. It governs T1.2 runs not yet made (E5's share for five
+  of thirteen predictors, E6's and E7's shares through two of them, the O3 calibration); no T1.2 result exists, so a
+  rule fixed now is not post hoc for them; the cells' p_h and SESOIs are printed and no candidate reads them
+  differently. It should precede the push: after it, any repair is a logged deviation. Fix: R1-D1 states the fact
+  only (in L5-7.7); the rule is the question's.
+
+D-2   MAJOR   DUPLICATE of S-1.
+
+D-3   MAJOR   DUPLICATE of S-11 (question RT1-Q1). Its evidence on the plan's two branches is in the question.
+
+D-4   MINOR   LIMIT
+  Holds by arithmetic: Cov(u, u^2 - 1) = E[u^3], zero only for a symmetric u. It feeds E6's caveat, reported beside.
+  Fix: R1-D4 (lane D's D-F4, one clause softened: "mostly" for "almost wholly", which is not measured).
+
+D-5   MINOR   RULED-TEXT (L5-4.4 (b), ruling L5V-Q4 A; no fix there)
+  Holds by arithmetic: a uniform direction over unscaled columns has its variance on the columns of largest scale.
+  Which input that is on which dataset is lane D's inference, not verified. Fix: R1-D4 reports each input's share.
+
+D-6   MINOR   LIMIT
+  (1) holds as far as the code's text goes; R1-D4's variance share makes it visible. (2) L5-3.3 already calls the
+  delay-0 error "O3's cost"; no text added. Both arms are calibrations that decide nothing.
+
+D-7   MAJOR   LIMIT (lane D: QUESTION)
+  Holds: L5-6.3's REFUTED is equivalence, the plan's E2 row, ratified as written by PR-3.8; a model better than K1 by
+  more than the margin reads INCONCLUSIVE. Reading it REFUTED needs a new Phase-1 version (PR-0.5), which nothing
+  requires: the state is reported with its direction. No T2.1 result exists; no printed value bears on it.
+  Fix: R1-D7 (lane D's D-F5 with the limit named).
+
+D-8   MINOR   CORRECTION (lane D: QUESTION)
+  Holds: L5-1.14 and L5-1.10 (c) ask every configuration fixed; L5-6.1 (c)'s third factor is unnamed. The grid is a
+  design parameter of the kind the draft marks proposed (lane D counts 36 such marks). The fix names it from the
+  draft's own grids (L5-7.4 (c), L5-4.2), marked proposed. No T2.1 result exists: not post hoc. Fix: R1-D8.
+
+D-9   MINOR   CORRECTION
+  Times confirmed from the lanes' LOG.md and both STATUS.txt: NPR7-1 and NPR8F-1 were settled between the two runs.
+  Fixes R1-D9a, R1-D9b (lane D's texts) and R1-D9v (VALUES_SPEC). Lane D's part (3) holds in substance, not as
+  worded: the draft cites CHANGES_REV6B.txt item 9 twice (lines 26, 52), for the point on q near 0, and does not name
+  that item's own change (q's GARCH(1,1) loss fit by fit); R1-D9c names and dates it. The same label inside ruling
+  L5V-Q18's text in VALUES_SPEC stays as printed. The inventory's other undated rows (1, 2, 10, 12) are settlements
+  that change no rule; R1-S1a and R1-T10 date the two of row 10 in my scope.
+
+D-10  MINOR   RULED-TEXT (no fix)
+  Holds: E2's share has one unit and q is below 0 there (out/e2_unit_sign.out), so by ruling L5V-Q19's text it is
+  SUPPORTED or NOT MEASURABLE. The ruled text and L5-2.4's record paragraph already say so. Nothing to add.
+
+D-11  NIT     LIMIT
+  Holds by arithmetic: the threshold is the size plus three standard errors at 200 repetitions. Fix: R1-D11.
+
+D-12  MINOR   LIMIT
+  Holds as a forecast: the plan's oracle on twenty tickers detects at a rate below 1 at an R2 more than ten times
+  SESOI_U2,1 as printed, so its 80% point lies above that SESOI. A forecast, no result and no rule. Fix: R1-D12.
+
+=====================================================================================================================
+LANE F
+=====================================================================================================================
+F-1   MAJOR   DUPLICATE of S-1. Its wish that the unit be put to the Overtoad is not taken (S-1's block).
+F-2   MINOR   CORRECTION  Holds (values.json's row counts: ten datasets hold other sizes). Fixes: R1-F-2a, R1-F2b.
+F-3   MINOR   CORRECTION  Holds (out/l0_checks.out: 22 DEFECT cells at each of look-backs 32 and 64, all with other
+                          theta multipliers). Fixes: R1-F-3a, R1-F-3b.
+F-4   NIT     CORRECTION  Holds (read-only git: D4-R1 to D4-R6 at the L2 note's v0.2). Fix: R1-F-4.
+F-5   NIT     CORRECTION  Holds (v1.5 line 381: a parenthesis dropped with no ellipsis). Fix: R1-F-5.
+F-6   NIT     CORRECTION  Holds (v1.5 lines 381 and 382). Fix: R1-F6 (VALUES_SPEC).
+F-7   NIT     CORRECTION  Holds (the two review briefs). Fix: R1-F-7.
+F-8   NIT     CORRECTION  Holds (out/l0_checks.out: the key is result.points[].seconds). Fix: R1-F-8.
+F-9   NIT     CORRECTION  Holds: the squash commit's committer date is 30 s before the printed time, which is the
+                          running log's entry. Fix: R1-F9 prints the commit's time. NOT VERIFIED against the forge
+                          (no network): the editor confirms it there before the push.
+F-10  NIT     CORRECTION  Holds: both markers hand the round a task. Fixes: R1-F10a, R1-F10b (lane F's wording).
+
+=====================================================================================================================
+LANE V
+=====================================================================================================================
+V-1   MINOR   CORRECTION  Holds (no q entry of values.json holds an estimate; garch_outputs.json does). Fix: R1-V1.
+V-2   NIT     RULED-TEXT  Holds: 96 units of block E record one draw. Ruling L5P-Q1's sentence stays as printed; the
+                          record's count goes into VALUES_SPEC's cell list (R1-V2) and L5-7.7's fact (R1-D1).
+V-3   NIT     CORRECTION  Holds (124 = 84 + 40; NF_h's greatest at every h is a pooled unit's). Fix: R1-V3-S3.
+V-4   NIT     CORRECTION  Holds (1,612 = 1,536 + 76; the endpoints are equal under both sets). The defect is in
+                          VALUE_MAP.json, which is not a frozen file and not mine to edit: no fix id. For the editor:
+                          the 16 SESOI_U5 entries take the cells alone, as the row says.
+V-5   NIT     CORRECTION  Holds (one NF_h point of 124 at the higher maximum). Fix: R1-V5.
+
+=====================================================================================================================
+LANE T (two findings)
+=====================================================================================================================
+T-1   MINOR   DUPLICATE of S-1.
+T-10  MINOR   SETTLED (lane T: QUESTION)
+  The settlement of NPV4-3 holds: PR-2.1's formula gives a SESOI of 0 where p_h is 0, PR-3.2's clause for an interval
+  reaching 0 applies, PR-3.3 leaves SUPPORTED or NOT MEASURABLE. Three lanes of the round derived it again. The two
+  cells are T3.1 (i)'s, one of D-1's predictors: the one fixed series never changes sign between blocks there. It
+  was made after the values were printed and its text gives no time: the fix dates it. It changes no rule, so PR-0.5
+  asks no label of a verdict. No question: nothing is left to choose without a Phase-1 version, which nothing
+  requires; the review record discloses it to the Overtoad beside the push. Fix: R1-T10.
+
+=====================================================================================================================
+LANE D's TWO LISTS
+=====================================================================================================================
+PROPOSED_TEXTS.txt: of 36 marks, the four it calls defective are [21] (D-4: R1-D4), [23] (D-8: R1-D8), [34] and [35]
+(D-1: R1-D1 and question RT1-Q2). Its unmarked entry, L5-9.3 (a)'s gloss, is question RT1-Q1. My fixes add six texts
+marked proposed (in R1-S4, R1-S5, R1-S6, R1-S9, R1-S14, R1-D8): a second look reads them.
+POST_HOC_INVENTORY.txt: rows 4, 5 and 8 are dated by R1-D9a, R1-D9c and R1-D9b; row 10 by R1-S1a and R1-T10; rows 3,
+6, 7, 9 and 11 are rulings already labeled; rows 1, 2 and 12 are dated settlements that change no rule.
