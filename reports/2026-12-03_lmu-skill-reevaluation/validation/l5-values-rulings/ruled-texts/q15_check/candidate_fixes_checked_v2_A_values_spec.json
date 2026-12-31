@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5V-Q15-A-V11-checked-v2",
+  "class": "CANDIDATE A (question L5V-Q15 as checked by lane L5Q15C, round 2; post hoc, PR-0.5; apply after the settled fix)",
+  "reason": "Lane L5Q15C's check of question L5V-Q15 (tmp/reeval/l5/q15_check/findings.txt, QUESTIONS_L5V_Q15_checked.txt); the point is lane L5VD's cause C3 (tmp/reeval/l5/values_run_diag/FINDINGS.md, question 3), drafted by lane L5QP (tmp/reeval/l5/v11q_point/). Round 2 (QUESTIONS_L5V_Q15_checked_v2.txt): the settled fix is implemented in tmp/reeval/l5/values_code_rev6b/ (lane L5VC6B, CHANGES_REV6B.txt item 5). Candidate A, VALUES_SPEC's V11.",
+  "old": "each mean QLIKE by two implementations; q",
+  "new": "each mean QLIKE by two implementations; both paths' q at one noise floor, NF_h's printed value (V10's point), NF_h's duplicate judged in V10 alone and each path's own NF_h recorded beside q (ruled: L5V-Q15 A, post hoc); q"
+ }
+]

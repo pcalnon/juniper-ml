@@ -4,7 +4,7 @@
 2026-12-01 skill study)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC)
-**Status**: v0.11 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed), the Phase-1 pre-registration v1.0 recorded (Part 14.5), its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6), its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7), its v1.3, which carries the Overtoad's rulings of 2026-12-10, recorded (Part 14.8), its v1.4, which carries the Overtoad's rulings of 2026-12-11, recorded (Part 14.9) and its v1.5, which carries the Overtoad's rulings of 2026-12-12, recorded (Part 14.10). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Of Parts 5 to 11, these lines have results on main, each indexed in `reports/2026-12-03_lmu-skill-reevaluation/README.md`: L0 (Part 5; juniper-ml#2778), LD (Part 5A; #2775), L1's parts 1 to 5 and its catalog re-edited to the pre-registration's v1.4 (Part 6; #2776, #2909, #2924, #2928, #2936, #2949; part 5, the bounded one, ended with the pre-registration's PR-5.6 NOT MET and the coverage stated as a limit, and the re-edit, which the Overtoad confirmed as applied at 2026-12-12T04:26:35Z (Part 14.10), left that state unchanged; the L1 note v0.14), L2's part A (Part 7; #2912), L3 (Part 8; #2774, figure V4 #2785) and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5 (Part 9; #2787, #2923). Not yet run: LD's re-selection under the pre-registration's PR-4.6, L2's part B, L3's V7, L4's C5, L5 (Part 10) and S (Part 11).
+**Status**: v0.12 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed), the Phase-1 pre-registration v1.0 recorded (Part 14.5), its v1.1, which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05, recorded (Part 14.6), its v1.2, which carries the Overtoad's rulings of 2026-12-08, recorded (Part 14.7), its v1.3, which carries the Overtoad's rulings of 2026-12-10, recorded (Part 14.8), its v1.4, which carries the Overtoad's rulings of 2026-12-11, recorded (Part 14.9), its v1.5, which carries the Overtoad's rulings of 2026-12-12, recorded (Part 14.10), and line L5's own pre-registration, pushed as v1.0 before any run of line L5, recorded (Part 14.11). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Of Parts 5 to 11, these lines have results on main, each indexed in `reports/2026-12-03_lmu-skill-reevaluation/README.md`: L0 (Part 5; juniper-ml#2778), LD (Part 5A; #2775), L1's parts 1 to 5 and its catalog re-edited to the pre-registration's v1.4 (Part 6; #2776, #2909, #2924, #2928, #2936, #2949; part 5, the bounded one, ended with the pre-registration's PR-5.6 NOT MET and the coverage stated as a limit, and the re-edit, which the Overtoad confirmed as applied at 2026-12-12T04:26:35Z (Part 14.10), left that state unchanged; the L1 note v0.14), L2's part A (Part 7; #2912), L3 (Part 8; #2774, figure V4 #2785) and L4's reference environments, its comparisons C1 to C4 and C6 and the paper-alone reference K5 (Part 9; #2787, #2923). Not yet run: LD's re-selection under the pre-registration's PR-4.6, L2's part B, L3's V7, L4's C5, L5 (Part 10; its pre-registration is pushed: Part 14.11) and S (Part 11).
 **Predecessor**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md` (juniper-ml#2751, merged
 2026-12-02), cited below as "the study"; the study's last handoff,
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-02_lmu-equities-skill-study-round1-corrections-and-landing.md`,
@@ -720,7 +720,7 @@ equivalence margin for every parity claim; each comparison's minimum detectable 
 carried through the full pipeline (for example the target replaced by a stationary block bootstrap of itself within folds; a permutation across dates destroys the serial dependence the Newey-West correction exists for), whose pass rate is at most the test's size, not about it: a fitted model under the null scores below the train mean in expectation, so its pass rate falls well below nominal (round 1's probe: P(skill) 0.00 at R2 0; a design-review probe: 0.002 for a two-parameter fit), and the Newey-West machinery is calibrated separately on a mean-zero, dependence-preserving series (each configuration's centered, block-bootstrapped loss differential, its mean block length at least the loss differential's dependence length, h for an h-day overlapping target, so that the calibration series is not less dependent than the real one), whose rejection rate must lie within Monte Carlo error of nominal; Monte Carlo repetitions, seeds and a stopping rule (no level, repetition or configuration
 added after a result is read, except as a logged deviation); the duplication rule for Monte Carlo and trained-network
 numbers (Part 4.4); the decision rule that maps L5's outcomes to the two verdicts of E2, E3, E4, E6 and E7 (Part 1.2), including
-what is inconclusive (the rules, margins and tests of E0, E1 and E5, whichever line delivers their evidence, and the rule that derives Part 1.2's SESOI are fixed earlier, in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, which passes its own review round (Part 4.5) and is pushed before any LD, L0 or L1 result is read, its sha256 a constant the LD, L0 and L1 scripts check and their outputs record; it also carries, from Q6, the use case by horizon table of metrics and thresholds, which the Overtoad ratified on 2026-12-04 (its v1.1), and fixes the horizon grid; L5's own file is written in Phase 2, with those results in hand, and records the SESOI values that rule yields, per use case and horizon); and a commitment to report every run, with a deviation log. It passes its own review round (Part
+what is inconclusive (the rules, margins and tests of E0, E1 and E5, whichever line delivers their evidence, and the rule that derives Part 1.2's SESOI are fixed earlier, in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, which passes its own review round (Part 4.5) and is pushed before any LD, L0 or L1 result is read, its sha256 a constant the LD, L0 and L1 scripts check and their outputs record; it also carries, from Q6, the use case by horizon table of metrics and thresholds, which the Overtoad ratified on 2026-12-04 (its v1.1), and fixes the horizon grid; L5's own file is written in Phase 2 (its v1.0: Part 14.11), with those results in hand, and records the SESOI values that rule yields, per use case and horizon); and a commitment to report every run, with a deviation log. It passes its own review round (Part
 4.5), is pushed as a signed commit before the first L5 run, its sha256 recorded then (in the L5 note and as a constant the
 L5 scripts check); every L5 output records it, and the scripts refuse to run when the file's sha256 differs from it.
 
@@ -1102,6 +1102,35 @@ PR-0.5 requires; none moves a number. It adds no departure from this plan (twent
 Its Part 9 widens the carry item C3-16 to a market-wide median holding an effect whose mapped R2 is that of the
 cross-sectionally demeaned target, Feng et al.'s three mean cross-sectional rank ICs being market-wide by S4. The
 scripts that held v1.4's sha256 hold v1.5's from the same pull request.
+
+### 14.11 Line L5's pre-registration v1.0 (v0.12, 2026-12-31)
+
+`reports/2026-12-03_lmu-skill-reevaluation/l5/preregistration.md` v1.0, sha256
+`403fa815d67affb9e38749e834ba893d07551281f7636b8dd5cd490132446a97` (also in `preregistration.sha256` beside it), is the file
+Part 10 asks for before the first L5 run. It is pushed as a signed commit and binds from that push; no run of line L5 exists.
+It had the review round of Part 4.5: round 1 on its v0.4 (six lanes, 66 findings,
+`reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round1_record.md`) and a second look on its v0.5 (two
+lanes, 20 findings, and one lane checking both,
+`reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round2_record.md`). It cites this plan as v0.11, the
+version it was reviewed against.
+
+- **Rulings.** It carries 65 rulings of the Overtoad's on line L5's questions: 22 of 2026-12-13 (L5D), 21 of 2026-12-14 and
+  2026-12-19 (L5P), 18 of 2026-12-20 to 2026-12-29 (L5V), and the review round's four (L5R-Q1, L5R-Q2 and L5R-Q3 of 2026-12-30,
+  and L5R-Q6 of 2026-12-31T10:49:48Z). Eight were made after a value of line L5's was computed and read, and are labeled post hoc; its L5-12.3 (l) names them. On L5R-Q6:
+  candidate A, one Holm family over the units of the supported branch of E3's presence, the unadjusted verdict beside it.
+- **Values.** It prints the values Part 10 has it record (the SESOI per use case and horizon among them), computed by a
+  separate values lane before the review. They are in `values.json` beside it, with their code and its inputs; `SHA256SUMS` there
+  (sha256 `3747ad5c2d39fdd76ea401b33c39cacb5b252f25cce4f6a891e0d7f4e6717d45`) lists every file.
+- **Departures from this plan**, five, its L5-0.6: (1) heavy runs are not announced to the adjacent session, whose arc has closed;
+  (2) gate G1's first condition is read as met although N2 did not pass, since no L5 run uses the decoder N2 failed on; (3) the timing
+  probes run after the push; (4) K1 trains in float64 throughout, listed although the review round judged it no departure; (5) under
+  its cap of CPU hours, blocks of T1.2 and T3.5 are cut in a fixed order. The Phase-1 pre-registration's twenty-two stand.
+- **Gate G1** (Part 4.2) asks that this file has passed its review round and is pushed: met. Its other conditions are read as that
+  file's Part 10 states them.
+- **Log.** Deviations and later versions are logged in `preregistration_log.md` beside it.
+
+The Phase-1 pre-registration stays at v1.5 and governs wherever both speak. This version changes no rule, gate or benchmark of
+this plan: its Status line, one pointer in Part 10 and this Part are all that is new.
 
 ---
 

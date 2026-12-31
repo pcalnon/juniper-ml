@@ -1,0 +1,16 @@
+[
+ {
+  "id": "L5V-Q16-A-G2",
+  "class": "CANDIDATE A (question L5V-Q16, lane L5QZ, checked by lane L5Q16C, session 14; post hoc, PR-0.5; not applied)",
+  "reason": "Lane L5Q16C's L5Q16C-2 (tmp/reeval/l5/q16_check/findings.txt): under A, q's own difference no longer blocks and three checks are applied to new subjects after a run on real inputs, so G2's 'fixed before either path runs' and 'A disagreement blocks the value' name the exception, as candidate C's G2 text does.",
+  "old": "the tolerance fixed before either path runs.",
+  "new": "the tolerance fixed before either path runs (one exception: V11's q and m_U3 are judged by their parts, their own difference recorded and not blocking, the parts' checks at tolerances fixed before either path ran, three of them applied to their subjects after the values run of session 14; ruled: L5V-Q16 A, post hoc)."
+ },
+ {
+  "id": "L5V-Q16-A-V11",
+  "class": "CANDIDATE A (question L5V-Q16, lane L5QZ, checked by lane L5Q16C, session 14; post hoc, PR-0.5; not applied)",
+  "reason": "Lane L5QZ's QUESTIONS_L5V_Q16.txt (tmp/reeval/l5/q_near_zero/) as checked by lane L5Q16C (L5Q16C-1, L5Q16C-6). Candidate A, VALUES_SPEC's V11: q's duplicate judged by its parts.",
+  "old": "likelihood fits).",
+  "new": "likelihood fits). q's duplicate is judged by its parts (ruled: L5V-Q16 A, post hoc; G2's exception): the same stronger baseline (exactly); GARCH(1,1)'s mean QLIKE within the likelihood fits' 1e-3 relative in every unit, and HAR's, where HAR is the stronger, within the least-squares parts' 1e-6 relative; the train-mean forecast's mean QLIKE within its own 1e-12 relative; the noise floor each path's q reads (its row-weighted mean of NF_h's printed values) within 1e-12 relative; and the two paths' formulas for q applied to the same inputs within 1e-12 relative. The two paths' q and m_U3 and their relative differences are recorded, not blocking, since a test relative to q magnifies an accepted loss difference without limit as q nears 0."
+ }
+]

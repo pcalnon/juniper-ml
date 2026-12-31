@@ -1,0 +1,264 @@
+FINDINGS -- review round 1 on line L5's pre-registration draft v0.4, lane F (fidelity to the sources)
+Reviewed: tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md (sha256 15d988e5bece9ef592a1a6266433c9c40e23c3b45c6a1494a575e56b0bda23a5)
+          tmp/reeval-l5-prereg-r1/VALUES_SPEC_v0_4_frozen.txt (sha256 c304b885c30809d9b3d9ed022e93b1b8a0b7b3a8683c0cc3fe20f2856426d0fe)
+Lane directory: tmp/reeval-l5-prereg-r1/lane-F/ (scripts/, out/, LOG.md). Worktree HEAD 797d6ff12 (juniper-ml#3188).
+Written 2026-12-29 (UTC).
+
+=====================================================================================================================
+HEADER
+=====================================================================================================================
+Frozen files: `sha256sum -c frozen.sha256` was OK at the first step and OK after the last (LOG.md steps 1 and 31).
+No frozen file's sha256 moved while this lane worked.
+
+Counts: 10 findings. MAJOR 1, MINOR 2, NIT 7; BLOCKER 0. Class POST-HOC 1 (F-1, a correction the documents require),
+TEXT 9. No RULED-TEXT, VALUE or QUESTION finding. fixes_draft.json holds 9 entries (F-1a, F-1b, F-2a, F-3a, F-3b,
+F-4, F-5, F-7, F-8), fixes_values_spec.json 2 (F-2b, F-6); F-9 and F-10 carry no JSON entry. Both apply with the
+arc's applier in --strict mode on the frozen files, exit 0 (apply_draft.out, apply_values_spec.out and their .exit
+files). No fix touches a ruled text (out/ruled_guard.txt) or a printed value.
+
+Every "as recorded in <file>, to be re-derived by the review round" of v0.4, with its result:
+  1. L5-1.4 (line 71), the L2 note's D4.2 (block counts B per ticker at both look-backs): MATCH with the note's D4.2
+     (its line 121: N 1,522 and N 1,554) and with the pool sizes on record for the 2015-2022 pools; DEFECT in the
+     sentence's reach ("for every pool"): F-2.
+  2. L5-3.3 (line 171), the L4 note's Part 6 (8e-6 to 9e-6, 5.1e-5 at T, 7.2e-3 to 1.81e-2; theta = T - 0.5,
+     rho = s/T): MATCH with the L4 note. The re-derivation "for N6's setup" was NOT DONE: F-10.
+  3. L5-4.9 (line 226), the plan's T1.3 row (the oracle R2's means and standard deviations): MATCH.
+  4. L5-6.6 (line 251), the plan's T2.2 row: MATCH; and the published figures against the two papers under papers/
+     (pdftotext, out/voelker.txt and out/plmu.txt): 92.65 (Voelker et al. 2019, Table 1, FF-baseline, test), 97.15
+     (its section 3.2 and Table 1; n = 212, d = 256), 98.49 (the parallel-LMU paper's Table 2; d = 468, theta = 784):
+     MATCH. Its "(proposed, to be checked against the parallel-LMU paper's protocol by the review round)": checked,
+     F-10.
+  5. L5-7.2 (line 260), the plan's T3.2 row: MATCH (the +0.010 to +0.030 prior also against the study's F.2).
+  6. L5-7.9 (c) (line 270), the plan's pooled-design paragraph (0.44, 0.60, 0.32 to 0.89): MATCH.
+  7. L5-9.7 (line 304), l1/prisma.json `stopping_rule.coverage_limit_part5`: MATCH (records coded unread; the audit's
+     four figures; kept retrieved and not assessed; reports sought and not retrieved; database searches never sought;
+     `rounds_not_started`). out/l1.txt, out/l1b.txt.
+  8. L5-2.3 (lines 118 and 131), "counts ... as recorded in RULINGS_NEEDED.txt and determinability.json (way (iv))":
+     24 of 24 cells' class and (effects, groups) MATCH `rulings_s8_counts_four_ways.rows.iv` and `pes_by_h_kind`;
+     PR-5.4's row counts MATCH `pr54_by_h` and RULINGS_NEEDED.txt lines 20 to 22. out/l1d.txt.
+
+Re-derived and MATCHED (beside the eight above):
+  - sha256: the plan v0.11 and v0.10, the Phase-1 file v1.5 and v1.4, values.json, the 16 revision files of the
+    draft and VALUES_SPEC (rev4 to rev8, rev6_base, rev8_checked, v0_4_checked, and the s14 v0.4 pair, equal to the
+    frozen pair), the patched questions and ANSWERS.txt of 2026-12-13 and their archived copies, RULINGS_NEEDED.txt,
+    TABLE_checked.json, catalogue.json, determinability.json, vol_truth.json, V0.json, TOLERANCES.json, the values
+    code's SHA256SUMS, the archive's sha256 in setup_record.json, VALUES_SPEC's six older prefixes (5ec41f8f,
+    36049fdb, 8c736876, 85506261, cc117242, f722a049). Every prefix the two files print was checked against its
+    file. out/sha_header.txt and LOG.md steps 19, 25, 26.
+  - Paths: 354 path tokens of the draft (out/paths_draft.txt); every full path exists or is a planned name the draft
+    marks as planned (reports/.../l5/*, the L5 note, util/ad-hoc/<creation date>_lmu_reeval_l5_*.py) or a relative
+    form of an existing file; 112 bare names each found in the directory named beside them (out/bare.txt).
+  - The plan: Part 10's rows T1.1 to T3.5, "Method", the pooled design; Parts 1.2, 4.2, 4.3, 4.8, 12, 13; the C5
+    row; v0.10 against v0.11 by read-only git (the status line and Part 14.10 only).
+  - The Phase-1 file: PR-0.1 to PR-0.7 (its 22 departures), PR-1.2a to PR-1.2e, PR-1.3, PR-2.1 to PR-2.4, PR-3.1 to
+    PR-3.9, PR-4.4, PR-4.6, PR-4.7, PR-5.4 to PR-5.6, PR-6.4 to PR-6.6, Parts 7, 8 and 9: every citation and
+    quotation checked holds, except the two quotations of F-5 and F-6. I found no rule of the draft that loosens or
+    contradicts a Phase-1 rule; F-1 is a sentence that misstates what two of the draft's own rules read.
+  - The Phase-1 log: every row time the draft cites exists (2026-12-03 (LD's landing), 2026-12-04T01:35:00Z and
+    07:21:04Z, 2026-12-05T10:01:10Z, 2026-12-08T04:30:09Z, 2026-12-10T22:53:54Z, 2026-12-11T22:32:51Z,
+    2026-12-12T04:26:35Z).
+  - The L2 note's D4.1 to D4.8 (routes, sizes, biases, the Fieller form's sentence "Whenever mean L_baseline > F_h",
+    Table 9, D4.8's items 1 to 14); the L2 scripts' text (floor_m2's bounds and starts, 0.9999, floor_from_table,
+    _garch_et_rv, LARGE_B's lag); the L4 note's Parts 2, 6 and 9; the L0 note's Parts 4, 6 and 7 and its outputs
+    (N6's setup; cell_grades.json's 1,004 cells and three grade counts; d 24 and 32 all DEFECT; d 1 to 12 none;
+    n3_step_matrices.json's two mean seconds), except the wording of F-3 and the key path of F-8.
+  - The LD output: 44 datasets, none excluded as a dataset; the EXCLUDED and CORRECTED column lists and their dataset
+    counts; the 16 all-USABLE datasets; the placebo's columns; the fold geometry.
+  - The study: A.4, F.2, G.1, I.3; its grids g06 and g10 for rows (a) to (d) and the positive control; the
+    validation-laneB scripts' seeds, levels and eps.
+  - The rulings' record: the three archives' ANSWERS.txt against the header's counts, candidates and times (22
+    answers of 2026-12-13, 20 A and 2 B; 21 of 2026-12-14 and 2026-12-19, one C; L5V-Q1 to Q13 and Q15 to Q19, one B);
+    every ruling citation in the draft carries its dialog's time (126 lines of out/citations_draft.txt; L5D's with
+    milliseconds); L5D-Q10, L5P-Q5 and L5V-Q14 never cited as rulings, as the header says. The ruled texts' wording
+    is lane T's lens and was not compared here.
+  - Pull requests by read-only git: #2923, #2942, #2949, #2950, #2959, #2962, #3019, #3039, #3061, #3091, #3097,
+    #3139, #3157, #3188: numbers, dates and the two squash prefixes hold; merge times within 1 s of the squash
+    commits' committer dates except #3157's (F-9).
+  - L5-11.1's run record against values_run/ and values_run2/ (COMMAND.txt, ARGS.txt, STATUS.txt, driver.log's last
+    lines; never out/ of the first): start and end times, exit codes, the counts of blocking and non-blocking
+    differences and of comparisons, the code directories, CHANGES_REV6B.txt's rounds, REPIN_DONE_REV8.txt.
+  - values.json's meta (the draft and VALUES_SPEC revisions it pinned, the Phase-1 version, the catalog's sha256, the
+    checked table) and its top-level keys and their sizes against VALUES_SPEC's OUTPUT, V2 to V6 and V12 counts
+    (1,536 = 612 + 924; 92; 1,612; 48; 24). No printed value was compared: lane V's lens.
+  - Counts by this lane's arithmetic: L5-12.5's classes (11, 1, 2, 2, 15 = 31); VALUES_SPEC V3's cells (552 + 30 P_L;
+    432 + 30 P_L distinct; 504 + 210 P_L); V10's 84 pairs (D 44, C 40), 672 and 336,000; V5's 76; V2's 92.
+  - L5-12.4's limits L1 to L9 against RULINGS_NEEDED.txt lines 157 to 195.
+  - Quotations: 80 double-quoted spans of the draft and 20 of VALUES_SPEC searched verbatim in the documents of
+    record (out/quotes_*.txt); those not found verbatim read by hand: all hold but F-5 and F-6.
+  - Version and status statements through L5V-Q19: the header's, L5-0.3 (a)'s, L5-0.7's and the traceability
+    paragraph's hold, but for F-4 and F-7.
+
+Not done or not verifiable by this lane: see F-9 (a merge time needs the forge), F-10 (N6's-setup expected outcome),
+and the note at the end.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID: F-1
+SEVERITY: MAJOR
+CLASS: POST-HOC (a correction the documents already require; no rule, margin, threshold or test changes)
+LOCATION: L5-2.4 (b), the note after q's table, frozen draft line 142; its twin in L5-12.5's closing list, line 397
+  (NPV4-2).
+DEFECT: The draft says of the one unit where q lies above 1 (sector5 2017-2024 at look-back 32, h 63) that "no
+  verdict reads it" (m_U3 = delta_3 q there), "since U3's shares read m_U3 at h 1 ... and E2's share at h 1". Two of
+  the draft's own rules read delta_3 q at that unit. The settlement looked at the shares only. It is the same
+  omission that lane L5F10 found for the units where q is below 0 (NPV4Q19-1) and that L5-9.3 (a) now states for
+  them; nobody carried it to the unit where q is above 1.
+EVIDENCE: L5-9.10 (line 307): "on volatility targets U5's floor is PR-2.1's F_U3 ..., compared with delta_3 q, which
+  needs no T1.2 run ... and is measured wherever T3.2 runs, D at every h included (L5-7.2; open point P31)". L5-7.2
+  (line 260): "RV_h at every h of the grid ...; on D, C1 to C3 and the pooled design". The unit is a D dataset at
+  h 63. L5-9.3 (a) (line 293): E3's presence is read "on a target above the floor (... F_U3 below delta_3 q on
+  volatility targets ...)", and the same line says T3.2's alignment contrast is read at every such unit of T3.2
+  ("at h 3 to 63 no unit is such a unit" is said of q at or below 0 only). The line's account, read after this
+  derivation: tmp/reeval/l5/v0_4_check/findings.txt, L5V4C-5: "no verdict reads m_U3 at h 63 (PR-3.2: shares at
+  h 1; L5-6.5 at h 1)": shares only.
+  What it could move, without values: nothing by the rules, which already read delta_3 q there; the sentence is
+  what is wrong. At that unit delta_3 q is above delta_3 (sign of q - 1: positive), so "F_U3 below delta_3 q" is met
+  more easily than at a unit with q below 1: U5's measurability on the volatility target leans toward measurable,
+  and E3's presence toward a target "above the floor" (SUPPORTED or REFUTED reachable), on one dataset at one
+  horizon, where both baselines lose to the train mean.
+FIX: fixes_draft.json F-1a and F-1b: say that no share reads it and that U5's measurability and E3's presence read
+  delta_3 q there as at every unit, by the rules as written. POST-HOC in the brief's sense (it restates what a
+  verdict reads, after the values were read); the documents require it (L5-9.10, L5-9.3 (a), PR-2.1, which bounds
+  no q), so it is a correction, not a choice. For the Overtoad: on the units where q is below 0 the documents also
+  settled the reading and he chose to rule (L5V-Q19). The orchestrator should put this unit to him the same way:
+  accept the rules as written where q is above 1, or rule.
+
+ID: F-2
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-1.4, frozen draft line 71; VALUES_SPEC G5, frozen line 190.
+DEFECT: After the block counts "as recorded in the L2 note's D4.2", the draft says they "hold for a one-ticker pool
+  at both look-backs and for every pool at look-back 32; at look-back 64 a multi-ticker pool's cut falls inside a
+  date ..., so each ticker of a five-ticker pool holds 1,268 eval rows at h 1". That is true of the 2015-2022 pools
+  only. Ten of the twenty study datasets (the 2017-2024 and 2019-2026 pools) have other sizes, and for them the
+  pattern is the reverse: the cut falls inside a date at look-back 32, not at look-back 64. VALUES_SPEC G5 repeats
+  the look-back-64 clause for "a multi-ticker pool".
+EVIDENCE: values.json, `meta.timings.v2_dataset_cpu_s.<dataset>.rows` (counts of windows, no result): 1,554 and
+  1,522 per ticker on every 2015-2022 dataset; 1,551 and 1,519 on aapl, megacap5 and sector5 2017-2024 and on
+  megacap5 and sector5 2019-2026 (out/pool_rows.txt). Line LD's `fold_geometry` in
+  ld/rulings_and_corrections.json gives the same folds: aapl_2017-2024_lb32 n_eval 258 per fold (5 x 258 = 1,290,
+  not 1,295); megacap5_2017-2024_lb32 1,292 per fold (7,755 // 6; not a multiple of five); megacap5_2017-2024_lb64
+  and megacap5_2019-2026_lb64 1,265 per fold (7,595 // 6; a multiple of five, so 1,265 per ticker, not 1,268)
+  (out/ld2.txt). The L2 note's D4.2 (its line 121) names its designs' sizes, N 1,522 and N 1,554, so the note is
+  right and the draft's generalization is not.
+  What it moves: no rule (the rule is floor(n_k / h) in-fold blocks, and "the values lane records each ticker's
+  counts from the archive"); the stated B at h 1 for five datasets at look-back 32, and which look-back has cuts
+  inside a date for eight five-ticker datasets.
+FIX: fixes_draft.json F-2a; fixes_values_spec.json F-2b. Not post hoc: a description of the data's geometry, from
+  counts on record.
+
+ID: F-3
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-4.2, frozen draft line 187; L5-10.1 (c), line 317.
+DEFECT: "`l0/cell_grades.json`: the d 16 cells at the data-driven theta are DEFECT only at look-back 256" and "every
+  look-back-32 and look-back-64 cell at the data-driven theta at d 16" (graded ADEQUATE or better) do not say what
+  the file says. They hold for the cells with no theta multiplier but 1. The file also grades cells whose theta is
+  the data-driven one taken with other multipliers, and 44 of those are DEFECT at look-backs 32 and 64.
+EVIDENCE: cell_grades.json, d 16, `theta_cfg` null: at look-back 32, 156 ADEQUATE and 22 DEFECT; at look-back 64 the
+  same; at look-back 256, 16 and 2. The 22 at each of 32 and 64 are all cells with `input_set.theta_multipliers`
+  [0.05, 0.2, 1.0, 3.0], [0.05, 0.2, 1.0], [0.1, 0.33, 1.0] or [0.25, 1.0]; every cell with multipliers null or
+  [1.0] is ADEQUATE there (out/l0_grades2.txt). None of L5-4.2's rows takes multipliers (the study's grids g06 and
+  g10: out/study_grids.txt), so the conclusion "the eigen route serves d 16" holds for this set.
+  What it moves: nothing for the set as fixed. Gate G1 (c) is checked per run, and a configuration PR-4.6's
+  re-selection adds (L5-4.2 (e)) could be one with multipliers; the parenthesis as written would license the eigen
+  route for it by a statement the file does not support.
+FIX: fixes_draft.json F-3a and F-3b (the scope stated; no rule changes, G1 (c) already conditions on the grade).
+
+ID: F-4
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-10.2, frozen draft line 319.
+DEFECT: "the test rulings (line L2's D4, in the L2 note since its v0.6)". D4-R1 to D4-R6 have been in the L2 note
+  since its v0.2; v0.6 is only the version the draft's v0.1 cited.
+EVIDENCE: read-only git over the note's versions (out/l2_versions.txt): six D4-R headings at v0.2 (bebfd3ba0,
+  2026-12-05) and at every later version to v0.7; the note's status line says v0.3 to v0.7 record moves of scripts
+  and rulings "wherever v0.2 treated P1 and P2 as open". The sentence is not in L5D-Q2's candidate text (no archived
+  question file holds "since its v0.6"), so it is not a ruled text.
+FIX: fixes_draft.json F-4.
+
+ID: F-5
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-2.2 (a), frozen draft line 103 (the lead-in to p_h, before ruling L5D-Q23's text).
+DEFECT: PR-2.1 is quoted as "the probability that the sign of the oracle forecast of the structure the verdict is
+  judged on changes between consecutive h-blocks, fixed with that structure before any result". PR-2.1 has a
+  parenthesis after "judged on" that the quotation drops without an ellipsis: "(T1.2's in-span structure unless
+  L5's pre-registration names another: PR-3.2)". VALUES_SPEC V3 quotes the same clause with " ... ".
+EVIDENCE: the Phase-1 file, PR-2.1's first bullet (its line 381). The lead-in is the editor's: L5D-Q23's candidate A
+  text begins "p_h: the oracle forecast of a scored block's target" (the archived QUESTIONS_FOR_THE_OVERTOAD.txt,
+  line 404), and "operationalization" is in no archived question file.
+FIX: fixes_draft.json F-5 (an ellipsis).
+
+ID: F-6
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: VALUES_SPEC V2, "Rules", frozen line 245.
+DEFECT: PR-2.1's sentence on m_h is quoted without the words ": PR-1.3" that close its parenthesis ("(for each
+  scored h-block, the mean of the same ticker's later h-blocks in its fold: PR-1.3)").
+EVIDENCE: the Phase-1 file, PR-2.1's first bullet (its lines 381 and 382).
+FIX: fixes_values_spec.json F-6.
+
+ID: F-7
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-0.7 (4), frozen draft line 52.
+DEFECT: "(4) the review round runs on v0.4, the complete text (`tmp/reeval/l5/prereg_draft/REVIEW_LENSES.txt`)". The
+  round ran on that file as amended: tmp/reeval/briefs/L5_PREREG_REVIEW_COMMON.md calls the lens file "written for
+  v0.2", and tmp/reeval/briefs/L5_PREREG_REVIEW_LANES.md amends each of its five lenses for v0.4 and adds a sixth
+  lane (V, the values as printed).
+EVIDENCE: REVIEW_LENSES.txt (lanes F, S, D, B, T); L5_PREREG_REVIEW_LANES.md (lanes F, S, D, B, T, V; its line 1:
+  "the six lanes' own briefs"); L5_PREREG_REVIEW_COMMON.md, lines 1 and 10 ("common brief for its six lanes";
+  "written for v0.2").
+FIX: fixes_draft.json F-7. The editor who writes the Review record may word it otherwise.
+
+ID: F-8
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-3.6, frozen draft line 174.
+DEFECT: "means of `points[].seconds` in `.../l0/n3_step_matrices.json`": the key is `result.points[].seconds`.
+EVIDENCE: n3_step_matrices.json's structure (out/l0_checks2.txt); the two means printed match.
+FIX: fixes_draft.json F-8.
+
+ID: F-9
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: the header's paragraph on the rulings of 2026-12-24 to 2026-12-29, frozen draft line 26.
+DEFECT: "juniper-ml#3157 (squash `5785903a`, merged 2026-12-27T02:12:27Z)". The squash commit's committer date is
+  2026-12-27T02:11:57Z, 30 s earlier. Every other merge time the draft prints is within 1 s of its squash commit's
+  committer date (#2962, #3019, #3039, #3061, #3091, #2942, #2950). 02:12:27Z is the time of tmp/reeval/RUNNING_LOG.md's
+  entry for the merge (its line 414), so the header probably prints the log entry's time.
+EVIDENCE: `git log --all -1 --format="%h %cI" --grep="(#3157)$"`: 5785903a5 2026-12-27T02:11:57Z (LOG.md step 23).
+FIX: none in the JSON: the forge's merge time cannot be read without the network. The editor checks it (`gh pr view
+  3157 --json mergedAt`) and prints that time.
+
+ID: F-10
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-3.3, frozen draft line 171; L5-6.6, line 251.
+DEFECT: Two markers hand the review round a task, and after this round neither says what happened.
+  (a) L5-3.3: the L4 note's figures are "to be re-derived by the review round for N6's setup, which differs (d at
+  most 16, band-limited white noise)". This lane did not re-derive them: the decoder's error at N6's setup is a new
+  computation in extended precision, not arithmetic on a file of record, and the round's rules allow no such run.
+  The rule itself is protected: the expected outcome is computed by two paths at run time, "they agree within their
+  Monte Carlo error or the expected outcome is not read".
+  (b) L5-6.6: "the validation split the last 10,000 training images (proposed, to be checked against the
+  parallel-LMU paper's protocol by the review round)". Checked: the paper says only "We use the standard
+  50k/10k/10k split" (its section 4.1), and does not say which 10,000 images; the size agrees, the choice of the
+  last 10,000 stays the draft's.
+EVIDENCE: out/plmu.txt (the paper's section 4.1); the L4 note's Part 6; the common brief's hard rule on values.
+FIX: none in the JSON (the editor's wording). Suggested: (a) "to be re-derived for N6's setup by this rule's two
+  paths before T1.1 is read (the review round checked the L4 note's figures only)"; (b) "(proposed; the parallel-LMU
+  paper states the standard 50k/10k/10k split and not which images: checked by the review round)".
+
+=====================================================================================================================
+NOTE: what this lane did not do
+=====================================================================================================================
+- No printed value of Part 2 was compared with values.json (lane V), and no ruled text was compared word for word
+  with its candidate text (lane T). The citations' times and candidates were.
+- "Any difference from the plan that L5-0.6 does not list": the plan's Part 10 rows, Method and pooled-design
+  paragraph and Parts 1.2, 4.2, 4.3, 4.8, 12 and 13 were read against the draft and no unlisted difference was
+  found; the comparison was by reading, not by a script, and the plan's other Parts were not read.
+- No path under tmp/reeval/l5/values_run/out/ and no other lane's directory was opened.

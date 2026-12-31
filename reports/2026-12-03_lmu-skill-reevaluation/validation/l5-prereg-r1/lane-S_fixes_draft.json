@@ -1,0 +1,47 @@
+[
+ {
+  "id": "S-1",
+  "old": "so m_U3 there is delta_3 q as in every unit, and no verdict reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5) (settled from the documents: lane L5V4C's settlement of lane L5F9's new point NPV4-2, no value chosen).",
+  "new": "so m_U3 there is delta_3 q as in every unit; no share reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5), while U5's measurability on the volatility target (L5-9.10: F_U3 against delta_3 q wherever T3.2 runs, D at every h included) and E3's presence through its target above the floor (L5-9.3 (a): T3.2's alignment contrast, read at every h, L5-7.2) read delta_3 q at that unit, by the rules as written, where it is larger than delta_3 (settled from the documents: lane L5V4C's settlement of lane L5F9's new point NPV4-2, no value chosen; its \"no verdict reads it\" corrected by review round 1's lane S after the values were printed, no rule changed)."
+ },
+ {
+  "id": "S-3",
+  "old": "no NF_h point, q or m_U3 is withheld. Two of the printed endpoints",
+  "new": "no NF_h point, q or m_U3 is withheld. In 27 of the 940 intervals printed, those of six (dataset, ticker) fits, NF_h's point lies below its own interval's lower end, and in none above its upper end: the percentile interval of the bootstrap refits ((a), ruling L5V-Q8) is not centered on the point, so an interval is read as the spread of the refits, a limit, and not as bounds that hold NF_h's point (review round 1's lane S: arithmetic on `values.json`, counts only). Two of the printed endpoints"
+ },
+ {
+  "id": "S-2",
+  "old": "no fit q reads there is weakly identified, and the sign is the same under each path's own NF_h and at the higher maximum (lane L5Q19C's `tmp/reeval/l5/q19_check/q19_sign_probe.out`, counts and signs only);",
+  "new": "no fit q reads there is weakly identified, and the sign is the same under each path's own NF_h and at the higher maximum (lane L5Q19C's `tmp/reeval/l5/q19_check/q19_sign_probe.out`, counts and signs only); the stronger baseline's mean QLIKE lies between those row-weighted ends in 52 units whose q is above 0 as well, that is in 64 of the 138 units none of whose intervals is withheld and in every one of the 22 units at h 1, so that at h 1, where U3's shares and E2's share read m_U3, the printed intervals fix the sign of q on no dataset (review round 1's lane S: arithmetic on `values.json` and `garch_outputs.json`, counts only; the 38 units that hold a withheld interval are not classed);"
+ },
+ {
+  "id": "S-4",
+  "old": "the more conservative of the bounds at b and 2b, B = 2,000, claimed when D's one-sided 95% upper bound is below 0 (the L2 note's D4.3; PR-1.3)",
+  "new": "the more conservative of the bounds at b and 2b, B = 2,000 (10,000 where the comparison's Holm level needs a tail beyond the 1st percentile, as it does in a family of sixteen: PR-3.1's rule for B, the bootstrap PR-1.3 names for this threshold; L5-8.2), claimed when D's one-sided upper bound at that Holm level, 95% for a comparison alone, is below 0 (the L2 note's D4.3; PR-1.3; the comparison's p-value, which L5-8.1's replication rule and Holm read, being the larger over b and 2b of the share of resampled D at or above 0: proposed)"
+ },
+ {
+  "id": "S-5",
+  "old": "The calibration reads no result: a centered series has mean 0 by construction.",
+  "new": "The calibration reads no result: a centered series has mean 0 by construction. b counts sessions: where the series a route tests holds one element per h sessions (R1's one row in h; U1's block returns), it is resampled at a mean block of b / h of its elements (two at b = 2h), never at b of its own elements (proposed: a series of the 14 to 19 blocks that h 63 leaves, resampled at a mean block of 126 or more of its elements, returns rotations of itself, whose centered mean is 0, so that the route would never reject there and would fail this two-sided criterion by construction)."
+ },
+ {
+  "id": "S-6",
+  "old": "and is not revised as the further seeds run.",
+  "new": "and is not revised as the further seeds run. Setting the count from the first three seeds' own spread still has a cost, though no mean is read: the count stays at three where their spread comes out small, so L5-6.3's Student-t tests on all n seeds reject above their nominal level (a synthetic check on normal paired differences, review round 1's lane S: the two one-sided tests and the lower bound against e_E2 each at about 0.06 to 0.08 at nominal 0.05 where the seeds' standard deviation is 0.5 to 1.5 times e_E2, and at 0.05 at a fixed count), and E2's presence from T2.1 is reported with that limit beside it."
+ },
+ {
+  "id": "S-7",
+  "old": "NOT MEASURABLE when it lies at or above. Where no design",
+  "new": "NOT MEASURABLE when it lies at or above and the share is not SUPPORTED (PR-3.3: \"and the result is not SUPPORTED\"). Where no design"
+ },
+ {
+  "id": "S-8",
+  "old": "REFUTED at most 1.25 with the interval excluding 1.25; INCONCLUSIVE between; censored floors as PR-3.6 states",
+  "new": "REFUTED at most 1.25 with the interval excluding 1.25; INCONCLUSIVE otherwise (PR-3.6: a ratio of at least 2 whose interval holds 2, or of at most 1.25 whose interval holds 1.25, included); censored floors as PR-3.6 states"
+ },
+ {
+  "id": "S-9",
+  "old": "the target replaced by a stationary block bootstrap of itself within each fold (mean block length PR-3.1's b at that horizon, never below h), never a permutation across dates",
+  "new": "the target replaced by a stationary block bootstrap of itself within each fold (mean block length PR-3.1's b at that horizon, never below h; in a dataset of several tickers the dates drawn once for all of them, so that a date's rows stay together as PR-3.1's joint bootstrap keeps them and as the tests' per-date sums assume, D4-R1: proposed, and T1.2's null arm likewise, L5-4.5), never a permutation across dates"
+ }
+]

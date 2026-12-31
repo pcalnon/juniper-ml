@@ -1,0 +1,62 @@
+[
+ {
+  "id": "Q6-cons-1 header, the entry",
+  "old": "These L5R-Qn are this file's labels, neither L5D-Qn, L5P-Qn, L5V-Qn nor the plan's Part 13 questions Q1 to Q7.\n",
+  "new": "These L5R-Qn are this file's labels, neither L5D-Qn, L5P-Qn, L5V-Qn nor the plan's Part 13 questions Q1 to Q7.\n**The ruling of <RULINGS-TIME>** and the second look: two lanes (L5R2S, the rules, and L5R2F, fidelity), each blind to the other, read v0.5 and its VALUES_SPEC on 2026-12-30 (session 16), frozen as `tmp/reeval-l5-prereg-r2/l5_prereg_v0_5_frozen.md` (sha256 `2c396766...`) and `VALUES_SPEC_v0_5_frozen.txt` there (sha256 `67ce1b65...`), and lane L5R2C checked both and merged their fixes (`check/findings.txt`, `DISPOSITIONS_R2.txt` and `merged_fixes_r2_draft.json` there). Of the two questions lane L5R2S drafted, L5R-Q4 and L5R-Q5, lane L5R2C settled both from the documents and neither was asked (`check/SETTLEMENT_L5R-Q4.txt` and `SETTLEMENT_L5R-Q5.txt` there; L5-9.3 (a), L5-6.1 (c)); one point no document settles, how E3's presence controls the number of its tests, went to the Overtoad (the question as checked, `check/QUESTIONS_L5R2_checked.txt`, whose candidate files are the record, and its form as checked, `DIALOG_FORMS_L5R2_checked.txt` there; the orchestrator put it on 2026-12-30 as two thread messages, in its own wording of that form with the same three options in the same order). The Overtoad ruled L5R-Q6 at <RULINGS-TIME>, the time at which the orchestrator recorded the answer, candidate A, the recommended one: one Holm family over the units of its supported branch, per target kind and horizon, the unadjusted verdict beside it (L5-9.3 (a)). It is post hoc (PR-0.5), made after v0.4 printed the values and before any run of line L5; it can move E3's presence from SUPPORTED toward INCONCLUSIVE only; it changes no printed value, no values code and no Phase-1 rule. The record is archived as `ANSWERS.txt`, which holds the messages as shown, with the question and its form as checked and the candidate's files, in `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-r2-rulings/` by the pull request that pushes this file.\n"
+ },
+ {
+  "id": "Q6-cons-2 header, Version line",
+  "old": "2026-12-27, 2026-12-29 and 2026-12-30 applied, the open points of v0.2 settled,",
+  "new": "2026-12-27, 2026-12-29 and 2026-12-30 and ruling L5R-Q6 of <RULINGS-TIME> applied, the open points of v0.2 settled,"
+ },
+ {
+  "id": "Q6-cons-2b header, rulings carried",
+  "old": "2026-12-29 and 2026-12-30 (below)",
+  "new": "2026-12-29 and 2026-12-30 and of <RULINGS-TIME> (L5R-Q6) (below)"
+ },
+ {
+  "id": "Q6-cons-3 introduction, post hoc",
+  "old": "ruling L5R-Q3, labeled post hoc (L5-2.4 (b)), ruling L5R-Q2, before any result it governs (L5-4.10) (the rulings of 2026-12-30, the header),",
+  "new": "ruling L5R-Q3, labeled post hoc (L5-2.4 (b)), ruling L5R-Q2, before any result it governs (L5-4.10) (the rulings of 2026-12-30, the header), and, in the second look, ruling L5R-Q6, post hoc (L5-9.3 (a); the ruling of <RULINGS-TIME>, the header),"
+ },
+ {
+  "id": "Q6-cons-4 L5-0.3 (a)",
+  "old": "and the contrast and the family of U5's floor on a volatility target (ruling L5R-Q3: labeled post hoc) (the rulings of 2026-12-30, the header);",
+  "new": "and the contrast and the family of U5's floor on a volatility target (ruling L5R-Q3: labeled post hoc) (the rulings of 2026-12-30, the header), and the one the second look raised on v0.5, likewise after the values were printed and before any run of line L5: how E3's presence controls the number of its tests (ruling L5R-Q6: post hoc, PR-0.5) (the ruling of <RULINGS-TIME>, the header);"
+ },
+ {
+  "id": "Q6-cons-5 L5-12.3 (l)",
+  "old": "the third, ruling L5R-Q2, is not post hoc, no T1.2 result existing (L5-4.10);",
+  "new": "the third, ruling L5R-Q2, is not post hoc, no T1.2 result existing (L5-4.10); and for the second look's one ruling, L5R-Q6, post hoc (PR-0.5), made after v0.4 printed the values, on how E3's presence controls the number of its tests: one Holm family over the units of its supported branch, per target kind and horizon, the unadjusted verdict beside it; it can move E3's presence from SUPPORTED toward INCONCLUSIVE only (L5-9.3 (a); the ruling of <RULINGS-TIME>, the header);"
+ },
+ {
+  "id": "Q6-cons-6 L5-12.5",
+  "old": "K1's float64 training is no departure from the plan: L5-0.6 (4)).\n",
+  "new": "K1's float64 training is no departure from the plan: L5-0.6 (4)). The Overtoad's ruling L5R-Q6 of <RULINGS-TIME> settles the one point it raised that no document does, no open point of v0.2 either (the header; L5-0.7 (4)): how E3's presence controls the number of its tests, one Holm family over the units of its supported branch, per target kind and horizon, the unadjusted verdict beside it (L5-9.3 (a); lane L5R2S's L5R2S-2, drafted by lane L5R2C; post hoc, PR-0.5).\n"
+ },
+ {
+  "id": "Q6-cons-7 L5-12.1",
+  "old": "which branch of E3's presence reads the floor, L5-9.3 (a): ruling L5R-Q1).",
+  "new": "which branch of E3's presence reads the floor, L5-9.3 (a): ruling L5R-Q1; how it controls the number of its tests, L5-9.3 (a): ruling L5R-Q6)."
+ },
+ {
+  "id": "Q6-cons-8 introduction, the choices ruled",
+  "old": "and those review round 1 raised, ruled on 2026-12-13,",
+  "new": "those review round 1 raised, and the one the second look raised, ruled at <RULINGS-TIME>, the others ruled on 2026-12-13,"
+ },
+ {
+  "id": "Q6-cons-9 L5-0.7 (3)",
+  "old": "nor from review round 1's fixes and rulings, which change no printed value:",
+  "new": "nor from review round 1's fixes and rulings or from the second look's, which change no printed value:"
+ },
+ {
+  "id": "Q6-cons-10 L5-0.7 (4)",
+  "old": "aimed at what round 1 changed (the plan's Part 4.5),",
+  "new": "aimed at what round 1 changed (the plan's Part 4.5), the one question it raised that no document settles ruled at <RULINGS-TIME> (ruling L5R-Q6, the header),"
+ },
+ {
+  "id": "Q6-cons-11 Part 2's lead",
+  "old": "and the rulings of 2026-12-30 (L5R-Q1 to L5R-Q3, the header), made after the printing, change none of them either.",
+  "new": "and the rulings of 2026-12-30 (L5R-Q1 to L5R-Q3, the header), made after the printing, change none of them either, nor do the second look's fixes and ruling L5R-Q6 (the header)."
+ }
+]

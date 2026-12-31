@@ -1,0 +1,32 @@
+[
+ {
+  "id": "D-F1 (finding D-2)",
+  "old": "and no verdict reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5)",
+  "new": "and no share reads it, since U3's shares read m_U3 at h 1 (PR-3.2: \"h = 1 for the study's cells\") and E2's share at h 1 (L5-6.5); two conditions read delta_3 q there as in every unit, U5's measurability on the volatility target at h 63 on that dataset (L5-9.10: F_U3 against delta_3 q wherever T3.2 runs, D at every h included) and E3's presence where T3.2's alignment contrast is read there (L5-9.3 (a): F_U3 below delta_3 q; L5-7.2), and each is reported with q above 1 stated beside it, the stronger baseline there losing to the train-mean forecast"
+ },
+ {
+  "id": "D-F2 (finding D-1, statement only)",
+  "old": "(proposed: lane L5TS's settlement of the wider part of lane L5Q13C's L5Q13C-3).",
+  "new": "(proposed: lane L5TS's settlement of the wider part of lane L5Q13C's L5Q13C-3). With no direction drawn, the T1.2 cells of T3.1's (i) and of T3.3's two statistics hold no random draw: the noise is the one realized path (L5-4.5) and the injected signal one series, so a level's 200 repetitions are one run, as the level-0 repetitions are (L5-4.5), its detection rate is 0 or 1, and L5-1.11's second Monte Carlo run repeats it; T3.1's (ii) and (iii), one column each, draw a sign alone, so a level's repetitions are two runs; only the null arm's resamples vary there. This sentence states the fact and fixes no rule: how L5-4.8's probit and intervals, L5-4.10's interval of m_u, L5-4.9 (a)'s check and L5-1.11's duplication are read for these five predictors is open (review round 1, lane D's finding D-1)."
+ },
+ {
+  "id": "D-F3a (finding D-9)",
+  "old": "(settled from the documents: lane L5R7C's settlement of lane L5F7's new point NPR7-1, `tmp/reeval/l5/rev7_check/findings.txt`, no value)",
+  "new": "(settled from the documents on 2026-12-24, after the values run of session 14, which is not of record, and before the run of record: lane L5R7C's settlement of lane L5F7's new point NPR7-1, `tmp/reeval/l5/rev7_check/findings.txt`, no value)"
+ },
+ {
+  "id": "D-F3b (finding D-9)",
+  "old": "(settled from the documents where they name the implementation: lane L5R8FC's settlement of lane L5F8F's new point NPR8F-1, `tmp/reeval/l5/rev8f_check/findings.txt`, no value)",
+  "new": "(settled from the documents where they name the implementation, on 2026-12-26, after the values run of session 14, which is not of record, and before the run of record started: lane L5R8FC's settlement of lane L5F8F's new point NPR8F-1, `tmp/reeval/l5/rev8f_check/findings.txt`, no value)"
+ },
+ {
+  "id": "D-F4 (findings D-4, D-5, D-6)",
+  "old": "the structure's lag-1 autocorrelation, the per-ticker and pooled R2 actually injected;",
+  "new": "the structure's lag-1 autocorrelation, the per-ticker and pooled R2 actually injected; for the in-span structures, the share of the injected signal's variance that each input's memory columns carry (in raw coordinates a direction lies almost wholly on the columns of the input of largest scale among those it is drawn over: L5-4.4 (b), (e)), and for the non-linear structure the R2 of its linear projection on the configuration's memory columns over the pool's rows (He2(u) has no linear projection under Gaussianity only: L5-4.4 (c)), each a description of the injected signal that reads no result;"
+ },
+ {
+  "id": "D-F5 (finding D-7, statement only)",
+  "old": "REFUTED when two one-sided tests at +-e_E2 both reject at alpha 0.05 (equivalence); INCONCLUSIVE otherwise.",
+  "new": "REFUTED when two one-sided tests at +-e_E2 both reject at alpha 0.05 (equivalence); INCONCLUSIVE otherwise. Where D's one-sided 95% upper bound lies below -e_E2 (the model's best readout better than K1 by more than the margin), equivalence fails and the verdict is INCONCLUSIVE by the plan's row as written, reported with that direction beside it; T2.2's condition (L5-6.6) is then met by a result that does not favor E2, and the log says so."
+ }
+]

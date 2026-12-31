@@ -1,0 +1,3 @@
+normal iid blocks, B 14 (h 63): the t is exact (size 0.05); calibrated rate 0.047 at b, 0.033 at 2b; passes both 0.18; fails low at 2b 0.61, fails high at either 0.21
+normal iid blocks, B 19 (h 63): the t is exact (size 0.05); calibrated rate 0.043 at b, 0.032 at 2b; passes both 0.29; fails low at 2b 0.59, fails high at either 0.11
+normal iid blocks, B 59 (h 21): the t is exact (size 0.05); calibrated rate 0.047 at b, 0.042 at 2b; passes both 0.54; fails low at 2b 0.31, fails high at either 0.13

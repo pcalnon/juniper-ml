@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5Q15C-1-S-V11",
+  "class": "SETTLED from the documents (lane L5Q15C's L5Q15C-1; candidate-neutral, applied before any candidate of L5V-Q15)",
+  "reason": "Lane L5Q15C's check of question L5V-Q15 (tmp/reeval/l5/q15_check/findings.txt, QUESTIONS_L5V_Q15_checked.txt); the point is lane L5VD's cause C3 (tmp/reeval/l5/values_run_diag/FINDINGS.md, question 3), drafted by lane L5QP (tmp/reeval/l5/v11q_point/). VALUES_SPEC's V11 states the same rule as the draft's L5-2.4 (b).",
+  "old": "fix P08-b).",
+  "new": "fix P08-b). NF_h there is, ticker by ticker, its point as V10's comparison decided it (each path's own value where V10's fits agree, the value at the higher maximum where G2's rule resolved the fit), whatever q's GARCH(1,1) fits needed, and a q or m_U3 that reads an NF_h V10 withholds is withheld (settled: PR-2.1, V10, G2; lane L5Q15C's L5Q15C-1, after the values run of session 14, no value)."
+ }
+]

@@ -1,0 +1,311 @@
+FINDINGS -- lane D (design and inference: does each benchmark discriminate?), review round 1 on line L5's
+pre-registration draft v0.4. Written 2026-12-29 (UTC). Plain text. Blind to the other lanes (their directories were
+seen in a listing and never opened).
+
+HEADER
+Frozen files' sha256, first and last (sha256sum -c frozen.sha256): l5_prereg_v0_4_frozen.md 15d988e5... OK and
+VALUES_SPEC_v0_4_frozen.txt c304b885... OK at 2026-12-29T03:16Z; the last check is the last line of LOG.md. Neither
+moved while I worked.
+
+What I re-derived, and whether it MATCHED the draft:
+ M1  values.json sha256 26a49db3...fc1c6 (tmp/reeval/l5/values_run2/out/values.json): MATCH.
+ M2  Phase-1 file v1.5 sha256 837bb5de... against preregistration_phase1.sha256: MATCH. Plan sha256 fe7ab9bf...: MATCH.
+ M3  Recording times of rulings L5V-Q15 to Q19 (validation/l5-values-rulings/ANSWERS.txt lines 84, 93, 102, 111, 120)
+     against the header and every ruled text's citation: MATCH (five of five).
+ M4  Both runs' start, end and exit (values_run/STATUS.txt, values_run2/STATUS.txt) against L5-0.7 (2) and L5-11.1:
+     MATCH. Order re-derived: Q15 and Q16 after run 1 and before run 2; Q17 before run 2 started; Q18 during run 2;
+     Q19 after v0.4 printed the values: MATCH with the header's account.
+ M5  The plan's Part 10 rows as the draft quotes them: T1.2 (levels, structures, 200 repetitions, probit in sqrt(R2),
+     known outcomes 0.70 against 0.57 and "about 0.025"), T1.3 (means, sds, population values, the per-series-ratio
+     warning), T2.1 (K1's mapping, the protocol, the four NRMSE figures, the identity fingerprint), T2.2 (three
+     accuracies), T3.2 (the two signed ranges, 0.36 and 0.06), T3.3 (0.014 over about 1,265 dates; 45 of 60), T3.4's
+     four arms, the pooled design's prior (four rates, 0.44 and 0.60): MATCH.
+ M6  The plan's Part 1.2 rows against L5-9.1's defaults, L5-9.6's ratios (2 and 1.25) and L5-6.3's "by more than a
+     pre-registered margin and its seeds' spread": MATCH (but see D-3 for one gloss the rows do not carry).
+ M7  PR-0.5, PR-2.1 (U1, U2, U3), PR-3.2, PR-3.3 and PR-3.4 against L5-0.4, L5-2.2, L5-4.10, L5-9.11: MATCH.
+ M8  values.json, p_h: 0 at the two keys the sentence after L5-2.2's table names; the O3 arm's p_h identical under both
+     alignments and the representation arm's under both input levels (one physical signal, as L5-4.4 (d), (e) say):
+     MATCH (scripts/2026-12-29_laneD_values_shape.py, values_shape.out).
+ M9  The values code's text (tmp/reeval/l5/values_code_rev6b/code/l5v_signals.py, l5v_driver.py) against L5-4.4 (b),
+     (c) and L5-7.7: directions over LD's USABLE columns only, raw coordinates, per-ticker standardization, He2 as
+     u^2 - 1 standardized, no random number drawn under a fixed sign: MATCH.
+ M10 Settlement NPV4-3 (p_h 0, SESOI_U1 and SESOI_U5 0 in two cells), derived from PR-2.1, PR-3.2 and PR-3.3 before
+     reading the line's account: HOLDS, no choice.
+ M11 Settlement NPV4Q19-1 (E3's presence at a unit whose delta_3 q is at or below 0), derived from L5-9.3 (a) as
+     written: HOLDS as a derivation, no choice, GIVEN that rule's gloss of "a target above the floor", which is in v0.1,
+     v0.2 and rev8 unchanged (before any value). The gloss itself is finding D-3.
+ M12 TOLERANCES.json, rev6 against rev6b (a diff): no tolerance loosened in value; q's and m_U3's comparisons made
+     non-blocking and three part checks added, each entry carrying a post hoc field, as L5-1.11's ruled text says: MATCH.
+ M13 Settlement NPR7-1 (NF_h's printed point is floor_m2's where the fits agree): L5-2.4 (a) names that function as the
+     estimator and the other maximization as its check (ruling L5V-Q1, before any value): HOLDS, no choice.
+What did NOT match is in the findings (D-2 above all). What I could not verify is at the end.
+
+Counts: 12 findings. BLOCKER 0, MAJOR 4, MINOR 7, NIT 1. By class: QUESTION 4 (D-1, D-3, D-7, D-8), TEXT 6 (D-2, D-4,
+D-6, D-9, D-11, D-12), RULED-TEXT 2 (D-5, D-10). Post hoc marks: any RULE fix for D-1, D-3 or D-7 would be post hoc or a
+choice; the fixes I file change no rule.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-1
+SEVERITY: MAJOR
+CLASS: QUESTION (the statement I file is TEXT; any rule that follows is a choice, the Overtoad's)
+LOCATION: L5-7.7 (frozen line 265), with L5-4.5 (198), L5-4.8 (210), L5-4.9 (a) (212), L5-4.10 (216), L5-1.10 (a) (85),
+  L5-1.11 (88), L5-8.4 (281), L5-9.6 (b) (303), L5-9.5 (b) (300).
+DEFECT: For five of E5's thirteen standard predictors T1.2 has no Monte Carlo. L5-4.5 fixes the noise as the one
+  realized path ("With real returns every R2 = 0 repetition is the same run"). L5-7.7 (both texts marked proposed)
+  draws no direction for T3.1's (i) and T3.3's two statistics, so the injected signal is one fixed series: every one of
+  a level's 200 repetitions is the same run. T3.1's (ii) and (iii) have one column each, so their "random direction"
+  is a sign: two runs. The draft says this of level 0 only. Then, for these predictors: a level's detection rate is 0
+  or 1 (0, about one half, or 1); L5-4.8's probit has no maximum-likelihood fit under complete separation, and its
+  "80% point" is undefined between two adjacent levels; resampling identical repetitions gives a zero-width interval;
+  L5-4.10's "Monte Carlo 95% interval" of m_u has zero width, so e_u equals m_u (PR-3.3) and PR-3.2's "interval
+  reaches 0" test loses its meaning; L5-4.9 (a)'s three-standard-error allowance is 0 at a rate of 0 or 1; and
+  L5-1.11's second Monte Carlo run on the other entropy repeats the first exactly, so the duplication proves nothing.
+  The sign-only pair's rate near one half imitates a Monte Carlo rate with standard error about 0.035 though it is two
+  runs. A floor or margin so made does not discriminate: it is one draw read as a distribution.
+EVIDENCE: values.json, p_h entries (values_shape.out, second part): keys of T3.1 (i) and of both T3.3 statistics carry
+  "seed": {"keys_first_last": null} and "construction": {"fixed_sign": 1 or -1}, with "n_draws": 200; t31_ar1 carries
+  "columns": 1 with seed keys and "fixed_sign": null. Code text: l5v_signals.py lines 113-121, fixed_directions: "no
+  random number is drawn"; lines 89-94, unit_directions over one masked column is a sign. The frozen draft, line 198
+  (L5-4.5) and line 265 (L5-7.7: "in every arm and repetition its in-span signal is that column"). grep of the frozen
+  draft and VALUES_SPEC for "same run", "determinis", "degenerate", "separation": the consequence is stated nowhere.
+WHAT IT COULD MOVE (no values): E5's share (PR-5.5: each predictor at its own floor and m_u) for five of its thirteen
+  members per look-back; E6's share through T3.1's (ii) and (iii) (L5-9.6 (b)); E7's share through (ii)'s floors
+  (L5-9.5 (b)); U1's, U2's and U5's verdicts for those predictors (L5-7.6). Direction: read honestly, each floor is an
+  interval between two grid levels with no stated uncertainty, which pushes those verdicts toward NOT MEASURABLE or
+  INCONCLUSIVE; read as written, the zero-width intervals make SUPPORTED and REFUTED easier than a real interval would.
+FIX: fixes_draft.json D-F2: one sentence after L5-7.7's second proposed text that states the fact and fixes no rule.
+  The rule is a QUESTION for the Overtoad, before the push, since after it any repair is a logged deviation: (a) keep
+  one run per level, define the floor as the lowest level at and above which every level detects, report no interval
+  and say so beside every verdict that reads it; (b) give these cells a second source of variation (for example the
+  null arm's resampled returns with the signal injected), a departure from the plan's "noise, the study's real returns"
+  to be listed in L5-0.6; (c) report these predictors' floors as unmeasured (PR-3.2's last case). None is post hoc on a
+  T1.2 result (none exists); each is chosen after Part 2's p_h and SESOI values for these cells were printed, and (b)
+  alone could change what m_u and F measure. The 200 identical repetitions per level are also budget (lane B's).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-2
+SEVERITY: MAJOR
+CLASS: TEXT (a correction the documents already require; POST-HOC in time: the sentence it corrects was written after
+  the values were printed)
+LOCATION: L5-2.4 (b), the paragraph after its table (frozen line 142): "and no verdict reads it, since U3's shares read
+  m_U3 at h 1 ... and E2's share at h 1 (L5-6.5) (settled from the documents: lane L5V4C's settlement of ... NPV4-2".
+DEFECT: The settlement of NPV4-2 does not hold as written. At the one unit where q lies above 1 (a D dataset at h 63)
+  the draft says no verdict reads m_U3. Two of the draft's own rules read delta_3 q at every h on that dataset:
+  L5-9.10 (U5's measurability on volatility targets: "F_U3 ... compared with delta_3 q, ... measured wherever T3.2
+  runs, D at every h included") and L5-9.3 (a) (E3's presence needs "a target above the floor ... F_U3 below delta_3 q
+  on volatility targets", and T3.2's alignment contrast runs "at every h of the grid ... on D", L5-7.2). The same
+  paragraph and L5-9.3 (a) say exactly this of the units where q is below 0, two of them at h 2. The conclusion that
+  PR-2.1 bounds no q stands; the premise "no verdict reads it" is false, and it was the reason no question was asked.
+EVIDENCE: frozen line 142 against frozen lines 307 (L5-9.10), 293 (L5-9.3 (a)) and 260 (L5-7.2). The unit's name is in
+  line 142; sector5 2017-2024 is one of D's twelve (L5-4.1).
+WHAT IT COULD MOVE (signs only): with q above 1, delta_3 q is larger than at any unit with q at most 1, so "F_U3 below
+  delta_3 q" is easier to meet there: U5 on the volatility target more likely fit to be judged, and a listed change
+  there more likely to count for E3's presence, at a unit where both baselines lose to the train-mean forecast.
+FIX: fixes_draft.json D-F1 replaces the false clause with the two conditions that read the unit, each reported with q
+  above 1 stated beside it. It changes no rule. Whether such a unit should be read differently (as L5V-Q19 asked for q
+  at or below 0) is the Overtoad's; with the rules as written no question is needed.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-3
+SEVERITY: MAJOR
+CLASS: QUESTION (any change is POST-HOC: delta_3 q is printed, and its sign is known unit by unit)
+LOCATION: L5-9.3 (a) (frozen line 293): "on a target above the floor (one whose floor for the comparison lies below its
+  SESOI: F_U3 below delta_3 q on volatility targets, T1.2's F below SESOI_u,h on return targets)".
+DEFECT: The parenthesis is this draft's own reading of the plan's phrase, it is not marked "(proposed)", no question
+  put it to the Overtoad, and the Phase-1 file does not contain the phrase. The plan's E3 row puts the two conditions
+  in two branches: SUPPORTED "on a target above the floor (the study's F.1 and F.2 on volatility ...)" and REFUTED "no
+  such change at a floor below the SESOI". Its E2 row uses the first phrase for volatility itself ("a target above both
+  models' floors (volatility)"): a target on which skill is detectable. The draft makes the SUPPORTED branch need a
+  floor below the SESOI too. With the values printed, that gate, and not the size of any change, decides E3's presence:
+  it cannot be met at the ten units at h 1 and two at h 2 where delta_3 q is at or below 0 (the draft says so), it
+  needs F_U3 below a delta_3 q that is small at h 1 everywhere else, and on return targets it needs T1.2's F below
+  SESOI_u,h, which the plan's own priors put far above it at h 1. So the row's stated default, "present on
+  volatility", resting on the study's F.1 and F.2 at h 1, is likely to read INCONCLUSIVE whatever those changes
+  measure: a verdict explained by the gate. The settlement of NPV4Q19-1 is a correct derivation from this text; the
+  text is the choice.
+EVIDENCE: the plan, Part 1.2, rows E2 and E3 (lines 60 and 61 of the plan file); grep of preregistration_phase1.md for
+  "above the floor": no hit; the same parenthesis in tmp/reeval/l5/prereg_draft/l5_preregistration_DRAFT_v0_1.md,
+  prereg_v0_2/l5_preregistration_DRAFT_v0_2.md and tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev8.md (one occurrence
+  each); grep of validation/l5-prereg-rulings/QUESTIONS_FOR_THE_OVERTOAD.txt: no hit; L5-0.5: an unlisted difference
+  from the plan "is an error, under which the plan governs".
+WHAT IT COULD MOVE: E3's presence, between INCONCLUSIVE (the draft's reading) and SUPPORTED (the plan's rows read
+  branch by branch), on the volatility target at every h and through T3.4's arms on returns.
+FIX: none from me. Question for the Overtoad: is "a target above the floor" in E3's supported branch (A) the draft's
+  gloss, a comparison whose floor lies below its SESOI, or (B) the plan's sense, a target on which skill is detectable
+  (volatility, as the row names it), the floor-below-SESOI condition belonging to the refuted branch alone? Either
+  answer is given knowing delta_3 q's sign at each unit, so it is post hoc and must be labeled so; (B) may need
+  L5-0.6 or a Phase-1 version to say which branch reads the floor.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-4
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-4.4 (c) (frozen line 192, "(proposed: a function of the same columns with no linear projection under
+  Gaussianity ...)"); L5-9.6 (a) (302); L5-4.7 B (202).
+DEFECT: He2(u) has no linear projection on u only when u is symmetric: Cov(u, u^2 - 1) = E[u^3], the skewness of the
+  standardized projection, and u^2 can also project on the other memory columns the readout reads. The columns are
+  memory states of real inputs in raw coordinates, not Gaussian. The draft concludes that a linear readout's floor on
+  this structure "measures what it cannot see"; on these columns it measures an unknown mixture, and the draft neither
+  measures nor reports the linearly visible part. The structure feeds E6's caveat (the linear-readout ratio "also
+  carries E2"), reported beside and deciding nothing, so the severity is MINOR.
+EVIDENCE: l5v_signals.py lines 164-166: sig = standardize(sig**2 - 1.0, ...), no residual against the linear span.
+FIX: fixes_draft.json D-F4 (part): L5-4.11 also reports the R2 of the structure's linear projection on the
+  configuration's memory columns. A reported description; no rule, level or verdict changes.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-5
+SEVERITY: MINOR
+CLASS: RULED-TEXT (L5-4.4 (b), ruling L5V-Q4 A; no fix to the ruled text)
+LOCATION: L5-4.4 (b) (frozen line 191); L5-4.2 (a) (182).
+DEFECT: "A random direction of the configuration's own memory columns in raw coordinates" is, for the carried rows on
+  the 15 raw inputs, a direction of ONE input's memory: the input of largest scale among LD's USABLE columns. The
+  draft's parenthesis says the direction "would otherwise be the market-cap column's"; on the eight T1.2 datasets whose
+  every column is USABLE (sector5's six and C2's two) market_cap is in the draw, so it still is; on the other twelve
+  market_cap and total_shares are out and the next scale, by the columns' units volume, takes its place. So the
+  in-span floor of rows (a), (c) and (d) is the floor for a signal in one input's sixteen memory columns, a different
+  physical input on different datasets, not a floor over the configuration's span, and floors are not comparable
+  across those two groups of datasets. The plan says as much of raw coordinates, and the ruling chose them; the draft
+  does not say which input carries the signal on which dataset.
+EVIDENCE: l5v_signals.py lines 47-60 (allowed columns: ruling USABLE only), 89-94 (uniform on the unit sphere over the
+  masked columns), 97-101 ("raw_columns": the memory unscaled); the harness's transform_features, mode "raw": returns X
+  unchanged (util/ad-hoc/2026-12-01_lmu_equities_harness.py line 230); L5-1.3 (b)'s list of rulings. NOT verified on
+  data: the archive is closed to me, so "volume" is an inference from units; values.json's p_h for these rows is not
+  that of a level series, so the dominant input's higher memory modes matter.
+WHAT IT COULD MOVE: E4's presence (the lowest floor among rows (a), (c), (d)), E6's ratio per dataset, and m_u and F of
+  every share on raw-input rows. The question it would need: whether the in-span floor is to be read as that input's.
+FIX: none to the ruled text. fixes_draft.json D-F4 (part) adds to L5-4.11 the share of the injected signal's variance
+  that each input's memory columns carry, so that each floor is read as the floor of the input it sits on.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-6
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-4.4 (d) and (e) (frozen lines 193, 194); L5-9.3 (b) (294).
+DEFECT: Two arms whose null is explained another way. (1) The representation arm's signal is a raw-coordinate
+  direction of the logrel configuration's memory, so it sits on the logrel inputs of largest variance. Three of those
+  inputs are linear in the raw inputs (days_since_* divided by 252) and one is unchanged (split_ratio): to the extent
+  the direction sits there, the raw-input readout sees the signal exactly as the logrel one does, and "no loss of
+  power from raw inputs" follows from the signal's place, not from the representation. The price columns, which E3's
+  row is about, carry little of it. (2) The O3 arm's signal is the window-end return r_t. Under `current` a d-16
+  memory resolves the window's last step only in part (T1.1's delay-0 error is the measure; raw price levels carry
+  r_t as a one-step difference), so `current` minus `previous` is a lower bound of what day t's return is worth.
+  Both arms are calibrations reported beside E3's share and decide nothing, hence MINOR.
+EVIDENCE: transform_features, mode "logrel" (harness lines 238-250); l5v_driver.py lines 542-548 (the representation
+  arm draws over the logrel columns with "raw_columns" scaling); L5-3.3 ("the delay-0 error ... is O3's cost").
+FIX: fixes_draft.json D-F4 (part): the per-input variance share makes (1) visible. For (2) no fix: say beside the O3
+  arm that its contrast is bounded by the memory's resolution of the last step (the editor's wording).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-7
+SEVERITY: MAJOR
+CLASS: QUESTION (the rule is the plan's E2 row, ratified as written by PR-3.8; the statement I file is TEXT)
+LOCATION: L5-6.3 (frozen line 245): "REFUTED when two one-sided tests at +-e_E2 both reject ... INCONCLUSIVE
+  otherwise"; L5-6.6 (251): T2.2 "runs only if E2's presence under L5-6.3 is INCONCLUSIVE".
+DEFECT: A state the rule assigns against the evidence. D is the model's NRMSE less K1's. If the model's best readout
+  beats K1 by more than the margin, the test of D at -e_E2 does not reject, equivalence fails, and E2's presence reads
+  INCONCLUSIVE, the same state as "too noisy to tell", though nothing refutes "K1 beats the model" more strongly. The
+  plan's own prior makes that state likely: the parallel-LMU paper's frozen memory with dense layers against its
+  trained LMU differ by about the margin, in the model's favor. INCONCLUSIVE then meets T2.2's condition, so the
+  optional permuted-MNIST run is triggered by a result that does not favor E2.
+EVIDENCE: the plan's E2 row ("equivalence within that margin (two one-sided tests)") and its prior column ("0.044
+  against 0.049 on Mackey-Glass"); L5-6.3's margin, 10% of 0.0487; L5-6.6's condition.
+WHAT IT COULD MOVE: E2's presence between INCONCLUSIVE and REFUTED, and whether T2.2 runs.
+FIX: fixes_draft.json D-F5 adds one sentence: where D's upper bound lies below -e_E2 the verdict is INCONCLUSIVE by the
+  row as written, reported with that direction beside it, and the log says T2.2's condition was met by such a result.
+  It changes no rule. Question for the Overtoad: should E2's presence be REFUTED on non-inferiority (D's upper bound
+  below +e_E2) instead of equivalence? That changes a ratified row: a new Phase-1 version (PR-0.5). No printed value
+  bears on T2.1, so it is a choice made after the values were printed, not a rule changed after a result it governs.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-8
+SEVERITY: MINOR
+CLASS: QUESTION (a choice; no printed value bears on it)
+LOCATION: L5-6.1 (c) (frozen line 241): "{window 64, 128} x {theta 4, 17, 50, 100} x each readout's own ridge or width
+  grid (proposed)".
+DEFECT: The proposed text fixes two of the grid's three factors and leaves the third unnamed, against L5-1.14 ("Every
+  configuration ... is fixed in this file") and L5-1.10 (c) (every configuration fixed before the first run). The
+  comparison D takes "the model's best readout ... chosen on the validation half": the extent of the readouts' grids
+  is then a free choice left open after the push, on the side of the comparison that the search favors (K1 gets none).
+EVIDENCE: frozen line 241; no other rule names a ridge grid for T2.1 (L5-7.4 (c)'s grid is T3.4's and T3.1 (iv)'s);
+  "matched in trainable parameters" fixes the MLP's width at one value, so "width grid" has no content.
+FIX: none filed (a choice). Candidate text for the editor or the Overtoad: "x each readout's own grid, fixed here: the
+  linear and the RFF readouts' ridge from 10^-2 to 10^6 in factors of 10 (L5-7.4 (c)'s grid), the RFF readout at 256
+  features and the median gamma (the carried rows': L5-4.2 (a)), the MLP readout at the one width that matches K1's
+  trainable parameters (proposed)".
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-9
+SEVERITY: MINOR
+CLASS: TEXT (labels; one part RULED-TEXT, no fix)
+LOCATION: L5-2.4 (b) (frozen line 134, NPR7-1's parenthesis); L5-1.11 (88, NPR8F-1's parenthesis); VALUES_SPEC lines
+  166 and 454-456; L5-0.7 (2) (52).
+DEFECT: The post hoc record is complete for the five rulings and incomplete for three things done between the two
+  runs. (1) NPR7-1's settlement (lane L5R7C, 2026-12-24T01:39Z to 01:50Z) and (2) NPR8F-1's (lane L5R8FC,
+  2026-12-26T14:27Z to 14:40Z) were made after the run of session 14 ended (2026-12-23T11:19:48Z) and before the run
+  of record started (2026-12-26T15:40:00Z); their texts say "settled from the documents ... no value" and give no time,
+  where L5Q15C-1's says "after the values run of session 14" and NPV4Q19-1's "after v0.4 printed the values". Each
+  fixes which of two agreeing results is printed. (3) Round 6 of the values code (CHANGES_REV6B.txt item 9, lane
+  L5R7C's L5R7C-6: q's L_garch assembled fit by fit where L5-1.11 resolved a fit) changed how q is computed in such
+  units after the first run; the draft cites CHANGES_REV6B.txt as a whole and never names it. All three are
+  derivations (M13; L5-1.11's rule is stated per fit, ruled before any value), so no rule was chosen; the defect is
+  that the reader cannot see from the text when they were made.
+EVIDENCE: the lanes' LOG.md first and last times and the two STATUS.txt files (POST_HOC_INVENTORY.txt rows 5, 6, 9).
+FIX: fixes_draft.json D-F3a and D-F3b, and fixes_values_spec.json D-V2, add the dates. My D-V1 (the same label in
+  VALUES_SPEC line 166) is WITHDRAWN: the span checker shows that sentence inside ruling L5V-Q18's ruled text for
+  VALUES_SPEC (withdrawn_ruled_spans_values_spec_first_try.out), so it stays as printed; a RULED-TEXT note, nothing
+  to move. For (3) no fix filed: one clause in L5-0.7 (2) naming item 9 would do (the editor's).
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-10
+SEVERITY: MINOR
+CLASS: RULED-TEXT (L5-6.5, ruling L5V-Q19 A, with L5D-Q12 and L5D-Q20; no fix)
+LOCATION: L5-6.5 (frozen line 250).
+DEFECT: E2's share has one unit on which it can be measured (C5's task (ii), ruled before any value), and that unit is
+  one where delta_3 q is below 0. By the ruled text the share there is SUPPORTED or NOT MEASURABLE only: the row's
+  expected default cannot be confirmed by REFUTED, and a SUPPORTED there carries no size gate (the point estimate is
+  "then at least the margin"), only significance and the seeds' spread. The dialog form told the Overtoad this in
+  plain words, so the ruling is informed; what the draft does not say in L5-9.2 is that E2's share is thereby
+  two-valued everywhere it is given.
+WHAT IT COULD MOVE: nothing under the ruling. The question it would need, if he wants E2's share to keep four values:
+  a second unit for it, which would be chosen knowing each unit's sign.
+FIX: none.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-11
+SEVERITY: NIT
+CLASS: TEXT
+LOCATION: L5-1.9 (frozen line 83), "200 repetitions ... (proposed ...)".
+DEFECT: The control passes at any rate up to the measured size plus three standard errors, while the draft itself
+  expects a rate near 0 for a fitted model under the null. At 200 repetitions a leak that raises the rate many times
+  over its expected value still passes. The criterion is the plan's ("at most the test's size"), so no rule changes;
+  the rate is recorded, and a reader should be told to read the rate, not the pass.
+FIX: none filed.
+
+----------------------------------------------------------------------------------------------------------------------
+ID: D-12
+SEVERITY: MINOR
+CLASS: TEXT (no fix; for the Overtoad's information)
+LOCATION: L5-9.4 (b) (frozen line 297), L5-7.9 (e) (272), Part 2's SESOI rows (lines 108-114).
+DEFECT: Part 2 now prints the SESOIs, and the plan prints an oracle's detection rates on the pooled design. Set side
+  by side they say before any run that at h 1 the pooled design's floor cannot lie below SESOI_U2,1 or SESOI_U1,1:
+  even an oracle's rate at an R2 some ten times SESOI_U2,1 is below 1 on twenty tickers. So at h 1 E4's share reads
+  NOT MEASURABLE, E4 and E5 are "not separable with this data", and every U1, U2 and U5 share reads SUPPORTED or NOT
+  MEASURABLE. The draft says the pooled design "is the design that separates E4 from E5"; with the printed values it
+  can do so only at long horizons, if at all, where the block counts are small. This is the Phase-1 rules' result,
+  not a defect of a rule; the defect is that the draft does not state a consequence it can now read.
+EVIDENCE: frozen line 110 (SESOI_U2,h), the plan's pooled-design paragraph (0.89 at R2 0.002 on twenty tickers, an
+  oracle), PR-3.2 and PR-3.3.
+FIX: none filed. A sentence in L5-7.9 (e) would do (the editor's).
+
+----------------------------------------------------------------------------------------------------------------------
+NOT DONE OR NOT VERIFIED
+- The scale claim of D-5 on the data (the archive is closed to me), and every lag-1 autocorrelation the draft quotes.
+- Settlements NPV4-4 to NPV4-7 (naming, provenance, bytes: lanes V, F and B's lenses); I derived NPV4-2, NPV4-3 and
+  NPV4Q19-1 only.
+- Whether any partial value of the run of record was read before ruling L5V-Q18 (recorded during that run): I checked
+  times only, not the session's transcript.
+- The exact time of round 6 of the values code (item 9): its place in the sequence is from CHANGES_REV6B.txt.
+- Sizes and coverage of the tests (lane S), BUDGET.md (lane B), verbatim presence of ruled texts (lane T), the "as
+  recorded in" figures of the L0, L2 and L4 notes (lane F).
+- No model, harness or benchmark was run; no value of record was computed; tmp/reeval/l5/values_run/out/ was never
+  opened.

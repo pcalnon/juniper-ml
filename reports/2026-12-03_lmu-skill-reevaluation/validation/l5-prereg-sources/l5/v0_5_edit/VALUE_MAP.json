@@ -1,0 +1,5029 @@
+{
+ "values_json": {
+  "path": "tmp/reeval/l5/values_run2/out/values.json",
+  "sha256": "26a49db335676e7253eb78adcc4696a79d99a12c848a67ea8ba60737cd4fc1c6"
+ },
+ "candidate": "l5_preregistration_DRAFT_v0_5_candidate.md",
+ "rounding_rule": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)",
+ "range_rule": "least to greatest over the units the row names (\"a to b\")",
+ "entries": [
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h1",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 1,
+    "part": "single"
+   },
+   "printed": "0.00016851537950654736",
+   "key": [
+    "sesoi_u2",
+    "1"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h2",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 2,
+    "part": "single"
+   },
+   "printed": "0.0003367603652859492",
+   "key": [
+    "sesoi_u2",
+    "2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h3",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 3,
+    "part": "single"
+   },
+   "printed": "0.0005047356076126006",
+   "key": [
+    "sesoi_u2",
+    "3"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h5",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 4,
+    "part": "single"
+   },
+   "printed": "0.0008398794525962157",
+   "key": [
+    "sesoi_u2",
+    "5"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h10",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 5,
+    "part": "single"
+   },
+   "printed": "0.001673063674835154",
+   "key": [
+    "sesoi_u2",
+    "10"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h21",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 6,
+    "part": "single"
+   },
+   "printed": "0.003482892849825855",
+   "key": [
+    "sesoi_u2",
+    "21"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h42",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 7,
+    "part": "single"
+   },
+   "printed": "0.006852075775896816",
+   "key": [
+    "sesoi_u2",
+    "42"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|SESOI_U2,h|h63",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U2,h |",
+    "cell_index": 8,
+    "part": "single"
+   },
+   "printed": "0.010113027959547887",
+   "key": [
+    "sesoi_u2",
+    "63"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h1|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "2.2628436072954829e-07",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h1"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "1",
+    "units": 612
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h1|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.0007870780443953548",
+   "key": [
+    "sesoi_u1",
+    "P|t31_ar1|c2_2015-2022_lb32|in_span|as_run|h1"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "1",
+    "units": 612
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h2|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "1.2748133236223665e-07",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h2"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h2|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.00042353718557176676",
+   "key": [
+    "sesoi_u1",
+    "P|t31_ar1|c2_2015-2022_lb32|in_span|as_run|h2"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h3|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "1.4313088039174493e-07",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h3"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h3|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.00028354604763377764",
+   "key": [
+    "sesoi_u1",
+    "G|returns_min|c2_2015-2022_lb32|in_span|as_run|h3"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h5|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "1.0490983582813771e-07",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h5"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h5|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.00017826138257876278",
+   "key": [
+    "sesoi_u1",
+    "G|returns_min|c2_2015-2022_lb32|in_span|as_run|h5"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h10|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "1.3090925629655052e-07",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h10"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h10|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "9.561887654207135e-05",
+   "key": [
+    "sesoi_u1",
+    "G|returns_min|c2_2015-2022_lb64|in_span|as_run|h10"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h21|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "8.860857001913668e-08",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|megacap5_2019-2026_lb64|in_span|as_run|h21"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h21|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "4.188762183616057e-05",
+   "key": [
+    "sesoi_u1",
+    "G|returns_min|c1_2015-2022_lb32|in_span|as_run|h21"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h42|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h42"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h42|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "2.2431195728182284e-05",
+   "key": [
+    "sesoi_u1",
+    "P|t31_ar1|c1_2015-2022_lb64|in_span|as_run|h42"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h63|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "sesoi_u1",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h63"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U1,h, range over cells (each cell in `values.json`) ||h63|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U1,h, range over cells (each cell in `values.json`) |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "1.26849144110276e-05",
+   "key": [
+    "sesoi_u1",
+    "P|t31_reversal|c2_2015-2022_lb32|in_span|as_run|h63"
+   ],
+   "over": {
+    "family": "sesoi_u1",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h1|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "0.00944784189619857",
+   "key": [
+    "m_h",
+    "c2_2015-2022_lb32",
+    "1",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h1|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.01721765511110736",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb32",
+    "1",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h2|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "0.012786655114465955",
+   "key": [
+    "m_h",
+    "c2_2015-2022_lb32",
+    "2",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "2",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h2|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.024699661690634422",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb32",
+    "2",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "2",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h3|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "0.01612657036748992",
+   "key": [
+    "m_h",
+    "c2_2015-2022_lb32",
+    "3",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "3",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h3|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.02975064725447422",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb32",
+    "3",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "3",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h5|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "0.021368993254677563",
+   "key": [
+    "m_h",
+    "c2_2015-2022_lb64",
+    "5",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "5",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h5|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.039399552941575065",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb32",
+    "5",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "5",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h10|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "0.030460270281832867",
+   "key": [
+    "m_h",
+    "c2_2015-2022_lb32",
+    "10",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "10",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h10|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "0.054970827057873886",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb64",
+    "10",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "10",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h21|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "0.04517373655106563",
+   "key": [
+    "m_h",
+    "c1_2015-2022_lb32",
+    "21",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "21",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h21|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "0.08912702459450123",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb64",
+    "21",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "21",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h42|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.06556502003177381",
+   "key": [
+    "m_h",
+    "c1_2015-2022_lb64",
+    "42",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "42",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h42|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "0.12173861608000808",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb32",
+    "42",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "42",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h63|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.0831952213391733",
+   "key": [
+    "m_h",
+    "c1_2015-2022_lb64",
+    "63",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "63",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| m_h, range over datasets ||h63|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_h, range over datasets |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "0.1867019194510119",
+   "key": [
+    "m_h",
+    "megacap5_2019-2026_lb64",
+    "63",
+    "m_h"
+   ],
+   "over": {
+    "family": "m_h",
+    "h": "63",
+    "units": 10
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h1|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "0.01638065522620905",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h1",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "1",
+    "units": 324
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h1|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.5362706139479436",
+   "key": [
+    "p_h",
+    "P|t34_i_ridge_ar_without_last_day|pooled_2015-2022_lb64|in_span|common|h1",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "1",
+    "units": 324
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h2|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "0.01763779527559055",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h2",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h2|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.5406850393700787",
+   "key": [
+    "p_h",
+    "P|t34_iii_gbt_engineered|pooled_2015-2022_lb32|in_span|common|h2",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h3|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "0.014319809069212411",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h3",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h3|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.5466992840095466",
+   "key": [
+    "p_h",
+    "G|returns_min|sector5_2019-2026_lb32|in_span|as_run|h3",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h5|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "0.0163265306122449",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h5",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h5|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.5977142857142858",
+   "key": [
+    "p_h",
+    "G|returns_min|pooled_2015-2022_lb32|in_span|common|h5",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h10|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "0.02608695652173913",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h10",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h10|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "0.6334473684210526",
+   "key": [
+    "p_h",
+    "G|returns_min|sector5_2019-2026_lb64|in_span|as_run|h10",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h21|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "0.053061224489795916",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|megacap5_2019-2026_lb64|in_span|as_run|h21",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h21|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "0.6175918367346939",
+   "key": [
+    "p_h",
+    "P|t34_ii_gbt_memory|pooled_2015-2022_lb64|in_span|idiosyncratic|h21",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h42|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h42",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h42|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "0.6366315789473684",
+   "key": [
+    "p_h",
+    "P|t31_ridge_lags|sector5_2019-2026_lb32|in_span|as_run|h42",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h63|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "p_h",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h63",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| p_h, in-span structure, range over cells ||h63|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | p_h, in-span structure, range over cells |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "0.7777777777777778",
+   "key": [
+    "p_h",
+    "P|t31_reversal|pooled_2015-2022_lb32|in_span|common|h63",
+    "p_h"
+   ],
+   "over": {
+    "family": "p_h_in_span",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h1|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "2.2628436072954829e-07",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h1"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "1",
+    "units": 612
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h1|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.00016851537950654736",
+   "key": [
+    "sesoi_u5",
+    "B|row_a|aapl_2015-2022_lb32|iid|as_run|h1"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "1",
+    "units": 612
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h2|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "1.2748133236223665e-07",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|megacap5_2019-2026_lb32|in_span|as_run|h2"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h2|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.0003367603652859492",
+   "key": [
+    "sesoi_u5",
+    "P|t31_ridge_lags|c1_2015-2022_lb32|in_span|as_run|h2"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "2",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h3|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "1.4313088039174493e-07",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h3"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h3|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.00028354604763377764",
+   "key": [
+    "sesoi_u5",
+    "G|returns_min|c2_2015-2022_lb32|in_span|as_run|h3"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "3",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h5|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "1.0490983582813771e-07",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h5"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h5|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.00017826138257876278",
+   "key": [
+    "sesoi_u5",
+    "G|returns_min|c2_2015-2022_lb32|in_span|as_run|h5"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "5",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h10|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "1.3090925629655052e-07",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h10"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h10|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "9.561887654207135e-05",
+   "key": [
+    "sesoi_u5",
+    "G|returns_min|c2_2015-2022_lb64|in_span|as_run|h10"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "10",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h21|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "8.860857001913668e-08",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|megacap5_2019-2026_lb64|in_span|as_run|h21"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h21|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "4.188762183616057e-05",
+   "key": [
+    "sesoi_u5",
+    "G|returns_min|c1_2015-2022_lb32|in_span|as_run|h21"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "21",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h42|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h42"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h42|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "2.2431195728182284e-05",
+   "key": [
+    "sesoi_u5",
+    "P|t31_ar1|c1_2015-2022_lb64|in_span|as_run|h42"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "42",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h63|min",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.0",
+   "key": [
+    "sesoi_u5",
+    "P|t31_hist_mean|pooled_2015-2022_lb32|in_span|common|h63"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.2 (table)|| SESOI_U5,h, range over cells ||h63|max",
+   "section": "L5-2.2 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | SESOI_U5,h, range over cells |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "1.26849144110276e-05",
+   "key": [
+    "sesoi_u5",
+    "P|t31_reversal|c2_2015-2022_lb32|in_span|as_run|h63"
+   ],
+   "over": {
+    "family": "sesoi_u5_cells",
+    "h": "63",
+    "units": 132
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h1|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 1 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.002839761254723415",
+   "key": [
+    "pes",
+    "1|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h1|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 1 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.005230852717990682",
+   "key": [
+    "c3_16",
+    "1|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h1|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 1 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.005519981650280887",
+   "key": [
+    "pes",
+    "1|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h1|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 1 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.0020160100000000004",
+   "key": [
+    "pes",
+    "1|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h2|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 2 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.002427885627361708",
+   "key": [
+    "pes",
+    "2|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h2|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 2 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.003623431358995341",
+   "key": [
+    "c3_16",
+    "2|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h2|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 2 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.005230852717990682",
+   "key": [
+    "pes",
+    "2|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h2|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 2 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.0020160100000000004",
+   "key": [
+    "pes",
+    "2|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h3|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 3 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.0020167540370554064",
+   "key": [
+    "pes",
+    "3|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h3|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 3 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.0030468734096936985",
+   "key": [
+    "c3_16",
+    "3|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h3|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 3 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0032122997686890396",
+   "key": [
+    "pes",
+    "3|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h3|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 3 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.0010202372704017349",
+   "key": [
+    "pes",
+    "3|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h3|market-wide|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 3 | ",
+    "cell_index": 3,
+    "part": "as_mapped"
+   },
+   "printed": "0.00101622703113767",
+   "key": [
+    "c3_16",
+    "3|market-wide",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h5|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 5 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.0008692911861495747",
+   "key": [
+    "pes",
+    "5|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h5|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 5 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.0014466449064523257",
+   "key": [
+    "c3_16",
+    "5|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h5|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 5 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0014466449064523257",
+   "key": [
+    "pes",
+    "5|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h5|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 5 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.0010202372704017349",
+   "key": [
+    "pes",
+    "5|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h5|market-wide|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 5 | ",
+    "cell_index": 3,
+    "part": "as_mapped"
+   },
+   "printed": "0.00101622703113767",
+   "key": [
+    "c3_16",
+    "5|market-wide",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h10|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 10 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.0011140527151840473",
+   "key": [
+    "pes",
+    "10|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h10|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 10 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.00205209",
+   "key": [
+    "c3_16",
+    "10|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h10|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 10 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0022890883939825023",
+   "key": [
+    "pes",
+    "10|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h10|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 10 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.00205",
+   "key": [
+    "pes",
+    "10|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h10|market-wide|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 10 | ",
+    "cell_index": 3,
+    "part": "as_mapped"
+   },
+   "printed": "0.00205",
+   "key": [
+    "c3_16",
+    "10|market-wide",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h21|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 21 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.00235",
+   "key": [
+    "pes",
+    "21|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h21|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 21 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.0025260867879650047",
+   "key": [
+    "c3_16",
+    "21|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h21|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 21 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0022890883939825023",
+   "key": [
+    "pes",
+    "21|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h21|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 21 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.01406",
+   "key": [
+    "pes",
+    "21|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h21|market-wide|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 21 | ",
+    "cell_index": 3,
+    "part": "as_mapped"
+   },
+   "printed": "0.01406",
+   "key": [
+    "c3_16",
+    "21|market-wide",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h42|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 42 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.003325",
+   "key": [
+    "pes",
+    "42|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h42|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 42 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.003413043393982502",
+   "key": [
+    "c3_16",
+    "42|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h42|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 42 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0025260867879650047",
+   "key": [
+    "pes",
+    "42|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h42|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 42 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.0218",
+   "key": [
+    "pes",
+    "42|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h63|own-ticker|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 63 | ",
+    "cell_index": 1,
+    "part": "pes"
+   },
+   "printed": "0.0012427160312717751",
+   "key": [
+    "pes",
+    "63|own-ticker",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h63|own-ticker|as_mapped",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 63 | ",
+    "cell_index": 1,
+    "part": "as_mapped"
+   },
+   "printed": "0.0022890883939825023",
+   "key": [
+    "c3_16",
+    "63|own-ticker",
+    "pes_as_mapped"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h63|cross-sectional|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 63 | ",
+    "cell_index": 2,
+    "part": "pes"
+   },
+   "printed": "0.0025260867879650047",
+   "key": [
+    "pes",
+    "63|cross-sectional",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.3 (table)|h63|market-wide|pes",
+   "section": "L5-2.3 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | 63 | ",
+    "cell_index": 3,
+    "part": "pes"
+   },
+   "printed": "0.04235",
+   "key": [
+    "pes",
+    "63|market-wide",
+    "pes"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h1|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "1.4106099942670478",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "1",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "1",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h1|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "1.9491728435580837",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "1",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "1",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h2|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "0.6889794767637404",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "2",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "2",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h2|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "1.1571698742023828",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "2",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "2",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h3|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "0.45842079070388175",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "3",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "3",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h3|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.8798134049453854",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "3",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "3",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h5|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "0.279453185307377",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "5",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "5",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h5|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.6416260271977562",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "5",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "5",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h10|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "0.1446647044836758",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "10",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "10",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h10|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "0.4280187869219112",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "10",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "10",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h21|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "0.0722121572330724",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "21",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "21",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h21|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "0.28112178255605214",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "21",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "21",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h42|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.03638412503560397",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "42",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "42",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h42|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "0.19323634840758544",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "42",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "42",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h63|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.02542896385596603",
+   "key": [
+    "nf_h",
+    "sector5_2019-2026_lb32",
+    "XOM",
+    "by_part",
+    "all",
+    "by_h",
+    "63",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "63",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| NF_h, range over tickers (each with its interval in `values.json`) ||h63|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | NF_h, range over tickers (each with its interval in `values.json`) |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "0.15664064590986393",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64",
+    "ORCL",
+    "by_part",
+    "all",
+    "by_h",
+    "63",
+    "nf"
+   ],
+   "over": {
+    "family": "nf_h",
+    "h": "63",
+    "units": 124
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h1|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "-0.06672882319197833",
+   "key": [
+    "q",
+    "c1_2015-2022_lb32",
+    "1",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h1|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.342755846762934",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "1",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h2|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "-0.014227959133235055",
+   "key": [
+    "q",
+    "aapl_2015-2022_lb32",
+    "2",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "2",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h2|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.3649561526063393",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "2",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "2",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h3|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "0.045071410746062975",
+   "key": [
+    "q",
+    "aapl_2015-2022_lb32",
+    "3",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "3",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h3|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.3940506123072268",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "3",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "3",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h5|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "0.11390261444489837",
+   "key": [
+    "q",
+    "aapl_2015-2022_lb32",
+    "5",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "5",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h5|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.4477549419057849",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "5",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "5",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h10|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "0.24409507549178447",
+   "key": [
+    "q",
+    "sector5_2019-2026_lb32",
+    "10",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "10",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h10|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "0.5220165095574058",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "10",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "10",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h21|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "0.3217299963492386",
+   "key": [
+    "q",
+    "sector5_2019-2026_lb32",
+    "21",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "21",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h21|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "0.6377536966595758",
+   "key": [
+    "q",
+    "megacap5_2015-2022_lb32",
+    "21",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "21",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h42|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.43087960164599953",
+   "key": [
+    "q",
+    "aapl_2015-2022_lb32",
+    "42",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "42",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h42|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "0.7960909215845712",
+   "key": [
+    "q",
+    "megacap5_2017-2024_lb64",
+    "42",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "42",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h63|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.4897906988817064",
+   "key": [
+    "q",
+    "aapl_2015-2022_lb32",
+    "63",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "63",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| q, range over datasets ||h63|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | q, range over datasets |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "1.0997707561172303",
+   "key": [
+    "q",
+    "sector5_2017-2024_lb32",
+    "63",
+    "q"
+   ],
+   "over": {
+    "family": "q",
+    "h": "63",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h1|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 1,
+    "part": "min"
+   },
+   "printed": "-0.0013345764638395667",
+   "key": [
+    "m_u3",
+    "c1_2015-2022_lb32",
+    "1"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h1|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 1,
+    "part": "max"
+   },
+   "printed": "0.006855116935258681",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "1"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "1",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h2|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 2,
+    "part": "min"
+   },
+   "printed": "-0.0002845591826647011",
+   "key": [
+    "m_u3",
+    "aapl_2015-2022_lb32",
+    "2"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "2",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h2|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 2,
+    "part": "max"
+   },
+   "printed": "0.007299123052126786",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "2"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "2",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h3|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 3,
+    "part": "min"
+   },
+   "printed": "0.0009014282149212595",
+   "key": [
+    "m_u3",
+    "aapl_2015-2022_lb32",
+    "3"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "3",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h3|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 3,
+    "part": "max"
+   },
+   "printed": "0.007881012246144537",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "3"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "3",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h5|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 4,
+    "part": "min"
+   },
+   "printed": "0.002278052288897967",
+   "key": [
+    "m_u3",
+    "aapl_2015-2022_lb32",
+    "5"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "5",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h5|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 4,
+    "part": "max"
+   },
+   "printed": "0.008955098838115698",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "5"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "5",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h10|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 5,
+    "part": "min"
+   },
+   "printed": "0.004881901509835689",
+   "key": [
+    "m_u3",
+    "sector5_2019-2026_lb32",
+    "10"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "10",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h10|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 5,
+    "part": "max"
+   },
+   "printed": "0.010440330191148116",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "10"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "10",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h21|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 6,
+    "part": "min"
+   },
+   "printed": "0.006434599926984772",
+   "key": [
+    "m_u3",
+    "sector5_2019-2026_lb32",
+    "21"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "21",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h21|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 6,
+    "part": "max"
+   },
+   "printed": "0.012755073933191516",
+   "key": [
+    "m_u3",
+    "megacap5_2015-2022_lb32",
+    "21"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "21",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h42|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 7,
+    "part": "min"
+   },
+   "printed": "0.008617592032919992",
+   "key": [
+    "m_u3",
+    "aapl_2015-2022_lb32",
+    "42"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "42",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h42|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 7,
+    "part": "max"
+   },
+   "printed": "0.015921818431691423",
+   "key": [
+    "m_u3",
+    "megacap5_2017-2024_lb64",
+    "42"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "42",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h63|min",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 8,
+    "part": "min"
+   },
+   "printed": "0.009795813977634129",
+   "key": [
+    "m_u3",
+    "aapl_2015-2022_lb32",
+    "63"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "63",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|| m_U3 = 0.02 q, range ||h63|max",
+   "section": "L5-2.4 (table)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | m_U3 = 0.02 q, range |",
+    "cell_index": 8,
+    "part": "max"
+   },
+   "printed": "0.021995415122344607",
+   "key": [
+    "m_u3",
+    "sector5_2017-2024_lb32",
+    "63"
+   ],
+   "over": {
+    "family": "m_u3",
+    "h": "63",
+    "units": 22
+   },
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.4 (table)|count|q_units",
+   "section": "L5-2.4 (below its table)",
+   "locator": {
+    "type": "text",
+    "context": "Recorded beside these rows in `values.json`: of q's 176 (dataset, h) units, 26 read GARCH(1,1) fits that L5-1.11 marks weakly identified (`q`'s `resolution` and `fits_weakly_identified`); of NF_h's 992 intervals, 52 are withheld (`interval_withheld`: L5-2.4 (a), ruling L5V-Q8); no NF_h point, q or m_U3 is withheld."
+   },
+   "printed": "176",
+   "key": [
+    "q"
+   ],
+   "derived": "q_units",
+   "rounding": "a count"
+  },
+  {
+   "id": "L5-2.4 (table)|count|q_units_weakly_identified",
+   "section": "L5-2.4 (below its table)",
+   "locator": {
+    "type": "text",
+    "context": "Recorded beside these rows in `values.json`: of q's 176 (dataset, h) units, 26 read GARCH(1,1) fits that L5-1.11 marks weakly identified (`q`'s `resolution` and `fits_weakly_identified`); of NF_h's 992 intervals, 52 are withheld (`interval_withheld`: L5-2.4 (a), ruling L5V-Q8); no NF_h point, q or m_U3 is withheld."
+   },
+   "printed": "26",
+   "key": [
+    "q"
+   ],
+   "derived": "q_units_weakly_identified",
+   "rounding": "a count"
+  },
+  {
+   "id": "L5-2.4 (table)|count|nf_intervals",
+   "section": "L5-2.4 (below its table)",
+   "locator": {
+    "type": "text",
+    "context": "Recorded beside these rows in `values.json`: of q's 176 (dataset, h) units, 26 read GARCH(1,1) fits that L5-1.11 marks weakly identified (`q`'s `resolution` and `fits_weakly_identified`); of NF_h's 992 intervals, 52 are withheld (`interval_withheld`: L5-2.4 (a), ruling L5V-Q8); no NF_h point, q or m_U3 is withheld."
+   },
+   "printed": "992",
+   "key": [
+    "nf_h"
+   ],
+   "derived": "nf_intervals",
+   "rounding": "a count"
+  },
+  {
+   "id": "L5-2.4 (table)|count|nf_intervals_withheld",
+   "section": "L5-2.4 (below its table)",
+   "locator": {
+    "type": "text",
+    "context": "Recorded beside these rows in `values.json`: of q's 176 (dataset, h) units, 26 read GARCH(1,1) fits that L5-1.11 marks weakly identified (`q`'s `resolution` and `fits_weakly_identified`); of NF_h's 992 intervals, 52 are withheld (`interval_withheld`: L5-2.4 (a), ruling L5V-Q8); no NF_h point, q or m_U3 is withheld."
+   },
+   "printed": "52",
+   "key": [
+    "nf_h"
+   ],
+   "derived": "nf_intervals_withheld",
+   "rounding": "a count"
+  },
+  {
+   "id": "L5-2.4 (a)|pooled own-row tickers",
+   "section": "L5-2.4 (a)",
+   "locator": {
+    "type": "text",
+    "context": "the values lane records which, from the archive's dates: recorded, nine, MSFT, NVDA, PG, XOM, ORCL, UNH, CSCO, HON and MRK, at look-back 64, each fitted on its own eval rows, `values.json`'s `nf_h`, `pooled_fit`)"
+   },
+   "printed": "MSFT, NVDA, PG, XOM, ORCL, UNH, CSCO, HON and MRK",
+   "key": [
+    "nf_h",
+    "pooled_2015-2022_lb64"
+   ],
+   "derived": "own_row_tickers",
+   "rounding": "names"
+  },
+  {
+   "id": "L5-2.6|share",
+   "section": "L5-2.6",
+   "locator": {
+    "type": "text",
+    "context": "The share the values lane computed (V7; `values.json`'s `idiosyncratic_share`): 0.5428868690866616; line L1's recorded figure, reported beside it: 0.56.",
+    "token": 0
+   },
+   "printed": "0.5428868690866616",
+   "key": [
+    "idiosyncratic_share",
+    "pooled_2015-2022_lb32+pooled_2015-2022_lb64",
+    "1",
+    "share"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.6|l1_figure",
+   "section": "L5-2.6",
+   "locator": {
+    "type": "text",
+    "context": "The share the values lane computed (V7; `values.json`'s `idiosyncratic_share`): 0.5428868690866616; line L1's recorded figure, reported beside it: 0.56.",
+    "token": 1
+   },
+   "printed": "0.56",
+   "key": [
+    "idiosyncratic_share",
+    "l1_recorded_beside_never_used"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 2,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|2"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h3",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 3,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|3"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h5",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 4,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|5"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h10",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 5,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|10"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h21",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 6,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|21"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h42",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 7,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|42"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(i)|h63",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (i) |",
+    "cell_index": 8,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(i)|63"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 2,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|2"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h3",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 3,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|3"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h5",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 4,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|5"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h10",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 5,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|10"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h21",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 6,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|21"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h42",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 7,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|42"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(ii)|h63",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (ii) |",
+    "cell_index": 8,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(ii)|63"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 2,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|2"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h3",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 3,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|3"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h5",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 4,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|5"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h10",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 5,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|10"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h21",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 6,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|21"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h42",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 7,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|42"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iii)|h63",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iii) |",
+    "cell_index": 8,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iii)|63"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h2|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 2,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-5d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|2",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h2|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 2,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "3",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|2",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h2|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 2,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|2",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h2|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 2,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.0049",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|2",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h3|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 3,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-5d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|3",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h3|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 3,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|3",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h3|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 3,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|3",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h3|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 3,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.0049",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|3",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-5d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.0049",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|1|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "effect"
+   },
+   "printed": "liu-med4-r2hm-20d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    1,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|1|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "class"
+   },
+   "printed": "3",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    1,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|1|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    1,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h5|1|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 4,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "mapped_r2"
+   },
+   "printed": "0.002",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|5",
+    1,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-5d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.0049",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|1|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "effect"
+   },
+   "printed": "liu-med4-r2hm-20d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    1,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|1|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    1,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|1|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    1,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h10|1|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 5,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "mapped_r2"
+   },
+   "printed": "0.002",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|10",
+    1,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-med4-r2hm-20d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.002",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|1|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-60d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    1,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|1|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "class"
+   },
+   "printed": "3",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    1,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|1|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    1,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h21|1|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 6,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "mapped_r2"
+   },
+   "printed": "0.001",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|21",
+    1,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-60d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.001",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|1|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "effect"
+   },
+   "printed": "liu-med4-r2hm-20d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    1,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|1|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "class"
+   },
+   "printed": "3",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    1,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|1|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    1,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h42|1|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 7,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "mapped_r2"
+   },
+   "printed": "0.002",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|42",
+    1,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|0|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "effect"
+   },
+   "printed": "liu-arma-r2hm-60d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    0,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|0|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "class"
+   },
+   "printed": "2",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    0,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|0|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    0,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|0|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 0,
+    "field": "mapped_r2"
+   },
+   "printed": "0.001",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    0,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|1|effect",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "effect"
+   },
+   "printed": "liu-med4-r2hm-20d",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    1,
+    "effect"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|1|class",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "class"
+   },
+   "printed": "3",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    1,
+    "class"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|1|sign",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "sign"
+   },
+   "printed": "+1",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    1,
+    "sign"
+   ],
+   "rounding": "an id or an integer"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.1(iv)|h63|1|mapped_r2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.1 (iv) |",
+    "cell_index": 8,
+    "part": "entry",
+    "entry_index": 1,
+    "field": "mapped_r2"
+   },
+   "printed": "0.002",
+   "key": [
+    "lists_l5_2_7",
+    "T3.1(iv)|63",
+    1,
+    "mapped_r2"
+   ],
+   "rounding": "none: printed as values.json holds it (repr of the float; no rounding is stated by the draft or VALUES_SPEC)"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 2,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|2"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h3",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 3,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|3"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h5",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 4,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|5"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h10",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 5,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|10"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h21",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 6,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|21"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h42",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 7,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|42"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-cross-sectional-reversal|h63",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's cross-sectional reversal |",
+    "cell_index": 8,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-cross-sectional-reversal|63"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h1",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 1,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|1"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h2",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 2,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|2"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h3",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 3,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|3"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h5",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 4,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|5"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h10",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 5,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|10"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h21",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 6,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|21"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h42",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 7,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|42"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|T3.3-lag1-autocorrelation|h63",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "table_cell",
+    "row_prefix": "  | T3.3's lag-1 autocorrelation |",
+    "cell_index": 8,
+    "part": "none"
+   },
+   "printed": "none detectable",
+   "key": [
+    "lists_l5_2_7",
+    "T3.3-lag1-autocorrelation|63"
+   ],
+   "rounding": "a string"
+  },
+  {
+   "id": "L5-2.7 (lists)|t33_statement",
+   "section": "L5-2.7 (lists)",
+   "locator": {
+    "type": "text",
+    "context": "the same for both statistics): \"L5-7.3: the published sign (reversal) and no size; the published sizes (Jegadeesh 1990, not in the catalog; Lehmann 1990, leh-pA-1wk-w, screen PASS, unmapped) are a setting-mismatched bound that no PR-2.3 form maps; no value of leh-pA-1wk-w is extracted\"."
+   },
+   "printed": "L5-7.3: the published sign (reversal) and no size; the published sizes (Jegadeesh 1990, not in the catalog; Lehmann 1990, leh-pA-1wk-w, screen PASS, unmapped) are a setting-mismatched bound that no PR-2.3 form maps; no value of leh-pA-1wk-w is extracted",
+   "key": [
+    "lists_l5_2_7_t33_statement"
+   ],
+   "derived": "t33_statement_both",
+   "rounding": "a string"
+  }
+ ],
+ "corrected": "lane L5F11, 2026-12-30: a copy of tmp/reeval/l5/v0_4_edit/VALUE_MAP.json whose 16 SESOI_U5,h range entries take the cells the row names (family sesoi_u5_cells; units 612 at h 1, 132 above) and not V5's values at p_h = 1/2 as well (review round 1's lane V, V-4, a CORRECTION by lane L5RT1); no key and no printed text changed"
+}

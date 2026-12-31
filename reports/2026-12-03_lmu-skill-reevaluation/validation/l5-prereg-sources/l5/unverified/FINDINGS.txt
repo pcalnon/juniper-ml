@@ -1,0 +1,300 @@
+FINDINGS -- lane L5U (session 10, orchestrator 6d3ce360): lane L5Q's unverified items, the SEC cache claim and V0
+Written 2026-12-13 (UTC). Plain text. This lane verified; it edited no tracked file and no file of lanes L5D, L5Q or
+L5E, ran no model, harness, data build, cache extraction or timing probe, and computed no SESOI, PES, median, share,
+floor, margin or verdict. The brief: tmp/reeval/briefs/L5_UNVERIFIED.md.
+
+INPUTS (sha256; full list with every file read in _input_sha256.txt beside this file)
+- tmp/reeval/l5/prereg_draft/BUDGET.md (lane L5D) ................................ 1d6b2b925caf9a062c48f9502f1f7235f4fb63d866cb2e305269f0a8bc9f5122
+- tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md (v0.2) ............. f722a0494b01f676f086cdcae15526612dca9c3032bbc318a6e1b55b44278461
+- tmp/reeval/l5/prereg_v0_2/VALUES_SPEC.txt ...................................... 5ec41f8ff3528eedd109ddcaa45af043e57dd5f8559ac995338d93ac60cc4d3d
+- tmp/reeval/l5/prereg_v0_2/OPEN_POINTS.txt ...................................... 1455f542b448e90e833284e9c12ce6517848815fa7a7058e4637b064a7feb5d9
+- tmp/reeval/l5/questions_check/findings.txt (lane L5Q) .......................... 3793fa85548f01ad759c25ef17f3a30e9a1b9b9e240e7cca628197935f1ce1b8
+- reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json ...................... 26932cab3a6ff9bd591440d66caedace7874fcbefceafc6e71a504d75bbd4bcc
+- reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.5) ..... 837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645
+- notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (the plan, v0.11) fe7ab9bf7854b46368e4635ddb657c77de39735d6775aaa242a29c05d73287ec
+- reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/ANSWERS.txt 1a44e8141bba27259b9f303edeb2365b541bcbac4298a44e7014e8fd0e640456
+- reports/2026-12-03_lmu-skill-reevaluation/infra/setup_record.json ............... 2bbda2f494d1553125a9f42dda49b8a0c17eef7384a4c1542e78ddbeaba05763
+- notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md (the LD note) 87ff7043de55f69f37a7188a6bbecefe6cb6c7feca153e87182542c67ba5c618
+Outputs of this lane: V0_RULE.txt, v0_pass1.py, v0_pass2.py, v0_pass2_candidates.txt, v0_pass2_decisions.json,
+v0_pass1_result.json, v0_pass2_result.json, v0_build.py, V0.json, budget_recompute.py, budget_recompute.out,
+budget_recompute.json, pdftext/ (two paper extractions), _input_sha256.txt, _spell_*.txt (the spelling helper's
+output per file: keep hits only), precommit_copy/precommit.out (pre-commit on byte-identical copies of the four
+scripts: every applicable hook passed, the Python linters skip tmp/), LOG.md, AGENT_REPORT.txt, SHA256SUMS (all in
+this directory). Checks on the four scripts: CodeQL prescreen 0 alerts, unused module-level loop variables 0,
+implicit string concatenation 0; G-TMP and G-PATH pass vacuously on tmp/ (0 files), and a hand grep finds no system
+temp-dir or home-directory literal.
+
+=====================================================================================================================
+U1  BUDGET.md'S ARITHMETIC
+=====================================================================================================================
+VERDICT: arithmetic VERIFIED; inputs NOT all as v0.2 declares them (four definite mismatches, one rate read against its
+record, and conditional items); rates traced, two of them estimates or extrapolations with no record.
+
+Checked (budget_recompute.py, output budget_recompute.out and budget_recompute.json):
+1. Every figure from BUDGET.md's own stated inputs: U = 19 x 200 + 1,600 + 400 = 5,800 and L = 13 x 200 + 400 + 400 =
+   3,400 cross-validations per cell (block B 5,400 and 3,000); rates 0.014 (linear, one ticker), 0.16 (RFF, one
+   ticker), 0.07 (linear, five-ticker pool), 0.6 (RFF, pool), 0.28 s (20-ticker pool), d 32 at 2x (BUDGET.md section 1
+   and its extrapolation paragraph; lane L5D's LOG.md step R3-30). Blocks A to P, T1.2 (520.98 and 304.23 h), block
+   A's worked example (7,424 + 974.4 + 111,360 + 19,488 = 139,246.4 s), block G under Q4's B (283.39 h, 2.03 x), T1.3
+   (15.27 to 174.51 h), the factorial (1.09 to 12.44 h), T3.2 (0.37 to 4.27 h), T2.1 with C5 (i) (15 to 50 h), the
+   upper total (762.69 -> 763 h) and the wall times all equal BUDGET.md's printed values at its rounding. Nuances: the
+   lower total is 336.46 h unrounded (336.5 from BUDGET.md's rounded parts; it prints "about 337"); the low end "15"
+   of T2.1 uses the upper per-epoch rate (18 runs x 500 epochs x 5.35 to 6.01 s = 13.4 to 15.0 h).
+2. Inputs against v0.2 (after the rulings of 2026-12-13). MATCHING: the blocks and their structures (L5-4.7); block A's
+   five configurations, rows (a) and (c) RFF, row (d), `returns_min` and the volatility control linear (L5-4.2); the
+   datasets (A: 4 single-ticker + 16 pools; B, E, F: D's 12; C: the 12 ruled-column datasets; D: 20 + 12; G: the 8
+   confirmation pools, ruling L5D-Q4; no C4 partition, ruling L5D-Q17); the horizons (h 1 for A to F, the 7 above 1
+   for G, 8 for P); the look-backs (every T1.2 dataset of D and C exists at 32 and 64, so ruling L5D-Q3's
+   two-look-back family for U1 adds no T1.2 cell there; the pooled design is the exception, below); the seeds (E
+   20261212, duplicate 20261213: L5-1.10 (b)); the null arm with its duplicate; T1.1 (4 theta omega x 8 d x 128
+   sequences: L5-3.1, L5-3.2); T1.3's per-series work (8 memory builds, 9 further readouts: 16 cells plus the
+   signed-target cell, L5-5.2); T3.2's 3 d x 2 alignments x 2 input sets x 8 h (L5-7.2); the pooled design's two
+   linear configurations (ruling L5D-Q18); E5's 10 non-tree predictors (L5-7.7; 13 with the three tree arms).
+   DEFINITE MISMATCHES (size at BUDGET.md's own rates):
+   M1 Value levels. v0.2's L5-4.3 allows "at most seven per (cell, structure)" (C3-16's second readings, own-ticker and
+      market-wide: ruling L5D-Q9; lane L5Q's L5Q-7); BUDGET.md counts six (v0.1's "at most six"). With L5-1.11
+      duplicating every value level, U = 20 x 200 + 9 x 200 + 400 = 6,200 (block B 5,800): T1.2 +36.1 h. Moves the
+      763: +36.1.
+   M2 BUDGET.md's lower count duplicates only the two bracketing levels (400), though L5-1.11 (v0.1 and v0.2 alike)
+      also duplicates every value level: with L's two value levels the duplicate is 800, L = 3,800 (block B 3,400):
+      lower T1.2 +36.1 h. Moves the lower total (337 -> about 373), not the 763.
+   M3 T1.3's duplication. BUDGET.md doubles the series ("duplicated on the second seed (L5-1.11): 9,600 series"); v0.2's
+      L5-5.5 (word for word v0.1's) duplicates T1.3 by two implementations (the oracle's R2 by the closed-form
+      sigma_t+1 and by `arch`'s filtered variance; the ratio by two implementations), as L5-1.11 prescribes for a
+      ratio. At 4,800 series T1.3 is 7.6 to 87.3 h: -87.3 h at the upper end, -7.6 at the lower. Moves the 763: -87.3
+      (unless the review round wants T1.3 re-simulated; then v0.2's L5-5.5 needs that change and BUDGET.md stands).
+   M4 T3.2's datasets. v0.2's L5-7.2 runs T3.2 "on D, C1 to C3 and the pooled design"; BUDGET.md counts the 20 datasets:
+      96 more full cross-validations per pooled dataset at 4 x 0.7 to 8 s, +0.07 to +0.85 h. Moves the 763 by < 1 h.
+   With M1 to M4 only, BUDGET.md's measured or extrapolated items cost 712.4 h at the upper count (not 763) and 365.0 h
+   at the lower (not 337).
+   CONDITIONAL ON AN OPEN POINT (each a reading v0.2 leaves open; sizes at BUDGET.md's rates):
+   C1 The pooled design's look-back (open point P7). BUDGET.md builds one pooled dataset; built at both look-backs (the
+      P_L = 2 case of VALUES_SPEC.txt; ruling L5D-Q3 puts both look-backs in U1's family, and v0.2 does not say which
+      look-back the pooled design is built at), the pooled-design parts of blocks P and G double: +86.6 h at U 5,800
+      (+92.6 h at 6,200). The largest single swing; would move the 763.
+   C2 Block G's pooled arms (open point P6): both counted at h > 1; one arm only: -6.3 h.
+   C3 E5's predictors' own-ticker floor "from the single-ticker in-span arm" (v0.2's L5-7.7; PR-2.2's arm order): not
+      counted (BUDGET.md runs them on the pooled design's two arms only); on the 4 single-ticker datasets at 8 horizons:
+      +7.2 h (open point P6).
+   C4 A configuration PR-4.6's re-selection adds (L5-4.2 (e); open points P13, P20, P28): not counted; in block A alone
+      +16.5 h (RFF) or +1.9 h (linear), more for each further block it joins.
+   C5 Block G's null arm at each h > 1 (open point P26): counted; if it does not run there, -9.6 h.
+   C6 The factorial's eigen-route d 32 arms: BUDGET.md's 0.7 to 8 s per cross-validation is the study's d 16 range; the
+      study's own records time its d 32 sweep cells at medians of 41.1 s (RFF) and 49.5 s (linear) (s1_ofat, 12 records
+      each; quartile 3 at 75 to 79 s): 544 such arms per run with PR-7.2's factor drops (672 without), duplicated,
+      +11.3 to +13.9 h.
+   NOT MISMATCHES, RECORDED: N1 T2.1's 50 h takes all six TF configurations to 10 seeds, while v0.2 caps at 10 only
+      T2.1's comparison (L5-6.1 (e)) and asks at least three seeds of C5's rungs (L5-6.4 (c)): K1's two configurations at
+      10 and the four rungs at 3 cost 26.7 h (-23.3), so the 50 is a ceiling. N2 The factorial's "about 2,800" per run
+      has no derivation in BUDGET.md or lane L5D's LOG.md: from v1.5's PR-7.1 and PR-7.2 this lane counts 2,736 cell
+      arms without and 1,660 with the drops PR-7.2 orders, so 5,600 duplicated cross-validations is an upper count.
+   NOT COUNTED AND NOT IN BUDGET.md's UNMEASURED LIST (open, for the review round): O1 negative controls (L5-1.9: 200
+      per (configuration, dataset, h) of every deciding comparison) beyond T1.2's null arm and tier 3's closed-form
+      predictors: T3.2's LMU comparisons for U3, as readout refits on cached memory, 3.1 h (6 deciding configurations,
+      open point P18) to 6.3 h (12), +1.5 h on the pooled design; O2 the factorial's, read literally (200 refits per
+      cell arm), about 61 h; O3 T2.1's model side (the model's readouts at d 40 on N3's reference memory over L5-6.1
+      (c)'s window, theta and readout grids, and the MLP readout trained per seed): no rate on record.
+3. Float32 and "K1's float64 factor" (open point P29). Yes: BUDGET.md's row "T2.1 with C5 (i) | 15 to 50" is the plan's
+   Part 4.8 figure at the `fix-mackey-glass` notebook's float32 rate (18 runs of 500 epochs at 5.35 to 6.01 s per
+   epoch; x 10/3 for 10 seeds), so the 763 counts those runs at float32. "K1's float64 factor" (BUDGET.md section 5,
+   and its section-4 row "K1 in float64 | unmeasured") is the unmeasured slowdown of the same runs trained in float64:
+   every TF training of that set, since v0.2's L5-6.1 (b) trains K1 in float64 throughout (ruling L5D-Q12) and C5's
+   rungs (4) to (7) are K1 configurations (L5-6.4); C5 (ii)'s K1 rungs carry it too, inside C5 (ii)'s own unmeasured
+   item. It is a multiplier, not further runs: v0.2's L5-10.5, counting "K1 in float64" at "its timing probe's
+   projection" on top of 763, double counts up to 50 h if the projection is of the runs themselves; the consistent
+   entry is that projection minus the 15 to 50 h already inside the 763 ((f - 1) x the counted hours). The 5.35 to 6.01
+   s is the authors' TF1 build on their CPU (2020), never measured on this host or with TensorFlow 2.19, so the probe
+   replaces a version-and-host factor as well as the precision factor.
+4. Rates traced to their records:
+   - 0.014 to 0.16 s: lane D-B's probe outputs, tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_retmin.out,
+     fitted_power_probe_raw.out and fitted_power_probe_pool.out (quoted in
+     reports/2026-12-03_lmu-skill-reevaluation/validation/design-r1/lane-DB_findings.txt lines 246-249; design-r2
+     lane-Y S181). TRACED, but BUDGET.md attributes them otherwise than the record: 0.16 s (0.161) is a LINEAR readout (ridge 1e4)
+     on raw inputs (240 memory columns) on megacap5 2015-2022 at look-back 64, a five-ticker pool, not a single-ticker
+     RFF; the single-ticker RFF (raw, ridge 1e5) is 0.131 s; single-ticker linear is 0.014 s (`returns_min`, 16 columns,
+     fixed ridge), 0.022 s (GCV) and 0.033 s (raw, 240 columns); five-ticker linear is 0.027 s (`returns_min`) and 0.161
+     s (raw). Rows (a), (c) and (d) read the raw inputs, so the record makes row (d) dearer on pools than BUDGET.md's
+     0.07 and `returns_min` cheaper. Costing each configuration at its own input set's recorded rate (the GCV factor
+     1.571 from the record's `returns_min` pair, the volatility control at the `returns_min` GCV rate, RFF pools kept
+     at 0.6) gives T1.2 552.9 h at U 5,800 (+31.9 on 521.0) and 591.2 h at U 6,200: this lane's sensitivity, not a
+     budget.
+   - 0.6 s (RFF, five-ticker pool): lane D-B's ESTIMATE ("estimated": lane-DB_findings.txt line 251); no RFF pool
+     run is on record. Not a measurement (it agrees with scaling the record's 0.131 s by its raw linear pool-to-single
+     ratio 4.9: 0.64 s).
+   - 0.07 s, 0.28 s and d 32 at 2x: BUDGET.md's own extrapolations, labeled so; no record.
+   - 0.7 to 8 s: the study's records reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz and
+     g02_prototypes.jsonl.gz, result.seconds: d 16 quartiles 0.81 to 7.21 s (s1_ofat) and 1.31 to 8.53 s (g02);
+     TRACED (the plan's Part 4.8; lane-DB_findings.txt line 252). At d 24 and 32 the medians are 28.6 to 49.5 s (C6).
+   - 2.8 s: the LD note lines 242, 268 and 275 (85 cross-validations, 241 worker CPU-seconds: 2.84 s). TRACED.
+   - 5.8 s: reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md lines 113-115 (674 records, 1.08 CPU hours:
+     5.77 s). TRACED.
+   - N3's per-point seconds: reports/2026-12-03_lmu-skill-reevaluation/l0/n3_step_matrices.json, result.points[].seconds
+     means 0.255 (d 16), 0.833 (24), 1.906 (32), 16.83 (64), 67.06 (100). TRACED.
+   - 5.35 to 6.01 s per epoch: the K0 branch `fix-mackey-glass` notebook's recorded outputs (commit 9e28b7f6; LSTM
+     6.01, LMU 5.35, hybrid 5.72 s per epoch on CPU): reports/2026-12-03_lmu-skill-reevaluation/validation/design-r1/
+     lane-DA_findings.txt lines 136-141, design-r2/lane-Y_findings.txt S102, design-r2/lane-Z_findings.txt Z-18 (local
+     copy tmp/reeval/ext/abr-fix-mg/mackey-glass.ipynb). TRACED, a third-party record.
+   - 20 to 40 h for about 300,000 cross-validations: lane D-B's estimate (lane-DB_findings.txt lines 250-252), resting
+     on the 0.6 s estimate. 3.7 CPU hours (line L2): the L2 note
+     (notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md) line 228, TRACED, in no
+     total.
+Whether it moves the 763: the cap is a ruled number (ruling L5D-Q21), so arithmetic does not move it; what moves is
+the design's projected cost against it. Under M1 to M4 the measured or extrapolated items come to 712.4 h, about 51 h
+under the cap's base; C1 (open point P7) alone can take the design above it (+86.6 to +92.6 h); the rate reading of
+item 4 adds about 32 h to T1.2 at BUDGET.md's level count.
+What it changes in v0.2: L5-10.5's base figure and its "K1 in float64" entry (open points P11, P29); BUDGET.md against
+L5-4.3 and L5-1.11 (open point P11), against L5-5.5 (new: T1.3) and against L5-7.2 (new: the pooled design in T3.2);
+the rate attribution in BUDGET.md section 1 (new); open points P6, P7, P21, P26 and P28 carry the conditional sizes.
+
+=====================================================================================================================
+U2  THE PLAN'S 92.65% AND 97.15%
+=====================================================================================================================
+VERDICT: VERIFIED (both figures, model, table and value as the sources print them), with four conditions of the
+sources that the plan and v0.2 leave unstated (none a misquotation).
+
+Checked: pdftotext of papers/NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf
+(sha256 30765789...; pdftext/lmu2019_paper_pdf.txt lines 238-300 and 470-472) and of
+papers/Parallelizing Legendre Memory Unit Training.pdf (sha256 8ecc35a7...; pdftext/plmu2021_pdf.txt lines 298-356),
+against the arc's texts tmp/reeval/papers/lmu2019.txt (lines 240-300) and plmu2021.txt (lines 342-352), which agree;
+line L1's catalog claim plmu-c2 (catalogue.json, Table 2, page 6); the plan's T2.2 row (line 741); v0.2's L5-6.6;
+ruling L5D-Q12 (ANSWERS.txt lines 74-79; QUESTIONS_FOR_THE_OVERTOAD.txt lines 227-240); the design reviews' checks
+(design-r1 lane-DB_findings.txt DB-18; design-r2 lane-Y_findings.txt S194, S195). The L0 and L4 notes carry neither
+figure (grep).
+- 92.65%: Voelker, Kajić and Eliasmith (2019, NeurIPS), section 3.2 "Permuted Sequential MNIST", Table 1 "Validation and
+  test set accuracy for psMNIST (extended from [7])", row FF-baseline: validation 92.37, test 92.65. The model: a
+  feed-forward baseline that "simply projects the flattened input sequence to a softmax output layer" (~8k
+  parameters), trained with the authors' extension of Chandar et al.'s code, "the same permutation seed and batch
+  size" as the LMU. The text reads it as "how well we should expect a model to perform (92.65%) supposing it linearly
+  memorizes the input and projects it to the output softmax layer".
+- 97.15%: the same Table 1, row LMU: validation 96.97, test 97.15; the LMU of section 3.2 (n = 212 hidden units, d =
+  256 memory dimensions, 468 state variables, theta = 784, ~102k trainable parameters, its encoders and kernels
+  initialized at 0 and trained, 10 epochs, a softmax output from the hidden state); repeated in the Discussion
+  ("achieving 97.15% test accuracy") and the Conclusion. The parallel-LMU paper (Chilkuri and Eliasmith, ICML 2021)
+  prints it in its Table 2, "psMNIST results. The first three rows are from Voelker et al. (2019)", beside its own
+  98.49% (d = 468 memory, output state 346, theta 784, 165k parameters, a frozen memory, the standard 50k/10k/10k
+  split, Chandar et al.'s permutation).
+- Use: the plan's T2.2 row, v0.2's L5-6.6 and ruling L5D-Q12's texts use 92.65% as the LMU paper's Table 1 FF
+  baseline ("a linear map of all 784 pixels"), 97.15% as the trained LMU of its section 3.2 (also the parallel-LMU
+  paper's Table 2), and 98.49% as the parallel LMU's frozen memory with trained dense layers (its Table 2): as the
+  sources report them.
+- Conditions not stated (for the review round): (i) both are TEST accuracies (validation 92.37 and 96.97); (ii) the FF
+  baseline is a softmax layer trained by cross-entropy, while T2.2's linear readout regresses one-hot labels, so "at
+  most about 92.65%" sets a least-squares fit against a cross-entropy fit; (iii) all three published figures use
+  Chandar et al.'s permutation, and the LMU paper warns that permutation seeds change the task's difficulty, while v0.2's
+  L5-6.6 fixes the permutation by data seed 0: immaterial for a linear map of all pixels, material for a sequential
+  memory; (iv) 97.15% is an LMU with 212 nonlinear hidden units and d 256, one reported run of 10 epochs, while L5-6.6
+  sets T2.2's model (d 468 on N3's reference memory, Juniper's readouts) against that published constant with a margin
+  of 1 point (ruling L5D-Q12): the comparison carries these differences (open point P23 (b)).
+What it changes: nothing in the figures; the four conditions are for L5-6.6's text and open point P23 (b).
+
+=====================================================================================================================
+U3  THE SEC CACHE CLAIM
+=====================================================================================================================
+VERDICT: the claim that line LD's PR-4.6 re-selection needs the SEC cache re-extracted first is REFUTED; lane L5D's
+finding (LD's correction reads the archived cache directly; the ended trust is juniper-data's) is VERIFIED.
+(a) What the re-selection reads: the ARCHIVED cache, in process. PR-4.6 (v1.5 lines 724-728) re-selects the carried
+    rows "on D if the correction changes D's ranking"; the LD note (lines 44-50, 265-270, 356-364, 587-592) defines it
+    as the study's S1, S2, S4 and S4b grids (302 configurations) on the 8 affected D datasets, about 2,400
+    cross-validations with LD's corrections. LD's path: util/ad-hoc/2026-12-03_lmu_reeval_ld_recompute.py (lines 53
+    and 113) applies corrected_arrays() of util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py, whose _cache() (lines
+    95-100) reads equities-cache/ohlcv/<ticker>_<start>_<end>.csv and equities-cache/shares/v2/<cik>.json through
+    read_ohlcv() and sec_known() of util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py (lines 198-225, plain file reads),
+    the root from archive_paths(verify=True) of util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (lines 477-508: every
+    member re-hashed against reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json, which lists the 40
+    OHLCV and 20 SEC share files). Lane R's bounded re-run (validation/ld-review/lane-R_extra_resel.json) read shares/v2
+    the same way. No juniper-data code is on that path. A read-only hash check today: all 60 equities-cache members
+    equal the manifest (sha256 and size); the 20 share files' mtimes are still 2026-12-03T13:14:52Z.
+(b) The "trust" is juniper-data's: its equities generator re-fetches a cached SEC shares payload from SEC EDGAR once the
+    file's mtime is more than _SHARES_CACHE_TTL_DAYS = 7 days old (juniper-data 0.17.1 as installed in JuniperData,
+    generator.py sha256 945913fd, line 138 and lines 1090-1098; the primary checkout's generator, sha256 7ac1bf07, lines
+    138 and 1194-1202), the cache directory being JUNIPER_DATA_EQUITIES_CACHE_DIR (line 220); the OHLCV cache has no
+    TTL. The time is recorded in reports/2026-12-03_lmu-skill-reevaluation/infra/setup_record.json,
+    steps.d_archive.sec_cache.trusted_by_juniper_data_until_utc = 2026-12-10T13:14:52Z, computed by
+    util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py (SEC_CACHE_TRUST_DAYS = 7 at line 110; lines 471-478: the earliest
+    mtime of the 20 extracted share files plus 7 days). The mtimes are the extraction time because the archive was
+    extracted with `tar -xzmf` (setup_record.json's extraction command; the study README,
+    reports/2026-12-01_lmu-equities-skill-study/README.md lines 37-42, explains the -m). It belongs to a juniper-data
+    re-mint pointed at that cache, not to the cache's content, which the manifest's sha256 pins.
+(c) Therefore the re-selection, run as line LD's tooling runs it, needs NO re-extraction: it reads sha256-verified
+    archived NPZs and cache files, and archive_paths(verify=True) refuses on any changed byte. A re-extraction (`tar
+    -xzmf` of the backup tarball, which re-stamps the mtimes) matters only to a run that rebuilds data through
+    juniper-data's generator with the archive's cache as its cache directory, and then for the 20 SEC share files
+    (equities-cache/shares/v2/*.json) alone. Such a re-mint after the TTL would also fetch from the network and write the
+    fetched payload over the archived file (generator.py line 1136 in 0.17.1, line 1240 on the primary), which the next
+    archive_paths(verify=True) would refuse. Session 8's handoff
+    (prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-12_lmu-reeval-s8-prereg-v1-4-and-catalog-reedit-landed-rulings-confirmed-prereg-v1-5-and-l5-prereg-next.md
+    lines 72-73) attached the re-extraction to the re-selection; tmp/reeval/briefs/COMMON_RULES_S6.md and v0.2's
+    L5-1.3 (e) scope it, correctly, to a run that rebuilds data through juniper-data.
+What it changes: v0.2's L5-4.2 (e) ("after the orchestrator's re-extraction of the SEC cache: session 8's handoff, item
+3") and open point P13's "after the SEC cache's re-extraction" state a precondition the re-selection does not have;
+L5-1.3 (e) and L5-10.2 ("before any rebuild through juniper-data") are right as written. Session 9's handoff
+(prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-13_lmu-reeval-s9-prereg-v1-5-landed-l5-prereg-drafted-questions-ruled-values-lane-next.md)
+item 4 can be closed on this.
+
+=====================================================================================================================
+U4  V0, THE CLASS-READING COUNT
+=====================================================================================================================
+VERDICT: V0 = 0 (no edge; V0's upper count 0), equal in two independent passes; catalog sha256 26932cab3a6ff9bd...
+(checked before each pass).
+Rule: V0_RULE.txt (sha256 b0cf0a7f..., written before any count): scope = the screened effects the PES cells could
+count (source neither discovery_only nor q6_check; screen_v11_result PASS; mapped by PR-2.3; a return kind; a class
+at a grid h), the reading mattering only at a grid h within a factor 2 (r <= 2), and an effect counted only when its
+members are individual stocks, all listed in non-US developed markets (MSCI's list), described as large
+capitalization, and a chosen subset (not a large-capitalization index's full membership over time nor a broad
+universe's large-capitalization segment), by analogy with rulings Q6 of 2026-12-10T22:53:54Z and R4 of
+2026-12-11T22:32:51Z.
+- Pass 2 (hand reading, v0_pass2.py; universe-type blind): 68 in-scope candidates at r <= 2 (all PES scope; no
+  (O1) lower bound in PR-5.4's scope), every universe text read (v0_pass2_candidates.txt), 68 NO
+  (v0_pass2_decisions.json): 47 us_index, 6 us_large_cap_stocks, 1 us_all_stocks, 4 portfolio (US, or US stocks with
+  funds), 5 index (CSI 300 twice, ten developed-country national indexes, the UK FTSE All-Share, MSCI indexes of
+  fifteen former British colonies, protectorates and mandates) and 5 other_stocks (two US, three Chinese A-share). The
+  non-US developed-market entries are indexes (class 2 under either reading). Correction to one hand reason, made
+  after the comparison and left in the decision file as written: hss23-base-med105-r2hm-21d's reason calls its fifteen
+  markets "emerging or frontier", which its universe text ("Egypt to Sri Lanka") does not establish for every member;
+  the decision (NO) rests on U1 alone (indexes) and stands.
+- Pass 1 (script, v0_pass1.py; universe_type first, then the keyword lists V0_RULE.txt fixed): 5 candidates (the five
+  other_stocks above), 0 counted, 0 edges. Equal counts and equal (empty) id sets.
+- Context, not V0 (V0.json "context_not_V0"): outside the scope the catalog holds 13 effects on non-US
+  developed-market individual stocks, most of them chosen subsets of large caps (for example "91 ASX 100 companies ...
+  as of December 2020 with continuous data", "176 Nikkei 225 companies with long histories (survivors)", "ten IBEX 35
+  companies", "five named Milan-listed stocks"), like universes coded dev_large_cap_stocks (class 1 within a factor 2)
+  in some entries and other_stocks (class 2) in others. Every one is out of scope: 12 fail RQ9's screen (11 of them
+  also unmapped; an-median18-rankic-21d, MSCI Japan's point-in-time membership, is mapped), and fieberg-r2zero-all-m
+  (all common stocks of fifteen developed European markets, a broad universe) passes the screen but is unmapped. All 7
+  dev_large_cap_stocks effects fail the screen. A later regrade or mapping that brought a chosen-subset entry into
+  scope would make the reading count.
+What it changes: open point P19 is moot under the catalog as confirmed at 2026-12-12T04:26:35Z; the reading need not
+go to the Overtoad before the PES values, and VALUES_SPEC.txt's V7 and V8 need not wait on it.
+
+=====================================================================================================================
+OPEN POINTS P11, P13, P19, P20, P21, P28, P29
+=====================================================================================================================
+- P11: M1's widening costs +36.1 h, but M3 (-87.3 h) and M4 (+0.85 h) leave BUDGET.md's items at 712.4 h under v0.2's
+  definite inputs, about 51 h under the cap's base rather than "slightly more"; P7 read as two pooled datasets would add
+  +86.6 to +92.6 h. The cap's base (BUDGET.md's 763) needs restating against v0.2.
+- P13: the re-selection needs no SEC re-extraction (U3); P13's other question (the values of an added configuration)
+  is unchanged.
+- P19: moot (V0 = 0, no edge), with the context above.
+- P20: unchanged by these results (U3 removes only the re-extraction dependency).
+- P21: no rate is on record for T1.4, T2.2 or T3.4's tree arms (U1, item 4); the only Keras rate on record is the
+  authors' TF1 float32 build, so K1's probe should time float64 with TensorFlow 2.19 on this host.
+- P28: an added configuration costs +16.5 h (RFF) or +1.9 h (linear) in block A alone at BUDGET.md's rates.
+- P29: confirmed. The 763 counts T2.1 with C5 (i) at the float32 rate (15 to 50 h); "K1's float64 factor" multiplies
+  those runs (and C5 (ii)'s K1 rungs); a full float64 projection added to 763 double counts up to 50 h.
+
+NOT DETERMINABLE, AND WHY
+- The RFF rate on a five-ticker pool and the 20-ticker pool rates: no run is on record (lane D-B's 0.6 s is an
+  estimate; 0.07 and 0.28 s are BUDGET.md's extrapolations); only a timing probe can settle them, and this lane may run
+  none.
+- K1's float64 factor and the T2.1 model-side cost: no record; probe only.
+- Whether L5-1.9's negative controls reach the factorial's and T3.2's comparisons (O1, O2): an interpretation of
+  v0.2's text for the review round; sized here, not decided.
+- The derivation of the factorial's "about 2,800": not recorded by lane L5D; reconstructed here as an upper count.
+
+PROCESS NOTES
+- Slip (LOG.md step 7): one read-only `git log -1` ran in the primary juniper-data checkout, outside this worktree,
+  against the brief's "read-only git inside this worktree only"; nothing changed, and it was not repeated.
+- A grep over reports/ for the U2 figures printed catalogue.json lines 2249-2254 (claim plmu-c2 of the parallel-LMU
+  source: psMNIST accuracies, not an equity effect); no file of this lane carries any catalog effect value.
+- The preloaded memory index told this lane nothing about U1 to U4 beyond the arc's state; its two lines that
+  COMMON_RULES_S10.md names as contradicting the records were not used, and nothing else in it contradicted a source.

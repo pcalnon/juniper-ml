@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5Q15C-1-S-L5-2.4b",
+  "class": "SETTLED from the documents (lane L5Q15C's L5Q15C-1; candidate-neutral, applied before any candidate of L5V-Q15)",
+  "reason": "Lane L5Q15C's check of question L5V-Q15 (tmp/reeval/l5/q15_check/findings.txt, QUESTIONS_L5V_Q15_checked.txt); the point is lane L5VD's cause C3 (tmp/reeval/l5/values_run_diag/FINDINGS.md, question 3), drafted by lane L5QP (tmp/reeval/l5/v11q_point/). q today reads, wherever q's GARCH(1,1) baseline fits needed L5-1.11, each NF_h fit at its higher-maximum estimate even where NF_h's own comparison found the two fits agreeing, and it can read an NF_h that comparison withheld; PR-2.1 computes q with the NF_h this file records, VALUES_SPEC's V10 decides NF_h's point by its own comparison (L5V-Q8 A), and L5-1.11's resolution is per fit.",
+  "old": "D4-R3's floor adds per row; open point P8)",
+  "new": "D4-R3's floor adds per row; open point P8; NF_h being, ticker by ticker, its point as NF_h's own comparison decided it under L5-1.11, each path's own value where the two fits agree and the value at the higher maximum where L5-1.11 resolved the fit, whatever q's own GARCH(1,1) fits needed, and a q that reads an NF_h that comparison withholds being withheld, since PR-2.1 computes q with the NF_h this file records (settled from the documents after the values run of session 14: lane L5Q15C's L5Q15C-1, no value))"
+ }
+]

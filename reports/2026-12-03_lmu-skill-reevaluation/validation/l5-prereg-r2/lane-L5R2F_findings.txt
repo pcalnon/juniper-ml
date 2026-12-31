@@ -1,0 +1,115 @@
+FINDINGS -- lane L5R2F (fidelity), review round 2 on line L5's pre-registration, frozen draft v0.5
+Session 16, 2026-12-30 (UTC). No value of the study's results is in this file. R = reports/2026-12-03_lmu-skill-reevaluation.
+Frozen pair: 2c396766... and 67ce1b65...; sha256sum -c frozen.sha256 OK first and last: neither moved.
+COUNTS: BLOCKER 0, MAJOR 1, MINOR 5, NIT 1. QUESTIONS: none.
+
+L5R2F-1   SEVERITY MAJOR   CLASS CORRECTION   BEFORE THE PUSH: yes
+LOCATION  header, line 26, the sentence on ruled texts named by a file; tmp/reeval-l5-prereg-r1/triage-2/PUSH_MANIFEST.txt
+DEFECT    For sixteen of the 22 L5D rulings the archived question gives the chosen candidate's text as "as printed", that is
+          as draft v0.1 prints it, and does not print it: L5D-Q1 to Q5, Q8, Q12 (candidate B: candidate A's print "with these
+          values") and Q14 to Q22. The print is not on main and not in the manifest. This is round 1's T-7 for sixteen more
+          rulings: after the push nobody without this worktree can check them, or see what was amended in them later (T-2 and
+          T-4 were found only by that comparison). The header names six such rulings and is silent on these.
+EVIDENCE  R/validation/l5-prereg-rulings/QUESTIONS_FOR_THE_OVERTOAD.txt line 7 (names tmp/reeval/l5/prereg_draft/
+          l5_preregistration_DRAFT_v0_1.md) and lines 34, 58, 76, 91, 111, 167, 238, 241, 265,
+          286, 302, 318, 330, 343, 352, 367, 384;
+          `git ls-files` and `git log --all` hold no DRAFT_v0_1; R/validation/l5-prereg-rulings/lane-L5Q/ holds fixes.json (the
+          questions') and not draft_fixes.json (the draft's 24); manifest_rows.json names neither file.
+FIX       fixes_draft.json L5R2F-1 (one sentence after T-7's), and two manifest rows with a SHA256SUMS:
+          l5_preregistration_DRAFT_v0_1.md (0c130b25..., 127,353 bytes) and draft_fixes.json (9a8468f3...), at
+          R/validation/l5-prereg-rulings/print/ (the directory's name is a proposal). Gates run here on copies: markdown
+          structure 0 problems, pinned gitleaks in directory mode no leak; the draft holds no markdown link.
+
+L5R2F-2   SEVERITY MINOR   CLASS CORRECTION   BEFORE THE PUSH: yes
+LOCATION  L5-0.3 (c), line 41
+DEFECT    Three statements on where a cited file is after the push are false or absent. (1) "the settlements and records this
+          file cites for a reading or for a ruled text's history ... are archived": the manifest holds five
+          (q19_check/SETTLEMENT.txt, v0_4_q19_check/SETTLEMENT_NPV4Q19_1.txt, v0_4_check/findings.txt, values_triage/
+          TRIAGE.txt, prereg_v0_2/CHANGES.md). Settlements cited for a reading and in no row: the findings.txt of npr_check,
+          v0_3_rev2_check, q12_check, q13_check, q15_check, rev6_check, rev7_check and rev8f_check, points_check with
+          open_points/POINTS.txt, t33_sign/POINTS.txt, vc6_points/TRIAGE.txt and s11/npr3_1_draft.json. (2) The path rule maps
+          tmp/reeval/ only; the paths under tmp/reeval-l5-prereg-r1/ (header, L5-0.3, Part 12, L5-12.5) have no installed name,
+          though the manifest installs most of them in R/validation/l5-prereg-r1/ and R/validation/frozen/. (3) Part 2's lead
+          says VALUE_MAP.json and check_values.py prove each printed value; neither is in the manifest.
+EVIDENCE  refs.out (every path named in the frozen pair, against manifest_rows.json).
+FIX       fixes_draft.json L5R2F-2a and L5R2F-2b: the five named, the map and its check added, round 1's files mapped, the
+          other settlements said to stay in the worktree. Manifest rows to add: l5/v0_5_edit/VALUE_MAP.json and
+          check_values.py under R/validation/l5-prereg-sources/; lane-D_PROPOSED_TEXTS.txt under R/validation/l5-prereg-r1/;
+          and there lane L5RC's COVERAGE.txt and two merged fix files, as PUSH_MANIFEST_checked.txt item 2 c already asks.
+          Archiving the other settlements instead would also make the present sentence true; the text would then keep it.
+          check_values.py is a .py under reports/: CodeQL reads it, and this lane ran no CodeQL prescreen on it.
+
+L5R2F-3   SEVERITY MINOR   CLASS SETTLED   BEFORE THE PUSH: yes
+LOCATION  L5-0.6 (4), line 50; L5-6.1 (b), line 241, inside ruling L5D-Q12's text ("the review round's to judge")
+DEFECT    The ruled text hands the review round a judgment, and nothing in the file says that it was made: the pushed file
+          would send its reader to a round that is over (as F-10's two markers did). L5-0.6 (4) also weighs the plan's T2.1
+          row, its Part 4.8 and its C5 row, and omits the plan's own entry for K1, which settles the point.
+FIX       fixes_draft.json L5R2F-3: one sentence at the end of the weighing in L5-0.6 (4), outside every ruled text. The
+          judgment is under "NPV5-1" below. If lane L5R2S judges otherwise, the orchestrator reconciles before applying it.
+
+L5R2F-4   SEVERITY MINOR   CLASS CORRECTION   BEFORE THE PUSH: yes (it is a push-state edit)
+LOCATION  L5-0.7 (1), line 53, "This draft's questions are put to the Overtoad"; Part 2's lead, line 100, "This draft computes
+          no SESOI, PES, ..."
+DEFECT    Two sentences are true of the draft and false of the pushed file, and PUSH_STATE_EDITS.txt lacks both. The manifest's
+          section 5 item 7 counts "this draft" in lower case only.
+EVIDENCE  a search of replay/push.md, the frozen draft with lane L5F11's 28 edits applied.
+FIX       fixes_push_state.json L5R2F-4a and L5R2F-4b.
+
+L5R2F-5   SEVERITY MINOR   CLASS CORRECTION   BEFORE THE PUSH: yes (it is a push-state edit)
+LOCATION  lane L5F11's push-state edit L5F11-PD18, L5-0.7 (5): "(done: <PUSH-DATE>, <PUSH-PULL-REQUEST>)"
+DEFECT    The edit has the file say, in the bytes whose sha256 is pinned, that its own push is done, on a date, by a numbered
+          pull request. None of it has happened when the bytes are fixed: the number exists only once the pull request is
+          open, so filling it in changes the bytes, and with them preregistration.sha256 and the log's first row, after the
+          files were assembled and checked; and the merge date can differ from the date written.
+FIX       fixes_push_state.json L5R2F-5, in place of PD18: "(by the pull request that installs this file, whose number and
+          merge time the log's first row records)", the form this file uses for T-7's archive. <PUSH-DATE> elsewhere
+          (PD01, PD06, PV03) should then be the date the version was made. If the log's first row is written before the
+          merge, its merge time is filled in after it, outside the pinned bytes.
+
+L5R2F-6   SEVERITY MINOR   CLASS CORRECTION   BEFORE THE PUSH: yes (the push's file list; no text)
+LOCATION  PUSH_MANIFEST.txt section E, rows editor_fixes_draft.json and editor_fixes_values_spec.json
+DEFECT    One row each stands for "the fixes the editor applied to v0.4, in order". v0.5 was made by three sets in sequence
+          (53 + 9 + 47 entries on the draft, 6 + 7 on VALUES_SPEC), and later sets edit text the earlier ones wrote, so
+          one concatenated file does not replay in one pass. v1.0 adds the second look's fixes and the push-state edits.
+FIX       Rows for each set under its own name, in order: the merged fixes; the L5R candidates (in their own archive);
+          v0_5_edit/fixes_v0_5_{draft,values_spec}.json; the second look's; the push-state files as filled.
+
+L5R2F-7   SEVERITY NIT   CLASS LIMIT   BEFORE THE PUSH: no (for the review record)
+LOCATION  triage-2/DISPOSITIONS.txt, T-11, step 2: an "as printed" text may differ from the print by a later ruling's
+          marked text or by T-2's and T-4's changes, "and no other"
+DEFECT    Other changes stand there, settled from the documents under an open point that the text cites, or by later rulings: L5-1.5 (e)
+          (P25, L5P-Q11), L5-1.8 (P27), L5-4.2 (e) (P13, L5P-Q14), L5-4.7 G (P6, L5P-Q2), L5-4.8 (P24), L5-6.3 and L5-6.6
+          (P23), L5-7.9 (d) (P30, L5P-Q13), L5-8.2 (P12), L5-10.5 (P29, L5P-Q16, L5P-Q17). They are marked, so the text has no
+          defect; the list in the round's record should name the open points too.
+
+NPV5-1    Does K1's float64 training depart from the plan?
+JUDGMENT  No. It departs from the notebook's published regime, which ruling L5D-Q12 says in its own words, and not from the
+          plan.
+GROUNDS   (1) The plan's Part 9, the table of references, defines the K1 every later row uses: "Built with `dtype="float64"`
+          (Keras defaults to float32)" (plan line 672). It names the default and sets it aside. (2) T2.1's row (line 740)
+          expands "the notebook's protocol" in a parenthesis that lists its elements and has no precision. (3) Part 4.8 prices
+          the shared T2.1 and C5 (i) runs, 500-epoch training included, as "unmeasured for TensorFlow 2.19 in float64". (4) C5's
+          row has K1 in float64 at the identity check, and names no other precision for the rungs after it.
+AGAINST   The protocol's published numbers come from float32, and a reader may take "the notebook's protocol" to include every
+          default of the notebook. That is why the listing in L5-0.6 (4) should stay; the comparison with 0.0487 already
+          carries the difference (L5-6.2).
+EFFECT    None on a rule, run or verdict: the ruling governs under either reading. Nothing was read that bears on a result.
+
+WHAT MATCHED
+ 1. Round 1's 66 findings: 63 corrected, 3 incomplete (T-7, B-2, B-9: L5R2F-1, -2, -4 and -5), none missing.
+ 2. Ruled texts, by this lane's own script from the archives and the ruled-text files: the JSON-borne rulings (L5V-Q11, Q12, Q13,
+    Q15 to Q19; L5R-Q1, seven texts, Q2, Q3) verbatim; the inline texts aligned by word, differing only by the time slot, rule
+    numbers and citations; the sixteen "as printed" compared by word with the print, every change of substance citing its ruling,
+    its open point or its finding. This agrees with the outputs of lanes L5RC and L5F11, whose "to read" items are of those kinds.
+ 3. Replay: 53 merged entries, 9 ruling entries and 47 edits give the frozen draft byte for byte; 6 and 7 give VALUES_SPEC.
+    Changed lines, 57 and 30, each explained by an entry.
+ 4. check_values.py RESULT PASS on v0.5 with the old map and the corrected one, with v0.4's counts (253 / 170 / 22 / 0). Own
+    comparison of the numbers: none changed. The maps differ in 16 entries, all SESOI_U5,h's row, as V-4 asks.
+ 5. References: all 107 rules cited are defined, every PR number exists in the Phase-1 file, no sub-item is cited that its
+    rule lacks. Every file named exists but those the landing or the push creates; each printed sha256 matches its file.
+ 6. Rulings: 64 with a timed citation (22 L5D, 21 L5P, 18 L5V, 3 L5R), one time each, all in the archives; the three unasked
+    (L5D-Q10, L5P-Q5, L5V-Q14) are never cited as ruled. No question is called open.
+ 7. Lane L5F11's push-state edits (28 and 7) apply --strict; with PD18 replaced and this lane's two added, on the draft with this
+    lane's fixes: 30 applied, check_values PASS, ruled texts unchanged, no draft-state sentence left by this lane's search.
+ 8. COMMON_RULES_S16.md is not needed in the push: no rule reads it and it adds no landing hazard. The L5R rulings' archive is
+    juniper-ml#3234's, so it needs no manifest row. The seventeen rules files listed are all there are but S3 and S16.

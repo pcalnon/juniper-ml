@@ -1,0 +1,58 @@
+[
+ {
+  "id": "L5F11-V01",
+  "location": "first line",
+  "old": "VALUES_SPEC v0.4 -- what the values lane computed for line L5's pre-registration, before its review round",
+  "new": "VALUES_SPEC v0.5 -- what the values lane computed for line L5's pre-registration, as review round 1's fixes leave it",
+  "why": "The version, and the round has run.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval-l5-prereg-r1/triage-2/PUSH_MANIFEST.txt section 5 item 8"
+ },
+ {
+  "id": "L5F11-V02",
+  "location": "header",
+  "old": "v0.4 prints them in Part 2; the review round reads v0.4. A value",
+  "new": "v0.4 printed them in Part 2 and v0.5 carries them unchanged; review round 1 read v0.4. A value",
+  "why": "Round 1 has run; the values are unchanged.",
+  "source": "checks/check_values_candidate.out"
+ },
+ {
+  "id": "L5F11-V03",
+  "location": "header (provenance)",
+  "old": "making this file, tmp/reeval/s14/VALUES_SPEC_v0_4.txt, the companion of\nthe draft v0.4, tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md, which prints the values.",
+  "new": "making tmp/reeval/s14/VALUES_SPEC_v0_4.txt (sha256 c304b885...), the companion of\nthe draft v0.4, tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md, which first printed the values. A tenth, by session 16\n(2026-12-30), applied review round 1's six merged fixes to this file (tmp/reeval-l5-prereg-r1/triage-check/\nmerged_fixes_r1_values_spec.json) and lane L5F11's consequential edits for them and for the Overtoad's rulings L5R-Q1,\nL5R-Q2 and L5R-Q3 (A of each, 2026-12-30T20:50:01Z, a recording time: tmp/reeval/s15/ANSWERS_L5R_dialog1.txt), whose\ncandidates A have no text for this file, their ruled texts being the draft's L5-9.3 (a), L5-4.10 and L5-2.4 (b)\n(tmp/reeval/l5/v0_5_edit/replay.bash; every change listed in tmp/reeval/l5/v0_5_edit/CHANGES_v0_5.md), making this\nfile, tmp/reeval/s15/VALUES_SPEC_v0_5.txt, the companion of the draft v0.5,\ntmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, which carries the values as v0.4 printed them.",
+  "why": "The provenance gains the tenth change.",
+  "source": "brief L5_V0_5_EDITOR.md item 3 (the landing paths); replay.out"
+ },
+ {
+  "id": "L5F11-V04",
+  "location": "FOR AND AGAINST WHAT, the draft",
+  "old": "pre-registration v0.4 (tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md, made with this file\n  by session 14 and, for ruling L5V-Q19, session 15, v0.3 rev8's",
+  "new": "pre-registration v0.5 (tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md, made with this file\n  by session 16, v0.4's tmp/reeval/s14/l5_preregistration_DRAFT_v0_4.md, by session 14 and, for ruling L5V-Q19, session 15, being sha256 15d988e5..., v0.3 rev8's",
+  "why": "The draft is v0.5; v0.4 takes its sha256.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; frozen.sha256"
+ },
+ {
+  "id": "L5F11-V05",
+  "location": "FOR AND AGAINST WHAT, the draft (dates)",
+  "old": "2026-12-26, 2026-12-27 and 2026-12-29 applied; before the revision",
+  "new": "2026-12-26, 2026-12-27, 2026-12-29 and 2026-12-30 applied; before the revision",
+  "why": "The draft's rulings applied gain 2026-12-30.",
+  "source": "tmp/reeval/s15/ANSWERS_L5R_dialog1.txt"
+ },
+ {
+  "id": "L5F11-V06",
+  "location": "FOR AND AGAINST WHAT, the rulings",
+  "old": "(tmp/reeval/l5/q19_check/SETTLEMENT.txt), and the Overtoad, shown it beside the question, chose to rule.",
+  "new": "(tmp/reeval/l5/q19_check/SETTLEMENT.txt), and the Overtoad, shown it beside the question, chose to rule.\n  Those of 2026-12-30 (tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; a recording time, 2026-12-30T20:50:01Z; every one\n  candidate A), on review round 1's questions, after v0.4 printed the values, shape no value: L5R-Q1 (E3's presence\n  reads the floor in its refuted branch alone: the draft's L5-9.3 (a); post hoc), L5R-Q2 (a T1.2 cell whose injected\n  signal holds no random draw is run once per distinct signal: the draft's L5-4.10; it changes no draw V3 makes and\n  no p_h; not post hoc, no T1.2 result existing) and L5R-Q3 (the contrast and the family of U5's floor F_U3 on a\n  volatility target, which this lane does not compute: the draft's L5-2.4 (b); labeled post hoc). None changes a\n  formula, a tolerance or a printed value, or asks a values-code change or a rerun.",
+  "why": "The list of the rulings gains the three, which shape no value.",
+  "source": "brief L5_V0_5_EDITOR.md item 3; tmp/reeval/s15/ANSWERS_L5R_dialog1.txt; tmp/reeval-l5-prereg-r1/triage-check/QUESTIONS_L5R_checked.txt (\"No candidate changes VALUES_SPEC\"; L5R-Q2: the p_h, \"which no candidate reads differently\")"
+ },
+ {
+  "id": "L5F11-V07",
+  "location": "OUTPUT",
+  "old": "v0.4 prints the values in Part 2's tables with values.json's sha256 (L5-2.1, L5-0.7 (3)).",
+  "new": "v0.4 printed the values in Part 2's tables with values.json's sha256, and v0.5 carries them (L5-2.1, L5-0.7 (3)).",
+  "why": "The values are unchanged in v0.5.",
+  "source": "checks/check_values_candidate.out"
+ }
+]

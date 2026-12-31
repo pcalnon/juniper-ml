@@ -1,0 +1,152 @@
+[
+ {
+  "id": "L5F11-PD01",
+  "old": "**Version**: v0.5, which is v0.4 with review round 1's merged fixes (",
+  "new": "**Version**: v1.0, the pushed version (2026-12-31), which is v0.5 with the second look's fixes (lanes L5R2S and L5R2F, checked by lane L5R2C, 2026-12-30), the text of ruling L5R-Q6 and the push-state edits; made from v0.5, which is v0.4 with review round 1's merged fixes ("
+ },
+ {
+  "id": "L5F11-PD02",
+  "old": " -- a DRAFT with the Overtoad's rulings of",
+  "new": " -- with the Overtoad's rulings of"
+ },
+ {
+  "id": "L5F11-PD03",
+  "old": "which `tmp/reeval/s15/VALUES_SPEC_v0_5.txt` carries forward; its runs: L5-11.1), v0.4 printed them and this version, v0.5, carries them unchanged (Part 2)",
+  "new": "which `reports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt` carries forward; its runs: L5-11.1), v0.4 printed them and v0.5 and this version carry them unchanged (Part 2)"
+ },
+ {
+  "id": "L5F11-PD04",
+  "old": "whose fixes this version carries; the second look, on v0.5, has not run (L5-0.7 (4)), and the file is not pushed. It binds nothing. It binds from its push",
+  "new": "whose fixes v0.5 carries, and a second look, on v0.5 (2026-12-30), whose fixes this version carries (L5-0.7 (4)). It binds from its push"
+ },
+ {
+  "id": "L5F11-PD05",
+  "old": "(round 1's: done, this version; the second look's: to come)",
+  "new": "(round 1's: done, v0.5; the second look's: done, this version)"
+ },
+ {
+  "id": "L5F11-PD06",
+  "old": "making this file, `tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md`, and `tmp/reeval/s15/VALUES_SPEC_v0_5.txt`.",
+  "new": "making `tmp/reeval/s15/l5_preregistration_DRAFT_v0_5.md` (sha256 `2c3967668dec557a048324149218e7e649ff2c2c0477adf0c83a3f1e28812b1c`) and `tmp/reeval/s15/VALUES_SPEC_v0_5.txt` (sha256 `67ce1b65ca6748310d6df5cf3de78a2969a1cb7ee3123d84ab024424a9637f05`); and v1.0, this file, by session 16 (2026-12-31), applied with the arc's applier (`--strict`) the second look's fixes (`tmp/reeval-l5-prereg-r2/check/merged_fixes_r2_draft.json`), the text of ruling L5R-Q6 and its consequential edits (`candidate_fixes_L5R-Q6_A_draft.json` and `consequential_L5R-Q6_A_draft.json` there) and the push-state edits (`merged_push_state_draft.json` and `merged_push_state_values_spec.json` there, their placeholders filled)."
+ },
+ {
+  "id": "L5F11-PD07",
+  "old": "recorded outside them (L5-0.3); this draft records none.",
+  "new": "recorded outside them (L5-0.3 (c)): in `reports/2026-12-03_lmu-skill-reevaluation/l5/preregistration.sha256`, in the first row of `reports/2026-12-03_lmu-skill-reevaluation/l5/preregistration_log.md` and in the plan's next version; this file records none."
+ },
+ {
+  "id": "L5F11-PD08",
+  "old": "- the plan, the plan of record: `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md`, v0.11, sha256",
+  "new": "- the plan, as this file was reviewed against it (its next version, v0.12, records this file's sha256: L5-0.3 (c)): `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md`, v0.11, sha256"
+ },
+ {
+  "id": "L5F11-PD09",
+  "old": "its files under `tmp/reeval-l5-prereg-r1/` (the entry above); its record is written for the push. The second look, on v0.5, has not run.",
+  "new": "its files under `tmp/reeval-l5-prereg-r1/` (the entry above), its record `reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round1_record.md`; and the second look (lanes L5R2S and L5R2F, checked by lane L5R2C, on v0.5, 2026-12-30), its record `reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round2_record.md`: 20 findings, 5 MAJOR, 13 MINOR and 2 NIT, no BLOCKER, all accepted, some corrected by lane L5R2C's check; of the three questions it drafted, two settled from the documents and one, L5R-Q6, ruled (the header)."
+ },
+ {
+  "id": "L5F11-PD10",
+  "old": "nothing in this draft is chosen after an L5 result",
+  "new": "nothing in this file is chosen after an L5 result"
+ },
+ {
+  "id": "L5F11-PD11",
+  "old": "and the round's fixes, each of which says what it settles, corrects or proposes;",
+  "new": "and the round's fixes, each of which says what it settles, corrects or proposes; this version prints them too and carries what the second look changed (`reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round2_record.md`);"
+ },
+ {
+  "id": "L5F11-PD12",
+  "old": "marks a design parameter this draft fixes from",
+  "new": "marks a design parameter this file fixes from"
+ },
+ {
+  "id": "L5F11-PD13",
+  "old": "the marks round 1 added are the second look's to attack)",
+  "new": "the second look did for the marks round 1 added, and lane L5R2C's check for those the second look added: `reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round2_record.md`)"
+ },
+ {
+  "id": "L5F11-PD14",
+  "old": "a figure computed here says \"this draft's arithmetic\".",
+  "new": "a figure computed here says \"this file's arithmetic\"."
+ },
+ {
+  "id": "L5F11-PD15",
+  "old": "with the sha256 of `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json` (planned name);",
+  "new": "with the sha256 of `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json`;"
+ },
+ {
+  "id": "L5F11-PD16",
+  "old": "(round 1 has run on v0.4 and its fixes are applied in v0.5; the second look, on v0.5, has not run, and is needed by this item's last sentence: L5-0.7 (4))",
+  "new": "(round 1 has run on v0.4, its fixes applied in v0.5; the second look, which this item's last sentence asks for, has run on v0.5, its fixes applied in v1.0: L5-0.7 (4))"
+ },
+ {
+  "id": "L5F11-PD17",
+  "old": "applied in v0.5, this file), and, since",
+  "new": "applied in v0.5), and, since"
+ },
+ {
+  "id": "L5R2F-5 (for L5F11-PD18)",
+  "old": "its fixes applied likewise (not yet run); (5) the file is pushed as v1.0 (L5-0.3; not yet done), and the deviation log",
+  "new": "its fixes applied likewise (done: 2026-12-30, its fixes in v1.0, this file); (5) the file is pushed as v1.0 (L5-0.3) (by the pull request that installs this file, whose number and merge time the log's first row records), and the deviation log"
+ },
+ {
+  "id": "L5F11-PD19",
+  "old": "(0.05 +- 0.0207 at R 1,000: this draft's arithmetic,",
+  "new": "(0.05 +- 0.0207 at R 1,000: this file's arithmetic,"
+ },
+ {
+  "id": "L5F11-PD20",
+  "old": "L5-2.1's planned name, `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json`, is where these bytes are to be installed: L5-0.3 (a)).",
+  "new": "the same bytes are installed as `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json`: L5-0.3 (a))."
+ },
+ {
+  "id": "L5F11-PD21",
+  "old": "`tmp/reeval/s15/VALUES_SPEC_v0_5.txt` (lane L5E's",
+  "new": "`reports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt` (lane L5E's"
+ },
+ {
+  "id": "L5F11-PD22",
+  "old": "and is installed with the push as `reports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt` (L5-0.3 (c));",
+  "new": "and is installed with the push (L5-0.3 (c));"
+ },
+ {
+  "id": "L5F11-PD23",
+  "old": "with this draft's v0.3 rev8, both recorded",
+  "new": "with this file's v0.3 rev8, both recorded"
+ },
+ {
+  "id": "L5F11-PD24",
+  "old": "It writes `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json` (planned name), recording",
+  "new": "It writes `reports/2026-12-03_lmu-skill-reevaluation/l5/values.json` (installed there with the push; where the run of record wrote it: this Part's lead), recording"
+ },
+ {
+  "id": "L5F11-PD25",
+  "old": "\"GARCH as V10\" of `tmp/reeval/s15/VALUES_SPEC_v0_5.txt`'s V11",
+  "new": "\"GARCH as V10\" of `reports/2026-12-03_lmu-skill-reevaluation/l5/VALUES_SPEC.txt`'s V11"
+ },
+ {
+  "id": "L5F11-PD26",
+  "old": "This is this draft's arithmetic on figures on record",
+  "new": "This is this file's arithmetic on figures on record"
+ },
+ {
+  "id": "L5F11-PD27",
+  "old": "for rulings L5R-Q1 to L5R-Q3, `tmp/reeval/l5/v0_5_edit/CHANGES_v0_5.md`);",
+  "new": "for rulings L5R-Q1 to L5R-Q3, `tmp/reeval/l5/v0_5_edit/CHANGES_v0_5.md`), nor does v1.0 (its source: `reports/2026-12-03_lmu-skill-reevaluation/validation/l5_prereg_round2_record.md`);"
+ },
+ {
+  "id": "L5F11-PD28",
+  "old": "its second look to read v0.5 (the header).",
+  "new": "its second look read v0.5 (the header)."
+ },
+ {
+  "id": "L5R2F-4a",
+  "old": "(1) This draft's questions are put to the Overtoad",
+  "new": "(1) The questions of this file's v0.1 are put to the Overtoad"
+ },
+ {
+  "id": "L5R2F-4b",
+  "old": "This draft computes no SESOI, PES, median across sources",
+  "new": "This file computes no SESOI, PES, median across sources"
+ }
+]

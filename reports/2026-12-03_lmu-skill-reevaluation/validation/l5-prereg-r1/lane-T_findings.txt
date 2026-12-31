@@ -1,0 +1,272 @@
+FINDINGS -- lane T (traceability and the rulings), review round 1 on line L5's pre-registration draft v0.4
+=====================================================================================================================
+Reviewed: tmp/reeval-l5-prereg-r1/l5_prereg_v0_4_frozen.md (sha256 15d988e5...) and VALUES_SPEC_v0_4_frozen.txt
+(sha256 c304b885...). `sha256sum -c frozen.sha256` passed at the start (LOG.md step 1) and at the end (LOG.md, last
+step): NEITHER FROZEN FILE'S sha256 MOVED while this lane worked.
+Lane directory: tmp/reeval-l5-prereg-r1/lane-T/ (every file named below without a path is there).
+This lane read no other lane's directory, never opened tmp/reeval/l5/values_run/out/, ran no model and computed no value.
+"Line n" is a line of the frozen draft unless the VALUES_SPEC is named.
+
+WHAT WAS RE-DERIVED AND MATCHED
+- sha256 of the sources: the plan v0.11 (fe7ab9bf...), the Phase-1 file v1.5 (837bb5de..., equal to its .sha256 file),
+  RULINGS_NEEDED.txt (7f08de91...); the three rulings archives' SHA256SUMS (all OK); tmp/reeval/s15/archive_l5v_q19
+  byte-identical to validation/l5-values-rulings (diff -rq).
+- The rulings' count: 64 questions, 61 asked (22 L5D, 21 L5P, 18 L5V), 3 not asked (L5D-Q10, L5P-Q5, L5V-Q14), none
+  withdrawn after being asked. The header's counts, candidates and dates MATCH the three ANSWERS.txt files: L5D 20
+  candidate A with Q6 and Q12 candidate B; L5P 20 A with Q16 C; L5V 17 A with Q13 B. L5-12.3 (l)'s list of ruling dates
+  MATCHES the recorded times.
+- Recorded times: every one of the 61 rulings has at least one timed citation in the draft, and no timed citation
+  disagrees with its dialog's recorded time (2026-12-29_lane_t_citation_times.py, citation_times.out: 0 mismatches,
+  0 unknown ruling ids).
+- Ruled texts, my own comparison (RULINGS_TABLE.txt): 54 of 61 verbatim, 2 amended under a later ruling or open point
+  with a marker at each change (L5D-Q2, L5D-Q23), 5 not verbatim (findings T-2 to T-6). Every L5V ruling was compared
+  by this lane, not by the arc's checker: L5V-Q1 to Q12 from the NEW segments quoted in the archived questions
+  (new_segments.out), L5V-Q13 and Q15 to Q19 from the JSON files the archive names (json_Q13.out, json_Q15.out,
+  json_Q16.out, json_Q17.out, json_Q18_draft.out, json_Q18_vs.out, json_Q19.out), each text present exactly once with
+  its recorded time in place of <RULINGS-TIME>.
+- The three questions not asked: what settled each was re-derived from the texts it cites and holds (RULINGS_TABLE.txt).
+- Traceability: 122 requirement rows built from the plan's Part 10 and Part 4.2, the Phase-1 file's Part 9, the L2
+  note's D4.8, section 6 of the five records and the limits L1 to L9 BEFORE the draft's Part 12 or any TRACEABILITY
+  table was opened; 121 map to a rule that exists in v0.4 and says what the row asks, 1 is not applicable
+  (TRACEABILITY_REBUILT.txt; traceability_rows_check.out: 122 of 122). L5-12.1 to L5-12.4 name the same rules. No rule
+  label cited by the table the draft names as current is missing from v0.4's 107 rules. The plan's N01 sentence is
+  absent from the plan v0.11 as L5-12.3 (d) says. The catalog's sha256 cited in L5-12.3 (k) matches the file.
+- The two settlements this lane was told to derive first:
+  NPV4Q19-1 (E3's presence, L5-9.3 (a), at a unit where delta_3 q is at or below 0): derived from L5-9.3 (a)'s own
+  definition of a target above the floor (F_U3 below delta_3 q) and its "INCONCLUSIVE otherwise" before reading
+  SETTLEMENT_NPV4Q19_1.txt. The settlement HOLDS and is a reading, not a choice.
+  NPV4-2 to NPV4-7 (lane L5V4C): NPV4-2's conclusion holds, its stated reason does not (T-1); NPV4-3 is mechanical but
+  was settled without the Overtoad where its twin went to him (T-10); NPV4-4 holds; NPV4-5 to NPV4-7 were read only
+  (other lanes' lenses).
+- The arc's span checker, a copy run from this directory with two stated changes (check_ruled_spans_lane_t_copy.py):
+  on the frozen draft and this lane's fixes, 0 drops and 0 span hits (span_check_draft.out); on the frozen VALUES_SPEC,
+  0 and 0 (span_check_values_spec.out). What that run can and cannot show: T-11.
+- This lane's fixes apply with the arc's applier in --strict mode on the frozen files: apply_draft.out (APPLIED=2,
+  exit code 0), apply_values_spec.out (APPLIED=0, exit code 0, output byte-identical to the frozen file).
+
+COUNTS: 11 findings. BLOCKER 0, MAJOR 3, MINOR 8, NIT 0. TEXT 3, RULED-TEXT 5, QUESTION 3, VALUE 0, POST-HOC 0.
+None of the five RULED-TEXT edits is post hoc: each was made between 2026-12-13 and 2026-12-20, before any value.
+
+=====================================================================================================================
+ID: T-1
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: L5-2.4 (b), line 142 ("and no verdict reads it, since U3's shares read m_U3 at h 1 ..."); L5-12.5, line 397
+  ("where no rule bounds q and no verdict reads m_U3: L5-2.4 (b)").
+DEFECT: Lane L5V4C's settlement of NPV4-2 says that at the unit it names no verdict reads m_U3. L5-9.10 reads it there:
+  U5's measurability on a volatility target compares F_U3 with delta_3 q, and m_U3 is delta_3 q. The settlement's
+  conclusion (PR-2.1 and L5-2.4 (b) bound no q; no value is chosen) holds; the reason printed for it is false as
+  written. The draft itself states the same reading correctly elsewhere (L5-6.5, line 250: "U5's measurability on the
+  volatility target there, F_U3 against delta_3 q").
+EVIDENCE: line 307 (L5-9.10): "on volatility targets U5's floor is PR-2.1's F_U3 ..., compared with delta_3 q, which
+  needs no T1.2 run ... and is measured wherever T3.2 runs, D at every h included (L5-7.2; open point P31)". Line 134:
+  "m_U3 = delta_3 q". The source of the sentence: tmp/reeval/l5/v0_4_check/findings.txt (sha256 6f60c93b...), line 92,
+  L5V4C-5: "no verdict reads m_U3 at h 63 (PR-3.2: shares at h 1; L5-6.5 at h 1)", which lists the shares only.
+FIX: fixes_draft.json T-1a and T-1b: "no verdict reads it" becomes "no share reads it", with U5's measurability named
+  as reading it by L5-9.10 as written. Written after the values were printed; it corrects a description, changes no
+  rule and no printed value. Neither span lies in a ruled or pooled text (span_check_draft.out: 0 hits).
+
+=====================================================================================================================
+ID: T-2
+SEVERITY: MAJOR
+CLASS: RULED-TEXT
+LOCATION: L5-10.5, line 327 ("blocks A, C and D, and P (for E4's and E5's shares) are never cut; a cut of G leaves the
+  verdicts at h > 1 that read its floors and margins ... with their floors unmeasured, reported as such (L5-9.11), and
+  a cut of B, F or E removes only arms reported beside a verdict").
+DEFECT: Ruling L5D-Q21 chose candidate A, whose text is "L5-10.5 as printed, with the figure 763 CPU hours and the
+  unmeasured items' projections entered". The print he ruled on said "a cut never removes a cell whose floor or margin
+  a verdict reads (blocks A, C and D, and P for E4's and E5's shares)". After the ruling that sentence was replaced:
+  the draft now says the opposite for block G (a cut of G leaves verdicts at h > 1 without their floors). The new
+  wording is the truer one and uses the question's own words ("A, C, D and P are never cut"), but it is not the text
+  ruled, the draft carries no marker of the change, and the assurance the Overtoad read when he fixed the cap and the
+  cut order was false.
+EVIDENCE: the print as asked, v0_1_plus_l5q_draft_fixes.md line 302 (v0.1 with lane L5Q's draft fixes): "... and the
+  cut is logged as a deviation (L5-0.4); a cut never removes a cell whose floor or margin a verdict reads (blocks A, C
+  and D, and P for E4's and E5's shares), and T2.1's seeds stop at 10."  The question:
+  validation/l5-prereg-rulings/QUESTIONS_FOR_THE_OVERTOAD.txt lines 357-369; the answer: ANSWERS.txt lines 132-137
+  ("763 h plus probes (Recommended)", candidate A). The edit: tmp/reeval/l5/prereg_v0_2/CHANGES.md (sha256
+  2d8009a6...) line 134, V2-100, "consequential (L5D-Q21)", reason "a gloss that block G's read floors contradicted
+  (checker L5E-C, C-2)". Own diff: l5d_as_printed_asked.out, L5-10.5.
+FIX: none (a ruled text is not reworded by a review lane). For the Overtoad: either confirm L5-10.5's sentence as it
+  now stands, the draft then marking it as amended after ruling L5D-Q21 and why, or have the printed sentence restored.
+  Restoring it would restore a statement block G contradicts, so confirmation is the likelier remedy.
+
+=====================================================================================================================
+ID: T-3
+SEVERITY: MAJOR
+CLASS: RULED-TEXT
+LOCATION: L5-10.5, line 327: "T3.2's HAR and GARCH(1,1) fits beyond those the values lane makes for q (L5-2.4 (b)), its
+  negative controls' refits among them (L5-7.2)" and "T3.2's HAR and GARCH(1,1) fits beyond the values lane's, L5-7.2".
+DEFECT: Both segments of ruling L5P-Q19 A's text carry an insertion made a day after the ruling. The ruled text adds
+  to the cap "T3.2's HAR and GARCH(1,1) fits"; the draft adds only those "beyond those the values lane makes for q".
+  The insertion changes which runs the ruled cap counts (it lowers what is added), it carries no marker, and no ruling
+  names it. A later ruled text says the cap does not reach the values lane's cost (L5V-Q8's, L5-2.4 (a), of NF_h's
+  interval fits), which is the likely ground, but that text does not speak of q's fits and L5-10.5 does not cite it.
+EVIDENCE: the ruled text: validation/l5-open-points-rulings, candidate A of L5P-Q19 (NEW segments, new_segments.out:
+  "L5P-Q19 A: quoted segments 2; present 0; not present 2"); the answer at 2026-12-19T13:32:05Z (ANSWERS.txt line 111).
+  The edit: tmp/reeval/l5/v0_3_rev2_check/fixes_proposed.json (sha256 516a704c..., file time 2026-12-20T21:04Z), fixes
+  L5RC-3a and L5RC-3b. The arc's own pool holds the ruled texts and they are absent from the frozen draft:
+  span_pool_absent_ruled.out, l5/prereg_v0_3_pass2/ruled_fixes.json#L5P-Q19-A-t1 and #L5P-Q19-A-c1.
+FIX: none. For the Overtoad: confirm the two insertions (the draft then marking them and citing their ground), or have
+  them removed. Removing them changes no value already printed; it changes the cap's arithmetic after the push.
+
+=====================================================================================================================
+ID: T-4
+SEVERITY: MINOR
+CLASS: RULED-TEXT
+LOCATION: L5-0.6 (2), line 47 ("(L5-3.3), and T1.4's bench copy at June's commits calls it nowhere
+  (`tmp/reeval/s10/DECODE_WEIGHTS_FINDING.txt`, a static search: VERIFIED)").
+DEFECT: Ruling L5D-Q1 chose candidate A, "L5-0.6 (2) as printed". After the ruling a cross-reference inside the
+  departure was changed (L5-3.1 to L5-3.3) and a clause of evidence about T1.4 was added to it, neither with a marker.
+  The replacement of the conditional sentence by "This departure is ruled ..." is the ruling's own entry and is
+  expected. The added clause widens what the ruled departure asserts (that no L5 run uses the model's decoder now
+  rests on a second, later check).
+EVIDENCE: l5d_as_printed_2_unmarked.out, L5-0.6 (first three entries); tmp/reeval/l5/prereg_v0_2/CHANGES.md line 136
+  (V2-102, "consequential (citation)") and lines 37-38 (V2-03, V2-04: the ruling's entry).
+FIX: none. For the Overtoad with T-2 and T-3: confirm, the draft marking both changes. Low risk: neither changes what
+  the gate requires.
+
+=====================================================================================================================
+ID: T-5
+SEVERITY: MINOR
+CLASS: RULED-TEXT
+LOCATION: L5-10.5, line 327 ("... each at its timing probe's rate (L5-6.1 (e), ruling L5P-Q16): their number is known
+  only from T2.1's pilot in Phase 3 ... an excess they cause is met by this rule's last sentence (ruling L5P-Q17)").
+DEFECT: One of the three segments of ruling L5P-Q16 C's text ends, in the question, with a period after "ruling
+  L5P-Q16)". In the draft the period is a colon and a clause follows inside the same sentence. Every ruled word is
+  present; the sentence is not the one ruled. The clause was added nine minutes after the ruling's recorded time and
+  cites ruling L5P-Q17, so it reads as ruled text though no candidate holds it.
+EVIDENCE: new_segments.out ("L5P-Q16 C: quoted segments 3; present 2; not present 1", the missing one 132 characters);
+  tmp/reeval/l5/prereg_v0_3_pass2/your_fixes_pass2.json (sha256 5ee0e3b6..., file time 2026-12-19T13:41Z), fix F2-C1;
+  span_pool_absent_ruled.out, ruled_fixes.json#L5P-Q16-C-c2 (131 of 132 characters contiguous).
+FIX: none. Confirm with T-2 and T-3 (the clause could stand as its own sentence after the ruled one, which only the
+  Overtoad or the line's editor under his confirmation may do).
+
+=====================================================================================================================
+ID: T-6
+SEVERITY: MINOR
+CLASS: RULED-TEXT
+LOCATION: L5-7.2, line 260 ("(the study's I.3 item 8; the train mean q's per-ticker train-mean variance forecast,
+  L5-2.4 (b))").
+DEFECT: Ruling L5V-Q3 A's text reads "(the study's I.3 item 8)". A gloss was inserted inside it after the ruling, with
+  no marker. It changes no rule (it names which train mean is meant, as NPR3-1's settlement fixed it), but the ruled
+  text is not verbatim.
+EVIDENCE: new_segments.out ("L5V-Q3 A: quoted segments 1; present 0; not present 1", 257 characters); the edit:
+  tmp/reeval/l5/rev4_check/fixes_draft.json (sha256 80c2be48..., file time 2026-12-21T04:03Z), fix L5R4C-4a; the ruling's
+  time 2026-12-20T13:51:31Z; span_pool_absent_ruled.out, ruled_fixes_rev.json#L5V-Q3-A-t1.
+FIX: none. Confirm with T-2 and T-3, or move the gloss outside the ruled sentence under that confirmation.
+
+=====================================================================================================================
+ID: T-7
+SEVERITY: MAJOR
+CLASS: QUESTION
+LOCATION: the header's account of rulings L5V-Q13 and L5V-Q15 to Q19 (lines 6 and 25-26), which says each question as
+  asked is archived in validation/l5-values-rulings/; ANSWERS.txt there, lines 72, 85, 94, 103, 112, 121.
+DEFECT: For six rulings the archived question does not print the candidate's text; it names JSON files
+  ("Text: candidate_fixes_checked_B_draft.json ...", "Record of the ruled text: tmp/reeval/l5/q19_check/
+  candidate_fixes_Q19_checked_A_draft.json"). Those 13 files exist only under tmp/, which .gitignore line 75 excludes;
+  none is tracked (git ls-files: 0 files named candidate_fixes*, ruled_* or settled_* under the reports directory) and
+  the archive records no sha256 for them. The archived question of L5V-Q19 has no "Text:" line at all. So the committed
+  record cannot show what text any of these six rulings chose, and they include all five rulings the draft itself
+  marks post hoc. Once the file binds, "the candidate's text as printed" is unverifiable for them by anyone without
+  this worktree's scratch.
+EVIDENCE: grep of "Text:" over the six archived QUESTIONS files and of "Record of the ruled text" in ANSWERS.txt
+  (LOG.md step 9); `git check-ignore -v` on the Q19 file; ruled_json_sha256.txt (the 13 files' sha256 as this lane
+  found them, each one's text present exactly once in v0.4 with its recorded time: json_Q13.out to json_Q19.out).
+FIX: no draft text. With the push (a push-list matter): archive the 13 JSON files byte for byte under
+  validation/l5-values-rulings/ with a SHA256SUMS entry each, and have the header name the archived copies. This lane's
+  sha256 list can serve as the check that the archived bytes are the ones v0.4 was compared with.
+
+=====================================================================================================================
+ID: T-8
+SEVERITY: MINOR
+CLASS: QUESTION
+LOCATION: ruling L5V-Q18 (L5-1.11's ruled text; header line 26); validation/l5-values-rulings/QUESTIONS_L5V_Q18.txt
+  lines 8-13 and 131.
+DEFECT: The question as asked (the archived file equals the checked question, sha256 8da39e2e...) names two different
+  files for candidate A's text. Its header says to apply candidate_fixes_Q18_checked_<X>_draft.json; candidate A's own
+  "Text:" line says candidate_fixes_Q18_A_draft.json, the unchecked draft in tmp/reeval/l5/q18_draft/ (sha256
+  acef1d5d...). The two texts differ by two inserted phrases. v0.4 carries the checked one (present once); the
+  unchecked one is absent. ANSWERS.txt names the checked files as the record. On the face of the question, which text
+  was ruled is not single-valued.
+EVIDENCE: json_Q18_draft.out (checked text: new x1; unchecked: new x0); the two-phrase difference by difflib
+  (LOG.md step 9); the VALUES_SPEC texts of the two files are identical (json_Q18_vs.out).
+FIX: no draft text. Tell the Overtoad beside the push that candidate A's "Text:" line named the unchecked file and
+  that the checked text is the one entered; the two phrases add a cross-reference and a qualifier, no rule.
+
+=====================================================================================================================
+ID: T-9
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: Part 12's opening paragraph, line 343 (the TRACEABILITY files named); the table itself,
+  tmp/reeval/l5/prereg_v0_3_rev/TRACEABILITY_v0_3_rev3.md.
+DEFECT: (a) No TRACEABILITY file has a row for anything after rev6: rulings L5V-Q15 to Q19 and the settlements
+  NPV4-2 to NPV4-7 and NPV4Q19-1 (12 sources, TRACEABILITY_REBUILT.txt section H). Line 343 says so and names CHANGES
+  files instead, so the draft is honest about it, but "one row per requirement with its source and status" is not
+  true of the newest and most contested sources. (b) The table named as current is stale in itself: its row A17 still
+  reads "L5-2.1, L5-2.2 (placeholders for the values lane) | COVERED" though v0.4 prints the values; its row N20 still
+  reads OPEN though line 343 reports it closed; its section D uses the id D12 twice (lines 132 and 141). (c) Every
+  TRACEABILITY file line 343 names is under tmp/ and will not be in the commit that binds.
+EVIDENCE: grep of the table (LOG.md steps 6 and 8); TRACEABILITY_REBUILT.txt, closing paragraph.
+FIX: no draft text needed for the rules (L5-12.1 to L5-12.4 themselves name every rule, and all 122 rebuilt rows
+  hold). Before the push: one TRACEABILITY_v0_4 file with the 12 missing rows and the three stale cells corrected,
+  archived with the push, line 343 then naming it. That edit to line 343 is the line's to draft once the file exists.
+
+=====================================================================================================================
+ID: T-10
+SEVERITY: MINOR
+CLASS: QUESTION
+LOCATION: the sentence after L5-2.2's table (settlement NPV4-3); L5-12.5, line 397.
+DEFECT: Lane L5V4C settled NPV4-3 from the documents: where p_h is 0, PR-2.1 gives a SESOI of 0 and PR-3.2's clause
+  for an m_u interval reaching 0 applies, which removes some verdict values at the cells the sentence names. This lane
+  derived the same result from PR-2.1 and PR-3.2, so it is a reading and no value is chosen. But it is the same kind
+  of point as NPV4-1: a printed value at named cells, read after the values were known, decides which verdict values
+  remain reachable there. NPV4-1 went to the Overtoad (ruling L5V-Q19), who was shown a settlement that also "changed
+  no rule" and chose to rule. NPV4-3 did not go to him.
+EVIDENCE: tmp/reeval/l5/v0_4_check/findings.txt lines 94-98 (L5V4C-6) and line 116 ("Settled from the documents ...
+  Blocks neither"); ANSWERS.txt of l5-values-rulings, dialog 12 ("The Overtoad chose to rule").
+FIX: no draft text. Disclose NPV4-3's settlement to the Overtoad beside the push, with the choice he had for L5V-Q19
+  (accept the settlement or rule). If he rules, the ruling is post hoc (PR-0.5) and is marked so, as L5V-Q19 is.
+
+=====================================================================================================================
+ID: T-11
+SEVERITY: MINOR
+CLASS: TEXT
+LOCATION: not the draft: the arc's span checker, tmp/reeval/l5/v0_4_q19_check/check_ruled_spans.py (sha256
+  da767263...), on which the line's account of "no ruled text touched" rests; and the lanes brief, which names it at
+  tmp/reeval/l5/v0_4_check/check_ruled_spans.py, a path that does not exist.
+DEFECT: The checker compares a base with a candidate: it reports a pool text only when its count DROPS between the
+  two, or when a fix's changed span overlaps a pool text present in the base. A ruled text already reworded in the
+  base is invisible to it. Its own pool holds four ruled texts that are absent from the frozen draft (L5P-Q16-C-c2,
+  L5P-Q19-A-t1, L5P-Q19-A-c1, L5V-Q3-A-t1: findings T-3, T-5, T-6) and it exits 0. Its pool also knows only JSON files
+  named candidate_fixes*, ruled_* or settled_*, so no L5D ruling ("as printed") is in it at all (T-2 and T-4 could
+  never be seen). A clean run of the checker is therefore evidence about one edit step, never about the draft's
+  conformance to the rulings.
+EVIDENCE: span_check_draft.out (261 pool texts, 82 present in the base, 0 drops, 0 hits, exit code 0);
+  span_pool_coverage.out (the ruling ids its present texts name: no L5D id); span_pool_absent_ruled.out (the absent
+  ruled_* texts; two more entries there, L5P-Q13-A-t1 and L5P-Q16-C-t1, are absent only because the pool copy has an
+  empty time where the draft has the recorded time, and this lane found both texts verbatim).
+FIX: no draft text. Before the push, an absolute check (every ruled text of the three archives present in the file to
+  be pushed, with its time) should replace the relative one as the gate; 2026-12-29_lane_t_new_segments.py and
+  2026-12-29_lane_t_json_ruled_compare.py are this lane's version of it.
+
+=====================================================================================================================
+POINTS THAT NEED THE OVERTOAD
+1. T-2, T-3 (and with them T-4, T-5, T-6): five ruled texts are not verbatim in v0.4. Confirm each as it stands, the
+   draft then marking the amendment, or have the printed text restored. T-2 and T-3 change what the ruled sentence
+   says about the budget's cuts and cap.
+2. T-10: NPV4-3 was settled without him where NPV4-1, the same kind of point, was put to him.
+3. T-8: candidate A of L5V-Q18 named two files; the checked one was entered.
+(T-7 and T-9 need the push list, not a ruling.)
+
+VERDICT ON THE PUSH: yes-with-fixes. The fixes: T-1a and T-1b applied; the 13 ruled JSON files archived (T-7); and the
+Overtoad's confirmation of the five amended ruled texts (point 1) recorded in the draft before it binds. Without
+point 1 the file would bind with two budget sentences that differ from the texts ruled, and this lane's answer is no.
+
+NOT DONE OR NOT VERIFIED
+- For the 16 L5D rulings whose text is "as printed", verbatim was judged against v0.1 with lane L5Q's 24 draft fixes
+  (the print as asked), by a word-level diff per rule read by eye for markers; it is not a byte-level span test.
+- Whether each printed value equals values.json, and the "(proposed" marks (31 remain), are other lanes' lenses.
+- NPV4-5 to NPV4-7 were read, not re-derived.
+- The copy of the span checker differs from the original in two stated lines (its pool root; it never enters
+  tmp/reeval/l5/values_run/out/), so its pool also includes the original's own directory, which the original skips.

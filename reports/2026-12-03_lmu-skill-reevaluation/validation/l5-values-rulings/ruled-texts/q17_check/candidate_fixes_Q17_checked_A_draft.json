@@ -1,0 +1,9 @@
+[
+ {
+  "id": "L5V-Q17-A-L5-1.11-checked",
+  "class": "CANDIDATE A (question L5V-Q17, lane L5R8C's draft of lane L5F8's new point NPR8-1, session 14; post hoc, PR-0.5; checked by lane L5Q17C (tmp/reeval/l5/q17_check/findings.txt), not asked, not applied; apply after rev8 as lane L5R8C checked it, <RULINGS-TIME> replaced by the recording time)",
+  "reason": "tmp/reeval/l5/rev8_check/QUESTIONS_L5V_Q17.txt, candidate A; the point: tmp/reeval/l5/rev8_edit/NEW_POINTS_REV8.txt NPR8-1; lane L5R8C's findings.txt L5R8C-5. Inserted after the ruled text of L5V-Q16 A, which stays as printed. Checked copy: lane L5Q17C's findings.txt (L5Q17C-1 and L5Q17C-4 where they apply); the old is unchanged.",
+  "old": "on synthetic data, and no real value).",
+  "new": "on synthetic data, and no real value). The printed q and m_U3 are those of the implementation that fits q's GARCH(1,1) by `floor_m2` itself and forecasts in the closed form L5-2.4 (b) states, its HAR by statsmodels, as NF_h's printed point is `floor_m2`'s where its two fits agree (L5-2.4 (b)); the other implementation's q and m_U3 are the ones recorded beside them (the Overtoad's ruling L5V-Q17 of <RULINGS-TIME>, after the values run of session 14: post hoc, PR-0.5; read before it: what ruling L5V-Q16's question lists as read, the values code's text, which writes the q and m_U3 of the implementation that fits q's GARCH(1,1) by `floor_m2`, and no real q, NF_h, loss or m_U3)."
+ }
+]

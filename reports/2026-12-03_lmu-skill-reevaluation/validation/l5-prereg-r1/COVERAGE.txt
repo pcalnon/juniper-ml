@@ -1,0 +1,75 @@
+COVERAGE -- lane L5RC: the 66 findings of review round 1 on line L5's draft v0.4, each with its one disposition
+Session 15, 2026-12-29 (UTC). Built by scripts/2026-12-29_l5rc_write_coverage.py from coverage_table.out, which
+scripts/2026-12-29_l5rc_coverage.py extracted from the six lanes' findings.txt and the two DISPOSITIONS.txt.
+RESULT: 66 findings, 66 disposed, MISSING none, DOUBLED none. Lane L5RT1 43 (CORRECTION 19, SETTLED 4, RULED-TEXT 5,
+LIMIT 9, QUESTION 2, DUPLICATE 4); lane L5RT2 23 (RULED-TEXT 5, CORRECTION 11, SETTLED 4, LIMIT 3).
+After this check: QUESTION 3 (S-11 with D-3: L5R-Q1; D-1: L5R-Q2; S-10 in part: L5R-Q3); dispositions overturned 1
+(S-10, in part). A row with no note is UPHELD as it stands.
+
+ID    LANE SEV TRIAGE   DISPOSITION L5RC
+S-1   MAJOR    L5RT1    CORRECTION  UPHELD (a description corrected; fixes R1-S1a, R1-S1b)
+S-2   MAJOR    L5RT1    LIMIT       UPHELD; its fix cites a file that is not installed (L5RC-4)
+S-3   MINOR    L5RT1    LIMIT       UPHELD
+S-4   MAJOR    L5RT1    CORRECTION  UPHELD
+S-5   MINOR    L5RT1    SETTLED     UPHELD
+S-6   MAJOR    L5RT1    LIMIT       UPHELD (class QUESTION not taken: a stated limit is enough)
+S-7   MINOR    L5RT1    CORRECTION  UPHELD
+S-8   NIT      L5RT1    CORRECTION  UPHELD
+S-9   MINOR    L5RT1    SETTLED     UPHELD; the proposed text reaches into L5-4.5 (L5RC-7)
+S-10  MAJOR    L5RT1    SETTLED     OVERTURNED IN PART: E3's presence and E2's share settled; U5's operand is QUESTION L5R-Q3 (L5RC-1)
+S-11  MAJOR    L5RT1    QUESTION    UPHELD: QUESTION L5R-Q1 (was RT1-Q1), corrected (L5RC-2)
+S-12  MINOR    L5RT1    LIMIT       UPHELD
+S-13  MINOR    L5RT1    RULED-TEXT  UPHELD
+S-14  MINOR    L5RT1    RULED-TEXT  UPHELD
+D-1   MAJOR    L5RT1    QUESTION    UPHELD: QUESTION L5R-Q2 (was RT1-Q2), candidate C corrected (L5RC-3)
+D-2   MAJOR    L5RT1    DUPLICATE   UPHELD (duplicate of S-1)
+D-3   MAJOR    L5RT1    DUPLICATE   UPHELD (duplicate of S-11: L5R-Q1)
+D-4   MINOR    L5RT1    LIMIT       UPHELD
+D-5   MINOR    L5RT1    RULED-TEXT  UPHELD
+D-6   MINOR    L5RT1    LIMIT       UPHELD
+D-7   MAJOR    L5RT1    LIMIT       UPHELD (class QUESTION not taken: the plan's row as PR-3.8 ratifies it)
+D-8   MINOR    L5RT1    CORRECTION  UPHELD (class QUESTION not taken: a design parameter, marked proposed)
+D-9   MINOR    L5RT1    CORRECTION  UPHELD
+D-10  MINOR    L5RT1    RULED-TEXT  UPHELD
+D-11  NIT      L5RT1    LIMIT       UPHELD
+D-12  MINOR    L5RT1    LIMIT       UPHELD
+F-1   MAJOR    L5RT1    DUPLICATE   UPHELD (duplicate of S-1)
+F-2   MINOR    L5RT1    CORRECTION  UPHELD
+F-3   MINOR    L5RT1    CORRECTION  UPHELD
+F-4   NIT      L5RT1    CORRECTION  UPHELD
+F-5   NIT      L5RT1    CORRECTION  UPHELD
+F-6   NIT      L5RT1    CORRECTION  UPHELD
+F-7   NIT      L5RT1    CORRECTION  UPHELD
+F-8   NIT      L5RT1    CORRECTION  UPHELD
+F-9   NIT      L5RT1    CORRECTION  UPHELD, fix text changed (L5RC-9)
+F-10  NIT      L5RT1    CORRECTION  UPHELD
+V-1   MINOR    L5RT1    CORRECTION  UPHELD; the file it points to is not installed (L5RC-4)
+V-2   NIT      L5RT1    RULED-TEXT  UPHELD
+V-3   NIT      L5RT1    CORRECTION  UPHELD
+V-4   NIT      L5RT1    CORRECTION  UPHELD
+V-5   NIT      L5RT1    CORRECTION  UPHELD
+T-1   MINOR    L5RT1    DUPLICATE   UPHELD (duplicate of S-1)
+T-2   MAJOR    L5RT2    RULED-TEXT  UPHELD: amendment kept and marked; fallback question RT2-Q1 not raised
+T-3   MAJOR    L5RT2    RULED-TEXT  UPHELD: restored, byte for byte against the archived candidate
+T-4   MINOR    L5RT2    RULED-TEXT  UPHELD: clause moved out; citation kept and marked
+T-5   MINOR    L5RT2    RULED-TEXT  UPHELD: restored, byte for byte against the archived candidate
+T-6   MINOR    L5RT2    RULED-TEXT  UPHELD: restored in two places, byte for byte against the archived candidate
+T-7   MAJOR    L5RT2    CORRECTION  UPHELD (class QUESTION not taken: an archive, nothing chosen); the same archive is missing for this round (L5RC-5)
+T-8   MINOR    L5RT2    SETTLED     UPHELD (class QUESTION not taken: the question's header and the answer's record)
+T-9   MINOR    L5RT2    CORRECTION  UPHELD; path rule completed (L5RC-10); the table's rows not re-derived
+T-10  MINOR    L5RT1    SETTLED     UPHELD (class QUESTION not taken: PR-2.1, PR-3.2, PR-3.3 as written)
+T-11  MINOR    L5RT2    CORRECTION  UPHELD
+B-1   MAJOR    L5RT2    CORRECTION  UPHELD
+B-2   MAJOR    L5RT2    CORRECTION  UPHELD; two files the text names as beside values.json are not installed (L5RC-4)
+B-3   MAJOR    L5RT2    LIMIT       UPHELD
+B-4   MINOR    L5RT2    CORRECTION  UPHELD
+B-5   MAJOR    L5RT2    SETTLED     UPHELD
+B-6   MINOR    L5RT2    CORRECTION  UPHELD
+B-7   MINOR    L5RT2    CORRECTION  UPHELD
+B-8   MINOR    L5RT2    CORRECTION  UPHELD; fix text extended (L5RC-4, L5RC-10)
+B-9   MINOR    L5RT2    CORRECTION  UPHELD
+B-10  NIT      L5RT2    LIMIT       UPHELD
+B-11  MINOR    L5RT2    LIMIT       UPHELD
+B-12  MINOR    L5RT2    CORRECTION  UPHELD
+B-13  MINOR    L5RT2    SETTLED     UPHELD (class QUESTION not taken: the question of ruling L5P-Q17 as asked)
+B-14  NIT      L5RT2    SETTLED     UPHELD

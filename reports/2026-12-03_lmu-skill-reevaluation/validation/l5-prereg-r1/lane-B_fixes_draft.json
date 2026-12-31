@@ -1,0 +1,32 @@
+[
+ {
+  "id": "B-1",
+  "old": " A new version of either file moves every script's constant in the same pull request (PR-0.3).",
+  "new": " A new version of either file moves every script's constant in the same pull request (PR-0.3). The values lane's code is the one exception: it ran before this file existed, so the constants it holds are the sha256 of the revision it computed from (v0.3 rev8 and its VALUES_SPEC, recorded in `values.json`'s `meta`: L5-2.1) and of the Phase-1 file, never this file's; it is not run again under this file, and its files, with the tolerances file, the checked table V12 reads and the count V0, are archived with the push, bytes unchanged, each under the sha256 `values.json`'s `meta` records for it, so that the values of record can be recomputed from the repository (the plan's Part 4.4: every script in the repository)."
+ },
+ {
+  "id": "B-3",
+  "old": " a recount moves that total, never the ruled figure (open point P11).",
+  "new": " a recount moves that total, never the ruled figure (open point P11). At BUDGET.md's rates that recount stands, before any probe, at about 805 CPU hours counted within the 763 (the 712 above, at seven value levels, and the pooled design's second look-back at the same level count, about 93: lane L5U's M1 to M4 and C1), about 42 above the cap; block G, about 163 CPU hours with both pooled look-backs, is then cut whole unless the probes' rates come in about 5% or more below BUDGET.md's, and the verdicts at h > 1 that read its floors and margins are NOT MEASURABLE for the budget's reason, reported as such (L5-9.11). The Overtoad ruled with that consequence in the options chosen (rulings L5P-Q2 and L5P-Q19: \"would cut the multi-day floor block\", \"so the multi-day block is still cut\": `reports/2026-12-03_lmu-skill-reevaluation/validation/l5-open-points-rulings/ANSWERS.txt`). This sentence and the one before it are this draft's arithmetic on figures on record and change no rule."
+ },
+ {
+  "id": "B-4",
+  "old": "Order within the budget: A, D, C, P, E, F, B, G (L5-10.4; L5-10.5 cuts from the end).",
+  "new": "Order within the budget: A, D, C, P, E, F, B, G (the order of priority, from whose end L5-10.5 cuts; the order of running is L5-10.4's, which runs A, D, C, E, F and B in Phase 2 and P, then G, in Phase 3)."
+ },
+ {
+  "id": "B-5,B-6",
+  "old": " One large file in memory per process at a time (`tmp/reeval/briefs/COMMON_RULES_S9_RUN3.md`).",
+  "new": " One large file in memory per process at a time (`tmp/reeval/briefs/COMMON_RULES_S9_RUN3.md`). Every process is held to one core: TensorFlow's intra-op and inter-op thread pools (K1: L5-1.1 (d)) and LightGBM's threads (T3.4's tree arms) are set to one, as numba's are, since the BLAS variables bind none of them, the four-process cap is a cap on cores (`tmp/reeval/briefs/COMMON_RULES.md`) and L5-10.5's cap is in CPU hours; every timing probe records CPU seconds beside wall seconds (L5-10.4 (1)). A run that outlives its session starts under a bash wrapper that writes its own pid and its driver's to `*.pid` files in one run directory under `~/.local/state/juniper-experiments/`, as the values lane's run of record did (`tmp/reeval/briefs/COMMON_RULES_S14.md`; the repository's AGENTS.md, Hazards: another session's orphan reaper reads a process reparented to `systemd --user` as an orphan unless a run directory's pid file names it), and every process's temporary directory is the worktree's `tmp/`, through `TMPDIR` (AGENTS.md, Hazards: the system temporary directory is aged while its files are in use)."
+ },
+ {
+  "id": "B-7",
+  "old": "pre-commit: `tmp/reeval/briefs/COMMON_RULES.md` to `COMMON_RULES_S9.md`).",
+  "new": "pre-commit: `tmp/reeval/briefs/COMMON_RULES.md` to `COMMON_RULES_S9.md`). Beside them, the landing hazards those files and their successors through `COMMON_RULES_S15.md` record: no function or module-level constant of a script already on main is deleted or renamed (the Sequence Safety screen); no later output adds a field whose name the secret scanner reads as a credential's (a name holding key, token, secret, auth, access, credential or password) over a label of ten characters or more (the fields named `key` in `values.json`, whose bytes are installed unchanged, pass the pull-request scan as their labels stand); and a `.py` file archived under `reports/` is checked by hand, since G-TMP and G-PATH do not read that tree and CodeQL does. The two helper checks named above are scratch files of the arc and land under `util/ad-hoc/` with the first L5 script, so that every check this rule names is in the repository."
+ },
+ {
+  "id": "B-12",
+  "old": "`tmp/reeval/l5/v0_4_check/findings.txt`), its environment and its seeds;",
+  "new": "`tmp/reeval/l5/v0_4_check/findings.txt`), its environment and its seeds; two of the sha256 it records are of files that have since moved on main, as they stood when the run read them: the archive of the values rulings, `11da3044...`, before the records of rulings L5V-Q18 and L5V-Q19 were appended to it (juniper-ml#3157, juniper-ml#3188; the file at juniper-ml#3139's commit has that sha256), and the plan's, v0.11's, which the plan's next version replaces (L5-0.3 (c));"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "V-1",
+  "old": "so each is reported weakly identified, both estimates beside it in `values.json` (L5-1.11):",
+  "new": "so each is reported weakly identified, both estimates beside it (L5-1.11; they are in `garch_outputs.json` beside `values.json`, its `q` entries' `garch_params` by path, that file's sha256 in `values.json`'s `meta`, and `values.json`'s `duplicates` hold each such fit's two maxima):"
+ },
+ {
+  "id": "V-3",
+  "old": "and so m_U3's least there (lane L5V4C's L5V4C-2, `tmp/reeval/l5/v0_4_check/findings.txt`).",
+  "new": "and so m_U3's least there (lane L5V4C's L5V4C-2, `tmp/reeval/l5/v0_4_check/findings.txt`). NF_h's range runs over the tickers of the 20 study datasets and of the pooled design at both look-backs (124 units: `values.json`'s `nf_h`), and q's and m_U3's over those 22 datasets."
+ },
+ {
+  "id": "V-5",
+  "old": "q lies above 1 in one unit, sector5 2017-2024 at look-back 32 at h 63,",
+  "new": "Of NF_h's 124 points, one is taken at the higher of its two fits' maxima, the independent maximization's (`nf_h`'s `resolution` and `both`, which hold both estimates and both maxima: L5-1.11, (b)): XOM in sector5 2019-2026 at look-back 64, which q reads on that dataset at every h, no printed endpoint among them. q lies above 1 in one unit, sector5 2017-2024 at look-back 32 at h 63,"
+ }
+]
