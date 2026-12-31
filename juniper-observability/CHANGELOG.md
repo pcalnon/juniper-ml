@@ -8,6 +8,8 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-31
+
 ### Security
 
 - **`probe_dependency` no longer puts the dependency's URL or an exception's text in the status it returns** (security
