@@ -1,0 +1,48 @@
+SETTLEMENT -- lane L5Q19C (session 14, 2026-12-27 UTC): lane L5F9's new point NPV4-1, as lane L5V4C's L5V4C-1 widened it
+and drafted it as question L5V-Q19 (tmp/reeval/l5/v0_4_check/QUESTIONS_L5V_Q19.txt), is SETTLED from the documents. The
+question is premature (COMMON_RULES_S12.md and COMMON_RULES_S13.md: settle from the documents first). Findings:
+findings.txt beside this file (L5Q19C-1 to L5Q19C-11). No value of record is in this file: counts, unit names, signs and
+section names only.
+
+The point. q = (L_strong - NF_h) / (L_trainmean - NF_h) lies below 0, and so m_U3 = delta_3 q, in 12 of q's 176 units,
+because GARCH(1,1)'s mean QLIKE, the stronger baseline's there, lies below NF_h's row-weighted mean (q19_sign_probe.out).
+
+What settles each reader (the documents, quoted where they decide):
+1. U3's shares (E0, E1, E3 on the volatility target): PR-3.3 as written, m_U3 being PR-2.1's (PR-3.2: "For U3, m_U3 and
+   F_U3 are PR-2.1's"), and no rule bounding q (PR-2.1, L5-2.4 (b); lane L5V4C settled q above 1 the same way, NPV4-2).
+   SUPPORTED when the lower bound exceeds 0 (the point estimate then at least the margin); REFUTED's band (-m_U3, +m_U3)
+   empty; INCONCLUSIVE needing F_U3, above 0, below delta_3 q, below 0: so SUPPORTED or NOT MEASURABLE.
+2. E2's share: L5-6.5 as L5D-Q12 adopted it ("at least the margin and the seeds' spread"): SUPPORTED needs the lower bound
+   above 0 and the point estimate at least the seeds' spread; otherwise NOT MEASURABLE.
+3. U3's threshold against GARCH(1,1): PR-1.3 "as the L2 note's D4.3 reads it"; D4.3 (ruling D4-R3) claims non-inferiority
+   "when the 95% upper bound of D is below 0", equal to the ratio's bound only "Whenever mean L_baseline > F_h", chosen
+   because "it never divides by an excess loss near zero (a baseline close to the oracle)", its margin "delta_3 times the
+   baseline's excess loss". So at these units the threshold asks the model's mean QLIKE to lie below GARCH(1,1)'s by
+   delta_3 times the gap (L5-1.5 (c) as written); a claim still needs two of C1 to C3.
+4. U5 on the volatility target: L5-9.10, F_U3 against delta_3 q wherever T3.2 runs, D at every h included: NOT
+   MEASURABLE at all 12 units, the two at h 2 included, never "no skill".
+5. The cause: in all 12 units GARCH(1,1)'s mean QLIKE lies within the envelope of its tickers' NF_h intervals, no fit is
+   weakly identified, and the sign holds under both paths and at the higher maximum: an estimate within its uncertainty,
+   for a baseline of M2's own family near the oracle (D4.3), whose consequence the documents state: "an error e in NF_h
+   moves U3's boundary by delta_3 e only" (L5-2.4 (a)). L5-9.11 withholds nothing here (no check failed).
+
+The text: settled_fixes_Q19_draft.json, three fixes on tmp/reeval/l5/v0_4_check/v0_4_checked_draft.md (d0c56c9a...):
+  L5Q19C-S-L29     the header's post hoc paragraph: L5V-Q19 settled, no rule changed (was "open, whose ruling will be
+                   post hoc");
+  L5Q19C-S-L5-2.4b L5-2.4 (b)'s counts sentence: the interval envelope, no weak fit, both paths; the readers, U5 and the
+                   reported comparisons added; "open" replaced by the settlement;
+  L5Q19C-S-L5-6.5  after L5-6.5's "(PR-3.3's four values, applied to E2's row).": how each reader reads such a unit, with a
+                   reporting sentence (sign, NF_h with its intervals, the baseline's mean QLIKE beside each such verdict,
+                   as a limit; it decides nothing).
+Applied --strict (prove_q19_check.out): exit 0, SUMMARY APPLIED=3 SKIPPED=0 NOT-FOUND=0 MULTIPLE=0 OVERLAP=0; lane L5R8C's
+check_ruled_spans.py: 0 drops, 0 span hits; lane L5F9's check_values.py on the result: RESULT PASS. Result:
+proved/q19_settled_draft.md. Both rewritten sentences are lane L5V4C's own (its fixes_v0_4_check_draft.json); no ruled
+text is touched.
+
+Post hoc status. Found after the values lane's run of record was read and v0.4 printed its values; the settlement changes
+no rule and chooses nothing (as NPV4-2's), so no verdict it reads needs a post hoc label for it. Any departure from it (the
+fallback question's B, C or D) is a rule change after the values, admissible only through a new Phase-1 version under
+PR-0.5 and L5-0.4, labeled post hoc wherever its verdicts are used and listed in L5-12.3 (l).
+
+Follow-on: none in VALUES_SPEC or the code. If the orchestrator nevertheless asks the Overtoad, the fallback is
+QUESTIONS_L5V_Q19_checked.txt and DIALOG_FORM_Q19_checked.txt, recommendation A (which is this settlement as a ruling).

@@ -1,0 +1,109 @@
+SETTLEMENT -- lane L5F10C (session 15, 2026-12-29 UTC): lane L5F10's new point NPV4Q19-1
+(tmp/reeval/l5/v0_4_q19_edit/NEW_POINTS_V0_4_Q19.txt: E3's presence, L5-9.3 (a), reads delta_3 q through "a target above
+the floor", and no document of question L5V-Q19 names it) is SETTLED from the documents. No question is drafted: there
+is no choice the documents leave open (COMMON_RULES_S12.md and COMMON_RULES_S13.md: settle from the documents first).
+Findings: findings.txt beside this file (L5F10C-1 and L5F10C-6 to L5F10C-8). No value of record is in this file: counts,
+unit names, signs and section names only.
+
+Derived before lane L5F10's account of the point was read, from: the candidate's L5-9.1, L5-9.3, L5-9.10, L5-9.11,
+L5-6.5, L5-2.4 (b), L5-7.2, L5-8.3, L5-11.3; v1.5 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md,
+837bb5de..., verified): PR-0.5, PR-0.7 (10) and (15), PR-2.1, PR-2.4, PR-3.1 to PR-3.5, PR-3.8; the plan v0.11
+(fe7ab9bf..., verified), Part 1.2 and its E3 row; ruling L5D-Q13's question and answer (validation/l5-prereg-rulings/);
+ruling L5V-Q19's question as asked, its record and its ruled text; the study's F.1 and F.2 (its 12 development
+datasets); and tmp/reeval/l5/values_run2/out/values.json (26a49db3..., verified) through unit_probe.py (unit_probe.out:
+names, counts and signs).
+
+The point. L5-9.3 (a) reads a listed change for E3's presence only "on a target above the floor (one whose floor for the
+comparison lies below its SESOI: F_U3 below delta_3 q on volatility targets, T1.2's F below SESOI_u,h on return
+targets)". In 12 of q's 176 units delta_3 q is below 0 (in none exactly 0). Lane L5Q19C's check, whose list of sources
+has no L5-9.3, the question as asked and the ruled text name four readers of such a unit (U3's shares, E2's share, U3's
+threshold, U5's measurability), not this one.
+
+(i) What L5-9.3 (a) as written gives at such a unit.
+F_U3 is (z + 0.84) times a bootstrap standard error, z the one-sided normal quantile at alpha / k (PR-2.1): it is not
+below 0, and the ruled text reads it as "above 0". delta_3 q there is below 0. So "F_U3 below delta_3 q" is false and the
+volatility target at that unit is not "a target above the floor". A listed change whose floor is set against such a
+delta_3 q therefore (1) cannot make E3's presence SUPPORTED, which needs the change "on a target above the floor", and
+(2) is not a change "within the margin by two one-sided tests at alpha 0.05 on a target above the floor", which REFUTED
+asks of "every listed change". The item closes with "INCONCLUSIVE otherwise". Nothing here turns on the sign of q as
+such: the same holds at any unit whose F_U3 is not below a delta_3 q above 0, the case the clause was written for.
+
+(ii) Is that reading fixed, or is there a choice? Fixed, three ways.
+- By definition: "a target above the floor" is defined in L5-9.3 (a) itself by the comparison "F_U3 below delta_3 q";
+  PR-2.1 defines both sides and bounds no q; L5-2.4 (b) likewise (lane L5V4C's settlement of NPV4-2, q above 1).
+- By the ruling: the ruled text's first clause is general, "the rules apply as written, since none of them bounds q or
+  m_U3", and the text reads this very comparison twice at such a unit: "F_U3, above 0, is not below m_U3" (the shares)
+  and "U5's measurability on the volatility target there, F_U3 against delta_3 q, is NOT MEASURABLE (L5-9.10)".
+- By the plan, whose E3 presence row PR-3.8 ratifies as written: supported "on a target above the floor", refuted on
+  "no such change at a floor below the SESOI", and Part 1.2: "where the floor is above it or unmeasured, an unchanged
+  result is NOT MEASURABLE, never REFUTED (each row's refuted branch is read through this rule)".
+Any other handling of such a unit (reading the target as above the floor, comparing F_U3 with the size of delta_3 q,
+dropping the clause there) changes what the plan's ratified row and L5-9.3 (a) give: a rule change of the kind the
+Overtoad declined on 2026-12-29 when he chose candidate A over B, C and D. Made now it would be post hoc in the strongest
+sense, need a new version of the Phase-1 file where it touches the ratified row (PR-0.5, PR-3.8, L5-0.4), carry the
+label wherever a verdict it governs is used, and extend L5-12.3 (l). Nothing asks for one.
+
+(iii) Does the ruled text's reporting clause reach E3's presence?
+The clause reads "each such verdict, those reported beside included, is reported with the margin's or the excess loss's
+sign, the unit's NF_h with its intervals and the baseline's mean QLIKE beside it, as a limit". It hangs on the general
+first clause and does not limit itself to the four readers the sentence spells out (it even reaches comparisons that
+decide nothing), so on its words it reaches a verdict of E3's presence that reads such a unit. The settlement does not
+rest on that reading alone: L5-11.3 has "every verdict of E2, E3, E4, E6 and E7 by Part 9 with its evidence" reported,
+and the evidence of an L5-9.3 (a) verdict on a volatility target is the comparison of F_U3 with delta_3 q; and at each
+of the 12 units U5's measurability, which reads that same comparison, is reported with the limit by the ruled text. So
+the limit stands beside E3's presence either way, and no reporting rule is added.
+
+(iv) Can E3's presence as a whole become unreachable in a direction, and is that already true by the rules?
+- Which units the listed changes read (values.json: names and signs; L5-7.2; the study's F.1 and F.2): T3.2's alignment
+  contrast runs on D, C1 to C3 and the pooled design at every h, so it is read on all 12 units (10 at h 1, 2 at h 2);
+  the study's F.1 and F.2 are on D's twelve datasets at h 1, 4 of which are such units (aapl and sector5 2015-2022 at
+  both look-backs); T3.4's arms (iii) and (iv) are on the return target and read T1.2's F against SESOI_u,h, no
+  delta_3 q.
+- REFUTED: yes, unreachable, where E3's presence reads the volatility target at h 1 or at h 2 (L5-9.1 gives a verdict
+  that depends on a SESOI per use case and per horizon), since REFUTED asks every listed change to be within the margin
+  on a target above the floor and T3.2's alignment contrast is read there at a unit that is not one. At h 3 to 63 no
+  unit is such a unit and nothing changes. On return targets nothing changes.
+- SUPPORTED: still reachable at h 1 and h 2, through a listed change on a unit above the floor (delta_3 q is above 0 on
+  12 of the 22 datasets at h 1 and on 20 of 22 at h 2; whether F_U3 lies below it there is for L5's runs after the
+  push). Otherwise INCONCLUSIVE.
+- Already true by the rules: yes. L5-9.3 (a) made REFUTED conditional on every listed change's target being above the
+  floor before any value existed, as the plan's Part 1.2 makes every refuted branch conditional on a floor below the
+  SESOI; the values of record make that condition fail for certain at those two horizons, where before it could fail
+  only by F_U3's size. The direction lost is the one that would overturn the row's default ("present on volatility",
+  L5-9.1), which the rules never grant without power.
+- The reading of "every listed change ... on a target above the floor" taken here is the literal one (a change read on
+  a target that is not above the floor does not satisfy it). The other reading, that such a change drops out of
+  "every", would make E3's presence REFUTED with no listed change on a powered target at all wherever none is above
+  the floor, against Part 1.2's "never REFUTED"; and PR-3.2 composes the same way for shares ("a censored floor ... in
+  any of them making the averaged F censored"). This composition does not depend on q's sign and is as old as the
+  item; the review round reads it with the rest of L5-9.3 (a) (finding L5F10C-8, a NOTE).
+
+Every other reader of q, m_U3 or delta_3 q (so that this is the last such point): findings.txt, Item 4, lists each
+rule with whether the 12 units reach it. One more is named for completeness and needs no settlement of its own: a U5
+share on a volatility target (L5-8.3; L5-2.2 (d)) has the margin delta_3 q and the floor F_U3 and "is computed by the
+same rules" (PR-3.4; PR-2.4), so it is read as the U3 share is.
+
+The text: fixes_npv4q19_1_draft.json, 10 fixes on lane L5F10's candidate after this check's own fixes
+(fixes_check_draft.json), and fixes_npv4q19_1_values_spec.json, 1 fix (provenance only: the settlement shapes no value):
+  L5F10C-S08  L5-9.3 (a), at its end: the consequence stated above, (i) to (iv), with its sources and the reporting;
+  L5F10C-S07  L5-6.5: one sentence after ruling L5V-Q19's ruled text, beside it and not inside it, pointing to L5-9.3 (a);
+  L5F10C-S06  L5-2.4 (b)'s counts sentence: E3's presence among the readers, with the units; U5's shares on volatility;
+  L5F10C-S03, S02  the header's entry of the rulings: the point and its settlement recorded; its title's sessions;
+  L5F10C-S04, S05  the introduction's post hoc sentence and L5-0.7 (1c): the point settled, no rule changed, no rerun;
+  L5F10C-S09, S10  L5-12.1 and L5-12.5: where the settlement stands;
+  L5F10C-S01, SV01  the provenance lines of both files.
+Applied --strict (apply_check.out): every applier run exit 0, SUMMARY APPLIED=10 and APPLIED=1, SKIPPED=NOT-FOUND=
+MULTIPLE=OVERLAP=0; a copy of lane L5R8C's check_ruled_spans.py run from this directory: 0 drops, 0 span hits; lane
+L5F9's check_values.py on the result: RESULT PASS, its output equal to that on the candidate and on lane L5V4C's checked
+base; verify_checked.py: ruling L5V-Q19 A's text once and verbatim, the long decimals the same multiset. No ruled text
+is touched and no printed value is changed or added.
+
+Post hoc status. Found and settled after the values lane's run of record was read and v0.4 printed its values, and
+after ruling L5V-Q19. The settlement changes no rule and chooses nothing (as lane L5V4C's of NPV4-2 and lane L5Q19C's
+of NPV4-1 before the Overtoad chose to rule on that one), so no verdict needs a post hoc label for it beyond the one
+ruling L5V-Q19 already carries; its sentences say when it was made. If the orchestrator puts it to the Overtoad as it
+put lane L5Q19C's, the choice is the same as then: accept the settlement, or rule that the rules apply as written here
+too; either leaves the text as fixed.
+
+Does it block? Neither the review round nor the push. Follow-on: none in VALUES_SPEC's values, the values code or the
+run of record.

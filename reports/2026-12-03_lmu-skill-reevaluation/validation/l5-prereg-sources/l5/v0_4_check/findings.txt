@@ -1,0 +1,131 @@
+FINDINGS -- lane L5V4C (session 14, 2026-12-27, UTC): independent check of line L5's pre-registration v0.4 candidate and
+its new points NPV4-1 to NPV4-7. Brief: tmp/reeval/briefs/L5_V0_4_CHECK.md. Read-only on everything outside this
+directory. No number of line L5's results is written in this file: counts, unit names, key names, signs relative to 0
+and 1 where a point turns on one, and sha256 only. (This lane's scratch indep_values_check.json holds the values it
+compared; it is not a report.) Nothing under tmp/reeval/l5/values_run/out/ was opened: the first run was read by its
+STATUS.txt and driver.log only.
+
+Under check: tmp/reeval/l5/v0_4_edit/ (lane L5F9; SHA256SUMS 6f24c0ec31116e390ae2c7f686eae91a220330e3aa9d917cdb610d6c012509ff,
+its 56 files all OK): l5_preregistration_DRAFT_v0_4_candidate.md (2c09906405c319c6...), VALUES_SPEC_v0_4_candidate.txt
+(72542358e584bc01...), VALUE_MAP.json, check_values.py, CHANGES_v0_4.md, NEW_POINTS_V0_4.txt.
+
+=====================================================================================================================
+1. Replay, ruled texts, spans (replay_check.bash, replay_check.out)
+=====================================================================================================================
+Landed rev8 (f7a2b491..., bc645e29...) and the ruled Q18 A files (400f5f2d..., 26bf8e08...) verified; Q18 A applied with
+its <RULINGS-TIME> replaced by 2026-12-27T01:13:23Z (tmp/reeval/s14/ANSWERS_L5V_dialog11.txt): exit 0 each, APPLIED=1;
+byte-equal to tmp/reeval/l5/v0_4_base/ (5dc3c34d..., 761c721a...). Then lane L5F9's fixes in its order: text edits
+draft APPLIED=26, VALUES_SPEC APPLIED=10, values APPLIED=19, all exit 0, SKIPPED=NOT-FOUND=MULTIPLE=OVERLAP=0; results
+byte-equal to both candidates. Ruled texts verbatim: lane L5R8C's check_ruled_spans.py (read-only) on each of the four
+steps, 0 drops and 0 span hits (pool texts present in base 74, 77, 77, 29); Q18 A's draft and VALUES_SPEC texts are in the
+candidates as ruled. Lane L5F9's check_values.py on this lane's own replay: exit 0, RESULT PASS, 0 [values lane] markers.
+
+=====================================================================================================================
+2. Values (indep_values_check.py, hand_sample.py, q_sign_probe.py, baseline_nf_probe.py; all read-only)
+=====================================================================================================================
+values.json sha256 26a49db3... checked (values.sha256 names it). The base held 17 lines with [values lane] cells (5 rows
+of L5-2.2's table, 8 of L5-2.3's, 3 of L5-2.4's, and Part 2's lead); every one is filled, 0 markers left in either
+candidate. VALUES_SPEC carried none.
+- indep_values_check.py, written from the draft's row labels without reading lane L5F9's print or check logic: 140
+  cells checked against values.json: SESOI_U2,h (8), the five ranges of L5-2.2 (40: SESOI_U1,h over every cell, m_h over
+  the datasets holding h, p_h over the in-span cells, SESOI_U5,h over every cell, E4 values included), PES (24, with
+  class, counts and the as-mapped reading wherever c3_16 holds the cell), NF_h, q and m_U3 ranges (24; q and m_U3 from
+  q_by_path.path_a and m_u3_by_path.path_a, equal to the printed `q` and `m_u3` in every unit), the counts sentence (2),
+  the share and line L1's figure (2), the 48 lists (the 7 non-empty lists equal in content; my comparator's 7 "fails"
+  compare the rendered list with the stored list's repr, not a defect). Every one equal. Ranges are least to greatest
+  over the units the rows name. Of the 121 long decimals on the candidate's added lines, 121 equal some duplicate's path
+  A value, 0 are a path-B-only value, 0 are absent from values.json's non-duplicate entries (so none comes from another
+  file, the first run's included). SESOI_U2,h recomputed from L5-2.2 (b): relative difference 0 at all 8 h; SESOI_U5,h
+  equals min(SESOI_U1,h, SESOI_U2,h) in every cell; m_U3 equals 0.02 q (float64) in every unit; q's path A equals the
+  printed q in all 176 units; counts: 176 q units, 26 weakly identified, 992 NF_h intervals, 52 withheld, 0 q or NF_h
+  point withheld. The share used by c3_16 is the printed share in every cell.
+- hand_sample.py: 51 numbers named by key path (8 SESOI_U2,h, 24 PES, 8 as-mapped readings, 6 q and 3 m_U3 endpoints,
+  the zero SESOI_U1,h and p_h cells), each found by repr on its row: 51 of 51. Every value a verdict reads directly that
+  v0.4 prints singly is among them (SESOI_U2,h: E4, U2, E7; PES: reported beside); the margins verdicts read per unit
+  (E2's m_U3, the confirmation cells') are printed only inside ranges, so the sample checked their sign in values.json.
+Result: PASS. 0 defects in the printed numbers.
+
+=====================================================================================================================
+3. Consequential edits
+=====================================================================================================================
+Checked against their sources: the Version line (D01 to D05), the rulings entry for L5V-Q18 in L5V-Q17's form (eleventh
+dialog, the recording time, the archive's three files on main at juniper-ml#3157, squash 5785903a, its merge time the
+running log's), the introduction's exception and date lists, L5-0.3 (a), L5-0.7 (1c), (2) and (3), Part 2's heading and
+lead, L5-2.1, L5-2.4 (b)'s VALUES_SPEC path, L5-10.3, L5-11.1 (both runs: the first run's times, exit 3 and 24 blocking
+disagreements from its STATUS.txt and driver.log, its causes C1 to C3 from values_run_diag/FINDINGS.md, rounds 1 to 10
+and round 11's re-pin from CHANGES_REV6B.txt and REPIN_DONE_REV8.txt; the run of record's times, exit 0, 13,448
+comparisons, 0 blocking, 550 non-blocking from its STATUS.txt and meta.duplicates_summary; values_code_rev6b's SHA256SUMS
+8bd67b39... verified), Part 12's traceability sentence, L5-12.1, L5-12.3 (l), L5-12.5's NPR8F-1 remainder; VALUES_SPEC's
+title, header, ninth change, draft reference, rulings list, G6, OUTPUT, and the V7 and V8 tolerance sentences
+(TOLERANCES.json 6987c204..., fixed_utc 2026-12-13T23:55:00Z, keys V7 rel 1e-12, V8 and V8_effect_r2 rel 1e-12 or abs
+1e-15, either sufficing by l5v_common.py's compare, V8_counts exact; no revision names V7 or V8; values.json's
+duplicates applied exactly those keys, all blocking). All correct and sourced. Lane L5Q18D's follow-on list is met; L5-12.2
+(4) was rightly not given L5V-Q18 (it lists NF_h's and q's rulings; L5V-Q18 governs neither) (NOTE L5V4C-9). Remaining
+present-tense sentences ("the values lane computes ...") state the procedure, as rev8 did; none says the values are to
+come. Paths name tmp/reeval/s14/*_v0_4.* (to be landed by the orchestrator).
+
+=====================================================================================================================
+4. Findings
+=====================================================================================================================
+L5V4C-1 MAJOR (NPV4-1 understated and partly misread; carried into question L5V-Q19). NPV4-1 says the share rule is
+"inapplicable as written" and that which difference of q is below 0 "is not printed". Both are corrected: PR-3.3 is
+computable at a margin below 0 (SUPPORTED reduces to its lower bound above 0; REFUTED and INCONCLUSIVE cannot be reached;
+so SUPPORTED or NOT MEASURABLE); and garch_outputs.json and har_outputs.json beside values.json show the numerator below 0
+and the denominator above 0 in all 12 units, GARCH(1,1)'s mean QLIKE below NF_h's row-weighted mean, HAR's above it in
+every unit. NPV4-1 also misses a verdict: PR-1.3's U3 threshold against GARCH(1,1) at h 1 on C1 and C2 at both
+look-backs (L5-1.5 (c)'s Fieller form, whose denominator is then below 0, becomes a superiority test). The two h-2 units
+are read by no verdict. Fixed in text: the checked draft records the branch, its cause and the open question in L5-2.4
+(b)'s counts sentence (fix L5V4C-2+NPV4-1+NPV4-2); the choice is question L5V-Q19 (drafted, not checked).
+L5V4C-2 MINOR (printed weakly identified values unmarked). q's least at h 10 and at h 21 (and so m_U3's) come from
+sector5 2019-2026 at look-back 32, whose fits L5-1.11 marks weakly identified; L5-1.11 reports such a value weakly
+identified. Fixed: the counts sentence names them (settles NPV4-4 with L5-0.3 (a)).
+L5V4C-3 MINOR (VALUES_SPEC OUTPUT). It names a planned writer script and "this draft's version"; the run of record was
+written by tmp/reeval/l5/values_code_rev6b/code/l5v_driver.py (values_run2/COMMAND.txt) and records v0.3 rev8 and
+VALUES_SPEC rev8. Fixed (settles NPV4-6 with the draft's L5-2.1 fix).
+L5V4C-4 MINOR (NPV4-7 misattributes a rule). COMMON_RULES.md's "no home-directory literal" is a script convention
+("Paths derive from the script's own location"); G-PATH's scope is tracked .bash/.sh/.py/.yml files under util/,
+scripts/ and .github/ (util/home_path_literal_check.py's docstring), not reports/; COMMON_RULES.md requires activate()'s
+return value in every output, and 65 committed JSON outputs of this arc under reports/2026-12-03_lmu-skill-reevaluation/
+already carry home-directory paths. values.json carries 5 strings under the home directory (meta.inputs.archive's four,
+meta.activate.pins_verified.data_client.root) among 20 absolute paths. Settled (no text): install the bytes unchanged,
+so the sha256 L5-0.3 (a) and Part 2 print holds. Not a text fix.
+L5V4C-5 NOTE (NPV4-2 settled). Fixed in text (the counts sentence): PR-2.1 and L5-2.4 (b) bound no q; no verdict reads
+m_U3 at h 63 (PR-3.2: shares at h 1; L5-6.5 at h 1).
+L5V4C-6 NOTE (NPV4-3 settled). Both cells have 380 and 180 block pairs per draw over 200 draws (not an empty count).
+PR-2.1's formula and derivation give SESOI_U1,h = 0 for a forecast whose sign never changes; L5-4.3 runs the level equal
+to the base grid's 0 once; PR-3.2's clause for an m_u interval reaching 0 then applies; so U1 and U5 there are
+SUPPORTED or NOT MEASURABLE, U5's measurability NOT MEASURABLE, E5's equivalence there unreachable. Fixed in text (a
+sentence after L5-2.2's table).
+L5V4C-7 NOTE (NPV4-5 settled, no text). L5-0.3 (a), fixed before any value, puts the values in the reviewed text as Part
+2's tables "with the sha256 of reports/.../l5/values.json"; Part 2's rows (ranges, "each cell in values.json") are the
+reviewed lineage's design. A value with no row is in the text by that sha256. The review round may still attack it.
+L5V4C-8 MINOR (stale after this check; provenance). The introduction's "recorded for the review round, not settled" and
+both files' provenance (no mention of this check). Fixed (L5V4C-8a, 8b, 8c).
+L5V4C-9 NOTE. L5-12.2 (4) without L5V-Q18 is right; CHANGES_v0_4.md does not say why. No fix.
+L5V4C-10 NOTE. E2's margin (one unit's m_U3) is printed only inside q's and m_U3's ranges; L5-0.3 (a) covers it. An
+editor may print it beside L5-6.5 once L5V-Q19 is ruled; not required.
+
+=====================================================================================================================
+5. New points NPV4-1 to NPV4-7: disposition
+=====================================================================================================================
+NPV4-1  NOT settled by the documents (a mechanical outcome exists; whether it is meant does not). Question L5V-Q19
+        (QUESTIONS_L5V_Q19.txt, DIALOG_FORM_Q19.txt, candidate_fixes_Q19_{A,B,C,D}_draft.json and
+        candidate_fixes_Q19_D_values_spec.json), recommendation A. Blocks the push, not the review round. Needs an
+        independent check before any dialog (COMMON_RULES_S13.md).
+NPV4-2  Settled from the documents (fix text in L5-2.4 (b)). Blocks neither.
+NPV4-3  Settled from the documents (fix text after L5-2.2's table). Blocks neither.
+NPV4-4  Settled from the documents (L5-0.3 (a), L5-1.11; fix text names the two printed weakly identified endpoints).
+        Blocks neither.
+NPV4-5  Settled from the documents (L5-0.3 (a)); no text. Blocks neither.
+NPV4-6  Settled from the documents (L5-0.7 (2)); fix texts in L5-2.1 and VALUES_SPEC OUTPUT. Blocks neither.
+NPV4-7  Settled from the documents and the arc's practice (COMMON_RULES.md's activate() record; G-PATH's scope; 65
+        landed outputs): install values.json's bytes unchanged. No text. Blocks neither (the orchestrator's landing step).
+
+=====================================================================================================================
+6. Outputs
+=====================================================================================================================
+fixes_v0_4_check_draft.json (5 fixes) and fixes_v0_4_check_values_spec.json (2), applied --strict on the candidates
+(apply_check.bash, apply_check.out): exit 0, SUMMARY APPLIED=5 / APPLIED=2, SKIPPED=NOT-FOUND=MULTIPLE=OVERLAP=0; spans 0
+drops, 0 hits; lane L5F9's check_values.py on v0_4_checked_draft.md exit 0, RESULT PASS. Corrected files:
+v0_4_checked_draft.md, v0_4_checked_values_spec.txt. Question L5V-Q19's candidate fixes proved on the candidate and on
+the checked files: every run exit 0, APPLIED=1, 0 span hits.
