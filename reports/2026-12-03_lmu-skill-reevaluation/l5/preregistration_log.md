@@ -8,7 +8,7 @@ log, whose first row records that file's sha256. Paths that begin with `validati
 
 | UTC | Version | Change or deviation | Results read before it |
 | --- | --- | --- | --- |
-| 2026-12-31 (push) | v1.0 | **v1.0 pushed** as a signed commit, before any run of line L5. sha256 of `preregistration.md`: `403fa815d67affb9e38749e834ba893d07551281f7636b8dd5cd490132446a97` (`preregistration.sha256`). sha256 of `SHA256SUMS`, which lists the other files the push installs here: `3747ad5c2d39fdd76ea401b33c39cacb5b252f25cce4f6a891e0d7f4e6717d45`. Pull request: to be filled in here after the merge. Merge time: to be filled in here after the merge. No deviation is logged with this row. What v1.0 carries: note 1. | No run of line L5 exists: no T1.2 floor, no share, no verdict. The values of record that Part 2 prints had been read, and the results on main of the study and of lines LD and L0 to L4. Which rulings were made after which: note 2. |
+| 2026-12-31 (push) | v1.0 | **v1.0 pushed** as a signed commit, before any run of line L5. sha256 of `preregistration.md`: `403fa815d67affb9e38749e834ba893d07551281f7636b8dd5cd490132446a97` (`preregistration.sha256`). sha256 of `SHA256SUMS`, which lists the other files the push installs here: `3747ad5c2d39fdd76ea401b33c39cacb5b252f25cce4f6a891e0d7f4e6717d45`. Pull request: juniper-ml#3248. Merge time: 2026-12-31T12:59:17Z (squash commit `75ba98093267`). No deviation is logged with this row. What v1.0 carries: note 1. | No run of line L5 exists: no T1.2 floor, no share, no verdict. The values of record that Part 2 prints had been read, and the results on main of the study and of lines LD and L0 to L4. Which rulings were made after which: note 2. |
 
 ## Notes to the rows
 
