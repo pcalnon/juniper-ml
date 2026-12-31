@@ -20,6 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or a deleted recovery tag (`docs/REFERENCE.md` 0.6.169 § Bringing a branch back, and the cheat sheet). The docs now
   also warn that `git push --follow-tags` publishes recovery tags, and the R1-04 runbook pushes its release tag by name.
 
+- **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
+  `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
+  juniper-cambium, juniper-k8s, juniper-slacker), which got their rulesets on 2026-12-27. A private repo answers 404 to
+  a caller that cannot read it, so the guard reads those four with `JUNIPER_RULESET_READ_TOKEN` (or `GITHUB_TOKEN` /
+  `GH_TOKEN` when it is unset), sends that token to them alone, and reports an unreadable one as exit 2. A repo with no
+  rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
+  sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
+  `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.170, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.82.
+  `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
+
 ## [0.13.0] - 2026-12-30
 
 ### Added

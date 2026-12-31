@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.169
+**Version:** 0.6.170
 **Status:** Active
-**Last Updated:** 2026-12-30
+**Last Updated:** 2026-12-31
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -4681,10 +4681,10 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
 - `util/soak_next_probe.py` -- Unprimed dispatcher for one pointer-follow soak probe. Default stdout is the **task only** (probe id on stderr). `--reveal` is scoring-only (fact / pointer / discriminator). Least-covered then registry order; pass `--probe-id` for characterization. Tests: `tests/test_soak_next_probe.py`.
 - `util/soak_run_probe.py` -- Headless `claude -p` wrapper (dispatch, capture, mechanical retrieval channel, scoring packet). Correctness is **not** scored here. `--dry-run` must not require `claude`. A **real** run refuses (exit **3**) terminal `BET-FAILING` / `HOLDS-AT-*` and unreadable `DEGRADED` / `NO-DATA` / `NO-SEEDED-DATA` / crash unless `--force`; a dry run is exempt (#1690). Reaper P1 pidfile under `$JUNIPER_EXP_RUN_ROOT/soak-probes/` (not `reports/soak/runs/`). Tests: `tests/test_soak_run_probe.py`. Operator surface: [`docs/REFERENCE.md` § Pointer-Follow Soak](#pointer-follow-soak).
 - `util/soak_ledger.py` -- Append-only pointer-follow soak ledger (`probe-run` / `record` / `report` / `status` / `verify-probes` / `resolve` / `rescore`). Seeded arm decides; organic arm describes. Wilson interval vs 0.75; `source-recovered` stays in the follow-rate denominator. `status` exits 1 when action is due. Tests: `tests/test_soak_ledger.py`. Operator surface: [`docs/REFERENCE.md` § Pointer-Follow Soak](#pointer-follow-soak).
-- `util/ruleset_scope_guard.py` -- Token-free GET-only guard that fails if any Juniper ruleset is scoped `~ALL` instead of `~DEFAULT_BRANCH`.
+- `util/ruleset_scope_guard.py` -- GET-only guard that fails if any Juniper ruleset is scoped `~ALL` instead of `~DEFAULT_BRANCH`. Token-free on the 10 public repos; the 4 private ones need a read token.
   - Removing the dependabot (`29110`) / Copilot (`1143301`) bypass rows on 2026-08-23 is safe only while that scope holds; `~ALL` re-evaluates `creation` on every branch and those rows become load-bearing again.
   - Reports **scope only** (`bypass_actors` is redacted unauthenticated — row checks belong in `util/ad-hoc/2026-08-23_bypass_removal_verify.py`).
-  - Exit 0/1/2, fail-closed (empty list and probe failure are **not** clean). CI job `Ruleset Scope Guard` is a hard Quality Gate need.
+  - Exit 0/1/2, fail-closed (a repo with no rulesets and a probe failure are **not** clean). CI job `Ruleset Scope Guard` is a hard Quality Gate need.
   - Operator surface: [Ruleset Scope Guard](#ruleset-scope-guard). Tests: `tests/test_ruleset_scope_guard.py`.
 - `util/close_merged_branches.py` -- Closes local branches whose content is provably on `origin/main`, in one repository or all of them (`--all-repos`), leaving a local recovery tag for each. Reports only unless given `--apply`. Operator surface: [Closing Merged Local Branches](#closing-merged-local-branches). Tests: `tests/test_close_merged_branches.py`.
 - `util/local_main_sync.py` / `util/git_hooks/prepare-commit-msg` / `util/git_hooks/pre-rebase` -- Keep a checkout's local `main` a mirror of `origin/main`. `main` is pull-request-only on GitHub, so a commit made on it can never be pushed, and `pull.rebase=true` replays it onto every new `origin/main` without a word. A rebase also drops a commit that a pull request has since landed while keeping its revert, which is how the primary's `main` came to hold two commits undoing #2701 and #2705 on 2026-11-29 (`notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md`). `--repo` names any directory of the repository (default: the current one). Exit 0 level or done, 1 diverged (`status`) or refused, 2 a usage or git error.
@@ -5295,7 +5295,7 @@ juniper-ml/
 │   ├── test_compare_baseline.py          # Hermetic: util/experiments/compare_baseline.py split comparator (exact work, ungated speed, identity-first REFUSE, 0/1/2 exits, A1-A7 refusal ladder closed by ml#1741 + ml#1743)
 │   ├── test_run_suite.py                 # Behavioral: util/experiments/run_suite.py suite driver (expansion + cell_ids, per_cell seeds, driver-validated cells, stubbed up/drive/down loop, registry/index/aggregate, resume, both Q-2 budget flags, JUNIPER_SUITE_GRAFANA_BRIDGE env toggle; hermetic). PF instruments: § PF Scenario Suites
 │   ├── test_require_context_safely.py    # Hermetic: ad-hoc ruleset writer (find_ruleset error-vs-absence, TARGETS↔census roster, observed_context_apps amend pre-flight)
-│   ├── test_ruleset_scope_guard.py       # Hermetic: util/ruleset_scope_guard.py ~ALL-scope guard (narrow pass, ~ALL fail names 29110 rows, empty list / probe failure exit 2 not 0, bypass_actors pin, FLEET lockstep)
+│   ├── test_ruleset_scope_guard.py       # Hermetic: util/ruleset_scope_guard.py ~ALL-scope guard (narrow pass, ~ALL fail names 29110 rows, empty list / probe failure exit 2 not 0, bypass_actors pin, FLEET lockstep, private-repo token)
 │   ├── test_list_runs.py                 # Behavioral: util/experiments/list_runs.py lister/pruner (state classification, --older-than, prune safety gates; hermetic RUN_ROOT fixtures)
 │   ├── test_snapshot_index.py            # Behavioral: util/snapshot_index.py snapshot index/query (design §6.2) — bytes-attr decode, append-only rescan, --limit deferred-vs-present counting, D-C provenance filters, and an AST anti-resurrection guard that the tool stays READ-ONLY (retention is §6.4 and gated)
 │   ├── test_snapshot_classify.py         # Behavioral: util/snapshot_classify.py Overtoad-scheme classifier (handoff 2026-08-22 §2.4) — the two-axis category/health rule (incl. the attributed zero-node row that made category 5 read empty), `readable`-is-not-loadable, iterations-not-epochs (inert meta.current_epoch), replace-not-append sidecar, fd-level stdout muffling, the train-stage scratch-root refusal, and an AST anti-resurrection guard that the tool stays READ-ONLY
@@ -5354,7 +5354,7 @@ juniper-ml/
     ├── agent_suite_doctor.py             # Custom-agent suite: read-only health check (dogfood; OK/WARN/FAIL over every layer)
     ├── agent_suite_summary.py            # Custom-agent suite (P3): quick-reference listing of agents + templates
     ├── worktree_cleanup.bash             # V2 cleanup orchestrator (CWD-safe)
-    ├── ruleset_scope_guard.py            # Token-free GET-only ~ALL-scope guard (Quality Gate hard need; bypass rows NOT checked)
+    ├── ruleset_scope_guard.py            # GET-only ~ALL-scope guard, all 14 repos (Quality Gate hard need; bypass rows NOT checked)
     ├── worktree_new.bash                 # Creates new git worktree
     ├── worktree_activate.bash            # Bash helper for worktree activation
     ├── worktree_close.bash               # Removes a worktree, branch, and prunes
@@ -5671,7 +5671,7 @@ Related: both rulesets are `~DEFAULT_BRANCH`-scoped on purpose. The companion th
 
 ### Why `~ALL` is a hole
 
-On 2026-08-23 the `dependabot[bot]` (`29110`) and `Copilot SWE Agent` (`1143301`) bypass rows were removed from all 9 repos. That removal is safe **only while every ruleset stays `~DEFAULT_BRANCH`-scoped**:
+On 2026-08-23 the `dependabot[bot]` (`29110`) and `Copilot SWE Agent` (`1143301`) bypass rows were removed from the 9 repos that then carried rulesets. That removal is safe **only while every ruleset stays `~DEFAULT_BRANCH`-scoped**:
 
 - Under `~DEFAULT_BRANCH`, the `creation` rule is evaluated only when creating the default branch — which no bot ever does — so those rows were inert and removing them changed nothing.
 - Under `~ALL`, `creation` is evaluated on **every** branch, including `dependabot/*`. The rows were genuinely load-bearing there: that is exactly what the 24 `creation: fail` bypass events between 2026-07-20 and 2026-08-10 were.
@@ -5680,7 +5680,7 @@ Re-scoping any ruleset back to `~ALL` silently re-arms a dependency on rows that
 
 ### What it does **not** check
 
-**Bypass-row presence.** `bypass_actors` is redacted for unauthenticated callers. This guard is deliberately token-free so it can run on any PR without a secret. It reports scope only, and says so on stdout (`bypass rows are NOT checked`). For the row half use the authenticated `util/ad-hoc/2026-08-23_bypass_removal_verify.py`.
+**Bypass-row presence.** `bypass_actors` is redacted for unauthenticated callers. This guard is deliberately token-free on the public repos so it can run on any PR without a secret. It reports scope only, and says so on stdout (`bypass rows are NOT checked`). For the row half use the authenticated `util/ad-hoc/2026-08-23_bypass_removal_verify.py`.
 
 That split is load-bearing: a token-free tool that appeared to verify rows would report a redacted field as empty — looking green while checking nothing. `ScopeContractTest` pins that the source does not `get("bypass_actors")`.
 
@@ -5690,13 +5690,15 @@ The tool is **read-only** (GET only). It never PUTs a ruleset and never adds or 
 
 ```bash
 python3 util/ruleset_scope_guard.py                  # this repo only (per-PR / CI default)
-python3 util/ruleset_scope_guard.py --fleet          # all 9 repos (manual)
+python3 util/ruleset_scope_guard.py --fleet          # all 14 repos (weekly sweep; the 4 private ones need a token)
 python3 util/ruleset_scope_guard.py --repo juniper-data --json
 ```
 
-`--fleet` and `--repo` are mutually exclusive. Default repo is `juniper-ml`. `FLEET` is a stdlib-only list kept in lockstep with the release-train registry's publishing repos plus `juniper-deploy` (`FleetListDriftTest` — adding a sibling means updating this list too).
+`--fleet` and `--repo` are mutually exclusive. Default repo is `juniper-ml`. `FLEET` is a stdlib-only list of every Juniper repo: the release-train registry's publishing repos, `juniper-deploy`, and the five repos off the train (`juniper-orchestrator`, `juniper-harcot`, `juniper-cambium`, `juniper-k8s`, `juniper-slacker`), which publish nothing and stay out of the registry. `FleetListDriftTest` pins all three parts — adding a sibling means updating this list too.
 
-No token is required: all 9 repos are public and `GET /repos/{o}/{r}/rulesets[/{id}]` answers 200 unauthenticated. `GITHUB_TOKEN` / `GH_TOKEN` is used when present purely for the higher rate limit (60/hr unauthenticated is per-IP and shared on hosted runners). CI passes `secrets.GITHUB_TOKEN`.
+The 10 public repos need no token: `GET /repos/{o}/{r}/rulesets[/{id}]` answers 200 unauthenticated. `GITHUB_TOKEN` / `GH_TOKEN` is used when present purely for the higher rate limit (60/hr unauthenticated is per-IP and shared on hosted runners). CI passes `secrets.GITHUB_TOKEN`.
+
+The 4 private repos (`PRIVATE`: `juniper-harcot`, `juniper-cambium`, `juniper-k8s`, `juniper-slacker`) answer **404** to a caller that cannot read them, and a workflow's `GITHUB_TOKEN` reaches its own repo only. The guard reads them with `JUNIPER_RULESET_READ_TOKEN` (a fine-grained token on those four repos with "Metadata: read"; the weekly sweep passes the secret of that name), or with `GITHUB_TOKEN` / `GH_TOKEN` when it is unset, so `GH_TOKEN=$(gh auth token) python3 util/ruleset_scope_guard.py --fleet` works locally. That token is sent to the private repos only: an expired one must not turn the public reads into 401s. The per-PR job audits `juniper-ml` alone and needs no secret.
 
 ### Exit codes
 
@@ -5704,9 +5706,9 @@ No token is required: all 9 repos are public and `GET /repos/{o}/{r}/rulesets[/{
 |------|---------|
 | 0 | every ruleset narrowly scoped |
 | 1 | at least one `~ALL` ruleset — the guard firing |
-| 2 | could not verify (probe failed after retries) **or** no rulesets found at all |
+| 2 | could not verify (probe failed after retries) **or** a repo has no rulesets at all |
 
-Both non-zero codes fail the job on purpose (fail-closed). An empty ruleset list is **not** a pass — the repo is unprotected, or the probe degraded. A failed `_get` raises `ProbeError` rather than returning `[]` / `None` (a failed probe that reads as "nothing found" reports a broken check as clean). Transient flakiness is absorbed by 3 retries with backoff, not by treating an unverifiable result as a pass.
+Both non-zero codes fail the job on purpose (fail-closed). An empty ruleset list is **not** a pass — the repo is unprotected, or the probe degraded. It is judged per repo, so in a `--fleet` run one bare repo is not hidden by the others' rulesets. A failed `_get` raises `ProbeError` rather than returning `[]` / `None` (a failed probe that reads as "nothing found" reports a broken check as clean). Transient flakiness is absorbed by 3 retries with backoff, not by treating an unverifiable result as a pass.
 
 `audit_repo`'s `getter` resolves at **call** time, not definition time — a `getter=_get` default would bind the original function object and make the module attribute unpatchable, so the hermetic tests would silently hit the network.
 
@@ -5716,10 +5718,11 @@ Both non-zero codes fail the job on purpose (fail-closed). An empty ruleset list
 |---------|-------------|
 | Exit 1, `FAIL: N ruleset(s) scoped ~ALL` | Re-scope the named ruleset to `~DEFAULT_BRANCH`, **or** restore the dependabot (`29110`) / Copilot (`1143301`) bypass rows deliberately and update the determination note |
 | Exit 2, `COULD NOT VERIFY` | Not the same as clean. Re-run; if it persists, check `api.github.com` before assuming the rulesets are fine |
-| Exit 2, `no rulesets found at all` | Unprotected repo or a degraded empty list — never treat as a pass |
+| Exit 2, `no rulesets found at all on <repo>` | Unprotected repo or a degraded empty list — never treat as a pass |
+| Exit 2, `404` on a private repo | No token that can read it. Set `JUNIPER_RULESET_READ_TOKEN` (in CI: the secret of that name is missing or expired) |
 | Quality Gate red, this job skipped | Membership in `required-checks.needs` is not decorative: the gate runs `if: always()` and tests each `needs.<job>.result` — a job listed with no `if` arm in the script gates nothing (`test_ci_quality_gate.py`) |
 
-CI wiring: `.github/workflows/ci.yml` job `ruleset-scope-guard` (`needs: [pre-commit]`). Gate: `python3 -m unittest -v tests/test_ruleset_scope_guard.py`. Hermetic: `_get` is monkeypatched; no network. Coverage includes narrow pass, `~ALL` fail naming the ruleset and the `29110` rows, one-wide-among-narrow, empty list → 2, probe failure → 2 not 0, retry-then-recover, and the `bypass_actors` source pin.
+CI wiring: `.github/workflows/ci.yml` job `ruleset-scope-guard` (`needs: [pre-commit]`). Gate: `python3 -m unittest -v tests/test_ruleset_scope_guard.py`. Hermetic: `_get` is monkeypatched; no network. Coverage includes narrow pass, `~ALL` fail naming the ruleset and the `29110` rows, one-wide-among-narrow, empty list → 2 (alone and for one repo of a fleet run), probe failure → 2 not 0, retry-then-recover, the private repos' token going to them only, and the `bypass_actors` source pin.
 
 Related: both rulesets are `~DEFAULT_BRANCH`-scoped on purpose. The companion that fails a re-scope to `~ALL` (which would re-arm deleted bot bypass rows) is [Ruleset Scope Guard](#ruleset-scope-guard).
 
@@ -10975,6 +10978,7 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.167 | 2026-12-30 | juniper-ml 0.13.0: the [Ecosystem Compatibility](#ecosystem-compatibility) paragraph and the `[recurrence]` floors paragraph say what 0.13.0 publishes, `juniper-recurrence<0.12.0`, where they said what `main` held for the next release; the matrix gains its `0.13.x` row. No pin moves in the cut. This supersedes 0.6.165's "The pin reaches PyPI with the next juniper-ml release." A new `[recurrence]` or `[all]` install resolves juniper-recurrence 0.11.0, was 0.10.0 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`). |
 | 0.6.168 | 2026-12-30 | New section [Session memory cap](#session-memory-cap): with `util/systemd/agents.slice` installed, `wake_the_claude.bash` runs `claude` in its own memory-capped systemd scope (`AGENT_MEM`, default 16G). |
 | 0.6.169 | 2026-12-30 | [Bringing a branch back](#bringing-a-branch-back): restoring one branch, every branch closed on one day, or a deleted recovery tag. `git push --follow-tags` publishes recovery tags too, which 0.6.166 did not say. |
+| 0.6.170 | 2026-12-31 | [Ruleset Scope Guard](#ruleset-scope-guard): `util/ruleset_scope_guard.py` audits all 14 Juniper repos (was 9). The 4 private repos are read with `JUNIPER_RULESET_READ_TOKEN`, sent to them alone; an unreadable one is exit 2. A repo with no rulesets fails a `--fleet` run on its own. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11560,6 +11564,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-30
-**Version:** 0.6.169
+**Last Updated:** 2026-12-31
+**Version:** 0.6.170
 **Maintainer:** Paul Calnon

@@ -22,8 +22,10 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import os
 import pathlib
 import unittest
+from unittest import mock
 
 import yaml
 
@@ -42,7 +44,7 @@ def _ruleset(rid: int, name: str, include: list[str]) -> dict:
 def _fake_getter(per_repo: dict[str, list[dict]]):
     """Serve the list endpoint then each detail endpoint from a canned mapping."""
 
-    def getter(path: str):
+    def getter(path: str, token=None):
         parts = path.strip("/").split("/")
         repo = parts[2]
         rulesets = per_repo[repo]
@@ -81,16 +83,25 @@ class FleetListDriftTest(unittest.TestCase):
     when a publishing sibling is added, and one of them has silently dropped a sibling
     before. The guard keeps a stdlib-only list (so it needs no YAML at runtime); this test
     is what keeps it honest.
+
+    Since 2026-12-27 the fleet is every Juniper repo, not only the release train's. The
+    five in `OFF_THE_TRAIN` publish nothing to PyPI, so they are listed here and stay out
+    of the registry: a registry entry would put them on the release train.
     """
+
+    OFF_THE_TRAIN = {"juniper-orchestrator", "juniper-harcot", "juniper-cambium", "juniper-k8s", "juniper-slacker"}
 
     def test_fleet_equals_registry_publishers_plus_deploy(self):
         registry = yaml.safe_load((_ROOT / "util" / "release_train" / "registry.yaml").read_text())
         publishers = {p["repo"] for p in registry["packages"] if p.get("repo")}
         self.assertEqual(
-            set(guard.FLEET),
-            publishers | {"juniper-deploy"},
-            "FLEET must equal the release-train registry's publishing repos plus juniper-deploy (which ships no package but carries the same rulesets). Adding a sibling repo means updating this list too.",
+            sorted(guard.FLEET),
+            sorted(publishers | {"juniper-deploy"} | self.OFF_THE_TRAIN),
+            "FLEET must equal the release-train registry's publishing repos plus juniper-deploy (which ships no package but carries the same rulesets) plus the five repos off the train. Adding a sibling repo means updating this list too.",
         )
+
+    def test_the_private_repos_are_exactly_the_four_off_the_train_besides_orchestrator(self):
+        self.assertEqual(set(guard.PRIVATE), self.OFF_THE_TRAIN - {"juniper-orchestrator"})
 
     def test_self_repo_is_in_the_fleet(self):
         self.assertIn(guard.SELF_REPO, guard.FLEET)
@@ -143,12 +154,29 @@ class ScopeVerdictTest(_PatchBase):
         self.assertEqual(code, 2)
         self.assertIn("no rulesets found", err.lower())
 
+    def test_one_bare_repo_in_a_fleet_run_is_NOT_hidden_by_the_others(self):
+        """Judged per repo: 13 protected repos must not make the 14th's empty list a pass."""
+        per_repo = {repo: [_ruleset(i, "rules", ["~DEFAULT_BRANCH"])] for i, repo in enumerate(guard.FLEET)}
+        per_repo["juniper-k8s"] = []
+        code, out, err = self._run(per_repo, ["--fleet"])
+        self.assertEqual(code, 2)
+        self.assertIn("no rulesets found at all on juniper-k8s.", err)
+        self.assertNotIn("OK:", out)
+
+    def test_a_wide_scope_still_exits_one_beside_a_bare_repo(self):
+        per_repo = {repo: [_ruleset(i, "rules", ["~DEFAULT_BRANCH"])] for i, repo in enumerate(guard.FLEET)}
+        per_repo["juniper-k8s"] = []
+        per_repo["juniper-data"] = [_ruleset(77, "data-rules", ["~ALL"])]
+        code, _, err = self._run(per_repo, ["--fleet"])
+        self.assertEqual(code, 1)
+        self.assertIn("juniper-k8s", err, "the bare repo is reported beside the violation")
+
 
 class ProbeFailureTest(_PatchBase):
     """A failed probe must never read as a clean result -- the recurring local failure mode."""
 
     def test_probe_failure_exits_two_not_zero(self):
-        def boom(path):
+        def boom(path, token=None):
             raise guard.ProbeError("GET failed after 3 attempts -- simulated outage")
 
         self.monkey(guard, "_get", boom)
@@ -196,6 +224,68 @@ class ProbeFailureTest(_PatchBase):
 
         self.monkey(guard.urllib.request, "urlopen", flaky)
         self.assertEqual(guard._get("/x", sleeper=lambda _s: None), [{"id": 1}])
+
+
+class PrivateRepoTokenTest(_PatchBase):
+    """The private repos need a token; the public repos must never be sent that one."""
+
+    def _authorizations(self, env: dict[str, str], repo: str) -> set[str | None]:
+        """The Authorization header of every request `audit_repo(repo)` makes under `env`."""
+        seen: set[str | None] = set()
+
+        class _Resp:
+            def __init__(self, body: bytes):
+                self._body = body
+
+            def read(self):
+                return self._body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def urlopen(req, timeout=0):
+            seen.add(req.get_header("Authorization"))
+            if req.full_url.endswith("/rulesets"):
+                return _Resp(b'[{"id": 1, "name": "rules"}]')
+            return _Resp(b'{"id": 1, "name": "rules", "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"]}}}')
+
+        self.monkey(guard.urllib.request, "urlopen", urlopen)
+        with mock.patch.dict(os.environ, env, clear=True):
+            guard.audit_repo(repo)
+        return seen
+
+    # Dummy values, never real credentials.
+    BOTH = {guard.PRIVATE_TOKEN_ENV: "private-pat", "GITHUB_TOKEN": "actions-token"}  # nosec B105
+    GH_CLI_ONLY = {"GH_TOKEN": "gh-cli-token"}  # nosec B105
+
+    def test_a_private_repo_is_read_with_the_private_token(self):
+        self.assertEqual(self._authorizations(self.BOTH, "juniper-harcot"), {"Bearer private-pat"})
+
+    def test_a_public_repo_is_never_sent_the_private_token(self):
+        """An expired private token would turn every public read into a 401."""
+        self.assertEqual(self._authorizations(self.BOTH, "juniper-ml"), {"Bearer actions-token"})
+        self.assertEqual(self._authorizations({guard.PRIVATE_TOKEN_ENV: "private-pat"}, "juniper-ml"), {None})
+
+    def test_a_private_repo_falls_back_to_the_general_token(self):
+        """`GH_TOKEN=$(gh auth token)` alone is enough locally."""
+        self.assertEqual(self._authorizations(self.GH_CLI_ONLY, "juniper-k8s"), {"Bearer gh-cli-token"})
+
+    def test_an_unreadable_private_repo_exits_two_and_names_the_token(self):
+        """A 404 on a private repo is 'could not verify', and the message says what to set."""
+
+        def not_found(path, token=None):
+            raise guard.ProbeError(f"GET {path} failed after 3 attempts -- HTTPError: HTTP Error 404: Not Found")
+
+        self.monkey(guard, "_get", not_found)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = guard.main(["--repo", "juniper-cambium"])
+        self.assertEqual(code, 2)
+        self.assertIn(guard.PRIVATE_TOKEN_ENV, err.getvalue())
+        self.assertNotIn("OK:", out.getvalue())
 
 
 class ScopeContractTest(unittest.TestCase):
