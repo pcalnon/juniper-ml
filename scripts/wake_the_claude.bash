@@ -1875,6 +1875,16 @@ export TMPDIR="${SESSION_TMP_DIR}" TMP="${SESSION_TMP_DIR}" TEMP="${SESSION_TMP_
 export GIT_CEILING_DIRECTORIES="${SESSION_CEILING}${GIT_CEILING_DIRECTORIES:+:${GIT_CEILING_DIRECTORIES}}"
 debug_log "TMPDIR=${TMPDIR} CLAUDE_CODE_TMPDIR=${CLAUDE_CODE_TMPDIR} GIT_CEILING_DIRECTORIES=${GIT_CEILING_DIRECTORIES}"
 
+# Memory cap: where the user has installed agents.slice (util/systemd/agents.slice), the session runs in its own systemd
+# scope inside it, so running out of memory ends work in one session. On 2026-12-30 systemd-oomd killed every terminal
+# session at once, because they shared one unit. Without the slice (macOS, CI, no user manager) claude starts directly.
+# --expand-environment=no: systemd-run otherwise expands ${NAME} in claude's arguments, which would rewrite the prompt.
+CLAUDE_SCOPE=()
+if type -P systemd-run >/dev/null && systemctl --user cat agents.slice >/dev/null 2>&1; then
+    CLAUDE_SCOPE=(systemd-run --user --scope --quiet --collect --expand-environment=no --slice=agents.slice "--unit=agent-claude-$$-${RANDOM}" -p "MemoryMax=${AGENT_MEM:-16G}" -p MemorySwapMax=1G -p OOMPolicy=continue --)
+fi
+debug_log "Memory scope: ${CLAUDE_SCOPE[*]:-none}"
+
 if [[ "${CLAUDE_HEADLESS_VALUE[*]}" != "" ]]; then
     NOHUP_LOG_FILE=""
     NOHUP_LOG_CANDIDATE="${LOGS_DIR}/wake_the_claude.nohup.log"
@@ -1891,12 +1901,12 @@ if [[ "${CLAUDE_HEADLESS_VALUE[*]}" != "" ]]; then
     fi
     debug_log "Nohup log file: ${NOHUP_LOG_FILE}"
     printf '%s\n' "nohup $(format_command_line "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}") >> ${NOHUP_LOG_FILE} 2>&1 &"
-    nohup "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}" >> "${NOHUP_LOG_FILE}" 2>&1 &
+    nohup "${CLAUDE_SCOPE[@]}" "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}" >> "${NOHUP_LOG_FILE}" 2>&1 &
     debug_log "Launched claude headless via nohup (pid $!)"
 else
     debug_log "\"${CLAUDE_BIN}\" ${CLAUDE_CODE_PARAMS[*]}"
     printf '%s\n' "$(format_command_line "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}")"
-    "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}"
+    "${CLAUDE_SCOPE[@]}" "${CLAUDE_BIN}" "${CLAUDE_CODE_PARAMS[@]}"
     CLAUDE_STATUS=$?
     if [[ "${CLAUDE_STATUS}" != "0" ]]; then
         debug_log "Error: claude exited with non-zero status ${CLAUDE_STATUS}"

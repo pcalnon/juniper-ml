@@ -18,7 +18,8 @@
 #    Mirrors ci-config-tools.yml with one difference (LR-73): the test
 #    job builds the wheel and runs the tests against the INSTALLED wheel,
 #    never against the source tree, so a file missing from the wheel
-#    fails CI instead of shipping.
+#    fails CI instead of shipping. A second job runs them on the LAN's
+#    other platforms, Intel macOS and arm64 Linux (LR-C8).
 #
 #####################################################################################################################################################################################################
 
@@ -129,6 +130,60 @@ jobs:
           else:
               print(f"::notice title=Python {leg} (informational)::every step passed on Python {leg}")
           PY
+
+  # LR-C8: the LAN hosts that are not x86-64 Linux. turing is an Intel Mac and the cluster's nodes are 64-bit Raspberry
+  # Pis; macos-latest would test Apple silicon, which the LAN does not have. One Python, because what differs here is the
+  # platform. The checklist for the hosts themselves is
+  # notes/JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOGGING-LAN-HOST-CHECKLIST.md.
+  lan-platforms:
+    name: LAN platform (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-26-intel
+            machine: x86_64
+            log-dir: Library/Logs/Juniper/lan_check
+          - os: ubuntu-24.04-arm
+            machine: aarch64
+            log-dir: .local/state/juniper/lan_check/logs
+    defaults:
+      run:
+        working-directory: juniper-logging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install the built wheel + test extras
+        run: |
+          python -m pip install --upgrade "pip>=26.1.1"
+          pip install build
+          python -m build --wheel
+          pip install --no-index --no-deps --find-links dist juniper-logging
+          pip install --find-links dist "juniper-logging[test]"
+
+      - name: Run unit tests
+        env:
+          JUNIPER_LOGGING_REQUIRE_WHEEL: "1"
+        run: pytest --import-mode=importlib
+
+      # The unit tests pass the platform in and write under tmp_path. This one takes every default, in the runner's own
+      # home, and looks for the file where the checklist tells a person to look.
+      - name: Check where custom mode writes by default
+        env:
+          MACHINE: ${{ matrix.machine }}
+          LOG_DIR: ${{ matrix.log-dir }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$MACHINE"
+          unset XDG_STATE_HOME
+          cd "${RUNNER_TEMP}"
+          python -c 'import logging, juniper_logging; juniper_logging.configure("lan_check"); logging.getLogger("lan").warning("written by default")'
+          grep "written by default" "${HOME}/${LOG_DIR}"/lan_check.*.log
 
   build:
     name: Build distribution

@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.81
-**Date**: 2026-12-30
+**Version**: 1.0.82
+**Date**: 2026-12-31
 **Project**: juniper-ml
 
 ---
@@ -361,12 +361,28 @@ Closes local branches whose content is provably on `main`, and leaves a local re
 | Report on one other repo | `python3 util/close_merged_branches.py --repo canopy` |
 | Report on every active repo | `python3 util/close_merged_branches.py --all-repos` |
 | Tag and close | add `--apply` |
-| Find a closed branch | `git tag -n9 -l 'archive/branch/*<words>*'` |
-| Bring it back | `git branch <branch> archive/branch/<branch>--<sha8>` |
 
 A branch is kept, with the reason printed, while a worktree uses it, its pull request is open, it moved in the last 3 days, or its content is not proven to be on `main`. Remove finished worktrees first, then run this.
 
-**Never `git push --tags`**: it would publish every recovery tag. Do not run `util/prune_git_branches_without_working_dirs.bash`, which this replaces. Full contract: [REFERENCE — Closing Merged Local Branches](REFERENCE.md#closing-merged-local-branches).
+**Undo it.** Run these in the branch's own repository. The restored branch is at the exact commit it was closed at, and the tag stays.
+
+| Task | Command |
+|------|---------|
+| Find a closed branch | `git tag -n9 -l 'archive/branch/*<words>*'` |
+| Find it by commit | `git tag --points-at <sha>` |
+| Bring it back | `git branch <branch> archive/branch/<branch>--<sha8>` |
+| Track its remote branch again | `git branch -u origin/<branch> <branch>` |
+
+Bring back everything closed on one day (local time):
+
+```bash
+git for-each-ref --format='%(creatordate:short) %(refname:lstrip=4) %(refname:short)' refs/tags/archive/branch |
+  while read -r day name tag; do [ "$day" = 2026-12-30 ] && git branch "${name%--*}" "$tag"; done
+```
+
+To recover a deleted recovery tag, see [REFERENCE — Bringing a branch back](REFERENCE.md#bringing-a-branch-back).
+
+**Never `git push --tags` or `git push --follow-tags`**: both publish recovery tags. Push a release tag by name. Never `git fetch --prune-tags`: it deletes them. Do not run `util/prune_git_branches_without_working_dirs.bash`, which this replaces. Full contract: [REFERENCE — Closing Merged Local Branches](REFERENCE.md#closing-merged-local-branches).
 
 ---
 
@@ -1328,6 +1344,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-12-30
-**Version:** 1.0.81
+**Last Updated:** 2026-12-31
+**Version:** 1.0.82
 **Maintainer:** Paul Calnon

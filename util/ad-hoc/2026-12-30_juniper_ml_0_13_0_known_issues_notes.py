@@ -53,7 +53,7 @@ OVERVIEW_NEW = (
     + "---\n"
 )
 
-FOCUS_OLD = "- **Primary focus:** new features, behavioural changes\n"
+FOCUS_OLD = "- **Primary focus:** new features, behavioural changes, bug fixes\n"
 FOCUS_NEW = "- **Primary focus:** one widened cap (juniper-recurrence 0.11.0); otherwise repository tooling, tests and documentation, none of which the wheel ships\n"
 
 BREAKING_OLD = "- **Breaking changes:** NO\n"
@@ -69,8 +69,8 @@ KNOWN_NEW = (
     + "- **A plain `pip install -U` keeps what an environment already holds.** No floor moved, so pip's default"
     + " `--upgrade-strategy only-if-needed` leaves juniper-recurrence 0.10.0 installed (checked with `[recurrence]` on"
     + " 2026-12-30). A new install is not affected. To move an existing environment, add `--upgrade-strategy eager`; in"
-    + " that check it moved juniper-recurrence to 0.11.0 and added juniper-logging 0.2.0 and juniper-config-tools"
-    + " 0.1.2, which 0.11.0 depends on.\n"
+    + " that check it moved juniper-recurrence to 0.11.0 and added juniper-logging and juniper-config-tools, which"
+    + " 0.11.0 depends on (0.2.1 and 0.1.2 in a new install).\n"
     + "- **juniper-recurrence 0.11.0 changes two defaults.** `juniper-recurrence serve` binds `127.0.0.1`, was"
     + " `0.0.0.0` (juniper-recurrence#288): a host install that other machines reach must set"
     + " `JUNIPER_RECURRENCE_HOST=0.0.0.0` or pass `--host 0.0.0.0`. The service logs through juniper-logging"
@@ -78,7 +78,9 @@ KNOWN_NEW = (
     + " format stops startup. A new `[recurrence]` or `[all]` install resolves 0.11.0.\n"
     + "- **A new `[servers]`, `[worker]` or `[all]` install resolves the other releases of 2026-12-30, under 0.12.1 as"
     + " under 0.13.0**: juniper-canopy 0.12.0, juniper-data 0.19.0, juniper-cascor 0.17.1 and juniper-cascor-worker"
-    + " 0.10.0. No juniper-ml pin moved for them. Three of them change their logging defaults, each breaking for a"
+    + " 0.10.0. No juniper-ml pin moved for them. juniper-cascor 0.17.2 and juniper-data 0.19.1, the patches for"
+    + " security audit finding SEC-F35, were not yet on PyPI when this Release was cut; the pins admit both, so a new"
+    + " install takes them once they are. Three of the four change their logging defaults, each breaking for a"
     + " reader of the service's log: `notes/releases/RELEASE_NOTES_juniper-canopy_v0.12.0.md`,"
     + " `notes/releases/RELEASE_NOTES_juniper-data_v0.19.0.md` and"
     + " `notes/releases/RELEASE_NOTES_juniper-cascor-worker_v0.10.0.md`.\n"

@@ -42,7 +42,8 @@ class PromptFileKindTests(unittest.TestCase):
             encoding="utf-8",
         )
         fake_claude.chmod(0o755)
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in ("CLAUDE_SKIP_PERMISSIONS", "BASH_ENV", "ENV"):
             env.pop(var, None)
         env["PATH"] = f"{bin_dir}:{env.get('PATH', '')}"

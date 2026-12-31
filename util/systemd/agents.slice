@@ -1,0 +1,6 @@
+[Unit]
+Description=Amp and Claude Code sessions
+
+[Slice]
+MemoryMax=56G
+MemorySwapMax=6G

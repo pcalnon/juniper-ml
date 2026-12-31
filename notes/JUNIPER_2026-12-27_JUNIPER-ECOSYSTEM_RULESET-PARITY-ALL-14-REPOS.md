@@ -3,14 +3,14 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon (authored via Amp)
 - **Date**: 2026-12-27
-- **Version**: 0.1.0
-- **Status**: Done, except the two open items in §7.
+- **Version**: 0.1.1
+- **Status**: Done. The two items §7 held open were settled on 2026-12-31.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_ruleset-parity-private-repos-and-scope-guard.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-08-22_JUNIPER-ECOSYSTEM_BYPASS-CANDIDATE-DETERMINATION.md`](JUNIPER_2026-08-22_JUNIPER-ECOSYSTEM_BYPASS-CANDIDATE-DETERMINATION.md) (why no ruleset may be scoped `~ALL`), [`JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md`](JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md) (the release-train app's 8 repos).
 
 On 2026-12-27 the four private Juniper repos (juniper-harcot, juniper-cambium, juniper-k8s, juniper-slacker) got the standard ruleset pair, so all 14 Juniper repos now carry it: 28 rulesets, every one `active` and scoped `~DEFAULT_BRANCH`. The Overtoad's GitHub plan had refused rulesets on a private repository until its upgrade in late December.
 
-The same day `util/ruleset_scope_guard.py` went from 9 repos to all 14, juniper-k8s and juniper-slacker got their first CI workflows, and each private repo merged a pull request under its new rules. Two items stay open: a secret only the Overtoad can create, and the merge of juniper-ml#3170, which waits on it (§7).
+The same day `util/ruleset_scope_guard.py` went from 9 repos to all 14, juniper-k8s and juniper-slacker got their first CI workflows, and each private repo merged a pull request under its new rules. The scope guard's change, juniper-ml#3170, waited for a secret only the Overtoad could create; he created it on 2026-12-31 (§7).
 
 ---
 
@@ -90,10 +90,12 @@ The juniper-release-train app (`Integration 4362741`) is a bypass actor on the 8
 
 Measured on 2026-12-27 with `GH_TOKEN=$(gh auth token) python3 util/ruleset_scope_guard.py --fleet`: 14 repos, 28 rulesets, none scoped `~ALL`, exit 0.
 
-## 7. Open items
+## 7. The read-token secret, settled on 2026-12-31
 
-1. **The `JUNIPER_RULESET_READ_TOKEN` secret does not exist on juniper-ml yet.** Only the Overtoad can create it: a fine-grained personal access token limited to the four private repos, with the repository permission "Metadata: read" and nothing else. GitHub's permission table lists `GET /repos/{owner}/{repo}/rulesets` and `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}` under it.
-2. **juniper-ml#3170 is held until the secret exists.** The weekly sweep in `.github/workflows/docs-full-check.yml` runs on Mondays at 06:00 UTC, and with the guard at 14 repos it exits 2 while the four private repos are unreadable. Merged first, it would fail every week until the secret arrived.
+1. **The `JUNIPER_RULESET_READ_TOKEN` secret exists on juniper-ml.** The Overtoad created it on 2026-12-31 at 11:19Z. Its specification: a fine-grained personal access token limited to the four private repos, with the repository permission "Metadata: read" and nothing else. GitHub's permission table lists `GET /repos/{owner}/{repo}/rulesets` and `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}` under it.
+2. **juniper-ml#3170 was held until the secret existed**, and carries this note. The weekly sweep in `.github/workflows/docs-full-check.yml` runs on Mondays at 06:00 UTC, and with the guard at 14 repos it exits 2 while the four private repos are unreadable.
+
+The proof is run 52957091802, that workflow dispatched on the pull request's branch before the merge. Its step "Assert no ruleset is scoped ~ALL (fleet-wide)" audited 14 repos and 28 rulesets with no probe failure, and the whole job passed.
 
 When a token expires, the sweep exits 2 and names the variable; the public repos are unaffected, because the token is never sent to them.
 

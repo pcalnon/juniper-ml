@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.168
+**Version:** 0.6.170
 **Status:** Active
-**Last Updated:** 2026-12-30
+**Last Updated:** 2026-12-31
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -3170,16 +3170,46 @@ A branch held by a worktree stays until the worktree is removed ([Worktree Proce
 
 ### Bringing a branch back
 
-Each closed branch leaves the tag `archive/branch/<branch>--<first 8 characters of its commit>`. Its message records the date, the proof, the pull request and the upstream.
+Closing is reversible. Each closed branch leaves the tag `archive/branch/<branch>--<first 8 characters of its commit>` in the same repository, and making a branch from that tag restores it at the exact commit it was closed at. The tag's message records the date, the proof, the pull request and the upstream.
+
+**One branch.** Run these in the branch's own repository:
 
 ```bash
-git tag -n9 -l 'archive/branch/*soak*'                           # find it
+git tag -n9 -l 'archive/branch/*soak*'                           # find it by name
+git tag --points-at 1a2b3c4d                                     # or by commit
 git branch fix/soak-gate archive/branch/fix/soak-gate--1a2b3c4d  # bring it back
+git branch -u origin/fix/soak-gate fix/soak-gate                 # optional: track its remote branch again
 ```
 
-- **The tags are local.** Never run `git push --tags`, which would publish them all, or `git fetch --prune-tags`, which would delete them. Push a release tag by name.
+`git branch` refuses if a branch of that name exists; give the restored one another name. The restored branch tracks nothing. If its remote branch is gone, which is usual after a merge, `git push -u origin <branch>` makes a new one. The tag stays, and closing the branch again at the same commit reuses it.
+
+**Every branch closed on one day.** The first command lists them, the second restores them. Days are in this host's local time; the `Closed:` line in the tag message is UTC. Repeat it in each repository the run covered.
+
+```bash
+git for-each-ref --format='%(creatordate:short) %(refname:lstrip=4)' refs/tags/archive/branch
+git for-each-ref --format='%(creatordate:short) %(refname:lstrip=4) %(refname:short)' refs/tags/archive/branch |
+  while read -r day name tag; do [ "$day" = 2026-12-30 ] && git branch "${name%--*}" "$tag"; done
+```
+
+**A recovery tag that was deleted.** Until git prunes it, the tag object is still there. List the unreachable ones with their names, then put the tag back:
+
+```bash
+git fsck --unreachable --no-reflogs 2>/dev/null | awk '$2 == "tag" {print $3}' |
+  while read -r object; do echo "$object $(git cat-file tag "$object" | sed -n 's/^tag //p')"; done
+git update-ref refs/tags/archive/branch/<branch>--<sha8> <object>
+```
+
+What to know about the tags:
+
+- **They are local.** Three commands break that:
+  - `git push --tags` publishes them all.
+  - `git push --follow-tags` publishes every one whose commit is reachable from anything the remote has or is being sent, including old remote branches.
+  - `git fetch --prune-tags` deletes them.
+
+  A plain `git push` publishes none. Push a release tag by name: `git push origin v1.2.3`. `git push origin --delete <tag>` takes back a recovery tag published by mistake.
 - **They are unsigned**, made with `git mktag`: `git tag` would ask for a signature per branch under `tag.gpgSign=true`.
 - **A tag keeps the tip only.** Deleting a branch deletes its reflog, so versions amended away earlier are not kept.
+- **They live only in this checkout's `.git/`**, so a fresh clone has none of them.
 
 ---
 
@@ -8923,7 +8953,7 @@ Each in-repo published sub-package has its own subdirectory CI at `.github/workf
 | `ci-ci-tools.yml` | `juniper-ci-tools/` | 3.11–3.14 | 85 | package subdir | `juniper-generate-dep-docs --version`, `juniper-env-drift-check --version`, `juniper-coverage-gap-map --version` |
 | `ci-config-tools.yml` | `juniper-config-tools/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_config_tools --version` |
 | `ci-doc-tools.yml` | `juniper-doc-tools/` | 3.12–3.14 | 85 | package subdir | `juniper-check-doc-links --version` + `python -m juniper_doc_tools --version` |
-| `ci-logging.yml` | `juniper-logging/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_logging --version` |
+| `ci-logging.yml` | `juniper-logging/` | 3.11–3.14 | 85 | package subdir | `python -m juniper_logging --version` (a second job, `lan-platforms`, runs the tests on Intel macOS and arm64 Linux) |
 | `ci-model-core.yml` | `juniper-model-core/` | 3.12–3.14 | 95 | package subdir | `import juniper_model_core` (asserts `TrainableModel`, no third-party runtime dep) |
 | `ci-observability.yml` | `juniper-observability/` | 3.12–3.13 | 90 | package subdir | none (`twine check` only) |
 | `ci-service-core.yml` | `juniper-service-core/` | 3.12–3.13 | 80 | **none** (monorepo root) | none (`twine check` only) |
@@ -9670,6 +9700,24 @@ Three local entry points start Claude Code. `./claudey` is the repo-root symlink
 | Anything else, or no value | Nothing: wake exits 1 with the `Error: refused` line below |
 
 `./claudey` sends its own `DEFAULT_EFFORT`, so `./claudey -e auto` launches with no `--effort` flag.
+
+### Session memory cap
+
+With `agents.slice` installed, `wake_the_claude.bash` (and so `claudey`) starts `claude` in its own systemd scope, `agent-claude-<pid>-<n>.scope`, in both launch modes. A session that passes its cap loses a process inside that session, normally the largest; the other sessions keep running. On 2026-12-30 `systemd-oomd` killed all 213 processes of every terminal session at once, because they shared `flatpak-session-helper.service`.
+
+| Limit | Value | Where |
+|-------|-------|-------|
+| One session | 16G memory, 1G swap | `AGENT_MEM` sets the memory: `AGENT_MEM=32G ./claudey` |
+| All sessions together | 56G memory, 6G swap | `util/systemd/agents.slice` |
+
+```bash
+cp util/systemd/agents.slice ~/.config/systemd/user/ && systemctl --user daemon-reload
+systemd-cgtop --depth=6     # live use per session
+```
+
+Without the slice, `claude` starts directly, as on macOS and in CI. The cap covers everything the session starts, `nohup` services and training runs included. `amp`, and a `claude` typed at a prompt, do not pass through this script; on yamaguchi, shell functions in `~/.bashrc` give them the same scope.
+
+If finished scopes stay listed as `active running`, the user is out of inotify watches (`journalctl --user` says `Failed to add control inotify watch descriptor`): raise `fs.inotify.max_user_watches`. The caps hold regardless.
 
 ### Version flags
 
@@ -10928,7 +10976,9 @@ Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`, `tracked_p
 | 0.6.165 | 2026-12-30 | The `recurrence` extras row and the [Ecosystem Compatibility](#ecosystem-compatibility) clause: the `juniper-recurrence` pin is `>=0.9.2,<0.12.0` on `main`, widened for juniper-recurrence 0.11.0; 0.12.1 published `<0.11.0`. The pin reaches PyPI with the next juniper-ml release. |
 | 0.6.166 | 2026-12-30 | New section [Closing Merged Local Branches](#closing-merged-local-branches) for `util/close_merged_branches.py`; `tests/test_close_merged_branches.py` joins the Test Suite Reference and "Running every suite" (**293**). `util/prune_git_branches_without_working_dirs.bash` is marked DO NOT RUN (the Overtoad's ruling of 2026-12-30). |
 | 0.6.167 | 2026-12-30 | juniper-ml 0.13.0: the [Ecosystem Compatibility](#ecosystem-compatibility) paragraph and the `[recurrence]` floors paragraph say what 0.13.0 publishes, `juniper-recurrence<0.12.0`, where they said what `main` held for the next release; the matrix gains its `0.13.x` row. No pin moves in the cut. This supersedes 0.6.165's "The pin reaches PyPI with the next juniper-ml release." A new `[recurrence]` or `[all]` install resolves juniper-recurrence 0.11.0, was 0.10.0 (`util/ad-hoc/2026-12-30_juniper_ml_0_13_0_resolution_check.py`). |
-| 0.6.168 | 2026-12-30 | [Ruleset Scope Guard](#ruleset-scope-guard): `util/ruleset_scope_guard.py` audits all 14 Juniper repos (was 9). The 4 private repos are read with `JUNIPER_RULESET_READ_TOKEN`, sent to them alone; an unreadable one is exit 2. A repo with no rulesets fails a `--fleet` run on its own. |
+| 0.6.168 | 2026-12-30 | New section [Session memory cap](#session-memory-cap): with `util/systemd/agents.slice` installed, `wake_the_claude.bash` runs `claude` in its own memory-capped systemd scope (`AGENT_MEM`, default 16G). |
+| 0.6.169 | 2026-12-30 | [Bringing a branch back](#bringing-a-branch-back): restoring one branch, every branch closed on one day, or a deleted recovery tag. `git push --follow-tags` publishes recovery tags too, which 0.6.166 did not say. |
+| 0.6.170 | 2026-12-31 | [Ruleset Scope Guard](#ruleset-scope-guard): `util/ruleset_scope_guard.py` audits all 14 Juniper repos (was 9). The 4 private repos are read with `JUNIPER_RULESET_READ_TOKEN`, sent to them alone; an unreadable one is exit 2. A repo with no rulesets fails a `--fleet` run on its own. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -11514,6 +11564,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-30
-**Version:** 0.6.168
+**Last Updated:** 2026-12-31
+**Version:** 0.6.170
 **Maintainer:** Paul Calnon

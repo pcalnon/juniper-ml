@@ -66,7 +66,8 @@ class WakePromptFilePrecedenceTests(unittest.TestCase):
             encoding="utf-8",
         )
         fake_claude.chmod(0o755)
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         env["PATH"] = f"{bin_dir}:{env.get('PATH', '')}"
         env["CLAUDE_ARGV_NUL_LOG"] = str(argv_log)
         env["WTC_SESSIONS_DIR"] = str(Path(temp_dir) / "sessions")
@@ -162,7 +163,8 @@ class ClaudeyPromptFileAndVersionEdgesTests(unittest.TestCase):
         return [line.removeprefix("ARG=") for line in args_log.read_text(encoding="utf-8").splitlines() if line.startswith("ARG=")]
 
     def _env(self, args_log: Path) -> RedactedEnv:
-        env = RedactedEnv(os.environ)
+        # No user systemd manager: the launcher must not start real scopes on the host.
+        env = RedactedEnv(os.environ, XDG_RUNTIME_DIR="", DBUS_SESSION_BUS_ADDRESS="")
         for var in (
             "CLAUDE_SKIP_PERMISSIONS",
             "CLAUDE_REMOTE_CONTROL",

@@ -7,7 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`wake_the_claude.bash` runs each session in its own memory-capped systemd scope** where `util/systemd/agents.slice`
+  is installed: 16G a session (`AGENT_MEM` changes it), 56G for all of them. On 2026-12-30 `systemd-oomd` killed every
+  terminal session at once, because they shared one unit. Without the slice, `claude` starts directly, as before.
+  Tests: `tests/test_wake_the_claude.py`. `docs/REFERENCE.md` 0.6.168 § Session memory cap.
+
 ### Changed
+
+- **Undoing `util/close_merged_branches.py` is documented**: bringing back one branch, every branch closed on one day,
+  or a deleted recovery tag (`docs/REFERENCE.md` 0.6.169 § Bringing a branch back, and the cheat sheet). The docs now
+  also warn that `git push --follow-tags` publishes recovery tags, and the R1-04 runbook pushes its release tag by name.
 
 - **The ruleset scope guard audits all 14 Juniper repos, and all 14 carry the standard ruleset pair.**
   `util/ruleset_scope_guard.py`'s `FLEET` gains juniper-orchestrator and the four private repos (juniper-harcot,
@@ -17,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rulesets now fails a `--fleet` run on its own: before, one bare repo passed behind the others' rulesets. The weekly
   sweep in `.github/workflows/docs-full-check.yml` passes the secret of that name, which the Overtoad creates.
   `util/ad-hoc/2026-12-27_private_repo_rulesets.py` built the private repos' rulesets from juniper-ml's.
-  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.168, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.81.
+  `tests/test_ruleset_scope_guard.py`, `docs/REFERENCE.md` 0.6.170, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` 1.0.82.
   `notes/JUNIPER_2026-12-27_JUNIPER-ECOSYSTEM_RULESET-PARITY-ALL-14-REPOS.md` records it.
 
 ## [0.13.0] - 2026-12-30
