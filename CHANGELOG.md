@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-30
+
 ### Added
 
 - **`util/close_merged_branches.py` closes local branches whose content is provably on `main`**, in one repository or
