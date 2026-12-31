@@ -1,0 +1,496 @@
+VALUES_SPEC v0.3 -- what the values lane computes for line L5's pre-registration, before its review round
+Lane L5E's VALUES_SPEC.txt (session 9, third run, 2026-12-13, UTC; tmp/reeval/l5/prereg_v0_2/, sha256 5ec41f8f...),
+corrected for v0.3 by lane L5F (session 10, first pass, 2026-12-14, UTC) and lane L5F2 (session 10's third run, the
+second pass and third pass, 2026-12-19, UTC): the stale sentences of lane L5PQ's finding
+L5PQ-31 (tmp/reeval/l5/points_check/findings.txt), the settlements of v0.3 (tmp/reeval/l5/points_check/
+v0_3_fixes_checked.json), lane L5U's count V0 and the Overtoad's rulings on line L5's questions. Plain text. Nothing below is evaluated: each value is defined by its
+rules, its inputs and its formula as the rules state it. The values lane computes them after v0.3's revision and the three steps G6 puts first (L5-0.7 (2)); v0.4
+prints them in Part 2; the review round reads v0.4. A value that depends on one of the Overtoad's questions L5P-Qn
+(tmp/reeval/l5/points_check/patched_QUESTIONS_FOR_THE_OVERTOAD.txt) states the ruled candidate's effect, with
+"(ruled: L5P-Qn A)" where lane L5F's copy marked the value as waiting on that ruling. Every change from lane L5E's file is
+listed in tmp/reeval/l5/prereg_v0_3_pass2/CHANGES_v0_3_pass3.md.
+Revised by lane L5F3 (session 11, 2026-12-20, UTC): lane L5T's fixes as lane L5TQ checked them
+(tmp/reeval/l5/values_triage_check/values_spec_fixes_checked.json) and the Overtoad's rulings L5V-Q1 to L5V-Q9 of
+2026-12-20, candidate A of each in tmp/reeval/l5/values_triage_check/QUESTIONS_L5V_checked.txt (the times are the
+orchestrator's recording times: L5V-Q1, Q7, Q9 and Q8 2026-12-20T13:36:23Z; L5V-Q2 and Q3 2026-12-20T13:51:31Z; L5V-Q4, Q5 and
+Q6 2026-12-20T13:54:17Z), each ruled effect marked "(ruled: L5V-Qn A)" or "ruling L5V-Qn"; every change listed in
+tmp/reeval/l5/prereg_v0_3_rev/CHANGES_v0_3_rev.md. A second pass by the same lane the same day applied lane L5NQ's
+settlements of lane L5F3's new points NPR-1, NPR-2, NPR-3 and NPR-5 (tmp/reeval/l5/npr_check/
+settled_fixes_values_spec.json) and the Overtoad's ruling L5V-Q10 (A, 2026-12-20T20:45:42Z, a recording time like the
+others: tmp/reeval/s11/ANSWERS_L5V_dialog4.txt); every change listed in tmp/reeval/l5/prereg_v0_3_rev/CHANGES_v0_3_rev2.md. A third pass
+applied lane L5RC's fixes (tmp/reeval/l5/v0_3_rev2_check/fixes_values_spec.json) and the Overtoad's ruling
+L5V-Q11 (A, 2026-12-20T22:51:37Z, a recording time: tmp/reeval/s11/ANSWERS_L5V_dialog5.txt); every change listed in
+tmp/reeval/l5/prereg_v0_3_rev/CHANGES_v0_3_rev3.md. A fourth change, by session 11's orchestrator, settled the third
+pass's new point NPR3-1 (tmp/reeval/l5/prereg_v0_3_rev/NEW_POINTS_REV3.txt) from the documents: one sentence in V11
+defining the train-mean variance forecast (tmp/reeval/s11/npr3_1_values_spec.json; the result
+tmp/reeval/s11/VALUES_SPEC_v0_3_rev4.txt, sha256 34dcf366...). A fifth, by session 12 (2026-12-21), applied lane L5R4C's
+fixes (tmp/reeval/l5/rev4_check/fixes_values_spec.json), making tmp/reeval/s12/VALUES_SPEC_v0_3_rev5.txt (sha256 0f6bcce6...). A
+sixth, begun by session 12's orchestrator (2026-12-21), applied in six steps lane L5Q12C's corrected settlements of
+lane L5NT's points (tmp/reeval/l5/q12_check/settled_fixes_values_spec_checked.json), lane L5V12C's U1 as lane L5Q12C
+corrected it (fixes_values_spec_U1_checked.json there), the Overtoad's ruling L5V-Q12 (A, 2026-12-21T14:18:32Z, a
+recording time: tmp/reeval/s12/ANSWERS_L5V_dialog6.txt), lane L5Q13C's checked fix of lane L5ES's settlement
+(tmp/reeval/l5/q13_check/fixes_values_spec_checked.json), lane L5TS's fixes (tmp/reeval/l5/t33_sign/fixes_values_spec.json)
+and the Overtoad's ruling L5V-Q13 (B, 2026-12-21T21:17:15Z, a recording time: tmp/reeval/s12/ANSWERS_L5V_dialog7.txt)
+(tmp/reeval/s12/rev6/; the result tmp/reeval/s12/VALUES_SPEC_v0_3_rev6_base.txt, sha256 3d946fa2...), and session 13
+(2026-12-22) finished it with lane L5F6's consequential edits (every change listed in
+tmp/reeval/l5/rev6_edit/CHANGES_v0_3_rev6.md), making tmp/reeval/s13/VALUES_SPEC_v0_3_rev6.txt (sha256 9fe39620...). A
+seventh, by session 14 (2026-12-24), applied in three steps lane L5N6's settlement of lane L5VC6's L5VC6-N1, held by
+session 13 for the next editor (tmp/reeval/l5/vc6_points/fixes_values_spec.json), lane L5Q15C's settlement L5Q15C-1
+(tmp/reeval/l5/q15_check/settled_fixes_values_spec_checked.json) and the Overtoad's ruling L5V-Q15 (A,
+2026-12-24T00:54:06Z, a recording time: tmp/reeval/s14/ANSWERS_L5V_dialog8.txt; post hoc, after the values run of
+session 14) (tmp/reeval/l5/rev7_edit/replay.bash), with lane L5F7's consequential edits (every change listed in
+tmp/reeval/l5/rev7_edit/CHANGES_v0_3_rev7.md) and lane L5R7C's check's fixes (tmp/reeval/l5/rev7_check/findings.txt),
+making tmp/reeval/s14/VALUES_SPEC_v0_3_rev7.txt (sha256 4106235a...). An eighth, by session 14 (2026-12-24), applied the Overtoad's ruling L5V-Q16 (A,
+2026-12-24T10:25:30Z, a recording time: tmp/reeval/s14/ANSWERS_L5V_dialog9.txt; post hoc, after the values run of
+session 14) (tmp/reeval/l5/q16_check/candidate_fixes_checked_A_values_spec.json; tmp/reeval/l5/rev8_edit/replay.bash),
+with lane L5F8's consequential edits (every change listed in tmp/reeval/l5/rev8_edit/CHANGES_v0_3_rev8.md) and lane
+L5R8C's check's fixes (tmp/reeval/l5/rev8_check/findings.txt; rev8_checked_values_spec.txt there, sha256 c43590af...), and, on 2026-12-26, the Overtoad's ruling L5V-Q17 (A,
+2026-12-26T14:12:44Z, a recording time: tmp/reeval/s14/ANSWERS_L5V_dialog10.txt; post hoc, after the values run of
+session 14) (tmp/reeval/l5/q17_check/candidate_fixes_Q17_checked_A_values_spec.json; tmp/reeval/l5/rev8f_edit/replay.bash),
+with lane L5F8F's consequential edits (every change listed in tmp/reeval/l5/rev8f_edit/CHANGES_v0_3_rev8f.md) and lane
+L5R8FC's check's fixes (tmp/reeval/l5/rev8f_check/findings.txt), making this file, tmp/reeval/s14/VALUES_SPEC_v0_3_rev8.txt.
+
+FOR AND AGAINST WHAT
+- The draft: line L5's pre-registration v0.3 as revised (tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev8.md, made with this file
+  by session 14, the seventh change's tmp/reeval/s14/l5_preregistration_DRAFT_v0_3_rev7.md being sha256 3c9f07be..., the sixth change's tmp/reeval/s13/l5_preregistration_DRAFT_v0_3_rev6.md being sha256 db2313ac..., the fifth change's tmp/reeval/s12/l5_preregistration_DRAFT_v0_3_rev5.md being sha256 ef5540d7..., the fourth change's tmp/reeval/s11/l5_preregistration_DRAFT_v0_3_rev4.md being sha256 13bc2909..., the third pass's tmp/reeval/l5/prereg_v0_3_rev/l5_preregistration_DRAFT_v0_3_rev3.md sha256 36049fdb... (the earlier passes' beside it), the second pass's l5_preregistration_DRAFT_v0_3_rev2.md being sha256 8c736876..., the first pass's l5_preregistration_DRAFT_v0_3_rev.md being sha256 85506261..., the rulings of 2026-12-14, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-24 and 2026-12-26 applied; before the revision
+  tmp/reeval/l5/prereg_v0_3_pass2/l5_preregistration_DRAFT_v0_3_pass3.md, sha256 cc117242...), made from v0.2
+  (tmp/reeval/l5/prereg_v0_2/l5_preregistration_DRAFT_v0_2.md, sha256 f722a049...): rules L5-2.1 to L5-2.7 (Part 2),
+  with L5-0.7 (2a), (2b) and (2c), L5-1.11, L5-4.2 (e), L5-4.3, L5-4.4, L5-4.7, L5-7.1, L5-7.2, L5-7.4, L5-7.7, L5-7.9 and L5-12.3 (k).
+- The Phase-1 pre-registration, v1.5: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+  837bb5de74b4d6a62e00809aaa329cbabd8370cb85501483f16d86ebbc05b645 (PR-1.2a to PR-1.2e, PR-1.3, PR-2.1 to PR-2.4, Part 9).
+- The plan of record, v0.11: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md, sha256
+  fe7ab9bf7854b46368e4635ddb657c77de39735d6775aaa242a29c05d73287ec (v0.10, 97bf112b..., differs only in its status line
+  and Part 14.10): Part 4.4, the duplication rule, and Part 4.3, the pins.
+- The rulings that shape the values. Those of 2026-12-13 (tmp/reeval/s9c/l5_rulings/ANSWERS.txt, archived byte for
+  byte as reports/2026-12-03_lmu-skill-reevaluation/validation/l5-prereg-rulings/ANSWERS.txt, sha256 1a44e814...):
+  L5D-Q9 (the multiplied reading of C3-16 in own-ticker AND market-wide medians), L5D-Q23 (p_h counts the sign of the
+  block's summed signal), L5D-Q4 (block G: block A's five configurations on the eight confirmation datasets and the
+  pooled design's configurations at h 2 to 63; no development dataset re-fitted at h > 1), L5D-Q17 (no T1.2 run on
+  C4's 176-date partitions), L5D-Q18 (the pooled design's two configurations), L5D-Q20 (C5 (ii) on sector5 2015-2022
+  at look-back 64, whose q at h 1 E2's share margin reads), L5D-Q12 (E2's share margin m_U3 = delta_3 q), L5D-Q3 (both
+  look-backs), L5D-Q2 (a configuration PR-4.6's re-selection may add: its values by the values lane's rules before
+  any T1.2 result is read, in v0.4 if the re-selection has run by then, otherwise entered by a new version of the
+  draft: L5-4.2 (e), fixes P13 and P13-b). L5D-Q10 was not asked: the values lane computes NF_h and q before the push
+  (L5-2.4 (b); lane L5Q's L5Q-8). Those of 2026-12-14 and 2026-12-19 on the 21 questions L5P-Q1 to L5P-Q4 and L5P-Q6 to L5P-Q22 (the
+  draft's header gives each dialog's time; every one candidate A but L5P-Q16, C):
+  L5P-Q1 (which draws p_h averages over), L5P-Q2 (the pooled design's look-back), L5P-Q3 (m_h's unit) and L5P-Q4 (the
+  reversal predictor's look-back) shape the values; L5P-Q12 (the blocks a re-selected configuration joins) shapes that
+  configuration's cells; the other sixteen move no value. The ruled effect is stated where each bears: L5P-Q1 A,
+  L5P-Q2 A, L5P-Q3 A and L5P-Q4 A (2026-12-14T01:42:21Z), L5P-Q12 A (2026-12-19T13:32:05Z).
+  Those of 2026-12-20 on the nine questions L5V-Q1 to L5V-Q9 (lane L5T's seven and lane L5TQ's L5V-Q8 and L5V-Q9) (tmp/reeval/s11/ANSWERS_L5V_dialog1.txt to
+  ANSWERS_L5V_dialog3.txt; every one candidate A): L5V-Q1 (M2's likelihood, line L2's floor_m2), L5V-Q7 (two fits that
+  disagree), L5V-Q9 (the table read below nu 2.5) and L5V-Q8 (the interval by both paths) shape V10 and, through
+  "GARCH as V10", V11; L5V-Q2 (HAR's target at h 1) and L5V-Q3 (HAR per ticker) shape V11; L5V-Q4 (the in-span
+  signal standardized per ticker) and L5V-Q5 (the pooled design's common signal) shape V3; L5V-Q6 (the predictor
+  matched through a checked table) shapes V12. L5V-Q10 (2026-12-20T20:45:42Z, candidate A: tmp/reeval/s11/ANSWERS_L5V_dialog4.txt)
+  places V10's and V11's GARCH(1,1) fits in JuniperCascor1 (G3) and makes G6's probe record its estimate with no
+  threshold; it moves no value. L5V-Q11 (2026-12-20T22:51:37Z, candidate A: tmp/reeval/s11/ANSWERS_L5V_dialog5.txt)
+  fixes how V11's GARCH(1,1) forecasts RV_h on the eval rows; it shapes V11. NPR3-1's settlement (session 11's
+  orchestrator, from the documents: PR-1.3's U3 row, ruling L5V-Q11's premises and lane L5VP's code;
+  tmp/reeval/s11/npr3_1_values_spec.json), not a ruling, defines V11's train-mean variance forecast, q's denominator.
+  Those of 2026-12-21 (tmp/reeval/s12/ANSWERS_L5V_dialog6.txt and ANSWERS_L5V_dialog7.txt; recording times):
+  L5V-Q12 (A, 2026-12-21T14:18:32Z: T3.4's arms (iii) and (iv) draw their direction over columns standardized on the
+  fold's training rows, (i) and (ii) in raw coordinates) and L5V-Q13 (B, 2026-12-21T21:17:15Z: the pooled design's
+  idiosyncratic arm) shape V3, and through it V4, V6 and V13.
+  Those of 2026-12-24 (tmp/reeval/s14/ANSWERS_L5V_dialog8.txt and ANSWERS_L5V_dialog9.txt; recording times): L5V-Q15 (A, 2026-12-24T00:54:06Z, post hoc,
+  after the values run of session 14: both paths' q read NF_h's printed value) shapes V11. Lane L5Q15C's settlement
+  L5Q15C-1, not a ruling, fixes which NF_h V11's q reads and that a q reading an NF_h V10 withholds is withheld. L5V-Q16 (A,
+  2026-12-24T10:25:30Z, post hoc, after the values run of session 14: q's duplicate judged by its parts, q's own
+  difference recorded and not blocking) shapes V11's duplicate and G2's exception, not V11's formula.
+  That of 2026-12-26 (tmp/reeval/s14/ANSWERS_L5V_dialog10.txt; a recording time): L5V-Q17 (A, 2026-12-26T14:12:44Z, post
+  hoc, after the values run of session 14: the printed q and m_U3 are those of the path that fits GARCH(1,1) by floor_m2
+  itself, the other path's recorded beside them) fixes which of V11's two values is printed, not V11's formula or how
+  its duplicate is judged.
+- The ratified parameters (PR-1.3; COMMON_RULES_S3.md's rows of 2026-12-04): c = 5 bp per round trip (0.0005 in return
+  units), no borrow fee; U2's annualized Sharpe ratio S = 0.40 rising to 0.45, Delta(S_a^2) = 0.0425 a year;
+  delta_3 = 0.02; alpha 0.05 one-sided; the grid h = 1, 2, 3, 5, 10, 21, 42, 63 sessions; 252 sessions a year
+  (PR-2.1's h/252).
+
+OUTPUT
+reports/2026-12-03_lmu-skill-reevaluation/l5/values.json (planned name: L5-0.3 (a), L5-2.1), written by a script
+util/ad-hoc/<creation date>_lmu_reeval_l5_values.py (L5-0.3 (d)'s naming), recording every input's sha256, the Phase-1
+file's version and sha256 (v1.5, 837bb5de...), this draft's version and sha256, activate()'s return value, both
+environments and their package versions, every seed, and the sha256 of every output file (L5-1.1, L5-11.1; PR-8.1's
+practice). Proposed top-level keys (the values lane may rename them, saying so): meta, sesoi_u2, m_h, p_h, sesoi_u1,
+sesoi_u1_half, sesoi_u5, idiosyncratic_share, pes, c3_16, nf_h, q, m_u3, levels, lists_l5_2_7, count_l5_12_3k,
+duplicates. v0.4 prints the values in Part 2's tables with values.json's sha256 (L5-2.1, L5-0.7 (3)).
+
+GENERAL RULES FOR THE VALUES LANE (from the draft, the Phase-1 file and the arc's rules)
+G1 It computes no floor F, no T1.2 margin m_u or e_u, no explanatory share, no PES-against-SESOI comparison and no
+   verdict, and reads no result of a model under test (L5-2.1, as fix P10 words it). m_U3 = delta_3 q below is
+   arithmetic on q, not a T1.2 margin (L5-2.1; L5-2.4 (b)). Comparing a value with 0 or with a base level (V13) is not
+   a comparison with a SESOI.
+G2 Duplication (the plan's Part 4.4; L5-1.11): every value is computed twice by independent paths (two implementations,
+   or the harness and the model API; two processes on one seed prove determinism, not correctness) and compared exactly
+   or within the tolerance stated for it below, the tolerance fixed before either path runs (one exception: V11's q and m_U3 are judged by their parts, their own difference recorded and not blocking, the parts' checks at tolerances fixed before either path ran, three of them applied to their subjects after the values run of session 14; ruled: L5V-Q16 A, post hoc). A disagreement blocks the
+   value until explained (L5-1.11); for a maximum-likelihood fit (V10, V11's GARCH) the explanation is L5-1.11's: where
+   each path's log-likelihood at the other's estimate reproduces the other's maximum within the fit's stated
+   tolerance, both take the higher maximum, both recorded; maxima that agree within that tolerance at different estimates mark the value weakly
+   identified, both estimates beside it; otherwise it stays blocked (ruled: L5V-Q7 A).
+   For V11's q, NF_h is an input both paths read at its printed value, its duplication judged in V10 alone, each
+   path's own NF_h recorded beside q (ruled: L5V-Q15 A, post hoc).
+   Every other value whose comparison passes is written as path A's result (the study harness's and the app's own
+   code, line L1's recorded values, floor_m2, numpy float64), path B's recorded in duplicates (OUTPUT): V10's nu where
+   its fits agree and its interval are floor_m2's, as its point is (V10); V2's and V8's Duplicate lines name path A's
+   implementation first; for the rest this is proposed. The two agree within the tolerance fixed for it before either path ran, so the
+   choice moves no value beyond it (settled where the documents name it: lane L5R8FC's settlement of NPR8F-1,
+   tmp/reeval/l5/rev8f_check/findings.txt, no value).
+G3 Environments (L5-1.1): JuniperCascor1 (/opt/miniforge3/envs/JuniperCascor1/bin/python -B, PYTHONDONTWRITEBYTECODE=1,
+   activate() of util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py before the model or the harness, load_harness(),
+   archive_paths(), one BLAS thread) for everything that reads the archive, the harness's folds or the model's memory;
+   JuniperRecurrence (/opt/miniforge3/envs/JuniperRecurrence/bin/python -B -s, read-only: statsmodels, scipy) for
+   the HAR and train-mean fits, importing neither the model nor the harness (L5-1.1 (c)). The GARCH(1,1) fits of V10
+   and V11 (M2's form, both paths) run in JuniperCascor1 (ruled: L5V-Q10 A), in a process that imports neither the
+   model nor the harness, by line L2's floor_m2 (util/ad-hoc/2026-12-04_lmu_reeval_l2_stats.py, numpy and scipy only;
+   ruled: L5V-Q1 A) and its independent maximization: line L2 ran floor_m2 there to size M2 (reports/2026-12-03_lmu-
+   skill-reevaluation/l2/sims/vol_runA.json and vol_runB.json), and its variance filter compiles there with numba
+   0.67.0; their rate at this load is unmeasured, so G6's timing probe comes first. That probe has run (G6). The fold and row indices pass from
+   the archive-reading process to the HAR and GARCH(1,1) processes as a file under tmp/reeval/l5/ with its sha256 recorded by every process that writes or reads it (proposed). At most four
+   processes; one large file in memory per process at a time (L5-1.2).
+G4 Data: the archive's rehomed extraction, tmp/reeval/archive/ through archive_paths() (L5-1.3 (a)); no rebuild through
+   juniper-data (L5-1.3 (e)); no third-party row committed (L5-1.3 (c)): values.json holds statistics, counts and
+   hashes only. Datasets: D, the twelve development datasets (aapl; megacap5 AAPL MSFT GOOGL AMZN NVDA; sector5 JPM XOM
+   JNJ PG CAT; each over 2015-2022 and 2017-2024 at look-backs 32 and 64); C, the eight confirmation datasets (C1 KO HD
+   UNH NEE ORCL and C2 WMT CSCO MRK HON PEP over 2015-2022; C3 megacap5 and sector5 over 2019-2026; each at look-backs
+   32 and 64); the pooled design (megacap5, sector5, C1 and C2 over 2015-2022, 20 tickers: L5-7.9 (a)), its look-backs
+   (ruled: L5P-Q2 A): P_L, its number of pooled datasets, is 2 (look-backs 32 and 64, each its own dataset with its
+   own values); every count below that carries P_L takes P_L = 2.
+   C4's held-out partitions are in no value (L5D-Q17).
+G5 Folds, targets and blocks: the study's walk_forward_folds (five expanding folds over six equal blocks of the
+   pool's rows in date order, the pool's tickers cut together, so that at look-back 64 a multi-ticker pool's cut
+   falls inside a date: L5-1.4), embargoed by max(look-back, h) per ticker, on training rows only (PR-1.2e); y_h(t) = y_1(t) + ... + y_1(t+h-1), rows whose target runs past
+   their partition dropped (PR-1.2b); in-fold non-overlapping h-blocks, floor(n_k / h) per fold from its first eval row
+   (L5-1.4; D4.8 item 11); U1's metric demeans each h-block by the mean of the same ticker's later h-blocks in its fold
+   and leaves each fold's last block out of the score (PR-1.3's U1 metric).
+G6 Order: V0 is taken (0: V0 below), so nothing waits on it; before the values lane runs, a timing probe of
+   floor_m2 and its independent maximization in JuniperCascor1, both paths from M2's three fixed starts (seconds only,
+   on synthetic GARCH(1,1)-t returns of a study ticker's length, proposed; no value computed; its estimate recorded,
+   no threshold; L5-0.7 (2a); ruled: L5V-Q1 A, L5V-Q10 A; done: tmp/reeval/s12/timing_probe_of_record.json, its estimate
+   in tmp/reeval/s12/TIMING_PROBE_ESTIMATE.txt), and the predictor table V12 reads, drafted by one lane and
+   checked by an independent one (L5-0.7 (2b), L5-2.7; ruled: L5V-Q6 A; done: lanes L5V12D and L5V12C,
+   tmp/reeval/l5/v12_table_check/TABLE_checked.json, sha256 d454e6cd...); and the feature builders of E5's
+   standard predictors, T3.4's seven arms' among them, in the signal generator T1.2 calls (V3; lane L5NT's settlement of
+   L5VC-N2: without them V3, V4, V6 and V13 have no value for those cells), built as V3 and the draft's L5-7.4 and
+   L5-7.7 state (ruled: L5V-Q12 A, L5V-Q13 B; done: lane L5VC6, tmp/reeval/l5/values_code_rev6/REPIN_DONE_REV6.txt item 5); the values lane's CPU, the probe's included,
+   is outside L5-10.5's 763-hour cap, which binds L5's runs after the push; V1 to V8 and V10 to V12 in any order; V9 after V7 and
+   V8; V13 last. The values lane's run of session 14 (tmp/reeval/l5/values_run/) exited 3 and is not of record: lane
+   L5VD's diagnosis (tmp/reeval/l5/values_run_diag/FINDINGS.md) changed no rule, the code fixes are listed by lane in
+   tmp/reeval/l5/values_code_rev6b/CHANGES_REV6B.txt, and the run of record is yet to run (L5-0.7 (2)).
+G7 Classes used below: [ARITH] arithmetic on recorded inputs; [DATA] reads the study's data (the archive), no model;
+   [MEMORY] needs the pinned model's memory block through the harness's block cache (no readout is fitted, no target
+   enters the memory); [FIT] needs a model fit to data, of baselines, never of a model under test.
+
+V0  THE CLASS-READING COUNT (L5-12.3 (k))  [ARITH on the catalog]  1 count: TAKEN, 0
+  Rule: L5-12.3 (k); PR-2.2's classes. Input: l1/catalogue.json (sha256 26932cab3a6ff9bd...), each screened effect's
+  universe fields (universe, universe_type, classes). What: the number of catalog effects whose class depends on
+  reading "a chosen subset of non-US developed-market large-capitalization stocks" as class 1 or class 2; counts
+  only, before any PES value.
+  Taken by lane L5U (session 10) before any PES value: V0 = 0, no edge case, upper count 0, equal in two independent
+  passes (tmp/reeval/l5/unverified/V0.json, sha256 7811f0a30045f4d9e0f25984486942d6712928539c440fea6624fd6f1cd8dbf9;
+  its rule tmp/reeval/l5/unverified/V0_RULE.txt, written before the count), and 0 again by lane L5PQ's third pass by
+  another path (tmp/reeval/l5/points_check/v0_p15_third_pass.out). So the reading moves nothing and goes to no ruling
+  (open point P19, moot: fix P19, L5-12.3 (k); L5P-Q5 not asked), and V7 and V8 do not wait. The values lane does not
+  recount it: it records V0.json's sha256 and the count in values.json (key count_l5_12_3k). A later catalog change
+  that brought such an effect into scope would reopen it (L5-12.3 (k)).
+
+V1  SESOI_U2,h  [ARITH]  8 values (one per h)
+  Rules: PR-2.1 (second bullet; PR-1.3's values of 2026-12-04T07:21:04Z); L5-2.2 (b).
+  Formula: SESOI_U2,h = DeltaS2_h / (1 + S_h^2 + DeltaS2_h), S_h = 0.40 sqrt(h/252), DeltaS2_h = 0.0425 h/252.
+  Duplicate: float64 and exact rational (or extended-precision) arithmetic, agreeing within 1e-12 relative.
+
+V1b SESOI_U3 AND SESOI_U4  [no computation: fixed numbers]
+  SESOI_U3 = delta_3 = 0.02 on the ratio of mean QLIKE losses after NF_h is removed from both (PR-2.1, third bullet;
+  PR-1.3's U3 row; L5-2.2 (c)); in Part 3's units m_U3 = delta_3 q, computed in V11. SESOI_U4 is each known-outcome
+  check's tolerance (PR-2.1; L5-2.2 (d)), fixed in the draft's Parts 3, 5 and 6 by L5D-Q12 and L5D-Q16: T1.1's factor
+  1.25 (L5-3.4), T1.4's 1e-6 relative for deterministic fits and 5% for Adam-trained ones (L5-5.7), K1's reproduction
+  within a factor 1.25 of 0.0487 (L5-6.2), e_E2 = 0.0049 NRMSE (L5-6.3: the margin the two one-sided tests and the seed count use, not 0.00487: fix P23-a), rung (3)'s 1e-6 and 1e-4 and the identity
+  check's 1e-6 (L5-6.4), T2.2's 1 percentage point (L5-6.6). The values lane records them in values.json's meta as
+  given, computing nothing.
+
+V2  m_h  [DATA; JuniperCascor1]  per (dataset, h) where a SESOI_U1,h is used
+  Rules: PR-2.1 (first bullet: "m_h is the mean absolute deviation of y_h from the mean U1's metric demeans by (for each
+  scored h-block, the mean of the same ticker's later h-blocks in its fold), over the scored blocks' eval rows, pooled
+  over the dataset's tickers (for E5, which has no dataset, the pooled design's)"); L5-2.2 (a).
+  Which: at h 1, the 20 study datasets and the pooled design; at h 2 to 63, the eight confirmation datasets and the
+  pooled design (L5D-Q4: block G; E4's presence is given at h > 1 on C only; PR-5.4's effects use the pooled design's
+  m_h at every h). Count: 20 + P_L at h 1, 7 x (8 + P_L) at h 2 to 63 (ruled: L5P-Q2 A): 92 (P_L 2), the pooled
+  design's m_h at each of its two look-backs.
+  Inputs: the archived NPZs' y_1 and dates per ticker; the folds and blocks of G5 at the dataset's look-back.
+  Formula (ruled: L5P-Q3 A): one value per scored block, the block's return y_h at its first row demeaned as U1's
+  metric demeans it, averaged over the scored blocks pooled over the dataset's tickers (L5-2.2 (a)); at h 1 every
+  scored eval row is a block.
+  Duplicate: the harness's fold builder (load_harness()) with one block builder against an independent numpy
+  re-implementation of the folds and blocks from the dates; the block lists equal exactly, m_h within 1e-12 relative.
+
+V3  p_h  [MEMORY or DATA; JuniperCascor1]  per T1.2 (cell, structure) at h, at every cell T1.2 injects a value level
+  Rules: PR-2.1 (first bullet: "p_h the probability that the sign of the oracle forecast of the structure the verdict
+  is judged on ... changes between consecutive h-blocks, fixed with that structure before any result"); L5-2.2 (a) as
+  ruled (L5D-Q23, candidate A); L5-4.3 (a value level SESOI_U1,h of each structure, per cell); L5-4.4; L5-1.10 (b).
+  Formula as L5-2.2 (a) states it: the oracle forecast of a scored block's target y_h is the injected signal summed over
+  the block's h rows (at h 1, the signal at the block's row); p_h is the fraction of consecutive scored in-fold block
+  pairs whose summed signals differ in sign, pooled over tickers and folds and averaged over 200 draws of the structure
+  at that configuration and dataset reserved for p_h (L5-4.4; ruled: L5P-Q1 A).
+  Inputs: the injected signal exactly as T1.2 will draw it, so the signal generator of L5-4.4 is written before the
+  values lane runs and is the code T1.2 calls (proposed; PR-2.1's "fixed with that structure"), on the primary entropy
+  E = 20261212 and the key k of L5-1.10 (b). Which draws (ruled: L5P-Q1 A): 200 draws of the
+  structure per (configuration, dataset, structure) reserved for p_h, keyed by L5-1.10 (b) with a level index one past
+  the largest any T1.2 level uses, every injected level keeping its own draws (L5-2.2 (a)). That index is 21 for every cell: L5-1.10 (b)
+  numbers a cell's levels 0 to 11 over the base grid, 12 and 13 over the extension levels and 14 to 20 over its
+  value levels, so the key is fixed before any value level is known (lane L5F2C's fix L5F2C-2, proposed for the
+  review round).
+  In-span and non-linear structures need the configuration's memory columns as T1.2 builds them
+  (the harness's cached memory blocks, theta resolved per fold, the columns LD has not found defective on the dataset:
+  L5-4.2, L5-4.4 (b), (c), L5-4.12) [MEMORY]; the i.i.d. structure and the O3 arm (standardized r_t: L5-4.4 (d)) need
+  no memory [DATA]. The in-span signal is standardized per ticker over its pool's rows, train and eval (ruled: L5V-Q4
+  A), the common arm's after the averaging, so that its 20 copies are identical where the tickers' pool rows hold the
+  same dates, each ticker whose dates differ recorded (ruled: L5V-Q5 A's consequence); the pooled design's common arm is a random direction of the cross-sectional mean of the 20 tickers' memory
+  columns, standardized, the same series for every ticker (ruled: L5V-Q5 A; L5-7.9 (c)). E5's predictors' common arm is
+  a random direction of the cross-sectional mean of the 20 tickers' own feature vectors of each predictor, built and
+  standardized alike (L5-7.7; v1.5's PR-3.2: each standard predictor's own structure); T3.3's cross-sectional reversal
+  has no power against a common series, so its common-arm floor lies above T1.2's top level by construction.
+  Its own feature vector is the window-end return r_t, the one-session return T3.3's two statistics both read (L5-7.3),
+  not r_t demeaned or ranked per date: its per-date rank IC is the same under all three, but their cross-sectional mean
+  is zero on every date and would leave the common arm no series (L5-7.7; lane L5NT's settlement of L5VC-N1).
+  The pooled design's idiosyncratic arm (ruled: L5V-Q13 B): for a configuration or predictor fitted with one
+  coefficient set across the pool, one direction shared by the 20 tickers over each ticker's own columns less the
+  date's cross-sectional mean of the 20 tickers' columns (over the tickers whose rows hold the date), then
+  standardized per ticker; one per ticker for one fitted per ticker (L5-7.7, L5-7.9 (c)). T3.3's cross-sectional
+  reversal, read with one sign on each date across the pool, takes the shared arm, as the draft's ruled L5-7.7
+  names it ("or read with one sign on each date"). Against one direction per
+  ticker it moves p_h on the idiosyncratic arm of the 13 configurations and predictors fitted with one coefficient set
+  or read with one sign per date (the LMU's 2 and E5's 11) on both pooled datasets at every h: 13 x P_L x 8 = 208 units
+  of V3, and with them V4, V6 and V13. T3.1's (i) and T3.3's lag-1 autocorrelation keep one per ticker with their
+  fixed signs (below), so their idiosyncratic signal is each ticker's own column, not cross-sectional (the ruled
+  question's text, tmp/reeval/s12/QUESTIONS_L5V_Q13_asked.txt).
+  Cells, by block of L5-4.7 (each one p_h per draw set):
+    h 1  A: 5 configurations x 20 datasets, in-span, as-run columns = 100
+         B: 5 x 12 (D) x {i.i.d., non-linear} = 120
+         C: rows (a), (c), (d) x 12 datasets whose ruled columns differ, in-span, ruled columns = 36
+         D: rows (a), (c), (d) at d 32 on N3's reference memory x 20 datasets (as-run) + x 12 (ruled) = 96
+         E: the O3 arm, 4 configurations x 12 (D) x 2 alignments = 96 cells, one signal per dataset: 12 distinct p_h
+         F: the representation arm, rows (a), (c), (d) x 12 (D) x 2 input levels = 72 cells, one signal per (row,
+            dataset): 36 distinct p_h
+         P: the pooled design's 2 configurations (L5D-Q18) x {idiosyncratic, common} arms x P_L = 4 P_L; E5's 13
+            standard predictors (L5-7.7, L5-8.4: T3.1's four, T3.3's two statistics, T3.4's seven arms), each on its
+            own in-span structure, on the pooled design in both arms (fixes P06-b, P06-c) = 26 P_L; T3.1's four
+            predictors on the eight confirmation datasets (L5-7.1; block P) = 32
+    h 2 to 63, at each of 7 horizons:
+         G: 5 configurations x 8 (C) + 2 pooled configurations x 2 arms (fix P06-a) x P_L = 40 + 4 P_L
+         P: E5's 13 predictors on the pooled design in both arms = 26 P_L; T3.1's four on the eight confirmation
+            datasets = 32 (fix P06-b: block P at every h)
+  Count of (cell, structure) units: 552 + 30 P_L at h 1 and 7 x (72 + 30 P_L) = 504 + 210 P_L at h 2 to 63; distinct
+  p_h estimates: 432 + 30 P_L at h 1 (E and F share signals) and the same 504 + 210 P_L at h > 1.
+  P_L = 2 (ruled: L5P-Q2 A): units 612 at h 1 and 924 at h > 1.
+  T3.3's two statistics, like T3.1's (i), fit no coefficient, so their direction draws no sign: in every arm and draw
+  their in-span signal is minus their column (the reversal's sign, L5-7.3), as the arm builds it, standardized, the
+  same sign for every ticker (L5-7.7; lane L5TS's settlement of L5Q13C-3); p_h counts sign changes within one
+  ticker's in-fold blocks, so the sign moves no p_h, V4, V6 or V13 value (tmp/reeval/l5/t33_sign/probe_sign_and_fold.out).
+  The reversal predictor's cells (T3.1's (iii): 2 P_L + 8 at each h) take its trailing return's window
+  (ruled: L5P-Q4 A): 5 sessions, its in-span structure a random direction of that feature (L5-7.1 (iii)).
+  T3.4's arms (iii) and (iv) draw their direction over their feature columns each standardized on the fold's training
+  rows, arms (i) and (ii) in raw coordinates (ruled: L5V-Q12 A).
+  For arms (iii) and (iv) the direction is one per draw and fold k's signal is it applied to the columns standardized on fold k's training
+  rows, over the pool's rows, then standardized per ticker (ruled: L5V-Q4 A), as fold k's memory, at the theta
+  resolved per fold, gives the LMU's: one series per draw and fold, p_h counted on in-fold block pairs (lane L5TS's
+  settlement of L5Q13C-12; the ruled text unchanged).
+  A configuration PR-4.6's re-selection adds (L5-4.2 (e)) adds cells (ruled: L5P-Q12 A): a carried row's in every
+  block A to G (at h 1 as blocks A to F count a carried row, and at h 2 to 63 on the eight confirmation datasets).
+  They are not counted above; their values enter
+  by L5-4.2 (e)'s rule (fixes P13, P13-b).
+  T3.4's arms' own feature vectors (block P's E5 cells) are L5-7.4's columns as fixed there: arms (i) and (ii) the
+  `returns_min` configuration's inputs and memory block, arms (iii) and (iv) the engineered columns L5-7.4 lists, built
+  in the signal generator T1.2 calls (lane L5ES's settlement of lane L5Q12C's L5Q12C-2).
+  Duplicate: two implementations of the block sums and the sign-change count on the same saved draws, equal exactly
+  (a ratio of counts); the block lists from V2's two builders.
+
+V4  SESOI_U1,h per (cell, structure, h)  [ARITH on V2, V3]  one per V3 unit
+  Rules: PR-2.1 (first bullet); L5-2.2 (a); L5-4.3. Formula: SESOI_U1,h = (c p_h / m_h)^2, c = 0.0005, p_h from V3 for
+  the cell's structure, m_h from V2 for the cell's dataset and h. Duplicate: two implementations, within 1e-12 relative.
+  Depends on: V3's draws, the reversal predictor's window and an added configuration's cells, each as V3 states it
+  (L5P-Q1 A, L5P-Q4 A, L5P-Q12 A); the in-span signal's construction as V3 states it (L5V-Q4 A, L5V-Q5 A, L5V-Q12 A,
+  L5V-Q13 B); m_h's unit at h 2 to 63, as V2 states it (L5P-Q3 A); P_L = 2 (L5P-Q2 A).
+
+V5  SESOI_U1,h at p_h = 1/2  [ARITH on V2]
+  Rules: PR-2.1 ("1/2 where no structure applies (E4's comparison, PR-5.4's literature effects: rho = c / (2 m_h))");
+  L5-2.2 (a); PR-2.4 (E4's presence per use case u in {U1, U2, U5}).
+  Which: E4's comparison per (dataset, h) where E4's presence is given: the 20 datasets at h 1, the 8 confirmation
+  datasets at h 2 to 63 (L5D-Q4): 20 + 56 = 76 values; PR-5.4's literature effects at the pooled design's m_h: 8 P_L
+  (P_L = 2, ruled: L5P-Q2 A: 16).
+  Formula: (c / (2 m_h))^2; m_h's unit at h 2 to 63 as V2 states it (L5P-Q3 A). Duplicate: as V4.
+
+V6  SESOI_U5,h  [ARITH on V1, V4, V5]
+  Rules: PR-2.1 ("SESOI_U5,h = min(SESOI_U1,h, SESOI_U2,h)"); PR-1.3's U5 row (on return targets; delta_3 on
+  volatility); L5-2.2 (d). Which: one per V4 unit (the cell's U1 value against V1 at h) and one per E4 value of V5.
+  Formula: min(SESOI_U1,h, SESOI_U2,h); on volatility targets SESOI_U5 = delta_3 = 0.02 (no computation).
+  Depends on: as V4 and V5 (L5P-Q1 A, L5P-Q2 A, L5P-Q3 A, L5P-Q4 A, L5P-Q12 A; and V3's in-span construction: L5V-Q4 A,
+  L5V-Q5 A, L5V-Q12 A, L5V-Q13 B). Duplicate: as V4.
+
+V7  THE IDIOSYNCRATIC SHARE  [DATA; JuniperCascor1]  1 value, applied at every h
+  Rules: PR-2.3 ("multiplied by the target's idiosyncratic share of variance (about 0.56 at the pooled design's mean
+  pairwise correlation 0.44) before it meets a raw-return SESOI"); L5-2.6 as fix P04 fixes it. Estimator (fix P04):
+  one minus the mean of the 190 pairwise Pearson correlations of the pooled design's 20 tickers' daily returns y_1
+  over every date its rows hold, train and eval; one value, applied at every h. Its dates (ruled: L5P-Q2 A): the
+  union of the two pooled datasets' dates (look-backs 32 and 64). Inputs: the pooled design's 20 tickers' returns (archive). Duplicate:
+  two implementations of the estimator; line L1's recorded figure (l1/catalogue.json, top-level idiosyncratic_share)
+  reported beside.
+
+V8  PES_h,k  [ARITH on the catalog]  24 cells (8 horizons x own-ticker, cross-sectional, market-wide)
+  Rules: PR-2.2 (eligible effects, one per source per (h, k), the classes, "the median of the mapped effects in the
+  nearest class holding at least three effects from at least two independent author groups (no shared author), pooling
+  classes outward until that holds and marking PES with the farthest class used", effects at or below zero as
+  reported, never the maximum, UNDETERMINED if no class holds enough); PR-2.3 (the mappings, a correlation's sign
+  kept); PR-5.3 (independence); L5-2.3; Part 9 of v1.5 as widened (C3-16 also for a market-wide median); L5D-Q9.
+  Inputs: l1/determinability.json (sha256 a3bf3f5d1f58cfeb...), key pes_by_h_kind (way (iv): its
+  rulings_s8_counts_four_ways.label says pes_by_h_kind is way (iv), "the catalog every output carries"), each cell
+  "h|kind" with class, effects, groups, sources, counted_effects {source: {class, effect}} and
+  counted_values_listed_never_a_median {source: {class, effect, kind, r2}}; rulings_s8_counts_four_ways.rows.iv and
+  determinable_cells.iv as the count check; l1/catalogue.json (sha256 26932cab...) for each counted effect by id
+  (metric, mapping {r2, rho, kind, mapped, assumption, r2_raw_return_equivalent}, kinds, classes, headline).
+  Counts the values must reproduce first (L5-2.3's table, way (iv)): every cell at class 2; own-ticker h 1 to 63
+  (7,7) (8,8) (8,8) (6,6) (7,7) (9,9) (8,8) (4,4); cross-sectional (4,4) (5,5) (6,6) (4,4) (6,6) (4,4) (3,3) (3,3);
+  market-wide (5,5) (5,5) (4,4) (4,4) (5,5) (20,18) (21,19) (12,11), each (effects, groups).
+  Formula: the median of the cell's counted mapped R2 values, each effect's value as PR-2.3 maps it, except that an
+  effect of V9's set entering an own-ticker or market-wide cell enters with its multiplied value (L5D-Q9: "an
+  own-ticker or market-wide median that holds an effect whose mapped R2 is that of the cross-sectionally demeaned
+  target takes the multiplied value"). An even count's median: the mean of its two middle mapped values (L5-2.3, fix P09).
+  Recorded beside each PES (L5-2.3):
+  its class, its kind mix (fitted or population: PR-2.3, from the counted values' kind), the effects it is the median
+  of (catalog ids), and the coverage limit and limits L1 to L9 (L5-9.7, L5-12.4: text, not values). PR-5.4's rows are
+  not computed (L5-2.3: after T1.2).
+  Duplicate: path 1 from determinability.json's counted values; path 2 recomputing each counted effect's mapped R2
+  from catalogue.json's mapping and re-pooling the classes independently (the counts must equal way (iv)'s); medians
+  equal exactly.
+
+V9  C3-16, THE SECOND READING  [ARITH on V7, V8's inputs]  one per own-ticker or market-wide cell holding such an
+    effect: at most 16, the values lane lists them
+  Rules: Part 9 of v1.5 (carried by v1.2, widened by v1.5: "C3-16's question also concerns a market-wide median holding
+  such an effect, Feng et al.'s three mean cross-sectional rank ICs being market-wide"); PR-2.3; L5-2.3; L5-2.6 as
+  ruled (L5D-Q9, candidate A).
+  The set: counted effects in own-ticker or market-wide cells whose mapped R2 is that of the cross-sectionally demeaned
+  target, PR-2.3's form for "a mean of per-date cross-sectional ICs" (in the catalog's vocabulary, metric
+  mean_cs_rank_ic or mean_cs_pearson_ic; the catalog records mapping.r2_raw_return_equivalent on each of its 26 and 7
+  such effects, and on two hit-rate effects, which are not this form: the values lane reads the form from metric and
+  mapping, never from the field's presence). Named by the L1 note and v1.5: Wong et al.'s and Wolff and Echterling's
+  (own-ticker), Feng et al.'s feng-ta-rankic-5d, -10d and -20d (own-ticker and market-wide). No mean cross-sectional R2
+  (metric mean_cs_r2: effects stockgpt-fm-d and stockgpt-fm-20d) is counted in any PES cell of way (iv), so whether
+  such an R2 is the cross-sectionally demeaned target's needs no reading (L5-2.6, fix P15: open point P15 moot).
+  What: for each such cell, the median as mapped (every effect as PR-2.3 maps it), reported beside V8's PES; for each
+  such effect, its as-mapped and multiplied values. Both readings enter T1.2's levels where positive (L5-2.5 (a),
+  L5-2.6). Duplicate: multiplied value = mapped value x V7, by two implementations; line L1's own
+  r2_raw_return_equivalent reported beside, any difference explained by the share figure it used.
+
+V10 NF_h  [FIT: GARCH(1,1) with unit-variance Student-t innovations by maximum likelihood in line L2's form; JuniperCascor1
+    (ruled: L5V-Q10 A), floor_m2 and scipy]
+    per (dataset, ticker, h) whose U3 losses it corrects, each with an interval
+  Rules: PR-2.1 (third bullet: SESOI_U3 on the noise-corrected ratio; NF_h "the loss the proxy's noise adds alike to
+  every forecast's mean QLIKE"; "L5's pre-registration states how NF_h is measured and records its values before any
+  U3 result is read"); Part 9 of v1.5 (added by v1.1: "with its estimator and its values per ticker"); L5-2.4 (a); the
+  L2 note's D4-R3 and DR-9 (M2 chosen over M1).
+  Formula as L5-2.4 (a) states it: fit M2 in line L2's form (floor_m2: the returns demeaned by their sample mean, the
+  variance recursion started at their sample variance, alpha + beta below 0.9999, nu between 2.1 and 200, alpha at
+  most 0.5, omega at most twice the sample variance, from its three fixed starts; ruled: L5V-Q1 A) per ticker on the
+  daily returns of the rows whose losses it corrects, zero
+  returns dropped and counted; F_1 = psi(nu/2) - psi(1/2) - ln(nu - 2); F_h for h > 1 from the equal-weight table over
+  nu, reports/2026-12-03_lmu-skill-reevaluation/l2/sims/vol_truth.json (sha256 4299635f...); each value with a
+  stationary-bootstrap interval over dates. As fix P08-a fixes it (L5-2.4 (a)): one fit per (dataset, ticker), on the
+  daily returns y_1 of the ticker's eval rows at h 1 (every fold's eval block); F_h for every h from that one fit, read
+  at the fitted nu by linear interpolation in 1/nu between the table's grid points (the Gaussian at 1/nu = 0), a fitted nu below the table's smallest (2.5) read at 2.5 for h > 1 and
+  counted per (dataset, ticker), refits included, F_1 in closed form at the fitted nu (ruled: L5V-Q9 A); the
+  interval PR-3.1's bootstrap over those eval dates (b = max(2, 15, b_PW), b_PW on the daily returns it resamples; M2
+  refitted on each of B = 2,000 resamples; the wider of the 95% percentile intervals at b and at 2b): about 336,000
+  fits over the 84 pairs (twice that: G2's duplication reaches the interval, ruling L5V-Q8 (lane L5PQ's L5PQ-19 asked it); and 4,000 per path for each pooled
+  ticker fitted on its own rows, below), a cost
+  of the values lane, which L5-10.5's cap, binding L5's runs after the push, does not reach.
+  Which: every dataset U3 is read on (T3.2: D, C1 to C3 and the pooled design: L5-7.2). Count: 84 (dataset, ticker)
+  pairs on the twenty study datasets (D 44, C 40) x 8 horizons = 672 values with intervals, from 84 fits; the pooled
+  design's tickers take their source datasets' fits at the same look-back where their eval rows are their sources'
+  (fix P08-a), each other one fitted on its own eval rows (L5-2.4 (a), lane L5T's L5T-F4): none at look-back 32, where
+  every pooled ticker's eval rows are its source's, and one per pooled ticker whose eval rows differ at look-back 64,
+  where the app cuts the pool's folds over all its tickers in date order (L5-1.4).
+  Duplicate: line L2's `floor_m2` (L5-2.4 (a), ruling L5V-Q1) against an independent maximization of the same Student-t GARCH(1,1) likelihood (scipy), nu
+  within a tolerance the lane states first (proposed 1e-3 relative); F_1 by scipy's and mpmath's digamma, within
+  1e-12; the table read by two implementations, equal. Every bootstrap refit is made by both paths, each from floor_m2's three fixed starts (L5-2.4 (a)); an interval
+  endpoint that disagrees withholds that interval only, NF_h's point decided by its own comparison (ruled: L5V-Q8 A);
+  two fits that disagree are explained or blocked by G2's rule (ruled: L5V-Q7 A).
+  Where the two fits agree, NF_h's point is the one at floor_m2's estimate, the value the Formula defines and the
+  independent maximization checks; G2's higher maximum replaces it only where a disagreement is explained (settled:
+  lane L5R7C's settlement of lane L5F7's new point NPR7-1, tmp/reeval/l5/rev7_check/findings.txt, no value).
+
+V11 q AND m_U3  [FIT: HAR by least squares, GARCH(1,1) as in V10, the per-ticker train-mean variance forecast;
+    HAR and the train mean in JuniperRecurrence, GARCH(1,1) in JuniperCascor1 (ruled: L5V-Q10 A)]  per (dataset, h)
+  Rules: PR-2.1 (third bullet: q "the stronger baseline's (HAR's or GARCH(1,1)'s) mean QLIKE less NF_h over the
+  train-mean forecast's mean QLIKE less NF_h ... on the same rows, computed with theta from the baselines and NF_h alone.
+  So m_U3 = delta_3 q"); PR-1.3's U3 row (QLIKE in Patton's normalized form; every forecast floored at 1% of its fold's
+  per-ticker train-mean proxy; rows with RV_h = 0 dropped and counted; an absolute-return forecast g entering as
+  k g^2); PR-1.2c (RV_h; |y_1| at h 1); L5-2.4 (b); L5-1.5 (c); L5-7.2 (HAR's 1-, 5- and 22-session averages).
+  Formula: q = (L_strong - NF_h) / (L_trainmean - NF_h) per dataset and h, L_strong the mean QLIKE of the stronger of
+  HAR (HAR full: PR-1.3's HAR; L5-7.2) and GARCH(1,1) and L_trainmean the per-ticker train-mean variance forecast's, on the same rows, that forecast being the mean of RV_h over the ticker's training rows in the fold, at each h (PR-1.3's train-mean proxy), the baselines
+  fitted per fold on its training rows, per ticker (ruled: L5V-Q3 A), HAR to RV_h at every h, RV_1 = y_1^2 at h 1
+  (ruled: L5V-Q2 A), GARCH(1,1) in V10's form (ruled: L5V-Q1 A), its forecast of RV_h(t) the sum of its h analytic variance forecasts from window end t, its recursion run at the fold's parameters from the ticker's first training row (started at the training returns' sample variance, every return demeaned by their mean, zero returns kept in the fit and the recursion) through the eval rows, plus h times the training mean squared (ruled: L5V-Q11 A); m_U3 = 0.02 q [ARITH]. In a five-ticker or pooled dataset each row's loss is
+  taken less its own ticker's NF_h, so that each mean is less the row-weighted mean of its tickers' NF_h (L5-2.4 (b),
+  fix P08-b). NF_h there is, ticker by ticker, its point as V10's comparison decided it (each path's own value where V10's fits agree, the value at the higher maximum where G2's rule resolved the fit), whatever q's GARCH(1,1) fits needed, and a q or m_U3 that reads an NF_h V10 withholds is withheld (settled: PR-2.1, V10, G2; lane L5Q15C's L5Q15C-1, after the values run of session 14, no value).
+  Which: the 20 study datasets and the pooled design at every h: (20 + P_L) x 8 values of q, and as many of m_U3
+  (P_L = 2, ruled: L5P-Q2 A: 176). E2's
+  share margin (L5-6.5, L5D-Q12) reads q of sector5 2015-2022 at look-back 64 (L5D-Q20) on its volatility target at h 1:
+  among these values.
+  Duplicate: HAR by statsmodels and by numpy least squares; GARCH as V10; each mean QLIKE by two implementations; both paths' q at one noise floor, NF_h's printed value (V10's point), NF_h's duplicate judged in V10 alone and each path's own NF_h recorded beside q (ruled: L5V-Q15 A, post hoc); q
+  within a tolerance the lane states first (proposed 1e-6 relative for the least-squares parts, 1e-3 for the
+  likelihood fits). q's duplicate is judged by its parts (ruled: L5V-Q16 A, post hoc; G2's exception): the same stronger baseline (exactly); GARCH(1,1)'s mean QLIKE within the likelihood fits' 1e-3 relative in every unit, and HAR's, where HAR is the stronger, within the least-squares parts' 1e-6 relative; the train-mean forecast's mean QLIKE within its own 1e-12 relative; the noise floor each path's q reads (its row-weighted mean of NF_h's printed values) within 1e-12 relative; and the two paths' formulas for q applied to the same inputs within 1e-12 relative. The two paths' q and m_U3 and their relative differences are recorded, not blocking, since a test relative to q magnifies an accepted loss difference without limit as q nears 0. The earlier clause "q within a tolerance the lane states first" is superseded by that ruled text: its tolerances bind the parts the ruled text names, and q's own difference is recorded, not judged (lane L5Q16C's L5Q16C-9). The printed q and m_U3 are those of the path that fits GARCH(1,1) by floor_m2 itself and forecasts in the closed form, its HAR by statsmodels (as V10 prints floor_m2's point where its fits agree); the other path's are recorded beside them (ruled: L5V-Q17 A, post hoc).
+  Under L5V-Q15 A the settled reading above fixes the printed NF_h that both paths' q read; each path's own value
+  where V10's fits agree enters only as the record beside q. Where V10's two fits agree, V10 prints the
+  value at floor_m2's estimate (V10; settled: lane L5R7C's settlement of NPR7-1).
+
+V12 THE LITERATURE'S EXPECTED OUTCOMES FOR TIER 3 (L5-2.7)  [ARITH: an extraction, no value]  6 x 8 = 48 lists
+  Rules: L5-2.7; PR-5.2 (the screen); the plan's T3.1 and T3.3 rows. For each of T3.1's four predictors and T3.3's
+  two statistics, at each h: the screened effects whose predictor, universe, horizon and metric match, the predictor
+  matched by G6's checked table of catalog effect ids (ruled: L5V-Q6 A; tmp/reeval/l5/v12_table_check/TABLE_checked.json)
+  (classes 0 and 1 first),
+  each by catalog id with its sign and, where PR-2.3 maps it, its mapped size, or "none detectable". No median, no
+  comparison with a SESOI. Each list carries the coverage limit (L5-9.7). Duplicate: two independent extractions, equal.
+  The metric match is moot at the checked table (L5-2.7; lane L5N6's settlement of lane L5VC6's L5VC6-N1): its rows
+  list three effects, all under T3.1 (iv), each with the catalog metric oos_r2_vs_hist_mean, T3.1's own metric (PR-1.3's
+  U2 metric) and PR-2.3's first mapped form, and none under T3.1 (i) to (iii) or T3.3; a metric filter on the table's
+  ids can only remove an effect, so no metric filter is coded and none changes a list. Another table reopens the point.
+  T3.1's (iii), the short-term reversal predictor, is matched on its trailing window (ruled: L5P-Q4 A): 5 sessions
+  (L5-7.1 (iii)). T3.3's expected outcome is stated in L5-7.3 itself: the published sign (reversal) and no size,
+  the published sizes (Jegadeesh 1990, not in the catalog; Lehmann 1990, leh-pA-1wk-w, screen PASS, unmapped: a
+  weekly portfolio that matches neither T3.3 list) being a setting-mismatched bound that no PR-2.3 form maps; each
+  T3.3 list prints that statement beside its entries or its "none detectable", and no value of leh-pA-1wk-w is
+  extracted.
+
+V13 THE VALUE LEVELS OF T1.2  [ARITH: a union and an equality test]  per (cell, structure, h) of V3
+  Rules: L5-2.5 (a); L5-4.3 ("every SESOI_u,h of the cell (SESOI_U1,h of each structure, SESOI_U2,h) and every positive
+  PES_h,k, C3-16's second readings among them (own-ticker and market-wide ...), at most seven per (cell, structure); a
+  value level equal to a base level is run once"); PR-2.2 (a PES at or below 0 injects no level). What: the level list
+  per unit: {V4's SESOI_U1,h, V1's SESOI_U2,h} with every positive V8 PES at h and every positive V9 as-mapped reading
+  at h, less any equal to a base-grid level. Depends on: as V4 (L5P-Q1 A, L5P-Q2 A, L5P-Q3 A, L5P-Q4 A,
+  L5P-Q12 A; and V3's in-span construction: L5V-Q4 A, L5V-Q5 A, L5V-Q12 A, L5V-Q13 B). Duplicate: two implementations, equal lists.
+
+NOT THE VALUES LANE'S (each computed later, from L5's own runs, and never before the push)
+F (T1.2's 80%-power floors), m_u and e_u for U1 and U2 (T1.2's theta+), F_U3 (the joint bootstrap's standard error of
+Delta), E5's presence (PR-5.4; L5-2.3), every measured size (L5-1.7, L5D-Q7), the SE-ratio test (L5-1.5 (b), L5D-Q6),
+E7's margin m_u at SESOI_U2,h (L5-9.5), E3's margins on statistics L5's runs produce (L5-9.3 (a)), K1's seed count
+(L5-6.1 (e)) and the budget cap's projections (L5-10.5, after the timing probes). E3's margins on the study's recorded
+statistics (F.1, F.2 as LD's recomputations restate them) are arithmetic on recorded inputs; Part 2 does not ask for
+them, and the orchestrator may add them.
+
+COUNTS BY KIND (P_L the pooled design's number of datasets, 2 (ruled: L5P-Q2 A); the pooled
+arms at h > 1 both, fix P06-a; E5's predictors' T1.2 cells counted, fixes P06-b and P06-c; a configuration the
+re-selection adds not counted: L5-4.2 (e))
+- [ARITH on the catalog, before any PES] V0: 1 count, taken: 0 (lane L5U's V0.json). Nothing waits on it.
+- [none: fixed numbers] V1b SESOI_U3 (0.02) and SESOI_U4 (the tolerances of Parts 3, 5 and 6), recorded as given.
+- [ARITH] V1 SESOI_U2,h: 8. V5 SESOI_U1,h at p_h 1/2: 76 (E4) + 8 P_L (PR-5.4). V4 SESOI_U1,h per cell and structure:
+  552 + 30 P_L at h 1, 504 + 210 P_L at h 2 to 63 (612 and 924 at P_L = 2). V6
+  SESOI_U5,h: one per V4 unit and per E4 value of V5. m_U3: (20 + P_L) x 8. V8 PES: 24 cells with their records. V9:
+  at most 16 second readings. V12: 48 lists. V13: one list per V4 unit.
+- [DATA, JuniperCascor1] V2 m_h: 76 + 8 P_L (92 at P_L = 2). V7 the idiosyncratic share: 1. V3 for the
+  i.i.d. and O3 structures and for E5's predictors' own features (T3.4's arm (ii), on the LMU's memory block, is
+  [MEMORY]).
+- [MEMORY, JuniperCascor1] V3 p_h for the in-span, non-linear and representation structures (the configurations'
+  memory columns; no readout fitted).
+- [FIT, GARCH(1,1) in JuniperCascor1 (ruled: L5V-Q10 A), HAR in JuniperRecurrence] V10 NF_h: 672 values with intervals from 84 GARCH fits (the pooled design's tickers reuse
+  their source datasets' fits where their eval rows are the same, fix P08-a, and are fitted on their own at
+  look-back 64 where they differ: L5-2.4 (a)), and about 336,000 refits per path for the intervals (B = 2,000 at b and at 2b on
+  each of the 84 pairs; both paths: ruled L5V-Q8 A). V11 q: (20 + P_L) x 8, from per-fold HAR and GARCH fits and the train-mean variance
+  forecast.
+Every value computed twice (G2).
