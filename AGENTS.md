@@ -45,7 +45,7 @@ PR rather than waiving the budget gate.
   comparison must set both, to the same value**, or the service is quietly
   better-trained and slower than the config appears to ask for.
 - **One unsigned commit makes a branch permanently unmergeable.** The repos carry
-  `required_signatures` (all 9 as of 2026-08-12), and squash does not rescue it. A
+  `required_signatures` (all 14 as of 2026-12-31), and squash does not rescue it. A
   host without signing configured (turing, as of 2026-10-15) must land work through
   `util/open_signed_pr.py`, not a local commit + push. Check with
   `git log -1 --format=%G?` (`N` = unsigned). An IDE agent (Cursor, Copilot, Amp) must
