@@ -552,7 +552,9 @@ bash util/ad-hoc/worktree_sweep_survey.bash
 
 ### Closing Branches in Bulk
 
-After removing worktrees, `python3 util/close_merged_branches.py --all-repos` reports every local branch whose content is on `main`, and `--apply` closes them, leaving a local recovery tag for each. It never deletes a branch a worktree still uses. See `docs/REFERENCE.md` § Closing Merged Local Branches.
+After removing worktrees, `python3 util/close_merged_branches.py --all-repos` reports every local branch whose content is on `main`, and `--apply` closes them, leaving a local recovery tag for each. It never deletes a branch a worktree still uses.
+
+To undo it, run `git tag -n9 -l 'archive/branch/*<words>*'` in the branch's repository to find the tag, then `git branch <branch> <tag>`. Never run `git push --tags` or `git push --follow-tags`, which publish recovery tags. See `docs/REFERENCE.md` § Closing Merged Local Branches; its "Bringing a branch back" also covers undoing a whole run.
 
 ### Worktree Removal Fails
 

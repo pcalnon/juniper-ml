@@ -211,7 +211,7 @@ EOF
 
 ### 1.6 Post-merge verification
 
-- [ ] PR merges to `main`; tag is created automatically (or manually via `git tag vX.Y.0 && git push --tags`).
+- [ ] PR merges to `main`; tag is created automatically (or manually via `git tag vX.Y.0 && git push origin vX.Y.0`).
 - [ ] GitHub release workflow publishes to PyPI. Wait 2-5 minutes for index propagation.
 - [ ] Verify from another shell: `pip index versions juniper-cascor-client | head -1` shows the new version.
 - [ ] Record the new version as `SDK_VERSION_A` for Day 10 dep pin bump.
