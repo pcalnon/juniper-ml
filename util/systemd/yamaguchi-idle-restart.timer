@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every 30 minutes whether Duplicati can be restarted to free its memory
+
+[Timer]
+# Polled, because Duplicati's end-of-job script runs inside the job it would have to outlive.
+OnCalendar=*:00/30
+Unit=yamaguchi-idle-restart.service
+
+[Install]
+WantedBy=timers.target

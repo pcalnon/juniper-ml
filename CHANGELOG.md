@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Duplicati is restarted after each finished operation, only while it is idle**, to give back the memory 2.4.0.0
+  keeps (8.4 GB of swap on 2026-12-31): `util/ad-hoc/yamaguchi_idle_restart.py`, its deploy script and
+  `util/systemd/yamaguchi-idle-restart.{service,timer}`. Not installed by merging. Tests:
+  `tests/test_yamaguchi_idle_restart.py`. `docs/REFERENCE.md` 0.6.171 § Idle restart.
+
 - **`wake_the_claude.bash` runs each session in its own memory-capped systemd scope** where `util/systemd/agents.slice`
   is installed: 16G a session (`AGENT_MEM` changes it), 56G for all of them. On 2026-12-30 `systemd-oomd` killed every
   terminal session at once, because they shared one unit. Without the slice, `claude` starts directly, as before.

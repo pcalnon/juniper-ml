@@ -1,0 +1,26 @@
+[Unit]
+Description=Restart Duplicati after a finished operation, only while it is idle
+Documentation=file:///usr/local/lib/duplicati/yamaguchi_idle_restart.py
+# A ROOT SYSTEM unit: only root may restart duplicati.service. It runs the root-owned copies that
+# util/ad-hoc/yamaguchi_idle_restart_deploy.bash installs, never a checkout. The conditions for a
+# restart are in the script's docstring; every run prints one line saying why it did or did not.
+# No After= or Requires= on duplicati.service: this unit must never start it.
+
+[Service]
+Type=oneshot
+# The web-UI credential, read by systemd at each start, so a rotated password needs no redeploy.
+LoadCredential=web-credential:/home/pcalnon/.config/duplicati-backup/web-credential
+Environment=DUPLICATI_WEB_CREDENTIAL_FILE=%d/web-credential
+ExecStart=/usr/bin/python3 -I /usr/local/lib/duplicati/yamaguchi_idle_restart.py
+# Five API requests of up to 30 s each, then a stop of up to 90 s (duplicati.service's TimeoutStopSec).
+TimeoutStartSec=5min
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+IPAddressDeny=any
+IPAddressAllow=localhost

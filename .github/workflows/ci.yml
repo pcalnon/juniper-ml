@@ -1459,6 +1459,10 @@ jobs:
           # stale backup; a Success with no BeginTime is STALE; a naive stamp is judged; serverstate
           # non-200 is UNREACHABLE and does not read the log.
           python3 -m unittest -v tests/test_yamaguchi_watchdog_pause_freshness.py
+          # tests/test_yamaguchi_idle_restart.py: Duplicati is restarted only when an operation has
+          # finished and nothing runs, waits or is due soon; each condition is broken alone, and an
+          # answer that cannot be judged stops the restart with exit 1.
+          python3 -m unittest -v tests/test_yamaguchi_idle_restart.py
           # tests/test_recurrence_equities_cv_diagnostics.py: the W0.8/W0.9 measurement helpers
           # (util/ad-hoc/2026-10-04_recurrence_equities_cv_matrix.py). A constant memory column must not become inf,
           # z of exactly 5 or 10 is not an exceedance, an error cell is not a numeric eval r2, a gamma of 0 is still
