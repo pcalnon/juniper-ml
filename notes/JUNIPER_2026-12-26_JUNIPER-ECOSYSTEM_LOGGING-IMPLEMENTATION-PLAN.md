@@ -3,8 +3,8 @@
 - **Project**: Juniper ecosystem (the note lives in juniper-ml)
 - **Author**: Paul Calnon
 - **Date**: 2026-12-26
-- **Version**: 0.1.7
-- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). The Overtoad requested phase 3's nine releases on 2026-12-30: all nine are on PyPI since 2026-12-31 (§3.1). Phase 4's PRs are merged, and two of its checks are open: a GPU host (LR-C7) and the LAN hosts themselves (LR-C8) (§2.2).
+- **Version**: 0.1.8
+- **Status**: **Approved** by the Overtoad on 2026-12-26, with D1 to D5 as recommended and one addition to D3 (§1.1). Phases 0 to 3 are merged (state on 2026-12-30: §2.1). The Overtoad requested phase 3's nine releases on 2026-12-30: all nine are on PyPI since 2026-12-31 (§3.1). Phase 4's PRs are merged, and one of its checks is open: the LAN hosts themselves (LR-C8) (§2.2).
 - **Requirements**: [`JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`](JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md) v0.3.1 (below: REQ), re-measured 2026-12-26 at juniper-cascor `2273ea7` and juniper-cascor-model 0.1.1.
 - **Work order**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-26_juniper-logging-implementation-from-requirements-v0-3-0.md` (below: HANDOFF).
 - **Related**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) (ROADMAP), [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) (RECON), [`JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md`](JUNIPER_2026-09-09_JUNIPER-CASCOR_LOGGING-PER-LOGGER-LEVELS-DESIGN.md) (P4-DESIGN).
@@ -137,14 +137,14 @@ Each of 3.1 to 3.4 runs LR-33's kit (`juniper_logging.testing.precedence_cases`)
 | 4.4 | juniper-cascor-worker | Its tests run on an installed wheel with only `$HOME` writable, at CPU and, where a runner has one, GPU. | LR-C6, LR-C7 |
 | 4.5 | juniper-ml, juniper-cascor-worker | `macos` and `ubuntu-24.04-arm` CI lanes for juniper-logging and the worker's import (D5); a checklist per physical host. | LR-C8, LR-82 |
 
-### 2.2 State of phase 4 on 2026-12-30
+### 2.2 State of phase 4 on 2027-01-02
 
 | PR | Landed as | What it left |
 |---|---|---|
 | 4.1 | juniper-deploy#315 | `scripts/test_container_logs.sh` starts the five services on a read-only root and reads their records from `docker compose logs`, in CI too |
 | 4.2 | juniper-deploy#316 | A Deployment is `12factor` unless it mounts a logs volume; `custom` without a volume, or replicas sharing one, fails the render. cascor's logs PVC is off by default, so `helm upgrade` deletes the claim. The chart cannot enforce audit retention in 12-factor mode: the cluster's log store does |
-| 4.3 | juniper-data#594, juniper-cascor#866, juniper-canopy#894, juniper-cascor-worker#270 | **`LogsDirectory` does not create the directory in time**: systemd 259 opens the `append:` file first, and the start fails with status 209/STDOUT. Each unit's install steps create `/var/log/juniper` first. No system unit has run under the system manager yet |
-| 4.4 | juniper-cascor-worker#271 | `util/test_installed_wheel.bash`, on x86-64 and arm64. **LR-C7 stays open**: no runner and no Docker daemon here has a GPU |
+| 4.3 | juniper-data#594, juniper-cascor#866, juniper-canopy#894, juniper-cascor-worker#270 | **`LogsDirectory` does not create the directory in time**: systemd 259 opens the `append:` file first, and the start fails with status 209/STDOUT. Each unit's install steps create `/var/log/juniper` first. **All four system units ran under a system manager on 2027-01-02**: systemd 259 as PID 1 in a container on yamaguchi, with each repo's `main`. Each logged to `/var/log/juniper/<service>.log` and nothing to the journal, and in `custom` mode wrote only to its checkout's `logs/`. Three did not start from a new clone as their headers described: juniper-data and juniper-canopy lacked a directory their `ReadWritePaths` names (juniper-data#596, juniper-canopy#904), and the worker's header did not say it needs a server URL (juniper-cascor-worker#272) |
+| 4.4 | juniper-cascor-worker#271 | `util/test_installed_wheel.bash`, on x86-64 and arm64. **LR-C7 was checked on 2027-01-02** with the script's new `--gpu` (juniper-cascor-worker#272), on yamaguchi's RTX 2080 with torch 2.15.0: 419 passed, 7 skipped. No runner has a GPU, so it is run by hand. The same PR has four candidate processes write to one stdout and requires whole records (LR-C5's hazard) |
 | 4.5 | juniper-cascor-worker#271 and this note's PR | `ci-logging.yml`'s `lan-platforms` job, on Intel macOS (`macos-26-intel`; `macos-latest` is Apple silicon) and arm64 Linux. The hosts are in [`JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOGGING-LAN-HOST-CHECKLIST.md`](JUNIPER_2026-12-30_JUNIPER-ECOSYSTEM_LOGGING-LAN-HOST-CHECKLIST.md), and none has been checked. The worker does not install on turing natively: it needs torch 2.10 or newer, which has no Intel macOS wheel |
 
 - **Faults in the chart that predate this plan.** juniper-deploy#318 fixes two: the worker's default probe ran `kill`, which its image lacks, and the Redis tag the chart named is gone from Docker Hub. juniper-deploy#320 (chart 3.0.0, 2026-12-31) fixes the other two: cascor and canopy refused to start without a bind attestation the chart did not make (SEC-F22), and the chart pointed canopy at a juniper-data key file that it did not mount. The dashboard is now private in a cluster, and the chart attests that itself.
@@ -201,7 +201,7 @@ Each goes through the release train (`release-train.yml`, `mode=propose`, then `
 
 juniper-deploy pins both images since juniper-deploy#317; it pinned releases 4 to 8 in juniper-deploy#314. Their notes are `notes/releases/RELEASE_NOTES_juniper-cascor_v0.17.2.md` and `notes/releases/RELEASE_NOTES_juniper-data_v0.19.1.md`.
 
-The client and model libraries' `NullHandler` (3.5) rides each package's next release.
+The client and model libraries' `NullHandler` (3.5) rides each package's next release. juniper-cascor-model 0.3.1 carries it. On 2027-01-02 it is on `main` and unreleased in four: juniper-data-client (PyPI 0.6.0), juniper-cascor-client (0.8.0), juniper-recurrence-client (0.4.0) and juniper-recurrence-model (0.8.1).
 
 ---
 
@@ -285,4 +285,4 @@ The client and model libraries' `NullHandler` (3.5) rides each package's next re
 
 ## 6. Next step
 
-A person runs the LAN host checklist (§2.2). The `NullHandler` of 3.5 still waits for each library's next release (§3.1).
+A person runs the LAN host checklist (§2.2). The `NullHandler` of 3.5 still waits for the next release of four libraries (§3.1).
